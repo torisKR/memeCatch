@@ -12,6 +12,7 @@ use super::query::{
 };
 use crate::pages::document::Site;
 use crate::pages::json_ld;
+use crate::pages::kit::{self, Icon};
 
 /// `PAGE_SIZE` of the grid.
 pub const PAGE_SIZE: usize = 24;
@@ -21,7 +22,6 @@ const CHIP_BASE: &str = "inline-flex min-h-10 items-center rounded-full border p
 const CHIP_OFF: &str =
     "border-border bg-surface text-muted hover:border-accent/60 hover:text-foreground";
 const CHIP_ON: &str = "border-(--flame-500) bg-accent-soft font-semibold text-accent shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_25%,transparent),0_0_14px_-3px_color-mix(in_srgb,var(--flame-500)_55%,transparent)]";
-const LINK: &str = "inline-flex min-h-11 items-center text-sm font-semibold text-foreground underline decoration-border decoration-2 underline-offset-4 transition-colors hover:decoration-accent";
 const SELECT: &str = "rounded-sm bg-transparent font-semibold text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const ROUND_BUTTON: &str = "inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-base font-semibold transition-colors hover:border-accent hover:text-accent active:scale-[0.97]";
 
@@ -35,9 +35,9 @@ pub fn page(site: &Site, body: Markup) -> Markup {
                         h1 class="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl" { "밈 탐색" }
                         p class="mt-2 max-w-xl text-base text-muted" { "미리보기 이미지가 있는 밈을 둘러보세요. 이름으로 검색하면 이미지 없는 밈도 찾을 수 있어요." }
                     }
-                    div class="flex flex-wrap gap-x-5" {
-                        a class=(LINK) href="/collections" { "테마별 모음 보기" }
-                        a class=(LINK) href="/memes" { "가나다순 전체 목록" }
+                    div class="flex flex-wrap gap-2" {
+                        (kit::chip_link(Icon::Layers, "/collections", "테마별 모음 보기"))
+                        (kit::chip_link(Icon::List, "/memes", "가나다순 전체 목록"))
                     }
                 }
                 (body)

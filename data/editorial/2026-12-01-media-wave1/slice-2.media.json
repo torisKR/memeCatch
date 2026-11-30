@@ -1,0 +1,527 @@
+{
+  "slice": 2,
+  "checked_at": "2026-11-30T16:40:03.494Z",
+  "results": [
+    {
+      "meme_slug": "꾸안꾸",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "minami-jinkyung-bad-challenge",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=zGMmfUG9-bk",
+          "platform": "youtube",
+          "external_id": "zGMmfUG9-bk",
+          "title": "[라디오스타] 최산 덕후 혜정 언니를 위해! 미나미의 ＜BAD＞ 챌린지🤭, MBC 260916 방송",
+          "channel_name": "MBCentertainment",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "MBC 공식 채널의 <라디오스타>(260916) 클립으로 미나미의 BAD 챌린지 장면이 나온다. 입력의 출처 쇼츠는 삭제돼 대체했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "everyone-get-rich-amulet",
+      "decision": "none",
+      "note": "입력의 출처 쇼츠(VdKWuRr-Z8Q)가 삭제되어 oEmbed가 404다."
+    },
+    {
+      "meme_slug": "루루와-루루다",
+      "decision": "none",
+      "note": "닥터 스톤 대사이나 공식 채널의 해당 장면 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "불금",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "박새로이-밈",
+      "decision": "none",
+      "note": "JTBC Drama 클립은 있으나 밈이 쓰이는 구체 장면이 특정되지 않는다."
+    },
+    {
+      "meme_slug": "본진",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "몸속에-총알이-여섯-개나-박혀있습니다",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=E_dAAyuquDE",
+          "platform": "youtube",
+          "external_id": "E_dAAyuquDE",
+          "title": "암살 – 구멍이 두 개지요 (11/11) | 이정재",
+          "channel_name": "쇼박스 SHOWBOX",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "쇼박스 공식 채널의 영화 <암살> 염석진 재판 장면 클립('구멍이 두 개지요'). 밈이 된 대사가 나오는 장면이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "정대만-포기를-모르는-남자-(슬램덩크)",
+      "decision": "none",
+      "note": "만화 대사이고 공식 채널의 해당 장면 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "쥬지-뷰지",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "매멘",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "짱짱맨",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "그-시절-우리는-모두-DRX였다",
+      "decision": "none",
+      "note": "팬덤 향수를 뜻하는 말로 특정 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "두산베어스-화수분야구",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "모니카(두근두근-문예부)",
+      "decision": "none",
+      "note": "게임 버그 상황을 가리키는 말이며 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "박찬호-메이저리그-데뷔",
+      "decision": "none",
+      "note": "1994년 데뷔 장면의 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "폭싹-속았수다(제주어-밈)",
+      "decision": "none",
+      "note": "밈은 제주어 낱말의 뜻이며 넷플릭스 코리아 공식 예고편(hYqE_mlPeHc)은 있으나 그 뜻풀이 장면인지 확인하지 못해 넣지 않는다."
+    },
+    {
+      "meme_slug": "갓생",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "혼밥/혼술",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "엄친아",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "얼짱",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "훈남/훈녀",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "훈남",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "허걱",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "이뭐병",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "인정?-어인정",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "빠순이",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "케바케",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오지고-지리고",
+      "decision": "none",
+      "note": "SNL 코리아 공식 채널의 원본이 아니라 개인 재업로드만 확인된다."
+    },
+    {
+      "meme_slug": "평창 롱패딩 대란",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=lDTIRuEJAS8",
+          "platform": "youtube",
+          "external_id": "lDTIRuEJAS8",
+          "title": "평창올림픽 롱패딩 사려고 밤샘 '진풍경' / YTN",
+          "channel_name": " YTN",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "YTN 공식 채널의 평창 롱패딩 밤샘 줄서기 현장 보도."
+        }
+      ]
+    },
+    {
+      "meme_slug": "교황 패딩짤",
+      "decision": "none",
+      "note": "이미지·현상 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "빙 챗봇 '시드니' 사건",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "제로슈거 신드롬",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "네코니치(고양이-공감툰-밈)",
+      "decision": "none",
+      "note": "인스타그램·틱톡 기반 포맷이라 유튜브 원본이 없다."
+    },
+    {
+      "meme_slug": "T라-미숙해-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=5dL7YDj2GXc",
+          "platform": "youtube",
+          "external_id": "5dL7YDj2GXc",
+          "title": "김성철 - 티라미수 케익 2024 ver.(원곡:위아더나잇)ㅣKIMSUNGCHEOL, 챌린지, T라 미숙해, 투제니, 지옥, 에스콰이어, ESQUIREAKOREA",
+          "channel_name": "ESQUIRE Korea",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "ESQUIRE Korea 공식 채널의 김성철 '티라미수 케익' 2024 챌린지 영상. 제목에 'T라 미숙해'가 들어 있다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "산리오-굿즈-열풍",
+      "decision": "none",
+      "note": "이미지·현상 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "트레이닝복-신드롬",
+      "decision": "none",
+      "note": "SBS 공식 채널에서 트레이닝복 장면이 든 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "카라-DSP미디어-전속계약-해지-분쟁",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "대정령-뒷담화-사건",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "트위치-스트리머-삼각관계-스캔들",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "동방신기-3인-SM-전속계약-해지-분쟁",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "2021년-학교폭력-폭로-사건(연예계)",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "침착맨-사상검증-피해-사건",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "똥강아지",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "털보(침착맨-별명)",
+      "decision": "none",
+      "note": "이미지·현상 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "프로듀스101-시리즈-투표-조작-사건",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "형광등-100개-드립",
+      "decision": "none",
+      "note": "KBS Drama 채널은 회차별 하이라이트(약 24분)뿐이라 해당 장면이 든 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "피지컬(김민교-유행어)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=giZHpIJlMc0",
+          "platform": "youtube",
+          "external_id": "giZHpIJlMc0",
+          "title": "감스트를 놀래킨 김민교의 '피.지.컬' 【 감스트 x 김민교 】",
+          "channel_name": "튜브김민교",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "김민교 본인 채널 영상으로 제목에 '피.지.컬'이 들어 있다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "대전-오월드-퓨마-탈출-사건",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=ytvR6635Ywk",
+          "platform": "youtube",
+          "external_id": "ytvR6635Ywk",
+          "title": "대전 동물원서 '퓨마' 탈출…4시간 반 만에 사살 (2018.09.19/뉴스투데이/MBC)",
+          "channel_name": "MBCNEWS",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 뉴스 공식 채널의 2018-09-19 보도로 탈출부터 사살까지를 다룬다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "고양이-집사(신조어)",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "스타벅스-MD-대란",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=7-Js3Iwpv2o",
+          "platform": "youtube",
+          "external_id": "7-Js3Iwpv2o",
+          "title": "사은품인지 로또인지…스타벅스 매장 '새벽 줄' (2020.07.02/뉴스투데이/MBC)",
+          "channel_name": "MBCNEWS",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 뉴스 공식 채널의 2020-07-02 보도로 스타벅스 매장 새벽 줄 현장을 담았다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "런닝맨-개리-오징어-캐릭터",
+      "decision": "none",
+      "note": "SBS 공식 채널에서 2015년 X맨 특집의 오징어 캐릭터 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "런닝맨-홍콩-몽콕-인파",
+      "decision": "none",
+      "note": "SBS 공식 채널에서 2011년 홍콩 편 인파 장면임을 확인한 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "문재인-고양이-찡찡이",
+      "decision": "none",
+      "note": "연합뉴스TV 보도(https://www.youtube.com/watch?v=OQfe9lTe118)는 있으나 SD라 쓰지 않는다."
+    },
+    {
+      "meme_slug": "검은사막-스트리머-사이버불링-문화-공론화-사건",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "김재범-런던올림픽-금메달",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=8K6eP08Tb94",
+          "platform": "youtube",
+          "external_id": "8K6eP08Tb94",
+          "title": "NocutView - 김재범, 최병철 올림픽 승리의 순간",
+          "channel_name": "CBS노컷뉴스",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "CBS노컷뉴스 공식 채널의 김재범 올림픽 승리의 순간 영상(2012년 업로드)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "이재영-이다영-학교폭력-논란",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "안산-숏컷-논란",
+      "decision": "none",
+      "note": "논란이며 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "심석희-조재범-폭행-미투-사건",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "대전하나시티즌-승격-신드롬",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "오재원-마약-투약-사건",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "매직스-여자는-한달에-한번-마법에-걸린다",
+      "decision": "none",
+      "note": "원본 광고는 개인 재업로드(serena5156)뿐이라 공식 업로드가 없다."
+    },
+    {
+      "meme_slug": "안우진-학폭-논란-WBC-제외",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "황의조-사생활-유출-사건",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "전창진-감독-승부조작-파문",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "K리그-승부조작-사건-(2011)",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "도가니법",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "웰컴투-동막골-명대사",
+      "decision": "none",
+      "note": "쇼박스 공식 클립은 있으나 어느 명대사인지 특정되지 않아 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "혼밥·혼술-신조어-문화",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "포켓몬고-속초-열풍",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=h84R3I7LDoA",
+          "platform": "youtube",
+          "external_id": "h84R3I7LDoA",
+          "title": "포켓몬 고 열풍 한국 상륙…속초행 버스 매진 / SBS",
+          "channel_name": "SBS 뉴스",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 뉴스 공식 채널의 2016년 보도로 속초행 버스 매진 등 열풍 현장을 담았다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "명세-광고-트리바고-도네",
+      "decision": "none",
+      "note": "트리바고 공식 채널의 에릭남 광고(https://www.youtube.com/watch?v=Jlslk-uFPgk)는 2016-06 업로드라 밈이 가리키는 2017년 초 과다 노출 광고인지 확인되지 않아 조정자가 제외했다."
+    },
+    {
+      "meme_slug": "침착맨-월월",
+      "decision": "none",
+      "note": "침착맨 채널에서 월월 장면이 든 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "였던-것-드립",
+      "decision": "none",
+      "note": "유행어·신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "무한도전-쎄요체",
+      "decision": "none",
+      "note": "MBC 공식 채널에서 쎄요체가 나오는 2007년 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "핫꼬부리",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=u5BhUf7FNc4",
+          "platform": "youtube",
+          "external_id": "u5BhUf7FNc4",
+          "title": "【침착맨】 핫꼬부리 맛있게 먹는 방법",
+          "channel_name": "침착맨",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "침착맨 본인 채널의 방송 하이라이트로 핫꼬부리를 먹는 장면이 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "쉑쉑버거-상륙-대란",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=ks2DA0fRmHE",
+          "platform": "youtube",
+          "external_id": "ks2DA0fRmHE",
+          "title": "쉐이크쉑, 국내 1호점 드이어 강남 상륙! '입장, 2시간 대기는 기본!'",
+          "channel_name": "아시아투데이",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "아시아투데이 공식 채널의 쉐이크쉑 강남 1호점 개점 대기 현장 보도."
+        }
+      ]
+    },
+    {
+      "meme_slug": "요요-열풍",
+      "decision": "none",
+      "note": "유행 현상이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "프리챌-커뮤니티-열풍",
+      "decision": "none",
+      "note": "유행 현상이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "프리챌-유료화-논란",
+      "decision": "none",
+      "note": "사건·논란·현상이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "인라인스케이트-열풍",
+      "decision": "none",
+      "note": "유행 현상이라 유래 영상이 없다."
+    }
+  ]
+}

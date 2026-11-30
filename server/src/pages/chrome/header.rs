@@ -8,6 +8,7 @@ use crate::pages::i18n::Locale;
 use crate::pages::i18n::routing::{
     SEO_CONTENT_LOCALES, is_home_path, locale_destination, localized_static_path, parse_locale_path,
 };
+use crate::pages::kit::{self, Icon};
 use crate::routes::public::js;
 
 const SEARCH_ICON: &str =
@@ -43,10 +44,7 @@ pub fn header(frame: &Frame) -> Markup {
                 div class="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto" {
                     a aria-label=(messages.home) class="group flex min-h-11 min-w-11 shrink-0 items-center gap-2 rounded-xl py-1 pr-1 transition-transform active:scale-[0.97]" href=(localized_static_path("/", locale.code())) {
                         (brand_tile("size-8"))
-                        span class="flex shrink-0 flex-col whitespace-nowrap leading-none" {
-                            span class="text-lg font-extrabold tracking-[-0.045em]" { (messages.brand) }
-                            span class="mt-1 hidden font-mono text-[8px] font-semibold uppercase tracking-[0.13em] text-muted sm:block" { "catchmeme.com" }
-                        }
+                        span class="shrink-0 whitespace-nowrap text-lg font-extrabold leading-none tracking-[-0.045em]" { (messages.brand) }
                     }
                     (language_selector(frame))
                 }
@@ -60,7 +58,7 @@ pub fn header(frame: &Frame) -> Markup {
                             kbd aria-hidden="true" class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-border bg-surface px-1.5 font-sans text-xs font-semibold leading-5 text-muted peer-focus:hidden" { "/" }
                         }
                     }
-                    a rel="nofollow" class="hidden min-h-11 items-center rounded-xl bg-accent-strong px-4 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:inline-flex" href="/submit" { (messages.submit) }
+                    a rel="nofollow" class="hidden min-h-11 items-center gap-1.5 rounded-xl bg-accent-strong px-4 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:inline-flex" href="/submit" { (kit::icon(Icon::Plus, "size-4")) (messages.submit) }
                     a aria-label=(messages.search) class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-transparent text-foreground transition-colors hover:border-border hover:bg-surface-2 lg:hidden" href=(search_href) {
                         (search_icon("h-5 w-5"))
                     }
@@ -117,18 +115,20 @@ fn discovery_links(frame: &Frame) -> Markup {
             localized_static_path("/explore?sort=recent", locale.code()),
             "/explore",
             latest,
+            Icon::Compass,
         ),
         (
             "/community".to_owned(),
             "/community",
             messages.community.as_str(),
+            Icon::MessagesSquare,
         ),
     ];
     html! {
         nav aria-label=(messages.discovery_nav) class="hidden shrink-0 items-center gap-0.5 md:flex lg:gap-1" {
-            @for (href, path, label) in items {
+            @for (href, path, label, mark) in items {
                 @let active = pathname == path || pathname.starts_with(&format!("{path}/"));
-                a aria-current=[current(active)] class={"inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-2 lg:px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " (if active { "bg-surface-2 font-semibold text-foreground" } else { "font-medium text-muted hover:bg-surface-2 hover:text-foreground" })} href=(href) { (label) }
+                a aria-current=[current(active)] class={"inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 lg:px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " (if active { "bg-surface-2 font-semibold text-foreground" } else { "font-medium text-muted hover:bg-surface-2 hover:text-foreground" })} href=(href) { (kit::icon(mark, "size-4")) (label) }
             }
         }
     }

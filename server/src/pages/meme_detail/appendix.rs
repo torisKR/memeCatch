@@ -8,6 +8,7 @@ use serde_json::Value;
 
 use super::MemeDocument;
 use crate::pages::dates::{self, korean_date};
+use crate::pages::kit::{self, Icon};
 use crate::pages::labels::{Lifecycle, SafetyLevel};
 use crate::pages::meme_card::safety_badge;
 use crate::routes::public::js;
@@ -160,7 +161,7 @@ fn safety_rationale(meme: &MemeDocument) -> Markup {
     };
     html! {
         section aria-labelledby="safety-rationale-title" class="space-y-4 rounded-2xl border border-border bg-surface p-5" {
-            h2 id="safety-rationale-title" class="text-lg font-bold" { "이 판정의 근거" }
+            h2 id="safety-rationale-title" class="text-lg font-bold" { (kit::lead(Icon::Scale, "이 판정의 근거")) }
             div {
                 p class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5" {
                     span class="stat-mono" { (safety_badge(level)) }
@@ -288,7 +289,7 @@ fn lifecycle_guide(meme: &MemeDocument) -> Markup {
     html! {
         section aria-labelledby="meme-lifecycle-heading" class="rounded-2xl border border-border bg-surface p-5 sm:p-6 space-y-4 shadow-xs" {
             div class="flex items-center justify-between" {
-                h2 id="meme-lifecycle-heading" class="text-lg font-bold text-foreground" { "지금도 쓰이나요? · 트렌드 수명 분석" }
+                h2 id="meme-lifecycle-heading" class="text-lg font-bold text-foreground" { (kit::lead(Icon::Activity, "지금도 쓰이나요? · 트렌드 수명 분석")) }
                 div class={"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold " (detail.tone)} {
                     svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={"lucide lucide-" (icon) " h-3.5 w-3.5"} aria-hidden="true" {
                         (PreEscaped(paths))
@@ -312,7 +313,7 @@ fn lifecycle_guide(meme: &MemeDocument) -> Markup {
                         span { "💡" }
                         span { "밈캐치 실전 사용 제안" }
                     }
-                    button type="button" aria-label="실전 사용 제안 복사" title="실전 사용 제안 복사" class="inline-flex items-center justify-center font-medium transition-all active:scale-95 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent h-7 px-2 text-[11px] rounded-md border border-border/80 bg-surface text-muted hover:text-foreground hover:border-accent/50" data-copy=(detail.recommendation) {
+                    button type="button" aria-label="실전 사용 제안 복사" title="실전 사용 제안 복사" class="inline-flex items-center justify-center font-medium transition-all active:scale-95 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent h-7 px-2 text-xs rounded-md border border-border/80 bg-surface text-muted hover:text-foreground hover:border-accent/50" data-copy=(detail.recommendation) {
                         svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" {
                             rect width="14" height="14" x="8" y="8" rx="2" ry="2" {}
                             path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" {}

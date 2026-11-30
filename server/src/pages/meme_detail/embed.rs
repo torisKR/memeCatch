@@ -10,6 +10,7 @@ use serde::Deserialize;
 use url::Url;
 
 use crate::pages::content_depth::is_context_source_url;
+use crate::pages::kit::{self, Icon};
 use crate::pages::labels;
 use crate::pages::meme_card::{self, CardContent};
 use crate::routes::public::js;
@@ -555,7 +556,7 @@ pub fn related_videos(contents: &[&MediaContent], title: &str) -> Markup {
     };
     html! {
         section aria-labelledby="related-social-embeds" class="space-y-3" {
-            h2 id="related-social-embeds" class="text-lg font-bold" { "관련 영상" }
+            h2 id="related-social-embeds" class="text-lg font-bold" { (kit::lead(Icon::Play, "관련 영상")) }
             p class="text-sm text-muted" {
                 "검수된 공개 사용 예시 " (crate::pages::about::grouped(contents.len())) "개예요. 원본 단정이 아니며, 권리·맥락은 출처에서 확인하세요."
             }

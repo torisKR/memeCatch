@@ -15,6 +15,7 @@ use crate::pages::content_depth::{
     source_document_key,
 };
 use crate::pages::dates::{self, korean_date};
+use crate::pages::kit::{self, Icon};
 use crate::routes::public::js;
 use crate::routes::public::meme_delivery::{source_platform, url_key};
 
@@ -173,7 +174,7 @@ pub fn panel(view: &Panel<'_>) -> Markup {
             div aria-hidden="true" class="instrument-grid pointer-events-none absolute inset-0" {}
             div class="relative space-y-4" {
                 h2 id="meme-about" class="sr-only" { (if house { "뜻과 제작" } else { "뜻과 유래" }) }
-                h2 class="text-lg font-bold [word-break:keep-all]" { "출처" }
+                h2 class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::Link, "출처")) }
                 @if let Some(reviewed) = reviewed {
                     p class="text-sm text-muted" {
                         "최종 검토일: "
@@ -391,7 +392,7 @@ pub fn evidence(meme: &MemeDocument, sources: &[SourceRow], now: OffsetDateTime)
     }
     html! {
         section aria-labelledby="source-evidence-title" class="rounded-2xl border border-border bg-surface p-5" {
-            h2 id="source-evidence-title" class="text-lg font-bold" { "이 문서가 참고한 자료" }
+            h2 id="source-evidence-title" class="text-lg font-bold" { (kit::lead(Icon::Link, "이 문서가 참고한 자료")) }
             p class="mt-1 text-sm text-muted" { "이 문서에 연결된 참고 자료예요. 링크 수와 수집 기록은 독립적인 사실 검증이나 원본 확인을 뜻하지 않아요. 원문과 설명을 함께 비교해 주세요." }
             ol class="mt-3 space-y-3" {
                 @for (index, (url, title, publisher, captured)) in cited.iter().enumerate() {

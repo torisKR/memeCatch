@@ -21,6 +21,7 @@ pub mod global;
 pub mod home;
 pub mod i18n;
 pub mod json_ld;
+pub mod kit;
 pub mod labels;
 pub mod locale_explore;
 pub mod locale_search;

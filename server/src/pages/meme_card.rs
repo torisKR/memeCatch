@@ -13,6 +13,7 @@ use serde::Deserialize;
 use url::Url;
 
 use super::content_depth::{DEPTH_COLUMNS, row_depth};
+use super::kit::{self, Icon};
 use super::labels::SafetyLevel;
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::routes::public::js;
@@ -296,6 +297,22 @@ pub(crate) fn video_preview(contents: &[CardContent]) -> Option<String> {
     .then_some(path)
 }
 
+/// The YouTube video behind a card's still, which `ui/card.js` plays for a
+/// mouse that stays on the card (DESIGN.md §20).
+struct Hover {
+    id: String,
+    /// A Short plays in a 720 by 1280 player, a video in a 1280 by 720 one.
+    short: bool,
+}
+
+fn youtube_hover(contents: &[CardContent]) -> Option<Hover> {
+    let source = matching_source(representative(contents)?)?;
+    matches!(source.platform, "youtube" | "youtube_shorts").then(|| Hover {
+        short: source.platform == "youtube_shorts",
+        id: source.external_id,
+    })
+}
+
 /// `SocialVideoPreview`.
 pub struct SocialPreview {
     pub provider: &'static str,
@@ -383,7 +400,7 @@ fn art_alt(title: &str, locale: &str) -> String {
 }
 
 enum Art {
-    Video(String),
+    Video(String, Option<Hover>),
     Owned(String),
     Editorial(String),
     Poster,
@@ -505,7 +522,7 @@ fn card_with(
 fn card_art(meme: &CardMeme, preview: &[CardContent]) -> (Art, Option<Art>) {
     let illustration = art(meme);
     match video_preview(preview) {
-        Some(still) => (Art::Video(still), illustration),
+        Some(still) => (Art::Video(still, youtube_hover(preview)), illustration),
         None => (illustration.unwrap_or(Art::Poster), None),
     }
 }
@@ -561,6 +578,7 @@ fn frame(face: &Face<'_>, art: &Art, size: TitleSize, priority: bool, locale: &s
         div data-safety=[face.safety.map(SafetyLevel::token)] class="meme-card-frame relative aspect-[4/3] overflow-hidden rounded-[16px] bg-[#141414] text-[#f7f4ee]" {
             div class="meme-card-art" {
                 (art_image(face, art, size, priority, locale))
+                @if matches!(art, Art::Video(_, Some(_))) { (play_mark()) }
             }
             div aria-hidden="true" data-meme-card-scrim="" class="meme-card-scrim" {}
             div aria-hidden="true" class="meme-card-light" {}
@@ -592,13 +610,25 @@ fn frame(face: &Face<'_>, art: &Art, size: TitleSize, priority: bool, locale: &s
     }
 }
 
+/// Says a card's video plays when the mouse stays: a play mark, which turns
+/// into a live mark while the player runs (`site.css`). Beside the card's
+/// title, which names it, so the picture alone says nothing.
+fn play_mark() -> Markup {
+    html! {
+        span aria-hidden="true" data-meme-card-play="" class="meme-card-play" {
+            span class="meme-card-play-idle" { (kit::icon(Icon::Play, "size-3.5 fill-current")) }
+            span class="meme-card-play-live" { (kit::icon(Icon::Activity, "size-3.5")) }
+        }
+    }
+}
+
 fn art_image(face: &Face<'_>, art: &Art, size: TitleSize, priority: bool, locale: &str) -> Markup {
     let loading = if priority { "eager" } else { "lazy" };
     let fetch_priority = priority.then_some("high");
     html! {
         @match art {
-            Art::Video(src) => {
-                img src=(src) alt="" loading=(loading) fetchpriority=[fetch_priority] decoding="async" referrerpolicy="no-referrer" data-meme-card-art="video" class=(ART_CLASS);
+            Art::Video(src, hover) => {
+                img src=(src) alt="" loading=(loading) fetchpriority=[fetch_priority] decoding="async" referrerpolicy="no-referrer" data-meme-card-art="video" data-youtube-id=[hover.as_ref().map(|h| h.id.as_str())] data-youtube-short=[hover.as_ref().filter(|h| h.short).map(|_| "")] class=(ART_CLASS);
             }
             Art::Owned(path) => {
                 img src=(format!("{path}?w={ART_WIDTH}")) srcset=(ART_WIDTHS.map(|w| format!("{path}?w={w} {w}w")).join(", ")) sizes=(size.image_sizes()) width=(ART_WIDTH) height=(ART_HEIGHT) alt=(art_alt(face.title, locale)) loading=(loading) fetchpriority=[fetch_priority] decoding="async" draggable="false" data-meme-card-art="image" class=(ART_CLASS);
@@ -798,6 +828,46 @@ mod tests {
                 .into_string()
                 .contains("example.com")
         );
+    }
+
+    #[test]
+    fn a_youtube_card_carries_what_its_hover_player_needs() {
+        let mut meme = CardMeme {
+            id: "fixture".to_owned(),
+            category: "image".to_owned(),
+            short_id: "fixture".to_owned(),
+            slug: "fixture".to_owned(),
+            title: "영상".to_owned(),
+            summary: String::new(),
+            safety_level: None,
+            origin_year: None,
+            trend_score: None,
+            contents: Vec::new(),
+        };
+        let long = content("https://www.youtube.com/watch?v=abcdefghijk", "abcdefghijk");
+        let rendered = card_previewing(&meme, None, &[long]).into_string();
+        assert!(rendered.contains("data-youtube-id=\"abcdefghijk\""));
+        assert!(!rendered.contains("data-youtube-short"));
+        assert!(rendered.contains("data-meme-card-play"));
+        // A play mark is a picture beside the title: never read out.
+        assert!(rendered.contains("<span aria-hidden=\"true\" data-meme-card-play"));
+
+        let short = content("https://www.youtube.com/shorts/abcdefghijk", "abcdefghijk");
+        let rendered = card_previewing(&meme, None, &[short]).into_string();
+        assert!(rendered.contains("data-youtube-id=\"abcdefghijk\""));
+        assert!(rendered.contains("data-youtube-short"));
+
+        // A social post plays in its dialog, not on hover; no video, no mark.
+        let tiktok = content(
+            "https://www.tiktok.com/@a/video/1234567890123",
+            "1234567890123",
+        );
+        for preview in [vec![tiktok], Vec::new()] {
+            meme.contents.clear();
+            let rendered = card_previewing(&meme, None, &preview).into_string();
+            assert!(!rendered.contains("data-youtube-id"));
+            assert!(!rendered.contains("data-meme-card-play"));
+        }
     }
 
     #[test]

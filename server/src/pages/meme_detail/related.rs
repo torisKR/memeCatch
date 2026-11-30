@@ -12,6 +12,7 @@ use sqlx::{AssertSqlSafe, Row};
 
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::pages::directory::Item;
+use crate::pages::kit::{self, Icon};
 use crate::pages::labels;
 use crate::pages::meme_card::{self, CardMeme, TitleSize};
 use crate::routes::public::labels::meme_path;
@@ -293,10 +294,10 @@ pub fn similar(cards: &[CardMeme]) -> Markup {
     }
     html! {
         section aria-labelledby="related-memes" class="mt-2" {
-            h2 id="related-memes" class="text-xl font-bold" { "비슷한 밈" }
+            h2 id="related-memes" class="text-xl font-bold" { (kit::lead(Icon::Layers, "비슷한 밈")) }
             p class="mt-1 text-sm text-muted" { "이 밈과 가까운 항목이에요." }
             (meme_card::grid(
-                "mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
+                "meme-rail mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
                 cards.iter().map(|meme| meme_card::card_sized(meme, None, TitleSize::Detail)),
             ))
         }
@@ -336,10 +337,10 @@ pub fn similar_in(
     let copy = edition_copy::related(code);
     html! {
         section aria-labelledby="related-memes" class="mt-2" {
-            h2 id="related-memes" class="text-xl font-bold" { (copy.title) }
+            h2 id="related-memes" class="text-xl font-bold" { (kit::lead(Icon::Layers, &copy.title)) }
             p class="mt-1 text-sm text-muted" { (copy.description) }
             (meme_card::grid(
-                "mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
+                "meme-rail mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
                 cards.iter().map(|(meme, href)| meme_card::card_in(meme, href, TitleSize::Detail, code)),
             ))
         }
@@ -399,7 +400,7 @@ pub fn neighbour_links(
     let category = labels::category_label(current.category).unwrap_or("같은 분류");
     html! {
         section aria-labelledby="meme-neighbours" class="space-y-4" {
-            h2 id="meme-neighbours" class="text-lg font-bold [word-break:keep-all]" { "이어서 읽을 밈" }
+            h2 id="meme-neighbours" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::Compass, "이어서 읽을 밈")) }
             @if !same_category.is_empty() {
                 (link_group(&format!("같은 분류: {category}"), same_category))
             }

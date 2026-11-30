@@ -316,15 +316,25 @@
 }
 
 .trustGrid {
-  display: grid;
   width: min(100%, 84rem);
   margin-inline: auto;
-  grid-template-columns: minmax(0, 0.72fr) minmax(20rem, 1.28fr);
-  gap: clamp(2rem, 7vw, 7rem);
-  align-items: end;
 }
 
+/* The copy has the section's whole width (it was a third of it, beside an
+   empty column, and the title broke into four lines); the links close the
+   far side. */
 .trustCopy { padding-top: 2rem; border-top: 1px solid var(--web3-line); }
+
+@media (min-width: 48rem) {
+  .trustCopy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+  .trustCopy > nav { grid-column: 2; grid-row: 1 / span 2; }
+  .trustCopy .trustLinks { margin: 0; flex-direction: column; gap: 0.25rem; }
+}
 
 .trustTitle {
   max-width: min(20ch, 100%);
@@ -379,7 +389,6 @@
 
 @media (max-width: 47.99rem) {
   .anchorTarget { scroll-margin-top: 11rem; }
-  .trustGrid { grid-template-columns: minmax(0, 1fr); }
 
   .pathwayCard { min-height: 16rem; margin-top: 0; }
 
@@ -394,8 +403,6 @@
   .contributionLinks { justify-content: flex-start; }
 
   .trustLinks { padding-right: calc(4rem + 1rem); }
-
-  .trustGrid { align-items: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {

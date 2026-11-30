@@ -1,0 +1,814 @@
+{
+  "batch_id": "latest-2026-12-01",
+  "checked_at": "2026-11-30T15:36:00.000Z",
+  "memes": [
+    {
+      "slug": "라우럴",
+      "title": "라우럴",
+      "aliases": [
+        "Louder",
+        "지수 라우럴"
+      ],
+      "summary": "블랙핑크 지수가 무대 직전 나지막이 말한 'Louder'를 들리는 대로 적은 2026년 11월 유행어",
+      "description": "영어 Louder(더 크게)를 소리 나는 대로 옮긴 말이다. 2026년 11월 8일 SBS '인기가요'에서 블랙핑크 지수가 신곡 'ADDICTED' 무대를 시작하기 전, 환호하는 팬들에게 더 큰 호응을 끌어내려고 나지막이 \"Louder\"라고 말했다. 무표정한 얼굴과 정직한 발음, 그리고 뜨거운 함성 사이의 온도 차이가 웃음을 주며 밈으로 퍼졌다. 넷플릭스 코리아가 이 표현을 받아 쓰는 등 기업 계정도 가세했고, 뉴시스·머니투데이·스타뉴스가 11월 12~13일 이 현상을 보도했다. 머니투데이는 여름에 유행한 '라을라'에 빗대어 소개했다.",
+      "origin": "2026년 11월 8일 SBS '인기가요'에서 블랙핑크 지수가 'ADDICTED' 무대 직전 팬들에게 한 말 \"Louder\"에서 나왔다.",
+      "category": "phrase",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "rising",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "누가 박수를 치거나 칭찬했을 때 '더 크게 반응해 달라'는 장난스러운 호응으로 짧게 붙인다. 담담하게 한마디 얹는 말투가 포인트다.",
+      "caution": "영어 발음을 놀리는 말로 쓰면 원래 흐름과 어긋난다. 'ADDICTED'가 곡 제목이고 '라우럴'은 곡 제목이 아니다.",
+      "usage_examples": [
+        {
+          "situation": "친구가 생일 축하 이모티콘을 하나만 보냈을 때",
+          "text": "라우럴."
+        },
+        {
+          "situation": "발표를 마치고 박수가 작을 때 단톡방에서",
+          "text": "방금 박수 뭐야… 라우럴!"
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "연애의-조건-챌린지",
+      "title": "연애의 조건 챌린지",
+      "aliases": [
+        "연애의 조건",
+        "Love Options 챌린지"
+      ],
+      "summary": "베스티의 2013년 곡 '연애의 조건'에 맞춰 이상형의 조건을 손짓으로 하나씩 짚는 2026년 숏폼 챌린지",
+      "description": "걸그룹 베스티가 2013년에 발표한 '연애의 조건(Love Options)'은 많은 것을 바라지 않는다면서도 조건을 하나씩 늘어놓는 가사가 특징이다. 2026년 여름 중국 더우인에서 배우 겸 가수 쥐징이가 이 곡에 맞춘 손 안무 영상을 올린 것이 시작으로 알려졌고, 쇼츠·틱톡·릴스로 번지며 국내에서도 8월 말부터 다시 주목받았다. 9월 중순에는 유튜브 한국 일간 쇼츠 인기곡 상위권에 올랐다는 정리가 있고, 뉴스1은 베스티의 무대 이후 '연애의 조건'의 차트 순위가 급상승했다고 보도했다. 가사의 '조건'을 최애·반려견·직장 등으로 바꿔 부르는 패러디도 많다.",
+      "origin": "베스티의 2013년 곡 '연애의 조건'이 2026년 여름 손 안무 숏폼으로 다시 퍼지며 역주행했다.",
+      "category": "challenge",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "후렴에 맞춰 손으로 조건을 하나씩 짚는다. 이상형 대신 여행 메이트·점심 메뉴처럼 자기 상황의 조건으로 바꿔 부르면 농담이 된다.",
+      "caution": "2026년 신곡이 아니라 2013년 곡의 역주행이다. 상대에게 바라는 점을 진지하게 말하는 장면과 헷갈리면 배경음을 확인한다.",
+      "usage_examples": [
+        {
+          "situation": "친구와 여행 계획을 짤 때",
+          "text": "내 여행 메이트의 조건은? 늦잠 좋아하고, 아침은 두 번 먹는 사람!"
+        },
+        {
+          "situation": "팀 점심 메뉴를 정할 때",
+          "text": "오늘 점심의 조건, 하나: 국물 있을 것. 둘: 줄 안 설 것."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "맥도날드-랩-주문",
+      "title": "맥도날드 랩 주문",
+      "aliases": [
+        "존박 세트",
+        "존박 랩 주문",
+        "존맛 세트"
+      ],
+      "summary": "가수 존박이 맥도날드에서 랩으로 주문한 영상이 따라 부르는 밈이 되고, 댓글 제안대로 '존박 세트' 광고까지 나온 2026년 10월 화제",
+      "description": "유튜브 채널 '존이냐박이냐'에 올라온 '맥도날드에서 랩으로 주문하는 존박(with 로꼬)'에서 시작됐다. 존박과 곽진언이 래퍼 로꼬에게 힙합 몸짓과 랩을 배운 뒤 매장에서 준비한 랩으로 메뉴를 주문하는 내용으로, 묵직한 저음으로 주문 내용을 또박또박 랩하는 구간이 짧은 영상으로 퍼졌다. 한 시청자가 이 랩을 CM송으로 쓰고 빅아치 세트와 오레오 맥플러리를 묶은 '존(John)맛 세트'를 내자는 댓글을 남겼고, 한국맥도날드는 2026년 10월 28일 공식 인스타그램에 \"샤라웃 투 존박. 주문하신 광고 나왔습니다\"라며 존박의 랩을 쓴 광고와 '존박 세트'를 공개했다. 이투데이는 원본 영상이 10월 30일 오전 397만 회를 넘었다고, 한국경제는 11월 7일 750만 회를 돌파했다고 전했다.",
+      "origin": "2026년 10월 유튜브 채널 '존이냐박이냐'의 '맥도날드에서 랩으로 주문하는 존박(with 로꼬)' 영상에서 나왔다.",
+      "category": "image",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "점심 메뉴를 고르거나 부탁할 때 리듬을 넣어 '랩으로 주문'하듯 말한다. 댓글 아이디어가 실제 광고가 된 사례로 '존박 세트'를 언급하기도 한다.",
+      "caution": "처음부터 맥도날드 신메뉴를 알리는 협업 콘텐츠였다. 개인 영상이 우연히 광고가 된 것처럼 설명하면 사실과 다르다.",
+      "usage_examples": [
+        {
+          "situation": "점심 주문을 모을 때",
+          "text": "오늘 주문은 존박처럼 랩으로 받는다. 한 명씩 리듬 타."
+        },
+        {
+          "situation": "댓글 제안이 실제로 반영됐을 때",
+          "text": "이거 완전 존박 세트 전개네. 주문하신 광고 나왔습니다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "이거-제-이모지야",
+      "title": "이거 제 이모지야",
+      "aliases": [
+        "이거 내 이모지야",
+        "아이찡 이모지"
+      ],
+      "summary": "A2O LITE 아이찡이 서툰 한국어로 자기 이모지를 소개한 말에서 나온 2026년 가을 자기소개 유행어",
+      "description": "신인 그룹 A2O LITE의 멤버 아이찡이 자신을 가장 잘 표현하는 이모지를 고르는 인터뷰에서 \"안녕 아이찡입니다. 이거 제 이모지야\"라고 말한 영상이 퍼지며 유행어가 됐다. '제'와 반말 '야'가 섞인 말투, 옆머리를 쓸어 넘기는 인사 동작이 함께 따라 하는 포인트다. 처음에는 팬들이 최애 사진 옆에 닮은 이모지를 붙이는 놀이였고, 요즘 내 상태나 반려동물을 이모지 하나로 소개하는 틀로 넓어졌다. 트렌드 뉴스레터 Trend A Word가 2026년 10월 이 말을 다뤘고, WKBL 개막 미디어데이에서는 우리은행이 '우리 팀의 W 이모지야'를 키워드로 내세워 인용했다.",
+      "origin": "A2O LITE 아이찡이 인터뷰에서 자신의 이모지를 소개하며 한 말 \"이거 제 이모지야\"에서 나왔다.",
+      "category": "phrase",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "\"안녕~ ○○입니다! 이거 제 이모지야\" 뒤에 나를 닮은 이모지를 붙인다. 지금 기분이나 최애를 소개할 때도 같은 틀로 쓴다.",
+      "caution": "외국인 멤버의 서툰 한국어에서 나온 말이므로 말투를 흉내 내며 놀리는 방향으로 쓰지 않는다.",
+      "usage_examples": [
+        {
+          "situation": "일정이 몰린 주에 단톡방에서",
+          "text": "이번 주 마감 세 개… 이거 제 이모지야 🤯"
+        },
+        {
+          "situation": "새 프로필을 소개할 때",
+          "text": "안녕~ 민지입니다! 이거 제 이모지야 🐿️"
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "나이별-반응-챌린지",
+      "title": "나이별 반응 챌린지",
+      "aliases": [
+        "나이별 반응",
+        "나이대별 반응"
+      ],
+      "summary": "한 가지 상황을 두고 나이가 올라갈수록 달라지는 반응을 연기하는 2026년 가을 숏폼 포맷",
+      "description": "\"마라탕 먹자고 했을 때 나이별 반응\", \"퇴사한다고 했을 때 나이별 반응\"처럼 상황 하나를 정하고, 화면에 나이 자막을 바꿔 가며 반응을 연기하는 영상이다. 숫자가 하나씩 올라갈수록 반응이 격해지거나 현실적으로 바뀌는 대비가 재미다. 트렌드 뉴스레터 Trend A Word는 2026년 10월 30일, 지난달부터 이런 영상이 릴스와 쇼츠에 꾸준히 올라왔다고 소개했다. 나이 대신 연차·학년·가격 같은 숫자를 넣는 변주가 쉬워 개인뿐 아니라 병원·중고차 매장·가구 브랜드 같은 기업 계정도 홍보에 활용했다는 정리가 있다.",
+      "origin": "2026년 9월 무렵부터 릴스와 쇼츠에 올라온 '○○했을 때 나이별 반응' 영상들이 하나의 포맷으로 굳었다.",
+      "category": "challenge",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "상황을 하나 정하고 20대·30대·40대처럼 숫자만 바꿔 반응을 번갈아 연기한다. 숫자는 나이가 아니어도 된다.",
+      "caution": "과장한 상황극이지 실제 연령별 조사 결과가 아니다. 특정 세대를 단정하거나 깎아내리는 내용으로 쓰지 않는다.",
+      "usage_examples": [
+        {
+          "situation": "주말 약속이 취소됐을 때",
+          "text": "약속 취소됐을 때 나이별 반응: 20대 '아 왜…' / 30대 '오 좋아' / 40대 '감사합니다'"
+        },
+        {
+          "situation": "회사 계정 홍보 영상 기획",
+          "text": "신제품 써 봤을 때 연차별 반응으로 가죠. 1년 차부터 10년 차까지."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "친한-친구-이름-대기-챌린지",
+      "title": "친한 친구 이름 대기 챌린지",
+      "aliases": [
+        "베스트 프렌드 이름 대기",
+        "이름 대기 챌린지"
+      ],
+      "summary": "\"친한 친구 이름 대기!\" 구호에 한 명만 엉뚱한 이름을 대고 다음 장면에서 혼난 듯 등장하는 2026년 10월 숏폼 상황극",
+      "description": "두 사람이 나란히 서서 \"친한 친구 이름 대기!\"라고 외친다. 한 명은 계속 옆 사람 이름을 말하고, 다른 한 명은 일부러 다른 이름을 댄다. 화면이 잠깐 꺼졌다가, 엉뚱한 이름을 댄 사람이 혼난 듯한 모습으로 다시 나오며 끝난다. 겉으로는 자유롭게 고르는 게임이지만 옆 사람은 자기 이름을 기대한다는 무언의 압박, 그리고 보여 주지 않은 중간 장면을 상상하게 하는 편집이 웃음 포인트다. 트렌드 뉴스레터 Trend A Word가 2026년 10월 14일 소개했고, NCT 127 도영이 올린 영상은 일주일 만에 667만 뷰를 기록했다. 친구뿐 아니라 가족·반려동물 조합으로도 찍는다.",
+      "origin": "이전부터 있던 숏폼 포맷이 2026년 10월 아이돌들의 참여 영상으로 다시 크게 퍼졌다.",
+      "category": "challenge",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "사이가 좋은 두 사람이 찍을수록 재미있다. 화면이 다시 켜졌을 때의 표정과 흐트러진 모습으로 상황을 암시한다.",
+      "caution": "질투를 과장한 연기다. 실제로 때리거나 위협하는 장면을 넣지 않고, 불편한 친구 관계를 공개하는 데 쓰지 않는다.",
+      "usage_examples": [
+        {
+          "situation": "단짝과 릴스를 찍을 때",
+          "text": "친한 친구 이름 대기! (나) 지은! (지은) …수빈!"
+        },
+        {
+          "situation": "엄마와 딸 버전",
+          "text": "제일 좋아하는 사람 이름 대기! 엄마는 나라고 했는데 나는 아빠라고 해 버림"
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "전여친-감자칼",
+      "title": "전여친 감자칼",
+      "aliases": [
+        "전남친 감자칼",
+        "감자칼 대란"
+      ],
+      "summary": "헤어진 연인이 굳이 연락해 돌려 달라고 한 물건이 감자칼이었다는 사연에서 나온 2026년 10월 '이별템' 밈",
+      "description": "2026년 10월 스레드에 올라온 사연에서 시작됐다. 예전에 사귀던 사람이 연락해 감자칼을 택배로 보내 달라고 부탁했다는 내용으로, 헤어진 연인에게 굳이 부탁할 물건이 감자칼이라는 점이 웃음을 줬다. 녹이 잘 슬지 않아 오래 쓰기 좋다는 설명과 실제 사용 후기가 이어지며 '대체 얼마나 좋길래' 하는 궁금증이 번졌고, 따라 사는 사람이 늘어 '감자칼 붐'이라는 말이 나왔다. 트렌드 뉴스레터 Trend A Word는 2026년 10월 28일 이를 소개하며, 헤어진 뒤에도 잊지 못해 레시피를 물어봤다는 2018년의 '전남친 토스트'를 앞선 사례로 들었다.",
+      "origin": "2026년 10월 스레드에 올라온 '헤어진 여자친구가 감자칼을 보내 달라고 했다'는 사연에서 나왔다.",
+      "category": "phrase",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "yellow",
+        "sns": "green"
+      },
+      "usage_note": "헤어져도 포기 못 할 만큼 좋은 물건이나 음식을 말할 때 '이건 거의 전여친 감자칼 급'처럼 비유한다.",
+      "caution": "실제 헤어진 상대를 끌어와 놀리는 데 쓰지 않는다. 특정 제품을 가리키는 광고 문구로 쓰이는 경우가 있어 후기는 가려 읽는다.",
+      "usage_examples": [
+        {
+          "situation": "친구가 오래 쓴 텀블러를 자랑할 때",
+          "text": "그 정도면 전여친 감자칼 급인데? 헤어져도 그건 챙겨야지."
+        },
+        {
+          "situation": "공동구매 글",
+          "text": "전여친도 못 잊은 감자칼이라길래 나도 사 봄. 같이 살 사람?"
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "한한미일",
+      "title": "한한미일",
+      "aliases": [
+        "한 달에 한 번 한국에 가는 미친 일본인"
+      ],
+      "summary": "'한 달에 한 번 한국에 가는 미친 일본인'의 줄임말로, 매달 한국 여행 릴스를 올리는 일본인 크리에이터를 부르는 별명",
+      "description": "'한 달에 한 번 한국에 가는 미친 일본인'의 앞 글자를 딴 말이다. 매달 한국에 와서 쇼핑·피부 관리·맛집을 즐기는 릴스를 올리는 일본인 뷰티 크리에이터 soya를 가리키는 별명이자 그 릴스를 부르는 이름이다. 여기서 '미친'은 깎아내리는 말이 아니라 '그만큼 진심'이라는 감탄에 가깝게 쓰인다. 마케팅 뉴스레터 CREATREND는 2026년 6월 4일 올라온 릴스를 기준일로, 11월 16일을 다시 화제가 된 시점으로 정리했다. 한국을 유난히 자주 찾는 외국인 여행자를 친근하게 부르거나, '한 달에 한 번 부산 가는 사람'처럼 바꿔 자기소개에 쓰기도 한다.",
+      "origin": "일본인 뷰티 크리에이터 soya가 2026년 6월 올린 '한 달에 한 번 한국에 가는 이유' 릴스에 붙은 별명이 11월 다시 퍼졌다.",
+      "category": "phrase",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "rising",
+      "safety_level": "yellow",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "yellow",
+        "sns": "green"
+      },
+      "usage_note": "한국을 아주 즐기는 사람에게 장난스러운 칭찬으로 쓰거나, 매달 같은 곳에 가는 자신을 소개할 때 변형해 쓴다.",
+      "caution": "특정 인물의 별명에서 나온 말이고 '미친'이 들어 있다. 당사자나 처음 보는 외국인에게 직접 쓰면 무례하게 들릴 수 있으니 친한 사이에서만 쓴다.",
+      "usage_examples": [
+        {
+          "situation": "올리브영 장바구니를 가득 채운 친구에게",
+          "text": "너 거의 한한미일이다. 이번 달도 왔네?"
+        },
+        {
+          "situation": "매달 부산에 가는 사람의 자기소개",
+          "text": "한 달에 한 번 부산 가는 미친 서울인입니다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "라우럴",
+      "url": "https://www.newsis.com/view/NISX20261113_0003867156",
+      "title": "지수 \"라우럴\" 영어 발음에 온라인 난리…넷플릭스까지 등판",
+      "publisher": "뉴시스"
+    },
+    {
+      "meme_slug": "라우럴",
+      "url": "https://www.mt.co.kr/entertainment/2026/11/13/2026111315321533678",
+      "title": "'라을라' 가고 '라우럴' 오나…블핑 지수 한마디, SNS 밈 됐다",
+      "publisher": "머니투데이"
+    },
+    {
+      "meme_slug": "라우럴",
+      "url": "https://www.starnewskorea.com/star/2026/11/12/2026111218340132160",
+      "title": "블랙핑크 지수, 영어 한마디에 '라우럴' 밈 탄생..\"지수다워 오히려 좋아\"",
+      "publisher": "스타뉴스"
+    },
+    {
+      "meme_slug": "연애의-조건-챌린지",
+      "url": "https://www.news1.kr/entertain/music/6342327",
+      "title": "베스티, 무대 찢고 차트까지 접수…'연애의 조건' 순위 급상승",
+      "publisher": "뉴스1"
+    },
+    {
+      "meme_slug": "연애의-조건-챌린지",
+      "url": "https://www.instablank.com/meme/228",
+      "title": "요즘 유행하는 연애의 조건 챌린지",
+      "publisher": "인스타공백닷컴"
+    },
+    {
+      "meme_slug": "맥도날드-랩-주문",
+      "url": "https://www.hankyung.com/article/202611060608g",
+      "title": "\"존박이 랩으로 주문했더니\"…맥도날드가 진짜 만든 '이것'",
+      "publisher": "한국경제"
+    },
+    {
+      "meme_slug": "맥도날드-랩-주문",
+      "url": "https://www.etoday.co.kr/news/view/2642030",
+      "title": "'랩 주문' 350만뷰 넘더니…맥도날드 '존박 세트'까지 등장",
+      "publisher": "이투데이"
+    },
+    {
+      "meme_slug": "이거-제-이모지야",
+      "url": "https://maily.so/trendaword/posts/92zenwqnzep",
+      "title": "[Trend A Word #643] 안녕~ 문문입니다! 이거 제 이모지야",
+      "publisher": "Trend A Word"
+    },
+    {
+      "meme_slug": "이거-제-이모지야",
+      "url": "https://www.xportsnews.com/article/2210306",
+      "title": "장성규, 아들보다 1살 많은 아이찡 얼마나 좋으면…\"이런 딸 낳고 싶다\"",
+      "publisher": "엑스포츠뉴스"
+    },
+    {
+      "meme_slug": "이거-제-이모지야",
+      "url": "https://basketkorea.com/news/newsview.php?ncode=1065573293953398",
+      "title": "[WKBL 개막 미디어데이] '최고참이지만...' 빛났던 '밈 천재' 우리은행의 김단비",
+      "publisher": "바스켓코리아"
+    },
+    {
+      "meme_slug": "나이별-반응-챌린지",
+      "url": "https://maily.so/trendaword/posts/l1zq1gver5x",
+      "title": "[Trend A Word #646] 트워드 구독한다고 했을 때 나이별 반응: 굳~",
+      "publisher": "Trend A Word"
+    },
+    {
+      "meme_slug": "나이별-반응-챌린지",
+      "url": "https://www.instablank.com/meme/291",
+      "title": "나이별 반응 챌린지, 무슨 뜻일까?",
+      "publisher": "인스타공백닷컴"
+    },
+    {
+      "meme_slug": "친한-친구-이름-대기-챌린지",
+      "url": "https://maily.so/trendaword/posts/10z3724kolw",
+      "title": "[Trend A Word #635] 트둥이들의 베스트 프렌드는 당.연.히. 트워드겠지?",
+      "publisher": "Trend A Word"
+    },
+    {
+      "meme_slug": "친한-친구-이름-대기-챌린지",
+      "url": "https://www.instablank.com/meme/282",
+      "title": "친한 친구 이름 대기 챌린지, 무슨 뜻일까?",
+      "publisher": "인스타공백닷컴"
+    },
+    {
+      "meme_slug": "전여친-감자칼",
+      "url": "https://maily.so/trendaword/posts/2nznjk8mrp5",
+      "title": "[Trend A Word #644] 전남친 토스트로는 부족했지?",
+      "publisher": "Trend A Word"
+    },
+    {
+      "meme_slug": "전여친-감자칼",
+      "url": "https://www.instablank.com/meme/289",
+      "title": "전여친 감자칼, 뜻과 유래",
+      "publisher": "인스타공백닷컴"
+    },
+    {
+      "meme_slug": "한한미일",
+      "url": "https://creatrend.tistory.com/78",
+      "title": "한한미일 뜻·유래, 매달 한국 오는 일본인 크리에이터 릴스 정리",
+      "publisher": "CREATREND"
+    },
+    {
+      "meme_slug": "한한미일",
+      "url": "https://www.instablank.com/meme/299",
+      "title": "한한미일 밈: 한 달에 한 번 한국에 오는 일본인 크리에이터",
+      "publisher": "인스타공백닷컴"
+    }
+  ],
+  "translations": [
+    {
+      "meme_slug": "라우럴",
+      "locale": "en",
+      "localized_slug": "louder-jisoo-raureol-2026",
+      "title": "Louder / \"Raureol\" (라우럴)",
+      "summary": "A November 2026 catchphrase: BLACKPINK's Jisoo quietly said \"Louder\" before a stage, and fans wrote it the way it sounded.",
+      "description": "\"Raureol\" is the English word \"Louder\" spelled as it sounds in Korean. On 8 November 2026, before performing her new song 'ADDICTED' on SBS Inkigayo, BLACKPINK's Jisoo calmly said \"Louder\" to the cheering crowd to draw a bigger response. The contrast between her deadpan face, her plain pronunciation and the loud cheers became a meme. Netflix Korea picked the phrase up, and Newsis, Money Today and Star News reported on it on 12–13 November.",
+      "origin": "It comes from what Jisoo said to fans right before her 'ADDICTED' stage on SBS Inkigayo on 8 November 2026.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "라우럴",
+      "locale": "ja",
+      "localized_slug": "louder-jisoo-raureol-2026",
+      "title": "「ラウロル」 (라우럴)",
+      "summary": "BLACKPINKのジスがステージ直前に静かに言った「Louder」を、聞こえたとおりに書いた2026年11月の流行語。",
+      "description": "「ラウロル」は英語の Louder(もっと大きく)を韓国語で聞こえたとおりに書いた言葉。2026年11月8日、SBS『人気歌謡』で新曲「ADDICTED」を披露する直前、ジスが歓声を上げるファンに落ち着いた声で「Louder」と言った。無表情な顔と素直な発音、大きな歓声との温度差が笑いを呼び、ミームとして広まった。Netflix Korea もこの表現を使い、ニューシス・マネートゥデイ・スターニュースが11月12〜13日に報じた。",
+      "origin": "2026年11月8日、SBS『人気歌謡』の「ADDICTED」ステージ直前にジスがファンへ言った一言から生まれた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "라우럴",
+      "locale": "zh",
+      "localized_slug": "louder-jisoo-raureol-2026",
+      "title": "“라우럴”（Louder）",
+      "summary": "BLACKPINK 成员 Jisoo 在舞台开始前轻声说的“Louder”，被按照听到的发音写下来，成为2026年11月的流行语。",
+      "description": "“라우럴”是把英语 Louder（更大声）按韩语听到的发音写出来的说法。2026年11月8日，Jisoo 在 SBS《人气歌谣》表演新歌《ADDICTED》之前，对欢呼的粉丝平静地说了一句“Louder”。面无表情、发音朴实与现场热烈欢呼之间的反差引发笑点，随后成为网络梗。Netflix Korea 也跟着使用了这个说法，Newsis、Money Today、Star News 在11月12日至13日作了报道。",
+      "origin": "出自2026年11月8日 SBS《人气歌谣》上 Jisoo 在《ADDICTED》舞台开始前对粉丝说的话。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "라우럴",
+      "locale": "zh-tw",
+      "localized_slug": "louder-jisoo-raureol-2026",
+      "title": "「라우럴」（Louder）",
+      "summary": "BLACKPINK 成員 Jisoo 在舞台開始前輕聲說的「Louder」，被照著聽到的發音寫下來，成為2026年11月的流行語。",
+      "description": "「라우럴」是把英文 Louder（更大聲）照韓語聽到的發音寫出來的說法。2026年11月8日，Jisoo 在 SBS《人氣歌謠》表演新歌《ADDICTED》之前，對歡呼的粉絲平靜地說了一句「Louder」。面無表情、發音樸實與現場熱烈歡呼之間的反差引發笑點，隨後成為迷因。Netflix Korea 也跟著使用了這個說法，Newsis、Money Today、Star News 在11月12日至13日作了報導。",
+      "origin": "出自2026年11月8日 SBS《人氣歌謠》上 Jisoo 在《ADDICTED》舞台開始前對粉絲說的話。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "연애의-조건-챌린지",
+      "locale": "en",
+      "localized_slug": "love-options-challenge-bestie-2026",
+      "title": "Love Options Challenge (연애의 조건 챌린지)",
+      "summary": "A 2026 short-form challenge: pointing out the conditions of your ideal partner one by one with hand gestures to BESTie's 2013 song 'Love Options'.",
+      "description": "'Love Options', released by the girl group BESTie in 2013, lists one condition after another while claiming not to ask for much. In the summer of 2026 a hand-choreography video to the song by the Chinese actress and singer Ju Jingyi on Douyin is said to have started the trend, which spread to Shorts, TikTok and Reels and drew attention in Korea from late August. News1 reported that the song climbed the charts after BESTie's stage. Parodies swap the 'conditions' for a favourite idol, a pet or a job.",
+      "origin": "BESTie's 2013 song 'Love Options' came back in the summer of 2026 through short hand-choreography videos.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "연애의-조건-챌린지",
+      "locale": "ja",
+      "localized_slug": "love-options-challenge-bestie-2026",
+      "title": "「恋愛の条件」チャレンジ (연애의 조건 챌린지)",
+      "summary": "BESTie の2013年の曲「恋愛の条件」に合わせ、理想の相手の条件を手振りで一つずつ示す2026年のショート動画チャレンジ。",
+      "description": "ガールズグループ BESTie が2013年に発表した「恋愛の条件(Love Options)」は、多くは望まないと言いながら条件を一つずつ並べる歌詞が特徴。2026年夏、中国の抖音で女優兼歌手の鞠婧禕がこの曲に合わせた手の振り付け動画を上げたのが始まりとされ、ショート・TikTok・リールへ広がり、韓国でも8月末から再び注目された。ニュース1は BESTie のステージ後に曲のチャート順位が急上昇したと報じた。歌詞の「条件」を推しやペット、職場に替えるパロディも多い。",
+      "origin": "BESTie の2013年の曲「恋愛の条件」が、2026年夏に手の振り付けのショート動画で再び広まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "연애의-조건-챌린지",
+      "locale": "zh",
+      "localized_slug": "love-options-challenge-bestie-2026",
+      "title": "“恋爱的条件”挑战（연애의 조건 챌린지）",
+      "summary": "跟着 BESTie 2013年的歌曲《恋爱的条件》，用手势逐条比出理想型条件的2026年短视频挑战。",
+      "description": "女团 BESTie 于2013年发表的《恋爱的条件（Love Options）》，歌词一边说要求不多，一边逐条列出条件。据整理，2026年夏天中国演员兼歌手鞠婧祎在抖音发布的手势舞视频是起点，之后扩散到 Shorts、TikTok 和 Reels，8月底起在韩国重新受到关注。News1 报道称 BESTie 登台后这首歌的榜单排名急升。把歌词里的“条件”换成本命、宠物或职场的改编也很多。",
+      "origin": "BESTie 2013年的歌曲《恋爱的条件》在2026年夏天通过手势舞短视频再次走红。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "연애의-조건-챌린지",
+      "locale": "zh-tw",
+      "localized_slug": "love-options-challenge-bestie-2026",
+      "title": "「戀愛的條件」挑戰（연애의 조건 챌린지）",
+      "summary": "跟著 BESTie 2013年的歌曲《戀愛的條件》，用手勢逐條比出理想型條件的2026年短影音挑戰。",
+      "description": "女團 BESTie 於2013年發表的《戀愛的條件（Love Options）》，歌詞一邊說要求不多，一邊逐條列出條件。據整理，2026年夏天中國演員兼歌手鞠婧禕在抖音發布的手勢舞影片是起點，之後擴散到 Shorts、TikTok 和 Reels，8月底起在韓國重新受到關注。News1 報導 BESTie 登台後這首歌的榜單排名急升。把歌詞裡的「條件」換成本命、寵物或職場的改編也很多。",
+      "origin": "BESTie 2013年的歌曲《戀愛的條件》在2026年夏天透過手勢舞短影音再次走紅。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "맥도날드-랩-주문",
+      "locale": "en",
+      "localized_slug": "john-park-mcdonalds-rap-order-2026",
+      "title": "McDonald's Rap Order / John Park Set (맥도날드 랩 주문)",
+      "summary": "In October 2026 singer John Park ordered at McDonald's by rapping; the clip became a sing-along meme and a viewer's comment turned into a real 'John Park Set' ad.",
+      "description": "It began with the video 'John Park ordering at McDonald's by rap (with Loco)' on his YouTube channel. John Park and Kwak Jin-eon learned hip-hop gestures and a rap from the rapper Loco and then ordered at a store with it; the part where he raps the order in a deep voice spread as short clips. A viewer suggested using the rap as a jingle and releasing a set under his name, and on 28 October 2026 McDonald's Korea posted an ad using the rap and a 'John Park Set' with the line \"Shout out to John Park. The ad you ordered is here.\" The video was a collaboration promoting a new menu item from the start.",
+      "origin": "It comes from the October 2026 video 'John Park ordering at McDonald's by rap (with Loco)' on the YouTube channel of the singer John Park.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "맥도날드-랩-주문",
+      "locale": "ja",
+      "localized_slug": "john-park-mcdonalds-rap-order-2026",
+      "title": "マクドナルドのラップ注文 / ジョン・パクセット (맥도날드 랩 주문)",
+      "summary": "歌手ジョン・パクがマクドナルドでラップで注文した動画が口ずさむミームになり、コメントの提案どおり「ジョン・パクセット」の広告まで出た2026年10月の話題。",
+      "description": "YouTube チャンネルに上がった「マクドナルドでラップで注文するジョン・パク(with ロコ)」が始まり。ジョン・パクとクァク・ジノンがラッパーのロコからヒップホップの身振りとラップを習い、店舗でそのラップで注文する内容で、低い声で注文を一語ずつラップする場面が短い動画として広まった。ある視聴者がこのラップを CM ソングにして名前を冠したセットを出そうとコメントし、韓国マクドナルドは2026年10月28日、公式 Instagram でこのラップを使った広告と「ジョン・パクセット」を公開した。最初から新メニューを知らせるコラボ企画だった。",
+      "origin": "2026年10月、歌手ジョン・パクの YouTube チャンネルの動画「マクドナルドでラップで注文するジョン・パク(with ロコ)」から生まれた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "맥도날드-랩-주문",
+      "locale": "zh",
+      "localized_slug": "john-park-mcdonalds-rap-order-2026",
+      "title": "麦当劳说唱点餐 / John Park 套餐（맥도날드 랩 주문）",
+      "summary": "歌手 John Park 在麦当劳用说唱点餐的视频成了被跟唱的梗，观众留言的提议还真的变成了“John Park 套餐”广告，是2026年10月的话题。",
+      "description": "起点是他 YouTube 频道上的视频《在麦当劳用说唱点餐的 John Park（with Loco）》。John Park 和郭真言向说唱歌手 Loco 学了嘻哈手势和说唱后，到门店用准备好的说唱点餐，他用低沉嗓音一字一句说唱点餐内容的片段以短视频形式扩散。有观众留言提议把这段说唱用作广告歌并推出以他名字命名的套餐，韩国麦当劳于2026年10月28日在官方 Instagram 公开了使用这段说唱的广告和“John Park 套餐”。这段视频从一开始就是宣传新品的合作内容。",
+      "origin": "出自2026年10月歌手 John Park 的 YouTube 频道视频《在麦当劳用说唱点餐的 John Park（with Loco）》。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "맥도날드-랩-주문",
+      "locale": "zh-tw",
+      "localized_slug": "john-park-mcdonalds-rap-order-2026",
+      "title": "麥當勞饒舌點餐 / John Park 套餐（맥도날드 랩 주문）",
+      "summary": "歌手 John Park 在麥當勞用饒舌點餐的影片成了被跟唱的迷因，觀眾留言的提議還真的變成了「John Park 套餐」廣告，是2026年10月的話題。",
+      "description": "起點是他 YouTube 頻道上的影片《在麥當勞用饒舌點餐的 John Park（with Loco）》。John Park 和郭真言向饒舌歌手 Loco 學了嘻哈手勢和饒舌後，到門市用準備好的饒舌點餐，他用低沉嗓音一字一句饒舌點餐內容的片段以短影音形式擴散。有觀眾留言提議把這段饒舌用作廣告歌並推出以他名字命名的套餐，韓國麥當勞於2026年10月28日在官方 Instagram 公開了使用這段饒舌的廣告和「John Park 套餐」。這支影片從一開始就是宣傳新品的合作內容。",
+      "origin": "出自2026年10月歌手 John Park 的 YouTube 頻道影片《在麥當勞用饒舌點餐的 John Park（with Loco）》。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "이거-제-이모지야",
+      "locale": "en",
+      "localized_slug": "this-is-my-emoji-aiching-2026",
+      "title": "\"This Is My Emoji\" (이거 제 이모지야)",
+      "summary": "A self-introduction catchphrase from autumn 2026, from A2O LITE member Aiching introducing her own emoji in imperfect Korean.",
+      "description": "In an interview where members picked the emoji that best describes them, Aiching of the rookie group A2O LITE said \"Hi, I'm Aiching. This is my emoji\" in a mix of polite and casual Korean, and the clip spread. People copy the mixed speech level and her hair-tucking greeting. It began with fans putting a look-alike emoji next to a favourite star's photo and widened into a template for introducing your mood or your pet with one emoji. The trend newsletter Trend A Word covered it in October 2026, and at the WKBL season-opening media day the Woori Bank team quoted it as their keyword.",
+      "origin": "It comes from A2O LITE's Aiching saying \"This is my emoji\" while introducing her emoji in an interview.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "이거-제-이모지야",
+      "locale": "ja",
+      "localized_slug": "this-is-my-emoji-aiching-2026",
+      "title": "「これ、私の絵文字だよ」 (이거 제 이모지야)",
+      "summary": "A2O LITE のアイチンが、たどたどしい韓国語で自分の絵文字を紹介した一言から生まれた2026年秋の自己紹介の流行語。",
+      "description": "新人グループ A2O LITE のメンバー、アイチンが自分を最もよく表す絵文字を選ぶインタビューで「こんにちは、アイチンです。これ、私の絵文字だよ」と丁寧語とタメ口の混ざった韓国語で話した動画が広まった。その口調と、横の髪をかき上げるあいさつの動きが真似のポイント。最初はファンが推しの写真の横に似た絵文字を付ける遊びだったが、今の気分やペットを絵文字一つで紹介する型へ広がった。トレンドニュースレター Trend A Word が2026年10月に取り上げ、WKBL 開幕メディアデーではウリ銀行がキーワードとして引用した。",
+      "origin": "A2O LITE のアイチンがインタビューで自分の絵文字を紹介しながら言った言葉から生まれた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "이거-제-이모지야",
+      "locale": "zh",
+      "localized_slug": "this-is-my-emoji-aiching-2026",
+      "title": "“这是我的表情符号呀”（이거 제 이모지야）",
+      "summary": "出自 A2O LITE 成员 Aiching 用不太熟练的韩语介绍自己表情符号的一句话，是2026年秋天的自我介绍流行语。",
+      "description": "新人组合 A2O LITE 的成员 Aiching 在挑选最能代表自己的表情符号的采访中，用敬语和平语混在一起的韩语说“你好，我是 Aiching。这是我的表情符号呀”，这段视频随即扩散。大家模仿的要点是这种混搭语气和她把侧边头发拨到耳后的打招呼动作。最初是粉丝在本命照片旁边贴上相像的表情符号，后来扩展成用一个表情符号介绍自己当下状态或宠物的模板。趋势通讯 Trend A Word 在2026年10月作了介绍，WKBL 开幕媒体日上友利银行队也把它用作关键词。",
+      "origin": "出自 A2O LITE 的 Aiching 在采访中介绍自己表情符号时说的话。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "이거-제-이모지야",
+      "locale": "zh-tw",
+      "localized_slug": "this-is-my-emoji-aiching-2026",
+      "title": "「這是我的表情符號呀」（이거 제 이모지야）",
+      "summary": "出自 A2O LITE 成員 Aiching 用不太熟練的韓語介紹自己表情符號的一句話，是2026年秋天的自我介紹流行語。",
+      "description": "新人團體 A2O LITE 的成員 Aiching 在挑選最能代表自己的表情符號的訪談中，用敬語和半語混在一起的韓語說「你好，我是 Aiching。這是我的表情符號呀」，這段影片隨即擴散。大家模仿的重點是這種混搭語氣和她把側邊頭髮撥到耳後的打招呼動作。最初是粉絲在本命照片旁邊貼上相像的表情符號，後來擴展成用一個表情符號介紹自己當下狀態或寵物的模板。趨勢電子報 Trend A Word 在2026年10月作了介紹，WKBL 開幕媒體日上友利銀行隊也把它用作關鍵詞。",
+      "origin": "出自 A2O LITE 的 Aiching 在訪談中介紹自己表情符號時說的話。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "나이별-반응-챌린지",
+      "locale": "en",
+      "localized_slug": "reactions-by-age-challenge-2026",
+      "title": "Reactions by Age Challenge (나이별 반응 챌린지)",
+      "summary": "A short-form format from autumn 2026: acting out how the reaction to one situation changes as the age on screen goes up.",
+      "description": "Creators pick one situation, such as \"when someone suggests malatang\" or \"when I say I'm quitting\", and act out the reaction while the age caption changes. The fun is the contrast as reactions grow stronger or more realistic with each number. The trend newsletter Trend A Word wrote on 30 October 2026 that such videos had kept appearing on Reels and Shorts since the previous month. Because the number can be years of service, school year or price instead of age, company accounts such as hospitals, used-car dealers and furniture brands have also used it for promotion.",
+      "origin": "Videos titled \"reactions by age when ...\" that appeared on Reels and Shorts from around September 2026 settled into one format.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "나이별-반응-챌린지",
+      "locale": "ja",
+      "localized_slug": "reactions-by-age-challenge-2026",
+      "title": "「年齢別リアクション」チャレンジ (나이별 반응 챌린지)",
+      "summary": "一つの状況に対し、年齢が上がるほど変わっていく反応を演じる2026年秋のショート動画フォーマット。",
+      "description": "「麻辣湯を食べようと言われたときの年齢別リアクション」「退職すると言ったときの年齢別リアクション」のように状況を一つ決め、画面の年齢字幕を変えながら反応を演じる動画。数字が上がるほど反応が激しく、または現実的になっていく対比が面白さ。トレンドニュースレター Trend A Word は2026年10月30日、先月からこうした動画がリールとショートに上がり続けていると紹介した。年齢の代わりに勤続年数・学年・値段などの数字にも替えやすく、病院・中古車店・家具ブランドなど企業アカウントも宣伝に活用したというまとめがある。",
+      "origin": "2026年9月ごろからリールとショートに上がった「〜したときの年齢別リアクション」動画が一つのフォーマットとして定着した。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "나이별-반응-챌린지",
+      "locale": "zh",
+      "localized_slug": "reactions-by-age-challenge-2026",
+      "title": "“各年龄段反应”挑战（나이별 반응 챌린지）",
+      "summary": "针对同一个情境，演出年龄越大反应越不同的2026年秋季短视频形式。",
+      "description": "像“有人说去吃麻辣烫时的各年龄段反应”“我说要辞职时的各年龄段反应”这样先定一个情境，再一边切换画面上的年龄字幕一边表演反应。数字每往上一级，反应就更激烈或更现实，这种对比正是看点。趋势通讯 Trend A Word 在2026年10月30日介绍说，这类视频从上个月起持续出现在 Reels 和 Shorts 上。由于年龄可以换成工龄、年级、价格等数字，据整理，医院、二手车行、家具品牌等企业账号也拿它来做宣传。",
+      "origin": "2026年9月前后起出现在 Reels 和 Shorts 上的“……时的各年龄段反应”视频，逐渐固定成一种形式。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "나이별-반응-챌린지",
+      "locale": "zh-tw",
+      "localized_slug": "reactions-by-age-challenge-2026",
+      "title": "「各年齡層反應」挑戰（나이별 반응 챌린지）",
+      "summary": "針對同一個情境，演出年齡越大反應越不同的2026年秋季短影音形式。",
+      "description": "像「有人說去吃麻辣燙時的各年齡層反應」「我說要離職時的各年齡層反應」這樣先定一個情境，再一邊切換畫面上的年齡字幕一邊表演反應。數字每往上一級，反應就更激烈或更現實，這種對比正是看點。趨勢電子報 Trend A Word 在2026年10月30日介紹說，這類影片從上個月起持續出現在 Reels 和 Shorts 上。由於年齡可以換成年資、年級、價格等數字，據整理，醫院、中古車行、家具品牌等企業帳號也拿它來做宣傳。",
+      "origin": "2026年9月前後起出現在 Reels 和 Shorts 上的「……時的各年齡層反應」影片，逐漸固定成一種形式。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "친한-친구-이름-대기-챌린지",
+      "locale": "en",
+      "localized_slug": "name-your-best-friend-challenge-2026",
+      "title": "Name Your Best Friend Challenge (친한 친구 이름 대기 챌린지)",
+      "summary": "A short skit from October 2026: at the call \"Name your best friend!\" one person says another name and reappears looking as if they were told off.",
+      "description": "Two people stand side by side and shout \"Name your best friend!\". One keeps saying the name of the person next to them; the other deliberately says someone else's. The screen cuts to black, and the one who gave the wrong name returns looking scolded. The humour is the unspoken pressure — the game looks free, but the person beside you expects their own name — and the cut that leaves the middle to the imagination. The trend newsletter Trend A Word introduced it on 14 October 2026, and a video posted by Doyoung of NCT 127 reached 6.67 million views in a week. It is also filmed with family members and pets.",
+      "origin": "An existing short-form format spread widely again in October 2026 through videos by K-pop idols.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "친한-친구-이름-대기-챌린지",
+      "locale": "ja",
+      "localized_slug": "name-your-best-friend-challenge-2026",
+      "title": "「仲のいい友達の名前を言う」チャレンジ (친한 친구 이름 대기 챌린지)",
+      "summary": "「仲のいい友達の名前を言う!」の掛け声で一人だけ別の名前を言い、次の場面で叱られたように登場する2026年10月のショート寸劇。",
+      "description": "二人が並んで「仲のいい友達の名前を言う!」と叫ぶ。一人は隣の人の名前を言い続け、もう一人はわざと別の人の名前を言う。画面が一瞬暗転し、別の名前を言った人が叱られたような姿で再び現れて終わる。自由に選ぶゲームに見えて隣の人は自分の名前を期待しているという無言の圧と、見せない中間の場面を想像させる編集が笑いどころ。トレンドニュースレター Trend A Word が2026年10月14日に紹介し、NCT 127 のドヨンが上げた動画は一週間で667万回再生された。家族やペットとの組み合わせでも撮られている。",
+      "origin": "以前からあったショート動画のフォーマットが、2026年10月にアイドルの参加動画で再び大きく広まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "친한-친구-이름-대기-챌린지",
+      "locale": "zh",
+      "localized_slug": "name-your-best-friend-challenge-2026",
+      "title": "“说出好朋友的名字”挑战（친한 친구 이름 대기 챌린지）",
+      "summary": "喊出“说出好朋友的名字！”后只有一人说了别人的名字，下一幕像被教训过一样登场的2026年10月短视频小剧场。",
+      "description": "两个人并排站着喊“说出好朋友的名字！”。一个人一直说身边那个人的名字，另一个人故意说出别人的名字。画面短暂变黑，说了别人名字的人以像是被教训过的样子再次出现，视频就此结束。看似可以自由选择，身边的人却期待听到自己的名字，这种无声的压力，加上不展示中间过程、留给观众想象的剪辑，就是笑点。趋势通讯 Trend A Word 在2026年10月14日作了介绍，NCT 127 的道英上传的视频一周内播放量达到667万。也有和家人、宠物搭档的版本。",
+      "origin": "原本就有的短视频形式，在2026年10月因偶像们的参与视频再次大范围流行。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "친한-친구-이름-대기-챌린지",
+      "locale": "zh-tw",
+      "localized_slug": "name-your-best-friend-challenge-2026",
+      "title": "「說出好朋友的名字」挑戰（친한 친구 이름 대기 챌린지）",
+      "summary": "喊出「說出好朋友的名字！」後只有一人說了別人的名字，下一幕像被教訓過一樣登場的2026年10月短影音小劇場。",
+      "description": "兩個人並排站著喊「說出好朋友的名字！」。一個人一直說身邊那個人的名字，另一個人故意說出別人的名字。畫面短暫變黑，說了別人名字的人以像是被教訓過的樣子再次出現，影片就此結束。看似可以自由選擇，身邊的人卻期待聽到自己的名字，這種無聲的壓力，加上不呈現中間過程、留給觀眾想像的剪輯，就是笑點。趨勢電子報 Trend A Word 在2026年10月14日作了介紹，NCT 127 的道英上傳的影片一週內觀看數達到667萬。也有和家人、寵物搭檔的版本。",
+      "origin": "原本就有的短影音形式，在2026年10月因偶像們的參與影片再次大範圍流行。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "전여친-감자칼",
+      "locale": "en",
+      "localized_slug": "ex-girlfriends-potato-peeler-2026",
+      "title": "The Ex-Girlfriend's Potato Peeler (전여친 감자칼)",
+      "summary": "An October 2026 'breakup item' meme, from a story that the one thing an ex contacted someone to get back was a potato peeler.",
+      "description": "It started with a post on Threads in October 2026: someone's former partner got in touch to ask for a potato peeler to be sent by parcel. That the item worth contacting an ex about was a potato peeler made people laugh. Notes that it does not rust easily and reviews from people who had used one fed the curiosity — \"how good can it be?\" — and enough people bought one that a 'potato peeler boom' was talked about. The trend newsletter Trend A Word introduced it on 28 October 2026, citing the 2018 'ex-boyfriend toast', a recipe someone asked their ex for after the breakup, as an earlier case.",
+      "origin": "It comes from an October 2026 Threads post saying that an ex-girlfriend asked to be sent a potato peeler.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "전여친-감자칼",
+      "locale": "ja",
+      "localized_slug": "ex-girlfriends-potato-peeler-2026",
+      "title": "「元カノのピーラー」 (전여친 감자칼)",
+      "summary": "別れた恋人がわざわざ連絡して返してほしいと言った物がじゃがいもピーラーだった、という話から生まれた2026年10月の「別れアイテム」ミーム。",
+      "description": "2026年10月に Threads へ投稿された話が始まり。以前付き合っていた相手から連絡が来て、じゃがいもピーラーを宅配で送ってほしいと頼まれたという内容で、別れた相手にわざわざ頼む物がピーラーだという点が笑いを呼んだ。錆びにくく長く使えるという説明と実際の使用レビューが続き、「いったいどれほど良いのか」という興味が広がって買う人が増え、「ピーラーブーム」という言葉も出た。トレンドニュースレター Trend A Word は2026年10月28日にこれを紹介し、別れた後にレシピを尋ねたという2018年の「元カレトースト」を先例に挙げた。",
+      "origin": "2026年10月、Threads に投稿された「別れた彼女がピーラーを送ってほしいと言った」という話から生まれた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "전여친-감자칼",
+      "locale": "zh",
+      "localized_slug": "ex-girlfriends-potato-peeler-2026",
+      "title": "“前女友的削皮刀”（전여친 감자칼）",
+      "summary": "出自“分手的恋人特地联系要回去的东西竟是削土豆皮刀”这一故事的2026年10月“分手单品”梗。",
+      "description": "起点是2026年10月发在 Threads 上的一则故事：以前交往的对象联系过来，拜托把削土豆皮刀用快递寄回去。值得特地联系前任讨要的东西竟然是削皮刀，这一点让人发笑。随后出现“不易生锈、能用很久”的说明和实际使用心得，“到底有多好用”的好奇心扩散开来，跟着买的人变多，甚至出现了“削皮刀热潮”的说法。趋势通讯 Trend A Word 在2026年10月28日作了介绍，并举出2018年分手后还向前任问做法的“前男友吐司”作为先例。",
+      "origin": "出自2026年10月 Threads 上“分手的女朋友让我把削皮刀寄给她”的故事。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "전여친-감자칼",
+      "locale": "zh-tw",
+      "localized_slug": "ex-girlfriends-potato-peeler-2026",
+      "title": "「前女友的削皮刀」（전여친 감자칼）",
+      "summary": "出自「分手的戀人特地聯絡要回去的東西竟是馬鈴薯削皮刀」這則故事的2026年10月「分手單品」迷因。",
+      "description": "起點是2026年10月發在 Threads 上的一則故事：以前交往的對象聯絡過來，拜託把馬鈴薯削皮刀用宅配寄回去。值得特地聯絡前任討要的東西竟然是削皮刀，這一點讓人發笑。隨後出現「不易生鏽、能用很久」的說明和實際使用心得，「到底有多好用」的好奇心擴散開來，跟著買的人變多，甚至出現了「削皮刀熱潮」的說法。趨勢電子報 Trend A Word 在2026年10月28日作了介紹，並舉出2018年分手後還向前任問做法的「前男友吐司」作為先例。",
+      "origin": "出自2026年10月 Threads 上「分手的女朋友要我把削皮刀寄給她」的故事。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "한한미일",
+      "locale": "en",
+      "localized_slug": "hanhanmiil-monthly-korea-trip-japanese-2026",
+      "title": "Hanhanmiil (한한미일)",
+      "summary": "Short for \"the crazy Japanese person who goes to Korea once a month\": a nickname for a Japanese creator who posts a Korea-trip Reel every month.",
+      "description": "The word takes the first syllables of the Korean phrase for \"the crazy Japanese person who goes to Korea once a month\". It is the nickname of soya, a Japanese beauty creator who comes to Korea every month and posts Reels of shopping, skincare and restaurants, and also the name people use for those Reels. \"Crazy\" here is closer to admiration — \"that devoted\" — than an insult. The marketing newsletter CREATREND dates the original Reel to 4 June 2026 and its return to attention to 16 November. It is also used warmly for foreign visitors who come to Korea unusually often, or adapted for self-introduction.",
+      "origin": "A nickname attached to the Reel \"why I go to Korea once a month\", posted in June 2026 by the Japanese beauty creator soya, spread again in November.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "한한미일",
+      "locale": "ja",
+      "localized_slug": "hanhanmiil-monthly-korea-trip-japanese-2026",
+      "title": "「ハンハンミイル」 (한한미일)",
+      "summary": "「月に一度韓国に行くヤバい日本人」の略で、毎月韓国旅行のリールを上げる日本人クリエイターを呼ぶあだ名。",
+      "description": "韓国語の「月に一度韓国に行くヤバい日本人」の頭文字を取った言葉。毎月韓国に来て買い物・スキンケア・グルメを楽しむリールを上げる日本人美容クリエイター soya を指すあだ名であり、そのリールを呼ぶ名前でもある。ここでの「ヤバい」はけなす意味ではなく「それほど本気」という感嘆に近い。マーケティングニュースレター CREATREND は2026年6月4日に上がったリールを基準日、11月16日を再び話題になった時点としてまとめた。韓国をとりわけよく訪れる外国人旅行者を親しみを込めて呼んだり、自己紹介に言い換えて使ったりもする。",
+      "origin": "日本人美容クリエイター soya が2026年6月に上げたリール「月一渡韓する理由」に付いたあだ名が、11月に再び広まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "한한미일",
+      "locale": "zh",
+      "localized_slug": "hanhanmiil-monthly-korea-trip-japanese-2026",
+      "title": "“한한미일”（每月去一次韩国的日本人）",
+      "summary": "“每个月去一次韩国的疯狂日本人”的缩写，是对每月发布韩国旅行 Reels 的日本创作者的昵称。",
+      "description": "这个词取自韩语“每个月去一次韩国的疯狂日本人”的首字。它是每月来韩国、发布购物、护肤、美食 Reels 的日本美妆创作者 soya 的昵称，也是人们对这些 Reels 的称呼。这里的“疯狂”不是贬义，更接近“那么认真”的感叹。营销通讯 CREATREND 把2026年6月4日发布的 Reel 作为基准日，把11月16日整理为再次成为话题的时间点。它也用来亲切地称呼特别常来韩国的外国游客，或改编后用于自我介绍。",
+      "origin": "日本美妆创作者 soya 在2026年6月发布的 Reel《每月去一次韩国的理由》所得到的昵称，在11月再次流行。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    },
+    {
+      "meme_slug": "한한미일",
+      "locale": "zh-tw",
+      "localized_slug": "hanhanmiil-monthly-korea-trip-japanese-2026",
+      "title": "「한한미일」（每月去一次韓國的日本人）",
+      "summary": "「每個月去一次韓國的瘋狂日本人」的縮寫，是對每月發布韓國旅行 Reels 的日本創作者的暱稱。",
+      "description": "這個詞取自韓語「每個月去一次韓國的瘋狂日本人」的首字。它是每月來韓國、發布購物、保養、美食 Reels 的日本美妝創作者 soya 的暱稱，也是大家對這些 Reels 的稱呼。這裡的「瘋狂」不是貶義，更接近「那麼認真」的感嘆。行銷電子報 CREATREND 把2026年6月4日發布的 Reel 作為基準日，把11月16日整理為再次成為話題的時間點。它也用來親切地稱呼特別常來韓國的外國旅客，或改編後用於自我介紹。",
+      "origin": "日本美妝創作者 soya 在2026年6月發布的 Reel《每月去一次韓國的理由》所得到的暱稱，在11月再次流行。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-fable-5-2"
+    }
+  ]
+}

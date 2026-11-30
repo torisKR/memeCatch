@@ -16,6 +16,7 @@ use sqlx::Row;
 
 use super::icons;
 use crate::db::{Db, DbIdentity, IdentityOptions};
+use crate::pages::kit::{self, Icon};
 use crate::pages::meme_card::{self, CardContent, CardMeme};
 use crate::routes::public::meme_delivery::normalize_source_url;
 
@@ -366,7 +367,14 @@ pub fn battle(boards: &[Board], samples: &[Sample]) -> Markup {
                 (icons::trophy("h-5 w-5 text-accent"))
                 h2 id=(format!("{BASE_ID}-title")) class="text-base font-bold" { "밈대결" }
             }
-            p class="mt-1 text-sm leading-6 text-muted" { "좋아요를 가장 많이 받은 밈이 이겨요. 원본 출처가 확인된 밈만 참가하며, 기간마다 상위 1%는 검수를 거쳐 밈 사전에 올라가요." }
+            // How a battle is won, as its three steps instead of a paragraph.
+            div class="mt-3" {
+                (kit::steps("밈대결 방법", &[
+                    (Icon::ShieldCheck, "출처 확인된 밈만 참가"),
+                    (Icon::Heart, "좋아요 1등이 승리"),
+                    (Icon::BookCheck, "상위 1%는 밈 사전 등재"),
+                ]))
+            }
             div role="tablist" aria-label="밈대결 기간" class="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-surface-2 p-1" {
                 @for board in boards {
                     @let selected = board.period == first.period;
@@ -379,8 +387,8 @@ pub fn battle(boards: &[Board], samples: &[Sample]) -> Markup {
                 (panel(first, samples))
             }
             div class="mt-3 grid grid-cols-2 gap-2" {
-                a href="/community/new" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-transparent px-3 text-sm font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" { "밈 올리기" }
-                a href="/community" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-3 text-sm font-semibold hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" { "투표하러 가기" }
+                a href="/community/new" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-transparent px-3 text-sm font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" { (kit::lead(Icon::Upload, "밈 올리기")) }
+                a href="/community" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-3 text-sm font-semibold hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" { (kit::lead(Icon::Heart, "투표하러 가기")) }
             }
             @for board in boards {
                 template data-battle-panel=(board.period) { (panel(board, samples)) }

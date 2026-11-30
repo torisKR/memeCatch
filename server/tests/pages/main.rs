@@ -414,9 +414,13 @@ async fn media_and_editorial_memes_are_native() {
     ));
     assert_eq!(alias.status, StatusCode::NOT_FOUND);
     assert_eq!(community_on.status, StatusCode::OK);
-    assert!(community_on.body.contains(
-        r#"<h2 id="reaction-bar-title" class="text-lg font-bold">이 밈, 어땠어요?</h2>"#
-    ));
+    // The heading's label follows its icon (`kit::lead`).
+    assert!(
+        community_on
+            .body
+            .contains(r#"<h2 id="reaction-bar-title" class="text-lg font-bold">"#)
+    );
+    assert!(community_on.body.contains("이 밈, 어땠어요?</span></h2>"));
     assert!(
         community_on
             .body

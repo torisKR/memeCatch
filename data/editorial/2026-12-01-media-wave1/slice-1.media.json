@@ -1,0 +1,461 @@
+{
+  "slice": 1,
+  "checked_at": "2026-11-30T16:47:47.000Z",
+  "results": [
+    {
+      "meme_slug": "remember-november-polar-bear-2026",
+      "decision": "none",
+      "note": "인스타그램·틱톡에 올라온 AI 영상 밈이라 공식 유튜브 영상이 없다."
+    },
+    {
+      "meme_slug": "jang-wonyoung-as-compliment-2026",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "○○하면-그만이야",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "H.O.T-재결합-콘서트-신드롬",
+      "decision": "none",
+      "note": "2018 재결합 콘서트의 유튜브 영상은 팬이 찍어 올린 것뿐이고 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "애교",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "손절",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "스타벅스 리유저블컵 대란",
+      "decision": "none",
+      "note": "행사를 둘러싼 소동이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "멍때리기",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "꼬꼬꼬",
+      "decision": "none",
+      "note": "풍월량 방송 중 나온 감탄사인데 그 장면을 확인할 수 있는 본인 채널 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "꼰대",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "give-up-then-proceed-revival-2026",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "금이빨-빼고-모조리-씹어먹어-줄게",
+      "decision": "none",
+      "note": "영화 '아저씨' 대사지만 유튜브에는 개인이 올린 클립·해설뿐이고 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "세바스찬-나가-있어",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=ljc2Kqq5ZgE",
+          "platform": "youtube",
+          "external_id": "ljc2Kqq5ZgE",
+          "title": "[크큭티비] 봉숭아학당 : 182회 루이 윌리암스 세바스찬 주니어 3세예요~ | KBS030427 방송",
+          "channel_name": "KBS COMEDY: 크큭티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 공식 코미디 채널이 올린 2003-04-27 개그콘서트 봉숭아학당 182회. 세바스찬(임혁필)이 나오는 회차이고 자막에 \"나가 있어\" 대사가 확인된다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "꽃길만-걷자",
+      "decision": "none",
+      "note": "유래인 프로듀스101 김세정 소감 장면을 Mnet TV 공식 클립에서 자막으로 확인하지 못했다. 세정 '꽃길' MV(zumBqDr0FCk)는 곡이지 말의 유래 장면이 아니다."
+    },
+    {
+      "meme_slug": "광광-우럭따",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "마기꾼",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "원츄백-챌린지",
+      "decision": "none",
+      "note": "BTS 공식 채널에서 제이홉·정국 복도 챌린지 영상을 유튜브에서 찾지 못했다(위버스·SNS 업로드로 보인다)."
+    },
+    {
+      "meme_slug": "깐부-회동",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=IET5MfmbnhQ",
+          "platform": "youtube",
+          "external_id": "IET5MfmbnhQ",
+          "title": "젠슨 황, 이재용·정의선과 치맥·러브샷...'AI 깐부' 맺었다 / YTN",
+          "channel_name": " YTN",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "방송사 YTN 공식 채널의 2025-10-30 치맥 회동 보도. 자막에 깐부치킨·치맥 회동이 나오고 기사들이 지목한 바로 그 사건이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "에-진심인-편",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "가슴에-국밥-쏟음",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "웨잇-챌린지",
+      "decision": "none",
+      "note": "틱톡에서 퍼진 Maps 배속 챌린지라 공식 유튜브 영상이 없다. 유튜브의 것은 모음·리믹스 재업로드뿐이다."
+    },
+    {
+      "meme_slug": "아들에게-갤럭시워치-받는-법",
+      "decision": "none",
+      "note": "원본 크리에이터의 유튜브 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "등골브레이커",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "납득이-안-가잖아-납득이",
+      "decision": "none",
+      "note": "영화 '건축학개론' 대사지만 유튜브에는 팬 편집 모음뿐이고 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "엣지-있게",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=9X_6vh0PScw",
+          "platform": "youtube",
+          "external_id": "9X_6vh0PScw",
+          "title": "[요약] 일할 때 더 빛나는✨ 찐 걸크러쉬 김혜수! #엣지_있게_해! 《드라마 스타일 / 스브스캐치》",
+          "channel_name": "SBS Catch",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 공식 채널 스브스캐치가 올린 드라마 '스타일' 요약. 김혜수(박기자)의 \"엣지 있게\" 대사가 자막에 여러 번 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "눕방",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=rLx1_U8mjB4",
+          "platform": "youtube",
+          "external_id": "rLx1_U8mjB4",
+          "title": "[마리텔1] 모든 사람이 누워서 일하는 그 날까지!!! ※명예 개무부 장관※ 이경규 방송",
+          "channel_name": "올끌 (All of MBClassic)",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 공식 클래식 채널 올끌의 '마이 리틀 텔레비전' 이경규 46회(2016-03-26 방송) 하이라이트. 누워서 방송한 그 회차다. 같은 방송의 MBCentertainment 클립은 SD라 쓰지 않았다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "감다살",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "빼난지원금",
+      "decision": "none",
+      "note": "초등학생 사이에서 나온 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "가로등-신사",
+      "decision": "none",
+      "note": "롯데월드 공식 채널의 퍼레이드 시놉시스 영상에서 베스퍼 장면을 확인하지 못했고, 나머지는 팬 직캠이다."
+    },
+    {
+      "meme_slug": "키캡-키링",
+      "decision": "none",
+      "note": "소품 유행이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "엉가남",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "줴줴이야",
+      "decision": "none",
+      "note": "SOOP 스트리머 방송 클립이 유래라 유튜브 공식 업로드를 확인하지 못했다."
+    },
+    {
+      "meme_slug": "highschool-armageddon-cover",
+      "decision": "none",
+      "note": "출처로 적힌 쇼츠(aIjUWIpu754)가 삭제되어 oEmbed 404다. 학생 커버 영상이라 공식 업로드도 없다."
+    },
+    {
+      "meme_slug": "임창정-라덕연-주가조작-패러디-밈",
+      "decision": "none",
+      "note": "뉴스 사건을 소재로 한 개사 패러디라 공식 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "아보하",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오운완",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "추구미",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "캘박",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "밥플릭스",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "느좋",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "뇌절",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "i-love-you-singalong-bigbang",
+      "decision": "none",
+      "note": "출처로 적힌 영상(l3O5u1HQybI, hNVsKG5KbEk)이 삭제되어 oEmbed 404다. 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "goyounjung-gwen-stacy",
+      "decision": "none",
+      "note": "팬이 만든 비교 이미지라 공식 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "묻고 더블로 가",
+      "decision": "none",
+      "note": "영화 '타짜' 대사지만 유튜브에는 개인이 올린 클립·모음뿐이고 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "아재개그",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "움짤",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "트위치-코리아-초승달-푸쉬-논란",
+      "decision": "none",
+      "note": "커뮤니티 논란이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "침착맨-신드롬",
+      "decision": "none",
+      "note": "특정 영상이 아니라 채널 성장 현상이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "개드립넷-라면-사태",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "대충-드립",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "UCC-열풍",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "디워-사태",
+      "decision": "none",
+      "note": "영화를 둘러싼 논쟁이라 밈이 된 장면 영상이 없다."
+    },
+    {
+      "meme_slug": "타진요-사건-짤",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "사이다(유행어)",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "왕껀이",
+      "decision": "none",
+      "note": "MBC 시트콤 '뉴 논스톱' 캐릭터지만 유튜브 클립(옛드)에서 해당 대사를 자막으로 확인하지 못했다."
+    },
+    {
+      "meme_slug": "과자-사꾸",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "dont-provoke-chaewon",
+      "decision": "none",
+      "note": "출처로 적힌 쇼츠(S5tHnyqeSa4)가 삭제되어 oEmbed 404다. 공식 원본 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "kazuha-smart-fancam",
+      "decision": "none",
+      "note": "출처로 적힌 쇼츠(4U76972CQKk)가 삭제되어 oEmbed 404다. 어느 직캠이 밈의 장면인지 확정하지 못했다."
+    },
+    {
+      "meme_slug": "yoo-byungjae-awkward-reaction",
+      "decision": "none",
+      "note": "출처로 적힌 쇼츠(CbE0osXo5-U)가 삭제되어 oEmbed 404다. 원 방송 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "iu-bodyguard-park-min",
+      "decision": "none",
+      "note": "출처로 적힌 쇼츠(6silltTb7o8)가 삭제되어 oEmbed 404다. 공식 원본 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "pringles-cat-reach",
+      "decision": "none",
+      "note": "개인이 올린 고양이 영상이라 공식 업로드가 없다."
+    },
+    {
+      "meme_slug": "ai-dol-i-wash-challenge-2026",
+      "decision": "none",
+      "note": "LG전자 공식 채널에는 티저(PuEIHRlL4Cg)와 MV 비하인드(kZzmAwzrRro)만 있고 본편 MV·안무 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "띵곡",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "최애",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "천슬라",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "영포티",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "만우절-인터넷-거짓말-밈",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "젬민이",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "우와-섹시푸드",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=KX94-ZMvDA0",
+          "platform": "youtube",
+          "external_id": "KX94-ZMvDA0",
+          "title": "지나치기 힘든 군침 싸악 냄새 3대장ㅣ워크돌ㅣ앤티앤스ㅣ엔믹스 해원, 배이",
+          "channel_name": "워크맨-Workman",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "예능 '워크돌'을 만든 워크맨 공식 채널의 엔믹스 해원 출연 회차. 자막에 \"와우 섹시 푸드\" 대사가 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "화가-머리-끝까지-나네(화:120)",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "제가-닥터스트레인지가-아니라서",
+      "decision": "none",
+      "note": "엑소 카이의 SNS 답변이 유래라 유튜브 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "이모카세",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "텍스트힙",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "골린이",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "파이어족",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "빵터지다",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "라도수",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오바다",
+      "decision": "none",
+      "note": "MBC 시트콤 '뉴 논스톱' 대사지만 유튜브 클립에서 해당 대사를 자막으로 확인하지 못했다."
+    },
+    {
+      "meme_slug": "안냐세여",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "덕질",
+      "decision": "none",
+      "note": "유행어·신조어·커뮤니티 표현이라 유래 영상이 없다."
+    }
+  ]
+}

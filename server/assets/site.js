@@ -1978,6 +1978,104 @@ document.addEventListener("keydown", (event) => {
         if (button)
             openPreview(button);
     });
+    const HOVER_DELAY = 450;
+    const YOUTUBE = "https://www.youtube-nocookie.com";
+    const hoverPlayback = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let hoveredCard = null;
+    let hoverTimer = 0;
+    let hoverPlayer = null;
+    const stopHover = () => {
+        clearTimeout(hoverTimer);
+        hoveredCard = null;
+        hoverPlayer?.stop();
+        hoverPlayer = null;
+    };
+    const startPlayer = (art, id, isShort) => {
+        const [width, height] = isShort ? [720, 1280] : [1280, 720];
+        const root = document.createElement("div");
+        root.className = "meme-card-player";
+        root.setAttribute("aria-hidden", "true");
+        const frame = document.createElement("iframe");
+        frame.title = "음소거 영상 미리보기";
+        frame.tabIndex = -1;
+        frame.width = width;
+        frame.height = height;
+        frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
+        frame.allow = "autoplay; encrypted-media";
+        frame.src = `${YOUTUBE}/embed/${id}?autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+        root.append(frame);
+        const fit = new ResizeObserver(() => {
+            if (root.clientWidth && root.clientHeight)
+                root.style.setProperty("--player-scale", String(Math.min(root.clientWidth / width, root.clientHeight / height)));
+        });
+        const player = {
+            frame,
+            stop() {
+                fit.disconnect();
+                root.remove();
+            },
+        };
+        frame.addEventListener("load", () => {
+            root.dataset.ready = "";
+            frame.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}', YOUTUBE);
+        }, { once: true });
+        art.append(root);
+        fit.observe(root);
+        return player;
+    };
+    window.addEventListener("message", (event) => {
+        if (event.origin !== YOUTUBE || !hoverPlayer || event.source !== hoverPlayer.frame.contentWindow || typeof event.data !== "string")
+            return;
+        let message;
+        try {
+            message = JSON.parse(event.data);
+        }
+        catch {
+            return;
+        }
+        if (message?.event === "onError")
+            stopHover();
+        const quality = message?.info?.playbackQuality;
+        if (message?.event === "infoDelivery" && typeof quality === "string")
+            hoverPlayer.frame.parentElement.dataset.quality = quality;
+    });
+    const cardOf = (event) => (event.target instanceof Element ? event.target.closest("[data-meme-card]") : null);
+    document.addEventListener("pointerover", (event) => {
+        if (event.pointerType !== "mouse" || !hoverPlayback.matches)
+            return;
+        const card = cardOf(event);
+        if (!card || card === hoveredCard || (event.relatedTarget instanceof Node && card.contains(event.relatedTarget)))
+            return;
+        stopHover();
+        hoveredCard = card;
+        hoverTimer = setTimeout(() => {
+            if (document.hidden || !card.isConnected || !card.matches(":hover"))
+                return;
+            const art = card.querySelector(".meme-card-art");
+            const still = art?.querySelector("img[data-meme-card-art='video'][data-youtube-id]");
+            const id = still?.dataset.youtubeId ?? "";
+            if (!/^[A-Za-z0-9_-]{11}$/.test(id))
+                return;
+            const rect = art.getBoundingClientRect();
+            if (Math.min(innerHeight, rect.bottom) - Math.max(0, rect.top) <= rect.height / 2)
+                return;
+            hoverPlayer = startPlayer(art, id, still.hasAttribute("data-youtube-short"));
+        }, HOVER_DELAY);
+    });
+    document.addEventListener("pointerout", (event) => {
+        if (hoveredCard && cardOf(event) === hoveredCard
+            && !(event.relatedTarget instanceof Node && hoveredCard.contains(event.relatedTarget)))
+            stopHover();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape")
+            stopHover();
+    });
+    document.addEventListener("meme-card:stop-preview", stopHover);
+    document.addEventListener("visibilitychange", stopHover);
+    addEventListener("blur", stopHover);
+    addEventListener("pagehide", stopHover);
+    hoverPlayback.addEventListener("change", stopHover);
 }
 {
     const view = document.querySelector("[data-timeline]");

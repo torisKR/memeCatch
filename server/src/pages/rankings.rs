@@ -16,6 +16,7 @@ use serde::Deserialize;
 
 use super::document::{self, Head, ShareImage};
 use super::i18n::Locale;
+use super::kit::{self, Icon};
 use super::labels::{Lifecycle, SafetyLevel};
 use super::{DYNAMIC_PAGE_CACHE, html_in, json_ld, path_and_query};
 use crate::AppState;
@@ -262,6 +263,7 @@ fn live(
             p class="page-lede" { "밈캐치 내부 조회·반응 신호를 기준으로 모았어요." }
             @if !community_enabled {
                 div role="status" class="mt-4 flex items-center gap-2 rounded-xl border border-border bg-surface-2 px-4 py-3" {
+                    (kit::icon(Icon::Info, "size-5 text-accent-text"))
                     span class="rounded-full bg-accent-soft px-2 py-0.5 text-sm font-semibold text-accent" { "베타" }
                     p class="text-base text-muted" { "밈캐치 안에서 모은 조회·저장 신호예요. 표본이 적어 순위는 참고용이에요." }
                 }
@@ -286,9 +288,9 @@ fn live(
                     input type="radio" name="rank-tab" id="rank-tab-week" class="peer/week sr-only";
                     input type="radio" name="rank-tab" id="rank-tab-again" class="peer/again sr-only";
                     div class="flex gap-2" {
-                        label for="rank-tab-today" class={(TAB_CLASS) " peer-checked/today:border-flame-500/70 peer-checked/today:bg-flame-500/10 peer-checked/today:font-semibold peer-checked/today:text-accent peer-checked/today:shadow-[inset_0_-2px_0_0_var(--flame-500),0_0_16px_-4px_var(--flame-500)]"} { "오늘의 급상승" }
-                        label for="rank-tab-week" class={(TAB_CLASS) " peer-checked/week:border-flame-500/70 peer-checked/week:bg-flame-500/10 peer-checked/week:font-semibold peer-checked/week:text-accent peer-checked/week:shadow-[inset_0_-2px_0_0_var(--flame-500),0_0_16px_-4px_var(--flame-500)]"} { "이번 주 많이 본" }
-                        label for="rank-tab-again" class={(TAB_CLASS) " peer-checked/again:border-flame-500/70 peer-checked/again:bg-flame-500/10 peer-checked/again:font-semibold peer-checked/again:text-accent peer-checked/again:shadow-[inset_0_-2px_0_0_var(--flame-500),0_0_16px_-4px_var(--flame-500)]"} { "다시 뜨는" }
+                        label for="rank-tab-today" class={(TAB_CLASS) " peer-checked/today:border-flame-500/70 peer-checked/today:bg-flame-500/10 peer-checked/today:font-semibold peer-checked/today:text-accent peer-checked/today:shadow-[inset_0_-2px_0_0_var(--flame-500),0_0_16px_-4px_var(--flame-500)]"} { (kit::lead(Icon::Flame, "오늘의 급상승")) }
+                        label for="rank-tab-week" class={(TAB_CLASS) " peer-checked/week:border-flame-500/70 peer-checked/week:bg-flame-500/10 peer-checked/week:font-semibold peer-checked/week:text-accent peer-checked/week:shadow-[inset_0_-2px_0_0_var(--flame-500),0_0_16px_-4px_var(--flame-500)]"} { (kit::lead(Icon::Eye, "이번 주 많이 본")) }
+                        label for="rank-tab-again" class={(TAB_CLASS) " peer-checked/again:border-flame-500/70 peer-checked/again:bg-flame-500/10 peer-checked/again:font-semibold peer-checked/again:text-accent peer-checked/again:shadow-[inset_0_-2px_0_0_var(--flame-500),0_0_16px_-4px_var(--flame-500)]"} { (kit::lead(Icon::RotateCcw, "다시 뜨는")) }
                     }
                     (tab("오늘의 급상승", "mt-4 hidden peer-checked/today:block", "today", today, "오늘 급상승한 밈이 아직 없어요."))
                     (tab("이번 주 많이 본", "mt-4 hidden peer-checked/week:block", "weekly", &[], "이번 주 조회 집계가 아직 없어요. 내일 다시 확인해 보세요."))
@@ -324,12 +326,24 @@ fn method_note(method: &str) -> Markup {
         .find(|(key, ..)| *key == method)
         .expect("a ranking method");
     html! {
-        div class="mb-4 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm text-muted" {
-            p { span class="font-semibold text-foreground" { "집계 기간 " (period) } }
-            p class="mt-1" { (formula) }
-            p class="mt-2 flex items-start gap-1.5 font-medium text-foreground" {
-                span aria-hidden="true" { "▲" }
-                span { "표본 적음 — 기간 내 조회가 적어 순위 차이가 크지 않아요. 정확한 등수보다 어떤 밈이 올라왔는지를 봐 주세요." }
+        // The period and the caution as chips; how it is counted opens on demand.
+        div class="mb-4 text-sm text-muted" {
+            dl class="flex flex-wrap items-center gap-2" {
+                (kit::fact(Icon::Calendar, "집계 기간", period))
+                div class="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-safety-yellow-bg px-2.5 py-1 text-[13px] font-semibold leading-none text-safety-yellow" {
+                    dt class="sr-only" { "표본" }
+                    (kit::icon(Icon::TriangleAlert, "size-3.5"))
+                    dd { "표본 적음" }
+                }
+            }
+            details class="group mt-2" {
+                summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-semibold text-foreground [&::-webkit-details-marker]:hidden" {
+                    (kit::icon(Icon::Info, "size-4 text-accent-text"))
+                    "집계 방식"
+                    (kit::icon(Icon::ChevronRight, "size-4 text-muted transition-transform group-open:rotate-90"))
+                }
+                p class="mt-1" { (formula) }
+                p class="mt-1" { "기간 내 조회가 적어 순위 차이가 크지 않아요. 정확한 등수보다 어떤 밈이 올라왔는지를 봐 주세요." }
             }
         }
     }

@@ -1,0 +1,747 @@
+{
+  "slice": 4,
+  "checked_at": "2026-11-30T16:53:46.015Z",
+  "results": [
+    {
+      "meme_slug": "알고리즘에-나타나기로-마음먹음",
+      "decision": "none",
+      "note": "입력의 출처 유튜브(uxCFrIOyxdc)는 oEmbed가 열리지 않는 비공개·삭제 상태다."
+    },
+    {
+      "meme_slug": "마인크래프트-필터-챌린지",
+      "decision": "none",
+      "note": "SNS 포맷·유행 현상이라 유래 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "젓가락-워킹",
+      "decision": "none",
+      "note": "입력의 출처 유튜브(acAfLZBIasc)는 oEmbed가 열리지 않는 비공개·삭제 상태다."
+    },
+    {
+      "meme_slug": "하루-만보-걷기-챌린지",
+      "decision": "none",
+      "note": "SNS 포맷·유행 현상이라 유래 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "세-입만-먹기-챌린지",
+      "decision": "none",
+      "note": "SNS 포맷·유행 현상이라 유래 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "스쿼트-100개-챌린지",
+      "decision": "none",
+      "note": "SNS 포맷·유행 현상이라 유래 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "카피추",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=7BVvC8lIMzI",
+          "platform": "youtube",
+          "external_id": "7BVvC8lIMzI",
+          "title": "(꿀잼) 창조의 밤 \"표절제로\" (with 카피추) 1부",
+          "channel_name": "유병재",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "유병재 본인 채널의 2019-10-28 업로드 '표절제로 (with 카피추)' 1부(11:24). 출처 기사(스타뉴스)가 2019년 가을 유병재 채널 출연으로 밈이 시작됐다고 밝히며, 영상 전체(약 0:00~11:24)가 카피추 출연분이다. 설명·자막이 없어 구간별 시각은 확인하지 못했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "매그내릭",
+      "decision": "none",
+      "note": "말왕TV의 14분대 영상(https://www.youtube.com/watch?v=IAMS8e4zZuk)은 후속 심사·콘텐츠이지 원곡 영상이 아니고, 곡만 담은 영상은 개인 재업로드뿐이다."
+    },
+    {
+      "meme_slug": "엽기하우스",
+      "decision": "none",
+      "note": "SNS 포맷·유행 현상이라 유래 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "용암치킨송",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Z6sRG5DlQKE",
+          "platform": "youtube",
+          "external_id": "Z6sRG5DlQKE",
+          "title": "[마인크래프트 무비] 스티브의 라바 치킨 송",
+          "channel_name": "Warner Bros. Korea",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "Warner Bros. Korea 공식 채널의 <마인크래프트 무비>(2025-04) 스티브 '라바 치킨 송' 클립. 제목·설명이 곡을 직접 가리킨다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "시카노코노코노코코시탄탄",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=ZZvIVRQ4E7I",
+          "platform": "youtube",
+          "external_id": "ZZvIVRQ4E7I",
+          "title": "TVアニメ「しかのこのこのここしたんたん」ノンクレジットオープニング映像『シカ色デイズ』",
+          "channel_name": "TWIN ENGINE",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "TWIN ENGINE 공식 채널의 2024-07-03 업로드, 애니 '사슴 아이 어슬렁어슬렁 호시탐탐' 논크레딧 오프닝(1:30). 밈이 된 오프닝 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "체포하겠어-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=V2V9-9VhYJo",
+          "platform": "youtube",
+          "external_id": "V2V9-9VhYJo",
+          "title": "ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)’ Official MV",
+          "channel_name": "HYBE LABELS",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "HYBE LABELS 공식 채널의 2026-10-26 업로드 ILLIT '체포하겠어' 공식 MV. 챌린지가 호루라기 사운드를 쓰는 바로 그 곡이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "퇴사할게여-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=7mDDM0eBWR0",
+          "platform": "youtube",
+          "external_id": "7mDDM0eBWR0",
+          "title": "소연 (SOYEON) '퇴사할게여 (Narr. 기안84)' Official Music Video",
+          "channel_name": "i-dle (아이들)",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "i-dle 공식 채널의 2026-09-07 업로드 소연 '퇴사할게여(Narr. 기안84)' 공식 MV. 설명에 가사가 실려 있고 챌린지가 이 곡을 쓴다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "차노을-해피",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=LFINgZRdfEw",
+          "platform": "youtube",
+          "external_id": "LFINgZRdfEw",
+          "title": "HAPPY(prod.hedyy) _  차노을 | 랩 뮤직비디오",
+          "channel_name": "노을이의 작업실",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "차노을 본인 채널 '노을이의 작업실'의 2024-04-10 업로드 'HAPPY' 랩 뮤직비디오(1:10). 출처 기사가 2024년 4월 영상으로 퍼졌다고 밝힌다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "리를빗-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=VNKU4hSz3SU",
+          "platform": "youtube",
+          "external_id": "VNKU4hSz3SU",
+          "title": "MattyBRaps - Little Bit (feat. Haschak Sisters)",
+          "channel_name": "MattyBRaps",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "MattyBRaps 공식 채널의 'Little Bit (feat. Haschak Sisters)' 공식 뮤직비디오. 챌린지 음원의 원곡이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "무지출-챌린지",
+      "decision": "none",
+      "note": "SNS 포맷·유행 현상이라 유래 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "부가티-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=djE-BLrdDDc",
+          "platform": "youtube",
+          "external_id": "djE-BLrdDDc",
+          "title": "Ace Hood - Bugatti (Official Music Video) ft. Future, Rick Ross",
+          "channel_name": "AceHoodVEVO",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "AceHoodVEVO 공식 채널의 'Bugatti' 공식 뮤직비디오. 설명 타임스탬프 01:57이 'I WOKE UP IN A NEW BUGATTI!' 가사 구간을 가리킨다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "스모크-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=aC9ycFZWhfk",
+          "platform": "youtube",
+          "external_id": "aC9ycFZWhfk",
+          "title": "[EN/JP] [스우파2/3회] 리더 계급 댄스 비디오 (Choreo by 베베 바다) | Smoke @계급 미션 #스트릿우먼파이터2 | Mnet 230905 방송",
+          "channel_name": "The CHOOM (더 춤)",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "Mnet 〈스트릿 우먼 파이터2〉 공식 채널(The CHOOM)의 2023-09-05 업로드 리더 계급 댄스 비디오(Choreo by 베베 바다, 'Smoke'). 챌린지가 나온 2023년 9월 방송분이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "미혼-앤-비혼",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=D968qfUZMUE",
+          "platform": "youtube",
+          "external_id": "D968qfUZMUE",
+          "title": "A2O LITE 'NEON' Official Video",
+          "channel_name": "A2O WORLD",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "A2O WORLD 공식 채널의 2026-10-12 업로드 A2O LITE 'NEON' 공식 영상. 'Neon and beyond' 가사가 나오는 곡이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "슈퍼스타K-시즌1",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Jfw7WeQUcoM",
+          "platform": "youtube",
+          "external_id": "Jfw7WeQUcoM",
+          "title": "[Superstar K1] Seo In Guk ‘Calling You’ (Legendary Stage)",
+          "channel_name": "Mnet K-POP",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "Mnet K-POP 공식 채널 업로드. 설명이 〈슈퍼스타K1 12회〉(2009 방송)의 서인국 무대임을 밝힌다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "l을-가져가",
+      "decision": "none",
+      "note": "공식 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "namu-2024-336c166bf57196",
+      "decision": "none",
+      "note": "SBS 옛날 예능 채널 2005년 인기가요 무대(https://www.youtube.com/watch?v=on4BGsveHjY)가 있으나 챌린지의 포인트 안무가 나오는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "namu-2024-b8749363ea8524",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=mLW35YMzELE",
+          "platform": "youtube",
+          "external_id": "mLW35YMzELE",
+          "title": "Creepy Nuts｢Bling-Bang-Bang-Born｣ × TV Anime｢マッシュル-MASHLE-｣ Collaboration Music Video #BBBBダンス",
+          "channel_name": "Creepy Nuts",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "Creepy Nuts 공식 채널의 2024-03-03 업로드 'Bling-Bang-Bang-Born' × 마슈르 콜라보 MV. 제목에 #BBBBダンス가 붙은 댄스 밈의 원본 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "namu-2025-43aaeb2fa5fae5",
+      "decision": "none",
+      "note": "공식 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "지코 아무노래 챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=UdyjeUwPz_E",
+          "platform": "youtube",
+          "external_id": "UdyjeUwPz_E",
+          "title": "지코 (ZICO) - 아무노래 Official Music Video",
+          "channel_name": "KOZ Entertainment",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "KOZ Entertainment 공식 채널의 2020-01-13 업로드 지코 '아무노래' 공식 MV. 챌린지의 원곡 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "부산 갈매기",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=-CLzJsuoka0",
+          "platform": "youtube",
+          "external_id": "-CLzJsuoka0",
+          "title": "돌아온 부산갈매기 떼창",
+          "channel_name": "Giants TV",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "롯데 자이언츠 공식 채널 Giants TV의 2023-04-08 업로드 '돌아온 부산갈매기 떼창'(2:49). 제목·태그가 사직 관중 떼창을 직접 가리킨다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "오징어게임 딱지치기 유행",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=x-RgLLkWuuI",
+          "platform": "youtube",
+          "external_id": "x-RgLLkWuuI",
+          "title": "이정재가 풀어주는 딱지치기 비하인드 스토리 | 오징어 게임 | 넷플릭스",
+          "channel_name": "Netflix Korea 넷플릭스 코리아",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "Netflix Korea 공식 채널의 2024-10-09 업로드 '이정재가 풀어주는 딱지치기 비하인드'. 설명이 시즌1 딱지 씬을 다룬다고 밝히나 원 장면 포함 여부는 시청으로 확인하지 못했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "레드벨벳 빨간맛 챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=WyiIGEHQP8o",
+          "platform": "youtube",
+          "external_id": "WyiIGEHQP8o",
+          "title": "Red Velvet 레드벨벳 '빨간 맛 (Red Flavor)' MV",
+          "channel_name": "SMTOWN",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "SMTOWN 공식 채널의 2017-07-09 업로드 '빨간 맛' 공식 MV. 챌린지가 나온 2017년 곡의 원본 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "아무노래 챌린지 (지코)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=UuV2BmJ1p_I",
+          "platform": "youtube",
+          "external_id": "UuV2BmJ1p_I",
+          "title": "[MV] ZICO(지코) _ Any song(아무노래)",
+          "channel_name": "1theK (원더케이)",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1theK 공식 채널의 2020-01-13 업로드 지코 '아무노래' MV. 챌린지의 원곡 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "이상형 월드컵",
+      "decision": "none",
+      "note": "SNS 포맷·유행 현상이라 유래 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "에스파 슈퍼노바 챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=phuiiNCxRMg",
+          "platform": "youtube",
+          "external_id": "phuiiNCxRMg",
+          "title": "aespa 에스파 'Supernova' MV",
+          "channel_name": "SMTOWN",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "SMTOWN 공식 채널의 2024-05-13 업로드 aespa 'Supernova' 공식 MV."
+        }
+      ]
+    },
+    {
+      "meme_slug": "달고나 뽑기 챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=oF3QkEr9YRo",
+          "platform": "youtube",
+          "external_id": "oF3QkEr9YRo",
+          "title": "[Preview 예고] 오겜 챌린지에 참여하겠습니까? feat. 달고나 | 오징어 게임 | 넷플릭스",
+          "channel_name": "Netflix Korea 넷플릭스 코리아",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "Netflix Korea 공식 채널의 2021-10-08 업로드 '오겜 챌린지 feat. 달고나'(0:42). 설명이 달고나 뽑기 챌린지를 직접 다룬다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "여수 밤바다 신드롬",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=K2MFPTekyMM",
+          "platform": "youtube",
+          "external_id": "K2MFPTekyMM",
+          "title": "3.여수밤바다 - Yeosu Night Sea",
+          "channel_name": "장범준",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "버스커버스커 장범준 본인 채널의 '여수밤바다' 영상(4:41). 설명에 가사가 그대로 실려 있다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "부라보콘 CM송",
+      "decision": "none",
+      "note": "해태·롯데 공식 채널의 당시 광고 업로드를 찾지 못했고 개인 재업로드만 있다."
+    },
+    {
+      "meme_slug": "삼립호빵 CM송",
+      "decision": "none",
+      "note": "상미당스튜디오 1997년 CF(https://www.youtube.com/watch?v=BIsH8kZ_bKE)는 maxresdefault가 404인 SD이고 1990년 광고와 시기도 다르다."
+    },
+    {
+      "meme_slug": "자일리톨 CM송",
+      "decision": "none",
+      "note": "롯데웰푸드 공식 채널에는 최근 광고(https://www.youtube.com/watch?v=buMuKC5xL7w)뿐이어서 2000년 광고 시기와 맞지 않는다."
+    },
+    {
+      "meme_slug": "게보린 CM송",
+      "decision": "none",
+      "note": "삼진제약 공식 광고(https://www.youtube.com/watch?v=_x3fETBqq4k)는 2017년작이라 1993년 광고와 시기가 다르다."
+    },
+    {
+      "meme_slug": "새우깡 CM송",
+      "decision": "none",
+      "note": "농심 공식 광고(https://www.youtube.com/watch?v=1mjJhpzz1eQ)는 2023년작이라 1988년 광고와 시기가 다르다."
+    },
+    {
+      "meme_slug": "블랙핑크 Kill This Love 챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=MOwaUlXZxkI",
+          "platform": "youtube",
+          "external_id": "MOwaUlXZxkI",
+          "title": "BLACKPINK - 'Kill This Love' DANCE PRACTICE VIDEO (MOVING VER.)",
+          "channel_name": "BLACKPINK",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "BLACKPINK 공식 채널의 2019-04-09 업로드 'Kill This Love' 댄스 프랙티스(3:17). 포인트 안무 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "Renegade 챌린지",
+      "decision": "none",
+      "note": "원 안무 영상은 틱톡이며 유튜브 공식 원본이 없다."
+    },
+    {
+      "meme_slug": "에스파 Supernova 챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=RZqUGKR__VE",
+          "platform": "youtube",
+          "external_id": "RZqUGKR__VE",
+          "title": "[K-Choreo 8K] 에스파 직캠 'Supernova' (aespa Choreography) @MusicBank 240517",
+          "channel_name": "KBS Kpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS Kpop 공식 채널의 2024-05-17 업로드 [K-Choreo 8K] 'Supernova' 안무 직캠(뮤직뱅크). 안무 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "바다",
+      "decision": "none",
+      "note": "NRG 공식 채널에서 '바다' 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "찐이야",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=QMjkrcmo21Y",
+          "platform": "youtube",
+          "external_id": "QMjkrcmo21Y",
+          "title": "✦탁마에의 탄생✧ 엄지 척乃 영탁 ‘찐이야’♬ [내일은 미스터트롯] 11회 20200312",
+          "channel_name": "TVCHOSUN - TV조선",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "TV조선 공식 채널의 2020-03-12 업로드 〈내일은 미스터트롯〉 11회 영탁 '찐이야' 무대. 곡이 나온 2020년 방송분이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "비빔박자",
+      "decision": "none",
+      "note": "넷플릭스 코리아 공식 채널에서 비빔대왕 퍼포먼스 장면을 찾지 못했고 나머지는 개인 편집본이다."
+    },
+    {
+      "meme_slug": "안동역에서",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=w5j1-8Dmew0",
+          "platform": "youtube",
+          "external_id": "w5j1-8Dmew0",
+          "title": "진성 - 안동역에서 (가요베스트 606회 고흥1부) 우영우 정명석 변호사가 부른 노래 '진성 안동역에서' 원곡 Jin Sung",
+          "channel_name": "여수MBC Music+(Kpop&Trot)",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "여수MBC Music+ 채널의 〈가요베스트〉 진성 '안동역에서' 무대(3:35). 설명이 곡명을 밝히며 우영우 삽입곡으로도 소개한다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "브레이브걸스 롤린 역주행",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=-Axm4IYHVYk",
+          "platform": "youtube",
+          "external_id": "-Axm4IYHVYk",
+          "title": "[MV] 브레이브걸스 (Brave Girls) - 롤린 (Rollin') Dance ver.",
+          "channel_name": "Brave Entertainment",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "Brave Entertainment 공식 채널의 '롤린' Dance ver. MV(3:18). 역주행한 곡의 공식 영상이며 군부대 응원 영상 자체는 아니다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "짜파게티 요리사",
+      "decision": "none",
+      "note": "농심기획 공식 업로드(https://www.youtube.com/watch?v=_BjVWZjwvbk, 1992)가 있으나 설명이 없어 '일요일은 내가 짜파게티 요리사' 가사가 나오는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "샤이보이 병맛댄스",
+      "decision": "none",
+      "note": "UV의 '샤이보이' 공식 영상을 찾지 못했고 검색에 나오는 것은 시크릿의 같은 제목 곡뿐이다."
+    },
+    {
+      "meme_slug": "이애란 백세인생",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=c9zO9JJwv2o",
+          "platform": "youtube",
+          "external_id": "c9zO9JJwv2o",
+          "title": "이애란 - 백세 인생  [가요무대/Music Stage] | KBS 230102 방송",
+          "channel_name": "KBS 레전드 케이팝",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 레전드 케이팝(KBS 공식)의 2023-01-02 업로드 〈가요무대〉 이애란 '백세 인생' 무대(3:39)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "박상철 무조건 춤",
+      "decision": "none",
+      "note": "KBS 레전드 케이팝 2023년 무대(https://www.youtube.com/watch?v=hhmYe6EEc5M)는 2005년 시기와 다르고 시그니처 춤이 나오는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "장윤정 어머나 춤",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Y_xo9eqGXBk",
+          "platform": "youtube",
+          "external_id": "Y_xo9eqGXBk",
+          "title": "Jang Yoon-jeong - Oh my, 장윤정 - 어머나, Music Camp 20050115",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBCkpop 공식 채널의 2005-01-15 〈음악캠프〉 장윤정 '어머나' 무대(설명에 방송일 명시). 밈이 가리키는 2004~05년 무대이며, 춤사위가 영상에 나오는지는 시청으로 확인하지 못했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "이박사 뽕짝 메들리",
+      "decision": "none",
+      "note": "이박사 공식 채널의 1시간 믹스(https://www.youtube.com/watch?v=qbUKoI9NjE0)는 설명에 구간 목록이 없어 메들리 장면 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "제시카 징글(독도는 우리땅)",
+      "decision": "none",
+      "note": "영화 공식 채널의 해당 장면 클립을 찾지 못했고 나머지는 개인 업로드다."
+    },
+    {
+      "meme_slug": "밤양갱 밈 (비비)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=smdmEhkIRVc",
+          "platform": "youtube",
+          "external_id": "smdmEhkIRVc",
+          "title": "비비 (BIBI) - 밤양갱(Bam Yang Gang) Official M/V",
+          "channel_name": "BIBI",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "BIBI 공식 채널의 2024-02-13 업로드 '밤양갱' 공식 MV."
+        }
+      ]
+    },
+    {
+      "meme_slug": "명찰 뜯기",
+      "decision": "none",
+      "note": "SBS 공식 채널의 이름표 떼기 영상은 모음 편집본이나 긴 회차뿐이라 대표 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "폴킴 축가 국룰",
+      "decision": "none",
+      "note": "공식 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "펌프-잇-업-프리스타일",
+      "decision": "none",
+      "note": "AndamiroPR 공식 영상(https://www.youtube.com/watch?v=vOSUhetcYA0)은 maxresdefault가 404인 SD다."
+    },
+    {
+      "meme_slug": "오-마이-러브",
+      "decision": "none",
+      "note": "컨츄리꼬꼬 '오 마이 러브'의 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "손이 가요 손이 가 (새우깡 CM송)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=1mjJhpzz1eQ",
+          "platform": "youtube",
+          "external_id": "1mjJhpzz1eQ",
+          "title": "누구든지 즐겨요~ 농심 새우깡🦐 | 농심",
+          "channel_name": "농심 nongshim",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "농심 공식 채널의 2023-04-28 새우깡 광고(0:32). 설명이 '손이 가요~ 손이 가~ 새우깡에 손이 가요' 가사를 싣는다. 과거 광고 원본이 아니라 같은 CM송을 쓴 최근 공식 광고다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "말하지 않아도 알아요(초코파이 情)",
+      "decision": "none",
+      "note": "오리온 공식 채널의 1989년 情 광고를 찾지 못했다. 오리온 업로드(https://www.youtube.com/watch?v=cCslvOewDHE)는 후대 광고다."
+    },
+    {
+      "meme_slug": "사망토스",
+      "decision": "none",
+      "note": "공식 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "하이마트로 가요",
+      "decision": "none",
+      "note": "롯데 공식 채널 영상(https://www.youtube.com/watch?v=evp0_lnuQt4)은 설명에 CM송이 없어 '하이마트로 가요'가 나오는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "돌아와요 부산항에",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=4uDf1A3TN9s",
+          "platform": "youtube",
+          "external_id": "4uDf1A3TN9s",
+          "title": "조용필 - 돌아와요 부산항에 [광복80주년 KBS대기획 - 조용필, 이 순간을 영원히] | KBS 251006 방송",
+          "channel_name": "KBS 레전드 케이팝",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 레전드 케이팝(KBS 공식)의 〈조용필, 이 순간을 영원히〉(251006 방송) 무대. 설명이 곡명을 밝힌다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "관광버스 막춤 문화",
+      "decision": "none",
+      "note": "공식 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "새우깡 손이 가요 손이 가",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=1mjJhpzz1eQ",
+          "platform": "youtube",
+          "external_id": "1mjJhpzz1eQ",
+          "title": "누구든지 즐겨요~ 농심 새우깡🦐 | 농심",
+          "channel_name": "농심 nongshim",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "농심 공식 채널의 2023-04-28 새우깡 광고(0:32). 설명이 CM송 가사를 그대로 싣는다. 40년 넘게 쓰인 같은 CM송의 최근 공식 광고다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "노래방 100점 축하 팡파레",
+      "decision": "none",
+      "note": "공식 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "부라보콘 12시에 만나요",
+      "decision": "none",
+      "note": "롯데제과 공식 채널의 당시 광고 업로드를 찾지 못했고 개인 재업로드만 있다."
+    },
+    {
+      "meme_slug": "12시에 만나요 부라보콘",
+      "decision": "none",
+      "note": "해태제과 공식 채널의 당시 광고 업로드를 찾지 못했고 개인 재업로드만 있다."
+    },
+    {
+      "meme_slug": "gananage-keosseo-quote",
+      "decision": "none",
+      "note": "입력의 출처 유튜브(_3MFoY5n5EE)는 로그인이 필요해 oEmbed로 확인할 수 없다."
+    },
+    {
+      "meme_slug": "3대-500",
+      "decision": "none",
+      "note": "유래 영상이 없는 말이다."
+    },
+    {
+      "meme_slug": "나빌레라",
+      "decision": "none",
+      "note": "웹툰이 원작이며 넷플릭스 드라마 예고편(https://www.youtube.com/watch?v=YtK3Vtw4rno)은 임베드할 수 없어 쓸 수 없다."
+    },
+    {
+      "meme_slug": "적악여앙",
+      "decision": "none",
+      "note": "KBS Drama Classic 회차 영상(https://www.youtube.com/watch?v=OqxuH6dpboI, 18분)이 있으나 대사 장면의 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "X맨을-찾아라---쪼아~",
+      "decision": "none",
+      "note": "SBS 옛날 예능 채널 회차 영상(https://www.youtube.com/watch?v=q4RGc2JA1tM)이 있으나 '쪼아' 추임새가 나오는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "나쁜-인간은-없다는-거,-나쁜-상황이-있는-거지",
+      "decision": "none",
+      "note": "영화 공식 채널의 해당 장면 클립을 찾지 못했고 나머지는 개인 업로드다."
+    },
+    {
+      "meme_slug": "GG",
+      "decision": "none",
+      "note": "유래 영상이 없는 말이다."
+    },
+    {
+      "meme_slug": "부대룡",
+      "decision": "none",
+      "note": "침착맨 채널의 40분 영상(https://www.youtube.com/watch?v=ScQSVmLslGY)이 있으나 부대룡 장면의 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "허니버터칩-열풍",
+      "decision": "none",
+      "note": "해태제과 공식 영상(https://www.youtube.com/watch?v=iLtC0bIzLTQ)은 2020년작이라 2014년 열풍 시기와 다르다."
+    },
+    {
+      "meme_slug": "개똥녀-사건",
+      "decision": "none",
+      "note": "사건·논란이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "타진요-사건",
+      "decision": "none",
+      "note": "사건·논란이라 밈 자체가 나오는 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "박철우-세리머니",
+      "decision": "none",
+      "note": "이미지 밈이라 유래 영상이 없다."
+    }
+  ]
+}

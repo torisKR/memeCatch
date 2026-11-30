@@ -309,11 +309,12 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         main class="bg-background text-foreground" data-ads=[site.ads_client()] {
             (json_ld::home_website(site, "", &seo.site_name, "ko", "/search"))
             (json_ld::home_glossary(site, "", &seo.glossary_name, &seo.glossary_description, "ko"))
-            // The battle sits beside the page from the widest screens.
+            // The battle sits beside the page from the widest screens, and
+            // stays there while the page scrolls: its column is never empty.
             div class=[(!data.boards.is_empty()).then_some("xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start")] {
                 (experience(site, "ko", deck, &data.boards))
                 @if !data.boards.is_empty() {
-                    aside class="px-4 pb-8 xl:pr-4 xl:pl-0" { (battle::battle(&data.boards, &data.battle_samples)) }
+                    aside class="px-4 pb-8 xl:sticky xl:top-16 xl:max-h-[calc(100dvh-4rem)] xl:overflow-y-auto xl:overscroll-contain xl:pr-4 xl:pl-0" { (battle::battle(&data.boards, &data.battle_samples)) }
                 }
             }
         }

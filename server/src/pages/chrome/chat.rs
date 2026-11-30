@@ -121,7 +121,7 @@ pub fn chat(frame: &Frame) -> Markup {
                     p role="alert" data-chat-error hidden class="mb-2 text-sm leading-relaxed text-accent-text" {}
                     label for="chat-input" class="sr-only" { (copy.question) }
                     textarea id="chat-input" aria-describedby="chat-input-hint" rows="2" maxlength="120" placeholder=(copy.placeholder) class="block w-full resize-none rounded-2xl border border-border bg-background px-3 py-2 text-sm leading-relaxed text-foreground placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-60" {}
-                    p id="chat-input-hint" class="meme-chatbot-keyboard-hint mt-1.5 text-[11px] text-muted" { (copy.input_hint) }
+                    p id="chat-input-hint" class="meme-chatbot-keyboard-hint mt-1.5 text-xs text-muted" { (copy.input_hint) }
                     div class="mt-2 flex items-center gap-3" {
                         button type="button" data-chat-clear class="min-h-11 min-w-11 text-xs text-muted underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-accent" { (copy.clear) }
                         span data-chat-count class="ml-auto text-xs text-muted" aria-hidden="true" { "0/120" }

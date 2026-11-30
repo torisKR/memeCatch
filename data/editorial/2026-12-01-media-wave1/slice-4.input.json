@@ -1,0 +1,1156 @@
+{
+ "slice": 4,
+ "memes": [
+  {
+   "slug": "알고리즘에-나타나기로-마음먹음",
+   "short_id": "dfhufdzf",
+   "title": "알고리즘에 나타나기로 마음먹음",
+   "aliases": [
+    "쉐이칸샹 챌린지",
+    "谁敢想 챌린지"
+   ],
+   "summary": "짝사랑 상대 SNS 알고리즘에 뜨겠다며 추는 중국풍 댄스 챌린지",
+   "origin": "중국 도우인에서 유행한 애니메이션 삽입곡 '쉐이칸샹' 댄스 챌린지가 한국식 사연 문구와 결합해 변형",
+   "category": "challenge",
+   "origin_year": 2025,
+   "sources": [
+    "https://www.youtube.com/watch?v=uxCFrIOyxdc"
+   ]
+  },
+  {
+   "slug": "마인크래프트-필터-챌린지",
+   "short_id": "9z7k3tyw",
+   "title": "마인크래프트 필터 챌린지",
+   "aliases": [
+    "마크 필터"
+   ],
+   "summary": "현실 공간에 마인크래프트 세계를 덧입히는 AR 필터 챌린지",
+   "origin": "2025년경 인스타그램 릴스 AR 필터 트렌드로 확산",
+   "category": "challenge",
+   "origin_year": 2025,
+   "sources": [
+    "https://www.instagram.com/p/DBivy7ATFKl/"
+   ]
+  },
+  {
+   "slug": "젓가락-워킹",
+   "short_id": "5mby5yuv",
+   "title": "젓가락 워킹",
+   "aliases": [
+    "젓가락 워킹 챌린지",
+    "연필 워킹"
+   ],
+   "summary": "젓가락 두 짝이 시크하게 워킹하듯 움직이는 스톱모션 챌린지",
+   "origin": "유튜브 쇼츠·틱톡에서 시작된 사물 의인화 스톱모션 챌린지",
+   "category": "challenge",
+   "origin_year": 2026,
+   "sources": [
+    "https://www.youtube.com/watch?v=acAfLZBIasc"
+   ]
+  },
+  {
+   "slug": "하루-만보-걷기-챌린지",
+   "short_id": "js44h6ct",
+   "title": "하루 만보 걷기 챌린지",
+   "aliases": [
+    "딱하나챌린지",
+    "만보 걷기 챌린지"
+   ],
+   "summary": "하루 만 보 걷기를 목표로 걸음 수를 인증하는 걷기 챌린지",
+   "origin": "만보기 캠페인은 이전부터 있었지만, 2020년대 SNS 걷기 열풍과 맞물려 '딱하나챌린지' 같은 릴스 시리즈로 재구성돼 유행했다.",
+   "category": "challenge",
+   "origin_year": 2025,
+   "sources": [
+    "https://www.instagram.com/p/DOU0ZjxEzs7/"
+   ]
+  },
+  {
+   "slug": "세-입만-먹기-챌린지",
+   "short_id": "k2ahr73u",
+   "title": "세 입만 먹기 챌린지",
+   "aliases": [
+    "세입 챌린지",
+    "세 입 다이어트"
+   ],
+   "summary": "한 끼를 딱 세 입만 먹고 마치는 초절식 다이어트 챌린지",
+   "origin": "2020년대 초중반 SNS의 '소식' 다이어트 열풍에서 파생된 포맷으로, 2025년 인스타그램 릴스에서 재유행했다.",
+   "category": "challenge",
+   "origin_year": 2025,
+   "sources": [
+    "https://www.instagram.com/reel/DMzGLxvzVDH/"
+   ]
+  },
+  {
+   "slug": "스쿼트-100개-챌린지",
+   "short_id": "k3x37syz",
+   "title": "스쿼트 100개 챌린지",
+   "aliases": [
+    "매일 스쿼트 100개",
+    "5분 스쿼트 챌린지"
+   ],
+   "summary": "하루 100개씩 스쿼트를 채우며 하체 변화를 기록하는 챌린지",
+   "origin": "홈트레이닝 숏폼 유행과 함께 2020년대 중반 틱톡·릴스에서 반복적으로 재생산되는 챌린지 포맷이다.",
+   "category": "challenge",
+   "origin_year": 2025,
+   "sources": [
+    "https://www.instagram.com/reel/DLZi8_lP2wS/"
+   ]
+  },
+  {
+   "slug": "카피추",
+   "short_id": "2uwmdvwb",
+   "title": "카피추",
+   "aliases": [
+    "추대엽 카피추",
+    "카피추 표절송"
+   ],
+   "summary": "표절인 듯 아닌 듯 유명한 노래를 교묘하게 비튼 자작곡을 부르는 개그맨 추대엽의 캐릭터",
+   "origin": "2019년 11월 개그맨 추대엽이 유병재 유튜브 채널에 '카피추'로 출연해 표절인 듯 아닌 듯한 노래를 부르며 시작됐다.",
+   "category": "song",
+   "origin_year": 2019,
+   "sources": [
+    "https://www.starnewskorea.com/star/2019/12/15/2019121509244445537",
+    "https://news.sbs.co.kr/news/endPage.do?news_id=N1005567391"
+   ]
+  },
+  {
+   "slug": "매그내릭",
+   "short_id": "hbz4wtyd",
+   "title": "매그내릭",
+   "aliases": [
+    "말왕 매그내릭",
+    "8비트 마그네틱",
+    "말왕 마그네틱",
+    "매그내릭 챌린지"
+   ],
+   "summary": "운동 유튜버 말왕이 아일릿 '마그네틱' 후렴을 제멋대로 바꿔 부른 버전이 2024년 대학 축제와 숏폼을 휩쓴 밈",
+   "origin": "2024년 상반기 말왕이 유튜브에서 아일릿 '마그네틱'을 8비트 버전으로 바꿔 부른 영상들에서 시작됐다.",
+   "category": "song",
+   "origin_year": 2024,
+   "sources": [
+    "https://sports.khan.co.kr/article/202407081011013",
+    "https://www.newsis.com/view/NISX20241205_0002985899",
+    "https://sports.khan.co.kr/article/202407241508003"
+   ]
+  },
+  {
+   "slug": "엽기하우스",
+   "short_id": "bf8n774g",
+   "title": "엽기하우스",
+   "aliases": [],
+   "summary": "2000년대 초 스틱맨 플래시 애니메이션의 집합소",
+   "origin": "2000년대 초 '엽기' 열풍이 유행하던 시기에 개설된 플래시 애니메이션 공유 사이트로, 졸라맨 계열의 막대인간 캐릭터를 소재로 한 아마추어 창작물들이 다수 올라오며 초·중·고교생 창작자들의 집합소가 됐다. 대표작으로 '겟타맨', '찔러' 시리즈 등이 있었던 것으로 알려져 있으며, 제작자 중 한 명인 '북서니'는 사이트 폐쇄 이후에도 '플래시365' 등 후속 커뮤니티에서 활동을 이어갔다. 사이트는 2005년경 문을 닫은 것으로 전해진다.",
+   "category": "challenge",
+   "origin_year": 2001,
+   "sources": [
+    "https://namu.wiki/w/엽기하우스"
+   ]
+  },
+  {
+   "slug": "용암치킨송",
+   "short_id": "up3myuuk",
+   "title": "용암치킨송",
+   "aliases": [
+    "라바 치킨",
+    "Lava Chicken"
+   ],
+   "summary": "'마인크래프트 무비' 속 스티브의 짧고 중독적인 노래",
+   "origin": "'마인크래프트 무비'(2025) 삽입곡",
+   "category": "song",
+   "origin_year": 2025,
+   "sources": [
+    "https://namu.wiki/w/용암치킨송",
+    "https://variety.com/2025/film/news/jack-black-minecraft-movie-steves-lava-chicken-hot-100-1236382177/",
+    "https://consequence.net/2025/04/jack-black-minecraft-billboard-hot-100/"
+   ]
+  },
+  {
+   "slug": "시카노코노코노코코시탄탄",
+   "short_id": "jen4beet",
+   "title": "시카노코노코노코코시탄탄",
+   "aliases": [
+    "호시탐탐 챌린지",
+    "시카노코",
+    "해놓고놓고 탓탓"
+   ],
+   "summary": "일본 애니 '사슴 아이 어슬렁어슬렁 호시탐탐' 오프닝의 잰말놀이 노래가 2024년 국내 숏폼에서 춤과 말장난 밈으로 번진 유행",
+   "origin": "2024년 일본 애니메이션 '사슴 아이 어슬렁어슬렁 호시탐탐' 오프닝 장면이 숏폼에서 퍼지며 국내에 유행했다.",
+   "category": "challenge",
+   "origin_year": 2024,
+   "sources": [
+    "https://www.pennmike.com/news/articleView.html?idxno=85789",
+    "https://www.esquirekorea.co.kr/article/1869279"
+   ]
+  },
+  {
+   "slug": "체포하겠어-챌린지",
+   "short_id": "xb493bq3",
+   "title": "체포하겠어 챌린지",
+   "aliases": [
+    "체포하겠어",
+    "아일릿 체포하겠어 챌린지",
+    "You're Under Arrest 챌린지"
+   ],
+   "summary": "아일릿 신곡 '체포하겠어'의 호루라기 사운드에 맞춰 호루라기를 부는 시늉을 하고 손가락 총을 쏘는 숏폼 댄스 챌린지",
+   "origin": "아일릿이 2026년 10월 5일 챌린지 티저를, 10월 18일 공식 챌린지 영상을 공개했고 곡은 10월 26일 발매됐다.",
+   "category": "challenge",
+   "origin_year": 2026,
+   "sources": [
+    "https://www.mk.co.kr/news/musics/12170044",
+    "https://www.topstarnews.net/news/articleView.html?idxno=16259969",
+    "https://www.starnewskorea.com/star/2026/11/04/2026110418333529525",
+    "https://sports.donga.com/ent/article/all/20261106/134971093/1",
+    "https://www.huffingtonpost.kr/article/261315"
+   ]
+  },
+  {
+   "slug": "퇴사할게여-챌린지",
+   "short_id": "pa2eas49",
+   "title": "퇴사할게여 챌린지",
+   "aliases": [
+    "퇴사할게여"
+   ],
+   "summary": "아이들 소연의 솔로곡 '퇴사할게여'에 맞춰 회사를 그만두는 상상을 연기와 춤으로 표현하는 직장인 공감 숏폼 챌린지",
+   "origin": "2026년 9월 7일 발매된 소연의 정규 1집 '끝내주는 인생' 타이틀곡 '퇴사할게여(Narr. 기안84)'에서 시작됐다.",
+   "category": "challenge",
+   "origin_year": 2026,
+   "sources": [
+    "https://www.news1.kr/videos/24893",
+    "https://www3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04857686645579136",
+    "https://tvdaily.co.kr/read.php3?aid=17889382191801595010"
+   ]
+  },
+  {
+   "slug": "차노을-해피",
+   "short_id": "wt6ahvwj",
+   "title": "차노을 해피",
+   "aliases": [
+    "나는 2학년 차노을",
+    "차노을 챌린지",
+    "아들 학교 숙제로 아빠가 뮤비를 만들 때"
+   ],
+   "summary": "초등학생 차노을이 부른 자기소개 랩 '해피'가 2024년 숏폼에서 개사 챌린지와 짤로 번진 밈",
+   "origin": "2024년 4월 올라온 차노을 군의 자기소개 랩 영상 '해피'가 인스타그램 릴스와 유튜브에서 크게 퍼지며 시작됐다.",
+   "category": "song",
+   "origin_year": 2024,
+   "sources": [
+    "https://isplus.com/article/view/isp202405150030",
+    "https://www.sedaily.com/article/13887547",
+    "https://www.newsis.com/view/NISX20241205_0002985899"
+   ]
+  },
+  {
+   "slug": "리를빗-챌린지",
+   "short_id": "dajsvwcq",
+   "title": "리를빗 챌린지",
+   "aliases": [
+    "리틀 빗 챌린지",
+    "Little Bit 챌린지",
+    "리를빗"
+   ],
+   "summary": "미국 가수 MattyBRaps의 'Little Bit' 후렴에 맞춰 남자 아이돌들이 잇달아 찍은 2024년 초 숏폼 챌린지",
+   "origin": "2023년 말~2024년 초 국내 남자 아이돌들이 'Little Bit' 음원으로 챌린지 영상을 잇달아 올리면서 퍼졌다.",
+   "category": "challenge",
+   "origin_year": 2023,
+   "sources": [
+    "https://www.topstarnews.net/news/articleView.html?idxno=15442570",
+    "https://www.cosmopolitan.co.kr/article/83496"
+   ]
+  },
+  {
+   "slug": "무지출-챌린지",
+   "short_id": "3cvtydfg",
+   "title": "무지출 챌린지",
+   "aliases": [
+    "무지출",
+    "무소비 챌린지"
+   ],
+   "summary": "고물가 속에서 하루 지출 0원을 목표로 버티고 그 기록을 SNS에 인증하는 MZ세대 절약 챌린지",
+   "origin": "2022년 고물가·고금리 상황에서 청년층이 SNS에 지출 0원 기록을 인증하며 퍼졌다.",
+   "category": "challenge",
+   "origin_year": 2022,
+   "sources": [
+    "https://news.sbs.co.kr/news/endPage.do?news_id=N1006836237",
+    "https://www.hankookilbo.com/news/article/A2022091913060004251"
+   ]
+  },
+  {
+   "slug": "부가티-챌린지",
+   "short_id": "4m3rkv3g",
+   "title": "부가티 챌린지",
+   "aliases": [
+    "I Woke Up In A Bugatti 챌린지",
+    "Bugatti 챌린지"
+   ],
+   "summary": "'I woke up in a new Bugatti' 가사에 맞춰 바닥에 앉은 상대의 다리를 잡아 화면 밖으로 끌어내는 커플 챌린지",
+   "origin": "2025년 7월 초 미국 틱톡에서 에이스 후드의 'Bugatti'를 배경음으로 한 커플 영상이 퍼지며 시작됐다.",
+   "category": "challenge",
+   "origin_year": 2025,
+   "sources": [
+    "https://nownews.seoul.co.kr/news/newsView.php?id=20250715601011",
+    "https://www.harpersbazaar.co.kr/article/1893477"
+   ]
+  },
+  {
+   "slug": "스모크-챌린지",
+   "short_id": "fk7ee43x",
+   "title": "스모크 챌린지",
+   "aliases": [
+    "Smoke 챌린지",
+    "스우파2 스모크 챌린지"
+   ],
+   "summary": "‘스트릿 우먼 파이터2’ 미션곡 ‘Smoke’에 맞춰 바다의 포인트 안무를 따라 추는 2023년 숏폼 댄스 챌린지",
+   "origin": "2023년 Mnet ‘스트릿 우먼 파이터2’ 리더 계급 미션에서 바다의 안무가 채택된 뒤 SNS 댄스 챌린지로 번졌다.",
+   "category": "challenge",
+   "origin_year": 2023,
+   "sources": [
+    "https://m.ddaily.co.kr/page/view/2023091711375213027",
+    "https://www.elle.co.kr/article/80688"
+   ]
+  },
+  {
+   "slug": "미혼-앤-비혼",
+   "short_id": "vxb6teju",
+   "title": "미혼 앤 비혼",
+   "aliases": [
+    "미혼앤비혼",
+    "위염 앤 비염",
+    "이혼 앤 비혼",
+    "Neon and beyond"
+   ],
+   "summary": "A2O LITE 데뷔곡 'NEON'의 'Neon and beyond'가 '미혼 앤 비혼'으로 들린다는 2026년 몬더그린 밈",
+   "origin": "2026년 10월 A2O LITE 'NEON' 발매 뒤 영어 가사를 한국어로 잘못 들은 반응이 SNS에서 번지며 생겼다.",
+   "category": "song",
+   "origin_year": 2026,
+   "sources": [
+    "https://www.kpinews.kr/newsView/1065580664161439",
+    "https://www.mt.co.kr/entertainment/2026/11/07/2026110708007233571"
+   ]
+  },
+  {
+   "slug": "슈퍼스타K-시즌1",
+   "short_id": "77m87r9b",
+   "title": "슈퍼스타K 시즌1",
+   "aliases": [
+    "슈스케1",
+    "서인국 조문근"
+   ],
+   "summary": "2009년 첫 방송된 국내 최초 대국민 오디션 신드롬",
+   "origin": "2009년 Mnet 슈퍼스타K 시즌1 방영",
+   "category": "challenge",
+   "origin_year": 2009,
+   "sources": [
+    "https://namu.wiki/w/%EC%8A%88%ED%8D%BC%EC%8A%A4%ED%83%80K"
+   ]
+  },
+  {
+   "slug": "l을-가져가",
+   "short_id": "nwrkxzua",
+   "title": "L을 가져가",
+   "aliases": [
+    "Take the L",
+    "L 챌린지",
+    "L을 가져가 춤"
+   ],
+   "summary": "'Take the L(패배를 인정해)'을 그대로 옮긴 말로, 엄지와 검지로 만든 L자를 이마에 대고 다리를 차는 춤과 함께 외치는 놀림 섞인 유행어",
+   "origin": "2018년 포트나이트 이모트 'Take the L'에서 유래했고, 국내에서는 2026년 8월께부터 유튜버 권루트의 로블록스 영상으로 퍼졌다.",
+   "category": "dance",
+   "origin_year": 2026,
+   "sources": [
+    "https://www.yna.co.kr/view/AKR20261104078900505",
+    "https://blog.hsad.co.kr/3798",
+    "https://www.ohmynews.com/NWS_Web/Event/FrogPress/Suwon/bbs_view.aspx?pBBS_CD=000001628128&pBOARD_CD=J0278"
+   ]
+  },
+  {
+   "slug": "namu-2024-336c166bf57196",
+   "short_id": "f5dj337a",
+   "title": "사랑스러워 챌린지",
+   "aliases": [
+    "사랑스러워",
+    "머리부터 발끝까지 챌린지"
+   ],
+   "summary": "김종국의 노래 '사랑스러워'에 맞춰 머리부터 발끝까지 포인트 안무를 추는 숏폼 챌린지",
+   "origin": "김종국 '사랑스러워'(2005) — 2024년 일본발 숏폼 챌린지",
+   "category": "dance",
+   "origin_year": 2024,
+   "sources": [
+    "https://namu.wiki/w/%EC%82%AC%EB%9E%91%EC%8A%A4%EB%9F%AC%EC%9B%8C",
+    "https://www.fnnews.com/news/202401211932451947",
+    "https://www.spotvnews.co.kr/news/articleView.html?idxno=665380",
+    "https://news.nate.com/view/20240226n02351"
+   ]
+  },
+  {
+   "slug": "namu-2024-b8749363ea8524",
+   "short_id": "6jwc9gw5",
+   "title": "Bling-Bang-Bang-Born",
+   "aliases": [
+    "BBBB 댄스",
+    "블링뱅뱅본",
+    "BBBB댄스"
+   ],
+   "summary": "Creepy Nuts의 곡에 맞춰 추는 BBBB 댄스 챌린지 밈",
+   "origin": "Creepy Nuts — Bling-Bang-Bang-Born (2024, 마쉬 2기 오프닝)",
+   "category": "dance",
+   "origin_year": 2024,
+   "sources": [
+    "https://namu.wiki/w/Bling-Bang-Bang-Born",
+    "https://www.billboard.com/music/music-news/creepy-nuts-bling-bang-bang-born-explainer-1235612646/",
+    "https://www.nme.com/features/bling-bang-bang-born-song-mashle-magic-muscles-anime-creepy-nuts-interview-3589300"
+   ]
+  },
+  {
+   "slug": "namu-2025-43aaeb2fa5fae5",
+   "short_id": "rmwnztdk",
+   "title": "Rat Dance",
+   "aliases": [
+    "랫 댄스",
+    "랫댄스"
+   ],
+   "summary": "춤추는 쥐 애니메이션 원본에서 시작된 숏폼 댄스 챌린지 밈",
+   "origin": "틱톡 @ratomilton의 3D 쥐 댄스 애니메이션 (2025년 1월, 'Chess Type Beat')",
+   "category": "dance",
+   "origin_year": 2025,
+   "sources": [
+    "https://namu.wiki/w/Rat%20Dance",
+    "https://dailydot.com/rat-dance-meme",
+    "https://knowyourmeme.com/memes/miltons-dancing-rat-trend"
+   ]
+  },
+  {
+   "slug": "지코 아무노래 챌린지",
+   "short_id": "2tzxa4mh",
+   "title": "지코 아무노래 챌린지",
+   "aliases": [
+    "아무노래챌린지"
+   ],
+   "summary": "짧은 안무 구간 챌린지로 전국을 휩쓴 댄스 신드롬",
+   "origin": "지코 '아무노래' (2020)",
+   "category": "challenge",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "부산 갈매기",
+   "short_id": "exqchnd7",
+   "title": "부산 갈매기",
+   "aliases": [],
+   "summary": "롯데 자이언츠 경기마다 전 관중이 떼창하는 상징 응원가",
+   "origin": "사직야구장 응원 문화",
+   "category": "song",
+   "origin_year": 1982,
+   "sources": []
+  },
+  {
+   "slug": "오징어게임 딱지치기 유행",
+   "short_id": "w8dnbgz6",
+   "title": "오징어게임 딱지치기 유행",
+   "aliases": [
+    "딱지 챌린지"
+   ],
+   "summary": "극중 딱지치기가 해외 실제 놀이 트렌드로 확산",
+   "origin": "넷플릭스 오징어게임 (2021)",
+   "category": "challenge",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "레드벨벳 빨간맛 챌린지",
+   "short_id": "f8bj3vtn",
+   "title": "레드벨벳 빨간맛 챌린지",
+   "aliases": [
+    "빨간맛 챌린지"
+   ],
+   "summary": "레드벨벳 '빨간맛' 손 흔드는 웨이브 포인트 안무 유행",
+   "origin": "레드벨벳 '빨간맛' 무대 (2017)",
+   "category": "dance",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "아무노래 챌린지 (지코)",
+   "short_id": "vrmzcdh3",
+   "title": "아무노래 챌린지 (지코)",
+   "aliases": [
+    "아무노래 챌린지"
+   ],
+   "summary": "짧은 안무 구간을 따라하는 챌린지 문화의 시초격 유행",
+   "origin": "지코 '아무노래' (2020)",
+   "category": "dance",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "이상형 월드컵",
+   "short_id": "drh8yzed",
+   "title": "이상형 월드컵",
+   "aliases": [
+    "이상형월드컵"
+   ],
+   "summary": "취향을 토너먼트로 가려내는 온라인 게임 형식",
+   "origin": "온라인 커뮤니티 게임 포맷 (2000년대 중반 등장, 2010년대 초 대중화)",
+   "category": "challenge",
+   "origin_year": 2005,
+   "sources": []
+  },
+  {
+   "slug": "에스파 슈퍼노바 챌린지",
+   "short_id": "jm5umh4k",
+   "title": "에스파 슈퍼노바 챌린지",
+   "aliases": [
+    "Supernova 챌린지"
+   ],
+   "summary": "에스파 'Supernova' 후렴 안무 따라추기 챌린지",
+   "origin": "SM엔터테인먼트 에스파 'Supernova' (2024)",
+   "category": "dance",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "달고나 뽑기 챌린지",
+   "short_id": "5qwcnt4u",
+   "title": "달고나 뽑기 챌린지",
+   "aliases": [
+    "뽑기 챌린지",
+    "Dalgona candy challenge"
+   ],
+   "summary": "넷플릭스 오징어게임 속 달고나 모양 떼어내기 챌린지",
+   "origin": "넷플릭스 오징어게임 (2021)",
+   "category": "challenge",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "여수 밤바다 신드롬",
+   "short_id": "wybfc8uf",
+   "title": "여수 밤바다 신드롬",
+   "aliases": [],
+   "summary": "버스커버스커 노래로 여수 야경 관광이 붐을 이룬 현상",
+   "origin": "버스커버스커 '여수 밤바다' (2012)",
+   "category": "song",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "부라보콘 CM송",
+   "short_id": "pzarefq6",
+   "title": "부라보콘 CM송",
+   "aliases": [
+    "12시에 만나요"
+   ],
+   "summary": "12시에 만나요 부라보콘 가사로 유명한 아이스크림 광고 음악",
+   "origin": "해태제과 부라보콘 TV광고",
+   "category": "song",
+   "origin_year": 1980,
+   "sources": []
+  },
+  {
+   "slug": "삼립호빵 CM송",
+   "short_id": "mz2agdme",
+   "title": "삼립호빵 CM송",
+   "aliases": [
+    "호빵아저씨"
+   ],
+   "summary": "호빵아저씨 캐릭터와 함께 겨울을 알리는 호빵 광고 음악",
+   "origin": "삼립호빵 TV광고",
+   "category": "song",
+   "origin_year": 1990,
+   "sources": []
+  },
+  {
+   "slug": "자일리톨 CM송",
+   "short_id": "hajymjck",
+   "title": "자일리톨 CM송",
+   "aliases": [
+    "자일리톨은 핀란드산이래"
+   ],
+   "summary": "자일리톨은 핀란드산이래 가사로 유명한 껌 광고 음악",
+   "origin": "롯데제과 자일리톨 껌 TV광고",
+   "category": "song",
+   "origin_year": 2000,
+   "sources": []
+  },
+  {
+   "slug": "게보린 CM송",
+   "short_id": "59sgresj",
+   "title": "게보린 CM송",
+   "aliases": [
+    "두통 치통 생리통엔 게보린"
+   ],
+   "summary": "두통 치통 생리통엔 게보린 후렴으로 유명한 진통제 광고 음악",
+   "origin": "삼진제약 게보린 TV광고",
+   "category": "song",
+   "origin_year": 1993,
+   "sources": []
+  },
+  {
+   "slug": "새우깡 CM송",
+   "short_id": "cewzqnsk",
+   "title": "새우깡 CM송",
+   "aliases": [
+    "손이가요 손이가",
+    "손이 가요 손이 가"
+   ],
+   "summary": "손이 가요 손이 가 새우깡에 손이 가요 후렴으로 유명한 스낵 광고 음악",
+   "origin": "농심 새우깡 TV광고",
+   "category": "song",
+   "origin_year": 1988,
+   "sources": []
+  },
+  {
+   "slug": "블랙핑크 Kill This Love 챌린지",
+   "short_id": "s47ukkwk",
+   "title": "블랙핑크 Kill This Love 챌린지",
+   "aliases": [],
+   "summary": "블랙핑크 'Kill This Love' 포인트 안무 커버 챌린지",
+   "origin": "YG엔터테인먼트 - 블랙핑크 'Kill This Love' (2019)",
+   "category": "dance",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "Renegade 챌린지",
+   "short_id": "2j63hdhs",
+   "title": "Renegade 챌린지",
+   "aliases": [],
+   "summary": "10대 안무가 잘라이아 하몬의 창작 안무가 틱톡 대세 댄스로 확산",
+   "origin": "잘라이아 하몬 안무, 틱톡 확산(2019-2020)",
+   "category": "challenge",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "에스파 Supernova 챌린지",
+   "short_id": "hh2d44ux",
+   "title": "에스파 Supernova 챌린지",
+   "aliases": [],
+   "summary": "에스파 'Supernova' 안무 챌린지",
+   "origin": "에스파 'Supernova' 안무 영상 (2024)",
+   "category": "challenge",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "바다",
+   "short_id": "fcd99djb",
+   "title": "바다",
+   "aliases": [
+    "NRG 바다"
+   ],
+   "summary": "NRG의 1998년 발라드풍 댄스 히트곡",
+   "origin": "1998년 NRG 2집 수록곡",
+   "category": "song",
+   "origin_year": 1998,
+   "sources": []
+  },
+  {
+   "slug": "찐이야",
+   "short_id": "s6bbk3z4",
+   "title": "찐이야",
+   "aliases": [
+    "찐"
+   ],
+   "summary": "영탁의 히트곡 제목이자 '완전 진짜'를 뜻하는 유행어",
+   "origin": "영탁 '찐이야' (2020)",
+   "category": "song",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "비빔박자",
+   "short_id": "8ykyndjc",
+   "title": "비빔박자",
+   "aliases": [
+    "비빔대왕 비빔박자"
+   ],
+   "summary": "'흑백요리사'에서 비빔대왕이 드럼과 함께 부른 비빔밥 노래",
+   "origin": "넷플릭스 '흑백요리사' 시즌1 참가자 비빔대왕의 퍼포먼스",
+   "category": "song",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "안동역에서",
+   "short_id": "6ggbesdc",
+   "title": "안동역에서",
+   "aliases": [],
+   "summary": "진성의 히트곡, 하염없는 기다림을 표현할 때 인용되는 트로트 곡",
+   "origin": "진성 '안동역에서' (2008 발표, 2013년경 역주행)",
+   "category": "song",
+   "origin_year": 2008,
+   "sources": []
+  },
+  {
+   "slug": "브레이브걸스 롤린 역주행",
+   "short_id": "ysk2ujcr",
+   "title": "브레이브걸스 롤린 역주행",
+   "aliases": [
+    "롤린 역주행",
+    "군통령"
+   ],
+   "summary": "4년 전 발매곡이 군부대 응원 영상으로 역주행 신화를 쓴 사건",
+   "origin": "브레이브엔터테인먼트/온라인 커뮤니티 (2021)",
+   "category": "song",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "짜파게티 요리사",
+   "short_id": "pj42h75d",
+   "title": "짜파게티 요리사",
+   "aliases": [
+    "일요일은 내가 짜파게티 요리사"
+   ],
+   "summary": "일요일은 내가 짜파게티 요리사 가사로 유명한 라면 광고 음악",
+   "origin": "농심 짜파게티 TV광고",
+   "category": "song",
+   "origin_year": 1989,
+   "sources": []
+  },
+  {
+   "slug": "샤이보이 병맛댄스",
+   "short_id": "gcmqm9at",
+   "title": "샤이보이 병맛댄스",
+   "aliases": [],
+   "summary": "UV의 코믹곡 '샤이보이' 속 우스꽝스러운 웨이브 안무",
+   "origin": "UV '샤이보이' (2011)",
+   "category": "dance",
+   "origin_year": 2011,
+   "sources": []
+  },
+  {
+   "slug": "이애란 백세인생",
+   "short_id": "337ptbck",
+   "title": "이애란 백세인생",
+   "aliases": [
+    "백세인생 가사 패러디",
+    "전해라"
+   ],
+   "summary": "죽음도 미룰 만큼 할 말 많다는 트로트 가사로 뜬 역주행 히트곡",
+   "origin": "이애란 '백세인생' (2015 발매·역주행)",
+   "category": "song",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "박상철 무조건 춤",
+   "short_id": "vcjjb6hx",
+   "title": "박상철 무조건 춤",
+   "aliases": [
+    "무조건 춤"
+   ],
+   "summary": "트로트 가수 박상철 '무조건' 손가락으로 가리키는 시그니처 춤동작",
+   "origin": "박상철 '무조건' 무대 (2005)",
+   "category": "dance",
+   "origin_year": 2005,
+   "sources": []
+  },
+  {
+   "slug": "장윤정 어머나 춤",
+   "short_id": "8wbqgnru",
+   "title": "장윤정 어머나 춤",
+   "aliases": [
+    "어머나 춤"
+   ],
+   "summary": "트로트 가수 장윤정 '어머나' 특유의 골반 트위스트 춤사위",
+   "origin": "장윤정 '어머나' 무대 및 방송 (2004)",
+   "category": "dance",
+   "origin_year": 2004,
+   "sources": []
+  },
+  {
+   "slug": "이박사 뽕짝 메들리",
+   "short_id": "93deavzz",
+   "title": "이박사 뽕짝 메들리",
+   "aliases": [
+    "뽕짝 메들리"
+   ],
+   "summary": "트로트를 빠른 비트로 이어붙인 축제 필수 메들리",
+   "origin": "이박사 트로트 메들리 활동 (1990년대~)",
+   "category": "song",
+   "origin_year": 1993,
+   "sources": []
+  },
+  {
+   "slug": "제시카 징글(독도는 우리땅)",
+   "short_id": "xgf5sjzw",
+   "title": "제시카 징글(독도는 우리땅)",
+   "aliases": [
+    "제시카송",
+    "독도는 우리땅 제시카"
+   ],
+   "summary": "영화 기생충 속 독도는 우리땅 멜로디로 부르는 위장 신분 암기송",
+   "origin": "영화 기생충 (2019)",
+   "category": "song",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "밤양갱 밈 (비비)",
+   "short_id": "3b6cvyms",
+   "title": "밤양갱 밈 (비비)",
+   "aliases": [],
+   "summary": "잔잔한 이별 발라드가 개사 챌린지로 폭발한 사례",
+   "origin": "비비 '밤양갱' (2023)",
+   "category": "song",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "명찰 뜯기",
+   "short_id": "p5mtdab9",
+   "title": "명찰 뜯기",
+   "aliases": [
+    "이름표 뜯기"
+   ],
+   "summary": "런닝맨의 등 명찰을 떼는 시그니처 술래잡기 게임",
+   "origin": "SBS 런닝맨 (2010~)",
+   "category": "challenge",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "폴킴 축가 국룰",
+   "short_id": "242xkf4m",
+   "title": "폴킴 축가 국룰",
+   "aliases": [
+    "축가는 폴킴"
+   ],
+   "summary": "결혼식 축가는 무조건 폴킴이라는 인터넷 농담",
+   "origin": "온라인 커뮤니티 결혼식 후기 밈",
+   "category": "song",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "펌프-잇-업-프리스타일",
+   "short_id": "wrqv9pnq",
+   "title": "펌프 잇 업 프리스타일",
+   "aliases": [
+    "펌프",
+    "안다미로 펌프"
+   ],
+   "summary": "한국산 리듬게임 펌프 잇 업이 이끈 '프리스타일 퍼포먼스' 유행",
+   "origin": "안다미로 개발 국산 아케이드 리듬게임",
+   "category": "challenge",
+   "origin_year": 2000,
+   "sources": []
+  },
+  {
+   "slug": "오-마이-러브",
+   "short_id": "595cu5st",
+   "title": "오 마이 러브",
+   "aliases": [
+    "컨츄리꼬꼬 오마이러브"
+   ],
+   "summary": "컨츄리꼬꼬의 1999년 히트곡",
+   "origin": "1999년 컨츄리꼬꼬 1집 수록곡",
+   "category": "song",
+   "origin_year": 1999,
+   "sources": []
+  },
+  {
+   "slug": "손이 가요 손이 가 (새우깡 CM송)",
+   "short_id": "nsy6h2q3",
+   "title": "손이 가요 손이 가 (새우깡 CM송)",
+   "aliases": [
+    "새우깡 CM송"
+   ],
+   "summary": "농심 새우깡 CM송 후렴구, 국민 과자송의 대명사",
+   "origin": "농심 새우깡 TV광고 CM송",
+   "category": "song",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "말하지 않아도 알아요(초코파이 情)",
+   "short_id": "7tcp7e9f",
+   "title": "말하지 않아도 알아요(초코파이 情)",
+   "aliases": [],
+   "summary": "오리온 초코파이 情 광고 CM송의 핵심 가사",
+   "origin": "오리온 초코파이 情 CF",
+   "category": "song",
+   "origin_year": 1989,
+   "sources": []
+  },
+  {
+   "slug": "사망토스",
+   "short_id": "pc3kb8ns",
+   "title": "사망토스",
+   "aliases": [],
+   "summary": "마음의 소리 아버지 캐릭터의 개그 포즈 이름",
+   "origin": "조석 웹툰 \"마음의 소리\"",
+   "category": "dance",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "하이마트로 가요",
+   "short_id": "cfz9r8sx",
+   "title": "하이마트로 가요",
+   "aliases": [],
+   "summary": "하이마트 CM송 후렴구, 국민 가전매장송",
+   "origin": "롯데하이마트 TV광고 CM송",
+   "category": "song",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "돌아와요 부산항에",
+   "short_id": "c792hsmw",
+   "title": "돌아와요 부산항에",
+   "aliases": [],
+   "summary": "부산을 상징하는 조용필의 대표 히트곡",
+   "origin": "조용필 '돌아와요 부산항에' (1976)",
+   "category": "song",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "관광버스 막춤 문화",
+   "short_id": "ymc7jj87",
+   "title": "관광버스 막춤 문화",
+   "aliases": [
+    "관광버스 춤"
+   ],
+   "summary": "관광버스서 트로트 틀고 춤추던 한국 특유의 놀이 문화",
+   "origin": "한국 단체관광 문화 (1980년대~)",
+   "category": "dance",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "새우깡 손이 가요 손이 가",
+   "short_id": "hwwbzv8w",
+   "title": "새우깡 손이 가요 손이 가",
+   "aliases": [
+    "손이 가요"
+   ],
+   "summary": "40년 넘게 쓰인 새우깡 CM송 속 국민 후렴구",
+   "origin": "농심 새우깡 TV광고 CM송",
+   "category": "song",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "노래방 100점 축하 팡파레",
+   "short_id": "rhrycs7n",
+   "title": "노래방 100점 축하 팡파레",
+   "aliases": [
+    "노래방 100점"
+   ],
+   "summary": "노래방 점수 100점 시 나오는 축하 효과음",
+   "origin": "노래방 반주기 채점 시스템",
+   "category": "song",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "부라보콘 12시에 만나요",
+   "short_id": "5jwvqq5n",
+   "title": "부라보콘 12시에 만나요",
+   "aliases": [],
+   "summary": "롯데제과 부라보콘 CM송 가사, 국민 아이스크림송",
+   "origin": "롯데제과 부라보콘 TV광고 CM송",
+   "category": "song",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "12시에 만나요 부라보콘",
+   "short_id": "khtg2cwu",
+   "title": "12시에 만나요 부라보콘",
+   "aliases": [],
+   "summary": "해태 부라보콘 CM송 속 대표 가사 구절",
+   "origin": "해태제과 부라보콘 CF",
+   "category": "song",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "gananage-keosseo-quote",
+   "short_id": "c8r7v2h9",
+   "title": "가난하게 컸어?",
+   "aliases": [
+    "가난하게 컸어",
+    "작은 아씨들 가난하게 컸어"
+   ],
+   "summary": "드라마 대사를 상황극과 리액션으로 다시 연기하는 밈.",
+   "origin": "2022년 방송된 드라마 장면이 원천이며, 2026년 온라인에서 다시 회자됐다. 밈의 최초 게시물은 확인되지 않았다.",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": [
+    "https://instablank.com/meme/271",
+    "https://www.youtube.com/watch?v=_3MFoY5n5EE"
+   ]
+  },
+  {
+   "slug": "3대-500",
+   "short_id": "8qauynnn",
+   "title": "3대 500",
+   "aliases": [
+    "3대500",
+    "빅3 500"
+   ],
+   "summary": "스쿼트·벤치프레스·데드리프트 최고 중량 합이 500kg이라는 헬스 밈",
+   "origin": "2010년대 국내 헬스 갤러리·커뮤니티에서 근력 수준을 재는 기준으로 퍼진 용어로, 이후 SNS 헬스타그램에서도 자기 기록을 인증하는 밈으로 굳어졌다.",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": [
+    "https://www.instagram.com/p/DT1xogakwVk/"
+   ]
+  },
+  {
+   "slug": "나빌레라",
+   "short_id": "f384zwnp",
+   "title": "나빌레라",
+   "aliases": [
+    "나빌레라 웹툰"
+   ],
+   "summary": "칠순 노인이 발레를 시작하는 이야기로 잔잔한 감동을 준 웹툰",
+   "origin": "나빌레라 네이버 웹툰(HUN·지민, 연재 완결 2017년)",
+   "category": "image",
+   "origin_year": 2016,
+   "sources": [
+    "https://www.youtube.com/watch?v=YtK3Vtw4rno",
+    "https://namu.wiki/w/%EB%82%98%EB%B9%8C%EB%A0%88%EB%9D%BC(%EC%9B%B9%ED%88%B0)"
+   ]
+  },
+  {
+   "slug": "적악여앙",
+   "short_id": "mt943cz2",
+   "title": "적악여앙",
+   "aliases": [
+    "죄의 대가는 더디지만 반드시 찾아오는 법"
+   ],
+   "summary": "드라마 각시탈에서 주인공이 매국노를 응징하며 외치는 시그니처 대사",
+   "origin": "드라마 <각시탈>(2012) KBS2",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": [
+    "https://namu.wiki/w/이강토(각시탈)",
+    "https://www.youtube.com/watch?v=gWA96yuBpQE"
+   ]
+  },
+  {
+   "slug": "X맨을-찾아라---쪼아~",
+   "short_id": "f68h34zc",
+   "title": "X맨을 찾아라 - 쪼아~",
+   "aliases": [],
+   "summary": "예능 X맨을 찾아라의 흥 넘치는 추임새 유행어",
+   "origin": "SBS 예능 '일요일이 좋다-X맨을 찾아라'(2003)",
+   "category": "phrase",
+   "origin_year": 2003,
+   "sources": [
+    "https://www.youtube.com/watch?v=CwFLlHRvahw"
+   ]
+  },
+  {
+   "slug": "나쁜-인간은-없다는-거,-나쁜-상황이-있는-거지",
+   "short_id": "dbep8h3t",
+   "title": "나쁜 인간은 없다는 거, 나쁜 상황이 있는 거지",
+   "aliases": [],
+   "summary": "영화 신과함께에서 성주신(마동석)이 건네는 위로의 명대사",
+   "origin": "영화 <신과함께-인과 연>(2018)",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": [
+    "https://namu.wiki/w/성주신(신과함께)/영화"
+   ]
+  },
+  {
+   "slug": "GG",
+   "short_id": "3m72wtum",
+   "title": "GG",
+   "aliases": [
+    "good game"
+   ],
+   "summary": "게임을 마칠 때 예의로 치는 'good game'의 줄임말",
+   "origin": "1998년 스타크래프트 배틀넷 채팅 문화에서 대중화",
+   "category": "phrase",
+   "origin_year": 1998,
+   "sources": [
+    "https://namu.wiki/w/GG"
+   ]
+  },
+  {
+   "slug": "부대룡",
+   "short_id": "c4hyxhq7",
+   "title": "부대룡",
+   "aliases": [
+    "불의 축제 침착맨"
+   ],
+   "summary": "침착맨과 싱크로율이 높은 중국 배우의 비교 짤",
+   "origin": "침착맨 방송 중 소개된 중국 사극 배우 영상",
+   "category": "image",
+   "origin_year": 2017,
+   "sources": [
+    "https://namu.wiki/w/%EC%B9%A8%EC%B0%A9%EB%A7%A8/%EB%B0%88"
+   ]
+  },
+  {
+   "slug": "허니버터칩-열풍",
+   "short_id": "z4yzy75y",
+   "title": "허니버터칩 열풍",
+   "aliases": [
+    "허니버터칩 품절대란",
+    "허버칩"
+   ],
+   "summary": "2014년 출시된 스낵이 SNS 입소문을 타고 품절 대란과 웃돈 거래를 일으킨 국민 과자 신드롬",
+   "origin": "2014년 8월 해태제과 허니버터칩 출시 후 SNS발 품절 대란",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": [
+    "https://namu.wiki/w/허니버터칩",
+    "https://www.youtube.com/watch?v=WCXzkRVuXFo"
+   ]
+  },
+  {
+   "slug": "개똥녀-사건",
+   "short_id": "x7sf93m4",
+   "title": "개똥녀 사건",
+   "aliases": [
+    "지하철 개똥녀"
+   ],
+   "summary": "2005년 지하철 반려견 배설물 방치 사진이 촉발한 온라인 신상털기 사건",
+   "origin": "2005년 6월 5일 서울 지하철 2호선에서 반려견을 데리고 탑승한 한 여성이 개가 배변한 것을 치우지 않은 채 아현역에서 내렸고, 같은 칸에 있던 한 노인이 대신 배설물을 치우는 모습이 다른 승객에 의해 사진으로 찍혔다. 이 사진이 '애견인의 무개념 실태'라는 제목의 글과 함께 온라인 커뮤니티에 올라오며 순식간에 퍼졌고, 네티즌들은 여성을 '개똥녀'라 부르며 싸이월드, 재학 대학, 학과 등을 캐내는 신상털기에 나서 한 대학 홈페이지가 다운되기도 했다. 이 사건은 인터넷 마녀사냥의 대표 사례로 꼽히며 이후 인터넷 실명제 도입 논의와 네티켓 강조로 이어졌다.",
+   "category": "comment",
+   "origin_year": 2005,
+   "sources": [
+    "https://ko.wikipedia.org/wiki/개똥녀"
+   ]
+  },
+  {
+   "slug": "타진요-사건",
+   "short_id": "p8z37ks6",
+   "title": "타진요 사건",
+   "aliases": [
+    "타블로 학력위조 논란"
+   ],
+   "summary": "2010년 네이버 카페 '타진요'가 가수 타블로의 스탠퍼드 학력을 의심하며 벌인 온라인 검증 소동",
+   "origin": "2010년 네이버 카페 '타진요'의 학력 의혹 제기",
+   "category": "comment",
+   "origin_year": 2010,
+   "sources": [
+    "https://namu.wiki/w/%ED%83%80%EB%B8%94%EB%A1%9C%20%ED%95%99%EB%A0%A5%EC%9C%84%EC%A1%B0%20%EB%88%84%EB%AA%85%20%EC%82%AC%EA%B1%B4"
+   ]
+  },
+  {
+   "slug": "박철우-세리머니",
+   "short_id": "qex8yx9x",
+   "title": "박철우 세리머니",
+   "aliases": [
+    "기린",
+    "벽철우"
+   ],
+   "summary": "극적인 오버핸드 스파이크와 과장된 득점 세리머니로 유명했던 배구선수 박철우",
+   "origin": "1990년대 남자 프로배구 무대에서의 박철우 활약",
+   "category": "image",
+   "origin_year": 1998,
+   "sources": [
+    "https://namu.wiki/w/박철우(배구)"
+   ]
+  }
+ ]
+}

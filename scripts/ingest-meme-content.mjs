@@ -670,6 +670,10 @@ export function planContentBatch(batch, { now = new Date() } = {}) {
   const index = indexCatalog(catalog);
   const checkedYear = Number(checked.date.slice(0, 4));
   const memePlan = planMemes(batch.memes, checkedYear, index);
+  // A meme that is only in the catalog is a valid parent too: its children can be added on their own.
+  for (const slug of index.memesBySlug.keys()) {
+    if (!memePlan.decisions.has(slug)) memePlan.decisions.set(slug, "skip_existing");
+  }
   const actions = [...memePlan.actions];
   const accepted = { sources: [], contents: [], media: [], translations: [] };
   const seenSources = new Set();

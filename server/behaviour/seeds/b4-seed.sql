@@ -9,7 +9,8 @@
 -- of the battle), a hidden post with the most likes (left out) and a post with
 -- a title of spaces around it (trimmed). This month: 55 more origin-backed
 -- posts, ten days ago when that is still this month, so the list stops at 50
--- and links to the rest. Each post is its own user, set past the foreign key
+-- and links to the rest. On the 1st (Asia/Seoul) they fall on today, so the
+-- home scenario that needs the two periods apart skips that day. Each post is its own user, set past the foreign key
 -- to profiles.
 delete from community_posts;
 set local session_replication_role = replica;

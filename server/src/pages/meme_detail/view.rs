@@ -9,12 +9,13 @@
 
 use maud::{Markup, html};
 
-use super::sources::HOUSE_ORIGINAL_LABEL;
+use super::sources::{HOUSE_ORIGINAL_LABEL, origin_year_label};
 use super::{MemeDocument, UsageExample};
 use super::{export, signal_trace};
 use crate::pages::content_depth::ContentDepth;
 use crate::pages::i18n::Locale;
-use crate::pages::labels::{Lifecycle, SafetyLevel};
+use crate::pages::kit::{self, Icon};
+use crate::pages::labels::{self, Lifecycle, SafetyLevel};
 
 const SAVED_CLASS: &str = "border-accent bg-accent-soft text-accent shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_22%,transparent),0_8px_32px_-8px_color-mix(in_srgb,var(--flame-500)_42%,transparent)]";
 const UNSAVED_CLASS: &str = "border-border bg-surface text-foreground";
@@ -99,7 +100,9 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                 }
             }
             div class="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-8" {
-                div class="space-y-4" {
+                // The media stays beside the text while it is read; without
+                // this the column is empty below the first screen.
+                div class="space-y-4 lg:sticky lg:top-20" {
                     (view.media_slot)
                     @if let Some(bar) = &view.reaction_bar {
                         (bar)
@@ -111,7 +114,7 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                     (doc_status_note(meme, view.depth))
                     @if !meme.description.is_empty() {
                         section aria-labelledby="meme-meaning" data-detail-order="meaning" {
-                            h2 id="meme-meaning" class="text-lg font-bold [word-break:keep-all]" { "뜻" }
+                            h2 id="meme-meaning" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::BookOpen, "뜻")) }
                             p data-korean-body class="mt-1.5 whitespace-pre-line text-base leading-relaxed [word-break:keep-all]" { (meme.description) }
                         }
                     }
@@ -119,7 +122,7 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                         section aria-labelledby=(if usage_note.is_some() { "meme-usage" } else { "usage-examples-title" }) data-detail-order="usage" class="space-y-4" {
                             @if let Some(note) = usage_note {
                                 div {
-                                    h2 id="meme-usage" class="text-lg font-bold [word-break:keep-all]" { "이렇게 써요" }
+                                    h2 id="meme-usage" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::MessageCircle, "이렇게 써요")) }
                                     p data-korean-body class="mt-1.5 whitespace-pre-line text-base leading-relaxed [word-break:keep-all]" { (note) }
                                 }
                             }
@@ -128,14 +131,14 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                     }
                     @if let Some(caution) = caution {
                         section aria-labelledby="meme-caution" data-detail-order="caution" {
-                            h2 id="meme-caution" class="text-lg font-bold [word-break:keep-all]" { "쓰면 안 되는 상황" }
+                            h2 id="meme-caution" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::TriangleAlert, "쓰면 안 되는 상황")) }
                             p data-korean-body class="mt-1.5 whitespace-pre-line text-base leading-relaxed [word-break:keep-all]" { (caution) }
                         }
                     }
                     @if !meme.origin.is_empty() || meme.is_house_original() {
                         section aria-labelledby="meme-origin" data-detail-order="origin" {
                             h2 id="meme-origin" class="text-lg font-bold [word-break:keep-all]" {
-                                (if meme.is_house_original() { "어떻게 만들었나요?" } else { "유래" })
+                                (kit::lead(Icon::History, if meme.is_house_original() { "어떻게 만들었나요?" } else { "유래" }))
                             }
                             @if meme.is_house_original() {
                                 p class="mt-1.5 text-sm font-semibold text-foreground" { (HOUSE_ORIGINAL_LABEL) }
@@ -164,6 +167,17 @@ fn answer_card(meme: &MemeDocument, usage_note: Option<&str>) -> Markup {
                 (copy_button(&format!("{}: {}", meme.title, meme.summary), "밈 명칭 및 요약 복사", CopyStyle::Pill))
             }
             p id="meme-summary" data-korean-lead class="mt-1.5 text-lg leading-relaxed text-foreground [word-break:keep-all]" { (meme.summary) }
+            // What kind of meme and from when, at a glance.
+            @let category = labels::category_tag(&meme.category, "");
+            @let year = origin_year_label(meme.origin_year, &meme.year_precision);
+            @if category.is_some() || year.is_some() {
+                dl class="mt-3 flex flex-wrap items-center gap-2" {
+                    @if let Some(tag) = category {
+                        div { dt class="sr-only" { "분류" } dd { (tag) } }
+                    }
+                    @if let Some(year) = year { (kit::fact(Icon::Calendar, "처음 나온 해", &year)) }
+                }
+            }
             @if meme.doc_class == "event" {
                 p class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-safety-gray-bg px-3 py-1 text-sm font-semibold text-safety-gray" {
                     span aria-hidden="true" class="leading-none" { "◌" }
@@ -183,17 +197,18 @@ fn answer_card(meme: &MemeDocument, usage_note: Option<&str>) -> Markup {
                 }
             }
             @if let Some(note) = usage_note {
-                p class="mt-3 line-clamp-2 text-sm leading-relaxed text-muted" {
-                    strong class="text-foreground" { "사용 예" }
-                    " · " (note)
+                p class="mt-3 flex items-start gap-2 text-sm leading-relaxed text-muted" {
+                    (kit::icon(Icon::MessageCircle, "mt-0.5 size-4 text-accent-text"))
+                    span class="line-clamp-2" { span class="sr-only" { "사용 예: " } (note) }
                 }
             }
             div class="mt-4" {
                 (save_button(&meme.id, Locale::korean()))
             }
             div class="mt-5 flex items-center gap-4 border-t border-border pt-4" {
-                p class="shrink-0 text-sm text-muted" {
-                    "유행 단계 "
+                p class="flex shrink-0 items-center gap-1.5 text-sm text-muted" {
+                    (kit::icon(Icon::Activity, "size-4"))
+                    span class="sr-only" { "유행 단계 " }
                     strong class="font-bold text-foreground" { (lifecycle.label()) }
                 }
                 div class="min-w-0 flex-1" {
@@ -215,7 +230,7 @@ enum CopyStyle {
 /// `data-copy` to the clipboard.
 fn copy_button(text: &str, aria_label: &str, style: CopyStyle) -> Markup {
     const BASE: &str = "inline-flex items-center justify-center font-medium transition-all active:scale-95 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
-    const MINI: &str = "h-7 px-2 text-[11px] rounded-md border border-border/80 bg-surface text-muted hover:text-foreground hover:border-accent/50";
+    const MINI: &str = "h-7 px-2 text-xs rounded-md border border-border/80 bg-surface text-muted hover:text-foreground hover:border-accent/50";
     let class = match style {
         CopyStyle::Pill => format!(
             "{BASE} min-h-[36px] px-3 py-1.5 text-xs rounded-full border border-border bg-surface text-foreground shadow-xs hover:border-accent/50 hover:bg-accent/5 shrink-0 mt-0.5"
@@ -272,12 +287,12 @@ fn usage_examples(examples: &[UsageExample], heading: bool) -> Markup {
                             span class="size-1.5 rounded-full bg-accent" {}
                             (example.situation)
                         }
-                        span class="text-[11px] text-muted" { "메신저 시뮬레이션" }
+                        span class="text-xs text-muted" { "메신저 시뮬레이션" }
                     }
                     div class="mt-3.5 space-y-3" {
                         @if example.dialogue.is_empty() {
                             div class="flex flex-col items-start" {
-                                span class="mb-1 text-[11px] font-semibold text-muted px-1" { "추천 활용 예시" }
+                                span class="mb-1 text-xs font-semibold text-muted px-1" { "추천 활용 예시" }
                                 div class="group relative flex w-full items-center justify-between gap-3 rounded-2xl rounded-tl-xs border border-border bg-surface p-3.5 text-sm sm:text-base leading-relaxed text-foreground shadow-xs" {
                                     div class="flex items-start gap-2.5" {
                                         svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square-quote mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" {
@@ -294,7 +309,7 @@ fn usage_examples(examples: &[UsageExample], heading: bool) -> Markup {
                             @for line in &example.dialogue {
                                 @let is_user = line.speaker == "나" || line.speaker.contains("사용자");
                                 div class=(if is_user { "flex flex-col items-end" } else { "flex flex-col items-start" }) {
-                                    span class="mb-1 text-[11px] font-semibold text-muted px-1" { (line.speaker) }
+                                    span class="mb-1 text-xs font-semibold text-muted px-1" { (line.speaker) }
                                     div class=(format!("group relative flex items-center gap-2 max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-2.5 text-sm sm:text-base leading-relaxed shadow-xs {}", if is_user { "rounded-tr-xs bg-accent/15 border border-accent/40 text-foreground font-medium" } else { "rounded-tl-xs bg-surface border border-border text-foreground" })) {
                                         p class="flex-1 break-words" { (line.line) }
                                         @if is_user {
@@ -323,7 +338,7 @@ fn usage_examples(examples: &[UsageExample], heading: bool) -> Markup {
                                     path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" {}
                                 }
                             }
-                            h2 id="usage-examples-title" class="text-lg font-bold text-foreground sm:text-xl [word-break:keep-all]" { "이렇게 써요" }
+                            h2 id="usage-examples-title" class="text-lg font-bold text-foreground sm:text-xl [word-break:keep-all]" { (kit::lead(Icon::MessageCircle, "이렇게 써요")) }
                         }
                         p class="mt-1 text-xs text-muted sm:text-sm" { "메신저와 일상 대화에서 어색하지 않게 사용하는 모범 용례입니다." }
                     }

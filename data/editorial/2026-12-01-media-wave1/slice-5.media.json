@@ -1,0 +1,428 @@
+{
+  "slice": 5,
+  "checked_at": "2026-11-30T16:49:33.000Z",
+  "results": [
+    {
+      "meme_slug": "침착맨-빈자리-밈",
+      "decision": "none",
+      "note": "침착맨 플러스 공식 채널의 동물 타워 배틀 풀버전(https://www.youtube.com/watch?v=ApJhIg9quU0, https://www.youtube.com/watch?v=qK5bEo94X2I)이 후보이나 자막에서 '빈자리' 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "런닝맨-배신자-클럽",
+      "decision": "none",
+      "note": "SBS 옛날 예능 채널 빽능의 배신자클럽 모음(https://www.youtube.com/watch?v=m6BD6jNjWSc)은 편집 모음이고 135회 장면임을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "이태원-클라쓰-명대사",
+      "decision": "none",
+      "note": "JTBC Drama 공식 명대사 클립(예: https://www.youtube.com/watch?v=Ka8gnRQrJNo, https://www.youtube.com/watch?v=pt745myXti4)이 있으나 입력 출처 영상이 비공개이고 어느 대사가 밈인지 특정하지 못했다."
+    },
+    {
+      "meme_slug": "패션왕-웹툰-짤",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "사재혁-역도-베이징올림픽-금메달",
+      "decision": "none",
+      "note": "2008 베이징올림픽 경기 장면의 공식 방송사 업로드를 찾지 못했다(찾은 영상은 2016년 폭행 사건 보도뿐)."
+    },
+    {
+      "meme_slug": "신라면-블랙-설렁탕-논란",
+      "decision": "none",
+      "note": "농심 공식 채널의 신라면 블랙 광고(https://www.youtube.com/watch?v=QBLoo8l_Utk 2011-04-29, https://www.youtube.com/watch?v=mA1i-yQ1mko 2011-06-16)가 있으나 설렁탕 영양 문구가 나오는지 설명·자막으로 확인하지 못했다."
+    },
+    {
+      "meme_slug": "캣맘-논란",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "띠용-띠용-김띠용사건",
+      "decision": "none",
+      "note": "징버거 본인 채널의 원본 클립을 찾지 못했고 확인된 영상은 팬·리액션 채널(https://www.youtube.com/watch?v=qNr0rdozOtg)뿐이다."
+    },
+    {
+      "meme_slug": "절-대-알-려-주-지-마",
+      "decision": "none",
+      "note": "얍얍 다크소울2 방송 원본 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "트위치-스트리머-FEVER-퇴출-논란",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "겐평",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "광클",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "국룰",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "굴단",
+      "decision": "none",
+      "note": "팬·재가공 채널 영상뿐이고 공식 원본이 없다."
+    },
+    {
+      "meme_slug": "근첩",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "깔깔",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "낚시",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "냉무",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "눈팅",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "늑구",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=FzTDNsGmyBI",
+          "platform": "youtube",
+          "external_id": "FzTDNsGmyBI",
+          "title": "탈출 늑대 ‘늑구’ 생포…물고기 잡아 먹으며 버텼다 / KBS  2026.04.17.",
+          "channel_name": "KBS News",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 뉴스 공식 채널의 2026-04-17 보도로, 대전 오월드를 탈출한 늑대 늑구를 열흘 만에 생포한 장면이다(영상 설명·자막으로 확인, 업로드일이 사건 시기와 일치)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "단짠",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "더피",
+      "decision": "none",
+      "note": "넷플릭스 공식 채널 영상(https://www.youtube.com/watch?v=Uw6K4uXE-Xc, 'Derpy CHAOS' Backstage Pass 5, HD 확인)이 후보이나 설명·자막을 읽을 수 없어 제목만으로는 넣지 않는다."
+    },
+    {
+      "meme_slug": "도배",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "돈쭐",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "돌판",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "둘기",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "득템",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "따상",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "딸깍",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "레알",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "맘충",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "멘붕",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "목뽑",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "뭥미",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "므흣",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "밀당",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "반모",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "병맛",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "복붙",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "본좌",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "뻘글",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "뻘짓",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "뽀나",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "뽀대",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "뽀록",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "삽질",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "순삭",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "쉐옹",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "스펙",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "아싸",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "안습",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "얘갈",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "엽기",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "옴닉",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "완소",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "왕따",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "요노",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "용자",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "인섹",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "인싸",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "읽씹",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "자뻑",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "자컨",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "정모",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "조련",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "직찍",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "집콕",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "쩐다",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "총대",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "취존",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "캡짱",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "쿨찐",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "탈갤",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "탈덕",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "틀딱",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "행쇼",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=FWu-0nVzwXw",
+          "platform": "youtube",
+          "external_id": "FWu-0nVzwXw",
+          "title": "[무도] 자장면으로 대동단결(?)한 무도의 점심시간🥘 고추잡채 서비스 득템한 권사원의 POWER 넘치는 직장 적응기🤩 '무한상사 신입사원 권지용' 2편 MBC120929방송",
+          "channel_name": "올끌 (All of MBClassic)",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 클래식 공식 채널 올끌이 올린 무한도전 '무한상사 신입사원 권지용' 2편(2012-09-29 방송). 약 25분 57초 영상 중 14분 20초 전후에 권지용이 '행운의 쇼, 행쇼'를 외치는 장면이 나온다(자막으로 확인)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "헬창",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "혐관",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "혼술",
+      "decision": "none",
+      "note": "tvN 혼술남녀 공식 클립(예: https://www.youtube.com/watch?v=MIuaGDUxk3A)은 있으나 '혼술' 말이 대중화된 장면임을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "황빠",
+      "decision": "none",
+      "note": "낱말·은어·커뮤니티 용어(또는 이미지·사건)로 유래가 된 단일 공식 영상이 없다."
+    }
+  ]
+}

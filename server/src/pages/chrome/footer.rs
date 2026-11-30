@@ -172,7 +172,7 @@ pub fn bottom_nav(frame: &Frame) -> Markup {
                                     (PreEscaped(tab.icon))
                                 }
                             }
-                            span class="whitespace-nowrap text-[11px] leading-none sm:text-xs " { (tab.label) }
+                            span class="whitespace-nowrap text-xs leading-none" { (tab.label) }
                         }
                     }
                 }

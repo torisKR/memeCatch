@@ -8,6 +8,7 @@
 use maud::{Markup, html};
 
 use crate::db::{Db, DbIdentity, IdentityOptions};
+use crate::pages::kit::{self, Icon};
 
 /// `REACTIONS` of lib/labels.ts: key, label, emoji, in order.
 const REACTIONS: [(&str, &str, &str); 6] = [
@@ -53,7 +54,7 @@ pub async fn reaction_counts(db: &Db, meme_id: &str) -> Vec<(String, i32)> {
 pub fn reaction_bar(meme_id: &str, counts: &[(String, i32)]) -> Markup {
     html! {
         section aria-labelledby="reaction-bar-title" class="rounded-2xl border border-border bg-surface p-5" data-reaction-bar=(meme_id) {
-            h2 id="reaction-bar-title" class="text-lg font-bold" { "이 밈, 어땠어요?" }
+            h2 id="reaction-bar-title" class="text-lg font-bold" { (kit::lead(Icon::Smile, "이 밈, 어땠어요?")) }
             div class="mt-3 flex flex-wrap gap-2" {
                 @for (key, label, emoji) in REACTIONS {
                     // The last row of a reaction wins, as in the loop that builds `counts`.
@@ -82,7 +83,7 @@ pub fn comments(meme_id: &str) -> Markup {
     let field = format!("comment-body-root-{meme_id}");
     html! {
         section aria-label="댓글" class="space-y-4" data-comments=(meme_id) {
-            h2 class="text-lg font-bold" { "댓글" }
+            h2 class="text-lg font-bold" { (kit::lead(Icon::MessagesSquare, "댓글")) }
             form class="space-y-2" data-comment-form {
                 label class="sr-only" for=(field) { "댓글 내용" }
                 textarea id=(field) placeholder="이 밈, 어디서 처음 봤어요? 편하게 남겨 주세요." maxlength="2000" rows="3" class="w-full resize-y rounded-xl border border-border bg-surface p-3 text-base placeholder:text-muted focus:border-signal-cyan focus:outline-none focus:ring-4 focus:ring-signal-cyan/20" {}

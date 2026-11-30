@@ -51,9 +51,11 @@ impl SafetyLevel {
                         path d="M4.75 12.35 9.2 16.8 19.25 6.75" {}
                         path d="M12 2.75a9.25 9.25 0 1 1-6.54 2.71" opacity=".32" {}
                     }
+                    // The caution triangle (DESIGN.md §2 ▲). The speech bubble
+                    // with a mark inside was unreadable at badge size.
                     SafetyLevel::Yellow => {
-                        path d="M5.25 4.25h13.5a2 2 0 0 1 2 2v8.25a2 2 0 0 1-2 2H10l-4.75 3v-3a2 2 0 0 1-2-2V6.25a2 2 0 0 1 2-2Z" {}
-                        path d="M12 7.4v4.15M12 14.1h.01" {}
+                        path d="M12 3.6 21.4 19.9H2.6L12 3.6Z" {}
+                        path d="M12 9.6v4.6M12 17.1h.01" {}
                     }
                     SafetyLevel::Gray => {
                         path d="M12 3.25a8.75 8.75 0 1 1-8.75 8.75A8.75 8.75 0 0 1 12 3.25Z" {}

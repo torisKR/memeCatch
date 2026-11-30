@@ -242,20 +242,65 @@
   object-fit: contain;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  /* The YouTube embed requires a viewport of at least 200 × 200. */
-  [data-explore-list] .meme-card-art:has(img[data-meme-card-art="video"]) {
-    min-height: 200px;
-  }
-}
-
-[data-explore-list] .explore-hover-player {
+/* The hover player and the play mark of every card (DESIGN.md §20). The
+   player is a 1280×720 (720×1280 for a Short) frame that card.js scales down
+   with --player-scale, so YouTube plays it at 720p or better. */
+.meme-card-player {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
+  overflow: hidden;
+  background: #141414;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+
+.meme-card-player[data-ready] {
+  opacity: 1;
+}
+
+.meme-card-player iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  border: 0;
+  transform: translate(-50%, -50%) scale(var(--player-scale, 0));
+}
+
+.meme-card-play {
+  position: absolute;
+  z-index: 2;
+  top: .5rem;
+  left: .5rem;
+  display: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: rgb(14 14 16 / .72);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .55);
+  pointer-events: none;
+}
+
+.meme-card-play > span {
+  display: grid;
+  place-items: center;
+}
+
+.meme-card-play > .meme-card-play-live,
+.meme-card-art:has(.meme-card-player) .meme-card-play > .meme-card-play-idle {
+  display: none;
+}
+
+.meme-card-art:has(.meme-card-player) .meme-card-play > .meme-card-play-live {
+  display: grid;
+}
+
+/* A video whose still failed has been swapped for art or the poster. */
+.meme-card-art:has(img[data-meme-card-art="video"][data-youtube-id]) .meme-card-play {
+  display: grid;
 }
 
 [data-explore-list] .meme-card-art:has([data-meme-card-art="fallback"]),
@@ -327,4 +372,216 @@
   border-color: var(--border);
   background: var(--surface);
   color: var(--foreground);
+}
+
+/*
+ * The frame on a phone (DESIGN.md §18). The header was two rows with its
+ * three controls spread across the second; the bottom bar let the page show
+ * through it; the chat hint lay on top of what was being read.
+ */
+@media (max-width: 639px) {
+  /* One row when it fits (it wraps again at 320px or with a long label). */
+  [data-site-header] > div {
+    column-gap: .25rem;
+  }
+  [data-site-header] > div > div:first-child {
+    flex: 1 1 auto;
+    width: auto;
+    gap: .5rem;
+  }
+  [data-site-header] > div > div:last-child {
+    flex: 0 0 auto;
+    width: auto;
+    margin-inline-start: auto;
+    gap: .25rem;
+  }
+  /* The language control keeps its code and chevron; the flag goes. */
+  [data-site-header] label:has(> [data-locale-select]) {
+    min-width: 0;
+    grid-template-columns: auto auto;
+    gap: .25rem;
+    padding-inline: .625rem;
+  }
+  [data-site-header] label:has(> [data-locale-select]) > span.relative {
+    display: none;
+  }
+  /* A 44px target, as the controls beside it. */
+  [data-site-header] [data-account-login] {
+    height: 2.75rem;
+  }
+  /* The install banner in one line: its name, the action, the close. It was
+     see-through and broke a word per line at 320px, over the search. */
+  [data-pwa-install-banner] > div {
+    gap: .5rem;
+    padding: .5rem .5rem .5rem .875rem;
+  }
+  [data-pwa-install-banner] > div > span:first-child,
+  [data-pwa-install-banner] p > br,
+  [data-pwa-install-banner] p > span {
+    display: none;
+  }
+  [data-pwa-install-banner] p {
+    word-break: keep-all;
+  }
+  /* The home story measures its screens from the header's height. */
+  .home-immersive-story-story {
+    --story-header: 4rem;
+  }
+}
+
+[data-site-bottom-nav],
+[data-pwa-install-banner] > div {
+  border-top-color: var(--border);
+  background-color: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-site-bottom-nav] a {
+  position: relative;
+}
+/* Where you are, by shape as well as colour. */
+[data-site-bottom-nav] a[aria-current="page"]::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.75rem;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent);
+  content: "";
+  transform: translateX(-50%);
+}
+
+/* From a tablet up the install banner takes the chat launcher's corner (the
+   launcher is away while it shows): centred, it lay on the home search. */
+@media (min-width: 768px) {
+  [data-pwa-install-banner] {
+    right: 1.5rem;
+    left: auto;
+    padding-inline: 0;
+  }
+}
+
+/* The chat hint says hello once and then waits for hover or focus. */
+.meme-chatbot-launcher-prompt {
+  opacity: 0;
+  transform: translateX(6px);
+}
+.meme-chatbot-launcher:hover .meme-chatbot-launcher-prompt,
+.meme-chatbot-launcher:focus-visible .meme-chatbot-launcher-prompt {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+@keyframes chat-hint-hello {
+  0%, 100% { opacity: 0; transform: translateX(6px); }
+  8%, 86% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meme-chatbot-launcher-prompt {
+    animation: chat-hint-hello 5s var(--ease-out) 1s both;
+  }
+  [data-chat] {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (max-width: 767px) {
+  .meme-chatbot-launcher-prompt {
+    display: none;
+  }
+  .meme-chatbot-launcher {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1.125rem;
+  }
+  /* The character's size is an inline style. */
+  .meme-chatbot-launcher .meme-chatbot-character {
+    width: 46px !important;
+    height: 46px !important;
+  }
+  /* It follows the bottom bar out while reading, unless the chat is open. */
+  html[data-chrome="hidden"] [data-chat]:not(:has([data-chat-open="true"])) {
+    transform: translateY(3.5rem);
+  }
+}
+
+/* Similar memes on a phone: one swipeable row instead of twelve screens. */
+@media (max-width: 639px) {
+  .meme-rail {
+    grid-auto-columns: min(84vw, 21rem);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .meme-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .meme-rail > li {
+    scroll-snap-align: start;
+  }
+}
+
+/*
+ * Moving between pages: the frame stays put and the page cross-fades.
+ * Cards rise in as they scroll into view. Both are the browser's own
+ * (cross-document view transitions, scroll-driven animations); a browser
+ * without them shows the page as before, with nothing hidden.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+  [data-site-header] {
+    view-transition-name: site-header;
+  }
+  [data-site-bottom-nav] {
+    view-transition-name: site-bottom-nav;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* `translate`, not `transform`: the cards' own tilt and press stay theirs. */
+    ul > li:has(> .meme-card-link),
+    [data-explore-item] {
+      animation: card-rise linear both;
+      animation-range: entry 0% entry 55%;
+      animation-timeline: view();
+    }
+
+    /* A meme document is long: a line at the top says how far along it is.
+       On the page, not the header, which leaves a phone while scrolling. */
+    html:has(main[data-meme-id]) body::before {
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent);
+      content: "";
+      transform-origin: left;
+      animation: read-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    html[dir="rtl"]:has(main[data-meme-id]) body::before {
+      transform-origin: right;
+    }
+  }
+}
+@keyframes card-rise {
+  from { opacity: 0; translate: 0 1.25rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes read-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }

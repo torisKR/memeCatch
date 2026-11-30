@@ -3,7 +3,7 @@
 // safety showcase, the self-check, the daily quiz, the battle and the
 // edition hint. The three.js scene itself draws on a canvas; what is
 // compared is what the page around it does.
-import { databaseSql, expect, expirePageCaches, focused, localStorageItem, mobileOnly, open, recordGaEvents, requestsDuring, sqlText, test } from "../lib.mjs";
+import { databaseSql, desktopOnly, expect, expirePageCaches, focused, localStorageItem, mobileOnly, open, recordGaEvents, requestsDuring, sqlText, test } from "../lib.mjs";
 
 const scene = (page) => page.locator("figure[data-story-scene]");
 const controls = (page) => scene(page).getByText("장면 조작");
@@ -153,6 +153,45 @@ test.describe("the recent deck", () => {
       const image = item.locator("img[data-meme-card-art]");
       await expect(image).toBeVisible();
       await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    }
+  });
+
+  // The seeds have no YouTube video on the deck: "그림 카드 밈" is given one
+  // for this scenario, and its art is made the representative again after.
+  test("plays a recent card's video, muted and at 1280×720, once the mouse stays", async ({ page, isMobile }) => {
+    desktopOnly(isMobile);
+    const meme = "'00000000-0000-4000-8000-000000000201'";
+    databaseSql(`begin;
+      update meme_contents set is_representative = false where meme_id = ${meme} and type = 'image';
+      insert into meme_contents (meme_id, type, platform, url, content_id, is_representative, availability, moderation_status, manual_video_verified)
+        values (${meme}, 'video', 'youtube', 'https://www.youtube.com/watch?v=pgHover0001', 'pgHover0001', true, 'live', 'approved', false);
+      commit;`);
+    await expirePageCaches();
+    try {
+      const asked = [];
+      await page.route("https://www.youtube-nocookie.com/**", (route) => {
+        asked.push(route.request().url());
+        return route.fulfill({ contentType: "text/html", body: "<!doctype html><p>player</p>" });
+      });
+      await open(page, "/");
+      const item = deck(page).getByRole("list", { name: "필터된 최근 항목" }).getByRole("listitem").filter({ has: page.locator("img[data-youtube-id]") });
+      await expect(item).toHaveCount(1);
+      await item.scrollIntoViewIfNeeded();
+      await expect(item.locator("[data-meme-card-play]")).toBeVisible();
+      expect(asked).toEqual([]);
+      await item.locator("a[data-meme-card]").hover();
+      const player = item.locator("iframe");
+      await expect(player).toHaveCount(1);
+      await expect(player).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\/pgHover0001\?autoplay=1&mute=1&/);
+      expect(await player.evaluate((frame) => [frame.offsetWidth, frame.offsetHeight])).toEqual([1280, 720]);
+      await page.mouse.move(0, 0);
+      await expect(player).toHaveCount(0);
+    } finally {
+      databaseSql(`begin;
+        delete from meme_contents where meme_id = ${meme} and content_id = 'pgHover0001';
+        update meme_contents set is_representative = true where meme_id = ${meme} and type = 'image';
+        commit;`);
+      await expirePageCaches();
     }
   });
 
@@ -350,6 +389,10 @@ test.describe("the community battle", () => {
   });
 
   test("the periods switch in place", async ({ page, isMobile }) => {
+    // b4-seed.sql puts this month's entries after the month began but before
+    // today. On the 1st (Asia/Seoul) there is no such time: they land on today.
+    const seoulDay = new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCDate();
+    test.skip(seoulDay === 1, "On the 1st, this month and today are the same period in b4-seed.sql");
     await open(page, "/");
     const battle = page.locator("section").filter({ has: page.getByRole("heading", { name: "밈대결" }) });
     const tabs = battle.getByRole("tablist", { name: "밈대결 기간" });

@@ -1,0 +1,111 @@
+{
+  "slice": 0,
+  "checked_at": "2026-11-30T16:38:21.000Z",
+  "results": [
+    {
+      "meme_slug": "라우럴",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=VysCULEzWuA",
+          "platform": "youtube",
+          "external_id": "VysCULEzWuA",
+          "title": "[페이스캠4K] 지수 'ADDICTED' (JISOO FaceCam) @SBS Inkigayo 261108",
+          "channel_name": "SBSKPOP ZOOM",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "밈이 나온 2026-11-08 인기가요 무대의 SBS 공식 페이스캠. 뉴시스 기사가 같은 무대를 지목한다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "연애의-조건-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=NPqtL1dtrlA",
+          "platform": "youtube",
+          "external_id": "NPqtL1dtrlA",
+          "title": "[MV] BESTie(베스티) _ Love Options(연애의 조건)",
+          "channel_name": "1theK (원더케이)",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "챌린지의 바탕이 된 베스티 '연애의 조건' 원곡 공식 MV. 레이블 공식 채널 1theK 업로드."
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=srEFpCfThNQ",
+          "platform": "youtube_shorts",
+          "external_id": "srEFpCfThNQ",
+          "title": "#연애의조건🤍#최예나 #예나 #YENA",
+          "channel_name": "YENA(최예나)",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "가수 최예나 본인 공식 채널이 올린 '연애의 조건' 손 안무 챌린지 참여 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "맥도날드-랩-주문",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=PnaKtFPlKoo",
+          "platform": "youtube",
+          "external_id": "PnaKtFPlKoo",
+          "title": "맥도날드에서 랩으로 주문하는 존박(with 로꼬)",
+          "channel_name": "존이냐박이냐",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "밈이 나온 바로 그 영상. 존박 본인 채널 '존이냐박이냐'의 원본 업로드이고 기사 두 건이 이 영상을 지목한다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "이거-제-이모지야",
+      "decision": "none",
+      "note": "유래는 A2O LITE 아이찡의 인터뷰 영상인데 퍼진 원본이 인스타그램(instagram.com/p/Degyrp0PL1Q)이다. 유튜브 공식 인터뷰(KBS 뮤직뱅크 gE0x0sP3a7A, 쇼챔피언 X5C40RxMSy8) 자막에는 이 말이 없고, KBS 뮤직뱅크 무대 영상(hiAW8vJhk0U)은 제목만 문구를 빌린 것이라 밈 장면이 아니다."
+    },
+    {
+      "meme_slug": "나이별-반응-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=nSbNe5KNDlw",
+          "platform": "youtube_shorts",
+          "external_id": "nSbNe5KNDlw",
+          "title": "음악 전공 호소인 나이별 반응",
+          "channel_name": "앤톤윤TV",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "원본이 따로 없는 포맷 밈이다. 크리에이터 본인 채널 앤톤윤TV가 올린 '나이별 반응' 포맷 참여 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "친한-친구-이름-대기-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=JO-EOAQM4qc",
+          "platform": "youtube_shorts",
+          "external_id": "JO-EOAQM4qc",
+          "title": "친한 친구 이름 대기",
+          "channel_name": "STAYC",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "원본이 따로 없는 포맷 밈이다. 그룹 STAYC 공식 채널이 올린 '친한 친구 이름 대기' 챌린지 참여 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "전여친-감자칼",
+      "decision": "none",
+      "note": "스레드 사연에서 나온 밈이라 유래 영상이 없다. 유튜브에는 흑백리뷰(La46pnJPArk) 같은 해설 영상만 있고 공식·원본이 아니다."
+    },
+    {
+      "meme_slug": "한한미일",
+      "decision": "none",
+      "note": "원본은 일본인 크리에이터 soya의 인스타그램 릴스다. 유튜브에서 같은 영상의 공식 업로드를 찾지 못했다."
+    }
+  ]
+}

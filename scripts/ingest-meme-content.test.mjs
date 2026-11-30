@@ -280,6 +280,22 @@ test("accepts a public video when either contents or media is present", () => {
   assert.equal(withMedia.summary.meme_media.insert, 1);
 });
 
+test("adds a video to a meme that is only in the catalog, and to no other", () => {
+  const content = (slug) => ({ meme_slug: slug, url: "https://www.youtube.com/watch?v=abcdefghijk", type: "embed", moderation_status: "approved", content_id: "abcdefghijk" });
+  const input = batch({
+    memes: [],
+    sources: [],
+    catalog: { memes: [{ slug: "catalog-only", title: "카탈로그에만 있는 밈" }] },
+    contents: [content("catalog-only"), content("nowhere")],
+  });
+  const plan = planContentBatch(input, { now: NOW });
+  assert.equal(plan.summary.meme_contents.insert, 1);
+  assert.match(reasons(plan, "meme_contents", "nowhere\n1").join("\n"), /not in this batch or the catalog/);
+  const sql = buildContentSql(input, { now: NOW });
+  assert.match(sql, /where meme\.slug = 'catalog-only'/);
+  assert.doesNotMatch(sql, /insert into public\.memes/);
+});
+
 test("preserves a video ID only when it matches its playback URL", () => {
   const content = { meme_slug: "pending-example", url: "https://www.youtube.com/watch?v=abcdefghijk", type: "embed", moderation_status: "pending", content_id: "abcdefghijk" };
   const input = batch({ contents: [content] });

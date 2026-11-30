@@ -1,6 +1,6 @@
 // Batch B2, the list and exploration pages: what their own controls and
 // links do. The frame of each is checked in documents.spec.mjs.
-import { expect, open, recordGaEvents, test } from "../lib.mjs";
+import { desktopOnly, expect, open, recordGaEvents, test } from "../lib.mjs";
 
 test.describe("the meme directory", () => {
   test("pages through the list in order and opens a meme", async ({ page }) => {
@@ -90,6 +90,88 @@ test.describe("the meme card", () => {
     const still = card(page, "유튜브 영상 밈");
     await expect(still.locator('[data-meme-card-art="fallback"]')).toHaveCount(1, { timeout: 10_000 });
     await expect(still.locator("img")).toHaveCount(0);
+  });
+
+  // The hover player (DESIGN.md §20): YouTube answers a 1280×720 player with
+  // 720p or better, so the page lays it out at that size and scales it down.
+  test("plays a YouTube card's video, muted and large, once the mouse stays", async ({ page, isMobile }) => {
+    desktopOnly(isMobile);
+    await stubOutside(page);
+    const asked = [];
+    await page.route("https://www.youtube-nocookie.com/**", (route) => {
+      asked.push(route.request().url());
+      return route.fulfill({ contentType: "text/html", body: "<!doctype html><p>player</p>" });
+    });
+    await open(page, "/collections/challenge");
+    const youtube = card(page, "유튜브 영상 밈");
+    const link = youtube.locator("a[data-meme-card]");
+    const player = youtube.locator("iframe");
+    await expect(youtube.locator("[data-meme-card-play]")).toBeVisible();
+    // The card that has no YouTube video has no play mark.
+    await expect(card(page, "틱톡 챌린지 밈").locator("[data-meme-card-play]")).toHaveCount(0);
+
+    // A keyboard focus alone starts nothing, and nothing is asked of YouTube.
+    await link.focus();
+    await page.waitForTimeout(900);
+    await expect(player).toHaveCount(0);
+    expect(asked).toEqual([]);
+
+    await link.hover();
+    await expect(player).toHaveCount(1);
+    await expect(player).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\/b2Video0001\?autoplay=1&mute=1&playsinline=1&controls=0&/);
+    // Laid out at 1280×720, shown at the size of the card.
+    expect(await player.evaluate((frame) => [frame.offsetWidth, frame.offsetHeight])).toEqual([1280, 720]);
+    const shown = await player.boundingBox();
+    const art = await youtube.locator(".meme-card-art").evaluate((element) => [element.clientWidth, element.clientHeight]);
+    // (The art leans 6% toward a mouse that is on the card.)
+    expect(shown.width).toBeLessThanOrEqual(art[0] * 1.07);
+    expect(shown.height).toBeLessThanOrEqual(art[1] * 1.07);
+    expect(shown.width / shown.height).toBeCloseTo(16 / 9, 1);
+    await expect(youtube.locator("[data-meme-card-play]")).toBeVisible();
+
+    // Leaving the card takes the player away at once; one player at a time.
+    const other = card(page, "틱톡 챌린지 밈").locator("a[data-meme-card]");
+    await other.hover();
+    await expect(player).toHaveCount(0);
+    await link.hover();
+    await expect(player).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(player).toHaveCount(0);
+    // Following the card still follows its link.
+    await link.click();
+    await expect(page).toHaveURL(/\/memes\/pgb2ytv2-/);
+  });
+
+  test("plays a Short in a 720×1280 player", async ({ page, isMobile }) => {
+    desktopOnly(isMobile);
+    await stubOutside(page);
+    await page.route("https://www.youtube-nocookie.com/**", (route) => route.fulfill({ contentType: "text/html", body: "<!doctype html><p>player</p>" }));
+    await open(page, "/collections/challenge");
+    const youtube = card(page, "유튜브 영상 밈");
+    // The seed has no Short on a list: mark this card as the server marks one.
+    await youtube.locator("img[data-youtube-id]").evaluate((image) => image.setAttribute("data-youtube-short", ""));
+    await youtube.locator("a[data-meme-card]").hover();
+    const player = youtube.locator("iframe");
+    await expect(player).toHaveCount(1);
+    expect(await player.evaluate((frame) => [frame.offsetWidth, frame.offsetHeight])).toEqual([720, 1280]);
+    const shown = await player.boundingBox();
+    expect(shown.width / shown.height).toBeCloseTo(9 / 16, 1);
+  });
+
+  test("never starts a hover player on a touch screen", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "a phone-width behaviour");
+    await stubOutside(page);
+    const asked = [];
+    await page.route("https://www.youtube-nocookie.com/**", (route) => {
+      asked.push(route.request().url());
+      return route.abort();
+    });
+    await open(page, "/collections/challenge");
+    const youtube = card(page, "유튜브 영상 밈");
+    await youtube.locator("a[data-meme-card]").dispatchEvent("pointerover", { pointerType: "mouse", bubbles: true });
+    await page.waitForTimeout(900);
+    await expect(youtube.locator("iframe")).toHaveCount(0);
+    expect(asked).toEqual([]);
   });
 
   test("plays one TikTok post in a dialog, and closes it with Escape or its button", async ({ page }) => {

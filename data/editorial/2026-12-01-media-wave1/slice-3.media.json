@@ -1,0 +1,692 @@
+{
+  "slice": 3,
+  "checked_at": "2026-11-30T16:41:21.000Z",
+  "results": [
+    {
+      "meme_slug": "메이플스토리-초딩-열풍",
+      "decision": "none",
+      "note": "게임 서비스 현상이라 유래가 된 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "노래방-문화-확산",
+      "decision": "none",
+      "note": "문화 현상으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "편도족",
+      "decision": "none",
+      "note": "신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "클럽하우스-열풍",
+      "decision": "none",
+      "note": "앱 열풍으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "런닝맨-배신의-아이콘",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=wCPz-1gJt_c",
+          "platform": "youtube",
+          "external_id": "wCPz-1gJt_c",
+          "title": "《FUNNY》 Running Man 런닝맨｜‘배신의 아이콘’ 이광수 “똑바로 살아보겠다” 대국민 사죄 EP412 20160103",
+          "channel_name": "런닝맨 - 스브스 공식 채널",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 런닝맨 공식 채널의 EP412(2016-01-03) 클립으로, '배신의 아이콘' 이광수가 대국민 사죄를 하는 장면이 담겼다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "인생네컷-열풍",
+      "decision": "none",
+      "note": "사진관 유행 현상으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "거지방",
+      "decision": "none",
+      "note": "오픈채팅방 문화로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "냉파",
+      "decision": "none",
+      "note": "절약법 신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "얼리-엑세스-닭장-비유-짤",
+      "decision": "none",
+      "note": "디시인사이드 게시물 이미지로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "런닝맨-월요커플",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=i3-nTtPCDhk",
+          "platform": "youtube",
+          "external_id": "i3-nTtPCDhk",
+          "title": "[월요커플]지효만 바라보고 게임하는 개리 @런닝맨 131006",
+          "channel_name": "런닝맨 - 스브스 공식 채널",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 런닝맨 공식 채널이 올린 '월요커플' 클립(2013-10-06 방송)으로 개리·송지효 커플 케미가 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "나만-없어-고양이",
+      "decision": "none",
+      "note": "커뮤니티 이미지 유행으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "이광수-기린",
+      "decision": "none",
+      "note": "공식 영상은 있으나 SD: https://www.youtube.com/watch?v=7fbg5JoNvlI (SBS 런닝맨 공식 채널, maxresdefault 404) — 같은 별명 클립 t7P71KiRPsk·UZbsie7sF4Q도 SD."
+    },
+    {
+      "meme_slug": "지식인",
+      "decision": "none",
+      "note": "서비스 이름에서 온 말로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "보고-있나?",
+      "decision": "none",
+      "note": "무한도전 2011 조정특집(조인성 편) 공식 업로드는 있으나(MBCentertainment oBInk1GqDqI 등) '보고 있나?' 대사가 나오는 장면을 확인하지 못해 넣지 않는다."
+    },
+    {
+      "meme_slug": "포켓몬스터-열풍",
+      "decision": "none",
+      "note": "게임·애니 열풍으로 특정 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "콩라인",
+      "decision": "none",
+      "note": "프로게이머 별명에서 온 말로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "지하철-개똥녀-사건",
+      "decision": "none",
+      "note": "커뮤니티 사진에서 시작한 사건으로 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "봉숭아학당",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=cBY5gg7t9fg",
+          "platform": "youtube",
+          "external_id": "cBY5gg7t9fg",
+          "title": "[크큭티비] 봉숭아학당 : 312회 출산드라님! 요즘 다이어트 하신다면서요?",
+          "channel_name": "KBS COMEDY: 크큭티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 공식 코미디 채널 크큭티비의 개그콘서트 '봉숭아학당' 312회 코너 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "오또케-짤",
+      "decision": "none",
+      "note": "디시인사이드 이미지 밈으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "미생-신드롬",
+      "decision": "none",
+      "note": "웹툰에서 온 유행으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "됐어!-나-빈정-상했어!",
+      "decision": "none",
+      "note": "KBS 개그콘서트 '감수성' 코너 대사이나 이 대사가 나오는 공식 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "고구마(유행어)",
+      "decision": "none",
+      "note": "커뮤니티 은어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "먹방",
+      "decision": "none",
+      "note": "장르 이름으로 단일 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "짤방",
+      "decision": "none",
+      "note": "게시판 용어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "명언--박명수",
+      "decision": "none",
+      "note": "이미지 짤 형식으로 단일 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "야매토끼-오므라이스-짤방",
+      "decision": "none",
+      "note": "웹툰 이미지에서 온 짤로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "현타",
+      "decision": "none",
+      "note": "일상 신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "내돈내산",
+      "decision": "none",
+      "note": "소비자 해시태그로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "종결자/종결스펙",
+      "decision": "none",
+      "note": "게임 커뮤니티 용어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "충성",
+      "decision": "none",
+      "note": "군대 경례 구호로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "노베(노베이스)",
+      "decision": "none",
+      "note": "입시 커뮤니티 용어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "나비약",
+      "decision": "none",
+      "note": "언론·커뮤니티 은어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "걸로체",
+      "decision": "none",
+      "note": "SBS 드라마 '신사의 품격' 장동건의 말투이나 해당 장면의 공식 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "조현아-줄게",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=ZTpLdZnmlXk",
+          "platform": "youtube",
+          "external_id": "ZTpLdZnmlXk",
+          "title": "줄게 - 조현아 [뮤직뱅크/Music Bank] | KBS 240705 방송",
+          "channel_name": "KBS Kpop",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "밈의 출발점인 2024-07-05 KBS 뮤직뱅크 '줄게' 무대를 KBS Kpop 공식 채널이 올린 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "봄이구나",
+      "decision": "none",
+      "note": "크리스티나가 인스타그램에 올린 영상에서 시작해 YouTube 원본이 없다."
+    },
+    {
+      "meme_slug": "프로불편러",
+      "decision": "none",
+      "note": "커뮤니티 용어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "쌀먹",
+      "decision": "none",
+      "note": "게이머 은어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "숨듣명",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=1IGlMlf57ek",
+          "platform": "youtube",
+          "external_id": "1IGlMlf57ek",
+          "title": "[문명특급 EP.30] 숨어서 듣는 명곡 아는 사람? (feat.노동요) / 스브스뉴스",
+          "channel_name": "스브스뉴스 SUBUSUNEWS",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "2018년 11월 SBS 문명특급 EP.30 '숨어서 듣는 명곡 아는 사람?' — 숨듣명이 시작된 편을 SBS 공식 채널이 올렸다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "그-어려운-걸-해냅니다",
+      "decision": "none",
+      "note": "KBS '태양의 후예' 유시진 대사이나 이 대사가 나오는 공식 클립을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "하니-푸른-산호초",
+      "decision": "none",
+      "note": "2024 도쿄돔 팬미팅 무대의 공식 채널 업로드를 찾지 못했다(확인된 영상은 팬 채널·뉴스 해설뿐)."
+    },
+    {
+      "meme_slug": "자려고-누웠는데-양의지",
+      "decision": "none",
+      "note": "팬이 만든 응원가 개사 영상이 유래로 공식 채널 영상이 아니다."
+    },
+    {
+      "meme_slug": "귀차니즘",
+      "decision": "none",
+      "note": "온라인 조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "으리",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=NFnEPyXapEQ",
+          "platform": "youtube",
+          "external_id": "NFnEPyXapEQ",
+          "title": "2014_비락식혜(으리의 김보성,20초)",
+          "channel_name": "팔도 공식 채널",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "2014년 5월 비락식혜 광고 '으리의 김보성' 20초판을 제조사 팔도 공식 채널이 올린 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "버라이어티-정신",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=krMWlcogNao",
+          "platform": "youtube",
+          "external_id": "krMWlcogNao",
+          "title": "[1박2일 스페셜] 버라이어티 정신!  \"전국일주\"│KBS 100502 방송",
+          "channel_name": "KBS Entertain: 깔깔티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 공식 예능 채널의 '1박2일 스페셜 버라이어티 정신! 전국일주'(2010-05-02 방송) 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "날이-좋아서-날이-좋지-않아서",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=d4GaQ30slGI",
+          "platform": "youtube",
+          "external_id": "d4GaQ30slGI",
+          "title": "EP6-09 ❄명장면❄ \"날이 좋아서, 날이 좋지 않아서, 날이 적당해서\" 공유의 고백 | 도깨비",
+          "channel_name": "tvN DRAMA",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "tvN 드라마 공식 채널의 도깨비 EP6 명장면 '날이 좋아서, 날이 좋지 않아서, 날이 적당해서' 공유의 고백."
+        }
+      ]
+    },
+    {
+      "meme_slug": "컴눈명",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=7NLT5UcbvOo",
+          "platform": "youtube",
+          "external_id": "7NLT5UcbvOo",
+          "title": "(ENG) 1️⃣어제 내 세상이 무너졌어 한순간에 활동 접더라 너무 힘들어 내 목숨을 가져가도 좋아 제발 다시 컴백해줘 (feat.컴눈명) / [문명특급 EP.178]",
+          "channel_name": "MMTG 문명특급",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "문명특급이 컴눈명(다시 컴백해도 눈감아 줄 명곡) 프로젝트를 시작한 편을 MMTG 문명특급 공식 채널이 올렸다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "합시다-러브",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=kGj0374osLM",
+          "platform": "youtube",
+          "external_id": "kGj0374osLM",
+          "title": "Mr. Sunshine '합시다. 러브. 나랑 같이' 애신에게 다가선 유진 180722 EP.6 | tvN 180722 방송",
+          "channel_name": "tvN DRAMA",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "tvN 드라마 공식 채널의 미스터 션샤인 EP.6 클립 '합시다. 러브. 나랑 같이'."
+        }
+      ]
+    },
+    {
+      "meme_slug": "라떼는-말이야",
+      "decision": "none",
+      "note": "세태 풍자 말로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "권상우-소라게",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=xPdtXJvsnnU",
+          "platform": "youtube",
+          "external_id": "xPdtXJvsnnU",
+          "title": "그 때 그 짤방 '연예계 대표 슬픈 소라게'Be representative of entertainment industry",
+          "channel_name": "MBCdrama",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 드라마 공식 채널의 '연예계 대표 슬픈 소라게' 클립으로 슬픈연가 권상우 소라게 짤을 다룬다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "소는-누가-키울-거야",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Fsm-xGn8t2M",
+          "platform": "youtube",
+          "external_id": "Fsm-xGn8t2M",
+          "title": "[크큭티비] 금요스트리밍 : 두분토론 몰아보기 1탄!",
+          "channel_name": "KBS COMEDY: 크큭티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 크큭티비 공식 채널의 2010년 '두분토론' 546~565회 몰아보기로, 약 21분 지점에서 '소는 누가 키워' 대사가 나온다(자막으로 확인)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "쿨하지-못해-미안해",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=jh0NT2EYarA",
+          "platform": "youtube",
+          "external_id": "jh0NT2EYarA",
+          "title": "유희열의 스케치북 - UV - 쿨하지 못해 미안해, 난 진짜 괜찮은뎅 20181019",
+          "channel_name": "KBS Kpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS Kpop 공식 채널의 '유희열의 스케치북' UV 출연 영상으로 노래 '쿨하지 못해 미안해' 무대가 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "샹하이-로맨스-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=VTDw-VWYpVg",
+          "platform": "youtube",
+          "external_id": "VTDw-VWYpVg",
+          "title": "[MV] Orange Caramel - 샹하이 로맨스",
+          "channel_name": "PLEDIS ENTERTAINMENT",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "챌린지 곡 '샹하이 로맨스'의 공식 뮤직비디오(소속사 플레디스 엔터테인먼트 채널)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "맑눈광",
+      "decision": "none",
+      "note": "트위터 유래 신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "디바마을-퀸가비",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=ETG5J2FxZnU",
+          "platform": "youtube",
+          "external_id": "ETG5J2FxZnU",
+          "title": "[SUB]내 직업 몰라? Google me 📲 | 디바마을 퀸가비👑 | EP01",
+          "channel_name": "가비 걸 GABEE GIRL",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "가비 본인 채널 '가비 걸 GABEE GIRL'이 올린 웹예능 '디바마을 퀸가비' 1화."
+        }
+      ]
+    },
+    {
+      "meme_slug": "다나카-김경욱-부캐",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=1yltOKilU94",
+          "platform": "youtube",
+          "external_id": "1yltOKilU94",
+          "title": "일본으로 돌아간 다나카 \"한국생활 그리워 매일 눈물로 밤을 보내요\"",
+          "channel_name": "나몰라패밀리 핫쇼",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "다나카 본인(김경욱) 채널 '나몰라패밀리 핫쇼'의 영상으로 다나카 캐릭터와 한본어 말투가 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "예-셰프",
+      "decision": "none",
+      "note": "MBC 드라마 '파스타' 대사이나 이 대사가 나오는 공식 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "호날두-등-어시스트",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=rWWzqwvcN2w",
+          "platform": "youtube",
+          "external_id": "rWWzqwvcN2w",
+          "title": "호날두 '등 어시스트'…수비수 김영권 동점골로 이어졌다 / SBS",
+          "channel_name": "SBS 뉴스",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 뉴스 공식 채널의 영상 'Ronaldo's Back Assist... Leads to Equalizer by Defender Kim Young-gwon' — 밈이 된 장면 보도."
+        }
+      ]
+    },
+    {
+      "meme_slug": "이생망",
+      "decision": "none",
+      "note": "커뮤니티 은어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "서울의-봄-심박수-챌린지",
+      "decision": "none",
+      "note": "관객 SNS 인증 챌린지로 공식 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "3요",
+      "decision": "none",
+      "note": "기업 현장에서 생긴 신조어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "퍼가요",
+      "decision": "none",
+      "note": "싸이월드 댓글 관행으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "꼭짓점-댄스",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=I5pee7L9Kr8",
+          "platform": "youtube",
+          "external_id": "I5pee7L9Kr8",
+          "title": "전설은 아니고 레/전/드였던 김수로의 꼭짓점 D.A.N.C.E😎🕺 [상상플러스 레전드 11화] | KBS 060131 방송",
+          "channel_name": "KBS Entertain: 깔깔티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 공식 예능 채널의 상상플러스 레전드 11화(2006-01-31 방송)로 김수로의 꼭짓점 댄스가 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "떼껄룩",
+      "decision": "none",
+      "note": "해외 게임 대사의 음차로 국내 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "주작",
+      "decision": "none",
+      "note": "방송 은어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "대치맘",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=1XpyBBHTRhk",
+          "platform": "youtube",
+          "external_id": "1XpyBBHTRhk",
+          "title": "[휴먼다큐 자식이 좋다] EP.01 '엄마라는 이름으로'Jamie맘 이소담 씨의 별난 하루 (20250204 방송) #이수지 #핫이슈지 #자식이좋다",
+          "channel_name": "핫이슈지",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "이수지의 채널 '핫이슈지'가 올린 '휴먼다큐 자식이 좋다' EP.01 — 제이미맘 캐릭터가 처음 나온 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "고음불가",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=h9w8TWOJIC4",
+          "platform": "youtube",
+          "external_id": "h9w8TWOJIC4",
+          "title": "[크큭티비] 고음불가 : 327회 조성모 - To Heaven / 휘성 - 안 되나요",
+          "channel_name": "KBS COMEDY: 크큭티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 크큭티비 공식 채널의 개그콘서트 '고음불가' 327회 코너 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "너프",
+      "decision": "none",
+      "note": "게임 용어로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "김선-감성-모르면-나가라",
+      "decision": "none",
+      "note": "인스타그램 릴스 댓글에서 시작해 YouTube 원본이 없다."
+    },
+    {
+      "meme_slug": "파검-흰금",
+      "decision": "none",
+      "note": "텀블러 사진에서 시작한 이미지 논쟁으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "출산드라",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=cBY5gg7t9fg",
+          "platform": "youtube",
+          "external_id": "cBY5gg7t9fg",
+          "title": "[크큭티비] 봉숭아학당 : 312회 출산드라님! 요즘 다이어트 하신다면서요?",
+          "channel_name": "KBS COMEDY: 크큭티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 크큭티비 공식 채널의 '봉숭아학당 312회 출산드라님! 요즘 다이어트 하신다면서요?' 코너 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "스윙스-x밈",
+      "decision": "none",
+      "note": "후기·댓글 유행으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "가는-거야",
+      "decision": "none",
+      "note": "노홍철의 말버릇으로 단일 유래 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "양준일-신드롬",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=8h3JPJjjbjQ",
+          "platform": "youtube",
+          "external_id": "8h3JPJjjbjQ",
+          "title": "[슈가송] 시대를 앞서간 비운의 천재 양준일의 ′리베카′♬ 슈가맨3(SUGARMAN3) 2회",
+          "channel_name": "JTBC Entertainment",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "JTBC 공식 채널의 슈가맨3 2회 '리베카' 무대(2019-12) — 신드롬을 키운 방송 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "시월드",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=J_JOkJOmFNo",
+          "platform": "youtube",
+          "external_id": "J_JOkJOmFNo",
+          "title": "[올 타임 레전드] 넝쿨째 굴러온 시월드 ＜넝쿨째 굴러온 당신＞ [연중 라이브] | KBS 210219 방송",
+          "channel_name": "KBS Entertain",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 공식 예능 채널의 '올 타임 레전드 넝쿨째 굴러온 시월드' 영상으로 드라마 시월드 장면을 다룬다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "매드몬스터",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=-1CxQjBnqP0",
+          "platform": "youtube",
+          "external_id": "-1CxQjBnqP0",
+          "title": "[4K] Mad Monster (매드몬스터) - Mine Rudolph (내 루돌프) Official MV",
+          "channel_name": "빵송국",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "빵송국(곽범·이창호) 공식 채널의 매드몬스터 '내 루돌프' 공식 MV."
+        }
+      ]
+    },
+    {
+      "meme_slug": "스껄하네",
+      "decision": "none",
+      "note": "인스타그램 릴스에서 시작해 YouTube 원본을 찾지 못했다."
+    },
+    {
+      "meme_slug": "애매하긴-해",
+      "decision": "none",
+      "note": "숏박스 '이진' 시리즈에서 나왔으나 해당 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "그때-그때-달라요",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=rpMrFegoDQc",
+          "platform": "youtube",
+          "external_id": "rpMrFegoDQc",
+          "title": "[웃찾사 레전드 코너] 웃찾사 EP 79 / '택아' '그때 그때 달라요'",
+          "channel_name": "SBS 옛날 예능 - 빽능",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 공식 옛날 예능 채널 빽능의 웃찾사 EP79 '그때 그때 달라요' 코너 영상."
+        }
+      ]
+    },
+    {
+      "meme_slug": "이거-웬-황당한-시추에이션",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=C7YADf9cfjE",
+          "platform": "youtube",
+          "external_id": "C7YADf9cfjE",
+          "title": "˝이 무슨 퐝당한 시츄에이숀~?˝ 집으로 돌아온 희진을 반기는 건 검고 낯선 사람들과,,👥 사랑,,,💗? | 프란체스카⏱오분순삭 MBC050131방송",
+          "channel_name": "오분순삭",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 공식 채널의 '안녕, 프란체스카'(2005-01-31 방송) 안성댁 '황당한 시추에이션' 장면 클립."
+        }
+      ]
+    },
+    {
+      "meme_slug": "와-샌즈",
+      "decision": "none",
+      "note": "게임 팬덤 놀이로 공식 유래 영상이 없다."
+    }
+  ]
+}

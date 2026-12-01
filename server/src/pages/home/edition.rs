@@ -72,7 +72,8 @@ fn newest(available: &[LocalizedMeme]) -> Vec<&LocalizedMeme> {
     sorted
 }
 
-/// The cards of the newest translations, linked to their edition pages.
+/// The cards of the newest translations, linked to their edition pages,
+/// without a phrase card for a picture.
 fn deck(code: &'static str, available: &[LocalizedMeme]) -> Vec<Markup> {
     newest(available)
         .into_iter()
@@ -81,6 +82,7 @@ fn deck(code: &'static str, available: &[LocalizedMeme]) -> Vec<Markup> {
             let href = localized(code, &meme_path(&meme.short_id, &meme.slug));
             meme_card::card_priority(&meme.card, Some(&href), index < 2, code)
         })
+        .filter(|card| !front::is_phrase_card(card))
         .collect()
 }
 

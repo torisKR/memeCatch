@@ -49,7 +49,13 @@ pub fn localized(code: &str, path: &str) -> String {
 async fn fetch(state: &AppState) -> Data {
     let recent = explore::recent_image_cards(state, RECENT_POOL)
         .await
-        .map(|cards| front::recent_mix(cards, |(meme, _)| meme));
+        .map(|cards| {
+            let scenes = cards
+                .into_iter()
+                .filter(|(_, card)| !front::is_phrase_card(card))
+                .collect();
+            front::recent_mix(scenes, |(meme, _)| meme)
+        });
     let weekly = match weekly::issues().first() {
         Some(issue) => weekly::public_items(&state.db, issue)
             .await

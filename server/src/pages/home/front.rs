@@ -14,6 +14,15 @@ use crate::pages::labels::{self, SafetyLevel};
 use crate::pages::meme_card::{self, CardMeme};
 use crate::pages::weekly::{self, Issue, Item};
 
+/// The address of a phrase card drawn as an image (`meme_card`'s owned
+/// art): the home shows original scenes, never one (02-plan §6.1, S-3).
+const PHRASE_CARD: &str = "/api/media/meme-card-art/";
+
+/// Whether a rendered card shows a phrase card as its picture.
+pub fn is_phrase_card(card: &Markup) -> bool {
+    card.0.contains(PHRASE_CARD)
+}
+
 /// How many recent memes the page shows.
 pub const RECENT: usize = 6;
 /// The same group may follow itself once, not twice.
@@ -233,6 +242,16 @@ mod tests {
                 !(group(window[0]) == group(window[1]) && group(window[1]) == group(window[2]))
             );
         }
+    }
+
+    #[test]
+    fn a_phrase_card_is_recognised_by_its_art() {
+        assert!(is_phrase_card(
+            &html! { img src="/api/media/meme-card-art/a.webp"; }
+        ));
+        assert!(!is_phrase_card(
+            &html! { img src="https://i.ytimg.com/vi/x/hqdefault.jpg"; }
+        ));
     }
 
     #[test]

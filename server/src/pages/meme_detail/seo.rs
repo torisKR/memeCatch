@@ -23,22 +23,25 @@ fn chars(text: &str) -> usize {
     text.chars().count()
 }
 
-/// `memeSeoTitle("ko", title)`: the longest pattern whose full title, brand
-/// included, stays within about 60 characters.
-/// `memeSeoTitle("ko", title, { houseOriginal })`: a house original's
-/// title speaks of how it was made, not where it came from.
+/// The search title (02 §6.2): `{제목} 뜻과 유래 — 원본 장면·쓰는 법`, or the
+/// longest shorter pattern whose full title, brand included, stays within
+/// about 60 characters. A house original's title speaks of how it was made,
+/// not where it came from, and it has no original scene.
 pub fn title(title: &str, house_original: bool) -> String {
     let clean = js::trim(title);
-    let about = if house_original {
-        "제작 배경"
+    let patterns = if house_original {
+        [
+            format!("{clean} 뜻과 제작 배경 — 쓰는 법"),
+            format!("{clean} 뜻과 제작 배경"),
+            format!("{clean} 뜻"),
+        ]
     } else {
-        "유래"
+        [
+            format!("{clean} 뜻과 유래 — 원본 장면·쓰는 법"),
+            format!("{clean} 뜻과 유래"),
+            format!("{clean} 뜻"),
+        ]
     };
-    let patterns = [
-        format!("{clean} 뜻·{about}, 지금 써도 될까?"),
-        format!("{clean} 뜻·{about}"),
-        format!("{clean} 뜻"),
-    ];
     let fits = |candidate: &String| chars(candidate) + chars(BRAND_SUFFIX) <= TITLE_TARGET_CHARS;
     let [long, medium, short] = patterns;
     if fits(&long) {
@@ -364,7 +367,7 @@ mod tests {
         // Both strings are those of the seeded meme pgrich01.
         assert_eq!(
             title(" 패리티 리치 ", false),
-            "패리티 리치 뜻·유래, 지금 써도 될까?"
+            "패리티 리치 뜻과 유래 — 원본 장면·쓰는 법"
         );
         assert_eq!(
             description(&input(
@@ -412,14 +415,20 @@ mod tests {
 
     #[test]
     fn a_long_title_falls_back_to_a_shorter_pattern() {
-        let long = "가".repeat(45);
-        assert_eq!(title(&long, false), format!("{long} 뜻·유래"));
-        let longer = "가".repeat(52);
+        // 19 characters of pattern and 6 of brand leave 35 for the name.
+        let fits = "가".repeat(35);
+        assert_eq!(
+            title(&fits, false),
+            format!("{fits} 뜻과 유래 — 원본 장면·쓰는 법")
+        );
+        let long = "가".repeat(36);
+        assert_eq!(title(&long, false), format!("{long} 뜻과 유래"));
+        let longer = "가".repeat(50);
         assert_eq!(title(&longer, false), format!("{longer} 뜻"));
         // Nothing fits: the shortest pattern is still used.
         let longest = "가".repeat(80);
         assert_eq!(title(&longest, false), format!("{longest} 뜻"));
-        assert_eq!(title("자작", true), "자작 뜻·제작 배경, 지금 써도 될까?");
+        assert_eq!(title("자작", true), "자작 뜻과 제작 배경 — 쓰는 법");
     }
 
     #[test]

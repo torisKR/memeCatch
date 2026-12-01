@@ -269,67 +269,78 @@ async fn about_db_counts_the_memes_that_pass_the_index_gate() {
 }
 
 #[tokio::test]
-async fn meme_db_document_is_indexed_only_when_it_passes_the_index_gate() {
+async fn meme_db_document_is_indexed_only_when_it_passes_the_publication_rule() {
     let memes = TestMemes::lock().await;
     memes.insert().await;
     let app = app(&database_url(), &[]).await;
-    let rich = get(app, "/memes/pt000001-axum-page-rich%20%EB%B0%88", &[]).await;
+    // A verified video, two sources and the index test (02 §4.1).
+    let public = get(app, "/memes/pt000003-axum-page-media", &[]).await;
+    // The same text and sources without a video.
+    let no_video = get(app, "/memes/pt000001-axum-page-rich%20%EB%B0%88", &[]).await;
     let thin = get(app, "/memes/pt000002-axum-page-thin", &[]).await;
     memes.remove().await;
 
-    assert_eq!(rich.status, StatusCode::OK);
-    let canonical = "https://memes.example/memes/pt000001-axum-page-rich%20%EB%B0%88";
+    assert_eq!(public.status, StatusCode::OK);
+    let canonical = "https://memes.example/memes/pt000003-axum-page-media";
     assert!(
-        rich.body
+        public
+            .body
             .contains(&format!(r#"<link rel="canonical" href="{canonical}">"#))
     );
-    assert!(rich.body.contains(&format!(
+    assert!(public.body.contains(&format!(
         r#"<link rel="alternate" hreflang="x-default" href="{canonical}">"#
     )));
     assert!(
-        !rich.body.contains(r#"name="robots""#),
+        !public.body.contains(r#"name="robots""#),
         "an indexable document has no robots meta"
     );
     // Text from the database is escaped in markup and in structured data.
     assert!(
-        rich.body
-            .contains("<title>테스트 &lt;밈&gt; 뜻·유래, 지금 써도 될까? | 밈캐치</title>")
+        public
+            .body
+            .contains("<title>테스트 &lt;밈&gt; 뜻과 유래 — 원본 장면·쓰는 법 | 밈캐치</title>")
     );
     // In structured data `<` is a JSON escape, so no value can close the script.
     assert!(
-        rich.body.contains(
+        public.body.contains(
             &r#""@type":"WebPage","name":"테스트 <밈>","description":"요약 & 설명""#
                 .replace('<', "\\u003c")
         )
     );
+    // No content review date: no `dateModified`, whatever `updated_at` says (02 §4.8).
+    assert!(!public.body.contains("dateModified"));
     assert!(
-        rich.body
-            .contains(r#""dateModified":"2026-02-10T11:12:13.456+00:00""#)
-    );
-    assert!(
-        rich.body
+        public
+            .body
             .contains(r#""citation":["https://news.example.org/a","https://namu.wiki/w/x"]"#)
     );
-    assert!(rich.body.contains(r#""@type":"BreadcrumbList""#));
-    // The share card is versioned by the row's clock, in milliseconds.
-    assert!(rich.body.contains(&format!(
-        r#"<meta property="og:image" content="{canonical}/opengraph-image-k2cx9c?v=1770721933456">"#
+    assert!(public.body.contains(r#""@type":"BreadcrumbList""#));
+    // The share card's version does not follow `updated_at` (1770721933456).
+    assert!(public.body.contains(&format!(
+        r#"<meta property="og:image" content="{canonical}/opengraph-image-k2cx9c?v="#
     )));
-    assert!(rich.body.contains(r#"<h1 class="meme-detail-title-title"#));
-    assert!(!rich.body.contains("아직 정리 중인 문서예요"));
+    assert!(!public.body.contains("v=1770721933456"));
+    assert!(
+        public
+            .body
+            .contains(r#"<h1 class="meme-detail-title-title"#)
+    );
 
-    assert_eq!(thin.status, StatusCode::OK);
-    assert!(
-        thin.body
-            .contains(r#"<meta name="robots" content="noindex, follow">"#)
-    );
-    assert!(
-        !thin.body.contains(r#""@type":"WebPage""#),
-        "a thin document is not a finished entry"
-    );
-    assert!(thin.body.contains(r#""@type":"BreadcrumbList""#));
-    assert!(thin.body.contains("아직 정리 중인 문서예요"));
-    assert!(thin.body.contains("출처 확인 중 · 정보가 바뀔 수 있어요."));
+    for page in [&no_video, &thin] {
+        assert_eq!(page.status, StatusCode::OK);
+        assert!(
+            page.body
+                .contains(r#"<meta name="robots" content="noindex, follow">"#)
+        );
+        assert!(
+            !page.body.contains(r#""@type":"WebPage""#),
+            "an unpublishable document is not a finished entry"
+        );
+        assert!(page.body.contains(r#""@type":"BreadcrumbList""#));
+        // No "still being written" note and no "sources being checked" banner.
+        assert!(!page.body.contains("아직 정리 중인 문서예요"));
+        assert!(!page.body.contains("출처 확인 중 · 정보가 바뀔 수 있어요."));
+    }
 }
 
 #[tokio::test]
@@ -476,7 +487,8 @@ async fn media_and_editorial_memes_are_native() {
     // An editorial meme renders without a row; an alias of one does not.
     let curated = get(native, "/memes/jkm2022k", &[]).await;
     let alias = get(native, "/memes/cssqxwmb", &[]).await;
-    // With the community on, the reaction bar and the comments are drawn.
+    // Even with the community on, the document draws no reaction bar and no
+    // comments (02 §6.2).
     let community = app(
         &database_url(),
         &[("NEXT_PUBLIC_COMMUNITY_ENABLED", "true")],
@@ -486,7 +498,7 @@ async fn media_and_editorial_memes_are_native() {
     memes.remove().await;
 
     assert_eq!(with_media.status, StatusCode::OK);
-    assert!(with_media.body.contains(r#"aria-label="대표 콘텐츠""#));
+    assert!(with_media.body.contains(r#"aria-labelledby="meme-scene""#));
     assert_eq!(curated.status, StatusCode::OK);
     assert!(curated.body.contains("중요한 건 꺾이지 않는 마음 (중꺾마)"));
     assert!(curated.body.contains(
@@ -494,22 +506,11 @@ async fn media_and_editorial_memes_are_native() {
     ));
     assert_eq!(alias.status, StatusCode::NOT_FOUND);
     assert_eq!(community_on.status, StatusCode::OK);
-    // The heading's label follows its icon (`kit::lead`).
-    assert!(
-        community_on
-            .body
-            .contains(r#"<h2 id="reaction-bar-title" class="text-lg font-bold">"#)
-    );
-    assert!(community_on.body.contains("이 밈, 어땠어요?</span></h2>"));
-    assert!(
-        community_on
-            .body
-            .contains(r#"<section aria-label="댓글" class="space-y-4" data-comments="#)
-    );
-    assert!(!community_on.body.contains("댓글은 곧 열려요"));
-    assert!(!with_media.body.contains("reaction-bar-title"));
-    // No "coming soon" block while the community is closed.
-    assert!(!with_media.body.contains("댓글은 곧 열려요"));
+    for page in [&community_on, &with_media] {
+        assert!(!page.body.contains("reaction-bar-title"));
+        assert!(!page.body.contains("data-comments"));
+        assert!(!page.body.contains("댓글은 곧 열려요"));
+    }
 }
 
 /// `NEXT_PUBLIC_SUBMISSIONS_OPEN=false`, as the server image now gets it from
@@ -531,9 +532,9 @@ async fn closed_submissions_close_the_endpoint_and_hide_the_form() {
     for app in [closed_app] {
         let page = get(app, "/memes/pt000003-axum-page-media", &[]).await;
         assert_eq!(page.status, StatusCode::OK);
-        assert!(page.body.contains(r#"aria-label="대표 콘텐츠""#));
+        assert!(page.body.contains(r#"aria-labelledby="meme-scene""#));
         assert!(!page.body.contains("data-contribute"));
-        assert!(!page.body.contains("이 문서에 출처·예문 보태기"));
+        assert!(!page.body.contains("출처·예문 보태기"));
     }
 
     let request = Request::builder()

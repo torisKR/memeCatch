@@ -269,12 +269,11 @@ pub fn section(passport: Option<&Passport>, code: &str) -> Markup {
                     }
                 }
             }
-            div class="mt-6 border-t border-border pt-5" {
-                h3 class="font-bold" { (copy.variant_title) }
-                p class="mt-1 text-sm text-muted" { (copy.variant_description) }
-                @if passport.variants.is_empty() {
-                    p class="mt-3 rounded-xl border border-border bg-surface px-3 py-3 text-sm text-muted" { (copy.no_variants) }
-                } @else {
+            // No "nothing linked yet" line: the part is drawn only with variants.
+            @if !passport.variants.is_empty() {
+                div class="mt-6 border-t border-border pt-5" {
+                    h3 class="font-bold" { (copy.variant_title) }
+                    p class="mt-1 text-sm text-muted" { (copy.variant_description) }
                     ul class="mt-3 grid gap-2 sm:grid-cols-2" {
                         @for variant in &passport.variants {
                             li {

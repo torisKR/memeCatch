@@ -40,6 +40,7 @@ pub mod search;
 pub mod slang;
 pub mod studio;
 pub mod timeline;
+pub(crate) mod video_audit;
 pub mod weekly;
 pub mod works;
 

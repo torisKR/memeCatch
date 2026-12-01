@@ -131,6 +131,7 @@ describe("review regressions", () => {
       writeFileSync(auditPath, JSON.stringify({ public_total: 1, memes: [memes[0]] }));
       const build = () => spawnSync(process.execPath, ["scripts/renewal/build-batches.mjs", auditPath, "--out", output]);
       expect(build().status).toBe(0);
+      expect(JSON.parse(readFileSync(join(output, "manifest.json"))).files["video-audit.json"]).toMatch(/^[a-f0-9]{64}$/);
       expect(build().status).toBe(1);
       writeFileSync(join(dir, "backup.jsonl"), JSON.stringify(backup[0]));
       expect(spawnSync(process.execPath, ["scripts/renewal/build-batches.mjs", "--prepare", output,
@@ -139,6 +140,19 @@ describe("review regressions", () => {
       const run = spawnSync(process.execPath, ["scripts/renewal/run-batch.mjs", output, "B5", "apply", "--", "psql"]);
       expect(run.status).toBe(1);
       expect(run.stderr.toString()).toContain("Checksum mismatch: prepared/B5.apply.sql");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("refuses to plan from an audit made with a different video audit file", () => {
+    const dir = mkdtempSync(join(tmpdir(), "renewal-video-audit-test-"));
+    try {
+      const auditPath = join(dir, "audit.json");
+      writeFileSync(auditPath, JSON.stringify({ public_total: 1, memes: [memes[0]], video_audit_sha256: "0".repeat(64) }));
+      const run = spawnSync(process.execPath, ["scripts/renewal/build-batches.mjs", auditPath, "--out", join(dir, "run")]);
+      expect(run.status).toBe(1);
+      expect(run.stderr.toString()).toContain("different video-audit.json");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -155,12 +169,12 @@ function psql(sql) {
   return result.stdout.trim();
 }
 
-function makeBatch(targets, mergeDecisions = { merges: [] }) {
+function makeBatch(targets, mergeDecisions = { merges: [] }, videoAudit) {
   const batchAudit = { memes: targets, public_total: targets.length };
   const plan = buildBatches(batchAudit, mergeDecisions);
   const rows = psql(plan.files["backup.sql"].replace(/^begin read only;\n|^commit;\n/gm, ""))
     .split("\n").filter(Boolean).map(JSON.parse);
-  return buildBatches(batchAudit, mergeDecisions, rows).files;
+  return buildBatches(batchAudit, mergeDecisions, rows, videoAudit).files;
 }
 
 function rollback(files, batch, receipt) {
@@ -181,6 +195,21 @@ function withRows(values, run) {
 }
 
 describe.skipIf(!container)("renewal SQL against migrations", () => {
+  it("demotes when only audited-out video is present and preserves an eligible alternate", () => {
+    withRows(`('${id(1)}','fixture1','excluded only','q2-excluded','approved',array[]::text[],now()),
+              ('${id(2)}','fixture2','eligible alternate','q2-alternate','approved',array[]::text[],now())`, () => {
+      const files = makeBatch([memes[0], row(2, "B1")], undefined, {
+        version: 1, checked_at: null, excluded: {"youtube:abcdefghijk": "no_hd"}, titles: {},
+      });
+      psql(`insert into public.meme_contents(meme_id,platform,type,url,content_id,moderation_status,availability)
+        values ('${id(1)}','YouTube Shorts','embed','https://www.youtube.com/shorts/abcdefghijk',null,'approved','live'),
+               ('${id(2)}','YouTube','embed','https://youtu.be/abcdefghijk?t=2',null,'approved','live'),
+               ('${id(2)}','YouTube','embed',null,'q2valid0001','approved','live');`);
+      psql(files["B1.apply.sql"]);
+      expect(psql(`select short_id,moderation_status from public.memes where id in ('${id(1)}','${id(2)}') order by short_id;`))
+        .toBe("fixture1|fact_checking\nfixture2|approved");
+    });
+  });
   it("never restores B1 rows skipped after a late video and edited later", () => {
     withRows(`('${id(1)}','fixture1','latevid','q1-latevid','approved',array['saved'],now())`, () => {
       const files = makeBatch([memes[0]]);

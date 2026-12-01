@@ -521,19 +521,21 @@ const DEMOTE: &str = "
            and (m.id = any($1::uuid[]) or $3)
            and exists (
                select 1 from public.meme_contents c
+                cross join lateral (/*VIDEO_ID*/) locator(id)
                 where c.meme_id = m.id and c.moderation_status = 'approved'
                   and c.availability in ('dead', 'region_blocked')
                   and lower(c.platform) in ('youtube', 'youtube_shorts', 'youtube shorts')
                   and c.type in ('video', 'embed')
-                  and (nullif(btrim(c.url), '') is not null or nullif(btrim(c.content_id), '') is not null)
+                  and locator.id is not null and locator.id <> all($4::text[])
            )
            and not exists (
                select 1 from public.meme_contents c
+                cross join lateral (/*VIDEO_ID*/) locator(id)
                 where c.meme_id = m.id and c.moderation_status = 'approved'
                   and c.availability in ('live', 'unchecked')
                   and lower(c.platform) in ('youtube', 'youtube_shorts', 'youtube shorts')
                   and c.type in ('video', 'embed')
-                  and (nullif(btrim(c.url), '') is not null or nullif(btrim(c.content_id), '') is not null)
+                  and locator.id is not null and locator.id <> all($4::text[])
            )
          order by m.id for update
     ), next as (
@@ -555,10 +557,15 @@ async fn demote(
     meme_ids: Vec<String>,
     recover: bool,
 ) -> sqlx::Result<Vec<String>> {
-    let (count, demoted): (i64, Vec<String>) = sqlx::query_as(DEMOTE)
+    let sql = DEMOTE.replace(
+        "/*VIDEO_ID*/",
+        include_str!("../../pages/youtube_video_id.sql"),
+    );
+    let (count, demoted): (i64, Vec<String>) = sqlx::query_as(sqlx::AssertSqlSafe(sql))
         .bind(meme_ids)
         .bind(DEMOTION_LIMIT)
         .bind(recover)
+        .bind(crate::pages::video_audit::AUDIT.excluded_ids())
         .fetch_one(tx)
         .await?;
     if count > DEMOTION_LIMIT {

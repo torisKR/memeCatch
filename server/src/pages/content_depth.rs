@@ -8,14 +8,13 @@
 
 use std::{collections::HashSet, sync::LazyLock};
 
+use std::borrow::Cow;
+
 use serde::Deserialize;
 use serde_json::Value;
 use url::Url;
 
-use crate::routes::public::{
-    js,
-    meme_delivery::{is_youtube_id, normalize_source_url},
-};
+use crate::routes::public::{js, meme_delivery::is_youtube_id};
 
 // CONTENT_DEPTH_THRESHOLDS.
 const MIN_PROSE_CHARS: usize = 250;
@@ -209,8 +208,13 @@ pub fn public_source_url(value: Option<&str>) -> Option<String> {
 
 /// `sourceDocumentKey`: two links to one document, apart from the anchor,
 /// are one source.
-pub fn source_document_key(url: &str) -> &str {
-    url.split('#').next().unwrap_or(url)
+pub fn source_document_key(url: &str) -> Cow<'_, str> {
+    super::video_audit::url_id(url)
+        .and_then(|id| super::video_audit::video_key(&id))
+        .map_or_else(
+            || Cow::Borrowed(url.split('#').next().unwrap_or(url)),
+            Cow::Owned,
+        )
 }
 
 /// `isContextSourceUrl`: a wiki explains the context; it is not the original.
@@ -228,7 +232,13 @@ fn distinct_source_count(sources: &[SourceRow]) -> usize {
         .iter()
         .filter(|source| is_public_display_source(source))
         .filter_map(|source| source.source_url.as_deref())
-        .map(|url| js::trim(url).to_lowercase())
+        .map(|url| {
+            let url = js::trim(url);
+            match source_document_key(url) {
+                Cow::Owned(youtube) => youtube,
+                Cow::Borrowed(_) => url.to_lowercase(),
+            }
+        })
         .filter(|url| !url.is_empty())
         .collect::<HashSet<_>>()
         .len()
@@ -244,14 +254,22 @@ fn is_renderable_content(content: &ContentRow) -> bool {
 
 /// At least one approved, available YouTube video or embed.
 pub fn has_verified_video(contents: &[ContentRow]) -> bool {
+    has_verified_video_with(contents, &super::video_audit::AUDIT)
+}
+
+pub(crate) fn has_verified_video_with(
+    contents: &[ContentRow],
+    audit: &super::video_audit::Audit,
+) -> bool {
     contents.iter().any(|content| {
-        verified_youtube_id(
+        verified_youtube_id_with(
             content.moderation_status.as_deref(),
             content.availability.as_deref(),
             content.kind.as_deref(),
             content.platform.as_deref(),
             content.content_id.as_deref(),
             content.url.as_deref(),
+            audit,
         )
         .is_some()
     })
@@ -266,6 +284,26 @@ pub(crate) fn verified_youtube_id(
     content_id: Option<&str>,
     url: Option<&str>,
 ) -> Option<String> {
+    verified_youtube_id_with(
+        status,
+        availability,
+        kind,
+        platform,
+        content_id,
+        url,
+        &super::video_audit::AUDIT,
+    )
+}
+
+pub(crate) fn verified_youtube_id_with(
+    status: Option<&str>,
+    availability: Option<&str>,
+    kind: Option<&str>,
+    platform: Option<&str>,
+    content_id: Option<&str>,
+    url: Option<&str>,
+    audit: &super::video_audit::Audit,
+) -> Option<String> {
     if status != Some("approved")
         || !matches!(availability, Some("live" | "unchecked"))
         || !matches!(kind, Some("video" | "embed"))
@@ -278,13 +316,13 @@ pub(crate) fn verified_youtube_id(
         return None;
     }
     let id = content_id.map(js::trim).filter(|id| is_youtube_id(id));
-    match url.map(js::trim).filter(|url| !url.is_empty()) {
-        Some(url) => normalize_source_url(url)
-            .filter(|source| matches!(source.platform, "youtube" | "youtube_shorts"))
-            .filter(|source| id.is_none_or(|id| source.external_id == id))
-            .map(|source| source.external_id),
+    let id = match url.map(js::trim).filter(|url| !url.is_empty()) {
+        Some(url) => {
+            super::video_audit::url_id(url).filter(|parsed| id.is_none_or(|id| parsed == id))
+        }
         None => id.map(str::to_owned),
-    }
+    }?;
+    (!audit.excludes(&id)).then_some(id)
 }
 
 /// Two distinct public documents, including at least one non-wiki source.
@@ -296,9 +334,8 @@ pub fn has_two_sources(sources: &[SourceRow]) -> bool {
         .filter(|source| is_public_display_source(source))
         .filter_map(|source| public_source_url(source.source_url.as_deref()))
     {
-        let document = source_document_key(&url);
-        has_non_wiki |= !is_context_source_url(document);
-        documents.insert(document.to_owned());
+        has_non_wiki |= !is_context_source_url(&url);
+        documents.insert(source_document_key(&url).into_owned());
         if has_non_wiki && documents.len() >= 2 {
             return true;
         }

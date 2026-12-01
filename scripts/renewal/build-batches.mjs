@@ -16,12 +16,31 @@ set local timezone = 'UTC';
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const publicStatuses = new Set(["approved", "limited"]);
 const notHouse = "m.origin_kind is distinct from 'house_original'";
-const video = `select 1 from public.meme_contents c
+const videoAuditPath = "data/editorial/2026-12-renewal/video-audit.json";
+const videoIdSql = readFileSync(join(root, "server/src/pages/youtube_video_id.sql"), "utf8");
+
+function video(excluded) {
+  const ids = `array[${excluded.map(literal).join(",")}]::text[]`;
+  return `select 1 from public.meme_contents c
+        cross join lateral (${videoIdSql}) locator(id)
        where c.meme_id = m.id and c.moderation_status = 'approved'
          and c.availability in ('live','unchecked')
          and lower(c.platform) in ('youtube','youtube_shorts','youtube shorts')
          and c.type in ('video','embed')
-         and (nullif(btrim(c.url), '') is not null or nullif(btrim(c.content_id), '') is not null)`;
+         and locator.id is not null and locator.id <> all(${ids})`;
+}
+
+function excludedVideos(audit) {
+  const key = /^youtube:[A-Za-z0-9_-]{11}$/;
+  const object = (value) => value && typeof value === "object" && !Array.isArray(value);
+  const text = (value) => typeof value === "string" && value.trim().length > 0;
+  require(audit.version === 1 && (audit.checked_at === null || /^\d{4}-\d{2}-\d{2}$/.test(audit.checked_at)) &&
+    object(audit.excluded) && object(audit.titles), "Invalid video audit file");
+  require(Object.entries(audit.excluded).every(([name, reason]) => key.test(name) && text(reason)) &&
+    Object.entries(audit.titles).every(([name, value]) => key.test(name) && text(value?.title) && text(value?.channel)),
+  "Invalid video audit entry");
+  return Object.keys(audit.excluded).map((key) => key.slice("youtube:".length)).sort();
+}
 
 function require(condition, message) {
   if (!condition) throw new Error(message);
@@ -117,9 +136,9 @@ function statusCondition(rows) {
      and ${notHouse}`;
 }
 
-function applyStatus(batch, rows) {
+function applyStatus(batch, rows, excluded = []) {
   const condition = statusCondition(rows);
-  const recheck = batch === "B1" ? `\n     and not exists (${video})` : "";
+  const recheck = batch === "B1" ? `\n     and not exists (${video(excluded)})` : "";
   return applyHeader + block(`${totalSql(batch, condition, rows.length)}
   with changed as (
     update public.memes m set moderation_status = 'fact_checking'
@@ -311,8 +330,9 @@ ${mergeWrites}
     `\\copy (select row_to_json(renewal_conflicts) from renewal_conflicts order by short_id) to stdout ${receiptCopy}\n`;
 }
 
-export function buildBatches(audit, decisions, backupRows) {
+export function buildBatches(audit, decisions, backupRows, videoAudit = JSON.parse(readFileSync(join(root, videoAuditPath)))) {
   const targets = targetsFrom(audit, decisions);
+  const excluded = excludedVideos(videoAudit);
   const counts = Object.fromEntries(Object.entries(targets).map(([batch, rows]) => [batch, rows.length]));
   const exceeded = applyOrder.filter((batch) => counts[batch] > limits[batch]);
   require(exceeded.length === 0, `Batch caps exceeded: ${exceeded.map((batch) =>
@@ -323,7 +343,7 @@ export function buildBatches(audit, decisions, backupRows) {
   for (const batch of applyOrder) {
     if (batch === "B5" && changes) files["B5.apply.sql"] = applyMerges(changes);
     if (batch !== "B5" || targets.B5.length === 0) {
-      files[`${batch}.apply.sql`] = applyStatus(batch, targets[batch]);
+      files[`${batch}.apply.sql`] = applyStatus(batch, targets[batch], excluded);
     }
     if (backup) files[`${batch}.rollback.sql`] = rollbackSql(batch, targets[batch]);
   }
@@ -366,9 +386,16 @@ function main() {
   const audit = prepare ? checkedFile(dir, "audit.json", manifest.files["audit.json"]) : readFileSync(positionals[0]);
   const decisions = prepare ? checkedFile(dir, "merge.json", manifest.files["merge.json"])
     : readFileSync(join(root, "data/editorial/2026-12-renewal/merge.json"));
+  const videoAudit = prepare ? checkedFile(dir, "video-audit.json", manifest.files["video-audit.json"])
+    : readFileSync(join(root, videoAuditPath));
   const backup = prepare ? readFileSync(values.backup) : null;
   const rows = backup?.toString("utf8").split("\n").filter((line) => line.trim()).map((line) => JSON.parse(line));
-  const { files, ...summary } = buildBatches(JSON.parse(audit), JSON.parse(decisions), rows);
+  const auditData = JSON.parse(audit);
+  const videoAuditData = JSON.parse(videoAudit);
+  if (auditData.video_audit_sha256 !== undefined || excludedVideos(videoAuditData).length > 0) {
+    require(auditData.video_audit_sha256 === sha256(videoAudit), "Audit was taken with a different video-audit.json");
+  }
+  const { files, ...summary } = buildBatches(auditData, JSON.parse(decisions), rows, videoAuditData);
   if (prepare) {
     // Exclusive phase directory makes interrupted or concurrent preparation fail closed.
     mkdirSync(join(dir, "prepared"), { mode: 0o700 });
@@ -377,6 +404,7 @@ function main() {
     mkdirSync(dir, { mode: 0o700 });
     files["audit.json"] = audit;
     files["merge.json"] = decisions;
+    files["video-audit.json"] = videoAudit;
   }
   const prefix = prepare ? "prepared/" : "";
   const checksums = { ...manifest?.files };

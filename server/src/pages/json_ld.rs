@@ -257,7 +257,7 @@ pub fn citations(sources: &[SourceRow]) -> Vec<String> {
         let Some(url) = public_source_url(source.source_url.as_deref()) else {
             continue;
         };
-        let key = source_document_key(&url).to_owned();
+        let key = source_document_key(&url).into_owned();
         if seen.contains(&key) {
             continue;
         }

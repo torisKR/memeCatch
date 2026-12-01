@@ -367,6 +367,10 @@ impl PreviewContent {
             self.availability.as_deref(),
             Some("dead" | "region_blocked")
         ) && self.moderation_status.as_deref() == Some("approved")
+            && !self.identity_key().is_some_and(|key| {
+                key.strip_prefix("youtube:")
+                    .is_some_and(|id| crate::pages::video_audit::AUDIT.excludes(id))
+            })
     }
 
     fn is_video(&self) -> bool {
@@ -399,7 +403,7 @@ impl PreviewContent {
             .map(|source| source.platform)
             .or_else(|| self.platform());
         if matches!(platform, Some("youtube" | "youtube_shorts")) {
-            return is_youtube_id(content_id).then(|| format!("youtube:{content_id}"));
+            return crate::pages::video_audit::video_key(content_id);
         }
         let source = source?;
         match source.platform {
@@ -691,6 +695,9 @@ pub fn preview_index(
 pub(crate) fn url_key(url: Option<&str>) -> Option<String> {
     let value = url.map(js::trim).filter(|value| !value.is_empty())?;
     if let Some(social) = normalize_source_url(value) {
+        if platform_identity(social.platform) == "youtube" {
+            return crate::pages::video_audit::video_key(&social.external_id);
+        }
         return Some(format!(
             "{}:{}",
             platform_identity(social.platform),
@@ -705,8 +712,9 @@ impl PreviewContent {
     fn identity_key(&self) -> Option<String> {
         url_key(self.url.as_deref()).or_else(|| {
             let content_id = truthy(&self.content_id)?;
-            (self.platform().map(platform_identity) == Some("youtube") && is_youtube_id(content_id))
-                .then(|| format!("youtube:{content_id}"))
+            (self.platform().map(platform_identity) == Some("youtube"))
+                .then(|| crate::pages::video_audit::video_key(content_id))
+                .flatten()
         })
     }
 

@@ -205,7 +205,7 @@ fn citable(sources: &[SourceRef]) -> Vec<(String, JsString)> {
         let (Some(url), true) = (url, titled) else {
             continue;
         };
-        let key = source_document_key(&url).to_owned();
+        let key = source_document_key(&url).into_owned();
         if seen.contains(&key) {
             continue;
         }

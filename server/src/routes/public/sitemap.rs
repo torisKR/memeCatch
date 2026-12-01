@@ -176,15 +176,8 @@ fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
     let explore = entries.len();
     entries.push(Entry::new(site.absolute("/explore"), "daily", "0.6"));
     for path in STATIC_PAGES {
-        // Dates displayed on the documents in pages::documents.
-        let updated = match path {
-            "/editorial" => Some("2026-07-26"),
-            "/privacy" => Some("2026-11-25"),
-            "/terms" => Some("2026-08-18"),
-            _ => None,
-        };
         entries.push(Entry {
-            last_modified: updated.and_then(|date| valid_text_date(date, now)),
+            last_modified: static_document_lastmod(path, now),
             ..Entry::new(site.absolute(path), "daily", "0.6")
         });
     }
@@ -201,27 +194,42 @@ fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
             )
         });
     }
-    entries.push(Entry::new(site.absolute("/guides"), "monthly", "0.6"));
-    let guide_dates: Vec<GuideDate> =
-        serde_json::from_str(include_str!("../../../i18n/guides.json"))
-            .expect("valid guide metadata");
+    entries.push(Entry {
+        last_modified: static_document_lastmod("/guides", now),
+        ..Entry::new(site.absolute("/guides"), "monthly", "0.6")
+    });
     for slug in documents::guides::slugs() {
-        let last_modified = guide_dates
-            .iter()
-            .find(|guide| guide.slug == slug)
-            .and_then(|guide| valid_text_date(&guide.updated, now));
+        let path = format!("/guides/{slug}");
         entries.push(Entry {
-            last_modified,
-            ..Entry::new(site.absolute(&format!("/guides/{slug}")), "monthly", "0.6")
+            last_modified: static_document_lastmod(&path, now),
+            ..Entry::new(site.absolute(&path), "monthly", "0.6")
         });
     }
     (entries, explore)
 }
 
-#[derive(Deserialize)]
-struct GuideDate {
-    slug: String,
-    updated: String,
+fn static_document_lastmod(path: &str, now: i64) -> Option<i64> {
+    #[derive(Deserialize)]
+    struct GuideDate {
+        slug: String,
+        updated: String,
+    }
+
+    static GUIDE_DATES: std::sync::LazyLock<Vec<GuideDate>> = std::sync::LazyLock::new(|| {
+        serde_json::from_str(include_str!("../../../i18n/guides.json"))
+            .expect("valid guide metadata")
+    });
+
+    let revised_on = match path {
+        "/editorial" => "2026-07-26",
+        "/privacy" => "2026-11-25",
+        "/terms" => "2026-08-18",
+        path => {
+            let slug = path.strip_prefix("/guides/")?;
+            &GUIDE_DATES.iter().find(|guide| guide.slug == slug)?.updated
+        }
+    };
+    valid_text_date(revised_on, now)
 }
 
 /// Dates and eligible translation counts for localized landing pages.

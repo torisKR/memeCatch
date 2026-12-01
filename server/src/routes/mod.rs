@@ -189,6 +189,7 @@ pub const ROUTE_IDS: [&str; 192] = [
     "og-meme",
     "og-meme-locale",
     "meme-export",
+    "content-audit",
     "growth-baseline",
     "saved-state-emails",
     "source-refresh",

@@ -29,7 +29,6 @@ mod trend_pulse;
 
 use axum::Router;
 use axum::extract::{Request, State};
-use axum::middleware;
 use axum::routing::{get, post};
 
 use super::Routes;
@@ -44,6 +43,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .patch(retired::gone)
         .delete(retired::gone);
     let mut routes = Routes::new(state)
+        .add(
+            "content-audit",
+            "/api/ops/content-audit",
+            get(content_audit::run),
+        )
         .add(
             "growth-baseline",
             "/api/cron/growth-baseline",
@@ -116,11 +120,5 @@ pub fn router(state: &AppState) -> Router<AppState> {
              /api/cron/saved-state-emails is not served"
         ),
     }
-    routes.build().route(
-        "/api/ops/content-audit",
-        get(content_audit::run).route_layer(middleware::from_fn_with_state(
-            state.clone(),
-            crate::headers::apply,
-        )),
-    )
+    routes.build()
 }

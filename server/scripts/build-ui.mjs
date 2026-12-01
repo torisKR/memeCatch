@@ -133,6 +133,7 @@ const PAGE_FILES = {
       upload: "server/ui/lib/upload.ts",
       referenceSearch: "server/ui/reference-search.js",
       dictionaryCard: "server/ui/dictionary-card.js",
+      classics: "server/ui/classics.js",
     },
   },
   submit: { libs: { uploadShared: "server/ui/lib/upload-shared.ts", upload: "server/ui/lib/upload.ts", plan: "lib/db/plan.ts", labels: "server/ui/lib/labels.ts" } },

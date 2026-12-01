@@ -902,16 +902,59 @@ function frameChanged() {
 }
 window.memecatch = Object.freeze({ track });
 const COPIED_MS = 2000;
-const adsClient = main?.dataset.ads;
+function observeAdSlots() {
+    const slots = [...document.querySelectorAll("main .ad-slot > ins.adsbygoogle")];
+    if (!slots.length || !("IntersectionObserver" in window))
+        return;
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting || document.visibilityState !== "visible")
+                continue;
+            const ins = entry.target;
+            const slot = ins.parentElement;
+            observer.unobserve(ins);
+            ins.dataset.adRequested = "";
+            const status = new MutationObserver(() => {
+                if (ins.dataset.adStatus === "unfilled" && slot.getBoundingClientRect().top >= window.innerHeight) {
+                    slot.dataset.adCollapsed = "";
+                }
+                if (ins.dataset.adStatus === "filled")
+                    delete slot.dataset.adCollapsed;
+            });
+            status.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+            (window.adsbygoogle || (window.adsbygoogle = [])).push({});
+        }
+    }, { rootMargin: "200px 0px" });
+    for (const ins of slots)
+        observer.observe(ins);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible")
+            return;
+        for (const ins of slots) {
+            if (ins.dataset.adRequested !== undefined)
+                continue;
+            observer.unobserve(ins);
+            observer.observe(ins);
+        }
+    });
+}
+const adsClient = root.dataset.ads;
 const liveHost = location.protocol === "https:" && !location.port
     && (location.hostname === "catchmeme.com" || location.hostname === "www.catchmeme.com");
 if (adsClient && liveHost) {
-    const loader = document.createElement("script");
-    loader.id = "adsense";
-    loader.async = true;
-    loader.crossOrigin = "anonymous";
-    loader.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsClient)}`;
-    document.head.append(loader);
+    const startAds = () => {
+        const loader = document.createElement("script");
+        loader.id = "adsense";
+        loader.async = true;
+        loader.crossOrigin = "anonymous";
+        loader.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsClient)}`;
+        loader.addEventListener("load", observeAdSlots, { once: true });
+        document.head.append(loader);
+    };
+    if (document.readyState === "complete")
+        startAds();
+    else
+        window.addEventListener("load", startAds, { once: true });
 }
 const viewedMemeId = main?.dataset.memeId;
 if (viewedMemeId) {

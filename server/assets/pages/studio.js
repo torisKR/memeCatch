@@ -10,14 +10,13 @@ const IMAGE_PRESETS = {
 function sanitizeStudioText(value) {
     return value.replace(/[\u2013\u2014]/g, "-");
 }
-function drawWrappedText(context, text, centerX, startY, maxWidth, maxLines, fromBottom = false) {
-    const sanitized = sanitizeStudioText(text);
-    if (!sanitized.trim())
-        return;
-    const words = sanitized.trim().split(/\s+/);
+function wrapLines(context, text, maxWidth, maxLines) {
+    const sanitized = sanitizeStudioText(text).trim();
+    if (!sanitized)
+        return [];
     const lines = [];
     let line = "";
-    for (const word of words) {
+    for (const word of sanitized.split(/\s+/)) {
         const next = line ? `${line} ${word}` : word;
         if (context.measureText(next).width <= maxWidth || !line)
             line = next;
@@ -31,6 +30,12 @@ function drawWrappedText(context, text, centerX, startY, maxWidth, maxLines, fro
     const visible = lines.slice(0, maxLines);
     if (lines.length > maxLines)
         visible[maxLines - 1] = `${visible[maxLines - 1]}…`;
+    return visible;
+}
+function drawWrappedText(context, text, centerX, startY, maxWidth, maxLines, fromBottom = false) {
+    const visible = wrapLines(context, text, maxWidth, maxLines);
+    if (!visible.length)
+        return;
     const lineHeight = Number.parseInt(context.font, 10) * 1.16;
     visible.forEach((value, index) => {
         const y = fromBottom
@@ -89,6 +94,113 @@ function renderImageArtifact(canvas, image, preset, options) {
     context.strokeText(footer, width * 0.035, height * 0.975);
     context.fillText(footer, width * 0.035, height * 0.975);
 }
+const CLASSIC_WIDTH = 1080;
+const CLASSIC_FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif';
+const CREDIT_LINE = 36;
+const CREDIT_PAD = 26;
+const CREDIT_MIN_FONT = 16;
+function classicSize(imageWidth, imageHeight, lines) {
+    const painting = Math.round((CLASSIC_WIDTH * imageHeight) / imageWidth);
+    return { width: CLASSIC_WIDTH, painting, height: painting + lines * CREDIT_LINE + CREDIT_PAD * 2 };
+}
+function classicPoint(x, y, shownWidth, shownHeight, canvasHeight, painting) {
+    const canvasY = (y / shownHeight) * canvasHeight;
+    if (canvasY > painting)
+        return null;
+    const clamp = (value) => Math.min(1, Math.max(0, value));
+    return [clamp(x / shownWidth), clamp(canvasY / painting)];
+}
+function drawBubble(context, text, anchor, width, painting) {
+    const size = Math.round(width * 0.042);
+    context.font = `800 ${size}px ${CLASSIC_FONT}`;
+    const lines = wrapLines(context, text, width * 0.42, 3);
+    if (!lines.length)
+        return;
+    const padX = size * 0.6;
+    const padY = size * 0.45;
+    const lineHeight = size * 1.2;
+    const boxWidth = Math.max(...lines.map((line) => context.measureText(line).width)) + padX * 2;
+    const boxHeight = lines.length * lineHeight + padY * 2;
+    const tail = size * 0.9;
+    const margin = width * 0.03;
+    const ax = anchor[0] * width;
+    const ay = anchor[1] * painting;
+    const above = ay - tail - boxHeight >= margin;
+    const x = Math.min(Math.max(ax - boxWidth / 2, margin), width - margin - boxWidth);
+    const y = Math.min(above ? ay - tail - boxHeight : ay + tail, painting - margin - boxHeight);
+    const baseY = above ? y + boxHeight : y;
+    const tailX = Math.min(Math.max(ax, x + size), x + boxWidth - size);
+    context.fillStyle = "#fffdf8";
+    context.strokeStyle = "#1a1a1f";
+    context.lineWidth = Math.max(3, Math.round(size * 0.08));
+    context.lineJoin = "round";
+    context.beginPath();
+    context.roundRect(x, y, boxWidth, boxHeight, size * 0.55);
+    context.fill();
+    context.stroke();
+    context.beginPath();
+    context.moveTo(tailX - size * 0.35, baseY);
+    context.lineTo(ax, ay);
+    context.lineTo(tailX + size * 0.35, baseY);
+    context.fill();
+    context.stroke();
+    context.fillRect(tailX - size * 0.35 + context.lineWidth, baseY - context.lineWidth / 2 - 1, size * 0.7 - context.lineWidth * 2, context.lineWidth + 2);
+    context.fillStyle = "#1a1a1f";
+    context.textAlign = "center";
+    context.textBaseline = "top";
+    lines.forEach((line, index) => context.fillText(line, x + boxWidth / 2, y + padY + index * lineHeight));
+}
+function drawCredit(context, credit, width, top, height) {
+    context.fillStyle = "#f4efe6";
+    context.fillRect(0, top, width, height - top);
+    context.fillStyle = "#2a2620";
+    context.textAlign = "left";
+    context.textBaseline = "top";
+    const maxWidth = width - CREDIT_PAD * 2;
+    credit.forEach((line, index) => {
+        let size = index === 0 ? 24 : 21;
+        const weight = index === 0 ? 800 : 600;
+        do {
+            context.font = `${weight} ${size}px ${CLASSIC_FONT}`;
+            size -= 1;
+        } while (context.measureText(line).width > maxWidth && size >= CREDIT_MIN_FONT);
+        context.fillText(line, CREDIT_PAD, top + CREDIT_PAD + index * CREDIT_LINE);
+    });
+}
+function renderClassicArtifact(canvas, image, options) {
+    const credit = options.credit.map((line) => sanitizeStudioText(line).trim()).filter(Boolean);
+    if (!credit.length)
+        throw new Error("credit_required");
+    const context = canvas.getContext("2d");
+    if (!context)
+        throw new Error("canvas_unavailable");
+    const { width, height, painting } = classicSize(image.naturalWidth, image.naturalHeight, credit.length);
+    canvas.width = width;
+    canvas.height = height;
+    context.drawImage(image, 0, 0, width, painting);
+    const hasTop = Boolean(options.topText.trim());
+    const hasBottom = Boolean(options.bottomText.trim());
+    if (hasTop || hasBottom) {
+        const gradient = context.createLinearGradient(0, 0, 0, painting);
+        gradient.addColorStop(0, hasTop ? "rgba(0,0,0,.55)" : "rgba(0,0,0,0)");
+        gradient.addColorStop(0.24, "rgba(0,0,0,0)");
+        gradient.addColorStop(0.76, "rgba(0,0,0,0)");
+        gradient.addColorStop(1, hasBottom ? "rgba(0,0,0,.6)" : "rgba(0,0,0,0)");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, width, painting);
+        context.textAlign = "center";
+        context.textBaseline = "top";
+        context.fillStyle = "#fff";
+        context.strokeStyle = "#050505";
+        context.lineJoin = "round";
+        fitCaptionFont(context, `${options.topText} ${options.bottomText}`, width, painting);
+        drawWrappedText(context, options.topText, width / 2, painting * 0.045, width * 0.9, 3);
+        context.textBaseline = "bottom";
+        drawWrappedText(context, options.bottomText, width / 2, painting * 0.955, width * 0.9, 3, true);
+    }
+    drawBubble(context, options.bubbleText, options.bubble, width, painting);
+    drawCredit(context, credit, width, painting, height);
+}
 function renderDictionaryCard(canvas, preset, input) {
     const { width, height } = IMAGE_PRESETS[preset];
     const context = canvas.getContext("2d");
@@ -138,7 +250,7 @@ function downloadBlob(blob, filename) {
     anchor.click();
     URL.revokeObjectURL(url);
 }
-return { IMAGE_PRESETS, sanitizeStudioText, renderImageArtifact, renderDictionaryCard, downloadBlob };
+return { IMAGE_PRESETS, sanitizeStudioText, renderImageArtifact, CLASSIC_WIDTH, classicSize, classicPoint, renderClassicArtifact, renderDictionaryCard, downloadBlob };
 })();
 lib.uploadShared = (() => {
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
@@ -446,6 +558,170 @@ function dictionaryCard(root, rights) {
 }
 return { dictionaryCard };
 })();
+lib.classics = (() => {
+const { classicPoint, classicSize, downloadBlob, renderClassicArtifact } = lib.memeArtifacts;
+const SHARE_TEXT = "밈캐치 고전짤 만들기로 만든 짤";
+function classicWork(input) {
+    const [x, y] = input.dataset.bubble.split(",").map(Number);
+    return {
+        slug: input.value,
+        title: input.dataset.title,
+        image: input.dataset.image,
+        bubble: [x, y],
+        credit: input.dataset.credit.split("\n"),
+        top: input.dataset.top,
+        bottom: input.dataset.bottom,
+    };
+}
+function classicsMaker(main, { location = window.location, navigator = window.navigator } = {}) {
+    const form = main.querySelector("[data-classics-form]");
+    const canvas = main.querySelector("[data-classics-canvas]");
+    const creditText = main.querySelector("[data-classics-credit]");
+    const status = main.querySelector("[data-classics-status]");
+    const save = main.querySelector("[data-classics-save]");
+    const share = main.querySelector("[data-classics-share]");
+    const radios = [...form.querySelectorAll('input[name="work"]')];
+    const field = (name) => form.elements.namedItem(name);
+    const place = field("place");
+    let work = null;
+    let image = null;
+    let bubble = [0.5, 0.5];
+    let frame = 0;
+    let loading = 0;
+    const say = (text) => {
+        status.textContent = text;
+    };
+    const draw = () => {
+        if (!image)
+            return;
+        renderClassicArtifact(canvas, image, {
+            topText: field("top").value,
+            bottomText: field("bottom").value,
+            bubbleText: field("bubble").value,
+            bubble,
+            credit: work.credit,
+        });
+    };
+    const schedule = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(draw);
+    };
+    const ready = (on) => {
+        save.disabled = !on;
+        share.disabled = !on;
+    };
+    function choose(input) {
+        work = classicWork(input);
+        input.checked = true;
+        bubble = place.value === "suggested" || place.value === "custom" ? work.bubble : place.value.split(",").map(Number);
+        if (place.value === "custom")
+            place.value = "suggested";
+        creditText.textContent = work.credit.join("\n");
+        canvas.setAttribute("aria-label", `${work.title} 미리보기`);
+        ready(false);
+        image = null;
+        const ticket = ++loading;
+        const next = new Image();
+        next.decoding = "async";
+        next.onload = () => {
+            if (ticket !== loading)
+                return;
+            image = next;
+            draw();
+            ready(true);
+            say(`“${work.title}” 그림을 골랐어요. 자막을 넣으면 바로 그려져요.`);
+        };
+        next.onerror = () => {
+            if (ticket === loading)
+                say("그림을 불러오지 못했어요. 잠시 후 다시 골라 주세요.");
+        };
+        next.src = work.image;
+    }
+    for (const radio of radios)
+        radio.addEventListener("change", () => radio.checked && choose(radio));
+    for (const name of ["top", "bottom", "bubble"])
+        field(name).addEventListener("input", schedule);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    place.addEventListener("change", () => {
+        if (!work || place.value === "custom")
+            return;
+        bubble = place.value === "suggested" ? work.bubble : place.value.split(",").map(Number);
+        schedule();
+    });
+    canvas.addEventListener("click", (event) => {
+        if (!image)
+            return;
+        const box = canvas.getBoundingClientRect();
+        const { painting } = classicSize(image.naturalWidth, image.naturalHeight, work.credit.length);
+        const point = classicPoint(event.clientX - box.left, event.clientY - box.top, box.width, box.height, canvas.height, painting);
+        if (!point)
+            return;
+        bubble = [...point];
+        place.value = "custom";
+        schedule();
+    });
+    main.querySelector("[data-classics-example]").addEventListener("click", () => {
+        if (!work)
+            return;
+        field("top").value = work.top;
+        field("bottom").value = work.bottom;
+        schedule();
+    });
+    main.querySelector("[data-classics-clear]").addEventListener("click", () => {
+        for (const name of ["top", "bottom", "bubble"])
+            field(name).value = "";
+        schedule();
+    });
+    const pngOf = () => new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    const filename = () => `memecatch-classic-${work.slug}.png`;
+    save.addEventListener("click", async () => {
+        cancelAnimationFrame(frame);
+        draw();
+        const blob = await pngOf();
+        if (!blob)
+            return say("PNG를 만들지 못했어요. 다시 눌러 주세요.");
+        downloadBlob(blob, filename());
+        say("PNG를 저장했어요. 그림 아래 출처 표기는 지우지 말아 주세요.");
+    });
+    share.addEventListener("click", async () => {
+        cancelAnimationFrame(frame);
+        draw();
+        const link = `${location.origin}${location.pathname}?work=${encodeURIComponent(work.slug)}`;
+        const blob = await pngOf();
+        const file = blob ? new File([blob], filename(), { type: "image/png" }) : null;
+        try {
+            if (file && navigator.canShare?.({ files: [file] })) {
+                await navigator.share({ files: [file], title: work.title, text: `${SHARE_TEXT} — ${link}` });
+                return say("공유 창을 열었어요.");
+            }
+            await navigator.clipboard.writeText(link);
+            say("이 그림으로 바로 만드는 링크를 복사했어요.");
+        }
+        catch (error) {
+            if (error?.name === "AbortError")
+                return;
+            say("공유하지 못했어요. PNG 저장을 이용해 주세요.");
+        }
+    });
+    for (const link of main.querySelectorAll("[data-classics-pick]")) {
+        link.addEventListener("click", (event) => {
+            const radio = radios.find((input) => input.value === link.dataset.classicsPick);
+            if (!radio)
+                return;
+            event.preventDefault();
+            choose(radio);
+            history.replaceState(null, "", link.getAttribute("href"));
+            form.closest("section").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+            radio.focus({ preventScroll: true });
+        });
+    }
+    const wanted = new URLSearchParams(location.search).get("work");
+    choose(radios.find((input) => input.value === wanted) ?? radios.find((input) => input.checked) ?? radios[0]);
+    return { choose: (slug) => choose(radios.find((input) => input.value === slug)), draw };
+}
+return { classicWork, classicsMaker };
+})();
+const { classicsMaker } = lib.classics;
 const { downloadBlob, renderImageArtifact, sanitizeStudioText } = lib.memeArtifacts;
 const { dictionaryCard } = lib.dictionaryCard;
 const { validateUploadFile } = lib.upload;
@@ -780,5 +1056,10 @@ const { referenceSearch } = lib.referenceSearch;
             return dictionaryCard(root, rights);
         }
     }
+}
+{
+    const main = document.querySelector("main[data-classics]");
+    if (main)
+        classicsMaker(main);
 }
 })();

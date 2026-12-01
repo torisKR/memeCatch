@@ -99,6 +99,7 @@ fn samples(css_name: &str) -> Vec<(&'static str, &'static str, String)> {
         ("page-rankings", "GET", "/rankings"),
         ("page-search", "GET", "/search"),
         ("page-studio", "GET", "/studio"),
+        ("page-studio-classics", "GET", "/studio/classics"),
         ("page-admin-activity", "GET", "/admin/activity"),
         ("page-admin-users", "GET", "/admin/users"),
         ("page-admin-mpe-candidate", "GET", "/admin/mpe/x"),

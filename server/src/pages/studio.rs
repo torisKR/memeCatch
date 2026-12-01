@@ -8,6 +8,10 @@
 //! /api/meme-studio` and the concepts to copy, the reference search on the
 //! topic, and the canvas PNGs. The dictionary card's form is a template the
 //! script clones, as React mounts it.
+//!
+//! `classics` is 고전짤 만들기 (`/studio/classics`), the studio's second page.
+
+pub mod classics;
 
 use axum::extract::{Request, State};
 use axum::http::StatusCode;
@@ -16,9 +20,26 @@ use maud::{Markup, html};
 
 use super::document::{self, Head, ShareImage};
 use super::documents::PRERENDERED_PAGE_CACHE;
+use super::kit::{self, Icon};
 use super::{html_cached, path_and_query};
 use crate::AppState;
 use crate::routes::public::js::trim as js_trim;
+
+/// The studio's pages (`/studio`, `/studio/classics`) stay out of search
+/// and out of the frame's links while AdSense reviews the site (renewal plan
+/// 2026-12, AC-L3-09). After approval, turn this on: both pages drop
+/// `noindex`. Linking them from the header, footer or home is the frame's
+/// lane, and the sitemap's (`routes/public/sitemap.rs`) lists them on its own.
+pub const LISTED: bool = false;
+
+/// `<meta name="robots">` of a studio page: `noindex, follow` until `LISTED`.
+pub const fn robots() -> Option<&'static str> {
+    if LISTED {
+        None
+    } else {
+        Some("noindex, follow")
+    }
+}
 
 const TITLE: &str = "밈 스튜디오";
 const DESCRIPTION: &str =
@@ -280,6 +301,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let head = Head {
         title: TITLE.to_owned(),
         description: Some(DESCRIPTION.to_owned()),
+        robots: robots(),
         canonical: Some("/studio".to_owned()),
         image: Some(ShareImage::site_default(site)),
         alternate_locales: true,
@@ -293,6 +315,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                     p class="text-sm font-bold text-accent" { "밈 스튜디오" }
                     h1 class="mt-1.5 text-3xl font-extrabold tracking-tight sm:text-4xl" { "아이디어를 만들고, 내 콘텐츠로 출력하세요" }
                     p class="mt-3 text-base leading-relaxed text-muted sm:text-sm" { "두 작업 공간을 오가며 문구를 구상하고, 권리를 확인한 이미지로 PNG 밈과 사전 카드를 만들 수 있습니다." }
+                    div class="mt-4" { (kit::chip_link(Icon::History, classics::PATH, "고전짤 만들기 — 김홍도 풍속화에 자막 넣기")) }
                 }
                 div class="mt-8" {
                     (workspaces())

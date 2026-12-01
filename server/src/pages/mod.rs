@@ -294,6 +294,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
             get(locale_search::page),
         )
         .add("page-studio", "/studio", get(studio::page))
+        .add(
+            "page-studio-classics",
+            "/studio/classics",
+            get(studio::classics::page),
+        )
         .add("page-quiz-result", "/quiz/r/{token}", get(quiz::result))
         .add(
             "page-collection",

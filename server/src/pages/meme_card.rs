@@ -618,9 +618,16 @@ fn frame(face: &Face<'_>, art: &Art, size: TitleSize, priority: bool, locale: &s
                 div class="meme-card-copy" {
                     p title=(face.title) data-meme-card-title="" data-title-size=(size.name()) class="meme-card-title" { (face.title) }
                     @if let Some((_, question, _)) = phrase {
-                        p aria-hidden="true" class="meme-card-tease" { (question) }
-                    }
-                    @if !js::trim(face.summary).is_empty() {
+                        // The question and the summary share one cell, as tall
+                        // as the taller: a hover swaps them without moving the
+                        // card (site.css, `.meme-card-reveal`).
+                        div class="meme-card-reveal" {
+                            p aria-hidden="true" class="meme-card-tease" { (question) }
+                            @if !js::trim(face.summary).is_empty() {
+                                p title=(face.summary) data-meme-card-summary="" class="meme-card-summary" { (face.summary) }
+                            }
+                        }
+                    } @else if !js::trim(face.summary).is_empty() {
                         p title=(face.summary) data-meme-card-summary="" class="meme-card-summary" { (face.summary) }
                     }
                     @if let Some((_, _, way_in)) = phrase {

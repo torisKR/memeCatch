@@ -649,25 +649,35 @@
   white-space: nowrap;
 }
 
+/* The question and the summary of a phrase card overlap in one grid cell, so
+   the cell is always as tall as the taller and a hover changes no size: only
+   opacity (and the question's visibility; it is aria-hidden) switches. */
+[data-phrase-card] .meme-card-reveal {
+  display: grid;
+}
+
+[data-phrase-card] .meme-card-reveal > * {
+  grid-area: 1 / 1;
+}
+
 @media (hover: hover) and (pointer: fine) {
   [data-phrase-card] .meme-card-summary {
     display: -webkit-box;
-    max-height: 0;
     opacity: 0;
   }
 
   [data-meme-card]:is(:hover, :focus-visible) [data-phrase-card] .meme-card-summary {
-    max-height: 3em;
     opacity: 1;
   }
 
   [data-meme-card]:is(:hover, :focus-visible) [data-phrase-card] .meme-card-tease {
-    display: none;
+    opacity: 0;
+    visibility: hidden;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    [data-phrase-card] .meme-card-summary {
-      transition: opacity .2s ease, max-height .2s ease;
+    [data-phrase-card] :is(.meme-card-summary, .meme-card-tease) {
+      transition: opacity .2s ease, visibility .2s;
     }
   }
 }

@@ -104,15 +104,28 @@ async fn lists_and_sitemap_show_only_publishable() {
                 "{path} exposed l2gate{n:02}"
             );
         }
+        if path == "/" {
+            // Home recommendations exclude red and take at most two of one
+            // category in a row (AC-L3-02): the seed's phrases share one.
+            assert!(
+                !reply.body.contains("/memes/l2gate09-"),
+                "/ exposed red l2gate09"
+            );
+            assert!(
+                [10, 11, 18]
+                    .iter()
+                    .any(|n| reply.body.contains(&format!("/memes/l2gate{n:02}-"))),
+                "/ shows no publishable l2gate meme"
+            );
+            continue;
+        }
         for n in [9, 10, 11, 18] {
-            // Home recommendations exclude red. The directory, explore and
-            // sitemap can list red when the underlying document qualifies.
-            if path != "/" || n != 9 {
-                assert!(
-                    reply.body.contains(&format!("/memes/l2gate{n:02}-")),
-                    "{path} missing l2gate{n:02}"
-                );
-            }
+            // The directory, explore and sitemap can list red when the
+            // underlying document qualifies.
+            assert!(
+                reply.body.contains(&format!("/memes/l2gate{n:02}-")),
+                "{path} missing l2gate{n:02}"
+            );
         }
     }
 

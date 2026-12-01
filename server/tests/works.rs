@@ -74,6 +74,8 @@ async fn a_work_hub_lists_three_memes_that_pass_the_publication_gate() {
     let non_candidate = common::get(app, "/works/my-sassy-girl-2001").await;
     let missing = common::get(app, "/works/no-such-work").await;
     let sitemap = common::get(app, "/sitemap.xml").await;
+    let index = common::get(app, "/works").await;
+    let detail = common::get(app, "/memes/s64tpdwu-kmdb-test-s64tpdwu").await;
 
     execute(
         &db,
@@ -83,6 +85,7 @@ async fn a_work_hub_lists_three_memes_that_pass_the_publication_gate() {
     // A new app: the first one keeps the directory it read.
     let app = common::spawn_app(common::config(&url, ADS)).await;
     let lost_video = common::get(app, "/works/friend-2001").await;
+    let no_index = common::get(app, "/works").await;
     execute(&db, CLEANUP).await;
 
     assert_eq!(friend.status, StatusCode::OK);
@@ -100,11 +103,24 @@ async fn a_work_hub_lists_three_memes_that_pass_the_publication_gate() {
     assert!(friend.body.contains(r#"data-ads="ca-pub-"#));
     assert!(!friend.body.contains("work-after-list"));
 
+    // The list of hubs, which the frame links once a hub is public.
+    assert_eq!(index.status, StatusCode::OK);
+    assert!(index.body.contains(r#"href="/works/friend-2001""#));
+    assert!(!index.body.contains(r#"href="/works/tazza-2006""#));
+    assert!(index.body.contains(r#"href="/works""#));
+
+    // The meme's page shows its work and links the public hub.
+    assert_eq!(detail.status, StatusCode::OK);
+    assert!(detail.body.contains(r#"data-detail-order="work""#));
+    assert!(detail.body.contains("이 밈이 나온 작품"));
+    assert!(detail.body.contains(r#"href="/works/friend-2001""#));
+
     // The sitemap lists the hubs the route serves.
     assert!(sitemap.body.contains("/works/friend-2001</loc>"));
+    assert!(sitemap.body.contains("/works</loc>"));
     assert!(!sitemap.body.contains("/works/tazza-2006"));
 
-    for response in [tazza, non_candidate, missing, lost_video] {
+    for response in [tazza, non_candidate, missing, lost_video, no_index] {
         assert_eq!(response.status, StatusCode::NOT_FOUND);
         assert!(
             response

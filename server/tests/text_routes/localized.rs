@@ -16,7 +16,7 @@ const ENTRY_SEPARATOR: &str = "\n\n---\n\n";
 
 /// The answers for `paths` with the seeded corpus in place.
 async fn seeded_replies(paths: &[&str]) -> Vec<Reply> {
-    let corpus = publishable_corpus().await;
+    let corpus = seeded_corpus().await;
     let app = app_with_db().await;
     let mut replies = Vec::new();
     for path in paths {

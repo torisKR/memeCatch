@@ -90,28 +90,6 @@ pub(crate) async fn seeded_corpus() -> Corpus {
     corpus
 }
 
-/// What the translated memes of the seed lack to pass the publication gate
-/// (`content_depth::is_publishable`, renewal plan 4.2): a YouTube video, and
-/// two public sources where they have none. Only the localized exports apply
-/// the gate, so a translation is left out for its own reasons, as before.
-const PUBLISHABLE: &str = "
-    insert into public.meme_contents (meme_id, type, platform, content_id, url, availability, moderation_status)
-    select id, 'video', 'YouTube', 'gate' || short_id, 'https://www.youtube.com/watch?v=gate' || short_id,
-           'unchecked', 'approved'
-      from public.memes where id in (select meme_id from public.meme_translations);
-    insert into public.meme_sources (meme_id, platform, source_url, title)
-    select m.id, 'web', 'https://example.org/r1-gate/' || m.short_id || '/' || n, 'Source ' || n
-      from public.memes m, generate_series(1, 2) n
-     where m.id in (select meme_id from public.meme_translations)
-       and not exists (select 1 from public.meme_sources s where s.meme_id = m.id);";
-
-/// `seeded_corpus` with the translated memes made publishable.
-pub(crate) async fn publishable_corpus() -> Corpus {
-    let corpus = seeded_corpus().await;
-    as_service_role(&corpus.db, PUBLISHABLE).await;
-    corpus
-}
-
 /// No meme at all.
 pub(crate) async fn empty_corpus() -> Corpus {
     let corpus = lock_test_database().await;

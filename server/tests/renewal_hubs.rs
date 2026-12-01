@@ -99,6 +99,11 @@ impl Seed {
                  select id, '기사', url, '출처 제목' from memes,
                         unnest(array['https://news.example.org/a', 'https://news.example.net/b']) as url
                   where short_id = '{ITEM}';
+                 -- A YouTube scene: the publication rule (02 §4.2 V) lists nothing without one.
+                 insert into meme_contents (meme_id, type, platform, content_id, url, availability, moderation_status)
+                 select id, 'video', 'YouTube', 'hubTest0001', 'https://www.youtube.com/watch?v=hubTest0001',
+                        'unchecked', 'approved'
+                   from memes where short_id = '{ITEM}';
                  insert into meme_market_profiles (meme_id, market_code, language_tag, role, local_title,
                                                    review_state, reviewed_at, reviewed_by)
                  select id, 'KR', 'ko', 'origin', title, 'reviewed', now(), '{user}'

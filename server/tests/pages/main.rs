@@ -395,7 +395,9 @@ async fn meme_db_dictionary_quote_renders_without_adding_content_depth() {
             page.body
                 .contains(r#"<meta name="robots" content="noindex, follow">"#)
         );
-        assert!(page.body.contains("아직 정리 중인 문서예요"));
+        // L1 dropped the "still being written" note from every document
+        // (AC-L1-01); the robots tag alone says the page is not finished.
+        assert!(!page.body.contains("아직 정리 중인 문서예요"));
         assert!(!page.body.contains(r#""@type":"WebPage""#));
         assert!(!page.body.contains(r#""citation":"#));
     }

@@ -20,7 +20,7 @@ use std::net::SocketAddr;
 use axum::body::Body;
 use axum::http::StatusCode;
 use common::{Reply, UNUSED_DATABASE_URL, config, database_url, get, send, spawn_app};
-use corpus::{empty_corpus, publishable_corpus, seeded_corpus};
+use corpus::{empty_corpus, seeded_corpus};
 
 /// The `NEXT_PUBLIC_SITE_URL` the fixtures were made with.
 const SITE_URL: &str = "http://127.0.0.1:3411";

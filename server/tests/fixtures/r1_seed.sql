@@ -132,6 +132,27 @@ insert into public.meme_contents (id, meme_id, type, availability, moderation_st
   ('d1000000-0000-4000-8000-000000000001', 'a1000000-0000-4000-8000-000000000001', 'video', 'unchecked', 'approved'),
   ('d1000000-0000-4000-8000-000000000002', 'a1000000-0000-4000-8000-000000000002', 'video', 'dead', 'approved');
 
+-- The publication rule (02 §4.2, `content_depth::is_publishable`) lists a
+-- meme only with an approved YouTube video and two public sources. The memes
+-- the exports list, and those with a translation, get a video and, when they
+-- have none, two sources. The exports print neither.
+insert into public.meme_contents (meme_id, type, platform, content_id, url, availability, moderation_status)
+select id, 'video', 'YouTube', 'gate' || short_id, 'https://www.youtube.com/watch?v=gate' || short_id,
+       'unchecked', 'approved'
+from public.memes
+where slug like 'axum-r1-gen-%'
+   or short_id in ('r1aaaa01', 'r1aaaa02', 'r1aaaa03', 'r1aaaa04', 'r1aaaa05', 'r1aaaa06',
+                   'r1aaaa07', 'r1aaaa08', 'r1aaaa12', 'r1aaaa13');
+
+insert into public.meme_sources (meme_id, platform, source_url, title)
+select m.id, 'web', 'https://example.org/r1-gate/' || m.short_id || '/' || n, 'Source ' || n
+from public.memes m, generate_series(1, 2) n
+where (m.slug like 'axum-r1-gen-%'
+       or m.short_id in ('r1aaaa02', 'r1aaaa03', 'r1aaaa04', 'r1aaaa05', 'r1aaaa06',
+                         'r1aaaa07', 'r1aaaa08', 'r1aaaa12', 'r1aaaa13'))
+  and not exists (select 1 from public.meme_sources s where s.meme_id = m.id)
+order by m.short_id, n;
+
 insert into public.meme_tags_map (meme_id, tag_id)
 select meme_id::uuid, tag.id
 from (values ('a1000000-0000-4000-8000-000000000001'), ('a1000000-0000-4000-8000-000000000012')) as meme (meme_id),

@@ -1,0 +1,1263 @@
+[
+{
+"mode": "ads",
+"name": "home",
+"path": "/",
+"w": 375,
+"status": 200,
+"ms": 3412,
+"cls": 0,
+"lcp": 180,
+"lcpEl": "P.mt-3 text-base leading-7 [word-break:kee",
+"overflow": 0,
+"smallTargets": [
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 16,
+"slots": [
+{
+"placement": "home-after-recent",
+"top": 1385,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 48,
+"fixed": false,
+"area": 96040
+}
+],
+"adAreaRatio": 0.11696955424406559,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "detail-phrase",
+"path": "/memes/79vksgy4-%EB%84%88-%ED%98%B9%EC%8B%9C-%EB%AD%90-%EB%8F%BC",
+"w": 375,
+"status": 200,
+"ms": 3429,
+"cls": 0,
+"lcp": 124,
+"lcpEl": "P.mt-1.5 text-lg leading-relaxed text-fore",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x44",
+"a:토리스:36x17",
+"input::1x1",
+"input::1x1",
+"input::16x16",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치",
+"svg:NOT-hidden:x"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [
+{
+"placement": "detail-after-meaning",
+"top": 1486,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 24,
+"fixed": false,
+"area": 96040
+},
+{
+"placement": "detail-before-related",
+"top": 3431,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": null,
+"fixed": false,
+"area": 96040
+}
+],
+"adAreaRatio": 0.13687309328167102,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "detail-challenge",
+"path": "/memes/u8jjnzwd-%EC%B5%9C%EC%98%88%EB%82%98-%EC%BA%90%EC%B9%98%EC%BA%90%EC%B9%98-%EC%B1%8C%EB%A6%B0%EC%A7%80",
+"w": 375,
+"status": 200,
+"ms": 3367,
+"cls": 0,
+"lcp": 72,
+"lcpEl": "P.mt-1.5 text-lg leading-relaxed text-fore",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x44",
+"a:챌린지:36x44",
+"a:토리스:36x17",
+"input::1x1",
+"input::1x1",
+"input::16x16",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치",
+"svg:NOT-hidden:x"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [
+{
+"placement": "detail-after-meaning",
+"top": 1483,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 24,
+"fixed": false,
+"area": 96040
+},
+{
+"placement": "detail-before-related",
+"top": 3183,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": null,
+"fixed": false,
+"area": 96040
+}
+],
+"adAreaRatio": 0.14660322230570164,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "detail-drama",
+"path": "/memes/h4w6zhbr-%EC%95%84%ED%94%84%EB%83%90-%EB%82%98%EB%8F%84-%EC%95%84%ED%94%84%EB%8B%A4",
+"w": 375,
+"status": 200,
+"ms": 3335,
+"cls": 0,
+"lcp": 96,
+"lcpEl": "IMG.h-full w-full object-cover",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x44",
+"a:토리스:36x17",
+"input::1x1",
+"input::1x1",
+"input::16x16",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치",
+"svg:NOT-hidden:x"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [
+{
+"placement": "detail-after-meaning",
+"top": 1294,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 24,
+"fixed": false,
+"area": 96040
+},
+{
+"placement": "detail-before-related",
+"top": 3548,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": null,
+"fixed": false,
+"area": 96040
+}
+],
+"adAreaRatio": 0.13274181574734706,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "weekly-issue",
+"path": "/weekly/2026-w49",
+"w": 375,
+"status": 200,
+"ms": 3228,
+"cls": 0,
+"lcp": 68,
+"lcpEl": "P.mt-3 text-base leading-7 text-foreground",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x17",
+"a:이번 주 밈:56x17",
+"a:토리스:36x17",
+"a:연애의 조건 챌린지:142x23",
+"a:라우럴:50x23",
+"a:맥도날드 랩 주문:125x23",
+"a:체포하겠어 챌린지:138x23",
+"a:tenasia.co.kr ↗:97x20",
+"a:newsis.com ↗:90x20",
+"a:mydaily.co.kr ↗:98x20",
+"a:news1.kr ↗:70x20",
+"a:etoday.co.kr ↗:93x20",
+"a:brandbrief.co.kr ↗:117x20",
+"a:twig24.com ↗:90x20",
+"a:maily.so ↗:66x20",
+"a:isplus.com ↗:83x20",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": null,
+"slots": [
+{
+"placement": "weekly-after-item-2",
+"top": 1271,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 24,
+"fixed": false,
+"area": 96040
+},
+{
+"placement": "weekly-after-item-4",
+"top": 2409,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": null,
+"fixed": false,
+"area": 96040
+}
+],
+"adAreaRatio": 0.16978187047577614,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "work-hub",
+"path": "/works/squid-game",
+"w": 375,
+"status": 200,
+"ms": 3047,
+"cls": 0,
+"lcp": 56,
+"lcpEl": "P.text-base leading-relaxed",
+"overflow": 0,
+"smallTargets": [
+"a:토리스:36x17",
+"a:편집 소개 출처 1:90x17",
+"a:편집 소개 출처 2:92x17",
+"a:편집 소개 출처 3:93x17",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": null,
+"slots": [
+{
+"placement": "work-after-list",
+"top": 1510,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 32,
+"gapBelow": null,
+"fixed": false,
+"area": 96040
+}
+],
+"adAreaRatio": 0.14191929162265285,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "works",
+"path": "/works",
+"w": 375,
+"status": 200,
+"ms": 2846,
+"cls": 0,
+"lcp": 48,
+"lcpEl": "SPAN.inline-flex items-center gap-2",
+"overflow": 0,
+"smallTargets": [
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": null,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "slang",
+"path": "/slang",
+"w": 375,
+"status": 200,
+"ms": 4137,
+"cls": 0,
+"lcp": 60,
+"lcpEl": "P.mt-4 text-base leading-8 text-foreground",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x17",
+"a:분류:24x17",
+"a:국립국어연구원, 「통신 언어의 이해」, 새국:316x40",
+"a:데일리안, 「SNL코리아로 촉발된 급식체 논:316x40",
+"a:파이낸셜뉴스, 「10대들의 언어 '급식체' :316x40",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": null,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "timeline",
+"path": "/timeline",
+"w": 375,
+"status": 200,
+"ms": 5668,
+"cls": 0,
+"lcp": 80,
+"lcpEl": "P.mt-3 text-base leading-8 text-foreground",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x17",
+"a:분류:24x17",
+"a:위키백과, 「개그콘서트」 ↗:140x20",
+"a:위키백과, 「PC통신」 ↗:123x20",
+"a:국립국어연구원, 「통신 언어의 이해」, 새국:316x40",
+"a:위키백과, 「디시인사이드」 ↗:152x20",
+"a:매일경제 시티라이프, 「SNS를 휩쓴 '짤':316x40",
+"a:위키백과, 「싸이월드」 ↗:128x20",
+"a:위키백과, 「카카오톡」 ↗:128x20",
+"a:위키백과, 「SOOP」 ↗:119x20",
+"a:데일리안, 「SNL코리아로 촉발된 급식체 논:316x40",
+"a:파이낸셜뉴스, 「10대들의 언어 '급식체' :316x40",
+"a:시대신문, 「\"부장님 TMI에 갑분싸\"… 한:316x40",
+"a:위키백과, 「틱톡」 ↗:104x20",
+"a:뉴시스, 「지코 '아무노래' 댄스 챌린지..:316x40",
+"a:위키백과, 「유튜브 쇼츠」 ↗:144x20",
+"a:텐아시아, 「베스티 '연애의 조건', 역주행:316x40",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": null,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "guide",
+"path": "/guides/checking-meme-sources",
+"w": 375,
+"status": 200,
+"ms": 3340,
+"cls": 0,
+"lcp": 56,
+"lcpEl": "P.page-lede",
+"overflow": 0,
+"smallTargets": [
+"a:가이드:36x17",
+"a:토리스:36x17",
+"a:편집 원칙 — 출처의 역할 구분과 검수 절차:264x18",
+"a:밈 탐색:46x18",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": null,
+"slots": [
+{
+"placement": "guide-section-1",
+"top": 1722,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 48,
+"fixed": false,
+"area": 96040
+},
+{
+"placement": "guide-section-2",
+"top": 3642,
+"height": 280,
+"width": 343,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 48,
+"fixed": false,
+"area": 96040
+}
+],
+"adAreaRatio": 0.10807542259820696,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "about",
+"path": "/about",
+"w": 375,
+"status": 200,
+"ms": 2995,
+"cls": 0,
+"lcp": 56,
+"lcpEl": "P.",
+"overflow": 0,
+"smallTargets": [
+"a:GitHub 프로필:97x18",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": null,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "editorial",
+"path": "/editorial",
+"w": 375,
+"status": 200,
+"ms": 3217,
+"cls": 0,
+"lcp": 60,
+"lcpEl": "P.",
+"overflow": 0,
+"smallTargets": [
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": null,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "privacy",
+"path": "/privacy",
+"w": 375,
+"status": 200,
+"ms": 3269,
+"cls": 0,
+"lcp": 56,
+"lcpEl": "LI.",
+"overflow": 0,
+"smallTargets": [
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": null,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [
+{
+"id": "scrollable-region-focusable",
+"impact": "serious",
+"n": 1,
+"sample": ".overflow-x-auto"
+}
+],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "studio-classics",
+"path": "/studio/classics",
+"w": 375,
+"status": 200,
+"ms": 4710,
+"cls": 0,
+"lcp": 88,
+"lcpEl": "P.mt-3 text-base leading-relaxed text-mute",
+"overflow": 0,
+"smallTargets": [
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 16,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "home",
+"path": "/",
+"w": 1280,
+"status": 200,
+"ms": 3195,
+"cls": 0,
+"lcp": 164,
+"lcpEl": "IMG.absolute inset-0 h-full w-full object-co",
+"overflow": 0,
+"smallTargets": [
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [
+{
+"placement": "home-after-recent",
+"top": 1085,
+"height": 250,
+"width": 1248,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 48,
+"fixed": false,
+"area": 312000
+}
+],
+"adAreaRatio": 0.1394837313686394,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "detail-phrase",
+"path": "/memes/79vksgy4-%EB%84%88-%ED%98%B9%EC%8B%9C-%EB%AD%90-%EB%8F%BC",
+"w": 1280,
+"status": 200,
+"ms": 3318,
+"cls": 0,
+"lcp": 240,
+"lcpEl": "IMG.h-full w-full object-cover",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x44",
+"a:토리스:36x17",
+"input::1x1",
+"input::1x1",
+"input::16x16",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치",
+"svg:NOT-hidden:x"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [
+{
+"placement": "detail-after-meaning",
+"top": 1439,
+"height": 250,
+"width": 768,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 24,
+"fixed": false,
+"area": 192000
+},
+{
+"placement": "detail-before-related",
+"top": 3145,
+"height": 250,
+"width": 768,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": null,
+"fixed": false,
+"area": 192000
+}
+],
+"adAreaRatio": 0.08757525998905309,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "detail-challenge",
+"path": "/memes/u8jjnzwd-%EC%B5%9C%EC%98%88%EB%82%98-%EC%BA%90%EC%B9%98%EC%BA%90%EC%B9%98-%EC%B1%8C%EB%A6%B0%EC%A7%80",
+"w": 1280,
+"status": 200,
+"ms": 3210,
+"cls": 0,
+"lcp": 212,
+"lcpEl": "IMG.h-full w-full object-cover",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x44",
+"a:챌린지:36x44",
+"a:토리스:36x17",
+"input::1x1",
+"input::1x1",
+"input::16x16",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치",
+"svg:NOT-hidden:x"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [
+{
+"placement": "detail-after-meaning",
+"top": 1439,
+"height": 250,
+"width": 768,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 24,
+"fixed": false,
+"area": 192000
+},
+{
+"placement": "detail-before-related",
+"top": 2843,
+"height": 250,
+"width": 768,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": null,
+"fixed": false,
+"area": 192000
+}
+],
+"adAreaRatio": 0.0960451412163717,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "detail-drama",
+"path": "/memes/h4w6zhbr-%EC%95%84%ED%94%84%EB%83%90-%EB%82%98%EB%8F%84-%EC%95%84%ED%94%84%EB%8B%A4",
+"w": 1280,
+"status": 200,
+"ms": 3330,
+"cls": 0,
+"lcp": 240,
+"lcpEl": "IMG.h-full w-full object-cover",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x44",
+"a:토리스:36x17",
+"input::1x1",
+"input::1x1",
+"input::16x16",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치",
+"svg:NOT-hidden:x"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [
+{
+"placement": "detail-after-meaning",
+"top": 1384,
+"height": 250,
+"width": 768,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 24,
+"fixed": false,
+"area": 192000
+},
+{
+"placement": "detail-before-related",
+"top": 3353,
+"height": 250,
+"width": 768,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": null,
+"fixed": false,
+"area": 192000
+}
+],
+"adAreaRatio": 0.08255294997807187,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "weekly-issue",
+"path": "/weekly/2026-w49",
+"w": 1280,
+"status": 200,
+"ms": 3033,
+"cls": 0,
+"lcp": 64,
+"lcpEl": "P.mt-3 text-base leading-7 text-foreground",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x17",
+"a:이번 주 밈:56x17",
+"a:토리스:36x17",
+"a:연애의 조건 챌린지:142x23",
+"a:라우럴:50x23",
+"a:맥도날드 랩 주문:125x23",
+"a:체포하겠어 챌린지:138x23",
+"a:tenasia.co.kr ↗:97x20",
+"a:newsis.com ↗:90x20",
+"a:mydaily.co.kr ↗:98x20",
+"a:news1.kr ↗:70x20",
+"a:etoday.co.kr ↗:93x20",
+"a:brandbrief.co.kr ↗:117x20",
+"a:twig24.com ↗:90x20",
+"a:maily.so ↗:66x20",
+"a:isplus.com ↗:83x20",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [
+{
+"placement": "weekly-after-item-2",
+"top": 973,
+"height": 250,
+"width": 736,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 24,
+"fixed": false,
+"area": 184000
+},
+{
+"placement": "weekly-after-item-4",
+"top": 1856,
+"height": 250,
+"width": 736,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": null,
+"fixed": false,
+"area": 184000
+}
+],
+"adAreaRatio": 0.19681712480131097,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "work-hub",
+"path": "/works/squid-game",
+"w": 1280,
+"status": 200,
+"ms": 2881,
+"cls": 0,
+"lcp": 68,
+"lcpEl": "P.text-base leading-relaxed",
+"overflow": 0,
+"smallTargets": [
+"a:토리스:36x17",
+"a:편집 소개 출처 1:90x17",
+"a:편집 소개 출처 2:92x17",
+"a:편집 소개 출처 3:93x17",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [
+{
+"placement": "work-after-list",
+"top": 1054,
+"height": 250,
+"width": 736,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 32,
+"gapBelow": null,
+"fixed": false,
+"area": 184000
+}
+],
+"adAreaRatio": 0.18160140859527363,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "works",
+"path": "/works",
+"w": 1280,
+"status": 200,
+"ms": 2794,
+"cls": 0,
+"lcp": 56,
+"lcpEl": "SPAN.inline-flex items-center gap-2",
+"overflow": 0,
+"smallTargets": [
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "slang",
+"path": "/slang",
+"w": 1280,
+"status": 200,
+"ms": 4031,
+"cls": 0,
+"lcp": 88,
+"lcpEl": "P.mt-4 text-base leading-8 text-foreground",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x17",
+"a:분류:24x17",
+"a:국립국어연구원, 「통신 언어의 이해」, 새국:363x20",
+"a:데일리안, 「SNL코리아로 촉발된 급식체 논:347x20",
+"a:파이낸셜뉴스, 「10대들의 언어 '급식체' :419x20",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "timeline",
+"path": "/timeline",
+"w": 1280,
+"status": 200,
+"ms": 5548,
+"cls": 0,
+"lcp": 100,
+"lcpEl": "P.mt-3 text-base leading-8 text-foreground",
+"overflow": 0,
+"smallTargets": [
+"a:홈:12x17",
+"a:분류:24x17",
+"a:위키백과, 「개그콘서트」 ↗:140x20",
+"a:위키백과, 「PC통신」 ↗:123x20",
+"a:국립국어연구원, 「통신 언어의 이해」, 새국:363x20",
+"a:위키백과, 「디시인사이드」 ↗:152x20",
+"a:매일경제 시티라이프, 「SNS를 휩쓴 '짤':370x20",
+"a:위키백과, 「싸이월드」 ↗:128x20",
+"a:위키백과, 「카카오톡」 ↗:128x20",
+"a:위키백과, 「SOOP」 ↗:119x20",
+"a:데일리안, 「SNL코리아로 촉발된 급식체 논:347x20",
+"a:파이낸셜뉴스, 「10대들의 언어 '급식체' :419x20",
+"a:시대신문, 「\"부장님 TMI에 갑분싸\"… 한:449x20",
+"a:위키백과, 「틱톡」 ↗:104x20",
+"a:뉴시스, 「지코 '아무노래' 댄스 챌린지..:481x20",
+"a:위키백과, 「유튜브 쇼츠」 ↗:144x20",
+"a:텐아시아, 「베스티 '연애의 조건', 역주행:578x20",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "guide",
+"path": "/guides/checking-meme-sources",
+"w": 1280,
+"status": 200,
+"ms": 3056,
+"cls": 0,
+"lcp": 72,
+"lcpEl": "P.page-lede",
+"overflow": 0,
+"smallTargets": [
+"a:가이드:36x17",
+"a:토리스:36x17",
+"a:편집 원칙 — 출처의 역할 구분과 검수 절차:264x18",
+"a:밈 탐색:46x18",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [
+{
+"placement": "guide-section-1",
+"top": 1046,
+"height": 250,
+"width": 768,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 48,
+"fixed": false,
+"area": 192000
+},
+{
+"placement": "guide-section-2",
+"top": 2286,
+"height": 250,
+"width": 768,
+"inFirstView": false,
+"labelPx": 13,
+"bg": "rgb(244, 242, 238)",
+"gapAbove": 24,
+"gapBelow": 48,
+"fixed": false,
+"area": 192000
+}
+],
+"adAreaRatio": 0.09618612014247568,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "about",
+"path": "/about",
+"w": 1280,
+"status": 200,
+"ms": 2853,
+"cls": 0,
+"lcp": 52,
+"lcpEl": "P.",
+"overflow": 0,
+"smallTargets": [
+"a:GitHub 프로필:97x18",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "editorial",
+"path": "/editorial",
+"w": 1280,
+"status": 200,
+"ms": 2992,
+"cls": 0,
+"lcp": 56,
+"lcpEl": "P.",
+"overflow": 0,
+"smallTargets": [
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "privacy",
+"path": "/privacy",
+"w": 1280,
+"status": 200,
+"ms": 3059,
+"cls": 0,
+"lcp": 60,
+"lcpEl": "LI.",
+"overflow": 0,
+"smallTargets": [
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+},
+{
+"mode": "ads",
+"name": "studio-classics",
+"path": "/studio/classics",
+"w": 1280,
+"status": 200,
+"ms": 3564,
+"cls": 0,
+"lcp": 60,
+"lcpEl": "P.mt-3 text-base leading-relaxed text-mute",
+"overflow": 0,
+"smallTargets": [
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"input::1x1",
+"a:문의:32x44",
+"a:RSS:35x44"
+],
+"badIcons": [
+"A:NOT-hidden:밈캐치"
+],
+"h1": 1,
+"headingSkips": 0,
+"emptyCopy": [],
+"inputFontMin": 14,
+"slots": [],
+"adAreaRatio": 0,
+"axe": [],
+"errors": []
+}
+]

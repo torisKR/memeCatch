@@ -15,10 +15,14 @@ use serde::Deserialize;
 use super::{korean_share, respond};
 use crate::AppState;
 use crate::pages::document::Head;
+use crate::pages::kit::{self, Icon};
 
 const ORIGINALS_JSON: &str = include_str!("../../../i18n/originals.json");
 const TITLE: &str = "오리지널 밈";
-const DESCRIPTION: &str = "밈캐치가 직접 만든 일러스트와 이야기.";
+const DESCRIPTION: &str = "밈캐치가 만든 캐릭터 콘텐츠 — 직접 그린 일러스트와 이야기.";
+/// What the originals are, beside the dictionary they are kept apart from
+/// (02-plan §5): the site's own characters, not memes it documents.
+pub const LABEL: &str = "밈캐치가 만든 캐릭터 콘텐츠";
 
 /// `EditorialOriginal`.
 #[derive(Deserialize)]
@@ -46,8 +50,9 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let head = korean_share(&state.pages.site, TITLE, DESCRIPTION, "/originals", true);
     let main = html! {
         main class="mx-auto w-full max-w-3xl bg-[#f3f2ed] px-4 py-12 text-[#18181a]" {
-            p class="text-sm font-bold tracking-wide text-[#a52b13]" { "MEMECATCH ORIGINALS" }
+            p class="inline-flex items-center gap-1.5 text-sm font-bold text-[#a52b13]" { (kit::icon(Icon::PenLine, "size-4")) (LABEL) }
             h1 class="mt-3 text-4xl font-black tracking-tight text-balance [word-break:keep-all]" { "우리가 직접 만든 밈을 한곳에서" }
+            p class="mt-3 text-base leading-7 [word-break:keep-all]" { "밈 사전에 실린 밈과 달리, 여기 있는 그림과 문구는 밈캐치가 직접 그리고 쓴 창작물입니다. 사전 목록이나 분류에는 섞지 않습니다." }
             ul class="mt-8 grid gap-3" {
                 @for edition in EDITIONS.iter() {
                     li {
@@ -125,7 +130,7 @@ fn edition_main(edition: &Edition, next: &Edition, share_url: &str) -> Markup {
                         img alt=(edition.image_alt) loading="lazy" width="1024" height="1024" decoding="async" data-nimg="1" style="color:transparent" sizes="(max-width: 800px) 100vw, 55vw" srcset=(srcset) src=(optimized(&edition.image, 3840));
                     }
                     article class="original-edition-article" {
-                        p class="original-edition-kicker" { "MEMECATCH ORIGINAL" }
+                        p class="original-edition-kicker" { (LABEL) }
                         p class="original-edition-language-note" { "제목과 문구, 작품 이야기는 창작 당시의 한국어 원문입니다." }
                         h1 lang="ko" { (edition.title) }
                         p class="original-edition-caption" lang="ko" { (edition.caption) }

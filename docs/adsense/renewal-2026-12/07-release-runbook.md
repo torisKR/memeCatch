@@ -88,6 +88,45 @@ test "$local_hash" = "$remote_hash" && echo "video audit matches"
 기대 결과: `db/migrations` 차이 없음, main CI `success`, `release matches`, `video audit matches`.
 멈출 조건: 마이그레이션 차이가 있음(배포 게이트가 별도로 필요함), CI 실패, 릴리스 SHA 불일치, 영상 감사 해시 불일치(배치 생성기도 거부한다).
 
+## 0-2) 검색 등록 키 (IndexNow·Daum) — 배포 뒤, 데이터 작업 전
+
+근거: renewal-seo(T11) 보고. 키와 PIN은 VM `.env`에만 두고 화면·로그·커밋에 남기지 않는다.
+
+1. Daum: [다음 웹마스터도구](https://webmaster.daum.net/)의 **PIN코드 발급받기**에 `https://catchmeme.com`을 넣고 PIN을 설정한다. 발급 화면의 URL 인증 문자열에서 `#DaumWebMasterTool:` 뒤 전체가 PIN 값이다.
+2. VM `.env`에 두 값을 넣는다(있으면 그 줄을 바꾼다). IndexNow 키는 VM에서 만든다. PIN은 아래 명령을 실행하면 묻는다(입력이 화면에 나오지 않음).
+
+```bash
+ssh -t oci-tailscale 'set -eu; f=/opt/memecatch/.env; cp "$f" "$f.bak-renewal"
+  grep -q "^INDEXNOW_KEY=" "$f" || echo "INDEXNOW_KEY=$(openssl rand -hex 16)" >> "$f"
+  printf "DAUM PIN: "; stty -echo; read -r pin; stty echo; echo
+  grep -v "^DAUM_WEBMASTER_PIN=" "$f" > "$f.tmp" && printf "DAUM_WEBMASTER_PIN=%s\n" "$pin" >> "$f.tmp" && cat "$f.tmp" > "$f" && rm "$f.tmp"
+  grep -c "^INDEXNOW_KEY=\|^DAUM_WEBMASTER_PIN=" "$f"'
+```
+
+기대 결과: 마지막 줄 `2`.
+
+3. 앱을 `.env`와 함께 다시 만든다. 환경 변수는 `restart`로는 반영되지 않는다. **실행 중 이미지를 그대로** 넘긴다(넘기지 않으면 compose 기본값 `memecatch-server:local`로 바뀔 수 있다). 파일 목록은 배포 스크립트와 같다(shared proxy 모드).
+
+```bash
+ssh -o BatchMode=yes oci-tailscale 'cd /opt/memecatch && grep -q "^MEMECATCH_CADDY=own" .env && echo "own caddy: use -f docker-compose.own-caddy.yml" && exit 1
+  MEMECATCH_SERVER_IMAGE="$(docker inspect memecatch-app-1 --format "{{.Config.Image}}")" \
+    docker compose -p memecatch -f docker-compose.yml -f docker-compose.shared-proxy.yml up -d --no-deps --force-recreate app'
+for i in $(seq 1 30); do s="$(ssh -o BatchMode=yes oci-tailscale docker inspect -f '{{.State.Health.Status}}' memecatch-app-1)"; [ "$s" = healthy ] && break; sleep 5; done; echo "app: $s"
+origin_body /robots.txt | grep -c 'DaumWebMasterTool'
+ssh -o BatchMode=yes oci-tailscale 'k="$(grep "^INDEXNOW_KEY=" /opt/memecatch/.env | cut -d= -f2-)"; curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:12730/$k.txt"'
+```
+
+기대 결과:
+- `app: healthy`
+- robots.txt의 Daum 줄 `1`
+- 키 파일 `200`
+
+이어서 다음 웹마스터도구에서 사이트 인증을 누른다.
+멈출 조건:
+- own caddy 모드라는 메시지가 나온다. 파일 목록을 `-f docker-compose.yml -f docker-compose.own-caddy.yml`로 바꾼다.
+- healthy가 되지 않는다. `.env.bak-renewal`로 되돌리고 같은 명령으로 다시 만든다.
+- 키 파일이 404다.
+
 ## 1) 운영 백업
 
 ```bash
@@ -99,6 +138,7 @@ commit;
 SQL
 pg -qAt -f - < "$STAGE/protected.sql" > "$STAGE/protected-before.txt"
 cat "$STAGE/protected-before.txt"
+origin_body /sitemap.xml > "$STAGE/sitemap-before.xml"     # 6-2의 IndexNow 차집합에 쓴다
 
 ssh -o BatchMode=yes oci-tailscale bash -s -- "$VM_BACKUP" <<'REMOTE'
 set -euo pipefail
@@ -290,6 +330,33 @@ pg -qAt -c "select short_id, category from public.memes where short_id in ('3pr3
 - house original 해시가 바뀌었다.
 
 기록: `$STAGE`(감사 전·후, plan, 영수증, 백업 경로 `~/$VM_BACKUP`)를 보관한다. 필요하면 l2-operation-sequence.md 형식으로 `data/editorial/2026-12-renewal/applied.json`을 만들어 커밋한다.
+
+## 6-2) IndexNow 통지 — 배치·본문 수정·앱 재시작·확인을 마친 뒤
+
+배치 전후 사이트맵 URL의 차집합 가운데 원본에서 404·301·410이 확인된 주소를 모은다. 여기에 새 사이트맵을 함께 보낸다. 키는 VM `.env`에서 환경 변수로만 읽는다(출력하지 않음). 스크립트는 키 파일이 200으로 제공되는지 확인한 뒤에만 제출한다.
+
+```bash
+grep -oE '<loc>[^<]+</loc>' "$STAGE/sitemap-before.xml" | sed -E 's#</?loc>##g' | sort -u > "$STAGE/loc-before.txt"
+grep -oE '<loc>[^<]+</loc>' "$STAGE/sitemap.xml" | sed -E 's#</?loc>##g' | sort -u > "$STAGE/loc-after.txt"
+comm -23 "$STAGE/loc-before.txt" "$STAGE/loc-after.txt" > "$STAGE/removed-candidates.txt"
+ssh -o BatchMode=yes oci-tailscale 'while IFS= read -r u; do
+    c="$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:12730${u#https://catchmeme.com}")"
+    case "$c" in 404|301|410) echo "$u";; esac; done' < "$STAGE/removed-candidates.txt" > "$STAGE/removed-urls.txt"
+wc -l "$STAGE/removed-candidates.txt" "$STAGE/removed-urls.txt"
+node scripts/renewal/indexnow-submit.mjs --dry-run --urls "$STAGE/removed-urls.txt" --sitemap https://catchmeme.com/sitemap.xml
+INDEXNOW_KEY="$(ssh -o BatchMode=yes oci-tailscale "grep '^INDEXNOW_KEY=' /opt/memecatch/.env | cut -d= -f2-")" \
+  node scripts/renewal/indexnow-submit.mjs --apply --urls "$STAGE/removed-urls.txt" --sitemap https://catchmeme.com/sitemap.xml
+```
+
+기대 결과:
+- 후보 수는 배치로 내려간 밈의 한국어·번역 상세 수와 비슷하다.
+- removed-urls는 후보와 같거나 조금 적다.
+- dry-run의 건수를 확인한 뒤 apply한다.
+- 엔진별 응답은 200 또는 202(통지 수신)다.
+
+멈출 조건:
+- `The configured IndexNow key file is not served yet`이 나온다. 0-2의 키 파일 200을 다시 확인한다.
+- 429가 나온다. 시간을 두고 다시 보낸다. 같은 목록을 다시 보내도 된다.
 
 ## 7) 되돌리기 (역순)
 

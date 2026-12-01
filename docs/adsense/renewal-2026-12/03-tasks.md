@@ -14,7 +14,7 @@
   ```bash
   node server/scripts/build-ui.mjs --check
   (cd server && cargo fmt --check && cargo clippy --all-targets -- -D warnings)
-  (cd server && DATABASE_URL="$(../scripts/test-db.sh up)" cargo test)
+  (cd server && DATABASE_URL="$(scripts/test-db.sh up)" cargo test)
   npx pnpm@10 test                                   # vitest (scripts/*.test.mjs 포함)
   E2E_BASE_URL=http://127.0.0.1:<로컬 포트> npx pnpm@10 test:e2e -- e2e/renewal-<lane>.spec.ts
   ```
@@ -27,22 +27,28 @@
 
 | 레인 | 목표 | 소유 파일(이 레인만 수정) |
 |---|---|---|
-| **L1 밈 상세** | 02 §6.2 템플릿, 리디렉션(통합), 날짜 값, 외국어 상세 문구·게이트 적용, 원본 장면·작품 정보·표준 사전 블록 | `server/src/pages/meme_detail/**`(새 `work_block.rs` 포함), `server/i18n/meme-edition.json`, `server/ui/embed.js`, `data/external/urimalsaem.json`(새로), `server/tests/renewal_detail.rs`(새로), `e2e/renewal-detail.spec.ts`(새로) |
+| **L1 밈 상세** | 02 §6.2 템플릿, 리디렉션(통합), 날짜 값, 외국어 상세 문구·게이트 적용, 원본 장면·작품 정보 호출·표준 사전 블록 배치 | `server/src/pages/meme_detail/**`(T4의 사전 모듈·호출 제외), `server/i18n/meme-edition.json`, `server/ui/embed.js`, `server/tests/renewal_detail.rs`(새로), `e2e/renewal-detail.spec.ts`(새로) |
 | **L2 공개 판정·데이터** | `is_publishable`, 목록·사이트맵 게이트, 감사 엔드포인트, 배치 B1~B5, 자동 강등, 공개 가드 | `server/src/pages/content_depth.rs`, `server/src/pages/meme_card.rs`, `server/src/pages/directory.rs`, `server/src/pages/directory_order.rs`, `server/src/routes/public/sitemap.rs`, `server/src/routes/public/localized.rs`, `server/src/routes/public/explore_previews.rs`, `server/src/routes/public/robots.rs`, `server/src/routes/ops.rs`, `server/src/routes/ops/content_audit.rs`(새로), `server/src/routes/sources/dead_link_sweep.rs`, `server/src/routes/admin/meme_editor.rs`, `scripts/renewal/**`(새로), `data/editorial/2026-12-renewal/**`(새로), `server/tests/renewal_publication.rs`(새로), `e2e/renewal-links.spec.ts`(새로) |
-| **L3 허브·IA·편집 콘텐츠** | 홈, 「이번 주 밈」, 작품 허브, 분류 허브, 연표, 모음 재구성, 닫는 페이지, 내비, 외국어 홈·탐색 | `server/src/pages/home/**`, `weekly.rs`, `works.rs`(새로), `timeline.rs`, `slang.rs`, `collections.rs`, `news.rs`, `rankings.rs`, `community/**`, `explore/**`, `locale_explore.rs`, `locale_search.rs`, `search.rs`, `quiz.rs`, `studio.rs`, `meme_cards.rs`, `global.rs`, `documents/originals.rs`, `chrome/**`, `kit.rs`, `labels.rs`, `i18n/**`, `pages/mod.rs`(라우트 표), `server/src/routes/public/feeds.rs`, `server/i18n/*.json`(단 `meme-edition.json` 제외), 모음 카탈로그 데이터 파일, `server/ui/{home,timeline,slang,explore,menu,quiz,daily-quiz-widget,meme-cards,community,community-new}.js`, `data/editorial/weekly/**`(새로), `data/works/works.json`(새로), `server/tests/renewal_hubs.rs`(새로), `e2e/renewal-hubs.spec.ts`(새로) |
+| **L3 허브·IA·편집 콘텐츠** | 홈, 「이번 주 밈」, 분류 허브, 연표, 모음 재구성, 닫는 페이지, 내비, 외국어 홈·탐색 | `server/src/pages/home/**`, `weekly.rs`, `timeline.rs`, `slang.rs`, `collections.rs`, `news.rs`, `rankings.rs`, `community/**`, `explore/**`, `locale_explore.rs`, `locale_search.rs`, `search.rs`, `quiz.rs`, `meme_cards.rs`, `global.rs`, `documents/originals.rs`, `chrome/**`, `kit.rs`, `labels.rs`, `i18n/**`, `pages/mod.rs`(라우트 표), `server/src/routes/public/feeds.rs`, `server/i18n/*.json`(단 `meme-edition.json` 제외), 모음 카탈로그 데이터 파일, `server/ui/{home,timeline,slang,explore,menu,quiz,daily-quiz-widget,meme-cards,community,community-new}.js`, `data/editorial/weekly/**`(새로), `server/tests/renewal_hubs.rs`(새로), `e2e/renewal-hubs.spec.ts`(새로) |
 | **L4 신뢰·정책·광고** | 편집자 표기·소개·편집 원칙·정정 기록·개인정보, JSON-LD, 광고 로더·슬롯·플래그, PRODUCT/DESIGN 개정 | `server/src/pages/about.rs`, `server/src/pages/documents/**`(단 `originals.rs` 제외), `server/src/pages/json_ld.rs`, `server/src/pages/document.rs`, `server/src/config.rs`, `server/src/pages/ads.rs`(새로), `server/src/pages/editor.rs`(새로), `server/ui/page.js`, `server/ui/site.css`, `server/ui/globals.css`, env 매니페스트(`scripts/check-env-manifest.mjs`가 읽는 목록), `data/editorial/corrections.json`(새로), `PRODUCT.md`, `DESIGN.md`, `server/tests/renewal_trust_ads.rs`(새로), `e2e/renewal-ads.spec.ts`(새로) |
+| **T3 작품** | 작품 데이터·정보 블록·작품 허브 | `server/src/pages/works.rs`, `data/works/**`, `pages/mod.rs`의 `works` 모듈·`/works/{slug}` 라우트 |
+| **T4 우리말샘** | 검증된 우리말샘 인용 | `data/external/urimalsaem.json`, `server/src/pages/meme_detail/dictionary_citation.rs`와 상세 호출 한 줄, 산문 길이 제외 테스트 |
+| **T5 스튜디오·고전짤** | `/studio` noindex·비노출, 고전짤 | `server/src/pages/studio.rs`, `server/ui/studio.js`, `components/studio/**` |
 
-`server/src/pages/mod.rs`의 모듈 선언에 새 파일(`ads`, `editor`, `works`)을 더하는 한 줄은 L3가 기반 PR `L3-0`에서 한꺼번에
-넣는다(L4의 `ads.rs`·`editor.rs`는 그 PR에 빈 골격으로 같이 들어가고, 이후 내용은 L4가 채운다).
+`pages/mod.rs`에 `ads`·`editor` 선언은 L3-0에서 추가한다. 코디네이터가 T3·T4·T5 결과를 이 기반 위로 통합한다.
 
 ## 2. 레인 사이 계약
+
+L1은 작품 블록 호출과 우리말샘 블록 위치를 맡고, L3는 스튜디오 내비 링크 제거를 맡는다.
 
 | 계약 | 소유 | 사용 | 형식 |
 |---|---|---|---|
 | 공개 판정 | L2 (`content_depth.rs`) | L1, L3 | `pub fn has_verified_video(contents: &[ContentRow]) -> bool` · `pub fn has_two_sources(sources: &[SourceRow]) -> bool` · `pub fn is_publishable(input: &DepthInput<'_>) -> bool` (= `is_indexable && has_verified_video && has_two_sources`) · `pub struct LocalizedText<'a> { description, origin, usage_note, caution, usage_examples }` · `pub fn localized_prose_chars(t: &LocalizedText<'_>) -> usize`. `ContentRow`에 `platform: Option<String>`, `kind: Option<String>`(`#[serde(rename = "type")]`) 추가, `DEPTH_COLUMNS`·`depth_embeds!`가 두 필드를 싣는다 |
 | 통합 목록 | L2 (`data/editorial/2026-12-renewal/merge.json`) | L1 (리디렉션) | 02 §4.4 JSON. 기반 PR에서 `{"version":1,"decided_at":null,"merges":[],"keep_both":[]}` |
 | 카테고리 → 분류 허브 경로 | L3 (`labels.rs`) | L1 (breadcrumb) | `pub fn category_hub(category: &str) -> Option<(&'static str /*label*/, &'static str /*path*/)>` |
-| 작품 | L3 (`data/works/works.json`, `works.rs`) | L1 (작품 정보 블록), L2 (사이트맵) | 02 §10 JSON. `pub fn work_for(short_id: &str) -> Option<&'static Work>` · `pub fn hub_slugs() -> impl Iterator<Item=&'static str>`. `hub_slugs`는 데이터 파일의 후보만 낸다(DB를 모른다). "공개 밈 3개 이상"은 DB를 읽는 쪽이 거른다: 작품 허브 라우트(L3)와 사이트맵(L2)이 같은 조건을 쓴다 |
+| 작품 | T3 (`data/works/works.json`, `works.rs`) | L1 (작품 정보 블록), L2 (사이트맵) | 02 §10 JSON. `pub fn work_for(short_id: &str) -> Option<&'static Work>` · `pub fn hub_slugs() -> impl Iterator<Item=&'static str>` · `pub fn work_block(work: &Work, hub_href: Option<&str>) -> Markup`. `hub_slugs`는 데이터 파일의 후보만 낸다(DB를 모른다). "공개 밈 3개 이상"은 DB를 읽는 쪽이 거른다: 작품 허브 라우트(T3)와 사이트맵(L2)이 같은 조건을 쓴다 |
+| 우리말샘 인용 | T4 | L1 (블록 위치) | 데이터·렌더 함수·상세 호출은 T4가 맡는다. 인용은 `content_depth` 산문 길이에 포함하지 않는다 |
+| 스튜디오 | T5 | L3 (내비) | T5가 `/studio` noindex·비노출을 맡고 L3가 내비 링크를 제거한다 |
 | 주간 호 | L3 (`data/editorial/weekly/*.json`, `weekly.rs`) | L2 (사이트맵), L1 ("실린 호" 링크) | `pub struct Issue { slug, number, title, published: Date, modified: Option<Date>, items: Vec<Item> }` · `pub fn issues() -> &'static [Issue]` · `pub fn issues_for(short_id: &str) -> Vec<&'static Issue>` |
 | 광고 슬롯 | L4 (`ads.rs`) | L1, L3 | `pub enum Placement { DetailAfterMeaning, DetailBeforeRelated, WeeklyAfterItem(u8), GuideSection(u8), WorkAfterList, HomeAfterRecent }` · `pub fn slot(site: &Site, placement: Placement, eligible: bool) -> Markup` — 플래그가 꺼져 있거나 `eligible == false`면 빈 마크업 |
 | 편집자 | L4 (`editor.rs`) | L1, L3 | `pub const NAME: &str = "토리스";` · `pub const URL: &str = "/about#editor";` · `pub fn byline(published: Option<&str>, reviewed: Option<&str>) -> Markup` |
@@ -56,7 +62,7 @@
 | PR | 내용 | 테스트 |
 |---|---|---|
 | `L2-0` | 2절 공개 판정 함수 + `ContentRow` 필드 + SQL 컬럼, 빈 `merge.json`·`sensitive.json`. 아직 어디에도 적용하지 않음 | `content_depth.rs` 단위 테스트: 영상 플랫폼·상태 조합 8가지, 출처 2곳(위키만 2개면 거짓, 같은 문서 다른 앵커는 1개), 번역 산문 길이 |
-| `L3-0` | 아이콘 7개, `labels::category_hub`, `works.rs`·`weekly.rs`의 데이터 읽기 함수와 빈 데이터 파일, `pages/mod.rs`에 `ads`·`editor`·`works` 모듈 선언 | `kit.rs` 기존 아이콘 라벨 테스트에 새 변형 추가 |
+| `L3-0` | 아이콘 7개, `labels::category_hub`, `weekly.rs`의 데이터 읽기 함수와 빈 주간 호 디렉터리, `pages/mod.rs`에 `ads`·`editor` 모듈 선언 | `kit.rs` 기존 아이콘 라벨 테스트에 새 변형 추가 |
 | `L4-0` | `config.rs` 플래그, `ads.rs` 골격(항상 빈 마크업), `editor.rs` 상수·`byline`, 빈 `corrections.json` + `corrections_for` | 플래그 기본값 테스트, `byline` 출력 테스트 |
 
 ---
@@ -77,9 +83,7 @@
 6. **원본 장면 블록**(`embed.rs`, `ui/embed.js`): facade(정지 이미지 + 재생 버튼, `aspect-ratio:16/9`), 클릭 시 1280×720 논리 iframe +
    `transform: scale`, `caption`·채널명·원본 링크, 재생 시 GA4 `meme_video_play`(`{short_id}`만). 글자 카드(`meme-card-art`)를 대표로
    그리는 분기는 공개 문서에서 오지 않게 남겨 두되(비공개 미리보기용) 공개 경로 테스트로 막는다. OG 공유 이미지는 대표 영상 썸네일 기반.
-7. **작품 정보·표준 사전 블록**(`work_block.rs`): `works::work_for`가 있으면 작품 dl + 출처 링크 + 작품 허브 링크(허브가 있을 때만).
-   `urimalsaem.json` 항목이 있으면 인용 블록(원문 1~2문장, 항목 링크, "국립국어원 우리말샘, CC BY-SA 2.0 KR").
-   **시범 30건 작성**: 표준어·관용구가 바탕인 공개 밈만, 출전 있는 용례는 옮기지 않는다, `retrieved_at` 기록.
+7. **작품 정보·표준 사전 블록**: 작품 정보는 `works::work_block`을 호출한다. 우리말샘 인용 블록은 T4가 구현하고 L1이 위치를 정한다.
 8. **레이아웃**: 데스크톱 왼쪽 고정 열 제거 → 768px 단일 열, 관련 밈만 `max-w-site`.
 9. **광고 자리**: `ads::slot(DetailAfterMeaning, eligible)`·`ads::slot(DetailBeforeRelated, eligible_long)`. `eligible` = 기존
    `may_carry_ads` + `is_publishable` + `safety_level != "red"` + 뜻 ≥ 150자, `eligible_long` = `eligible` + 고유 산문 ≥ 600.
@@ -300,21 +304,19 @@ update public.meme_sources set meme_id = '<loser>' where id = any('{<moved sourc
 4. **「이번 주 밈」**(`weekly.rs`, 라우트 `/weekly`, `/weekly/{yyyy}-w{ww}`): 데이터 형식
    ```json
    { "number": 1, "slug": "2026-w49", "title": "이번 주 밈 — 2026년 12월 1주", "published": "2026-12-04",
-     "modified": null, "intro": "편집자 소개 2~3문장", 
+     "modified": null, "intro": "편집자 소개 2~3문장",
      "items": [ { "short_id": "…", "why_now": "150~300자 수기 해설", "sources": ["https://…"] } ] }
    ```
    항목 뒤 슬롯 W1(2번째 뒤)·W2(4번째 뒤, 항목 4개 이상), byline, 지난 호·다음 호. 호가 0개면 `/weekly`는 지난 호 목록 없이 "이번 주 밈"
    소개 한 문단과 분류 입구만(빈 상태 문구 금지). RSS(`feeds.rs`)에 호 추가.
    **1호(단계 3)와 2호(단계 4) 작성**: 해당 주 실제로 퍼진 밈 3~5개(공개 밈 중), 항목마다 출처 1개 이상을 원문으로 대조,
    해설은 사람이 확인한 사실만. 편집 일정·작성 규칙은 `data/editorial/weekly/README.md`.
-5. **작품 허브**(`works.rs`, 라우트 `/works/{slug}`): 02 §6.7. `works.json` 작성 — 공개 밈의 제목·태그·뜻에 작품이 명시된 것만 매핑,
-   작품 사실은 KMDb CSV(영화, 일회 내려받기 후 필요한 필드만) 또는 방송사 공식 프로그램 페이지(드라마·예능). 허브는 공개 밈 3개 이상인
-   작품만(목표 8개 이상), 편집 소개 200~400자 + 출처, 스틸·포스터 없음, 표기 "작품 정보: 한국영상자료원 KMDb" 또는 "{방송사} 공식 페이지".
+5. **작품 허브 연동**: T3가 만든 작품 허브를 홈·내비에 연결한다. 허브 노출은 공개 밈 3개 이상 조건을 따른다.
 6. **분류 허브**: `/slang`을 "유행어·줄임말" 허브로(카드 레일 제거, 편집 소개 400~600자, 연대별 텍스트 목록), `/collections/{challenge,song,image}`를
    같은 형식으로. `/collections` 색인은 분류 허브 4개 + 규칙(편집 소개 400자 + 공개 밈 8개 + 필터 결과와 다름) 통과 모음만.
 7. **연표**(`timeline.rs`): 연대 소개 4개(각 300~500자, 출처), 해마다 공개 밈 한 줄 목록, 앵커 `#y1990s`…, HTML 300KB 이하.
 8. **닫기·리디렉션**(02 §5.2): `/news` → 301 `/weekly`(소식의 상시 팁 3개는 L4 가이드로 넘김 — 본문은 L4가 옮긴다), 모음 `latest`·연대 4·`phrase` 301,
-   `/rankings` 표시 스위치 끔 + noindex, `/community*`·`/quiz`·`/studio`·`/meme-cards`·`/global` noindex, `/meme-cards`는 공개 밈 카드만,
+   `/rankings` 표시 스위치 끔 + noindex, `/community*`·`/quiz`·`/meme-cards`·`/global` noindex, `/meme-cards`는 공개 밈 카드만,
    `/quiz` 서버 HTML 로딩 문구 제거, 탐색 쿼리 주소 noindex + canonical.
 9. **내비**(`chrome/*`): 02 §5.1. 모바일 하단 탭 홈·이번 주·찾기·MY, 데스크톱 헤더 분류 드롭다운, 푸터 링크 목록. 언어 메뉴 20개 유지.
 10. **오리지널**(`documents/originals.rs`): "밈캐치가 만든 캐릭터 콘텐츠" 라벨, 사전 목록과 분리 유지.
@@ -326,7 +328,7 @@ update public.meme_sources set meme_id = '<loser>' where id = any('{<moved sourc
     "곧 열려요", "집계 중", "자동으로 모았어요", "가져오고 있어요", "0일 연속", "○○", "표본 적음" 0회.
   - `home_recent_mixes_categories`: 같은 분류 3연속 0.
   - `weekly_issue_items_are_public_and_sourced`: 모든 호 항목이 공개 밈, `why_now` 150~300자, 출처 1개 이상(데이터 파일 검사 — 빌드 시 실패).
-  - `works_hub_requires_three_public_memes`: 2개면 404, 3개면 200 + 사실 출처 링크.
+  - T3 검증 `works_hub_requires_three_public_memes`: 2개면 404, 3개면 200 + 사실 출처 링크.
   - `retired_routes_redirect_once`: 02 §5.2 표 전부 301 한 번.
   - `closed_pages_are_noindex_and_unlinked`: noindex 대상 페이지 meta, 헤더·하단 탭·푸터·홈에 링크 0.
   - `edition_home_links_resolve`: 외국어 홈 4개의 밈 링크 대상이 모두 200(테스트 DB), 한국어 문장(한글 10자 이상 연속, 밈 원제 칩 제외) 0.
@@ -348,7 +350,7 @@ update public.meme_sources set meme_id = '<loser>' where id = any('{<moved sourc
 | AC-L3-05 | 02 §5.2 리디렉션 전부 301 한 번, noindex 표 일치, 소식 정적 9건 비공개 | 04 E-6 |
 | AC-L3-06 | 외국어 홈 링크 404 16 → 0, 한국어 문단 0 | 04 E-8 |
 | AC-L3-07 | `/timeline`·`/slang` HTML ≤ 300KB(현재 1.18MB·485KB), 연대 소개 4개 각 ≥ 300자 | 04 P-3 |
-| AC-L3-08 | 작품 허브 ≥ 8개(조건 충족), 각 편집 소개 ≥ 200자·사실 출처 링크·라이선스 표기, 스틸·포스터 0 | 04 C-3 |
+| AC-L3-08 (T3) | 작품 허브 ≥ 8개(조건 충족), 각 편집 소개 ≥ 200자·사실 출처 링크·라이선스 표기, 스틸·포스터 0 | 04 C-3 |
 | AC-L3-09 | 헤더·하단 탭·푸터·홈에 커뮤니티·순위·소식·퀴즈·스튜디오 링크 0, 하단 탭 4개, 언어 메뉴 20개 그대로 | 04 S-1 |
 | AC-L3-10 | 분류 허브 4개 각 편집 소개 ≥ 400자, 남은 모음 전부 규칙 충족 | 04 C-3 |
 

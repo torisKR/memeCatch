@@ -14,7 +14,7 @@ export SITE=https://catchmeme.com                      # 운영(단계 배포 �
 export UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 # 감사 엔드포인트(L2). CRON_SECRET은 VM .env에만 있다 — 값을 문서·로그에 남기지 않는다
 curl -s -H "Authorization: Bearer $CRON_SECRET" "$SITE/api/ops/content-audit" > /tmp/audit.json
-# 로컬 서버: cd server && DATABASE_URL="$(../scripts/test-db.sh up)" cargo run   (포트는 서버 설정값)
+# 로컬 서버: cd server && DATABASE_URL="$(scripts/test-db.sh up)" cargo run   (포트는 서버 설정값)
 ```
 
 QA 전용 스크립트는 `scripts/qa-renewal/`(새 폴더, QA 소유)에 둔다. 크롤은 동시 4개 이하, 요청 사이 0.15초, 리디렉션은 따로 기록.
@@ -271,7 +271,7 @@ E2E_BASE_URL=$SITE npx pnpm@10 test:e2e -- e2e/renewal-hubs.spec.ts e2e/renewal-
 
 | 확인 | 명령 | 통과 |
 |---|---|---|
-| 기존 테스트 | `(cd server && DATABASE_URL="$(../scripts/test-db.sh up)" cargo test)`, `npx pnpm@10 test`, `node server/scripts/build-ui.mjs --check`, `cargo clippy --all-targets -- -D warnings` | 전부 통과 |
+| 기존 테스트 | `(cd server && DATABASE_URL="$(scripts/test-db.sh up)" cargo test)`, `npx pnpm@10 test`, `node server/scripts/build-ui.mjs --check`, `cargo clippy --all-targets -- -D warnings` | 전부 통과 |
 | 기존 e2e | `npx pnpm@10 test:e2e -- e2e/ko-detail-chrome.spec.ts`(언어 쿠키·헤더) | 통과 |
 | 카드 hover 재생 720p(§20) | 탐색·홈 카드 hover 450ms 뒤 `data-quality` ≥ `hd720` | 통과 |
 | 로그인·저장·제보·관리자 화면 | 로컬 수동 표본 | 동작 |

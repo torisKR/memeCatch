@@ -11,19 +11,24 @@ use crate::AppState;
 
 pub const REVISED_ON: &str = "2026-08-18";
 const TITLE: &str = "이용약관";
-const DESCRIPTION: &str =
-    "밈캐치 서비스 이용약관 — 서비스 내용, 회원의 의무, 콘텐츠 권리, 책임 제한.";
+const DESCRIPTION: &str = "밈캐치의 무료 서비스와 광고 운영, 회원의 의무와 금지 행위를 설명합니다. 회원이 제보하거나 게시한 콘텐츠의 권리와 이용 범위, 서비스 책임 제한을 확인하세요.";
 
 /// The terms of service.
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
-    let head = korean_share(&state.pages.site, TITLE, DESCRIPTION, "/terms", true);
+    let head = korean_share(
+        &state.pages.site,
+        "이용약관 — 서비스 이용·회원 의무·콘텐츠 권리",
+        DESCRIPTION,
+        "/terms",
+        true,
+    );
     respond(&state, &request, head, main())
 }
 
 fn main() -> Markup {
     html! {
         main class="mx-auto max-w-site px-4 pb-16 pt-10" {
-            h1 class="page-title" { "이용약관" }
+            h1 class="page-title" { (TITLE) }
             p class="mt-2 text-sm text-muted" { "시행일 " (super::document_date(REVISED_ON)) }
             div class="mt-8 max-w-3xl space-y-8 text-base leading-relaxed" {
                 section {

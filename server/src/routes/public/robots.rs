@@ -10,7 +10,10 @@ const PRIVATE_PATHS: [&str; 7] = [
 ];
 // SEO_CONTENT_LOCALES in lib/i18n-routing.ts.
 const SEO_CONTENT_LOCALES: [&str; 4] = ["en", "ja", "zh", "zh-tw"];
-const AI_CRAWLER_USER_AGENTS: [&str; 6] = [
+const AI_CRAWLER_USER_AGENTS: [&str; 9] = [
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "Perplexity-User",
     "GPTBot",
     "ClaudeBot",
     "Claude-Web",
@@ -18,11 +21,8 @@ const AI_CRAWLER_USER_AGENTS: [&str; 6] = [
     "Google-Extended",
     "CCBot",
 ];
-// Daum checks that this exact line is present. Do not change it.
-const DAUM_WEBMASTER_VERIFICATION: &str = "#DaumWebMasterTool:4bdf39757ad941fd692decfa5a97dfd5b26f372c0690ffa5832b6d14d43a48d7:9OXzxfMP1b1VGCOsL/bJCQ==";
-
 /// `renderRobotsTxt()` for a given raw `NEXT_PUBLIC_SITE_URL` (or its default).
-pub fn render(site_url: &str) -> String {
+pub fn render(site_url: &str, daum_webmaster_pin: Option<&str>) -> String {
     // SITE_URL in lib/site.ts: `.replace(/\/+$/, "")`.
     let site_url = site_url.trim_end_matches('/');
     // localizedPath(path, locale) is `/<locale><path>` for these paths: none
@@ -49,7 +49,9 @@ pub fn render(site_url: &str) -> String {
         content.push('\n');
     }
     content.push_str(&format!("Sitemap: {site_url}/sitemap.xml\n"));
-    content.push_str(&format!("\n{DAUM_WEBMASTER_VERIFICATION}\n"));
+    if let Some(pin) = daum_webmaster_pin {
+        content.push_str(&format!("\n#DaumWebMasterTool:{pin}\n"));
+    }
     content
 }
 
@@ -57,8 +59,7 @@ pub fn response(body: String) -> Response {
     (
         [
             (CONTENT_TYPE, "text/plain; charset=utf-8"),
-            // A static route that never changes.
-            (CACHE_CONTROL, "s-maxage=31536000"),
+            (CACHE_CONTROL, "public, max-age=300"),
         ],
         // Always a cache hit, as a prerendered route says.
         [("x-nextjs-cache", "HIT")],
@@ -72,20 +73,24 @@ mod tests {
     use super::*;
 
     // The body for NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3001.
-    const FROM_NEXT: &str = include_str!("../../../tests/fixtures/robots.txt");
+    const FIXTURE: &str = include_str!("../../../tests/fixtures/robots.txt");
 
     #[test]
-    fn renders_the_bytes_next_prerendered() {
-        assert_eq!(render("http://127.0.0.1:3001"), FROM_NEXT);
+    fn renders_the_base_robots_and_appends_the_optional_pin() {
+        assert_eq!(render("http://127.0.0.1:3001", None), FIXTURE);
+        assert_eq!(
+            render("http://127.0.0.1:3001", Some("test-pin")),
+            format!("{FIXTURE}\n#DaumWebMasterTool:test-pin\n")
+        );
     }
 
     #[test]
     fn site_url_loses_its_trailing_slashes_and_keeps_everything_else() {
-        let production = FROM_NEXT.replace("http://127.0.0.1:3001", "https://catchmeme.com");
+        let production = FIXTURE.replace("http://127.0.0.1:3001", "https://catchmeme.com");
 
-        assert_eq!(render("https://catchmeme.com"), production);
-        assert_eq!(render("https://catchmeme.com///"), production);
+        assert_eq!(render("https://catchmeme.com", None), production);
+        assert_eq!(render("https://catchmeme.com///", None), production);
         // An empty value is not the default: `??` keeps it.
-        assert!(render("").contains("\nSitemap: /sitemap.xml\n"));
+        assert!(render("", None).contains("\nSitemap: /sitemap.xml\n"));
     }
 }

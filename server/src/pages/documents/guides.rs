@@ -24,7 +24,7 @@ const GUIDES_JSON: &str = include_str!("../../../i18n/guides.json");
 const REVISED_ON: &str = "2026-12-01";
 pub const LIST_REVISED_ON: &str = REVISED_ON;
 const AD_SECTION_CHARS: usize = 1_000;
-const LIST_TITLE: &str = "가이드";
+const LIST_TITLE: &str = "밈 가이드 — 안전한 쓰임과 원본 출처 확인";
 const LIST_DESCRIPTION: &str = "밈을 쓰기 전에 알아 두면 좋은 것들 — 사용 신호 읽는 법, 단톡방 점검, 한국 밈의 시대 변화, 출처 확인, 숏폼 챌린지의 권리 문제를 정리한 밈캐치 가이드입니다. 실제 밈 문서와 함께 읽어 보세요.";
 const LINK: &str = "text-accent-text underline underline-offset-2";
 

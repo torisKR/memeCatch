@@ -11,8 +11,8 @@ use crate::AppState;
 use crate::pages::document::Head;
 
 pub const REVISED_ON: &str = "2026-12-01";
-const TITLE: &str = "개인정보처리방침";
-const DESCRIPTION: &str = "밈캐치 개인정보처리방침 — 수집 항목, 이용 목적, 보관 기간, 이용자 권리.";
+const TITLE: &str = "개인정보처리방침 — 수집 항목·보관 기간·이용자 권리";
+const DESCRIPTION: &str = "밈캐치 가입·로그인과 서비스 이용 중 수집하는 개인정보의 항목, 이용 목적, 보관 기간을 확인하세요. 정보 열람·정정·삭제 등 이용자 권리와 행사 방법도 안내합니다.";
 
 /// The privacy policy. Its robots tag says `index, follow` explicitly.
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {

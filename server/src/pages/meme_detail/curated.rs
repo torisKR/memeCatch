@@ -89,6 +89,7 @@ impl Curated {
             description: Some(seo::description(&seo::DescriptionInput {
                 title: &self.title,
                 summary: &self.summary,
+                meaning: &self.description,
                 origin_year: Some(self.origin_year),
                 year_precision: "",
                 safety_level: &self.safety_level,

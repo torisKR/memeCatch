@@ -36,6 +36,9 @@ Disallow: /zh-tw/auth/
 Disallow: /zh-tw/submit
 Disallow: /zh-tw/login
 
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: Perplexity-User
 User-Agent: GPTBot
 User-Agent: ClaudeBot
 User-Agent: Claude-Web
@@ -80,5 +83,3 @@ Disallow: /zh-tw/submit
 Disallow: /zh-tw/login
 
 Sitemap: http://127.0.0.1:3001/sitemap.xml
-
-#DaumWebMasterTool:4bdf39757ad941fd692decfa5a97dfd5b26f372c0690ffa5832b6d14d43a48d7:9OXzxfMP1b1VGCOsL/bJCQ==

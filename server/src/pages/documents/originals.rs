@@ -18,8 +18,8 @@ use crate::pages::document::Head;
 use crate::pages::kit::{self, Icon};
 
 const ORIGINALS_JSON: &str = include_str!("../../../i18n/originals.json");
-const TITLE: &str = "오리지널 밈";
-const DESCRIPTION: &str = "밈캐치가 만든 캐릭터 콘텐츠 — 직접 그린 일러스트와 이야기.";
+const TITLE: &str = "오리지널 밈 — 밈캐치의 캐릭터 일러스트와 이야기";
+const DESCRIPTION: &str = "밈캐치가 만든 캐릭터 일러스트와 이야기입니다. 카드마다 일상의 어떤 상황에서 떠올린 표현인지 읽고, 원문 문구나 내 문구를 넣은 이미지로 저장할 수 있습니다.";
 /// What the originals are, beside the dictionary they are kept apart from
 /// (02-plan §5): the site's own characters, not memes it documents.
 pub const LABEL: &str = "밈캐치가 만든 캐릭터 콘텐츠";

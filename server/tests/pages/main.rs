@@ -254,7 +254,11 @@ async fn about_db_counts_the_memes_that_pass_the_index_gate() {
         recorded_count(&after.body),
         recorded_count(&before.body) + 1
     );
-    assert!(after.body.contains("<title>소개 | 밈캐치</title>"));
+    assert!(
+        after.body.contains(
+            "<title>밈캐치 소개 — 원본 장면과 출처를 확인하는 편집 과정 | 밈캐치</title>"
+        )
+    );
     assert!(
         after
             .body

@@ -5,83 +5,17 @@
 //! scans the whole corpus) and the fifteen with the highest trend score are
 //! listed.
 
-use std::sync::Arc;
-
 use axum::extract::State;
 use axum::http::header::{CACHE_CONTROL, CONTENT_LANGUAGE, CONTENT_TYPE};
 use axum::response::{IntoResponse, Response};
 
-use super::labels::{self, CONTACT_EMAIL, DISPLAY_CATEGORIES, SEO_CONTENT_LOCALES};
+use super::js;
+use super::labels::{self, CONTACT_EMAIL, SEO_CONTENT_LOCALES};
 use super::publication_export::{self, ExportRow, PrimaryOrder};
-use super::rankings::RankingsVisibility;
-use super::{csp_report, js};
 use crate::AppState;
+use crate::pages::{documents, hubs, weekly, works};
 
 const TRENDING_LIMIT: usize = 15;
-
-/// `COLLECTIONS` in lib/collections.ts: slug, title, description.
-const COLLECTIONS: [(&str, &str, &str); 12] = [
-    (
-        "2020s",
-        "2020년대 밈 모음",
-        "코로나 시대부터 지금까지 — 2020년대를 정의한 한국 밈 총정리.",
-    ),
-    (
-        "2010s",
-        "2010년대 밈 모음",
-        "급식체·페북 감성·초기 유튜브 — 2010년대 한국 밈 총정리.",
-    ),
-    (
-        "2000s",
-        "2000년대 밈 모음",
-        "싸이월드·디시·플래시 시대 — 2000년대 추억의 한국 밈 총정리.",
-    ),
-    (
-        "classic",
-        "1990년대 클래식 밈 모음",
-        "TV·CF·초기 PC통신 — 1990년대에 태어난 원조 유행어 총정리.",
-    ),
-    (
-        "phrase",
-        "유행어 모음",
-        "지금 도는 한국 유행어 — 뜻·유래·사용 안전도까지 한 번에.",
-    ),
-    (
-        "challenge",
-        "챌린지 모음",
-        "틱톡·쇼츠를 달군 한국 챌린지 — 원본 영상과 함께 총정리.",
-    ),
-    (
-        "song",
-        "밈송·노래 밈 모음",
-        "한 소절만 들어도 아는 밈송 — 원곡과 유행 맥락 총정리.",
-    ),
-    (
-        "image",
-        "짤 모음",
-        "대화방 필수 짤 — 유래와 쓰는 상황까지 정리한 한국 짤 사전.",
-    ),
-    (
-        "streamer",
-        "스트리머 밈 모음",
-        "아프리카TV·트위치·치지직에서 태어난 인터넷 방송 밈 총정리.",
-    ),
-    (
-        "game",
-        "게임 밈 모음",
-        "스타크래프트부터 롤·배그까지 — 한국 게임 커뮤니티 밈 총정리.",
-    ),
-    (
-        "beginner",
-        "밈 입문 — 왕초보 필수 밈",
-        "요즘 대화를 따라가기 위한 최소한의 밈 — 입문자용 큐레이션.",
-    ),
-    (
-        "latest",
-        "신규 등록 밈 — 최근 추가된 사전 수록 항목",
-        "밈캐치 사전에 최근 새롭게 수록·검수된 밈 및 유행어 목록입니다.",
-    ),
-];
 
 /// The headers of every llms export that renders.
 pub fn text_response(content_language: &'static str, body: String) -> Response {
@@ -96,14 +30,16 @@ pub fn text_response(content_language: &'static str, body: String) -> Response {
         .into_response()
 }
 
-pub async fn index(State(state): State<AppState>, rankings: Arc<RankingsVisibility>) -> Response {
-    let loaded = publication_export::load_approved_indexable(
-        &state.db,
-        PrimaryOrder::TrendScore,
-        TRENDING_LIMIT,
-        true,
-    )
-    .await;
+pub async fn index(State(state): State<AppState>) -> Response {
+    let (loaded, works_public) = tokio::join!(
+        publication_export::load_approved_indexable(
+            &state.db,
+            PrimaryOrder::TrendScore,
+            TRENDING_LIMIT,
+            true,
+        ),
+        works::has_public_hub(&state)
+    );
     let (trending, eligible_count) = match loaded {
         Ok(loaded) => loaded,
         Err(error) => {
@@ -111,14 +47,13 @@ pub async fn index(State(state): State<AppState>, rankings: Arc<RankingsVisibili
             return publication_export::unavailable_response();
         }
     };
-    let show_rankings = rankings.visible(&state.db, csp_report::now_ms()).await;
     text_response(
         "ko-KR",
         render(
             labels::site_url(&state.config.site_url),
             &trending,
             eligible_count,
-            show_rankings,
+            works_public,
         ),
     )
 }
@@ -145,7 +80,7 @@ pub fn render(
     site: &str,
     trending: &[ExportRow],
     eligible_count: usize,
-    show_rankings: bool,
+    works_public: bool,
 ) -> String {
     let count = labels::en_us_count(eligible_count);
     let languages = lines(&SEO_CONTENT_LOCALES, |locale| {
@@ -153,17 +88,21 @@ pub fn render(
             "- [{locale} index]({site}/{locale}/llms.txt) · [{locale} reviewed corpus]({site}/{locale}/llms-full.txt)"
         )
     });
-    let rankings = if show_rankings {
-        format!("- [오늘의 랭킹]({site}/rankings)\n")
+    let works = if works_public {
+        format!("- [작품에서 나온 밈]({site}/works): 영화·드라마·예능별 원본 장면과 대사\n")
     } else {
         String::new()
     };
-    let categories = lines(&DISPLAY_CATEGORIES, |(key, user, _)| {
-        format!("- [{user}]({site}/explore?category={key})")
+    let categories = lines(hubs::all(), |hub| {
+        format!("- [{}]({site}{}): {}", hub.title, hub.path, hub.description)
     });
-    let collections = lines(&COLLECTIONS, |(slug, title, description)| {
-        format!("- [{title}]({site}/collections/{slug}): {description}")
-    });
+    let editorial_date = documents::revised_on("/editorial").expect("editorial revision");
+    let updated = weekly::issues()
+        .iter()
+        .map(|issue| issue.modified.unwrap_or(issue.published).to_string())
+        .chain([editorial_date.to_owned()])
+        .max()
+        .expect("at least the editorial revision");
     let trending = if trending.is_empty() {
         "- (실시간 목록은 사이트에서 확인)".to_owned()
     } else {
@@ -179,32 +118,32 @@ pub fn render(
     format!(
         r#"# 밈캐치 (MemeCatch)
 
-> 한국 밈·유행어·챌린지 {count}건의 뜻·유래·사용 안전도를 기록하는 실시간 밈 사전.
-> 각 밈은 "무슨 뜻인가 / 어디서 시작됐나 / 지금 써도 되는가(신호등)" 구조로 정리되어 있으며,
-> 공개 승인 상태이고 사이트의 콘텐츠 충실도 기준을 통과한 항목만 포함합니다. 이는 독립적인 사실 검증 완료를 뜻하지 않습니다. 언어: 한국어(ko).
-> English summary: MemeCatch explains Korean memes, slang, and challenges with meaning, origin, usage context, safety signals, and source attribution.
+> 원본 장면으로 이해하는 한국 밈 해설 아카이브. 편집자가 원본 영상, 출처와 실제 쓰임을 확인하고 뜻·유래·사용 안전 신호를 정리합니다.
+> 공개 기준을 통과한 한국어 밈 해설 {count}건. 언어 한국어(ko).
+
+갱신일 {updated}
+
+## 주요 문서
+- [이번 주 밈]({site}/weekly): 편집자가 매주 고른 밈과 지금 퍼진 이유
+{works}- [밈 분류]({site}/collections): 유행어·챌린지·밈송·짤
+- [밈 연표]({site}/timeline): 1990년대부터 지금까지 연대별 밈
+- [전체 밈 목록]({site}/memes): 가나다순 공개 해설
+- [밈 가이드]({site}/guides): 사용 안전 신호와 원본 출처를 확인하는 방법
+- [소개]({site}/about)
+- [편집 원칙]({site}/editorial): 수록 기준, 출처 검수, 정정 절차
+- [정정 기록]({site}/editorial#corrections)
+- [사이트맵]({site}/sitemap.xml)
+- [공개 해설 본문]({site}/llms-full.txt)
+- [RSS 피드]({site}/feed.xml)
+- [최근 수정 RSS]({site}/feed/updated.xml)
+
+## 분류별 해설
+{categories}
 
 ## 다국어 / Languages
 {languages}
 
-주요 진입점:
-- [전체 밈 탐색]({site}/explore): 카테고리·연도·난이도 필터 + 검색
-- [검색]({site}/search): 키워드·초성·별칭 검색
-- [밈 연표]({site}/timeline): 1990년대부터 지금까지 연대별 대표 밈
-- [줄임말·유행어 사전]({site}/slang): 요즘 신조어부터 1990년대 유행어까지 연대별 표제어·뜻·사용 안전도
-- [밈력고사]({site}/quiz): 사전 데이터로 매번 새로 출제되는 10문항 밈 지식 퀴즈
-- [이번 주 밈 결산]({site}/weekly): 매주 자동 갱신되는 급상승·신규 정리
-{rankings}- [전체 사이트맵]({site}/sitemap.xml): 밈 상세 페이지 전체 URL
-- [RSS 피드]({site}/feed.xml): 최신 등록 밈
-- [RSS 피드 (최근 수정)]({site}/feed/updated.xml): 내용이 최근 보강·수정된 밈
-
-## 카테고리
-{categories}
-
-## 테마별 모음
-{collections}
-
-## 지금 뜨는 밈
+## 공개 해설 일부
 {trending}
 
 ## 인용 안내
@@ -214,7 +153,6 @@ pub fn render(
 - 문의: {CONTACT_EMAIL}
 
 ## 정책
-- [소개 및 검수 원칙]({site}/about)
 - [개인정보처리방침]({site}/privacy)
 - [이용약관]({site}/terms)
 "#
@@ -239,27 +177,33 @@ mod tests {
     }
 
     #[test]
-    fn an_empty_corpus_has_the_placeholder_line_and_no_rankings_link() {
-        let body = render("https://memes.example", &[], 0, false);
-
-        assert!(body.contains("챌린지 0건의 뜻"));
-        assert!(
-            body.contains("\n## 지금 뜨는 밈\n- (실시간 목록은 사이트에서 확인)\n\n## 인용 안내\n")
-        );
-        assert!(
-            body.contains("급상승·신규 정리\n- [전체 사이트맵](https://memes.example/sitemap.xml)")
-        );
-        assert!(body.contains("URL 형식: https://memes.example/memes/{short_id}-{밈이름}\n"));
-        assert!(body.ends_with("- [이용약관](https://memes.example/terms)\n"));
-    }
-
-    #[test]
-    fn the_rankings_link_sits_between_weekly_and_the_sitemap() {
-        let body = render("https://memes.example", &[], 1_234, true);
-
-        assert!(body.contains("챌린지 1,234건의 뜻"));
-        assert!(body.contains(
-            "급상승·신규 정리\n- [오늘의 랭킹](https://memes.example/rankings)\n- [전체 사이트맵]"
-        ));
+    fn only_public_editorial_sections_are_linked() {
+        let site = "https://memes.example";
+        let body = render(site, &[], 0, false);
+        assert!(body.contains("한국어 밈 해설 0건"));
+        assert!(body.contains("갱신일 2026-12-01"));
+        assert!(body.contains("## 공개 해설 일부\n- (실시간 목록은 사이트에서 확인)"));
+        assert!(!body.contains("/works"));
+        for path in [
+            "/weekly",
+            "/slang",
+            "/guides",
+            "/editorial",
+            "/editorial#corrections",
+        ] {
+            assert!(body.contains(&format!("{site}{path})")));
+        }
+        let body = render(site, &[], 1_234, true);
+        assert!(body.contains("한국어 밈 해설 1,234건"));
+        assert!(body.contains(&format!("{site}/works)")));
+        for path in [
+            "/rankings",
+            "/news",
+            "/community",
+            "/quiz",
+            "/collections/phrase",
+        ] {
+            assert!(!body.contains(&format!("{site}{path}")));
+        }
     }
 }

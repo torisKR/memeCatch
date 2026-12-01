@@ -261,6 +261,7 @@ async fn render(
     let modified = modified_at(meme, translation);
     let term = MemeTerm {
         name: translation.title(),
+        aliases: &translation.aliases,
         summary: translation.summary(),
         description: translation.description(),
         path: &canonical,
@@ -431,6 +432,7 @@ fn head(
             &super::seo::EditionDescription {
                 title: translation.title(),
                 summary: translation.summary(),
+                meaning: translation.description(),
                 origin_year: meme.origin_year,
                 safety_level: &meme.safety_level,
                 usage_example_count: translation.usage_examples.as_array().map_or(0, Vec::len),

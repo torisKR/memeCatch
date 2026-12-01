@@ -480,7 +480,7 @@ fn youtube_facade(view: &Facade<'_>) -> Markup {
             button type="button" aria-label=(format!("{} {}", view.title, view.play)) class="group absolute inset-0 block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" data-youtube=(id) data-youtube-short=[view.short.then_some("")] data-youtube-title=(format!("{} — {}", view.title, view.label)) data-play-short-id=[view.short_id] {
                 // maxresdefault is missing for some videos; `ui/embed.js`
                 // falls back to the still every video has.
-                img src=(full) srcset=[view.eager.then(|| format!("{small} 480w, {full} 1280w"))] sizes=[view.eager.then_some(sizes)] data-still-fallback=(small) alt="" width="1280" height="720" loading=[(!view.eager).then_some("lazy")] fetchpriority=[view.eager.then_some("high")] decoding="async" referrerpolicy="no-referrer" class="h-full w-full object-cover";
+                img src=(full) srcset=[view.eager.then(|| format!("{small} 480w, {full} 1280w"))] sizes=[view.eager.then_some(sizes)] data-still-fallback=(small) alt="" aria-hidden="true" width="1280" height="720" loading=[(!view.eager).then_some("lazy")] fetchpriority=[view.eager.then_some("high")] decoding="async" referrerpolicy="no-referrer" class="h-full w-full object-cover";
                 span class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/0" {
                     span class="inline-flex min-h-12 items-center gap-2 rounded-full bg-background/90 px-5 text-base font-bold text-foreground shadow-lg transition-transform group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" {
                         (kit::icon(Icon::Play, "size-5 text-accent"))
@@ -697,7 +697,7 @@ fn lite_social(
             } @else {
                 div role="status" aria-label=(format!("{name} {}", copy.loading)) class={(frame) " relative overflow-hidden rounded-2xl border border-border bg-surface-2"} {
                     @if let Some(poster) = poster {
-                        img src=(poster) alt="" class="absolute inset-0 h-full w-full object-cover opacity-45 blur-[1px]";
+                        img src=(poster) alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-45 blur-[1px]";
                     }
                     div aria-hidden="true" class="instrument-grid pointer-events-none absolute inset-0" {}
                     div class="absolute inset-0 animate-pulse bg-background/50 motion-reduce:animate-none" {}

@@ -665,7 +665,7 @@ fn art_image(face: &Face<'_>, art: &Art, size: TitleSize, priority: bool, locale
     html! {
         @match art {
             Art::Video(src, hover) => {
-                img src=(src) alt="" loading=(loading) fetchpriority=[fetch_priority] decoding="async" referrerpolicy="no-referrer" data-meme-card-art="video" data-youtube-id=[hover.as_ref().map(|h| h.id.as_str())] data-youtube-short=[hover.as_ref().filter(|h| h.short).map(|_| "")] class=(ART_CLASS);
+                img src=(src) alt="" aria-hidden="true" loading=(loading) fetchpriority=[fetch_priority] decoding="async" referrerpolicy="no-referrer" data-meme-card-art="video" data-youtube-id=[hover.as_ref().map(|h| h.id.as_str())] data-youtube-short=[hover.as_ref().filter(|h| h.short).map(|_| "")] class=(ART_CLASS);
             }
             Art::Owned(path) => {
                 img src=(format!("{path}?w={ART_WIDTH}")) srcset=(ART_WIDTHS.map(|w| format!("{path}?w={w} {w}w")).join(", ")) sizes=(size.image_sizes()) width=(ART_WIDTH) height=(ART_HEIGHT) alt=(phrase_art_alt(face.title, locale)) loading=(loading) fetchpriority=[fetch_priority] decoding="async" draggable="false" data-meme-card-art="image" class=(ART_CLASS);

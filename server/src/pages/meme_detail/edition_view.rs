@@ -149,6 +149,12 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
                     p lang="ko" dir="ltr" class="mt-1 text-lg font-bold" { (meme.title) }
                 }
                 p id="meme-summary" class="mt-6 text-xl font-medium leading-relaxed" { (translation.summary()) }
+                (view::alias_line(match code {
+                    "ja" => "別名",
+                    "zh" => "别名",
+                    "zh-tw" => "別名",
+                    _ => "Also known as",
+                }, &translation.aliases))
                 p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted" {
                     @if let Some(year) = meme.origin_year.filter(|year| *year != 0) {
                         span { (copy.born.replace("{year}", &year.to_string())) }

@@ -292,7 +292,7 @@ fn empty(q: Option<&str>) -> Markup {
         div class=(PANEL) {
             (grid_texture())
             div class="relative" {
-                img src="/brand/state-empty-search.webp" alt="" width="1024" height="768" loading="lazy" decoding="async" class="mx-auto mb-2 w-48 mix-blend-screen [mask-image:radial-gradient(closest-side,#000_55%,transparent_98%)] sm:w-56";
+                img src="/brand/state-empty-search.webp" alt="" aria-hidden="true" width="1024" height="768" loading="lazy" decoding="async" class="mx-auto mb-2 w-48 mix-blend-screen [mask-image:radial-gradient(closest-side,#000_55%,transparent_98%)] sm:w-56";
                 p class="text-xl font-bold" { "조건에 맞는 밈이 아직 없어요" }
                 p class="mt-1.5 text-base text-foreground" { "필터를 초기화하거나, 알고 있는 밈을 제보해 주세요." }
                 div class="mt-5 flex flex-wrap items-center justify-center gap-2" {

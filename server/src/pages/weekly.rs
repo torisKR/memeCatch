@@ -347,7 +347,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     };
     let head = Head {
         title: "이번 주 밈 — 매주 편집자가 고른 밈".to_owned(),
-        description: Some(ABOUT.to_owned()),
+        description: Some("매주 많이 쓰인 밈 3~5개를 골라 왜 지금 퍼졌는지 정리합니다. 편집자가 확인한 기사와 공식 게시물을 연결하고, 각 해설에서 원본 장면과 뜻·유래·쓰임을 살펴봅니다.".to_owned()),
         canonical: Some("/weekly".to_owned()),
         image: Some(ShareImage::site_default(site)),
         ..Head::default()

@@ -15,7 +15,7 @@ use super::{dates, editor, labels};
 use crate::routes::public::js;
 
 const SITE_NAME: &str = "밈캐치";
-const GLOSSARY_NAME: &str = "밈캐치 밈 사전";
+pub(super) const GLOSSARY_NAME: &str = "밈캐치 밈 해설";
 const CONTACT_EMAIL: &str = "toris@toris.kr";
 
 /// A JSON value whose object keys keep the order they were written in.
@@ -167,18 +167,11 @@ pub fn organization(site: &Site) -> Markup {
                 ("@type", text("ContactPoint")),
                 ("contactType", text("customer support")),
                 ("email", text(CONTACT_EMAIL)),
-                ("url", text(format!("{url}/support"))),
+                ("url", text(format!("{url}/contact"))),
                 (
                     "availableLanguage",
                     Json::List(vec![text("ko"), text("en")]),
                 ),
-            ]),
-        ),
-        (
-            "sameAs",
-            Json::List(vec![
-                text("https://github.com/toris-dev/memeCatch"),
-                text("https://fairy.hada.io/@toris-dev"),
             ]),
         ),
     ]))
@@ -277,6 +270,7 @@ pub fn citations(sources: &[SourceRow]) -> Vec<String> {
 
 pub struct MemeTerm<'a> {
     pub name: &'a str,
+    pub aliases: &'a [String],
     pub summary: &'a str,
     pub description: &'a str,
     /// `memePathFrom(short_id, slug)`.
@@ -339,6 +333,31 @@ impl MemeTerm<'_> {
             ("url", text(home)),
         ])
     }
+
+    fn definition(&self, site: &Site) -> Vec<(&'static str, Json)> {
+        let url = site.absolute(self.path);
+        let paragraph = super::meme_detail::seo::first_paragraph(self.description);
+        let definition = if paragraph.is_empty() {
+            self.summary
+        } else {
+            &paragraph
+        };
+        let mut fields = vec![
+            ("@type", text("DefinedTerm")),
+            ("name", text(self.name)),
+            ("description", text(definition)),
+            ("url", text(&url)),
+            ("@id", text(format!("{url}#term"))),
+            ("inDefinedTermSet", self.glossary(site)),
+        ];
+        if !self.aliases.is_empty() {
+            fields.push((
+                "alternateName",
+                Json::List(self.aliases.iter().map(text).collect()),
+            ));
+        }
+        fields
+    }
 }
 
 /// `MemeWebPageJsonLd`: only for a document that is indexed.
@@ -360,11 +379,6 @@ pub fn meme_web_page(site: &Site, meme: &MemeTerm<'_>, now: OffsetDateTime) -> M
             Json::List(citations.into_iter().map(text).collect()),
         ));
     }
-    let definition = if meme.description.is_empty() {
-        meme.summary
-    } else {
-        meme.description
-    };
     fields.extend([
         (
             "isPartOf",
@@ -386,31 +400,16 @@ pub fn meme_web_page(site: &Site, meme: &MemeTerm<'_>, now: OffsetDateTime) -> M
                 ),
             ]),
         ),
-        (
-            "mainEntity",
-            Json::Object(vec![
-                ("@type", text("DefinedTerm")),
-                ("name", text(meme.name)),
-                ("description", text(definition)),
-                ("url", text(&url)),
-                ("inDefinedTermSet", meme.glossary(site)),
-            ]),
-        ),
+        ("mainEntity", Json::Object(meme.definition(site))),
     ]);
     script(&Json::Object(fields))
 }
 
 /// `MemeDefinedTermJsonLd`: the dictionary entry on its own.
 pub fn meme_defined_term(site: &Site, meme: &MemeTerm<'_>) -> Markup {
-    script(&Json::Object(vec![
-        ("@context", text("https://schema.org")),
-        ("@type", text("DefinedTerm")),
-        ("name", text(meme.name)),
-        ("description", text(meme.summary)),
-        ("url", text(site.absolute(meme.path))),
-        ("inLanguage", text(meme.in_language())),
-        ("inDefinedTermSet", meme.glossary(site)),
-    ]))
+    let mut fields = vec![("@context", text("https://schema.org"))];
+    fields.extend(meme.definition(site));
+    script(&Json::Object(fields))
 }
 
 /// The same trail as the visible breadcrumb: home, any Korean category hub, and the meme.
@@ -778,6 +777,7 @@ mod tests {
         const EXPECTED: &str = r#"<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"밈캐치","item":"http://127.0.0.1:3001"},{"@type":"ListItem","position":2,"name":"유행어·줄임말","item":"http://127.0.0.1:3001/slang"},{"@type":"ListItem","position":3,"name":"패리티 리치","item":"http://127.0.0.1:3001/memes/pgrich01-parity-rich"}]}</script>"#;
         let meme = MemeTerm {
             name: "패리티 리치",
+            aliases: &[],
             summary: "",
             description: "",
             path: "/memes/pgrich01-parity-rich",
@@ -795,6 +795,7 @@ mod tests {
         let sources = [source("https://a.example.org/x", None)];
         let meme = MemeTerm {
             name: "</script><b>",
+            aliases: &[],
             summary: "요약",
             description: "",
             path: "/memes/abc-x",
@@ -820,6 +821,39 @@ mod tests {
         assert!(out.contains(&escaped(
             r#""mainEntity":{"@type":"DefinedTerm","name":"</script><b>","description":"요약""#
         )));
+    }
+
+    #[test]
+    fn defined_term_carries_the_first_paragraph_and_visible_aliases() {
+        let aliases = ["다른 이름".to_owned(), "<별칭>".to_owned()];
+        let meme = MemeTerm {
+            name: "밈 제목",
+            aliases: &aliases,
+            summary: "카드 요약",
+            description: "뜻의 첫 문장. 같은 문단의 두 번째 문장.\n\n다음 문단입니다.",
+            path: "/memes/abc-x",
+            category: "phrase",
+            published_at: None,
+            updated_at: None,
+            sources: &[],
+            edition: None,
+        };
+        let html = meme_defined_term(&site(), &meme).into_string();
+        let data: serde_json::Value = serde_json::from_str(
+            html.strip_prefix(r#"<script type="application/ld+json">"#)
+                .unwrap()
+                .strip_suffix("</script>")
+                .unwrap(),
+        )
+        .unwrap();
+        assert_eq!(data["@context"], "https://schema.org");
+        assert_eq!(data["@type"], "DefinedTerm");
+        assert_eq!(
+            data["description"],
+            "뜻의 첫 문장. 같은 문단의 두 번째 문장."
+        );
+        assert_eq!(data["alternateName"], serde_json::json!(aliases));
+        assert_eq!(data["inDefinedTermSet"]["@type"], "DefinedTermSet");
     }
 
     #[test]

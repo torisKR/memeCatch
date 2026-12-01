@@ -52,7 +52,7 @@ fn character(state: &str, size: u32) -> Markup {
         span class="meme-chatbot-character" data-character-state=(state) aria-hidden="true" style=(format!("width:{size}px;height:{size}px")) {
             picture {
                 source media="(prefers-reduced-motion: reduce)" srcset=(STILL);
-                img src=(STILL) alt="" width=(size) height=(size) class="meme-chatbot-character-image" decoding="async" draggable="false";
+                img src=(STILL) alt="" aria-hidden="true" width=(size) height=(size) class="meme-chatbot-character-image" decoding="async" draggable="false";
             }
             @if let Some((_, name, paths)) = icon {
                 (state_icon(name, paths))

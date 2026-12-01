@@ -11,11 +11,17 @@ use crate::AppState;
 
 pub const REVISED_ON: &str = "2026-12-01";
 const TITLE: &str = "문의";
-const DESCRIPTION: &str = "밈캐치 문의 이메일입니다. 콘텐츠 정정, 저작권, 제휴 문의를 받으며 정정 제보에는 영업일 3일 안에 회신합니다.";
+const DESCRIPTION: &str = "밈캐치의 콘텐츠 정정, 저작권 삭제, 제휴 문의를 보낼 이메일 주소와 정정 제보에 적을 내용을 안내합니다. 정정 제보에는 영업일 3일 안에 회신합니다.";
 
 /// The contact page.
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
-    let head = korean_share(&state.pages.site, TITLE, DESCRIPTION, "/contact", false);
+    let head = korean_share(
+        &state.pages.site,
+        "문의 — 콘텐츠 정정·저작권·제휴",
+        DESCRIPTION,
+        "/contact",
+        false,
+    );
     respond(&state, &request, head, main())
 }
 
@@ -23,7 +29,7 @@ fn main() -> Markup {
     html! {
         main class="mx-auto max-w-site px-4 pb-16 pt-10" {
             div class="max-w-3xl" {
-                h1 class="page-title" { "문의" }
+                h1 class="page-title" { (TITLE) }
                 p class="mt-3 text-lg leading-relaxed text-muted" { "콘텐츠 정정, 저작권 삭제, 제휴 문의는 이메일로 보내 주세요." }
                 p class="mt-6 text-base leading-relaxed" {
                     a href="mailto:toris@toris.kr" class="text-accent-text underline underline-offset-2" { "toris@toris.kr" }

@@ -198,6 +198,7 @@ fn answer_card(meme: &MemeDocument, path: &str, work: Option<&works::Work>) -> M
                 (copy_button(&format!("{}: {}", meme.title, meme.summary), "밈 명칭 및 요약 복사", CopyStyle::Pill))
             }
             p id="meme-summary" data-korean-lead class="mt-1.5 text-lg leading-relaxed text-foreground [word-break:keep-all]" { (meme.summary) }
+            (alias_line("별칭", &meme.aliases))
             // What kind of meme and from when, at a glance.
             @let category = labels::category_tag(&meme.category, "");
             @let year = origin_year_label(meme.origin_year, &meme.year_precision);
@@ -232,6 +233,17 @@ fn answer_card(meme: &MemeDocument, path: &str, work: Option<&works::Work>) -> M
                 div class="min-w-[10rem] flex-1" { (save_button(&meme.id, Locale::korean())) }
                 (share_button(path, &meme.title, "공유", None))
                 (export::button(&meme.short_id, Locale::korean()))
+            }
+        }
+    }
+}
+
+pub(super) fn alias_line(label: &str, aliases: &[String]) -> Markup {
+    html! {
+        @if !aliases.is_empty() {
+            dl class="mt-2 flex gap-2 text-sm text-muted" data-meme-aliases {
+                dt class="font-semibold" { (label) }
+                dd { (aliases.join(" · ")) }
             }
         }
     }

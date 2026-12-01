@@ -189,10 +189,14 @@ fn description(page: usize, total: usize, items: &[Item]) -> String {
     } else {
         String::new()
     };
-    format!(
-        "밈캐치가 뜻·유래·사용 맥락을 정리한 밈 문서 {}개를 가나다순으로 모았어요.{range} 각 문서에서 지금 써도 되는지와 출처도 확인할 수 있어요.{page_note}",
+    let base = format!(
+        "밈캐치가 뜻·유래·사용 맥락을 정리한 밈 문서 {}개를 가나다순으로 모았어요.{page_note} 각 문서에서 지금 써도 되는지와 출처도 확인할 수 있어요.",
         super::about::grouped(total)
-    )
+    );
+    if base.chars().count() + range.chars().count() <= 160 {
+        return format!("{base}{range}");
+    }
+    base
 }
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {

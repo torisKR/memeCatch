@@ -87,6 +87,8 @@ services:
       # IndexNow after admin actions (server/src/routes/admin/indexnow.rs):
       # 1 stops it.
       INDEXNOW_DISABLED: ${INDEXNOW_DISABLED:-}
+      INDEXNOW_KEY: ${INDEXNOW_KEY:-}
+      DAUM_WEBMASTER_PIN: ${DAUM_WEBMASTER_PIN:-}
       # Google and Kakao sign-in (server/src/routes/better_auth/oauth/). A
       # provider without both values is not set, and its start answers 404.
       # AXUM_TEST_OAUTH_ORIGIN, which

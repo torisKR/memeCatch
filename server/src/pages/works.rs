@@ -234,9 +234,9 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
         return not_found::response_titled(site, target, "작품 목록이 아직 없어요", NOINDEX_FOLLOW);
     }
     let head = Head {
-        title: INDEX_TITLE.to_owned(),
+        title: format!("{INDEX_TITLE} — 영화·드라마·예능 원본 장면"),
         description: Some(format!(
-            "영화·드라마·예능 {}편에서 나온 밈을 작품 정보와 함께 모았습니다.",
+            "영화·드라마·예능 {}편에서 나온 밈을 작품별로 모았습니다. 온라인에 퍼진 대사나 장면의 작품 정보와 제작 출처를 살펴보고, 개별 해설에서 원본과 용례를 확인하세요.",
             hubs.len()
         )),
         canonical: Some(INDEX_PATH.to_owned()),
@@ -292,9 +292,9 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[&Item]) -> Markup {
     let title = format!("{}에서 나온 밈", work.title);
     let heading = format!("이 작품의 밈 {}개", memes.len());
     let head = Head {
-        title: title.clone(),
+        title: format!("{title} — 명대사·장면 모음"),
         description: Some(format!(
-            "{}의 작품 정보와 영상이 있는 밈 {}개를 확인해 보세요.",
+            "{}에서 나온 밈 {}개를 작품 정보와 함께 정리했습니다. 작품의 제작 정보와 그 근거를 확인하고, 각 밈 해설에서 원본 장면과 표현이 쓰이는 상황을 살펴보세요.",
             work.title,
             memes.len()
         )),

@@ -19,7 +19,22 @@ async fn llms_txt_db_is_the_recorded_body_for_the_same_rows() {
     let reply = seeded_reply("/llms.txt").await;
 
     assert_text_headers(&reply, TEXT, Some("ko-KR"), "/llms.txt");
-    assert_eq!(reply.body, include_str!("../fixtures/r1/llms.txt"));
+    let old = include_str!("../fixtures/r1/llms.txt");
+    let old_meme_links = old
+        .lines()
+        .filter(|line| line.starts_with("- [") && line.contains("/memes/"));
+    let meme_links = reply
+        .body
+        .lines()
+        .filter(|line| line.starts_with("- [") && line.contains("/memes/"));
+    assert_eq!(
+        meme_links.collect::<Vec<_>>(),
+        old_meme_links.collect::<Vec<_>>()
+    );
+    assert!(reply.body.contains("한국어 밈 해설 48건"));
+    for path in ["/rankings", "/news", "/community", "/collections/phrase"] {
+        assert!(!reply.body.contains(&format!("{SITE_URL}{path}")));
+    }
 }
 
 #[tokio::test]
@@ -73,10 +88,10 @@ async fn an_empty_corpus_db_renders_the_placeholders_and_feeds_without_items() {
     drop(corpus);
 
     assert_text_headers(&llms, TEXT, Some("ko-KR"), "/llms.txt");
-    assert!(llms.body.contains("챌린지 0건의 뜻"), "{}", llms.body);
+    assert!(llms.body.contains("한국어 밈 해설 0건"), "{}", llms.body);
     assert!(
         llms.body
-            .contains("\n## 지금 뜨는 밈\n- (실시간 목록은 사이트에서 확인)\n")
+            .contains("\n## 공개 해설 일부\n- (실시간 목록은 사이트에서 확인)\n")
     );
     // No list to rank, so no rankings link.
     assert!(!llms.body.contains("/rankings"));

@@ -1,11 +1,11 @@
 //! L2 routes exercised through the normal router against the disposable PostgreSQL schema.
 mod common;
 
-use std::net::SocketAddr;
 use std::sync::{
     Arc,
     atomic::{AtomicUsize, Ordering},
 };
+use std::{collections::HashSet, net::SocketAddr};
 
 use axum::{Json, Router, body::Body, extract::Request, http::StatusCode};
 use common::session::{PLAIN, create_session, create_user, signed_cookie};
@@ -87,6 +87,194 @@ fn entry<'a>(xml: &'a str, path: &str) -> Option<&'a str> {
     xml.split("<url>")
         .skip(1)
         .find(|entry| entry.contains(&format!("<loc>{SITE}{path}</loc>")))
+}
+
+fn after_until<'a>(text: &'a str, prefix: &str, suffix: &str) -> Option<&'a str> {
+    text.split_once(prefix)?
+        .1
+        .split_once(suffix)
+        .map(|(value, _)| value)
+}
+
+fn unescape_markup(value: &str) -> String {
+    value
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&#x27;", "'")
+        .replace("&apos;", "'")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&amp;", "&")
+}
+
+fn document_schemas(page: &str) -> Vec<Value> {
+    page.split(r#"<script type="application/ld+json">"#)
+        .skip(1)
+        .map(|script| {
+            serde_json::from_str(script.split_once("</script>").unwrap().0).expect("valid JSON-LD")
+        })
+        .collect()
+}
+
+#[tokio::test]
+async fn sitemap_pages_have_unique_metadata_and_accessible_images() {
+    let _db = DB.lock().await;
+    seed().await;
+    exec("update public.memes set aliases = array['다른 이름', ' 다른 이름 ', '정상 문서', null] where short_id='l2gate10';").await;
+    let app = app(&[(
+        "AXUM_PUBLIC_DIR",
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../public"),
+    )])
+    .await;
+    let sitemap = get(app, "/sitemap.xml").await;
+    assert_eq!(sitemap.status, StatusCode::OK);
+    let mut titles = HashSet::new();
+    let mut descriptions = HashSet::new();
+    let mut images = 0;
+    let mut issues = Vec::new();
+    let mut home_count = 0;
+    for entry in sitemap.body.split("<url>").skip(1) {
+        let url = unescape_markup(after_until(entry, "<loc>", "</loc>").unwrap());
+        let path = url.strip_prefix(SITE).expect("same apex origin");
+        let page = get(app, if path.is_empty() { "/" } else { path }).await;
+        let body = &page.body;
+        let head = after_until(body, "<head>", "</head>").unwrap_or_default();
+        let canonical =
+            after_until(head, r#"<link rel="canonical" href=""#, "\"").map(unescape_markup);
+        if page.status != StatusCode::OK
+            || canonical.as_deref() != Some(url.as_str())
+            || page
+                .header("x-robots-tag")
+                .unwrap_or_default()
+                .contains("noindex")
+            || after_until(head, r#"<meta name="robots" content=""#, "\"")
+                .unwrap_or_default()
+                .contains("noindex")
+        {
+            issues.push(format!(
+                "{path}: HTTP {}, canonical {canonical:?} or noindex",
+                page.status
+            ));
+        }
+        let title = unescape_markup(after_until(head, "<title>", "</title>").unwrap_or_default());
+        let desc = unescape_markup(
+            after_until(head, r#"<meta name="description" content=""#, "\"").unwrap_or_default(),
+        );
+        if title.trim().is_empty() || !titles.insert(title.clone()) {
+            issues.push(format!("{path}: missing or duplicate title {title:?}"));
+        }
+        if !(80..=160).contains(&desc.chars().count()) || !descriptions.insert(desc.clone()) {
+            issues.push(format!(
+                "{path}: description outside 80–160 characters or duplicate ({}): {desc}",
+                desc.chars().count()
+            ));
+        }
+        for image in body
+            .split("<img ")
+            .skip(1)
+            .filter_map(|tag| tag.split_once('>').map(|(tag, _)| tag))
+        {
+            images += 1;
+            match after_until(image, " alt=\"", "\"").or_else(|| {
+                image
+                    .strip_prefix("alt=\"")
+                    .and_then(|tag| tag.split_once('"').map(|(value, _)| value))
+            }) {
+                Some("") if image.contains(r#"aria-hidden="true""#) => {}
+                Some(alt) if !alt.trim().is_empty() => {}
+                _ => issues.push(format!("{path}: missing accessible alt in <img {image}>")),
+            }
+        }
+
+        if matches!(path, "" | "/en" | "/ja" | "/zh" | "/zh-tw") {
+            home_count += 1;
+            let prefix = "hreflang=\"";
+            let alternates = |markup: &str| -> Vec<String> {
+                markup
+                    .split(prefix)
+                    .skip(1)
+                    .filter_map(|attrs| attrs.split_once('>'))
+                    .map(|(attrs, _)| attrs.trim().trim_end_matches('/').trim_end().to_owned())
+                    .collect()
+            };
+            let expected = [
+                ("ko", ""),
+                ("en", "/en"),
+                ("ja", "/ja"),
+                ("zh-Hans", "/zh"),
+                ("zh-Hant", "/zh-tw"),
+                ("x-default", "/en"),
+            ]
+            .map(|(lang, localized)| format!("{lang}\" href=\"{SITE}{localized}\""));
+            assert_eq!(alternates(head), expected, "HTML on {path}");
+            assert_eq!(alternates(entry), expected, "sitemap on {path}");
+        }
+    }
+    assert_eq!(home_count, 5);
+    assert!(images > 0);
+    assert!(issues.is_empty(), "{}", issues.join("\n"));
+    eprintln!(
+        "{} sitemap URLs, {} unique titles, {} unique descriptions, {images} images, {home_count} home hreflang sets",
+        titles.len(),
+        titles.len(),
+        descriptions.len()
+    );
+
+    let detail = get(app, "/memes/l2gate10-renewal-l2-10").await;
+    let schemas = document_schemas(&detail.body);
+    let defined = schemas
+        .iter()
+        .find(|schema| schema["@type"] == "DefinedTerm")
+        .unwrap();
+    let webpage = schemas
+        .iter()
+        .find(|schema| schema["@type"] == "WebPage")
+        .unwrap();
+    assert_eq!(defined["alternateName"], json!(["다른 이름"]));
+    assert!(detail.body.contains("<dd>다른 이름</dd>"));
+    assert_eq!(defined["name"], "정상 문서");
+    assert_eq!(defined["inDefinedTermSet"]["@type"], "DefinedTermSet");
+    assert_eq!(defined["inDefinedTermSet"]["name"], "밈캐치 밈 해설");
+    assert_eq!(
+        defined["url"],
+        format!("{SITE}/memes/l2gate10-renewal-l2-10")
+    );
+    assert_eq!(defined["description"], webpage["mainEntity"]["description"]);
+    let meaning = after_until(&detail.body, "<p data-korean-body", "</p>")
+        .unwrap()
+        .split_once('>')
+        .unwrap()
+        .1;
+    assert!(
+        unescape_markup(meaning)
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ")
+            .starts_with(defined["description"].as_str().unwrap())
+    );
+    assert_eq!(webpage["author"]["@type"], "Person");
+
+    let home = document_schemas(&get(app, "/").await.body);
+    let website = home
+        .iter()
+        .find(|schema| schema["@type"] == "WebSite")
+        .unwrap();
+    let organization = home
+        .iter()
+        .find(|schema| schema["@type"] == "Organization")
+        .unwrap();
+    assert_eq!(website["name"], "밈캐치");
+    assert_eq!(website["url"], SITE);
+    assert_eq!(organization["name"], "밈캐치");
+    assert_eq!(organization["url"], SITE);
+    assert_eq!(organization["logo"], format!("{SITE}/icons/icon-512.png"));
+    assert!(organization.get("sameAs").is_none());
+    assert_eq!(get(app, "/icons/icon-512.png").await.status, StatusCode::OK);
+    assert_eq!(
+        get(app, "/memes/l2gate12-renewal-l2-12").await.status,
+        StatusCode::NOT_FOUND
+    );
+    cleanup().await;
 }
 
 #[tokio::test]

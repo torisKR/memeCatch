@@ -421,9 +421,9 @@ async fn original_scene_is_a_still_until_played() {
 
     let main = main_of(&main.body);
     assert!(!main.contains("<iframe"), "no player before a press");
-    assert!(main.contains(r#"data-youtube="dQw4w9WgXcQ""#));
+    assert!(main.contains(r#"data-youtube="M7lc1UVf-VE""#));
     assert!(main.contains(r#"data-play-short-id="rl1main1""#));
-    assert!(main.contains("https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"));
+    assert!(main.contains("https://i.ytimg.com/vi/M7lc1UVf-VE/maxresdefault.jpg"));
     assert!(main.contains(r#"aria-label="테스트밈 장면 재생""#));
     assert!(main.contains("aspect-video"));
 }

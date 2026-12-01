@@ -8,7 +8,7 @@
 --             translations (en 3xx, ja 249, zh 250, zh-tw 3xx prose chars)
 --   rl1dup01  public; its origin repeats its meaning, one context level,
 --             two tags shared with rl1solo1 only, no content review date
---   rl1rel01, rl1rel02, rl1solo1  public relatives
+--   rl1rel01 (a challenge), rl1rel02 (a drama line), rl1solo1  public relatives
 --   rl1popul  public, same category, the highest trend score, no tags
 --   rl1early  public; content reviewed before it was first published
 --   rl1art01  public; a phrase card is its representative, a video is not
@@ -74,14 +74,18 @@ select v.short_id, 'renewal-l1-' || v.slug, v.title, v.title || '를 한 줄로 
   ) as v(short_id, slug, title, description, origin, usage_note, caution, examples, contexts,
          safety, reviewed, trend);
 
--- One live YouTube video each (rl1main1's is the one the pages tests use).
+-- The three kinds the e2e walks: a phrase (rl1main1), a challenge, a drama line.
+update public.memes set category = 'challenge' where short_id = 'rl1rel01';
+update public.memes set category = 'comment' where short_id = 'rl1rel02';
+
+-- One live YouTube video each (rl1main1's is the YouTube IFrame API demo, which any site may embed).
 insert into public.meme_contents
   (meme_id, type, platform, content_id, url, caption, is_representative, availability)
 select m.id, 'video', 'youtube', v.video, 'https://www.youtube.com/watch?v=' || v.video,
        v.caption, m.short_id not in ('rl1art01', 'rl1art02'), 'live'
   from public.memes m
   join (values
-    ('rl1main1', 'dQw4w9WgXcQ', '출연자가 버스 정류장에서 혼잣말하는 장면'),
+    ('rl1main1', 'M7lc1UVf-VE', '출연자가 버스 정류장에서 혼잣말하는 장면'),
     ('rl1dup01', 'rl1dup01vid', null), ('rl1rel01', 'rl1rel01vid', null),
     ('rl1rel02', 'rl1rel02vid', null), ('rl1solo1', 'rl1solo1vid', null),
     ('rl1popul', 'rl1populvid', null), ('rl1early', 'rl1earlyvid', null),
@@ -108,7 +112,7 @@ select m.id, s.platform, s.url_prefix || m.short_id, s.title_prefix || m.title, 
 
 -- The channel of rl1main1's scene, as a reviewed source stores it.
 insert into public.meme_sources (meme_id, platform, source_url, title, creator_name)
-select id, 'YouTube', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', '원본 영상', '테스트 공식 채널'
+select id, 'YouTube', 'https://www.youtube.com/watch?v=M7lc1UVf-VE', '원본 영상', '테스트 공식 채널'
   from public.memes where short_id = 'rl1main1';
 
 insert into public.meme_tags_map (meme_id, tag_id)

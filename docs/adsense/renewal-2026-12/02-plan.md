@@ -769,10 +769,10 @@ H2 (Layers) 이 작품의 밈 N개  ← 카드 그리드(원본 장면 썸네일
 1. dry-run: 감사 JSON으로 대상 수·목록 확인. 상한(B1 ≤ 1,500, B2 ≤ 2,200, B3 ≤ 200, B4 ≤ 100, B5 ≤ 60)을 넘으면 멈춤.
 2. 백업: `pg_dump -Fc --data-only -t public.memes -t public.meme_sources -t public.meme_translations` → VM
    `~/backups/renewal-2026-12/<UTC>/` + 대상 행 JSONL + `sha256sum`.
-3. 적용: 배치마다 `psql -v ON_ERROR_STOP=1 -1 -f`. 모든 UPDATE에 `origin_kind <> 'house_original'`, `meme_contents`는 쓰지 않는다.
-4. 확인: 대상 수 = 바뀐 행 수, 사이트맵 URL 수, 표본 주소 404/301.
-5. 되돌리기: 백업 값으로 두 단계 전이(`fact_checking → rights_checking → approved`, 전이 트리거가 한 단계씩만 허용) 후
-   `published_at`·`updated_at`·`content_reviewed_at`을 원래 값으로 명시 복원. 출처 이동(B5)은 `meme_sources.meme_id` 원복.
+3. 적용과 롤백은 [L2 배치 운영 순서](l2-operation-sequence.md)를 따른다. 새 실행 디렉터리, 매니페스트 SHA-256, 실제 변경 행 기록을 사용한다.
+4. 확인: 앱 캐시 무효화 후 감사 대상·변경 행 수, 사이트맵과 목록, 표본 주소의 404·301을 비교한다.
+5. 되돌리기: 변경 후 기록과 일치하는 행만 두 단계 전이로 복원하고, 발행 전 값이 NULL이면 공개 전이 이후 NULL을 되돌린다.
+   B5는 배치가 추가한 별칭만 제거하고, 이동 후 변경되지 않은 출처를 복원한다. 충돌은 남겨 별도 검토한다.
 
 ---
 

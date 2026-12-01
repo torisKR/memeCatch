@@ -677,3 +677,25 @@
     display: none;
   }
 }
+
+.ad-slot {
+  min-width: 0;
+  margin-block: 24px;
+  background-color: var(--surface-2);
+}
+
+.ad-slot__label {
+  padding: 8px 12px 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ad-slot[data-ad-collapsed]:has(> ins[data-ad-status="unfilled"]) {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ad-slot {
+    --ad-slot-height: 250px;
+  }
+}

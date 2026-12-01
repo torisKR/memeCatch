@@ -15,9 +15,32 @@ use axum::http::StatusCode;
 use axum::response::Response;
 use maud::{Markup, html};
 
+use super::dates;
 use super::document::{self, Head, ShareImage, Site};
 use super::{html_cached, not_found, path_and_query};
 use crate::AppState;
+
+/// The date displayed on a document, reused as its sitemap lastmod.
+pub fn revised_on(path: &str) -> Option<&'static str> {
+    match path {
+        "/about" => Some(super::about::REVISED_ON),
+        "/contact" => Some(contact::REVISED_ON),
+        "/editorial" => Some(editorial::REVISED_ON),
+        "/privacy" => Some(privacy::REVISED_ON),
+        "/terms" => Some(terms::REVISED_ON),
+        "/guides" => Some(guides::LIST_REVISED_ON),
+        _ => guides::revised_on(path.strip_prefix("/guides/")?),
+    }
+}
+
+fn document_date(date: &str) -> Markup {
+    let readable = dates::korean_date(dates::parse(date).expect("valid document date"));
+    html! { time datetime=(date) { (readable) } }
+}
+
+pub(super) fn revision_date(date: &str) -> Markup {
+    html! { "개정일 " (document_date(date)) }
+}
 
 /// `Cache-Control` of a static document.
 pub const PRERENDERED_PAGE_CACHE: &str = "s-maxage=31536000";

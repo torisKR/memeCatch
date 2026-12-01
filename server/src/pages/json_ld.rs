@@ -5,13 +5,13 @@
 
 use maud::{Markup, PreEscaped, html};
 use time::OffsetDateTime;
-use time::format_description::well_known::Rfc3339;
 
 use super::content_depth::{
     SourceRow, is_public_display_source, public_source_url, source_document_key,
 };
+use super::dates::evidence_timestamp;
 use super::document::Site;
-use super::labels;
+use super::{dates, editor, labels};
 use crate::routes::public::js;
 
 const SITE_NAME: &str = "밈캐치";
@@ -97,18 +97,11 @@ pub fn organization(site: &Site) -> Markup {
         (
             "description",
             text(
-                "요즘 유행하는 밈·유행어·챌린지의 뜻과 유래, 그리고 지금 써도 되는지까지 알려주는 한국 밈 실시간 사전.",
+                "원본 장면으로 이해하는 한국 밈 해설 아카이브. 뜻과 유래, 사용 안전 신호를 출처와 함께 정리합니다.",
             ),
         ),
         ("email", text(CONTACT_EMAIL)),
-        (
-            "founder",
-            Json::Object(vec![
-                ("@type", text("Person")),
-                ("name", text("toris-dev")),
-                ("url", text("https://github.com/toris-dev")),
-            ]),
-        ),
+        ("founder", editor_person(site)),
         ("publishingPrinciples", text(format!("{url}/editorial"))),
         (
             "correctionsPolicy",
@@ -137,14 +130,65 @@ pub fn organization(site: &Site) -> Markup {
     ]))
 }
 
-/// `evidenceTimestamp`: a stored timestamp, unless it is malformed or in the
-/// future. The text is passed on as stored.
-fn evidence_timestamp(value: Option<&str>, now: OffsetDateTime) -> Option<&str> {
-    let value = js::trim(value?);
-    OffsetDateTime::parse(value, &Rfc3339)
-        .ok()
-        .filter(|time| *time <= now)
-        .map(|_| value)
+fn editor_person(site: &Site) -> Json {
+    let url = site.absolute(editor::URL);
+    Json::Object(vec![
+        ("@type", text("Person")),
+        ("@id", text(&url)),
+        ("name", text(editor::NAME)),
+        ("url", text(url)),
+        ("sameAs", text(editor::GITHUB)),
+        ("jobTitle", text(editor::ROLE)),
+    ])
+}
+
+fn publisher(site: &Site) -> Json {
+    Json::Object(vec![
+        ("@type", text("Organization")),
+        ("@id", text(format!("{}#org", site.url))),
+        ("name", text(SITE_NAME)),
+    ])
+}
+
+/// The Korean guide, weekly issue, or work article with its visible byline.
+pub fn article(
+    site: &Site,
+    path: &str,
+    headline: &str,
+    published: Option<&str>,
+    modified: Option<&str>,
+) -> Markup {
+    let url = site.absolute(path);
+    let mut fields = vec![
+        ("@context", text("https://schema.org")),
+        ("@type", text("Article")),
+        ("headline", text(headline)),
+        ("url", text(&url)),
+        ("mainEntityOfPage", text(url)),
+        ("inLanguage", text("ko")),
+        ("author", editor_person(site)),
+        ("publisher", publisher(site)),
+    ];
+    append_dates(&mut fields, published, modified, OffsetDateTime::now_utc());
+    script(&Json::Object(fields))
+}
+
+fn append_dates(
+    fields: &mut Vec<(&'static str, Json)>,
+    published: Option<&str>,
+    modified: Option<&str>,
+    now: OffsetDateTime,
+) {
+    let published = evidence_timestamp(published, now);
+    if let Some(published) = published {
+        fields.push(("datePublished", text(published)));
+    }
+    let published = published.and_then(dates::parse);
+    if let Some(modified) = evidence_timestamp(modified, now).filter(|date| {
+        published.is_none_or(|first| dates::parse(date).is_some_and(|last| last >= first))
+    }) {
+        fields.push(("dateModified", text(modified)));
+    }
 }
 
 /// `sourceLinksWithContent(sources, [])` then `citableSources(...).map(url)`:
@@ -256,12 +300,7 @@ pub fn meme_web_page(site: &Site, meme: &MemeTerm<'_>, now: OffsetDateTime) -> M
         ("url", text(&url)),
         ("inLanguage", text(meme.in_language())),
     ];
-    if let Some(published) = evidence_timestamp(meme.published_at, now) {
-        fields.push(("datePublished", text(published)));
-    }
-    if let Some(modified) = evidence_timestamp(meme.updated_at, now) {
-        fields.push(("dateModified", text(modified)));
-    }
+    append_dates(&mut fields, meme.published_at, meme.updated_at, now);
     let citations = citations(meme.sources);
     if !citations.is_empty() {
         fields.push((
@@ -283,10 +322,8 @@ pub fn meme_web_page(site: &Site, meme: &MemeTerm<'_>, now: OffsetDateTime) -> M
                 ("url", text(meme.home(site))),
             ]),
         ),
-        (
-            "publisher",
-            Json::Object(vec![("@id", text(format!("{}#org", site.url)))]),
-        ),
+        ("author", editor_person(site)),
+        ("publisher", publisher(site)),
         (
             "speakable",
             Json::Object(vec![
@@ -446,10 +483,8 @@ pub fn news(site: &Site, briefs: &[(String, String)]) -> Markup {
         ("url", text(site.absolute("/news"))),
         ("inLanguage", text("ko")),
         ("isPartOf", website(site)),
-        (
-            "publisher",
-            Json::Object(vec![("@id", text(format!("{}#org", site.url)))]),
-        ),
+        ("author", editor_person(site)),
+        ("publisher", publisher(site)),
         (
             "mainEntity",
             Json::Object(vec![
@@ -611,10 +646,8 @@ pub fn home_website(site: &Site, home: &str, name: &str, language: &str, search:
         ("name", text(name)),
         ("url", text(site.absolute(home))),
         ("inLanguage", text(language)),
-        (
-            "publisher",
-            Json::Object(vec![("@id", text(format!("{}#org", site.url)))]),
-        ),
+        ("author", editor_person(site)),
+        ("publisher", publisher(site)),
         (
             "potentialAction",
             Json::Object(vec![
@@ -672,7 +705,10 @@ mod tests {
             url: "http://127.0.0.1:3001".to_owned(),
             ga_id: None,
             adsense_client: None,
-            adsense_auto_ads: false,
+            ads_loader: false,
+            ads_slots: false,
+            adsense_slot_inarticle: None,
+            adsense_slot_display: None,
             css_href: String::new(),
             js_href: String::new(),
             page_js: Vec::new(),

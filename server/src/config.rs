@@ -233,9 +233,6 @@ pub struct Config {
     /// `NEXT_PUBLIC_ADSENSE_CLIENT`: the `google-adsense-account` meta of
     /// pages, and the client of the ad loader.
     pub adsense_client: Option<String>,
-    /// `ADSENSE_AUTO_ADS_ENABLED` is exactly `true` and `NODE_ENV` is exactly
-    /// `production`, the two runtime conditions of `components/adsense-script.tsx`.
-    pub adsense_auto_ads: bool,
     /// `ADS_LOADER=on` enables the new loader on eligible pages.
     pub ads_loader: bool,
     /// `ADS_SLOTS=on` enables manual placements.
@@ -542,8 +539,6 @@ impl Config {
             db_pool_max,
             ga_id: optional("NEXT_PUBLIC_GA_ID"),
             adsense_client: optional("NEXT_PUBLIC_ADSENSE_CLIENT"),
-            adsense_auto_ads: lookup("ADSENSE_AUTO_ADS_ENABLED").as_deref() == Some("true")
-                && lookup("NODE_ENV").as_deref() == Some("production"),
             ads_loader: optional("ADS_LOADER").as_deref() == Some("on"),
             ads_slots: optional("ADS_SLOTS").as_deref() == Some("on"),
             adsense_slot_inarticle: optional("ADSENSE_SLOT_INARTICLE"),

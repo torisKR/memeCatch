@@ -9,6 +9,7 @@ use maud::{Markup, html};
 use super::{korean_share, respond};
 use crate::AppState;
 
+pub const REVISED_ON: &str = "2026-08-18";
 const TITLE: &str = "이용약관";
 const DESCRIPTION: &str =
     "밈캐치 서비스 이용약관 — 서비스 내용, 회원의 의무, 콘텐츠 권리, 책임 제한.";
@@ -23,7 +24,7 @@ fn main() -> Markup {
     html! {
         main class="mx-auto max-w-site px-4 pb-16 pt-10" {
             h1 class="page-title" { "이용약관" }
-            p class="mt-2 text-sm text-muted" { "시행일: 2026년 8월 18일" }
+            p class="mt-2 text-sm text-muted" { "시행일 " (super::document_date(REVISED_ON)) }
             div class="mt-8 max-w-3xl space-y-8 text-base leading-relaxed" {
                 section {
                     h2 class="text-xl font-bold" { "제1조 (목적과 서비스)" }

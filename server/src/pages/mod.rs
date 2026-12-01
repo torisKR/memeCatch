@@ -186,7 +186,10 @@ impl Pages {
                 url: config.site_url.clone(),
                 ga_id: config.ga_id.clone(),
                 adsense_client: config.adsense_client.clone(),
-                adsense_auto_ads: config.adsense_auto_ads,
+                ads_loader: config.ads_loader,
+                ads_slots: config.ads_slots,
+                adsense_slot_inarticle: config.adsense_slot_inarticle.clone(),
+                adsense_slot_display: config.adsense_slot_display.clone(),
                 css_href: format!("{ASSET_PREFIX}{css_name}"),
                 js_href: format!("{ASSET_PREFIX}{js_name}"),
                 page_js: page_js

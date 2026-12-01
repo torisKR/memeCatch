@@ -8,7 +8,7 @@ use maud::{DOCTYPE, Markup, html};
 
 use super::chrome::{Frame, chat, footer, header, overlays};
 use super::i18n::Locale;
-use super::json_ld;
+use super::{ads, json_ld};
 use crate::routes::public::js;
 
 const BRAND: &str = "밈캐치";
@@ -32,7 +32,10 @@ pub struct Site {
     pub url: String,
     pub ga_id: Option<String>,
     pub adsense_client: Option<String>,
-    pub adsense_auto_ads: bool,
+    pub ads_loader: bool,
+    pub ads_slots: bool,
+    pub adsense_slot_inarticle: Option<String>,
+    pub adsense_slot_display: Option<String>,
     pub css_href: String,
     pub js_href: String,
     /// The script of each page that has one of its own: name and path.
@@ -41,17 +44,11 @@ pub struct Site {
     pub page_css: Vec<(&'static str, String)>,
 }
 
-// ADSENSE_CLIENT_ID in lib/adsense-policy.ts: no other client loads ads.
-const ADSENSE_CLIENT_ID: &str = "ca-pub-3004906966180197";
-
 impl Site {
-    /// `AdsenseScript`: the client whose loader a page that shows ads carries
-    /// (`data-ads` on `<main>`), when ads are switched on and the client is
-    /// the site's own.
+    /// Legacy page renderers still call this while the renewal lanes merge.
+    /// Only the document renderer emits the loader attribute.
     pub fn ads_client(&self) -> Option<&str> {
-        self.adsense_client
-            .as_deref()
-            .filter(|client| *client == ADSENSE_CLIENT_ID && self.adsense_auto_ads)
+        None
     }
 
     /// `new URL(path, metadataBase)` for a path of this site.
@@ -110,6 +107,8 @@ pub struct Head {
     pub site_card: bool,
     /// `openGraph.type: "article"` instead of `"website"`.
     pub article: bool,
+    /// A Korean content page eligible to load AdSense.
+    pub ads: Option<ads::Page>,
     /// `openGraph.alternateLocale` of a page's own: the Open Graph locale of
     /// each translation it links (the meme page).
     pub og_alternates: Vec<&'static str>,
@@ -368,9 +367,21 @@ pub fn page_in(
         path_and_query,
     };
     let info = frame.locale.info();
+    let path = path_and_query
+        .split_once('?')
+        .map_or(path_and_query, |(path, _)| path);
+    let ads_client = page_head
+        .ads
+        .filter(|kind| info.lang == "ko" && page_head.edition.is_none() && kind.allows(path))
+        .filter(|_| {
+            !page_head
+                .robots
+                .is_some_and(|robots| robots.contains("noindex"))
+        })
+        .and_then(|_| ads::loader_client(site));
     html! {
         (DOCTYPE)
-        html lang=(info.lang) dir=(info.dir) data-ga=[site.ga_id.as_deref()] {
+        html lang=(info.lang) dir=(info.dir) data-ga=[site.ga_id.as_deref()] data-ads=[ads_client] {
             head { (head(site, page_head)) }
             body class="flex min-h-dvh flex-col max-md:pb-[calc(4.5rem+4rem+1rem)] md:pb-0" {
                 (json_ld::organization(site))
@@ -405,7 +416,10 @@ mod tests {
             url: "https://catchmeme.com".to_owned(),
             ga_id: None,
             adsense_client: Some("ca-pub-1".to_owned()),
-            adsense_auto_ads: false,
+            ads_loader: false,
+            ads_slots: false,
+            adsense_slot_inarticle: None,
+            adsense_slot_display: None,
             css_href: "/_axum/site.css".to_owned(),
             js_href: "/_axum/site.js".to_owned(),
             page_js: Vec::new(),

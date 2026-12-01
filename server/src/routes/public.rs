@@ -37,7 +37,7 @@ mod random;
 pub(crate) mod rankings;
 pub(crate) mod rate_limit;
 mod robots;
-mod sitemap;
+pub(crate) mod sitemap;
 
 use std::sync::Arc;
 
@@ -72,12 +72,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         ),
     }
 
-    let sitemap = Arc::new(sitemap::SitemapCache::new(&state.pages.freshness));
-    pages = pages.add(
-        "sitemap",
-        "/sitemap.xml",
-        get(move |State(state): State<AppState>| sitemap::sitemap(state, sitemap.clone())),
-    );
+    pages = pages.add("sitemap", "/sitemap.xml", get(sitemap::sitemap));
     let pages = text_routes(pages);
 
     let limiter = Arc::new(RateLimiter::new(csp_report::now_ms()));

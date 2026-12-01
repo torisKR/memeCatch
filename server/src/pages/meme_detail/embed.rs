@@ -445,15 +445,19 @@ fn youtube_facade(view: &Facade<'_>) -> Markup {
 
 /// `true` for a content the publication rule counts as the meme's video
 /// (02 §4.2 V): an approved, available YouTube video with a valid id.
+fn youtube_scene_id(content: &MediaContent) -> Option<String> {
+    crate::pages::content_depth::verified_youtube_id(
+        content.moderation_status.as_deref(),
+        content.availability.as_deref(),
+        content.kind.as_deref(),
+        content.platform.as_deref(),
+        content.content_id.as_deref(),
+        content.url.as_deref(),
+    )
+}
+
 fn is_verified_youtube(content: &MediaContent) -> bool {
-    content.moderation_status.as_deref() == Some("approved")
-        && matches!(content.availability.as_deref(), Some("live" | "unchecked"))
-        && matches!(content.kind.as_deref(), Some("video" | "embed"))
-        && matches!(
-            source_platform(content.platform.as_deref(), content.url.as_deref()),
-            Some("youtube" | "youtube_shorts")
-        )
-        && related_identity(content).is_some()
+    youtube_scene_id(content).is_some()
 }
 
 /// The video a public document opens with: the representative content when
@@ -515,7 +519,7 @@ pub struct Scene<'a> {
 pub fn scene(view: &Scene<'_>) -> Markup {
     let content = view.content;
     let copy = edition_copy::player(view.locale);
-    let video_id = MediaContent::truthy(&content.content_id).unwrap_or_default();
+    let video_id = youtube_scene_id(content).unwrap_or_default();
     let short = source_platform(content.platform.as_deref(), content.url.as_deref())
         == Some("youtube_shorts")
         || content
@@ -531,7 +535,7 @@ pub fn scene(view: &Scene<'_>) -> Markup {
             h2 id="meme-scene" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::Play, &copy.scene)) }
             figure {
                 (youtube_facade(&Facade {
-                    video_id,
+                    video_id: &video_id,
                     title: view.title,
                     short,
                     label: &copy.representative_video,
@@ -636,6 +640,18 @@ fn lite_social(
 
 /// `relatedVideoSourceUrl`.
 fn related_source_url(content: &MediaContent) -> Option<String> {
+    if let Some(id) = youtube_scene_id(content) {
+        if let Some(source) = content.url.as_deref().and_then(normalize_source_url) {
+            return Some(source.canonical_url);
+        }
+        return Some(
+            if source_platform(content.platform.as_deref(), None) == Some("youtube_shorts") {
+                format!("https://www.youtube.com/shorts/{id}")
+            } else {
+                format!("https://www.youtube.com/watch?v={id}")
+            },
+        );
+    }
     let content_id = MediaContent::truthy(&content.content_id);
     if let Some(url) = content.url.as_deref() {
         let normalized = normalize_source_url(url)?;

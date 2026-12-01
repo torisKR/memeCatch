@@ -3,7 +3,6 @@
 const lib = {};
 lib.analytics = { track: (...args) => window.memecatch.track(...args) };
 lib.searchSuggestions = (() => {
-const SEARCH_SUGGESTION_COLUMNS = "id, short_id, slug, title, summary, category";
 function createSearchSuggestionCache() {
     const entries = new Map();
     const ttlMs = 30000;
@@ -27,7 +26,7 @@ function createSearchSuggestionCache() {
         },
     };
 }
-return { SEARCH_SUGGESTION_COLUMNS, createSearchSuggestionCache };
+return { createSearchSuggestionCache };
 })();
 lib.referenceSearch = (() => {
 const FALLBACK_MESSAGE = "의미 검색이 준비되지 않아 이름·별칭 검색 결과를 보여드려요.";
@@ -151,7 +150,7 @@ function referenceSearch(section, initialQuery) {
 }
 return { referenceSearch };
 })();
-const { createSearchSuggestionCache, SEARCH_SUGGESTION_COLUMNS } = lib.searchSuggestions;
+const { createSearchSuggestionCache } = lib.searchSuggestions;
 const { track } = lib.analytics;
 const { referenceSearch } = lib.referenceSearch;
 {
@@ -186,7 +185,6 @@ const { referenceSearch } = lib.referenceSearch;
         const form = box.querySelector("form");
         const tags = box.querySelector("template[data-search-tags]").content;
         const cache = createSearchSuggestionCache();
-        const memePath = (item) => `/memes/${item.short_id}-${encodeURIComponent(item.slug)}`;
         const el = (tag, className, text) => {
             const node = document.createElement(tag);
             if (className)
@@ -359,21 +357,13 @@ const { referenceSearch } = lib.referenceSearch;
             }, DEBOUNCE_MS);
         }
         async function fetchSuggestions(query, signal) {
-            const fields = SEARCH_SUGGESTION_COLUMNS.split(", ").map((name) => ({ kind: "column", name }));
-            const plan = {
-                op: "rpc", fn: "search_memes", fields, filters: [], orGroups: [], orders: [], limit: null, offset: null,
-                single: false, maybeSingle: false, count: null, head: false, onConflict: null, ignoreDuplicates: false,
-                returning: true, args: { p_query: query, p_limit: 6 },
-            };
-            const response = await fetch("/api/db/query", {
-                method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plan }), signal,
-            });
+            const response = await fetch(`/_axum/search/suggestions?q=${encodeURIComponent(query)}`, { signal });
             if (!response.ok)
                 throw new Error(String(response.status));
-            const body = await response.json();
-            if (body?.error || !Array.isArray(body?.data))
-                throw new Error("search_memes");
-            return body.data;
+            const items = await response.json();
+            if (!Array.isArray(items))
+                throw new Error("search suggestions");
+            return items;
         }
         function goTo(term) {
             const value = term.trim();
@@ -420,7 +410,7 @@ const { referenceSearch } = lib.referenceSearch;
             recordRecent(trimmed());
             open = false;
             render();
-            location.assign(memePath(item));
+            location.assign(item.href);
         }
         function selectTerm(term) {
             input.value = term;

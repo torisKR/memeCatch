@@ -35,13 +35,28 @@ async function horizontalOverflow(page: Page) {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 }
 
+// The default seed includes synthetic video IDs. Exercise the embedded player's
+// real message handling without contacting YouTube for those IDs.
+test.beforeEach(async ({ page }) => {
+  await page.route("https://www.youtube-nocookie.com/embed/**", (route) => route.fulfill({
+    contentType: "text/html",
+    body: `<!doctype html><script>
+      addEventListener("message", (event) => {
+        event.source.postMessage(JSON.stringify({
+          event: "infoDelivery", info: { playbackQuality: "hd1080" },
+        }), event.origin);
+      });
+    </script>`,
+  }));
+});
+
 for (const width of [390, 1280]) {
   test.describe(`${width}px`, () => {
     test.use({ viewport: { width, height: width === 390 ? 844 : 900 }, serviceWorkers: "block" });
 
     test("blocks follow 02 §6.2 and nothing overflows", async ({ page }) => {
       for (const path of DETAILS) {
-        await page.goto(path);
+        await page.goto(path, { waitUntil: "domcontentloaded" });
         const order = await page
           .locator("main [data-detail-order]")
           .evaluateAll((blocks) => blocks.map((block) => block.getAttribute("data-detail-order") ?? ""));
@@ -53,17 +68,19 @@ for (const width of [390, 1280]) {
     });
 
     test("the text column is 768px at most and the related row is wider", async ({ page }) => {
-      await page.goto(DETAILS[0]);
+      await page.goto(DETAILS[0], { waitUntil: "domcontentloaded" });
       const article = await page.locator("main article").boundingBox();
       expect(article!.width).toBeLessThanOrEqual(768);
       if (width === 1280) {
-        const related = await page.locator('section[aria-labelledby="related-memes"]').boundingBox();
+        const rail = page.locator('section[aria-labelledby="related-memes"]');
+        await expect(rail).toBeVisible();
+        const related = await rail.boundingBox();
         expect(related!.width).toBeGreaterThan(768);
       }
     });
 
     test("the original scene is a still until it is played", async ({ page }) => {
-      await page.goto(DETAILS[0]);
+      await page.goto(DETAILS[0], { waitUntil: "domcontentloaded" });
       const scene = page.locator('section[aria-labelledby="meme-scene"]');
       await expect(scene.locator("iframe")).toHaveCount(0);
       await expect(page.locator("main iframe")).toHaveCount(0);
@@ -105,7 +122,7 @@ for (const width of [390, 1280]) {
     });
 
     test("icons are hidden and every control has a text name", async ({ page }) => {
-      await page.goto(DETAILS[0]);
+      await page.goto(DETAILS[0], { waitUntil: "domcontentloaded" });
       const unhidden = await page
         .locator("main svg")
         .evaluateAll((icons) =>
@@ -123,7 +140,7 @@ for (const width of [390, 1280]) {
     });
 
     test("touch targets are 44px high", async ({ page }) => {
-      await page.goto(DETAILS[0]);
+      await page.goto(DETAILS[0], { waitUntil: "domcontentloaded" });
       // A link inside a sentence is exempt (WCAG 2.5.8 "inline").
       const small = await page
         .locator("main article a:visible, main article button:visible, main article summary:visible")
@@ -140,7 +157,7 @@ for (const width of [390, 1280]) {
 
 test("a related card still plays in HD on hover (DESIGN.md §20)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(HOVER_PATH);
+  await page.goto(HOVER_PATH, { waitUntil: "domcontentloaded" });
   const card = page
     .locator('section[aria-labelledby="related-memes"] [data-meme-card]')
     .filter({ has: page.locator("img[data-youtube-id]") })

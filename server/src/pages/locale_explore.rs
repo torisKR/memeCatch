@@ -1,6 +1,6 @@
 //! `GET /{locale}/explore` (`app/[locale]/explore/page.tsx`): the reviewed
 //! translations of an edition, as cards (`getLocalizedExploreMemes`). It is
-//! indexable only when the list has entries and the address has no query.
+//! indexable only when the list meets the sitemap minimum and the address has no query.
 
 use std::collections::HashMap;
 use std::sync::LazyLock;
@@ -20,7 +20,8 @@ use super::meme_card;
 use super::{DYNAMIC_PAGE_CACHE, html_in, path_and_query};
 use crate::AppState;
 use crate::routes::public::labels::meme_path;
-use crate::routes::public::localized::explored;
+use crate::routes::public::localized::{explore_is_indexable, explored};
+use crate::routes::public::sitemap::explore_languages;
 
 /// `LOCALIZED_EXPLORE_COPY` (`server/i18n/locale-explore.json`).
 #[derive(Deserialize)]
@@ -104,7 +105,16 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .inspect_err(|error| tracing::warn!(%error, code, "localized explore not read"));
     let available = result.is_ok();
     let items = result.unwrap_or_default();
-    let indexable = !items.is_empty() && !has_query(&pairs);
+    let mut languages = if explore_is_indexable(items.len()) && !has_query(&pairs) {
+        explore_languages(&state).await
+    } else {
+        Vec::new()
+    };
+    let path = format!("/{code}/explore");
+    let indexable = languages.iter().any(|(_, url)| url == &path);
+    if !indexable {
+        languages.clear();
+    }
     let copy = &COPY[code];
     let site = &state.pages.site;
     let locale = Locale::get(code).expect("an edition is a locale");
@@ -117,7 +127,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         } else {
             "noindex, follow"
         }),
-        canonical: Some(format!("/{code}/explore")),
+        canonical: Some(path),
+        languages,
         image: Some(ShareImage::edition_default(site, code)),
         edition: Some(code),
         ..Head::default()

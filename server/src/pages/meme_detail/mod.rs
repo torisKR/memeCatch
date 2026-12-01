@@ -51,7 +51,6 @@ use serde::Deserialize;
 use serde_json::Value;
 use sqlx::Row;
 use time::OffsetDateTime;
-use unicode_normalization::UnicodeNormalization;
 
 use super::ads::{self, Placement};
 use super::content_depth::{
@@ -273,10 +272,10 @@ fn short_id_from_param(key: &str) -> String {
 /// canonical path, unless `key` already is its last segment, encoded or
 /// decoded. The stored slug is normalized (NFC) before it is encoded.
 fn canonical_redirect_path(key: &str, short_id: &str, slug: &str) -> Option<String> {
-    let slug: String = slug.nfc().collect();
-    let encoded_key = format!("{short_id}-{}", js::encode_uri_component(&slug));
-    let decoded_key = format!("{short_id}-{slug}");
-    (key != encoded_key && key != decoded_key).then(|| format!("/memes/{encoded_key}"))
+    let path = meme_path(short_id, slug);
+    let encoded_key = path.trim_start_matches("/memes/");
+    (key != encoded_key && decode_uri_component(encoded_key).as_deref() != Some(key))
+        .then_some(path)
 }
 
 /// `parseUsageExamples` in lib/usage-examples.ts.
@@ -352,6 +351,24 @@ fn preferred_source_url(sources: &[SourceRow]) -> Option<String> {
 
 fn json_rows<T: for<'de> Deserialize<'de>>(text: &str) -> Result<Vec<T>, sqlx::Error> {
     serde_json::from_str(text).map_err(|error| sqlx::Error::Decode(Box::new(error)))
+}
+
+// Public RLS hides a demoted row. Only check existence under service role;
+// the details of a private row must never enter the response.
+async fn catalog_contains(db: &Db, short_id: String) -> sqlx::Result<bool> {
+    db.with_identity(
+        &DbIdentity::service_role(),
+        IdentityOptions::default(),
+        |tx| {
+            Box::pin(async move {
+                sqlx::query_scalar("select exists (select 1 from public.memes where short_id = $1)")
+                    .bind(short_id)
+                    .fetch_one(tx)
+                    .await
+            })
+        },
+    )
+    .await
 }
 
 async fn load(db: &Db, short_id: String) -> Result<Option<MemeDocument>, sqlx::Error> {
@@ -476,12 +493,13 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
     // winner that is not public leaves the request to the steps below.
     if let Some(winner) = merges.winner(&requested_short_id) {
         match load(&state.db, winner.to_owned()).await {
-            Ok(Some(winner)) => {
+            Ok(Some(winner)) if winner.publishable() => {
                 return moved_permanently_in(&winner.path(), query.as_deref(), "ko");
             }
-            Ok(None) => {}
+            Ok(_) => {}
             Err(error) => tracing::warn!(%error, "merge winner read failed"),
         }
+        return not_found::response(&state.pages.site, &target);
     }
     let target_short_id = CANONICAL_ALIASES
         .iter()
@@ -493,7 +511,20 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         // editorial memes itself (an alias of one is not), which has its
         // own article at any key.
         Ok(None) => {
-            return match curated::find(&requested_short_id) {
+            let curated = match curated::find(&requested_short_id) {
+                Some(candidate) => {
+                    match catalog_contains(&state.db, target_short_id.to_owned()).await {
+                        Ok(false) => Some(candidate),
+                        Ok(true) => None,
+                        Err(error) => {
+                            tracing::warn!(%error, "curated fallback existence check failed");
+                            return crate::pages::error::response(&state.pages.site, &target);
+                        }
+                    }
+                }
+                None => None,
+            };
+            return match curated {
                 Some(curated) => {
                     let site = &state.pages.site;
                     html_response(
@@ -867,6 +898,7 @@ fn render(
 mod tests {
     use super::*;
     use serde_json::json;
+    use unicode_normalization::UnicodeNormalization;
 
     #[test]
     fn short_id_is_what_precedes_the_first_dash_of_the_decoded_key() {

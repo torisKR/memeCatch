@@ -108,6 +108,9 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
 /// `None` when the winner is not public or a read fails.
 async fn merged_target(state: &AppState, code: &str, winner: &str) -> Option<String> {
     let winner = load(&state.db, winner.to_owned()).await.ok()??;
+    if !winner.publishable() {
+        return None;
+    }
     let rows = translations::reviewed(&state.db, &winner.id).await.ok()?;
     let original = Original {
         id: &winner.id,
@@ -142,10 +145,11 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
     let missing = || not_found::response(&state.pages.site, &target);
 
     let requested_short_id = short_id_from_param(key);
-    if let Some(winner) = merges.winner(&requested_short_id)
-        && let Some(path) = merged_target(&state, code, winner).await
-    {
-        return moved_permanently_in(&path, query.as_deref(), language);
+    if let Some(winner) = merges.winner(&requested_short_id) {
+        return match merged_target(&state, code, winner).await {
+            Some(path) => moved_permanently_in(&path, query.as_deref(), language),
+            None => missing(),
+        };
     }
     let target_short_id = CANONICAL_ALIASES
         .iter()

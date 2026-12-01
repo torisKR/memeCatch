@@ -131,7 +131,9 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .pages
         .home_editions
         .get_or_load(code, || async {
-            featured(&state.db, code, AVAILABLE).await.map(Arc::new)
+            featured(&state.db, code, AVAILABLE, true)
+                .await
+                .map(Arc::new)
         })
         .await
         .inspect_err(|error| tracing::warn!(%error, code, "edition featured memes not read"))

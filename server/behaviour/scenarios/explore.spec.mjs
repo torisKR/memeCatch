@@ -47,13 +47,13 @@ test.describe("the explore grid", () => {
     await expect(grid.getByText("끊긴 영상 밈", { exact: true })).toHaveCount(0);
     await expect(grid.getByText("유튜브 영상 밈", { exact: true })).toHaveCount(0);
 
-    await open(page, "/explore?q=%EC%98%A4%ED%9E%88%EB%A0%A4");
+    await open(page, "/explore?q=renewalneedle");
     await expect(cards(page)).toHaveCount(1);
-    await expect(grid.getByText("오히려 좋아", { exact: true })).toBeVisible();
+    await expect(grid.getByText("renewalneedle 검색 표본", { exact: true })).toBeVisible();
   });
 
   test("shows the end of a short list", async ({ page }) => {
-    await open(page, "/explore?q=%EC%98%A4%ED%9E%88%EB%A0%A4");
+    await open(page, "/explore?q=renewalneedle");
     await expect(cards(page)).toHaveCount(1);
     await expect(page.getByText("끝까지 봤어요")).toBeVisible();
   });
@@ -123,13 +123,13 @@ test.describe("the explore filters", () => {
     await open(page, "/explore");
     const box = page.getByRole("searchbox", { name: "밈 이름이나 뜻으로 검색" });
     await expect(page.getByRole("button", { name: "검색어 지우기" })).toHaveCount(0);
-    await box.fill("  오히려 ");
+    await box.fill("  renewalneedle ");
     await expect(page.getByRole("button", { name: "검색어 지우기" })).toBeVisible();
     await box.press("Enter");
-    await expect(page).toHaveURL(/\/explore\?q=%EC%98%A4%ED%9E%88%EB%A0%A4$/);
-    await expect(box).toHaveValue("오히려");
+    await expect(page).toHaveURL(/\/explore\?q=renewalneedle$/);
+    await expect(box).toHaveValue("renewalneedle");
     await expect(cards(page)).toHaveCount(1);
-    await expect(cards(page).first().locator("[data-meme-card-title]")).toHaveAttribute("title", "오히려 좋아");
+    await expect(cards(page).first().locator("[data-meme-card-title]")).toHaveAttribute("title", "renewalneedle 검색 표본");
 
     await page.getByRole("button", { name: "검색어 지우기" }).click();
     await expect(page).toHaveURL(/\/explore$/);
@@ -138,7 +138,7 @@ test.describe("the explore filters", () => {
 
     await page.goBack();
     await expect(page).toHaveURL(/\/explore\?q=/);
-    await expect(box).toHaveValue("오히려");
+    await expect(box).toHaveValue("renewalneedle");
     await expect(cards(page)).toHaveCount(1);
   });
 });

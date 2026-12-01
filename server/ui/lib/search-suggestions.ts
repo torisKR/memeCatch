@@ -2,15 +2,12 @@ import type { MemeCategory } from "@/server/ui/lib/labels";
 
 /** A suggestion of the search box: the fields of search_memes the dropdown shows. */
 export type SearchSuggestion = {
-  id: string;
   short_id: string;
-  slug: string;
+  href: string;
   title: string;
   summary: string;
   category: MemeCategory;
 };
-
-export const SEARCH_SUGGESTION_COLUMNS = "id, short_id, slug, title, summary, category";
 
 /** One mounted search input owns this short-lived cache; no persistence or session sharing. */
 export function createSearchSuggestionCache() {

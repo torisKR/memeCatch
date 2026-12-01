@@ -12,7 +12,10 @@ use serde::Deserialize;
 use serde_json::Value;
 use url::Url;
 
-use crate::routes::public::js;
+use crate::routes::public::{
+    js,
+    meme_delivery::{is_youtube_id, normalize_source_url},
+};
 
 // CONTENT_DEPTH_THRESHOLDS.
 const MIN_PROSE_CHARS: usize = 250;
@@ -50,6 +53,8 @@ pub struct ContentRow {
     pub platform: Option<String>,
     #[serde(rename = "type")]
     pub kind: Option<String>,
+    pub content_id: Option<String>,
+    pub url: Option<String>,
 }
 
 /// `ContentDepthInput`. External dictionary quotations are read separately
@@ -240,16 +245,46 @@ fn is_renderable_content(content: &ContentRow) -> bool {
 /// At least one approved, available YouTube video or embed.
 pub fn has_verified_video(contents: &[ContentRow]) -> bool {
     contents.iter().any(|content| {
-        content.moderation_status.as_deref() == Some("approved")
-            && matches!(content.availability.as_deref(), Some("live" | "unchecked"))
-            && matches!(content.kind.as_deref(), Some("video" | "embed"))
-            && content.platform.as_deref().is_some_and(|platform| {
-                // Production stores the Shorts platform as "YouTube Shorts".
-                ["youtube", "youtube shorts", "youtube_shorts"]
-                    .iter()
-                    .any(|name| platform.eq_ignore_ascii_case(name))
-            })
+        verified_youtube_id(
+            content.moderation_status.as_deref(),
+            content.availability.as_deref(),
+            content.kind.as_deref(),
+            content.platform.as_deref(),
+            content.content_id.as_deref(),
+            content.url.as_deref(),
+        )
+        .is_some()
     })
+}
+
+/// The same player identifier drives the publication gate and the detail facade.
+pub(crate) fn verified_youtube_id(
+    status: Option<&str>,
+    availability: Option<&str>,
+    kind: Option<&str>,
+    platform: Option<&str>,
+    content_id: Option<&str>,
+    url: Option<&str>,
+) -> Option<String> {
+    if status != Some("approved")
+        || !matches!(availability, Some("live" | "unchecked"))
+        || !matches!(kind, Some("video" | "embed"))
+        || !platform.is_some_and(|platform| {
+            ["youtube", "youtube shorts", "youtube_shorts"]
+                .iter()
+                .any(|name| platform.eq_ignore_ascii_case(name))
+        })
+    {
+        return None;
+    }
+    let id = content_id.map(js::trim).filter(|id| is_youtube_id(id));
+    match url.map(js::trim).filter(|url| !url.is_empty()) {
+        Some(url) => normalize_source_url(url)
+            .filter(|source| matches!(source.platform, "youtube" | "youtube_shorts"))
+            .filter(|source| id.is_none_or(|id| source.external_id == id))
+            .map(|source| source.external_id),
+        None => id.map(str::to_owned),
+    }
 }
 
 /// Two distinct public documents, including at least one non-wiki source.
@@ -340,7 +375,8 @@ m.description, m.origin, m.usage_note, m.caution, m.usage_examples::text as usag
         'hidden_from_public', s.hidden_from_public)), '[]'::json)::text \
    from public.meme_sources s where s.meme_id = m.id) as sources, \
 (select coalesce(json_agg(json_build_object('availability', c.availability, \
-        'moderation_status', c.moderation_status, 'platform', c.platform, 'type', c.type)), '[]'::json)::text \
+        'moderation_status', c.moderation_status, 'platform', c.platform, 'type', c.type, \
+        'content_id', c.content_id, 'url', c.url)), '[]'::json)::text \
    from public.meme_contents c where c.meme_id = m.id) as contents, \
 (select count(*) from public.meme_tags_map t where t.meme_id = m.id) as tag_count";
 
@@ -579,7 +615,7 @@ mod tests {
         ] {
             let content: ContentRow = serde_json::from_value(json!({
                 "platform": platform, "type": kind, "availability": availability,
-                "moderation_status": moderation,
+                "moderation_status": moderation, "content_id": "abcdefghijk",
             }))
             .unwrap();
             assert_eq!(

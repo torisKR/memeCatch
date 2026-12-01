@@ -112,7 +112,7 @@ fn is_word(bytes: &[u8]) -> bool {
 }
 
 /// `/^[A-Za-z0-9_-]{11}$/`.
-fn is_youtube_id(id: &str) -> bool {
+pub(crate) fn is_youtube_id(id: &str) -> bool {
     id.len() == 11 && is_word(id.as_bytes())
 }
 

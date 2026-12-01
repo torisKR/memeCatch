@@ -208,3 +208,13 @@ fn main() -> Markup {
         }
     }
 }
+
+#[cfg(test)]
+#[test]
+fn repository_corrections_parse_as_typed_editorial_entries() {
+    for correction in CORRECTIONS.iter() {
+        assert!(!correction.date.trim().is_empty());
+        assert!(!correction.what.trim().is_empty());
+        assert!(!correction.why.trim().is_empty());
+    }
+}

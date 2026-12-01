@@ -9,11 +9,9 @@ use std::sync::LazyLock;
 
 use maud::{Markup, html};
 use serde::Deserialize;
-use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 use super::{SHARE_CARD_SUFFIX, house, seo};
-use crate::pages::content_depth::{DepthInput, content_depth};
 use crate::pages::document::{Head, ShareImage, Site};
 use crate::pages::labels::SafetyLevel;
 use crate::routes::public::{js, labels::meme_path};
@@ -29,7 +27,6 @@ pub struct Line {
 #[derive(Deserialize)]
 pub struct Example {
     context: String,
-    description: Option<String>,
     dialogue: Vec<Line>,
 }
 
@@ -67,42 +64,6 @@ pub fn find(short_id: &str) -> Option<&'static Curated> {
 }
 
 impl Curated {
-    /// `curatedDepthInput`: no sources, contents or tags; each example's text
-    /// is its description or its lines joined.
-    fn is_indexable(&self) -> bool {
-        let examples: Vec<Value> = self
-            .usage_examples
-            .iter()
-            .map(|example| {
-                let text = example.description.clone().unwrap_or_else(|| {
-                    example
-                        .dialogue
-                        .iter()
-                        .map(|line| line.line.as_str())
-                        .collect::<Vec<_>>()
-                        .join("\n")
-                });
-                let dialogue: Vec<Value> = example
-                    .dialogue
-                    .iter()
-                    .map(|line| json!({ "speaker": line.speaker, "line": line.line }))
-                    .collect();
-                json!({ "situation": example.context, "dialogue": dialogue, "text": text })
-            })
-            .collect();
-        content_depth(&DepthInput {
-            description: &self.description,
-            origin: &self.origin,
-            usage_note: None,
-            caution: self.caution.as_deref(),
-            usage_examples: &Value::Array(examples),
-            sources: &[],
-            contents: &[],
-            tag_count: 0,
-        })
-        .is_indexable()
-    }
-
     /// `curatedShareVersion(meme)`: the first six bytes of a SHA-256 of the
     /// card's fields, as a decimal.
     fn share_version(&self) -> u64 {
@@ -136,7 +97,7 @@ impl Curated {
                 has_caution: false,
                 house_original: false,
             })),
-            robots: (!self.is_indexable()).then_some(super::NOINDEX_FOLLOW),
+            robots: Some(super::NOINDEX_FOLLOW),
             image: Some(ShareImage {
                 url: site.absolute(&format!(
                     "{path}/{SHARE_CARD_SUFFIX}?v={}",
@@ -247,5 +208,16 @@ mod tests {
             find("jkm2022k").map(Curated::share_version),
             Some(165_252_446_285_410)
         );
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn all_curated_articles_deserialize_with_unique_short_ids() {
+    let mut ids = std::collections::HashSet::new();
+    assert!(!CURATED.is_empty());
+    for article in CURATED.iter() {
+        assert!(ids.insert(&article.short_id));
+        assert!(!article.description.trim().is_empty());
     }
 }

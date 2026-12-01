@@ -384,7 +384,13 @@ async fn dead_link_sweep_demotes_last_video_only() {
                 !matches!(*id, "l2gone00001" | "l2gone00006")
                     && (stage < 2 || *id != "l2gone00002")
                     && (stage < 3 || !id.starts_with("l2mass"))
-            }).map(|id| json!({ "id": id, "status": { "privacyStatus": "public", "embeddable": true } }))
+            }).map(|id| {
+                let mut row = json!({ "id": id, "status": { "privacyStatus": "public", "embeddable": true } });
+                if stage >= 2 && id == "test_000018" {
+                    row["contentDetails"] = json!({ "regionRestriction": { "blocked": ["KR"] } });
+                }
+                row
+            })
                 .collect::<Vec<_>>();
             Json(json!({"items": items}))
         }
@@ -405,9 +411,12 @@ async fn dead_link_sweep_demotes_last_video_only() {
         )
     };
 
-    assert_eq!(body(&sweep().await)["demoted"], json!([]));
+    assert_eq!(body(&sweep().await)["demoted"], json!(["l2gate03"]));
     stage.store(2, Ordering::SeqCst);
-    assert_eq!(body(&sweep().await)["demoted"], json!(["l2gate10"]));
+    assert_eq!(
+        body(&sweep().await)["demoted"],
+        json!(["l2gate10", "l2gate18"])
+    );
     assert_eq!(
         scalar("select moderation_status::text from public.memes where short_id = 'l2gate06'")
             .await,
@@ -435,6 +444,15 @@ async fn dead_link_sweep_demotes_last_video_only() {
     assert_eq!(scalar("select count(*)::text from public.memes where slug like 'renewal-l2-sweep-%' and moderation_status = 'approved'").await, "21");
     assert_eq!(scalar("select count(*)::text from public.meme_contents where content_id like 'l2mass%' and availability = 'dead'").await, "21");
     assert_eq!(scalar("select (detail ? 'demoted')::text from public.job_runs where job_name = 'dead_link_sweep' order by started_at desc limit 1").await, "true");
+    exec("update public.meme_contents set availability='live' where content_id='l2mass00021';")
+        .await;
+    stage.store(2, Ordering::SeqCst);
+    let recovered = body(&sweep().await);
+    assert_eq!(
+        recovered["demoted"].as_array().unwrap().len(),
+        20,
+        "{recovered}"
+    );
     cleanup().await;
 }
 
@@ -465,4 +483,450 @@ async fn robots_advertising_crawlers_can_fetch_public_pages() {
             assert!(!public.starts_with(disallow), "{disallow} blocks {public}");
         }
     }
+}
+
+async fn admin_post(app: SocketAddr, cookie: &str, path: &str, data: Value) -> Reply {
+    send(
+        app,
+        "POST",
+        path,
+        &[
+            ("origin", SITE),
+            ("content-type", "application/json"),
+            ("cookie", cookie),
+        ],
+        data.to_string(),
+    )
+    .await
+}
+
+#[tokio::test]
+async fn submission_approval_keeps_single_source_meme_in_review() {
+    let _db = DB.lock().await;
+    exec("delete from public.memes where title='q1 unique submission';").await;
+    let cookie = set_operator(test_db().pool()).await;
+    let submitter = create_user(test_db().pool()).await;
+    exec(&format!("insert into public.meme_submissions (id, submitter_id, name, description, source_url)
+          values ('a2030000-0000-4000-8000-000000000001','{}','q1 unique submission','Q1 summary','https://example.org/q1-submit')
+          on conflict (id) do update set status='pending';", submitter.id)).await;
+    let app = app(&[]).await;
+    let reply = admin_post(app, &cookie, "/_axum/admin/submission-approve", json!({
+        "submissionId": "a2030000-0000-4000-8000-000000000001",
+        "title": "q1 unique submission", "summary": "Q1 summary", "description": "a".repeat(360),
+        "origin": "b".repeat(100), "safetyLevel": "green", "category": "phrase", "difficulty": "beginner",
+        "originYear": 2024, "tags": [], "usageContext": {}
+    })).await;
+    assert_eq!(body(&reply)["ok"], true, "{}", reply.body);
+    assert_eq!(
+        scalar(
+            "select moderation_status::text from public.memes where title='q1 unique submission'"
+        )
+        .await,
+        "fact_checking"
+    );
+    exec(
+        "delete from public.meme_submissions where id='a2030000-0000-4000-8000-000000000001';
+          delete from public.memes where title='q1 unique submission';",
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn generic_meme_write_cannot_publish_unqualified_catalog_meme() {
+    let _db = DB.lock().await;
+    seed().await;
+    let cookie = set_operator(test_db().pool()).await;
+    let app = app(&[]).await;
+    let reply = admin_post(app, &cookie, "/api/db/query", json!({"plan": {
+        "op": "update", "table": "memes", "fields": [], "orGroups": [], "orders": [], "values": {"moderation_status": "approved"},
+        "filters": [{"column":"id","op":"eq","value":"a2000000-0000-4000-8000-000000000013"}]
+    }})).await;
+    assert_eq!(reply.status, StatusCode::BAD_REQUEST, "{}", reply.body);
+    assert!(
+        reply.body.contains("publication_gate_failed"),
+        "{}",
+        reply.body
+    );
+    assert_eq!(
+        scalar("select moderation_status::text from public.memes where short_id='l2gate13'").await,
+        "rights_checking"
+    );
+    cleanup().await;
+}
+
+#[tokio::test]
+async fn editorial_save_records_review_date_and_guards_public_copy() {
+    let _db = DB.lock().await;
+    seed().await;
+    let cookie = set_operator(test_db().pool()).await;
+    let app = app(&[]).await;
+    let mut fields = json!({
+        "memeId": "a2000000-0000-4000-8000-000000000010",
+        "title": "정상 문서", "summary": "정상 문서 뜻",
+        "description": "다시 확인한 뜻입니다. ".repeat(40), "origin": "다시 확인한 유래입니다. ".repeat(12),
+        "usageNote": "", "caution": "", "aliases": [], "safetyLevel": "green",
+        "lifecycleStatus": "active", "category": "phrase", "difficulty": "beginner",
+        "sentiment": "wholesome", "originYear": 2026, "usageContext": {}
+    });
+    let edited = admin_post(app, &cookie, "/_axum/admin/meme-update", fields.clone()).await;
+    assert_eq!(body(&edited)["ok"], true, "{}", edited.body);
+    let date = scalar("select coalesce(content_reviewed_at::text, '') from public.memes where short_id='l2gate10'").await;
+    assert!(!date.is_empty());
+    fields["aliases"] = json!(["new alias"]);
+    assert_eq!(
+        body(&admin_post(app, &cookie, "/_axum/admin/meme-update", fields.clone()).await)["ok"],
+        true
+    );
+    assert_eq!(
+        scalar("select content_reviewed_at::text from public.memes where short_id='l2gate10'")
+            .await,
+        date
+    );
+    fields["description"] = json!("짧음");
+    fields["origin"] = json!("");
+    let result = admin_post(app, &cookie, "/_axum/admin/meme-update", fields).await;
+    assert_eq!(body(&result)["ok"], false, "{}", result.body);
+    assert_eq!(
+        scalar(
+            "select moderation_status::text || ':' || (length(description)>250)::text
+                       from public.memes where short_id='l2gate10'"
+        )
+        .await,
+        "approved:true"
+    );
+    cleanup().await;
+}
+
+#[tokio::test]
+async fn search_and_retired_recommendations_hide_unpublishable_and_red() {
+    let _db = DB.lock().await;
+    seed().await;
+    exec("update public.memes set title = 'needleq1 ' || short_id, origin_year=2026
+          where short_id in ('l2gate01','l2gate09','l2gate10');
+          update public.meme_contents set thumbnail_url=null
+          where meme_id in (select id from public.memes where short_id in ('l2gate09','l2gate10'));").await;
+    let app = app(&[]).await;
+    let search = get(app, "/search?q=needleq1").await;
+    assert!(search.body.contains("/memes/l2gate10-"));
+    assert!(!search.body.contains("/memes/l2gate01-"));
+    let reference = send(
+        app,
+        "POST",
+        "/api/memes/semantic-search",
+        &[("origin", SITE), ("content-type", "application/json")],
+        json!({"query": "needleq1"}).to_string(),
+    )
+    .await;
+    assert!(reference.body.contains("l2gate10"));
+    assert!(!reference.body.contains("l2gate01"));
+    let suggestions = get(app, "/_axum/search/suggestions?q=needleq1").await;
+    assert_eq!(suggestions.status, StatusCode::OK);
+    assert!(suggestions.body.contains("/memes/l2gate10-"));
+    assert!(!suggestions.body.contains("/memes/l2gate01-"));
+    let retired = get(app, "/products/old-item").await;
+    assert!(
+        retired.body.contains("/memes/l2gate10-"),
+        "fixture did not appear on retired page"
+    );
+    assert!(!retired.body.contains("/memes/l2gate01-"));
+    assert!(!retired.body.contains("/memes/l2gate09-"));
+    cleanup().await;
+}
+
+#[tokio::test]
+async fn identifierless_video_does_not_publish_or_render() {
+    let _db = DB.lock().await;
+    seed().await;
+    exec("insert into public.meme_contents (meme_id, platform, type, availability, moderation_status)
+          select id, 'YouTube', 'embed', 'live', 'approved' from public.memes where short_id='l2gate01';").await;
+    let app = app(&[]).await;
+    let path = "/memes/l2gate01-renewal-l2-1";
+    assert!(entry(&get(app, "/sitemap.xml").await.body, path).is_none());
+    let detail = get(app, path).await;
+    assert!(detail.body.contains("noindex, follow"));
+    assert!(!detail.body.contains(r#"data-detail-order="scene""#));
+    cleanup().await;
+}
+
+#[tokio::test]
+async fn demoted_curated_winner_has_no_fallback_or_merge_redirect() {
+    let _db = DB.lock().await;
+    exec(
+        "insert into public.memes(short_id,title,slug,moderation_status)
+            values ('gnact78h','Curated test','q1-curated-private','approved')
+            on conflict (short_id) do nothing;
+          update public.memes set moderation_status='fact_checking' where short_id='gnact78h';",
+    )
+    .await;
+    let app = app(&[]).await;
+    for path in [
+        "/memes/gnact78h-old",
+        "/memes/cssqxwmb-old",
+        "/en/memes/cssqxwmb-old",
+    ] {
+        let reply = get(app, path).await;
+        assert_eq!(reply.status, StatusCode::NOT_FOUND, "{path}");
+        assert!(reply.header("location").is_none(), "{path}");
+    }
+    exec("update public.memes set short_id='q1held01' where short_id='gnact78h';").await;
+    let fallback = get(app, "/memes/gnact78h-old").await;
+    exec("update public.memes set short_id='gnact78h', moderation_status='rights_checking' where short_id='q1held01';
+          update public.memes set moderation_status='approved' where short_id='gnact78h';
+          delete from public.memes where short_id='gnact78h' and slug='q1-curated-private';").await;
+    assert_eq!(fallback.status, StatusCode::OK);
+    assert!(fallback.body.contains("noindex, follow"));
+}
+
+#[tokio::test]
+async fn locale_explore_requires_the_same_minimum_as_the_sitemap() {
+    let _db = DB.lock().await;
+    seed().await;
+    let app = app(&[]).await;
+    let page = get(app, "/en/explore").await;
+    assert!(page.body.contains("/en/memes/l2gate09-"));
+    assert!(
+        page.body
+            .contains(r#"name="robots" content="noindex, follow""#)
+    );
+    assert!(entry(&get(app, "/sitemap.xml").await.body, "/en/explore").is_none());
+    cleanup().await;
+}
+
+#[tokio::test]
+async fn red_meme_is_never_recommended_on_locale_home_or_related() {
+    let _db = DB.lock().await;
+    seed().await;
+    let reviewer = create_user(test_db().pool()).await;
+    exec(&format!("insert into public.meme_market_profiles
+        (meme_id,market_code,language_tag,role,local_title,review_state,reviewed_at,reviewed_by)
+        select id,'KR','ko','origin',title,'reviewed',now(),'{}' from public.memes where short_id in ('l2gate09','l2gate10');
+        update public.meme_translations set description=repeat('a',249)
+          where meme_id = (select id from public.memes where short_id='l2gate10');
+        insert into public.tags (name) values ('Q1 related a'), ('Q1 related b')
+          on conflict do nothing;
+        insert into public.meme_tags_map (meme_id,tag_id) select m.id,t.id from public.memes m
+          cross join public.tags t where m.short_id in ('l2gate09','l2gate10','l2gate11','l2gate18')
+          and t.name in ('Q1 related a','Q1 related b');", reviewer.id)).await;
+    let app = app(&[]).await;
+    let home = get(app, "/en").await;
+    assert!(home.body.contains("/en/memes/l2gate10-"));
+    assert!(!home.body.contains("/en/memes/l2gate09-"));
+    let related = get(app, "/memes/l2gate10-renewal-l2-10").await;
+    assert!(related.body.contains("/memes/l2gate11-"));
+    assert!(!related.body.contains("/memes/l2gate09-"));
+    cleanup().await;
+}
+
+#[tokio::test]
+async fn nfd_slug_redirect_canonical_and_sitemap_use_nfc() {
+    let _db = DB.lock().await;
+    seed().await;
+    exec("update public.memes set slug=normalize('renewal-l2-뜻',NFD) where short_id='l2gate10';")
+        .await;
+    let app = app(&[]).await;
+    let from = "/memes/l2gate10-renewal-l2-%E1%84%84%E1%85%B3%E1%86%BA";
+    let to = "/memes/l2gate10-renewal-l2-%EB%9C%BB";
+    assert_eq!(get(app, from).await.header("location"), Some(to));
+    assert!(
+        get(app, to)
+            .await
+            .body
+            .contains(&format!(r#"rel="canonical" href="{SITE}{to}""#))
+    );
+    assert!(entry(&get(app, "/sitemap.xml").await.body, to).is_some());
+    cleanup().await;
+}
+
+#[tokio::test]
+async fn global_feed_needs_publication_gate_and_recommendation_safety() {
+    let _db = DB.lock().await;
+    seed().await;
+    let reviewer = create_user(test_db().pool()).await;
+    exec(&format!("
+        insert into public.meme_market_profiles
+          (meme_id, market_code, language_tag, role, local_title, review_state, reviewed_at, reviewed_by)
+        select id, 'KR', 'ko', 'origin', title, 'reviewed', now(), '{}' from public.memes
+         where short_id in ('l2gate02','l2gate09','l2gate10');
+        insert into public.media_sources (platform, external_id, canonical_url, embeddable, public_status)
+        values ('tiktok','7312345678901234567','https://www.tiktok.com/@fixture/video/7312345678901234567',true,'public'),
+               ('youtube','test_000009','https://www.youtube.com/watch?v=test_000009',true,'public'),
+               ('youtube','test_000010','https://www.youtube.com/watch?v=test_000010',true,'public')
+        on conflict do nothing;
+        insert into public.meme_media (meme_id,source_id,review_state,rights_basis)
+        select c.meme_id,s.id,'approved','official_embed' from public.meme_contents c
+          join public.media_sources s on s.canonical_url=c.url
+          join public.memes m on m.id=c.meme_id where m.short_id in ('l2gate02','l2gate09','l2gate10');
+    ", reviewer.id)).await;
+    let app = app(&[]).await;
+    let all = get(app, "/global").await;
+    assert_eq!(all.status, StatusCode::OK);
+    assert!(
+        all.body.contains("/memes/l2gate10-"),
+        "qualified YouTube document missing"
+    );
+    assert!(!all.body.contains("/memes/l2gate09-"), "red recommendation");
+    let tiktok = get(app, "/global?platform=tiktok").await;
+    assert_eq!(tiktok.status, StatusCode::OK);
+    assert!(
+        !tiktok.body.contains("/memes/l2gate02-"),
+        "TikTok-only recommendation"
+    );
+    cleanup().await;
+    exec("delete from public.media_sources where external_id in ('7312345678901234567','test_000009','test_000010');").await;
+}
+
+#[tokio::test]
+async fn url_only_youtube_counts_and_opens_the_original_player() {
+    let _db = DB.lock().await;
+    seed().await;
+    exec(
+        "update public.meme_contents set content_id=null
+          where meme_id=(select id from public.memes where short_id='l2gate10');",
+    )
+    .await;
+    let app = app(&[]).await;
+    let path = "/memes/l2gate10-renewal-l2-10";
+    assert!(entry(&get(app, "/sitemap.xml").await.body, path).is_some());
+    let detail = get(app, path).await;
+    assert!(detail.body.contains(r#"data-detail-order="scene""#));
+    assert!(detail.body.contains(r#"data-youtube="test_000010""#));
+    cleanup().await;
+}
+
+#[tokio::test]
+async fn mpe_projection_rolls_back_when_the_candidate_has_no_verified_video() {
+    let _db = DB.lock().await;
+    let cookie = set_operator(test_db().pool()).await;
+    let reviewer = create_user(test_db().pool()).await;
+    let ingestion = "a2060000-0000-4000-8000-000000000001";
+    let candidate = "a2060000-0000-4000-8000-000000000002";
+    exec(&format!(r#"
+        delete from public.media_ingestions where id='{ingestion}';
+        insert into public.media_ingestions
+            (id,user_id,ingest_mode,mime_type,media_kind,byte_size,sha256,temporary_storage_key,
+             expires_at,rights_attested_at,source_role,rights_basis)
+        values ('{ingestion}','{}','USER_UPLOADED','image/png','image',10,repeat('d',64),
+                'q1-test',now()+interval '1 day',now(),'original','creator_permission');
+        insert into public.processing_jobs (ingestion_id,job_type,status,processor_name,processor_version,input_hash,output_json)
+        select '{ingestion}',kind,'completed','fixture','1',kind,
+            '{{"provider":"openrouter","model":"stealth/ox-alpha","providerBacked":true,"segmentsWritten":1}}'::jsonb
+          from unnest(array['inspect','fingerprint','ocr']) kind;
+        insert into public.meme_candidates (id,ingestion_id,title,meme_type,review_status,model_version,prompt_version,draft_json)
+        values ('{candidate}','{ingestion}','Q1 image-only candidate','REACTION_IMAGE','PUBLISH','fixture','fixture',
+                '{{"title":"Q1 image-only candidate","claims":[{{"field":"MEANING","text":"Reviewed meaning"}}]}}');
+        insert into public.media_sources (platform,external_id,canonical_url,public_status)
+        values ('youtube','q1mpe000001','https://www.youtube.com/watch?v=q1mpe000001','public')
+        on conflict do nothing;
+        insert into public.claim_evidence (candidate_id,claim_field,claim_text,review_status,source_id)
+        select '{candidate}','MEANING','Reviewed meaning','APPROVED',id from public.media_sources
+        where platform='youtube' and external_id='q1mpe000001';
+        insert into public.review_decisions (candidate_id,review_stage,decision,reviewer_id)
+        values ('{candidate}','FACT_CHECKING','APPROVED','{}'),
+               ('{candidate}','RIGHTS_CHECKING','APPROVED','{}');
+    "#, reviewer.id, reviewer.id, reviewer.id)).await;
+    let app = app(&[]).await;
+    let reply = admin_post(
+        app,
+        &cookie,
+        "/_axum/admin/mpe-review",
+        json!({"candidateId":candidate,"stage":"PUBLISH","decision":"PUBLISHED"}),
+    )
+    .await;
+    let result = body(&reply);
+    assert_eq!(result["ok"], false, "{result}");
+    assert!(
+        result["error"].as_str().unwrap().contains("공개 조건 미달"),
+        "{result}"
+    );
+    assert_eq!(
+        scalar(&format!(
+            "select review_status || ':' || (target_meme_id is null)::text
+                                  from public.meme_candidates where id='{candidate}'"
+        ))
+        .await,
+        "PUBLISH:true"
+    );
+    exec(&format!(
+        "delete from public.media_ingestions where id='{ingestion}';"
+    ))
+    .await;
+}
+
+#[tokio::test]
+async fn locale_explore_finds_the_twenty_four_after_ineligible_windows() {
+    let _db = DB.lock().await;
+    seed().await;
+    let reviewer = create_user(test_db().pool()).await;
+    exec(&format!("
+        insert into public.memes (id,short_id,slug,title,description,origin,moderation_status)
+        select ('e2050000-0000-4000-8000-' || lpad(n::text,12,'0'))::uuid,
+            'q1en' || lpad(n::text,4,'0'), 'renewal-l2-explore-' || n, 'Q1 explore ' || n,
+            repeat('Meaning is reviewed. ',30), repeat('Origin has evidence. ',8), 'approved'
+        from generate_series(1,1224) n;
+        insert into public.meme_translations
+          (meme_id,locale,localized_slug,title,summary,description,origin,status,source_updated_at,provider,model,reviewed_at,reviewed_by)
+        select id,'en',slug,title,'Summary',repeat('a',249),'b','reviewed',updated_at,'fixture','fixture',now(),'{}'
+        from public.memes where slug like 'renewal-l2-explore-%';
+        insert into public.meme_contents (meme_id,platform,type,availability,content_id)
+        select id,'YouTube','embed','live','q1enid' || right(short_id,4) || 'x'
+        from public.memes where short_id between 'q1en0001' and 'q1en0024';
+        insert into public.meme_sources (meme_id,platform,source_url)
+        select id,'web','https://example.org/explore/' || short_id || '/' || n
+        from public.memes cross join generate_series(1,2) n
+        where short_id between 'q1en0001' and 'q1en0024';
+    ", reviewer.id)).await;
+    let app = app(&[]).await;
+    let page = get(app, "/en/explore").await;
+    assert!(
+        page.body
+            .contains(r#"name="robots" content="index, follow""#)
+    );
+    assert!(page.body.contains("/en/memes/q1en0024-"));
+    assert!(
+        page.body
+            .contains(&format!(r#"hreflang="ko" href="{SITE}/explore""#))
+    );
+    assert!(
+        get(app, "/explore")
+            .await
+            .body
+            .contains(&format!(r#"hreflang="en" href="{SITE}/en/explore""#))
+    );
+    assert!(entry(&get(app, "/sitemap.xml").await.body, "/en/explore").is_some());
+    cleanup().await;
+}
+
+#[tokio::test]
+async fn accepting_a_new_public_source_stamps_the_content_review_date() {
+    let _db = DB.lock().await;
+    seed().await;
+    let cookie = set_operator(test_db().pool()).await;
+    let source = "a2070000-0000-4000-8000-000000000001";
+    let meme = "a2000000-0000-4000-8000-000000000010";
+    exec(&format!("
+        delete from public.media_sources where id='{source}';
+        insert into public.media_sources(id,platform,external_id,canonical_url,embeddable,public_status)
+        values ('{source}','youtube','q1src000001','https://www.youtube.com/watch?v=q1src000001',true,'public');
+        insert into public.meme_media(meme_id,source_id,review_state) values ('{meme}','{source}','pending');
+    ")).await;
+    let app = app(&[]).await;
+    let reply = admin_post(
+        app,
+        &cookie,
+        "/_axum/admin/source-review",
+        json!({
+            "memeId": meme, "sourceId": source, "decision": "approve",
+            "sourceRole": "earliest_known", "rightsBasis": "link_only"
+        }),
+    )
+    .await;
+    assert_eq!(body(&reply)["ok"], true, "{}", reply.body);
+    assert_eq!(scalar(&format!("select (content_reviewed_at is not null and exists (
+        select 1 from public.meme_sources where meme_id=memes.id and source_url='https://www.youtube.com/watch?v=q1src000001'
+    ))::text from public.memes where id='{meme}'")).await, "true");
+    cleanup().await;
+    exec(&format!(
+        "delete from public.media_sources where id='{source}';"
+    ))
+    .await;
 }

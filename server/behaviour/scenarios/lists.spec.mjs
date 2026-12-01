@@ -198,7 +198,7 @@ test.describe("the meme card", () => {
 
   test("plays one TikTok post in a dialog, and closes it with Escape or its button", async ({ page }) => {
     await stubOutside(page);
-    // Search keeps the cards of public memes the lists leave out (no YouTube video).
+    // These entries have a qualifying YouTube clip alongside their TikTok posts.
     await open(page, "/search?q=%ED%8B%B1%ED%86%A1");
     // Only the card that names exactly one post has a player: 틱톡 두 개 밈 has none.
     await expect(page.getByRole("button", { name: /영상 미리보기$/ })).toHaveCount(1);

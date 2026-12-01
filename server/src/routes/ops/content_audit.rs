@@ -471,3 +471,15 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+#[test]
+fn repository_sensitive_decisions_parse_and_name_valid_short_ids() {
+    assert!(!SENSITIVE.is_empty());
+    assert!(SENSITIVE.iter().all(|id| {
+        id.len() == 8
+            && id
+                .bytes()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
+    }));
+}

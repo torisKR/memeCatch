@@ -74,6 +74,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         title: "커뮤니티".to_owned(),
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/community".to_owned()),
+        robots: Some(super::ROBOTS),
         image: Some(ShareImage::site_default(&state.pages.site)),
         ..Head::default()
     };

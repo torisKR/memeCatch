@@ -16,6 +16,9 @@ use crate::routes::public::js;
 
 /// `POSTS_PAGE_SIZE`.
 pub const POSTS_PAGE_SIZE: i64 = 20;
+/// The community stays for its members but is not indexed and linked from
+/// nowhere (02-plan §5: 22 of 23 posts had no reply).
+pub const ROBOTS: &str = "noindex, follow";
 
 /// A post as `POST_SELECT` reads it.
 pub struct Post {

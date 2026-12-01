@@ -4,7 +4,7 @@
 //! - `POST /api/community/post` validates and stores `originSourceUrl`.
 //! - `GET /api/cron/dead-link-sweep` automatically demotes community posts whose
 //!   original YouTube/Instagram link went missing.
-//! - `GET /` tops up thin boards only with live-origin dictionary memes.
+//! - `GET /` no longer shows the battle.
 
 mod common;
 
@@ -288,24 +288,13 @@ async fn battle_rpc_excludes_posts_without_live_origin_and_dead_link_sweep_demot
         ]
     );
 
-    // 4. Home page battle recommendations exclude news-only & dead-video memes
-    //    and include the live YouTube meme.
+    // 4. The home page has no battle any more (02-plan §6.1), so it
+    //    recommends none of the battle's memes.
     let home = send(app, "GET", "/", &[], Body::empty()).await;
     assert_eq!(home.status, StatusCode::OK);
-    let battle_idx = home.body.find("data-battle").expect("battle section");
-    let battle_html = &home.body[battle_idx..];
-    assert!(
-        battle_html.contains("[battle-gate] 원본 유튜브 밈"),
-        "expected live-origin dictionary meme in battle recommendations"
-    );
-    assert!(
-        !battle_html.contains("[battle-gate] 뉴스만 있는 밈"),
-        "news-only meme must not appear in battle recommendations"
-    );
-    assert!(
-        !battle_html.contains("[battle-gate] 삭제된 유튜브 밈"),
-        "dead-video meme must not appear in battle recommendations"
-    );
+    assert!(!home.body.contains("data-battle"));
+    assert!(!home.body.contains("[battle-gate] 뉴스만 있는 밈"));
+    assert!(!home.body.contains("[battle-gate] 삭제된 유튜브 밈"));
 
     reset_fixtures().await;
 }

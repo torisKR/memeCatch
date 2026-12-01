@@ -1,250 +1,228 @@
-//! `GET /timeline` (`app/(default)/timeline/page.tsx`): the Korean meme
-//! timeline, decade by decade and year by year, up to eight indexable memes a
-//! year (components/timeline-view.tsx).
-//!
-//! The document carries the first four year rows; the others wait in
-//! `<template>`s, mounted by `ui/timeline.js` as the reader scrolls (the
-//! infinite scroll), opens a decade's tab or arrives on `#decade-…`.
+//! `GET /timeline` (02-plan §6.5): the Korean meme timeline as a decade
+//! hub. Each decade has an editorial introduction with its sources
+//! (`i18n/timeline.json`), then every year's public memes, the most read
+//! first, one line each. No cards and nothing deferred: the whole page is
+//! in the document and stays under 300 KB (AC-L3-07). Decades are anchors
+//! (`#y1990s` …), which the folded era lists redirect to.
 
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use axum::extract::{Request, State};
 use axum::http::StatusCode;
 use axum::response::Response;
 use maud::{Markup, html};
+use serde::Deserialize;
 
 use super::document::{self, Head, ShareImage};
-use super::meme_card::{self, CardMeme, MIN_LISTING};
-use super::{html, json_ld, path_and_query};
+use super::hubs::{self, Source};
+use super::kit::{self, Icon};
+use super::meme_card::{self, CardMeme};
+use super::{html_cached, json_ld, path_and_query};
 use crate::AppState;
 use crate::db::Db;
 
 const TITLE: &str = "한국 밈 연표 — 1990년대부터 지금까지";
-const SCHEMA_DESCRIPTION: &str =
-    "1990년대부터 2020년대까지, 연도별 대표 밈을 한눈에 모은 한국 밈 연표.";
-/// `MAX_PER_YEAR`.
-const MAX_PER_YEAR: usize = 8;
-/// `CANDIDATE_LIMIT`: the most trending rows the timeline is drawn from.
-const CANDIDATES: usize = 2500;
-/// `INITIAL_ROWS`: year rows in the document.
-const INITIAL_ROWS: usize = 4;
-const DECADES: [(&str, &str, i32, i32); 4] = [
-    ("1990s", "1990년대", 1990, 1999),
-    ("2000s", "2000년대", 2000, 2009),
-    ("2010s", "2010년대", 2010, 2019),
-    ("2020s", "2020년대", 2020, 2029),
-];
-// `cacheCatalogRead` keeps a success for an hour and drops it on a catalog
-// edit, which this process does not hear about: it reads again sooner.
+const DESCRIPTION: &str = "PC통신과 텔레비전 유행어부터 커뮤니티 짤방, 메신저와 인터넷 방송, 숏폼 챌린지까지 — 연대별 소개와 출처, 해마다 공개한 밈을 한 줄씩 정리한 한국 밈 연표.";
+/// The memes a year lists at most, the most read first.
+const PER_YEAR: usize = 8;
+/// The rows read to fill the years.
+const SCAN: usize = 5000;
+const TAKE: usize = 2500;
+/// The page's `Cache-Control`: an hour at the CDN.
+const CACHE: &str = "s-maxage=3600, stale-while-revalidate=31532400";
+// A catalog edit drops it at once (`pages::expire_catalog`).
 pub const TIMELINE_TTL: Duration = Duration::from_secs(300);
 
-pub struct Decade {
-    key: &'static str,
-    label: &'static str,
-    years: Vec<(i32, Vec<CardMeme>)>,
+#[derive(Deserialize)]
+struct DecadeCopy {
+    key: String,
+    label: String,
+    from: i32,
+    to: i32,
+    intro: String,
+    sources: Vec<Source>,
 }
 
-pub type Timeline = Arc<Vec<Decade>>;
+#[derive(Deserialize)]
+struct Copy {
+    decades: Vec<DecadeCopy>,
+}
 
-/// `readTimeline`.
+static COPY: LazyLock<Copy> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../i18n/timeline.json")).expect("i18n/timeline.json")
+});
+
+/// Each year's memes, oldest year first.
+pub type Timeline = Arc<Vec<(i32, Vec<CardMeme>)>>;
+
 async fn read(db: &Db) -> Result<Timeline, sqlx::Error> {
     let rows = meme_card::indexable(
         db,
-        "m.moderation_status in ('approved', 'limited') and m.origin_year is not null",
-        "m.trend_score desc",
-        CANDIDATES,
-        CANDIDATES,
+        "m.moderation_status = 'approved' and m.origin_year is not null",
+        "m.trend_score desc nulls last, m.id desc",
+        SCAN,
+        TAKE,
         Vec::new(),
     )
     .await?;
-    // Years in the order the rows first name them, each with its first eight.
-    let mut by_year: Vec<(i32, Vec<CardMeme>)> = Vec::new();
-    for meme in rows {
+    Ok(Arc::new(by_year(rows)))
+}
+
+/// `memes` (most read first) by year, oldest year first, `PER_YEAR` each.
+fn by_year(memes: Vec<CardMeme>) -> Vec<(i32, Vec<CardMeme>)> {
+    let mut years: Vec<(i32, Vec<CardMeme>)> = Vec::new();
+    for meme in memes {
         let Some(year) = meme.origin_year else {
             continue;
         };
-        match by_year.iter_mut().find(|(y, _)| *y == year) {
-            Some((_, bucket)) if bucket.len() < MAX_PER_YEAR => bucket.push(meme),
+        match years.iter_mut().find(|(known, _)| *known == year) {
+            Some((_, list)) if list.len() < PER_YEAR => list.push(meme),
             Some(_) => {}
-            None => by_year.push((year, vec![meme])),
+            None => years.push((year, vec![meme])),
         }
     }
-    let mut decades = Vec::new();
-    for (key, label, from, to) in DECADES {
-        let mut years: Vec<(i32, Vec<CardMeme>)> = by_year
-            .iter()
-            .filter(|(year, memes)| (from..=to).contains(year) && memes.len() >= MIN_LISTING)
-            .cloned()
-            .collect();
-        years.sort_by_key(|(year, _)| *year);
-        if !years.is_empty() {
-            decades.push(Decade { key, label, years });
-        }
-    }
-    Ok(Arc::new(decades))
+    years.sort_by_key(|(year, _)| *year);
+    years
 }
 
-/// `loadTimeline`: a failed read is an empty timeline for this request.
-async fn load(state: &AppState) -> Timeline {
-    state
+fn decade(copy: &DecadeCopy, years: &[(i32, Vec<CardMeme>)]) -> Markup {
+    let years: Vec<&(i32, Vec<CardMeme>)> = years
+        .iter()
+        .filter(|(year, _)| (copy.from..=copy.to).contains(year))
+        .collect();
+    let prefix = format!("timeline-{}", copy.key);
+    html! {
+        section aria-labelledby=(format!("{}-title", copy.key)) id=(copy.key) class="mt-12 scroll-mt-24" {
+            h2 id=(format!("{}-title", copy.key)) class="text-2xl font-extrabold tracking-tight" { (kit::lead(Icon::History, &copy.label)) }
+            p class="mt-3 text-base leading-8 text-foreground [word-break:keep-all]" { (hubs::prose(&copy.intro, &prefix)) }
+            div class="mt-3" { (hubs::sources(&copy.sources, &prefix)) }
+            @for (year, memes) in &years {
+                div class="mt-6" {
+                    h3 class="text-lg font-bold tabular-nums text-accent-text" { (year) "년" }
+                    ul class="mt-1 divide-y divide-border" {
+                        @for meme in memes { (hubs::line(meme)) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn view(years: &[(i32, Vec<CardMeme>)]) -> Markup {
+    html! {
+        nav aria-label="연대 바로가기" class="mt-6 flex flex-wrap gap-2" {
+            @for copy in &COPY.decades {
+                a href=(format!("#{}", copy.key)) class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 text-sm font-semibold hover:border-accent hover:text-accent-text" { (copy.label) }
+            }
+        }
+        @for copy in &COPY.decades { (decade(copy, years)) }
+    }
+}
+
+pub async fn page(State(state): State<AppState>, request: Request) -> Response {
+    let years = state
         .pages
         .timeline
         .get_or_load(|| read(&state.db))
         .await
         .inspect_err(|error| tracing::warn!(%error, "timeline failed"))
-        .unwrap_or_default()
-}
-
-fn trend(meme: &CardMeme) -> f64 {
-    meme.trend_score.unwrap_or(0.0)
-}
-
-/// The memes of `decades`, most trending first; a tie keeps timeline order.
-fn by_trend<'a>(memes: impl Iterator<Item = &'a CardMeme>) -> Vec<&'a CardMeme> {
-    let mut memes: Vec<&CardMeme> = memes.collect();
-    memes.sort_by(|a, b| trend(b).total_cmp(&trend(a)));
-    memes
-}
-
-/// `generateMetadata`: the top meme of each decade in the description.
-fn description(decades: &[Decade]) -> String {
-    let highlights: Vec<String> = decades
-        .iter()
-        .filter_map(|decade| {
-            let top = by_trend(decade.years.iter().flat_map(|(_, memes)| memes))
-                .into_iter()
-                .next()?;
-            Some(format!("{} {}", decade.label, top.title))
-        })
-        .collect();
-    if highlights.is_empty() {
-        "1990년대 유행어부터 2020년대 숏폼 챌린지까지, 연도별 대표 밈으로 정리한 한국 밈 연표."
-            .to_owned()
-    } else {
-        format!(
-            "{}까지 — 연도별 대표 밈으로 정리한 한국 밈 연표.",
-            highlights.join(", ")
-        )
-    }
-}
-
-pub async fn page(State(state): State<AppState>, request: Request) -> Response {
-    let decades = load(&state).await;
+        .unwrap_or_default();
     let site = &state.pages.site;
     let head = Head {
         title: TITLE.to_owned(),
-        description: Some(description(&decades)),
+        description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/timeline".to_owned()),
         image: Some(ShareImage::site_default(site)),
         ..Head::default()
     };
-    let schema: Vec<(String, String)> = by_trend(
-        decades
-            .iter()
-            .flat_map(|d| d.years.iter().flat_map(|(_, memes)| memes)),
-    )
-    .into_iter()
-    .take(10)
-    .map(|meme| (meme.title.clone(), meme.path()))
-    .collect();
+    let items: Vec<(String, String)> = COPY
+        .decades
+        .iter()
+        .map(|copy| (copy.label.clone(), format!("/timeline#{}", copy.key)))
+        .collect();
     let main = html! {
-        main class="mx-auto max-w-site px-4 pb-14 pt-8" data-ads=[site.ads_client()] {
-            @if !schema.is_empty() {
-                (json_ld::collection_page(site, "한국 밈 연표", Some(SCHEMA_DESCRIPTION), "/timeline", schema.len(), 0, &schema))
+        main class="mx-auto max-w-3xl px-4 pb-16 pt-8" {
+            (json_ld::collection_page(site, "한국 밈 연표", Some(DESCRIPTION), "/timeline", items.len(), 0, &items))
+            nav aria-label="브레드크럼" class="text-sm text-muted" {
+                a class="hover:text-foreground" href="/" { "홈" }
+                " " span aria-hidden="true" { "›" } " "
+                a class="hover:text-foreground" href="/collections" { "분류" }
+                " " span aria-hidden="true" { "›" } " 연표"
             }
-            div {
-                h1 class="page-title" { "한국 밈 연표" }
-                p class="page-lede" { "한국 밈의 역사는 1990년대 개그 프로그램 유행어에서 시작해, 2000년대 디시인사이드 짤방과 싸이월드 감성을 거쳐, 2010년대 급식체와 인터넷 방송 밈으로 확장됐고, 2020년대 들어서는 숏폼 챌린지가 중심이 됐어요. 이 페이지는 연도별 대표 밈을 모아, 각 시대를 상징하는 유행어와 챌린지가 언제 등장해 어떻게 이어져 왔는지 한눈에 보여줘요." }
-            }
-            @if decades.is_empty() {
-                div class="mt-8 rounded-2xl border border-border bg-surface p-8 text-center" {
-                    p class="text-lg font-bold" { "연표를 불러오지 못했어요" }
-                    p class="mt-1.5 text-base text-muted" { "잠시 후 새로고침해 주세요. 그동안 연대별 밈은 탐색에서 볼 수 있어요." }
-                }
-            } @else {
-                (view(&decades))
-            }
+            h1 class="page-title mt-3" { (kit::lead(Icon::History, "한국 밈 연표")) }
+            p class="page-lede" { "연대마다 그 시기 밈이 퍼진 환경을 출처와 함께 짧게 적고, 해마다 공개한 밈을 많이 읽힌 순서로 한 줄씩 실었습니다. 이름을 누르면 원본 장면과 출처가 있는 밈 문서로 이어집니다." }
+            (view(&years))
         }
     };
-    let document = document::page(site, &head, path_and_query(&request), main);
-    html(StatusCode::OK, document)
+    html_cached(
+        StatusCode::OK,
+        CACHE,
+        document::page(site, &head, path_and_query(&request), main),
+    )
 }
 
-/// `TimelineView` with its first rows shown and the rest as templates.
-fn view(decades: &[Decade]) -> Markup {
-    let total: usize = decades.iter().map(|decade| decade.years.len()).sum();
-    let starts: Vec<usize> = decades
-        .iter()
-        .scan(0, |start, decade| {
-            let this = *start;
-            *start += decade.years.len();
-            Some(this)
-        })
-        .collect();
-    html! {
-        div data-timeline data-initial=(INITIAL_ROWS.min(total)) data-total=(total) {
-            @if decades.len() > 1 {
-                nav aria-label="연대 바로가기" class="sticky top-14 z-[5] -mx-4 flex gap-2 overflow-x-auto border-b border-border bg-background/95 px-4 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:hidden" {
-                    @for decade in decades {
-                        a class="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border px-3 text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-accent" href=(format!("#decade-{}", decade.key)) data-decade-tab=(decade.key) { (decade.label) }
-                    }
-                }
-            }
-            div class="mt-8 space-y-12" {
-                @for (decade, start) in decades.iter().zip(&starts) {
-                    @let visible = INITIAL_ROWS.saturating_sub(*start).min(decade.years.len());
-                    @if visible == 0 {
-                        template data-section=(decade.key) data-start=(start) { (section(decade, 0)) }
-                    } @else {
-                        (section(decade, visible))
-                    }
-                }
-            }
-            @if total > INITIAL_ROWS {
-                div aria-hidden="true" class="h-px" data-timeline-sentinel {}
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn meme(year: i32, title: &str) -> CardMeme {
+        CardMeme {
+            id: title.to_owned(),
+            category: "phrase".to_owned(),
+            short_id: "aaaa0001".to_owned(),
+            slug: "slug".to_owned(),
+            title: title.to_owned(),
+            summary: "한 줄 뜻을 조금 길게 적은 요약 문장입니다".to_owned(),
+            safety_level: Some(crate::pages::labels::SafetyLevel::Green),
+            origin_year: Some(year),
+            trend_score: None,
+            contents: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn every_decade_has_an_introduction_with_its_sources() {
+        let keys: Vec<&str> = COPY.decades.iter().map(|d| d.key.as_str()).collect();
+        assert_eq!(keys, ["y1990s", "y2000s", "y2010s", "y2020s"]);
+        for decade in &COPY.decades {
+            let chars = hubs::prose_chars(&decade.intro);
+            assert!((300..=500).contains(&chars), "{} is {chars}", decade.key);
+            for number in 1..=decade.sources.len() {
+                assert!(
+                    decade.intro.contains(&format!("[{number}]")),
+                    "{} [{number}]",
+                    decade.key
+                );
             }
         }
     }
-}
 
-fn section(decade: &Decade, visible: usize) -> Markup {
-    let id = format!("decade-{}", decade.key);
-    html! {
-        // `Reveal` does not pass `aria-labelledby` on, so the section has none.
-        section data-decade=(decade.key) {
-            h2 id=(id) class="scroll-mt-24 text-2xl font-extrabold tracking-tight" { (decade.label) }
-            div class="mt-5 space-y-7" {
-                @for (index, (year, memes)) in decade.years.iter().enumerate() {
-                    @if index < visible {
-                        div { (year_row(decade.key, *year, memes)) }
-                    } @else {
-                        template data-row { div { (year_row(decade.key, *year, memes)) } }
-                    }
-                }
-            }
-        }
+    #[test]
+    fn years_keep_the_most_read_first_up_to_eight() {
+        let memes: Vec<CardMeme> = (0..20)
+            .map(|n| meme(if n % 2 == 0 { 2021 } else { 1999 }, &n.to_string()))
+            .collect();
+        let years = by_year(memes);
+        assert_eq!(
+            years.iter().map(|(y, _)| *y).collect::<Vec<_>>(),
+            [1999, 2021]
+        );
+        assert_eq!(years[1].1.len(), PER_YEAR);
+        assert_eq!(years[1].1[0].title, "0");
     }
-}
 
-fn year_row(decade: &str, year: i32, memes: &[CardMeme]) -> Markup {
-    html! {
-        div class="relative flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:gap-5 lg:gap-6" {
-            span aria-hidden="true" class="absolute inset-y-0 left-0 hidden w-px bg-gradient-to-b from-(--flame-500) to-transparent sm:block" {}
-            div class="flex shrink-0 items-center gap-2 sm:w-20 sm:flex-col sm:items-start sm:gap-0 sm:pt-1.5 lg:w-24" {
-                span class="flex items-center gap-1.5" {
-                    span aria-hidden="true" class="signal-live size-1.5 shrink-0 rounded-full bg-(--flame-500)" {}
-                    span class="stat-mono whitespace-nowrap text-xl font-extrabold tracking-tight text-accent sm:text-2xl" { (year) }
-                }
-                span aria-hidden="true" class="h-px flex-1 bg-border sm:hidden" {}
-            }
-            div class="grid min-w-0 flex-1 grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6" {
-                @for meme in memes {
-                    div class="min-w-0" data-timeline-card=(meme.id) data-year=(year) data-decade=(decade) {
-                        (meme_card::card(meme, None))
-                    }
-                }
-            }
+    #[test]
+    fn a_full_timeline_stays_light() {
+        // Every year from 1990 full: far more than the catalogue has.
+        let memes: Vec<CardMeme> = (1990..2027)
+            .flat_map(|year| (0..PER_YEAR).map(move |n| meme(year, &format!("밈 이름 {year}-{n}"))))
+            .collect();
+        let html = view(&by_year(memes)).into_string();
+        assert!(html.len() < 300 * 1024, "{} bytes", html.len());
+        for key in ["y1990s", "y2000s", "y2010s", "y2020s"] {
+            assert!(html.contains(&format!(r#"id="{key}""#)));
         }
+        assert!(!html.contains("<img"));
     }
 }

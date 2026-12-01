@@ -21,6 +21,7 @@ pub mod error;
 pub mod explore;
 pub mod global;
 pub mod home;
+pub mod hubs;
 pub mod i18n;
 pub mod json_ld;
 pub mod kit;
@@ -143,8 +144,6 @@ pub struct Shared {
     home: Timed<home::Data>,
     /// The reviewed translations of each edition's home (`home/edition.rs`).
     home_editions: Keyed<&'static str, home::edition::Featured>,
-    /// The vote highlights of /news (`news.rs`).
-    news: Timed<news::Highlights>,
     /// The ids of the discovery index (`explore.rs`).
     discovery: Timed<Arc<Vec<String>>>,
     /// The rate limits and read slots of `/api/explore/previews`, which the
@@ -217,7 +216,6 @@ impl Pages {
             timeline: Timed::new(timeline::TIMELINE_TTL, &freshness),
             retired_cards: Timed::new(retired::RETIRED_CARDS_TTL, &freshness),
             discovery: Timed::new(explore::DISCOVERY_TTL, &freshness),
-            news: Timed::new(news::HIGHLIGHTS_TTL, &freshness),
             home: home::cache(&freshness),
             home_editions: home::edition::cache(&freshness),
             rankings: Arc::new(RankingsVisibility::new(&freshness)),
@@ -264,6 +262,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .add("page-memes", "/memes", get(directory::page))
         .add("page-collections", "/collections", get(collections::index))
         .add("page-weekly", "/weekly", get(weekly::page))
+        .add("page-weekly", "/weekly/{slug}", get(weekly::issue_page))
         .add("page-timeline", "/timeline", get(timeline::page))
         .add("page-slang", "/slang", get(slang::page))
         .add("page-explore", "/explore", get(explore::page))
@@ -466,6 +465,19 @@ async fn frame_fragment(
             (CACHE_CONTROL, DYNAMIC_PAGE_CACHE),
         ],
         body.to_string(),
+    )
+        .into_response()
+}
+
+/// A permanent redirect (301) to `location`, a path of this site: a page
+/// the renewal folded into another (02-plan §5.2).
+pub fn moved(location: &str) -> Response {
+    (
+        StatusCode::MOVED_PERMANENTLY,
+        [
+            (axum::http::header::LOCATION, location.to_owned()),
+            (CACHE_CONTROL, "public, max-age=3600".to_owned()),
+        ],
     )
         .into_response()
 }

@@ -315,6 +315,12 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         title: TITLE.to_owned(),
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/explore".to_owned()),
+        // A filtered address is a view of `/explore`, not a page of its own.
+        robots: request
+            .uri()
+            .query()
+            .is_some_and(|query| !query.is_empty())
+            .then_some("noindex, follow"),
         image: Some(ShareImage::site_default(site)),
         script: Some("explore"),
         ..Head::default()

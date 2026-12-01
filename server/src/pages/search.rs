@@ -22,7 +22,7 @@ use super::document::{self, Head, ShareImage};
 use super::explore::{self, Item};
 use super::labels::category_tag;
 use super::meme_card::{self, CARD_COLUMNS, MIN_LISTING};
-use super::{DYNAMIC_PAGE_CACHE, collections, html, path_and_query};
+use super::{DYNAMIC_PAGE_CACHE, html, path_and_query};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::pages::content_depth::{DEPTH_COLUMNS, row_depth};
@@ -194,12 +194,8 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
         @if !query.is_empty() && results.is_empty() { (not_caught(query)) }
         @if query.is_empty() {
             section aria-labelledby="search-themes" class="mt-7" {
-                h2 id="search-themes" class="text-lg font-bold" { "테마로 시작해 볼까요?" }
-                ul class="mt-3 flex flex-wrap gap-2" {
-                    @for (slug, title) in collections::first(6) {
-                        li { a href=(format!("/collections/{slug}")) class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-accent" { (title) } }
-                    }
-                }
+                h2 id="search-themes" class="text-lg font-bold" { "분류로 찾기" }
+                div class="mt-3" { (super::weekly::hub_links()) }
             }
         }
         @if needs_fallback && trending.len() >= MIN_LISTING {

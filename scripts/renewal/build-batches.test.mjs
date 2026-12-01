@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applyOrder, buildBatches } from "./build-batches.mjs";
+import { applyOrder, buildBatches, sha256 } from "./build-batches.mjs";
 
 const id = (n) => `a2040000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const row = (n, action, overrides = {}) => ({
@@ -102,9 +102,11 @@ describe("renewal SQL batches", () => {
   });
 
   it("rejects batch caps, changed status, house rows and unsafe decision chains", () => {
-    const oversized = Array.from({ length: 1501 }, (_, n) => row(n, "B1"));
+    const oversized = Array.from({ length: 1801 }, (_, n) => row(n, "B1"));
     expect(() => buildBatches({ memes: oversized, public_total: oversized.length }, { merges: [] }))
-      .toThrow("B1 1501/1500");
+      .toThrow("B1 1801/1800");
+    const atCap = Array.from({ length: 1800 }, (_, n) => row(n, "B1"));
+    expect(buildBatches({ memes: atCap, public_total: atCap.length }, { merges: [] }).counts.B1).toBe(1800);
     expect(() => buildBatches(audit, decisions, backup.map((row) => ({
       ...row, meme: { ...row.meme, moderation_status: "limited" },
     })))).toThrow("Backup mismatch");
@@ -128,7 +130,10 @@ describe("review regressions", () => {
     try {
       const auditPath = join(dir, "audit.json");
       const output = join(dir, "run");
-      writeFileSync(auditPath, JSON.stringify({ public_total: 1, memes: [memes[0]] }));
+      // The audit the deployed app answers carries the hash of the video audit
+      // it embeds; the repository file now excludes videos, so it must match.
+      const videoAudit = readFileSync("data/editorial/2026-12-renewal/video-audit.json");
+      writeFileSync(auditPath, JSON.stringify({ public_total: 1, memes: [memes[0]], video_audit_sha256: sha256(videoAudit) }));
       const build = () => spawnSync(process.execPath, ["scripts/renewal/build-batches.mjs", auditPath, "--out", output]);
       expect(build().status).toBe(0);
       expect(JSON.parse(readFileSync(join(output, "manifest.json"))).files["video-audit.json"]).toMatch(/^[a-f0-9]{64}$/);

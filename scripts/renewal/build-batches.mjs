@@ -6,7 +6,11 @@ import { parseArgs } from "node:util";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export const applyOrder = ["B5", "B3", "B4", "B1", "B2"];
-const limits = { B1: 1500, B2: 2200, B3: 200, B4: 100, B5: 60 };
+// B1 1,800 (coordinator delegation 2026-12-01, 07-release-runbook.md §3): the
+// QA snapshot's 1,648 memes without a video plus the 129 the video audit
+// leaves without one after the 42 alternatives = 1,777. Without the
+// alternatives it is 1,819, over the cap, so skipping that step fails closed.
+const limits = { B1: 1800, B2: 2200, B3: 200, B4: 100, B5: 60 };
 const header = `\\set ON_ERROR_STOP on
 set local lock_timeout = '15s';
 set local statement_timeout = '5min';

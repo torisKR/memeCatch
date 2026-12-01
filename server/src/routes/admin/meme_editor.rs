@@ -8,13 +8,18 @@ use axum::extract::{Request, State};
 use axum::response::Response;
 use serde::Deserialize;
 use serde_json::{Value, json};
-use sqlx::Row;
+use sqlx::{AssertSqlSafe, PgConnection, Row};
 
 use super::memes::{HOUSE_ORIGINAL, SCRATCH_ERROR, looks_like_scratch, publish_error};
-use super::{Call, as_operator, call, db_message, fail, log_audit, ok, openai};
+use super::{Call, as_operator, call, db_message, fail, log_audit, ok, ok_with, openai};
 use crate::AppState;
 use crate::auth::SessionUser;
+use crate::pages::content_depth::{
+    DEPTH_COLUMNS, RowDepthInput, content_depth, has_two_sources, has_verified_video,
+    is_publishable,
+};
 use crate::routes::js_json;
+use crate::routes::ops::content_audit::possible_duplicates;
 use crate::routes::public::js;
 use crate::routes::request::Json;
 use crate::routes::studio::meme_country;
@@ -74,6 +79,55 @@ pub struct TransitionInput {
     attested: Value,
 }
 
+async fn transition_catalog(
+    tx: &mut PgConnection,
+    id: &str,
+    to: Option<String>,
+    guard: bool,
+) -> sqlx::Result<Result<Option<String>, String>> {
+    let publishing = matches!(to.as_deref(), Some("approved" | "limited"));
+    let mut warning = None;
+    if publishing && guard {
+        let sql =
+            format!("select {DEPTH_COLUMNS} from public.memes m where m.id = $1::uuid for update");
+        let row = sqlx::query(AssertSqlSafe(sql))
+            .bind(id)
+            .fetch_one(&mut *tx)
+            .await?;
+        let depth = RowDepthInput::read(&row)?;
+        let input = depth.input();
+        if !is_publishable(&input) {
+            let mut reasons = Vec::new();
+            if !has_verified_video(input.contents) {
+                reasons.push("영상 없음".to_owned());
+            }
+            if !has_two_sources(input.sources) {
+                reasons.push("출처 2곳 미만".to_owned());
+            }
+            let depth = content_depth(&input);
+            if !depth.is_indexable() {
+                reasons.push(format!(
+                    "설명 부족(산문 {}자·점수 {})",
+                    depth.prose_chars, depth.score
+                ));
+            }
+            return Ok(Err(format!("공개 조건 미달: {}", reasons.join(" / "))));
+        }
+    }
+    if publishing {
+        let candidates = possible_duplicates(tx, id).await?;
+        if !candidates.is_empty() {
+            warning = Some(format!(
+                "유사한 공개 밈이 있어요. 같은 대상인지 확인해 주세요. ({})",
+                candidates.join(", ")
+            ));
+        }
+    }
+    sqlx::query("update public.memes set moderation_status = $1::public.moderation_status where id = $2::uuid")
+        .bind(to).bind(id).execute(tx).await?;
+    Ok(Ok(warning))
+}
+
 /// `transitionMemeStatus({ memeId, to, attested })`: a house original is
 /// published only through `publish_house_original` with the attestation;
 /// every other move is the status update the trigger checks.
@@ -89,6 +143,7 @@ pub async fn transition(State(state): State<AppState>, request: Request) -> Resp
     let to = super::memes::bound(&input.to);
     let publishing = origin_kind.as_deref() == Some(HOUSE_ORIGINAL)
         && matches!(to.as_deref(), Some("approved" | "limited"));
+    let mut warning = None;
     if publishing {
         if input.attested != Value::Bool(true) {
             return fail(&publish_error("house_rights_attestation_required"));
@@ -103,26 +158,38 @@ pub async fn transition(State(state): State<AppState>, request: Request) -> Resp
         {
             return fail(&publish_error(&db_message(&error)));
         }
-    } else if let Err(error) = rows(
-        &state,
-        &actor,
-        "update public.memes set moderation_status = $1::public.moderation_status where id = $2::uuid",
-        vec![to.clone(), Some(input.meme_id.clone())],
-    )
-    .await
-    {
-        let message = db_message(&error);
-        return fail(&if message.contains("invalid moderation transition") {
-            "허용되지 않는 상태 전이예요. 현재 상태를 다시 확인해 주세요.".to_owned()
-        } else {
-            publish_error(&message)
-        });
+    } else {
+        let meme_id = input.meme_id.clone();
+        let guard = state.config.publish_guard;
+        let moved = as_operator(
+            &state,
+            &actor,
+            Box::new(move |tx| {
+                Box::pin(async move { transition_catalog(tx, &meme_id, to, guard).await })
+            }),
+        )
+        .await;
+        match moved {
+            Ok(Ok(result)) => warning = result,
+            Ok(Err(message)) => return fail(&message),
+            Err(error) => {
+                let message = db_message(&error);
+                return fail(&if message.contains("invalid moderation transition") {
+                    "허용되지 않는 상태 전이예요. 현재 상태를 다시 확인해 주세요.".to_owned()
+                } else {
+                    publish_error(&message)
+                });
+            }
+        }
     }
     let mut detail = json!({ "to": input.to });
     if publishing {
         detail["attested"] = Value::Bool(true);
     }
     detail["origin_kind"] = origin_kind.map_or(Value::Null, Value::from);
+    if let Some(warning) = &warning {
+        detail["warning"] = json!(warning);
+    }
     if let Err(message) = log_audit(
         &state,
         &actor.id,
@@ -137,7 +204,10 @@ pub async fn transition(State(state): State<AppState>, request: Request) -> Resp
     }
     crate::pages::expire_public(&state);
     super::indexnow::schedule(&state, &actor, &input.meme_id);
-    ok()
+    match warning {
+        Some(warning) => ok_with(json!({ "warning": warning })),
+        None => ok(),
+    }
 }
 
 #[derive(Deserialize)]

@@ -15,6 +15,7 @@
 //! caches (`routes/ops/cache_expiry.rs`).
 
 mod cache_expiry;
+pub(crate) mod content_audit;
 mod growth_baseline;
 mod radar;
 mod radar_approved;
@@ -28,6 +29,7 @@ mod trend_pulse;
 
 use axum::Router;
 use axum::extract::{Request, State};
+use axum::middleware;
 use axum::routing::{get, post};
 
 use super::Routes;
@@ -114,5 +116,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
              /api/cron/saved-state-emails is not served"
         ),
     }
-    routes.build()
+    routes.build().route(
+        "/api/ops/content-audit",
+        get(content_audit::run).route_layer(middleware::from_fn_with_state(
+            state.clone(),
+            crate::headers::apply,
+        )),
+    )
 }

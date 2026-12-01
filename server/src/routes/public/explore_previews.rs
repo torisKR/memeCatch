@@ -23,12 +23,15 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use super::meme_delivery::{self, PreviewContent, ReviewedMediaSource};
-use super::publication_export::{PUBLIC_STATUSES, parse_rows};
+use super::publication_export::parse_rows;
 use super::rate_limit::{self, RateLimit, RateLimiter};
 use super::{csp_report, labels};
 use crate::AppState;
 use crate::db::{Db, DbIdentity};
+use crate::pages::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
+use crate::pages::meme_card::CARD_COLUMNS;
 use crate::routes::origin::has_trusted_origin;
+use sqlx::Row;
 
 const MAX_BODY_BYTES: usize = 2_048;
 const MAX_IDS: usize = 24;
@@ -40,7 +43,6 @@ const GLOBAL_LIMIT: usize = 1_200;
 const CLIENT_LIMIT: usize = 120;
 
 // What lib/db/execute.ts compiles for the two reads, sent unprepared.
-const CARDS_SQL: &str = r#"WITH __q AS (SELECT r1."id", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2."type", r2."thumbnail_url", r2."is_representative", r2."platform", r2."url", r2."content_id", r2."availability", r2."moderation_status", r2."manual_video_verified" FROM public."meme_contents" r2 WHERE r2."meme_id" = r1."id" AND TRUE) e) AS "meme_contents" FROM public."memes" r1 WHERE r1."id" = ANY($1::uuid[]) AND r1."moderation_status"::text = ANY($2::text[])) SELECT row_to_json(__q)::text FROM __q"#;
 const LEDGER_SQL: &str = r#"WITH __q AS (SELECT r1."meme_id", r1."review_state", r1."rights_basis", (SELECT row_to_json(e) FROM (SELECT r2."platform", r2."external_id", r2."canonical_url", r2."embeddable", r2."public_status", r2."removed_at", r2."last_checked_at" FROM public."media_sources" r2 WHERE r2."id" = r1."source_id" AND TRUE) e) AS "media_sources" FROM public."meme_media" r1 WHERE r1."meme_id" = ANY($1::uuid[]) AND EXISTS (SELECT 1 FROM public."media_sources" r3 WHERE r3."id" = r1."source_id" AND TRUE)) SELECT row_to_json(__q)::text FROM __q"#;
 
 /// What the route keeps between requests: its two rate limits and how many
@@ -214,15 +216,16 @@ async fn read<T: serde::de::DeserializeOwned + Send>(
     role: DbIdentity,
     sql: &'static str,
     ids: Vec<String>,
-    statuses: Option<Vec<String>>,
 ) -> Result<Vec<T>, sqlx::Error> {
     db.with_identity_deadline(&role, |tx| {
         Box::pin(async move {
-            let mut query = sqlx::query_scalar(sql).persistent(false).bind(ids);
-            if let Some(statuses) = statuses {
-                query = query.bind(statuses);
-            }
-            parse_rows(query.fetch_all(tx).await?)
+            parse_rows(
+                sqlx::query_scalar(sql)
+                    .persistent(false)
+                    .bind(ids)
+                    .fetch_all(tx)
+                    .await?,
+            )
         })
     })
     .await
@@ -241,7 +244,6 @@ pub(crate) async fn reviewed_media_sources(
         DbIdentity::service_role(),
         LEDGER_SQL,
         vec![meme_id.to_owned()],
-        None,
     )
     .await
     .inspect_err(|error| tracing::warn!(%error, "reviewed media read failed"))
@@ -318,7 +320,7 @@ pub(crate) async fn ledger_previews(
     let ledger = if ids.is_empty() {
         Vec::new()
     } else {
-        read::<LedgerRow>(db, DbIdentity::service_role(), LEDGER_SQL, ids, None).await?
+        read::<LedgerRow>(db, DbIdentity::service_role(), LEDGER_SQL, ids).await?
     };
     let cards = cards
         .into_iter()
@@ -332,13 +334,35 @@ pub(crate) async fn ledger_previews(
 
 /// The work `withPreviewDeadline` wraps. Any error is "unavailable".
 async fn load_previews(db: &Db, ids: Vec<String>) -> Result<Vec<CardPreview>, sqlx::Error> {
-    let statuses = PUBLIC_STATUSES.map(str::to_owned).to_vec();
-    let cards: Vec<Card> = read(db, DbIdentity::anon(), CARDS_SQL, ids, Some(statuses)).await?;
+    let sql = format!(
+        "select {CARD_COLUMNS}, {DEPTH_COLUMNS} from public.memes m
+          where m.id = any($1::uuid[]) and m.moderation_status in ('approved', 'limited')"
+    );
+    let rows = db
+        .with_identity_deadline(&DbIdentity::anon(), |tx| {
+            Box::pin(async move {
+                sqlx::query(sqlx::AssertSqlSafe(sql))
+                    .bind(ids)
+                    .fetch_all(tx)
+                    .await
+            })
+        })
+        .await?;
+    let mut cards = Vec::new();
+    for row in rows {
+        if !is_listing_alias(row.try_get("short_id")?) && row_is_publishable(&row)? {
+            cards.push(Card {
+                id: row.try_get("id")?,
+                meme_contents: serde_json::from_str(row.try_get("card_contents")?)
+                    .map_err(|error| sqlx::Error::Decode(Box::new(error)))?,
+            });
+        }
+    }
     let ledger = if cards.is_empty() {
         Vec::new()
     } else {
         let card_ids = cards.iter().map(|card| card.id.clone()).collect();
-        read(db, DbIdentity::service_role(), LEDGER_SQL, card_ids, None).await?
+        read(db, DbIdentity::service_role(), LEDGER_SQL, card_ids).await?
     };
     Ok(qualify(cards, ledger, csp_report::now_ms()))
 }

@@ -20,10 +20,11 @@ use serde::Deserialize;
 use serde::de::IgnoredAny;
 use serde_json::Value;
 
-use super::content_depth::{self, ContentRef, DepthInput, SourceRef};
+use super::content_depth::SourceRef;
 use super::publication_export::{PUBLIC_STATUSES, depth_embeds, parse_rows};
 use super::{js, js_date};
 use crate::db::{Db, DbIdentity, IdentityOptions};
+use crate::pages::content_depth::{self, ContentRow, DepthInput, LocalizedText, SourceRow};
 use crate::pages::labels::SafetyLevel;
 use crate::pages::meme_card::CardMeme;
 
@@ -39,10 +40,67 @@ const FEATURED_SQL: &str = r#"WITH __q AS (SELECT r1."meme_id", r1."locale", r1.
 
 /// The page of `loadCachedDiscoveryIds` in lib/index-gate.server.ts.
 const DISCOVERY_SQL: &str = concat!(
-    r#"WITH __q AS (SELECT r1."id", r1."category", r1."origin_year", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", "#,
+    r#"WITH __q AS (SELECT r1."id", r1."short_id", r1."category", r1."origin_year", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", "#,
     depth_embeds!(),
     r#" FROM public."memes" r1 WHERE r1."moderation_status"::text = ANY($1::text[]) ORDER BY r1."id" ASC LIMIT $2::int OFFSET $3::int) SELECT row_to_json(__q)::text FROM __q"#
 );
+
+#[derive(Deserialize)]
+pub(crate) struct Translation {
+    pub(crate) locale: String,
+    status: String,
+    localized_slug: Option<String>,
+    source_updated_at: String,
+    pub(crate) updated_at: String,
+    title: String,
+    summary: String,
+    description: String,
+    origin: String,
+    usage_note: Option<String>,
+    caution: Option<String>,
+    usage_examples: Value,
+}
+
+impl Translation {
+    /// `publishedLocalizedSlug`.
+    pub(crate) fn slug<'a>(&'a self, korean: &'a str) -> &'a str {
+        let trimmed = self
+            .localized_slug
+            .as_deref()
+            .map(js::trim)
+            .unwrap_or_default();
+        if trimmed.is_empty() { korean } else { trimmed }
+    }
+
+    pub(crate) fn prose_chars(&self) -> usize {
+        content_depth::localized_prose_chars(&LocalizedText {
+            description: &self.description,
+            origin: &self.origin,
+            usage_note: self.usage_note.as_deref(),
+            caution: self.caution.as_deref(),
+            usage_examples: &self.usage_examples,
+        })
+    }
+
+    /// `isIndexableLocalizedMeme` for a meme already in the discovery index:
+    /// reviewed, of the meme's current revision, with all four texts.
+    pub(crate) fn is_indexable(&self, meme_updated_ms: i64) -> bool {
+        self.status == "reviewed"
+            && js_date::parse_ms(&self.source_updated_at) == Some(meme_updated_ms)
+            && [&self.title, &self.summary, &self.description, &self.origin]
+                .iter()
+                .all(|text| !js::trim(text).is_empty())
+            && self.prose_chars() >= content_depth::MIN_PROSE_CHARS_INDEX
+    }
+}
+
+pub(crate) const TRANSLATION_COLUMNS: &str = "
+    (select coalesce(json_agg(json_build_object('locale', t.locale,
+        'status', t.status, 'localized_slug', t.localized_slug,
+        'source_updated_at', t.source_updated_at, 'updated_at', t.updated_at,
+        'title', t.title, 'summary', t.summary, 'description', t.description, 'origin', t.origin,
+        'usage_note', t.usage_note, 'caution', t.caution, 'usage_examples', t.usage_examples
+    )), '[]'::json)::text from public.meme_translations t where t.meme_id = m.id) as translations";
 
 #[derive(Deserialize)]
 struct MarketProfile {
@@ -69,8 +127,8 @@ struct SourceMeme {
     safety_level: Option<String>,
     origin_year: Option<i32>,
     trend_score: Option<f64>,
-    meme_sources: Vec<SourceRef>,
-    meme_contents: Vec<ContentRef>,
+    meme_sources: Vec<SourceRow>,
+    meme_contents: Vec<ContentRow>,
     meme_tags_map: Vec<IgnoredAny>,
     meme_market_profiles: Vec<MarketProfile>,
 }
@@ -82,7 +140,7 @@ impl SourceMeme {
             origin: &self.origin,
             usage_note: self.usage_note.as_deref(),
             caution: self.caution.as_deref(),
-            usage_examples: self.usage_examples.as_ref(),
+            usage_examples: self.usage_examples.as_ref().unwrap_or(&Value::Null),
             sources: &self.meme_sources,
             contents: &self.meme_contents,
             tag_count: self.meme_tags_map.len(),
@@ -115,6 +173,7 @@ struct TranslationRow {
     origin: String,
     usage_note: Option<String>,
     caution: Option<String>,
+    usage_examples: Option<Value>,
     source_updated_at: String,
     updated_at: String,
     memes: SourceMeme,
@@ -176,7 +235,15 @@ impl TranslationRow {
         let indexable = self.status == "reviewed"
             && is_same_revision(&self.source_updated_at, &meme.updated_at)
             && required.iter().all(|text| !js::trim(text).is_empty())
-            && content_depth::is_indexable(&meme.depth());
+            && content_depth::localized_prose_chars(&LocalizedText {
+                description: &self.description,
+                origin: &self.origin,
+                usage_note: self.usage_note.as_deref(),
+                caution: self.caution.as_deref(),
+                usage_examples: self.usage_examples.as_ref().unwrap_or(&Value::Null),
+            }) >= content_depth::MIN_PROSE_CHARS_INDEX
+            && !content_depth::is_listing_alias(&meme.short_id)
+            && content_depth::is_publishable(&meme.depth());
         if !(overlays && indexable) {
             return None;
         }
@@ -215,7 +282,17 @@ impl TranslationRow {
                 contents: Vec::new(),
             },
             original_title: self.memes.title,
-            sources: self.memes.meme_sources,
+            sources: self
+                .memes
+                .meme_sources
+                .into_iter()
+                .map(|source| SourceRef {
+                    source_url: source.source_url,
+                    hidden_from_public: source.hidden_from_public,
+                    title: source.title,
+                    platform: source.platform,
+                })
+                .collect(),
             translation_updated_at: self.updated_at,
         })
     }
@@ -246,25 +323,27 @@ async fn load_translations(
 #[derive(Deserialize)]
 struct DiscoveryRow {
     id: String,
+    short_id: String,
     description: String,
     origin: String,
     usage_note: Option<String>,
     caution: Option<String>,
     usage_examples: Option<Value>,
-    meme_sources: Vec<SourceRef>,
-    meme_contents: Vec<ContentRef>,
+    meme_sources: Vec<SourceRow>,
+    meme_contents: Vec<ContentRow>,
     meme_tags_map: Vec<IgnoredAny>,
 }
 
 impl DiscoveryRow {
-    fn is_indexable(&self) -> bool {
+    fn is_publishable(&self) -> bool {
         !self.id.is_empty()
-            && content_depth::is_indexable(&DepthInput {
+            && !content_depth::is_listing_alias(&self.short_id)
+            && content_depth::is_publishable(&DepthInput {
                 description: &self.description,
                 origin: &self.origin,
                 usage_note: self.usage_note.as_deref(),
                 caution: self.caution.as_deref(),
-                usage_examples: self.usage_examples.as_ref(),
+                usage_examples: self.usage_examples.as_ref().unwrap_or(&Value::Null),
                 sources: &self.meme_sources,
                 contents: &self.meme_contents,
                 tag_count: self.meme_tags_map.len(),
@@ -296,7 +375,7 @@ pub(crate) async fn load_discovery_ids(db: &Db) -> Result<HashSet<String>, sqlx:
         let page_len = page.len();
         ids.extend(
             page.into_iter()
-                .filter(DiscoveryRow::is_indexable)
+                .filter(DiscoveryRow::is_publishable)
                 .map(|row| row.id),
         );
         if page_len < DISCOVERY_PAGE as usize {
@@ -487,7 +566,7 @@ mod tests {
         let mut row = json!({
             "meme_id": "m1", "locale": "en", "status": "reviewed",
             "localized_slug": " en-slug ", "title": "Title", "summary": "Summary",
-            "description": "Meaning", "origin": "Origin", "usage_note": null, "caution": null,
+            "description": "Meaning".repeat(40), "origin": "Origin", "usage_note": null, "caution": null,
             "source_updated_at": "2026-03-04T05:06:07.654321+00:00",
             "updated_at": "2026-05-03T04:05:06.789012+00:00",
             "memes": {
@@ -495,7 +574,14 @@ mod tests {
                 "description": "가".repeat(400), "origin": "나".repeat(60),
                 "usage_note": null, "caution": null, "usage_examples": null,
                 "updated_at": "2026-03-04T05:06:07.654999+00:00",
-                "meme_sources": [], "meme_contents": [], "meme_tags_map": [],
+                "meme_sources": [
+                    {"source_url": "https://example.org/a"},
+                    {"source_url": "https://example.com/b"},
+                ],
+                "meme_contents": [
+                    {"platform": "YouTube", "type": "video", "availability": "live", "moderation_status": "approved"},
+                ],
+                "meme_tags_map": [],
                 "meme_market_profiles": [
                     { "market_code": "US", "role": "adopted", "review_state": "reviewed" },
                     { "market_code": " kr ", "role": "origin", "review_state": "reviewed" },

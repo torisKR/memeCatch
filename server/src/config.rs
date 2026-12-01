@@ -191,8 +191,6 @@ pub struct Config {
     pub mcp: McpConfig,
     /// `MEME_SEMANTIC_SEARCH_ENABLED === "true"`.
     pub semantic_search_enabled: bool,
-    /// `MEME_OPENDICT_CITATIONS_ENABLED === "true"`.
-    pub opendict_citations_enabled: bool,
     /// `flags.communityEnabled` of lib/flags.ts: `NEXT_PUBLIC_COMMUNITY_ENABLED`
     /// is anything but `false` (`deploy/build.env`). /rankings shows its beta
     /// notice when it is off.
@@ -520,8 +518,6 @@ impl Config {
             },
             semantic_search_enabled: lookup("MEME_SEMANTIC_SEARCH_ENABLED").as_deref()
                 == Some("true"),
-            opendict_citations_enabled: lookup("MEME_OPENDICT_CITATIONS_ENABLED").as_deref()
-                == Some("true"),
             community_enabled: lookup("NEXT_PUBLIC_COMMUNITY_ENABLED").as_deref() != Some("false"),
             submissions_open: lookup("NEXT_PUBLIC_SUBMISSIONS_OPEN").as_deref() != Some("false"),
             embedding_url: lookup("MEME_EMBEDDING_URL").filter(|url| !url.is_empty()),
@@ -685,15 +681,6 @@ mod tests {
         assert!(config.r2.is_none());
         assert!(config.cron_secret.is_none());
         assert!(config.signing_secret.is_none());
-        assert!(!config.opendict_citations_enabled);
-    }
-
-    #[test]
-    fn opendict_citations_require_an_explicit_true_flag() {
-        let enabled = with_required(&[("MEME_OPENDICT_CITATIONS_ENABLED", "true")]);
-        let disabled = with_required(&[("MEME_OPENDICT_CITATIONS_ENABLED", "false")]);
-        assert!(enabled.opendict_citations_enabled);
-        assert!(!disabled.opendict_citations_enabled);
     }
 
     #[test]

@@ -1,29 +1,24 @@
 # 우리말샘 사전 뜻 인용 시범
 
-2026년 12월 1일 감사 CSV에서 `sitemap_included=true`, `locale=ko`, `status=approved`인 상세 30개를 골랐다. 매핑표 각 행에 밈 ID, 짧은 ID, 슬러그, 찾을 표현, 뜻풀이 확인 패턴을 적었다. 검색어가 제목의 구성어인 경우 화면에 해당 표제어를 표시한다. [시범 매핑표](../../scripts/opendict-pilot.tsv)
+2026년 12월 1일에 한국어 밈 27개를 선정했다. 감사 CSV에서 현재 사이트맵에 있고 산문 250자·충실도 5점 이상인 문서를 고른 다음, 읽기 전용 조회로 승인된 활성 YouTube 영상과 서로 다른 공개 출처 문서가 두 개 이상인지 확인했다. 출처 중 적어도 하나는 위키 외 문서다. [시범 데이터](../../data/external/urimalsaem.json)
 
-## 인증키 발급과 SQL 생성
+밈 해설에 도움이 되는 뜻을 골랐다. 예를 들어 ‘떡밥’은 낚시 미끼에서 이어진 비유적 뜻, ‘미생’은 제목에 쓰인 바둑 용어, ‘속다’는 제목 ‘폭싹 속았수다’의 제주 방언 뜻을 인용했다. 검색과 개별 항목 화면에서 뜻풀이 원문을 확인했다. 용례는 제외했다. [국립국어원 우리말샘](https://opendict.korean.go.kr/) · [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/)
 
-1. 소유자가 우리말샘에 가입하고 로그인한 뒤 **개발 지원(Open API) → 오픈 API 사용 신청**에서 인증키를 발급받는다. [회원 가입](https://opendict.korean.go.kr/sign/joinMemberShip) · [오픈 API 사용 신청](https://opendict.korean.go.kr/service/openApiRegister) · [API 안내](https://opendict.korean.go.kr/service/openApiInfo)
-2. 승인받은 키를 로컬 실행 환경의 `OPENDICT_API_KEY`로 주입한다. 이 키는 SQL 생성 프로세스에서만 사용한다.
-3. 저장소 루트에서 아래 명령을 실행한다. 표제어 일치 검색을 30개만 수행하고, 전체 검색 결과에서 문맥에 맞는 후보가 한 개일 때 그 뜻을 초안에 담는다. 검색 결과가 없거나 여러 개라 판단할 수 없으면 stderr에 보류 사유를 남긴다.
+## 제외한 후보
 
-```sh
-node scripts/opendict-pilot-to-sql.mjs > /tmp/memecatch-opendict-pilot.sql
-```
+- 달인, 소라게, 옥동자, 마라탕, 김장, 범, 프리킥, 방북, 투혼, 사격, 마네킹, 세리머니, 항아리, 홍시, 뚝배기, 카스텔라, 꽈당, 종이접기, 댄스 스포츠는 소재·인물·장면의 구성어였다. 밀레니엄 버그는 기술 사건의 배경 용어로 판단했다.
+- 권모술수와 치트키는 감사 시점에 살아 있는 영상이 없었다. 기존 ‘복불복’ 문서의 공개 출처는 모두 위키로 분류돼, 같은 표현의 인용을 출처 조건을 충족한 ‘1박2일 복불복’에 붙였다.
+- 깐부, 새삥, 대치맘은 검색에서 일치하는 공개 표제어를 찾지 못했다. ‘엣지 있게’ 후보의 ‘에지’는 밈에서 쓰는 의미를 확인할 수 없었다.
+- ‘미혼 앤 비혼’과 ‘SSG 쓱’은 소리를 이용한 말장난이다. ‘온라인 탑골공원’, ‘마라탕후루 챌린지’, ‘꽁냥이 챌린지’에서는 확인한 표제어의 뜻이 해당 밈의 의미를 직접 설명하지 않았다.
 
-출력된 SQL과 원문 링크를 밈 문맥에 맞춰 대조한다. 캐시 마이그레이션을 적용한 로컬 DB에서 검토한 SQL을 사용한다. 로컬 서버의 `MEME_OPENDICT_CITATIONS_ENABLED=true`를 설정하고 재시작하면 승인된 한국어 밈 상세에서 인용을 볼 수 있다. 플래그 기본값은 `false`다. [인용 캐시 마이그레이션](../../db/migrations/20261201143000_opendict_citations.sql)
+## 관리
 
-인용은 뜻풀이 원문, 국립국어원 우리말샘 표시, 원문 링크와 CC BY-SA 2.0 KR 링크를 함께 표시한다. 용례는 제외한다. 인용 캐시는 콘텐츠 충실도 점수와 산문 길이 집계에서 제외한다. [우리말샘 저작권 정책](https://kdict.korean.go.kr/info/copyright) · [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/)
-
-## 로컬 검증
+개별 사전 항목에서 밈 맥락에 맞는 뜻풀이 1~2문장을 옮긴다. 검색어, 표제어, 품사, 항목 URL, 확인 시각과 라이선스를 JSON에 함께 기록한다. 분기마다 원문을 대조한다. 인용 블록은 파일에 해당 짧은 ID가 있는 한국어 상세에서만 나오며, 콘텐츠 충실도와 색인 산문 집계에서 제외된다.
 
 ```sh
-node --test scripts/opendict-pilot-to-sql.test.mjs
 cd server
+export TEST_DB_CONTAINER=memecatch-axum-opendict-test-pg
 export DATABASE_URL="$(scripts/test-db.sh up)"
-cargo test --test pages meme_db_dictionary_quote_renders_without_adding_content_depth
+cargo test meme_db_dictionary_quote_renders_without_adding_content_depth
 scripts/test-db.sh down
 ```
-
-수집기 테스트는 합성 응답으로 파싱, 키 미설정 동작, 요청 간격, 재시도와 SQL 생성을 확인한다. 상세 페이지 테스트는 임시 DB의 합성 인용으로 켜짐, 꺼짐, 빈 캐시, 색인 조건을 확인한다. [합성 응답](../../scripts/fixtures/opendict-search.synthetic.json)

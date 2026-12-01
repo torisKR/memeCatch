@@ -1,58 +1,40 @@
 //! A verbatim dictionary quotation for the Korean detail page.
-//! The cache is read only here, outside the document's content-depth inputs.
+//! Editorial data is built into the server, outside the content-depth inputs.
+
+use std::sync::LazyLock;
 
 use maud::{Markup, html};
-use sqlx::Row;
+use serde::Deserialize;
 
-use crate::AppState;
-use crate::db::{DbIdentity, IdentityOptions};
 use crate::pages::kit::{self, Icon};
 
+const CITATIONS_JSON: &str = include_str!("../../../../data/external/urimalsaem.json");
 const LICENSE_URL: &str = "https://creativecommons.org/licenses/by-sa/2.0/kr/";
+static CITATIONS: LazyLock<Vec<Citation>> =
+    LazyLock::new(|| serde_json::from_str(CITATIONS_JSON).expect("urimalsaem.json parses"));
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct Citation {
+    short_id: String,
+    #[serde(rename = "search_term")]
+    _search_term: String,
     headword: String,
     definition: String,
     part_of_speech: Option<String>,
     dictionary_url: String,
+    #[serde(rename = "retrieved_at")]
+    _retrieved_at: String,
+    license: String,
 }
 
-pub(super) async fn section(state: &AppState, meme_id: &str) -> Markup {
-    if !state.config.opendict_citations_enabled {
-        return html! {};
-    }
-
-    let meme_id = meme_id.to_owned();
-    let result: Result<Option<Citation>, sqlx::Error> = state
-        .db
-        .with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
-            Box::pin(async move {
-                let row = sqlx::query(
-                    "select headword, definition, part_of_speech, dictionary_url
-                       from public.meme_opendict_citations where meme_id = $1::text::uuid",
-                )
-                .bind(meme_id)
-                .fetch_optional(tx)
-                .await?;
-                row.map(|row| {
-                    Ok(Citation {
-                        headword: row.try_get("headword")?,
-                        definition: row.try_get("definition")?,
-                        part_of_speech: row.try_get("part_of_speech")?,
-                        dictionary_url: row.try_get("dictionary_url")?,
-                    })
-                })
-                .transpose()
-            })
-        })
-        .await;
-    match result {
-        Ok(Some(citation)) => render(&citation),
-        Ok(None) => html! {},
-        Err(error) => {
-            tracing::warn!(%error, "dictionary citation read failed");
-            html! {}
-        }
+pub(super) fn section(short_id: &str) -> Markup {
+    match CITATIONS
+        .iter()
+        .find(|citation| citation.short_id == short_id)
+    {
+        Some(citation) => render(citation),
+        None => html! {},
     }
 }
 
@@ -74,12 +56,47 @@ fn render(citation: &Citation) -> Markup {
                 }
                 figcaption class="flex flex-wrap items-center gap-x-3 text-sm text-muted" {
                     span {
-                        "출처: 국립국어원 우리말샘 · "
-                        a rel="license" href=(LICENSE_URL) class="inline-flex min-h-11 items-center underline" { "CC BY-SA 2.0 KR" }
+                        "출처: 국립국어원 우리말샘, "
+                        a rel="license" href=(LICENSE_URL) class="inline-flex min-h-11 items-center underline" { (citation.license) }
                     }
                     (kit::chip_link(Icon::Link, &citation.dictionary_url, "사전 원문"))
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashSet;
+    use time::{OffsetDateTime, format_description::well_known::Rfc3339};
+
+    use super::*;
+
+    #[test]
+    fn the_pilot_has_at_most_thirty_unique_attributed_quotes() {
+        assert!((1..=30).contains(&CITATIONS.len()));
+        let mut short_ids = HashSet::new();
+        for citation in CITATIONS.iter() {
+            assert!(short_ids.insert(&citation.short_id));
+            assert_eq!(citation.short_id.len(), 8);
+            assert!(
+                citation
+                    .short_id
+                    .bytes()
+                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
+            );
+            assert!(!citation._search_term.trim().is_empty());
+            assert!(!citation.headword.trim().is_empty());
+            assert!(!citation.definition.trim().is_empty());
+            assert_eq!(citation.license, "CC BY-SA 2.0 KR");
+            assert!(OffsetDateTime::parse(&citation._retrieved_at, &Rfc3339).is_ok());
+            let sense = citation
+                .dictionary_url
+                .strip_prefix("https://opendict.korean.go.kr/dictionary/view?sense_no=")
+                .expect("our source is an individual 우리말샘 entry");
+            assert!(sense.parse::<u32>().is_ok_and(|code| code > 0));
+        }
+        assert!(section("missing").into_string().is_empty());
     }
 }

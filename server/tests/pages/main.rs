@@ -335,56 +335,51 @@ async fn meme_db_document_is_indexed_only_when_it_passes_the_index_gate() {
 
 #[tokio::test]
 async fn meme_db_dictionary_quote_renders_without_adding_content_depth() {
-    const PATH: &str = "/memes/pt000002-axum-page-thin";
     const TITLE: &str = "사전에서 확인한 뜻";
-    const LINK: &str = "https://opendict.korean.go.kr/dictionary/view?sense_no=910000001";
-    const FLAG: &str = "MEME_OPENDICT_CITATIONS_ENABLED";
+    const NO_QUOTE_PATH: &str = "/memes/pt000002-axum-page-thin";
+    let citations: serde_json::Value =
+        serde_json::from_str(include_str!("../../../data/external/urimalsaem.json")).unwrap();
+    let citation = &citations[0];
+    let short_id = citation["short_id"].as_str().unwrap();
+    let link = citation["dictionary_url"].as_str().unwrap();
+    let definition = citation["definition"].as_str().unwrap();
+    let quoted_path = format!("/memes/{short_id}-{SLUG_PREFIX}quoted");
     let memes = TestMemes::lock().await;
     memes.insert().await;
-    // Editorial score meets the gate but the 242 prose characters fall short.
+    // Both documents have score 5 and 249 original prose characters. Even
+    // one character of quoted text would push them over the prose threshold.
     run_sql(
         &memes.db,
         vec![
             format!(
                 "update memes set moderation_status = 'approved',
-                        description = repeat('가', 200), origin = repeat('나', 40),
+                        description = repeat('가', 207), origin = repeat('나', 40),
                         usage_examples = '[{{\"situation\":\"때\",\"text\":\"말\"}}]'::jsonb
                   where short_id = '{THIN}'"
+            ),
+            format!(
+                "insert into memes (short_id, slug, title, summary, description, origin,
+                                    usage_examples, category, moderation_status)
+                 select '{short_id}', '{SLUG_PREFIX}quoted', title, summary, description, origin,
+                        usage_examples, category, moderation_status
+                   from memes where short_id = '{THIN}'"
             ),
             format!(
                 "insert into meme_sources (meme_id, platform, source_url, title)
                  select id, '기사', url, '테스트 출처' from memes,
                         unnest(array['https://news.example.org/a', 'https://news.example.org/b']) as url
-                  where short_id = '{THIN}'"
+                  where short_id in ('{THIN}', '{short_id}')"
             ),
         ],
     )
     .await;
-    let enabled = app(&database_url(), &[(FLAG, "true")]).await;
-    let without_row = get(enabled, PATH, &[]).await;
-
-    // Synthetic quotation. Long enough to move the prose count if it leaks
-    // into the gate, with no statement borrowed from a real dictionary.
-    let definition = format!("합성 <뜻풀이>. {}", "가상의 정의가 이어집니다. ".repeat(30));
-    run_sql(
-        &memes.db,
-        vec![format!(
-            "insert into public.meme_opendict_citations
-                 (meme_id, search_term, headword, target_code, sense_no, definition,
-                  part_of_speech, dictionary_url, category, fetched_at, license)
-             select id, '합성 어휘', '합성 어휘', 910000001, 1, '{definition}',
-                    '명사', '{LINK}', '일반어', now(), 'CC BY-SA 2.0 KR'
-             from memes where short_id = '{THIN}'"
-        )],
-    )
-    .await;
-    let with_row = get(enabled, PATH, &[]).await;
-    let disabled = app(&database_url(), &[(FLAG, "false")]).await;
-    let flag_off = get(disabled, PATH, &[]).await;
-    let sitemap = get(enabled, "/sitemap.xml", &[]).await;
+    let server = app(&database_url(), &[]).await;
+    let without_quote = get(server, NO_QUOTE_PATH, &[]).await;
+    let with_quote = get(server, &quoted_path, &[]).await;
+    let sitemap = get(server, "/sitemap.xml", &[]).await;
     memes.remove().await;
 
-    for page in [&without_row, &with_row, &flag_off] {
+    for page in [&without_quote, &with_quote] {
         assert_eq!(page.status, StatusCode::OK);
         assert!(
             page.body
@@ -394,37 +389,29 @@ async fn meme_db_dictionary_quote_renders_without_adding_content_depth() {
         assert!(!page.body.contains(r#""@type":"WebPage""#));
         assert!(!page.body.contains(r#""citation":"#));
     }
-    assert!(!without_row.body.contains(TITLE));
-    assert!(!flag_off.body.contains(TITLE));
-    assert!(with_row.body.contains(TITLE));
+    assert!(!without_quote.body.contains(TITLE));
+    assert!(with_quote.body.contains(TITLE));
     assert!(
-        with_row
+        with_quote
             .body
-            .contains(&format!(r#"<blockquote cite="{LINK}""#))
+            .contains(&format!(r#"<blockquote cite="{link}""#))
     );
-    assert!(with_row.body.contains("합성 &lt;뜻풀이&gt;. "));
-    assert!(with_row.body.contains("출처: 국립국어원 우리말샘 · "));
     assert!(
-        with_row
+        with_quote
+            .body
+            .contains(&maud::html! { (definition) }.into_string())
+    );
+    assert!(with_quote.body.contains("출처: 국립국어원 우리말샘, "));
+    assert!(
+        with_quote
             .body
             .contains("https://creativecommons.org/licenses/by-sa/2.0/kr/")
     );
-    assert!(with_row.body.contains("사전 원문"));
+    assert!(with_quote.body.contains("CC BY-SA 2.0 KR"));
+    assert!(with_quote.body.contains("사전 원문"));
     assert_eq!(sitemap.status, StatusCode::OK);
-    assert!(!sitemap.body.contains(PATH));
-
-    // With only the citation section removed, the rest of the page is
-    // identical, including original prose and the index/ads metadata.
-    let section_start = with_row
-        .body
-        .find(r#"<section aria-labelledby="meme-opendict-title""#)
-        .unwrap();
-    let section_end = section_start
-        + with_row.body[section_start..].find("</section>").unwrap()
-        + "</section>".len();
-    let mut without_citation = with_row.body;
-    without_citation.replace_range(section_start..section_end, "");
-    assert_eq!(without_citation, flag_off.body);
+    assert!(!sitemap.body.contains(NO_QUOTE_PATH));
+    assert!(!sitemap.body.contains(&quoted_path));
 }
 
 #[tokio::test]

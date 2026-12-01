@@ -29,12 +29,11 @@ pub async fn right_rail(
         origin_year: meme.origin_year,
         tag_ids: &tag_ids,
     };
-    let (related, directory, contributors, passport, dictionary_citation) = tokio::join!(
+    let (related, directory, contributors, passport) = tokio::join!(
         related::related_memes(&state.db, state.config.semantic_search_enabled, &current),
         directory::load(&state.pages, &state.db),
         sources::contributors(&state.db, &meme.id),
         passport::load(&state.db, &meme.id),
-        super::dictionary_citation::section(state, &meme.id),
     );
     let indexable = directory.as_ref().map(|catalog| &catalog.indexable_ids);
     let similar = related::continue_stream(&state.db, &current, &related, indexable).await;
@@ -46,7 +45,7 @@ pub async fn right_rail(
         .unwrap_or_default();
     // The page keeps both wrappers when a section is empty.
     html! {
-        (dictionary_citation)
+        (super::dictionary_citation::section(&meme.short_id))
         div data-detail-order="related" { (related::similar(&similar)) }
         div data-detail-order="neighbours" {
             (related::neighbour_links(&current, &same_category, &same_year))

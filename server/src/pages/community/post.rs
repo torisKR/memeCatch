@@ -147,6 +147,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         title: post.title.clone(),
         description: Some(description),
         canonical: Some(path.clone()),
+        robots: Some(super::ROBOTS),
         image: Some(ShareImage::site_default(site)),
         ..Head::default()
     };

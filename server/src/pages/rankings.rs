@@ -223,6 +223,8 @@ async fn render(
 fn live_head(site: &document::Site, title: &str, description: &str) -> Head {
     Head {
         title: title.to_owned(),
+        // Closed (02-plan §5): with little traffic the board is no signal.
+        robots: Some("noindex, follow"),
         description: Some(description.to_owned()),
         canonical: Some("/rankings".to_owned()),
         image: Some(ShareImage::site_default(site)),

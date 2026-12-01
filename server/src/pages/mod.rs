@@ -143,8 +143,6 @@ pub struct Shared {
     home: Timed<home::Data>,
     /// The reviewed translations of each edition's home (`home/edition.rs`).
     home_editions: Keyed<&'static str, home::edition::Featured>,
-    /// The vote highlights of /news (`news.rs`).
-    news: Timed<news::Highlights>,
     /// The ids of the discovery index (`explore.rs`).
     discovery: Timed<Arc<Vec<String>>>,
     /// The rate limits and read slots of `/api/explore/previews`, which the
@@ -214,7 +212,6 @@ impl Pages {
             timeline: Timed::new(timeline::TIMELINE_TTL, &freshness),
             retired_cards: Timed::new(retired::RETIRED_CARDS_TTL, &freshness),
             discovery: Timed::new(explore::DISCOVERY_TTL, &freshness),
-            news: Timed::new(news::HIGHLIGHTS_TTL, &freshness),
             home: home::cache(&freshness),
             home_editions: home::edition::cache(&freshness),
             rankings: Arc::new(RankingsVisibility::new(&freshness)),

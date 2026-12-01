@@ -338,6 +338,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         title: TITLE.to_owned(),
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/global".to_owned()),
+        // A feed of cards, kept for its readers but not indexed (02-plan §5).
+        robots: Some("noindex, follow"),
         image: Some(ShareImage::site_default(site)),
         alternate_locales: true,
         ..Head::default()

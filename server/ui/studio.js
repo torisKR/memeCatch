@@ -4,7 +4,8 @@
 // artifacts (an image meme or a dictionary card drawn on a canvas in the
 // browser and saved as PNG, after the rights are confirmed). The page carries
 // components/studio/meme-artifacts.ts, lib/upload.ts and ui/reference-search.js
-// (scripts/build-ui.mjs, PAGE_FILES).
+// (scripts/build-ui.mjs, PAGE_FILES). The same bundle runs /studio/classics (ui/classics.js).
+import { classicsMaker } from "@/server/ui/classics";
 import { downloadBlob, renderImageArtifact, sanitizeStudioText } from "@/server/ui/lib/meme-artifacts";
 import { dictionaryCard } from "@/server/ui/dictionary-card";
 import { validateUploadFile } from "@/server/ui/lib/upload";
@@ -343,4 +344,9 @@ import { referenceSearch } from "@/server/ui/reference-search";
       return dictionaryCard(root, rights);
     }
   }
+}
+
+{
+  const main = document.querySelector("main[data-classics]");
+  if (main) classicsMaker(main);
 }

@@ -361,14 +361,13 @@ const IMAGE_PRESETS = {
 function sanitizeStudioText(value) {
     return value.replace(/[\u2013\u2014]/g, "-");
 }
-function drawWrappedText(context, text, centerX, startY, maxWidth, maxLines, fromBottom = false) {
-    const sanitized = sanitizeStudioText(text);
-    if (!sanitized.trim())
-        return;
-    const words = sanitized.trim().split(/\s+/);
+function wrapLines(context, text, maxWidth, maxLines) {
+    const sanitized = sanitizeStudioText(text).trim();
+    if (!sanitized)
+        return [];
     const lines = [];
     let line = "";
-    for (const word of words) {
+    for (const word of sanitized.split(/\s+/)) {
         const next = line ? `${line} ${word}` : word;
         if (context.measureText(next).width <= maxWidth || !line)
             line = next;
@@ -382,6 +381,12 @@ function drawWrappedText(context, text, centerX, startY, maxWidth, maxLines, fro
     const visible = lines.slice(0, maxLines);
     if (lines.length > maxLines)
         visible[maxLines - 1] = `${visible[maxLines - 1]}…`;
+    return visible;
+}
+function drawWrappedText(context, text, centerX, startY, maxWidth, maxLines, fromBottom = false) {
+    const visible = wrapLines(context, text, maxWidth, maxLines);
+    if (!visible.length)
+        return;
     const lineHeight = Number.parseInt(context.font, 10) * 1.16;
     visible.forEach((value, index) => {
         const y = fromBottom
@@ -440,6 +445,113 @@ function renderImageArtifact(canvas, image, preset, options) {
     context.strokeText(footer, width * 0.035, height * 0.975);
     context.fillText(footer, width * 0.035, height * 0.975);
 }
+const CLASSIC_WIDTH = 1080;
+const CLASSIC_FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif';
+const CREDIT_LINE = 36;
+const CREDIT_PAD = 26;
+const CREDIT_MIN_FONT = 16;
+function classicSize(imageWidth, imageHeight, lines) {
+    const painting = Math.round((CLASSIC_WIDTH * imageHeight) / imageWidth);
+    return { width: CLASSIC_WIDTH, painting, height: painting + lines * CREDIT_LINE + CREDIT_PAD * 2 };
+}
+function classicPoint(x, y, shownWidth, shownHeight, canvasHeight, painting) {
+    const canvasY = (y / shownHeight) * canvasHeight;
+    if (canvasY > painting)
+        return null;
+    const clamp = (value) => Math.min(1, Math.max(0, value));
+    return [clamp(x / shownWidth), clamp(canvasY / painting)];
+}
+function drawBubble(context, text, anchor, width, painting) {
+    const size = Math.round(width * 0.042);
+    context.font = `800 ${size}px ${CLASSIC_FONT}`;
+    const lines = wrapLines(context, text, width * 0.42, 3);
+    if (!lines.length)
+        return;
+    const padX = size * 0.6;
+    const padY = size * 0.45;
+    const lineHeight = size * 1.2;
+    const boxWidth = Math.max(...lines.map((line) => context.measureText(line).width)) + padX * 2;
+    const boxHeight = lines.length * lineHeight + padY * 2;
+    const tail = size * 0.9;
+    const margin = width * 0.03;
+    const ax = anchor[0] * width;
+    const ay = anchor[1] * painting;
+    const above = ay - tail - boxHeight >= margin;
+    const x = Math.min(Math.max(ax - boxWidth / 2, margin), width - margin - boxWidth);
+    const y = Math.min(above ? ay - tail - boxHeight : ay + tail, painting - margin - boxHeight);
+    const baseY = above ? y + boxHeight : y;
+    const tailX = Math.min(Math.max(ax, x + size), x + boxWidth - size);
+    context.fillStyle = "#fffdf8";
+    context.strokeStyle = "#1a1a1f";
+    context.lineWidth = Math.max(3, Math.round(size * 0.08));
+    context.lineJoin = "round";
+    context.beginPath();
+    context.roundRect(x, y, boxWidth, boxHeight, size * 0.55);
+    context.fill();
+    context.stroke();
+    context.beginPath();
+    context.moveTo(tailX - size * 0.35, baseY);
+    context.lineTo(ax, ay);
+    context.lineTo(tailX + size * 0.35, baseY);
+    context.fill();
+    context.stroke();
+    context.fillRect(tailX - size * 0.35 + context.lineWidth, baseY - context.lineWidth / 2 - 1, size * 0.7 - context.lineWidth * 2, context.lineWidth + 2);
+    context.fillStyle = "#1a1a1f";
+    context.textAlign = "center";
+    context.textBaseline = "top";
+    lines.forEach((line, index) => context.fillText(line, x + boxWidth / 2, y + padY + index * lineHeight));
+}
+function drawCredit(context, credit, width, top, height) {
+    context.fillStyle = "#f4efe6";
+    context.fillRect(0, top, width, height - top);
+    context.fillStyle = "#2a2620";
+    context.textAlign = "left";
+    context.textBaseline = "top";
+    const maxWidth = width - CREDIT_PAD * 2;
+    credit.forEach((line, index) => {
+        let size = index === 0 ? 24 : 21;
+        const weight = index === 0 ? 800 : 600;
+        do {
+            context.font = `${weight} ${size}px ${CLASSIC_FONT}`;
+            size -= 1;
+        } while (context.measureText(line).width > maxWidth && size >= CREDIT_MIN_FONT);
+        context.fillText(line, CREDIT_PAD, top + CREDIT_PAD + index * CREDIT_LINE);
+    });
+}
+function renderClassicArtifact(canvas, image, options) {
+    const credit = options.credit.map((line) => sanitizeStudioText(line).trim()).filter(Boolean);
+    if (!credit.length)
+        throw new Error("credit_required");
+    const context = canvas.getContext("2d");
+    if (!context)
+        throw new Error("canvas_unavailable");
+    const { width, height, painting } = classicSize(image.naturalWidth, image.naturalHeight, credit.length);
+    canvas.width = width;
+    canvas.height = height;
+    context.drawImage(image, 0, 0, width, painting);
+    const hasTop = Boolean(options.topText.trim());
+    const hasBottom = Boolean(options.bottomText.trim());
+    if (hasTop || hasBottom) {
+        const gradient = context.createLinearGradient(0, 0, 0, painting);
+        gradient.addColorStop(0, hasTop ? "rgba(0,0,0,.55)" : "rgba(0,0,0,0)");
+        gradient.addColorStop(0.24, "rgba(0,0,0,0)");
+        gradient.addColorStop(0.76, "rgba(0,0,0,0)");
+        gradient.addColorStop(1, hasBottom ? "rgba(0,0,0,.6)" : "rgba(0,0,0,0)");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, width, painting);
+        context.textAlign = "center";
+        context.textBaseline = "top";
+        context.fillStyle = "#fff";
+        context.strokeStyle = "#050505";
+        context.lineJoin = "round";
+        fitCaptionFont(context, `${options.topText} ${options.bottomText}`, width, painting);
+        drawWrappedText(context, options.topText, width / 2, painting * 0.045, width * 0.9, 3);
+        context.textBaseline = "bottom";
+        drawWrappedText(context, options.bottomText, width / 2, painting * 0.955, width * 0.9, 3, true);
+    }
+    drawBubble(context, options.bubbleText, options.bubble, width, painting);
+    drawCredit(context, credit, width, painting, height);
+}
 function renderDictionaryCard(canvas, preset, input) {
     const { width, height } = IMAGE_PRESETS[preset];
     const context = canvas.getContext("2d");
@@ -489,7 +601,7 @@ function downloadBlob(blob, filename) {
     anchor.click();
     URL.revokeObjectURL(url);
 }
-return { IMAGE_PRESETS, sanitizeStudioText, renderImageArtifact, renderDictionaryCard, downloadBlob };
+return { IMAGE_PRESETS, sanitizeStudioText, renderImageArtifact, CLASSIC_WIDTH, classicSize, classicPoint, renderClassicArtifact, renderDictionaryCard, downloadBlob };
 })();
 lib.dictionaryCard = (() => {
 const { downloadBlob, renderDictionaryCard } = lib.memeArtifacts;

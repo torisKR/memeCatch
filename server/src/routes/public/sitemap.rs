@@ -1,13 +1,12 @@
 //! Public sitemap, kept for an hour or until a catalogue edit.
 //! Lists publishable canonical memes and their current, complete translations.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
 use axum::http::header::{CACHE_CONTROL, CONTENT_TYPE};
 use axum::response::{IntoResponse, Response};
-use serde::Deserialize;
 use sqlx::{AssertSqlSafe, Row};
 
 use super::csp_report::now_ms;
@@ -20,7 +19,7 @@ use crate::next_rules;
 use crate::pages::cache::Freshness;
 use crate::pages::cache::Timed;
 use crate::pages::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
-use crate::pages::{collections, documents, weekly};
+use crate::pages::{collections, documents, weekly, works};
 use crate::routes::ops::radar_text::iso_string;
 
 const CACHE_TTL: Duration = Duration::from_secs(60 * 60);
@@ -208,28 +207,9 @@ fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
     (entries, explore)
 }
 
+/// The revision date a document displays (`documents::revised_on`).
 fn static_document_lastmod(path: &str, now: i64) -> Option<i64> {
-    #[derive(Deserialize)]
-    struct GuideDate {
-        slug: String,
-        updated: String,
-    }
-
-    static GUIDE_DATES: std::sync::LazyLock<Vec<GuideDate>> = std::sync::LazyLock::new(|| {
-        serde_json::from_str(include_str!("../../../i18n/guides.json"))
-            .expect("valid guide metadata")
-    });
-
-    let revised_on = match path {
-        "/editorial" => "2026-07-26",
-        "/privacy" => "2026-11-25",
-        "/terms" => "2026-08-18",
-        path => {
-            let slug = path.strip_prefix("/guides/")?;
-            &GUIDE_DATES.iter().find(|guide| guide.slug == slug)?.updated
-        }
-    };
-    valid_text_date(revised_on, now)
+    documents::revised_on(path).and_then(|date| valid_text_date(date, now))
 }
 
 /// Dates and eligible translation counts for localized landing pages.
@@ -237,6 +217,8 @@ fn static_document_lastmod(path: &str, now: i64) -> Option<i64> {
 struct Localized {
     explore_counts: HashMap<&'static str, usize>,
     modified: HashMap<&'static str, i64>,
+    /// Listed memes mapped to a work in `works.json`, for the work hubs.
+    work_memes: HashSet<String>,
 }
 
 async fn build(state: &AppState) -> (Arc<str>, bool) {
@@ -253,12 +235,27 @@ async fn build(state: &AppState) -> (Arc<str>, bool) {
         for (index, locale) in SEO_CONTENT_LOCALES.iter().enumerate() {
             entries[1 + index].last_modified = localized.modified.get(locale).copied();
         }
+        add_work_hubs(&site, &mut entries, &localized.work_memes);
         add_localized_explore(&site, &mut entries, explore_index, &localized);
     } else {
         entries.truncate(static_count);
     }
     entries.truncate(MAX_SITEMAP_URLS);
     (Arc::from(serialize(&entries)), available)
+}
+
+/// The work hubs the route serves: `works::is_public_hub` over the memes this
+/// sitemap lists.
+fn add_work_hubs(site: &Site<'_>, entries: &mut Vec<Entry>, listed: &HashSet<String>) {
+    for slug in
+        works::hub_slugs().filter(|slug| works::is_public_hub(slug, |id| listed.contains(id)))
+    {
+        entries.push(Entry::new(
+            site.absolute(&format!("/works/{slug}")),
+            "weekly",
+            "0.6",
+        ));
+    }
 }
 
 /// The localized explore pages that list enough memes, and their languages
@@ -369,6 +366,9 @@ impl Memes<'_> {
         let short_id: String = row.try_get("short_id")?;
         if is_listing_alias(&short_id) || !row_is_publishable(row)? {
             return Ok(());
+        }
+        if works::work_for(&short_id).is_some() {
+            localized.work_memes.insert(short_id.clone());
         }
         let slug: String = row.try_get("slug")?;
         let updated_ms: Option<i64> = row.try_get("updated_ms")?;

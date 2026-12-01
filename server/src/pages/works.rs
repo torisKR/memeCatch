@@ -1,6 +1,6 @@
 //! Editorial work facts and verified short-id associations shipped with the app.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::LazyLock;
 
 use axum::extract::{Path, Request, State};
@@ -8,18 +8,18 @@ use axum::http::StatusCode;
 use axum::response::Response;
 use maud::{Markup, html};
 use serde::Deserialize;
-use sqlx::Row;
 
+use super::ads::{self, Placement};
+use super::directory::{self, Item};
 use super::document::{self, Head, Site};
 use super::kit::{self, Icon};
-use super::{error, html as html_response, json_ld, meme_detail, not_found, path_and_query};
+use super::{editor, error, html as html_response, json_ld, not_found, path_and_query};
 use crate::AppState;
-use crate::db::{Db, DbIdentity, IdentityOptions};
-use crate::routes::public::explore_previews;
 use crate::routes::public::labels::meme_path;
-use crate::routes::public::meme_delivery::{PreviewContent, normalize_source_url};
 
 const MIN_HUB_MEMES: usize = 3;
+/// `WorkAfterList` shows only under a list this long (renewal plan, L4 table).
+const MIN_AD_MEMES: usize = 6;
 const NOINDEX_FOLLOW: &str = "noindex, follow";
 const FILE: &str = include_str!("../../../data/works/works.json");
 
@@ -170,94 +170,26 @@ pub fn work_block(work: &Work, hub_href: Option<&str>) -> Markup {
     }
 }
 
-struct LinkedMeme {
-    id: String,
-    short_id: String,
-    slug: String,
-    title: String,
-    summary: String,
+/// Whether a file candidate is a public hub: at least `MIN_HUB_MEMES` of its
+/// memes pass the publication gate (`content_depth::is_publishable`, aliases
+/// excluded). The route asks it of the directory and the sitemap of its own
+/// read of the same gate, so both list the same hubs.
+pub fn is_public_hub(slug: &str, is_public: impl Fn(&str) -> bool) -> bool {
+    hub_slugs().any(|candidate| candidate == slug)
+        && short_ids(slug).filter(|id| is_public(id)).count() >= MIN_HUB_MEMES
 }
 
-/// The live filter is shared by the hub, and is available to sitemap and detail
-/// callers. Switch this read to the L2 publication gate when integrating it.
-async fn public_memes(db: &Db, slug: &str) -> Result<Vec<LinkedMeme>, sqlx::Error> {
-    let ids: Vec<_> = short_ids(slug)
-        .filter(|id| !meme_detail::is_canonical_alias(id))
-        .collect();
-    if ids.len() < MIN_HUB_MEMES {
-        return Ok(Vec::new());
-    }
-    let rows = db
-        .with_identity(&DbIdentity::anon(), IdentityOptions::default(), move |conn| {
-            Box::pin(async move {
-                sqlx::query(
-                    "select m.id::text as id, m.short_id, m.slug, m.title, m.summary,
-                        (select coalesce(json_agg(row_to_json(c)), '[]'::json)::text
-                           from public.meme_contents c
-                          where c.meme_id = m.id and c.type in ('video', 'embed')
-                            and c.moderation_status = 'approved' and c.availability = 'live') as videos
-                     from public.memes m
-                     where m.short_id = any($1) and m.moderation_status in ('approved', 'limited')
-                       and m.published_at is not null and m.origin_kind = 'catalog'
-                     order by m.published_at desc, m.id desc",
-                )
-                .bind(ids)
-                .fetch_all(conn)
-                .await
-            })
+/// The work's memes in the public directory, in its order.
+fn public_memes<'a>(catalog: &'a [Item], slug: &str) -> Vec<&'a Item> {
+    catalog
+        .iter()
+        .filter(|item| {
+            CATALOG
+                .memes
+                .get(&item.short_id)
+                .is_some_and(|work| work == slug)
         })
-        .await?;
-    let mut memes = Vec::with_capacity(rows.len());
-    let mut candidates = Vec::new();
-    for row in rows {
-        let id: String = row.try_get("id")?;
-        let videos: &str = row.try_get("videos")?;
-        let videos: Vec<PreviewContent> =
-            serde_json::from_str(videos).map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
-        for video in videos {
-            let is_supported = video
-                .url
-                .as_deref()
-                .and_then(normalize_source_url)
-                .is_some_and(|source| {
-                    video.content_id.as_deref() == Some(source.external_id.as_str())
-                        && (source.platform != "instagram"
-                            || !source.canonical_url.contains("/p/")
-                            || video.manual_video_verified == Some(true))
-                });
-            if is_supported {
-                candidates.push((id.clone(), vec![video]));
-            }
-        }
-        memes.push(LinkedMeme {
-            id,
-            short_id: row.try_get("short_id")?,
-            slug: row.try_get("slug")?,
-            title: row.try_get("title")?,
-            summary: row.try_get("summary")?,
-        });
-    }
-
-    // Each eligible video is checked independently so multiple clips on one
-    // meme never prevent a valid clip from counting or inflate the meme count.
-    let candidate_ids: Vec<_> = candidates.iter().map(|(id, _)| id.clone()).collect();
-    let previews = explore_previews::ledger_previews(db, candidates).await?;
-    let with_video: HashSet<_> = candidate_ids
-        .into_iter()
-        .zip(previews)
-        .filter(|(_, preview)| !preview.is_empty())
-        .map(|(id, _)| id)
-        .collect();
-    memes.retain(|meme| with_video.contains(&meme.id));
-    Ok(memes)
-}
-
-/// The same threshold as the route. Useful to callers that emit hub links.
-pub async fn hub_is_available(db: &Db, slug: &str) -> Result<bool, sqlx::Error> {
-    if !hub_slugs().any(|candidate| candidate == slug) {
-        return Ok(false);
-    }
-    Ok(public_memes(db, slug).await?.len() >= MIN_HUB_MEMES)
+        .collect()
 }
 
 pub async fn page(
@@ -274,19 +206,17 @@ pub async fn page(
         return missing();
     };
 
-    match public_memes(&state.db, &slug).await {
-        Ok(memes) if memes.len() >= MIN_HUB_MEMES => {
-            html_response(StatusCode::OK, hub(site, target, work, &memes))
-        }
-        Ok(_) => missing(),
-        Err(error) => {
-            tracing::warn!(%error, "work page read failed");
-            error::response(site, target)
-        }
+    let Some(catalog) = directory::load(&state.pages, &state.db).await else {
+        return error::response(site, target);
+    };
+    let memes = public_memes(&catalog, &slug);
+    if !is_public_hub(&slug, |id| memes.iter().any(|meme| meme.short_id == id)) {
+        return missing();
     }
+    html_response(StatusCode::OK, hub(site, target, work, &memes))
 }
 
-fn hub(site: &Site, target: &str, work: &Work, memes: &[LinkedMeme]) -> Markup {
+fn hub(site: &Site, target: &str, work: &Work, memes: &[&Item]) -> Markup {
     let path = format!("/works/{}", work.slug);
     let title = format!("{}에서 나온 밈", work.title);
     let heading = format!("이 작품의 밈 {}개", memes.len());
@@ -298,6 +228,8 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[LinkedMeme]) -> Markup {
             memes.len()
         )),
         canonical: Some(path.clone()),
+        article: true,
+        ads: Some(ads::Page::Work),
         ..Head::default()
     };
     let main = html! {
@@ -305,11 +237,14 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[LinkedMeme]) -> Markup {
             @if work.kind == WorkKind::Film {
                 (json_ld::movie(site, &path, work))
             }
+            (json_ld::article(site, &path, &title, None, None))
             header class="space-y-3 rounded-2xl border border-border bg-surface p-4 sm:p-6" {
                 h1 class="page-title" { (title) }
                 @for title in work.original_title.iter().chain(&work.english_title) {
                     p class="text-base text-muted" { (title) }
                 }
+                // works.json records no writing or review date of the hub.
+                (editor::byline(None, None))
                 (facts(work))
                 (attribution(work))
             }
@@ -339,6 +274,7 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[LinkedMeme]) -> Markup {
                     }
                 }
             }
+            (ads::slot(site, Placement::WorkAfterList, memes.len() >= MIN_AD_MEMES))
         }
     };
     document::page(site, &head, target, main)
@@ -346,6 +282,8 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[LinkedMeme]) -> Markup {
 
 #[cfg(test)]
 mod tests {
+    use std::collections::HashSet;
+
     use super::*;
 
     #[test]
@@ -413,6 +351,21 @@ mod tests {
     }
 
     #[test]
+    fn a_hub_needs_three_public_memes_of_a_candidate() {
+        let friend: Vec<_> = short_ids("friend-2001").collect();
+        assert!(friend.len() >= MIN_HUB_MEMES);
+        let public = |count: usize| {
+            let ids: HashSet<_> = friend.iter().take(count).copied().collect();
+            move |id: &str| ids.contains(id)
+        };
+        assert!(is_public_hub("friend-2001", public(MIN_HUB_MEMES)));
+        assert!(!is_public_hub("friend-2001", public(MIN_HUB_MEMES - 1)));
+        // A work outside the file candidates never becomes a hub.
+        let sassy: HashSet<_> = short_ids("my-sassy-girl-2001").collect();
+        assert!(!is_public_hub("my-sassy-girl-2001", |id| sassy.contains(id)));
+    }
+
+    #[test]
     fn work_block_has_visible_facts_and_optional_hub_link() {
         let work = work_for("xyfnse8f").expect("mapped meme");
         assert_eq!(work.slug, "friend-2001");
@@ -430,18 +383,48 @@ mod tests {
         assert!(linked.contains(r#"href="/works/friend-2001""#));
     }
 
-    #[test]
-    fn movie_json_ld_only_exposes_facts() {
-        let site = Site {
+    fn site(ads: bool) -> Site {
+        Site {
             url: "https://catchmeme.com".to_owned(),
             ga_id: None,
-            adsense_client: None,
-            adsense_auto_ads: false,
+            adsense_client: ads.then(|| ads::CLIENT_ID.to_owned()),
+            ads_loader: ads,
+            ads_slots: ads,
+            adsense_slot_inarticle: ads.then(|| "111".to_owned()),
+            adsense_slot_display: ads.then(|| "222".to_owned()),
             css_href: String::new(),
             js_href: String::new(),
             page_js: Vec::new(),
             page_css: Vec::new(),
-        };
+        }
+    }
+
+    #[test]
+    fn the_hub_slot_needs_six_memes() {
+        let work = lookup("friend-2001").unwrap();
+        let items: Vec<Item> = (0..MIN_AD_MEMES)
+            .map(|n| Item {
+                id: format!("id-{n}"),
+                short_id: format!("short{n:03}"),
+                slug: format!("meme-{n}"),
+                title: format!("밈 {n}"),
+                summary: String::new(),
+                category: "phrase".to_owned(),
+                origin_year: None,
+            })
+            .collect();
+        let memes: Vec<&Item> = items.iter().collect();
+        let site = site(true);
+        let page =
+            |count: usize| hub(&site, "/works/friend-2001", work, &memes[..count]).into_string();
+        assert!(page(MIN_AD_MEMES).contains(r#"data-ad-placement="work-after-list""#));
+        assert!(!page(MIN_AD_MEMES - 1).contains("work-after-list"));
+        assert!(page(MIN_HUB_MEMES).contains(r#"data-ads="ca-pub-"#));
+    }
+
+    #[test]
+    fn movie_json_ld_only_exposes_facts() {
+        let site = site(false);
         let work = work_for("xyfnse8f").unwrap();
         let rendered = json_ld::movie(&site, "/works/friend-2001", work).into_string();
         let (_, contents) = rendered.split_once('>').expect("script open");

@@ -1,1 +1,2542 @@
-{"version":1,"checked_at":null,"excluded":{},"titles":{}}
+{
+  "version": 1,
+  "checked_at": "2026-12-01",
+  "excluded": {
+    "youtube:-594Y9j5O3Y": "unofficial_channel",
+    "youtube:-9Mx9i0IwPU": "no_hd",
+    "youtube:-Nc0eOXd1GU": "unofficial_channel",
+    "youtube:-SsulLMI2ho": "reupload",
+    "youtube:-VMqje_OaPA": "unofficial_channel",
+    "youtube:-fZrGH2xe1w": "no_hd",
+    "youtube:-gU0XIXPvTg": "unofficial_channel",
+    "youtube:-qcdFJSo_6k": "no_hd",
+    "youtube:-vJS1KodL7w": "wrong_scene",
+    "youtube:-x8ojyVHXxk": "reupload",
+    "youtube:-xP-cH-c63M": "reupload",
+    "youtube:0-rZWcunz_Q": "no_hd",
+    "youtube:00-BhPrM33U": "reupload",
+    "youtube:0Pe3c-0bAaA": "unofficial_channel",
+    "youtube:0Pu--Gf98xY": "wrong_scene_unconfirmed",
+    "youtube:0UGVaT2Hjig": "unofficial_channel",
+    "youtube:0hS8G7_7bj4": "wrong_scene",
+    "youtube:0ib5lGEe4iA": "reupload",
+    "youtube:0kd1my4SKEw": "wrong_scene_unconfirmed",
+    "youtube:0msDeJJsC38": "unofficial_channel",
+    "youtube:1-Kgd96hmc4": "no_hd",
+    "youtube:1KyQajB-yV4": "wrong_scene",
+    "youtube:1T_k-EBP_Wo": "unofficial_channel",
+    "youtube:1Z2z_c3lkA0": "reupload",
+    "youtube:1_pIm00vt1U": "wrong_scene_unconfirmed",
+    "youtube:1juMpC7v4AM": "unofficial_channel",
+    "youtube:1rsZoiNkBH8": "wrong_scene",
+    "youtube:1uCtRgY-pl4": "unverified_rights",
+    "youtube:1z2P1qCLcCA": "unofficial_channel",
+    "youtube:2E4zapvJnNI": "reupload",
+    "youtube:2q-q47Yasec": "unofficial_channel",
+    "youtube:3F7hV4uARCg": "no_hd",
+    "youtube:3bOdJru5V6s": "unofficial_channel",
+    "youtube:3jyC4NKgVRY": "reupload",
+    "youtube:3oTBLmzDH0k": "unofficial_channel",
+    "youtube:3svR5j1i-Vo": "unofficial_channel",
+    "youtube:47jux4nX410": "reupload",
+    "youtube:4IzGvHk8fcY": "reupload",
+    "youtube:4ZbCi00pBGw": "wrong_scene",
+    "youtube:4cfRPP3853Y": "unofficial_channel",
+    "youtube:4rFKwYLN5UA": "reupload",
+    "youtube:4rP-Qh-fnb0": "reupload",
+    "youtube:4u4VTu_IQPk": "unofficial_channel",
+    "youtube:4xIrSRXscCY": "reupload",
+    "youtube:54Bn6Y2KHP0": "unofficial_channel",
+    "youtube:58-BhAKjTZM": "reupload",
+    "youtube:5FCUdOmsVR0": "reupload",
+    "youtube:5T94DbQqd4Q": "reupload",
+    "youtube:5efIvrtA57g": "wrong_scene",
+    "youtube:5vWExaOtS6g": "unofficial_channel",
+    "youtube:5wsn3gSMRyg": "reupload",
+    "youtube:6519j8Nh-LM": "reupload",
+    "youtube:6DrIZUMY1zQ": "no_hd",
+    "youtube:6NbCFIvqKeE": "unofficial_channel",
+    "youtube:6Qn7Afb7cqU": "reupload",
+    "youtube:6Tz0IsSmfRw": "reupload",
+    "youtube:6YG-LSTYGWw": "unverified_rights",
+    "youtube:6arSLs0y-Q8": "unofficial_channel",
+    "youtube:6sbeGi4TPn0": "wrong_scene",
+    "youtube:6vmJAf5DsY4": "wrong_scene",
+    "youtube:6vzXSUL-DU4": "no_hd",
+    "youtube:71XbAI7SMEU": "unofficial_channel",
+    "youtube:7ADnT5qsD24": "reupload",
+    "youtube:7HPAmct1Lvw": "wrong_scene",
+    "youtube:7KKImuBKkTo": "reupload",
+    "youtube:7s4anAGQDA8": "wrong_scene",
+    "youtube:83uKUN2P_P0": "unofficial_channel",
+    "youtube:87DjNh7Kq8s": "unofficial_channel",
+    "youtube:8OLm7rQo2l8": "unverified_rights",
+    "youtube:8XbShIRmk1s": "reupload",
+    "youtube:8jtKmWXdhm8": "no_hd",
+    "youtube:8rqx9nA-9-c": "unofficial_channel",
+    "youtube:9cS7O_uMtec": "unofficial_channel",
+    "youtube:A4Wqo-jy9HQ": "reupload",
+    "youtube:AAZVB8rQGBE": "wrong_scene",
+    "youtube:AFeTuDHp1bg": "unofficial_channel",
+    "youtube:AHv-cgXtqRA": "unofficial_channel",
+    "youtube:AJRycHo7Ltg": "no_hd",
+    "youtube:AQwqiG-lhhs": "reupload",
+    "youtube:AShKQb6-kPs": "no_hd",
+    "youtube:A_7MUbzXIas": "reupload",
+    "youtube:AhE7PT7fr60": "unofficial_channel",
+    "youtube:AhreKIF8odU": "unofficial_channel",
+    "youtube:AiBpZt0ITo8": "unofficial_channel",
+    "youtube:ArvOtRsecVQ": "wrong_scene",
+    "youtube:AtBMtbWnQTY": "reupload",
+    "youtube:AtbHrf7cZfg": "unofficial_channel",
+    "youtube:B5Yl1ZLwoVc": "unverified_rights",
+    "youtube:B5_4QttVEm8": "unofficial_channel",
+    "youtube:BHqoAWLJqDA": "unofficial_channel",
+    "youtube:BKo1bznv-RY": "unofficial_channel",
+    "youtube:BZqeSgbI7IM": "wrong_scene",
+    "youtube:B_Kt0uDmTFA": "unofficial_channel",
+    "youtube:Be8c6RKsOVA": "unofficial_channel",
+    "youtube:Bv37D4qPgck": "unofficial_channel",
+    "youtube:C4xJuvTJB5I": "unofficial_channel",
+    "youtube:CAxYaPGMICA": "reupload",
+    "youtube:CB05d2cxu2s": "reupload",
+    "youtube:CE1lYMDoGQM": "unofficial_channel",
+    "youtube:CNNmuzFLgew": "unofficial_channel",
+    "youtube:CmsLb87hOqQ": "wrong_scene",
+    "youtube:D2semxvn14w": "unverified_rights",
+    "youtube:D56yTIyB7Wk": "wrong_scene",
+    "youtube:DCzL5I4Wn94": "reupload",
+    "youtube:Da8nJWEBxVA": "unofficial_channel",
+    "youtube:E05X4RDeNKU": "no_hd",
+    "youtube:E5kGmkTNPQc": "wrong_scene",
+    "youtube:EJtNHW5tJng": "unofficial_channel",
+    "youtube:EiL3RZH0qGM": "wrong_scene_unconfirmed",
+    "youtube:ElRnCvOZcdk": "unofficial_channel",
+    "youtube:Eutk8-kKlcI": "unofficial_channel",
+    "youtube:FEArtXlbvY0": "unofficial_channel",
+    "youtube:FIn2R34CwMM": "unofficial_channel",
+    "youtube:FL_lHh61vZg": "wrong_scene",
+    "youtube:FMS5x2-ogzg": "wrong_scene",
+    "youtube:FVcgrlYho5I": "unofficial_channel",
+    "youtube:FVlyfEE3ddw": "unofficial_channel",
+    "youtube:G5eUlqiFat8": "unofficial_channel",
+    "youtube:GFFYfM5GpLI": "wrong_scene",
+    "youtube:GUyPC_mictg": "wrong_scene_unconfirmed",
+    "youtube:GYUUlag_7fk": "unverified_rights",
+    "youtube:GZia3RedPi0": "unofficial_channel",
+    "youtube:Gi3NVxWeOoE": "unofficial_channel",
+    "youtube:Gm7k9xiJzBQ": "unofficial_channel",
+    "youtube:Goxgot4xDDc": "reupload",
+    "youtube:HFzgUJS_fsg": "reupload",
+    "youtube:HJAeuuPKFUE": "reupload",
+    "youtube:HukTpRK6D5s": "unofficial_channel",
+    "youtube:HzkAIHL9I3g": "reupload",
+    "youtube:I02Z9NJZFfA": "reupload",
+    "youtube:I4ixNwWYDFo": "wrong_scene_unconfirmed",
+    "youtube:I9ODPb9STLw": "no_hd",
+    "youtube:IGDroGbz8FI": "unverified_rights",
+    "youtube:IR3tzRrtuNM": "wrong_scene",
+    "youtube:IReabtm5ue8": "reupload",
+    "youtube:IofWGTeRxGg": "reupload",
+    "youtube:IzgUlFZe5yc": "unofficial_channel",
+    "youtube:J7vDH49Qx-U": "wrong_scene",
+    "youtube:JBVLdIpHVC8": "unofficial_channel",
+    "youtube:JfsNf8j4BUY": "unofficial_channel",
+    "youtube:Jl93szx9iUE": "unofficial_channel",
+    "youtube:JmwowafMaKQ": "wrong_scene",
+    "youtube:JqjB1Ubxpew": "no_hd",
+    "youtube:K3MJsiigRzQ": "no_hd",
+    "youtube:KUzdlrxyxt4": "unverified_rights",
+    "youtube:KjM91lt4EKU": "unofficial_channel",
+    "youtube:KyUZLWvnLJU": "unofficial_channel",
+    "youtube:KzIF4op4pI4": "wrong_scene",
+    "youtube:L3GfH_w3M0A": "reupload",
+    "youtube:LI2L0P0iCDU": "reupload",
+    "youtube:LLCzHIKj67U": "unofficial_channel",
+    "youtube:LTYlMNZ7JvA": "unofficial_channel",
+    "youtube:LcCG7ZU6Pwg": "unofficial_channel",
+    "youtube:LpiKrQUIu9g": "wrong_scene",
+    "youtube:M2hlTs4ngsY": "wrong_scene",
+    "youtube:MHCBoNhQmCk": "no_hd",
+    "youtube:MKeOC3BMG0c": "unofficial_channel",
+    "youtube:ML52s7bv2AM": "unofficial_channel",
+    "youtube:MfXOPjMuaUM": "reupload",
+    "youtube:MuTa6-U5QzM": "unofficial_channel",
+    "youtube:Mw8IU-hIlSE": "wrong_scene",
+    "youtube:NAidDlh3KC4": "wrong_scene_unconfirmed",
+    "youtube:NDlh2RKNgk0": "unofficial_channel",
+    "youtube:NKh6nfLwfNY": "wrong_scene",
+    "youtube:NLAdKX2r1jI": "wrong_scene",
+    "youtube:NN26cXtKZy4": "wrong_scene",
+    "youtube:NSE8ymJM2Rs": "unofficial_channel",
+    "youtube:NW3dPxhzty0": "reupload",
+    "youtube:Nodi4QtFe4M": "unofficial_channel",
+    "youtube:NqgrP30e_Q8": "unofficial_channel",
+    "youtube:O2ovEfEQiZE": "reupload",
+    "youtube:OFG3Siy4A_8": "reupload",
+    "youtube:OFmsy2sHRD8": "reupload",
+    "youtube:OPm38qZXsss": "unverified_rights",
+    "youtube:OUf85QwSByA": "reupload",
+    "youtube:OZxpWGWzwj0": "unofficial_channel",
+    "youtube:Oa-JYUZRCxc": "reupload",
+    "youtube:Ob6GCjJae-8": "reupload",
+    "youtube:OhynRhIHemM": "reupload",
+    "youtube:Osx-DvbTOUQ": "unofficial_channel",
+    "youtube:Osy_3i6CKPU": "no_hd",
+    "youtube:OtaZKjR8PM8": "reupload",
+    "youtube:OubWvmIJzTU": "unofficial_channel",
+    "youtube:P5edo9wvE0E": "unofficial_channel",
+    "youtube:P9Tfq-qqyXo": "unofficial_channel",
+    "youtube:P9c42g5zJBg": "reupload",
+    "youtube:PIfksoVYXRc": "reupload",
+    "youtube:PXAKgsseZhY": "wrong_scene",
+    "youtube:Pc_RyDgCiPE": "wrong_scene",
+    "youtube:PeQr58EP_2I": "wrong_scene",
+    "youtube:Pfka2uCLg5Y": "wrong_scene",
+    "youtube:Pu3ik5mjF_c": "reupload",
+    "youtube:PxuFdBL_Bu0": "wrong_scene",
+    "youtube:QDs6KYhcM8g": "reupload",
+    "youtube:QEhMZ371rsc": "wrong_scene",
+    "youtube:QSdD9NLWusg": "unofficial_channel",
+    "youtube:QjP3naIsvFk": "not_embeddable",
+    "youtube:QkL6ldYlkuY": "wrong_scene",
+    "youtube:QlwyKzKQ6Rs": "reupload",
+    "youtube:QmJo-3N4tqM": "wrong_scene",
+    "youtube:R3-8BjmXkl8": "reupload",
+    "youtube:RKwx7JoFdAI": "wrong_scene",
+    "youtube:RTQKXPc1eRs": "unofficial_channel",
+    "youtube:RcDY67be_Kw": "reupload",
+    "youtube:RdGZAVN0pr4": "unofficial_channel",
+    "youtube:RpkN_dlm7NU": "unofficial_channel",
+    "youtube:RwbG2iev0Xo": "reupload",
+    "youtube:S2cqyWF9I54": "unofficial_channel",
+    "youtube:SE2bbvo1esQ": "unofficial_channel",
+    "youtube:SIJsQrCnHxg": "unofficial_channel",
+    "youtube:SIiu31-Frr0": "unofficial_channel",
+    "youtube:ScImBKpLRNU": "unofficial_channel",
+    "youtube:SgrlP7yZVxk": "unofficial_channel",
+    "youtube:SnEATkCR-Ag": "no_hd",
+    "youtube:SpvzL6kHVYE": "reupload",
+    "youtube:SsQRiewGPNE": "reupload",
+    "youtube:SzsL_0RRTck": "wrong_scene",
+    "youtube:T9savn_zTgk": "reupload",
+    "youtube:TAqs9XoV5zM": "unverified_rights",
+    "youtube:TEVXo8OMwPM": "wrong_scene",
+    "youtube:ToU9PLvHzmo": "no_hd",
+    "youtube:TqCAtf1QDo8": "wrong_scene",
+    "youtube:Trq8SGvkQTI": "unofficial_channel",
+    "youtube:U30MJ8KqdfU": "unofficial_channel",
+    "youtube:U3OQ8YnD4J4": "unofficial_channel",
+    "youtube:UFEDTL1VmZc": "unofficial_channel",
+    "youtube:ULY5Y3yLpLI": "no_hd",
+    "youtube:UaPVEzc0qfw": "unverified_rights",
+    "youtube:UvVmPRpGZQY": "unofficial_channel",
+    "youtube:VLdO1PiBQcY": "reupload",
+    "youtube:VMcs9VceYps": "wrong_scene",
+    "youtube:VSHq5oxg2Sk": "unofficial_channel",
+    "youtube:V_yj-ChWSYs": "unofficial_channel",
+    "youtube:VfcaVNcYKe8": "wrong_scene",
+    "youtube:Vvfz3FGxdVs": "unverified_rights",
+    "youtube:WI3zeFRQBrk": "unofficial_channel",
+    "youtube:WLzUB-_9eq8": "wrong_scene",
+    "youtube:WMz_I_VeyzE": "no_hd",
+    "youtube:WUlYyPbxgYQ": "unverified_rights",
+    "youtube:WlMaCibdgGE": "unofficial_channel",
+    "youtube:Wm-SDC7rvds": "unofficial_channel",
+    "youtube:WwYmJzjU10w": "wrong_scene",
+    "youtube:X-6YYfWuByo": "wrong_scene",
+    "youtube:X1AnDzNvceA": "unverified_rights",
+    "youtube:X7dam-g_eio": "reupload",
+    "youtube:XTuKk2HZCBM": "wrong_scene",
+    "youtube:Xp7iEkINi7Q": "unofficial_channel",
+    "youtube:Y12ZQzh12Rw": "reupload",
+    "youtube:Y2g6I0b7WNY": "reupload",
+    "youtube:YKhPxawlSG4": "reupload",
+    "youtube:YMaCb0Z_aT8": "no_hd",
+    "youtube:YQm5dpuO7rw": "reupload",
+    "youtube:YYk0I4_ia2Y": "no_hd",
+    "youtube:YnKWdAYk16U": "unofficial_channel",
+    "youtube:YvB8jIU1oaI": "reupload",
+    "youtube:YvZ_rdHwmFo": "unverified_rights",
+    "youtube:YxR2IUxbyk8": "unofficial_channel",
+    "youtube:YxlXwKY825I": "reupload",
+    "youtube:YyHeZ71QWu0": "reupload",
+    "youtube:Z-UTG3_29VY": "wrong_scene",
+    "youtube:ZCKxJx7tBi4": "wrong_scene",
+    "youtube:ZYDhu4fuK3M": "unofficial_channel",
+    "youtube:ZaXvcXwXbXM": "unofficial_channel",
+    "youtube:Zgxs1aVmDz4": "wrong_scene",
+    "youtube:Zm5SQ0HJBGQ": "no_hd",
+    "youtube:ZpVp5aI7m4g": "reupload",
+    "youtube:Zv5dOokePwY": "reupload",
+    "youtube:ZyxWQ1nyyDE": "reupload",
+    "youtube:_BuM_uCk4JI": "unofficial_channel",
+    "youtube:_It998rNEDw": "wrong_scene",
+    "youtube:_MrquF1q1Es": "unofficial_channel",
+    "youtube:_QneahWwzkM": "no_hd",
+    "youtube:_TahHP4szHs": "reupload",
+    "youtube:_WWM0QilnS0": "unofficial_channel",
+    "youtube:_WeyEcDtiZU": "wrong_scene",
+    "youtube:_igsuWiHp2g": "unverified_rights",
+    "youtube:aIC7bXvBFzM": "unofficial_channel",
+    "youtube:aRv2-fGOteg": "unofficial_channel",
+    "youtube:aVDcXKXEnfM": "reupload",
+    "youtube:aVGM_hP9mPw": "unverified_rights",
+    "youtube:af0cL1Zu0iE": "unofficial_channel",
+    "youtube:b8O0JmbXTAQ": "reupload",
+    "youtube:b9wHQSvrDCE": "wrong_scene",
+    "youtube:bERwNf2CqT8": "no_hd",
+    "youtube:bUv2xdo82h4": "reupload",
+    "youtube:bn_IcsdnRLs": "unofficial_channel",
+    "youtube:c-pNq6A1rVQ": "no_hd",
+    "youtube:cAiudBs65O0": "reupload",
+    "youtube:cMLEKyJ4CgU": "unofficial_channel",
+    "youtube:cQso_NWO9GY": "no_hd",
+    "youtube:cTxLnTTG6fs": "reupload",
+    "youtube:cYSKoLOFGvQ": "no_hd",
+    "youtube:cfHWIqJkEf4": "unofficial_channel",
+    "youtube:cth2jj6W-Tg": "no_hd",
+    "youtube:cv0s7xe0hBw": "unofficial_channel",
+    "youtube:cyk0LULOc6U": "reupload",
+    "youtube:dbuozm7P_ls": "unofficial_channel",
+    "youtube:ddzvYeXtjjY": "reupload",
+    "youtube:dkOdIVMOxIw": "unofficial_channel",
+    "youtube:dndoLlEuDrg": "unofficial_channel",
+    "youtube:doRL2oDRnvU": "reupload",
+    "youtube:drHGUxKEqK8": "unofficial_channel",
+    "youtube:e5v02osQAvY": "unofficial_channel",
+    "youtube:ePpPVE-GGJw": "no_hd",
+    "youtube:eVkBDn6jXXw": "no_hd",
+    "youtube:efuVbrNLuAk": "reupload",
+    "youtube:exvGgp_458Y": "reupload",
+    "youtube:f1a27fuOSRQ": "unofficial_channel",
+    "youtube:f6ltzimlCIA": "unofficial_channel",
+    "youtube:f9WFPmkFDLk": "no_hd",
+    "youtube:fAqPgEW_46U": "unofficial_channel",
+    "youtube:fCcgmuNeli4": "wrong_scene",
+    "youtube:fE2h3lGlOsk": "no_hd",
+    "youtube:fVX6ptcsHHY": "unofficial_channel",
+    "youtube:ftHk1P1yzks": "unverified_rights",
+    "youtube:fyFzOqkhlmI": "wrong_scene",
+    "youtube:fz_LRL8NyoI": "unofficial_channel",
+    "youtube:g-peQnbzqDw": "unofficial_channel",
+    "youtube:g26NgQNjqM0": "unofficial_channel",
+    "youtube:gETvPotSe-A": "wrong_scene_unconfirmed",
+    "youtube:gEuBOJ6BzxA": "reupload",
+    "youtube:gM0QDw6yc4Y": "unofficial_channel",
+    "youtube:gNJ8uMJkTH8": "wrong_scene",
+    "youtube:gRUN1OD22m0": "reupload",
+    "youtube:gV01QZXcJv0": "unverified_rights",
+    "youtube:h0dOO1PaPSg": "unofficial_channel",
+    "youtube:h4mfwvB7C7Q": "wrong_scene",
+    "youtube:hAhdUIzRWCs": "no_hd",
+    "youtube:hG7wdpAFz38": "reupload",
+    "youtube:hXSysgIcrFE": "no_hd",
+    "youtube:h_DnVzMrkkg": "reupload",
+    "youtube:hbITxqZxLQ0": "wrong_scene",
+    "youtube:hdhv0stJAR4": "unofficial_channel",
+    "youtube:hfvYmAh25Os": "wrong_scene_unconfirmed",
+    "youtube:hvM_JGYgfJ0": "unofficial_channel",
+    "youtube:i-fYmbqktRA": "reupload",
+    "youtube:i0p1bmr0EmE": "no_hd",
+    "youtube:i8XQRuwhvJU": "unofficial_channel",
+    "youtube:iEActZbyOCs": "wrong_scene",
+    "youtube:iJYh7sbf8NY": "reupload",
+    "youtube:iNML93cNOus": "reupload",
+    "youtube:iQqCk_gCEgA": "wrong_scene",
+    "youtube:irafLc3VvFo": "unofficial_channel",
+    "youtube:j0UNMIonkPQ": "reupload",
+    "youtube:j2Tjq4KFGKo": "reupload",
+    "youtube:j49n80INxp4": "unofficial_channel",
+    "youtube:jI9NLAOLB1U": "reupload",
+    "youtube:jSWMCLrPWoI": "wrong_scene",
+    "youtube:jgwzr5bVK8o": "unofficial_channel",
+    "youtube:jhRFmrEOgeU": "unofficial_channel",
+    "youtube:jkmTDtHJfjA": "unofficial_channel",
+    "youtube:jlZkjfrzEF4": "unverified_rights",
+    "youtube:jnFcHYuR5L4": "reupload",
+    "youtube:jpF0lMvjlWA": "wrong_scene_unconfirmed",
+    "youtube:kJH261-YkS0": "reupload",
+    "youtube:kUourkjOKv0": "unofficial_channel",
+    "youtube:kd4hnw7Gv4E": "wrong_scene",
+    "youtube:kfKCLGRz4wU": "unofficial_channel",
+    "youtube:klm3lujK3as": "unverified_rights",
+    "youtube:knWfK-69B_w": "wrong_scene",
+    "youtube:l08cNOiDe_s": "reupload",
+    "youtube:l4nQltrAmhY": "reupload",
+    "youtube:lCGw4SbFjjk": "unofficial_channel",
+    "youtube:lGas4I1rys4": "no_hd",
+    "youtube:lKtNJBe4waE": "wrong_scene_unconfirmed",
+    "youtube:lMGyaMeeBXA": "unofficial_channel",
+    "youtube:lOco7Drtr_M": "unofficial_channel",
+    "youtube:lbUo0ShXvNc": "reupload",
+    "youtube:lmun5PO54VE": "no_hd",
+    "youtube:mLw_TzPp5eE": "no_hd",
+    "youtube:mPhiGEpDH_k": "wrong_scene",
+    "youtube:mTDKg9BeEW4": "unofficial_channel",
+    "youtube:mUB6YWqJJpk": "unofficial_channel",
+    "youtube:mUJlyGxZNZc": "reupload",
+    "youtube:mVxvIo8wq1k": "wrong_scene",
+    "youtube:mc8AkpCv75Y": "unverified_rights",
+    "youtube:mcbKTiUAkdc": "unofficial_channel",
+    "youtube:mfj_WAbXews": "unofficial_channel",
+    "youtube:mirTnuC5gAs": "no_hd",
+    "youtube:n5zRdGm2vgg": "unofficial_channel",
+    "youtube:n6NzfrI1JbQ": "unofficial_channel",
+    "youtube:nRI8-luM1Bw": "reupload",
+    "youtube:nSbNe5KNDlw": "unofficial_channel",
+    "youtube:nV9TUVZHAOg": "wrong_scene",
+    "youtube:nvqWJMFvs-I": "not_embeddable",
+    "youtube:nvsX07AB_K4": "unofficial_channel",
+    "youtube:o7uy23ygJW0": "unofficial_channel",
+    "youtube:oKjqFRdxrX4": "reupload",
+    "youtube:oNNjTzLqaN0": "unverified_rights",
+    "youtube:oOu8mRM1qSo": "wrong_scene",
+    "youtube:oWB7Pcnu960": "no_hd",
+    "youtube:oaftiJ_JIWI": "wrong_scene",
+    "youtube:oq9B1Qzdgig": "no_hd",
+    "youtube:os7j86kQ2aQ": "unofficial_channel",
+    "youtube:pNfTK39k55U": "no_hd",
+    "youtube:pPeACdLYbDk": "unofficial_channel",
+    "youtube:pQ9GaPd5duQ": "wrong_scene",
+    "youtube:pcpiBWhyU1g": "unofficial_channel",
+    "youtube:q3xy4p2JTfU": "no_hd",
+    "youtube:qH48fjRsZ48": "wrong_scene",
+    "youtube:qK7YQ6pvLp8": "wrong_scene",
+    "youtube:qTAerAaHp2k": "reupload",
+    "youtube:qenEvgeaPuk": "wrong_scene",
+    "youtube:r9oD0WWt_jg": "unofficial_channel",
+    "youtube:rLOWBTfhmXo": "wrong_scene",
+    "youtube:rTBauWG1DOA": "unofficial_channel",
+    "youtube:rqxUIMRKXB4": "unverified_rights",
+    "youtube:rx83YcnDD0E": "reupload",
+    "youtube:s4zVSzs6_jk": "unofficial_channel",
+    "youtube:s9e-kNB0Brc": "reupload",
+    "youtube:sC77pkke9_w": "unofficial_channel",
+    "youtube:sHW26ysdVT4": "no_hd",
+    "youtube:sQCoCZRArHE": "wrong_scene",
+    "youtube:sQP_-z1bvNE": "wrong_scene",
+    "youtube:sXHaFH_UWMQ": "unofficial_channel",
+    "youtube:sYR2XV4k95M": "unofficial_channel",
+    "youtube:shf3ZDvbrds": "wrong_scene",
+    "youtube:skrG0f0ihvM": "wrong_scene",
+    "youtube:spMwE_7JfFM": "unofficial_channel",
+    "youtube:sxVZlnSHqy0": "wrong_scene",
+    "youtube:t0YD5IxuQfA": "unofficial_channel",
+    "youtube:t3Hln810GWM": "unofficial_channel",
+    "youtube:tQgFEBiWa5Q": "wrong_scene",
+    "youtube:tULiGJaGdfo": "wrong_scene",
+    "youtube:tY5pMfxPMtU": "wrong_scene_unconfirmed",
+    "youtube:tZo5ROmlQ8U": "unofficial_channel",
+    "youtube:tgBDOmlX4bs": "unofficial_channel",
+    "youtube:thS0iR49Zdo": "unofficial_channel",
+    "youtube:u31NNx7n6mU": "reupload",
+    "youtube:uXD9JNd1jas": "unofficial_channel",
+    "youtube:uZi4U4tpIdU": "unofficial_channel",
+    "youtube:um2J91lWQmI": "no_hd",
+    "youtube:uzAdeV9Yz5U": "wrong_scene",
+    "youtube:v3imkK-uQ3E": "reupload",
+    "youtube:vBd9k5ZNwvc": "reupload",
+    "youtube:vHGDJNVAMm4": "unofficial_channel",
+    "youtube:vR1iO5mHtyg": "reupload",
+    "youtube:vRjWlWYn3D8": "unofficial_channel",
+    "youtube:vdHe84IlgL4": "no_hd",
+    "youtube:vjtODEzC3Vk": "reupload",
+    "youtube:vk9_bKXhI_c": "unofficial_channel",
+    "youtube:w4bBSDP6KoM": "unofficial_channel",
+    "youtube:wFQs9BuN7HI": "unofficial_channel",
+    "youtube:wTCgOneQKK0": "wrong_scene",
+    "youtube:wbrFi8n7-sw": "unofficial_channel",
+    "youtube:wcoSVPMtxuQ": "unofficial_channel",
+    "youtube:wdED8A2DbMQ": "reupload",
+    "youtube:wiJEYUSF6sc": "wrong_scene",
+    "youtube:wjXyZn8b2xs": "reupload",
+    "youtube:wkNC5rji87k": "reupload",
+    "youtube:x-PVb1s3vcg": "wrong_scene",
+    "youtube:x2JBVDb_u4g": "unofficial_channel",
+    "youtube:x35f-91ypgU": "unofficial_channel",
+    "youtube:xN7vq_9_Jt0": "unofficial_channel",
+    "youtube:xXKA3IMA3pA": "unofficial_channel",
+    "youtube:xZ_pc96r_T4": "reupload",
+    "youtube:xisCk_hTKoI": "wrong_scene",
+    "youtube:yQO7qwbe-xE": "unofficial_channel",
+    "youtube:yX4IvCPByys": "unofficial_channel",
+    "youtube:yhRX6R8jJMI": "unofficial_channel",
+    "youtube:ykHaFa2a0QI": "reupload",
+    "youtube:yw6O7P43OlI": "unofficial_channel",
+    "youtube:z-pLzBhSDQM": "no_hd",
+    "youtube:z41JRN4xn4Y": "no_hd",
+    "youtube:z6q2EaMFSLk": "wrong_scene",
+    "youtube:zjmxCaOzGZw": "reupload",
+    "youtube:zuqVDqUslbo": "unofficial_channel",
+    "youtube:zvntpt1e_m8": "unofficial_channel",
+    "youtube:zym1BgFftRY": "unofficial_channel",
+    "youtube:zzwQ7zKlOg8": "unofficial_channel"
+  },
+  "titles": {
+    "youtube:-1CxQjBnqP0": {
+      "title": "[4K] Mad Monster (매드몬스터) - Mine Rudolph (내 루돌프) Official MV",
+      "channel": "빵송국"
+    },
+    "youtube:-NQ39_qrC0w": {
+      "title": "[크큭티비] 추석스트리밍: 달인 FULL 몰아보기 1탄.zip | KBS 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:-ThGK34Z7vA": {
+      "title": "[우루사] 차두리X김아영 2023 간때문이야 Short 후배 편",
+      "channel": "대웅제약_컨슈머헬스케어"
+    },
+    "youtube:-p2U6VKL3YQ": {
+      "title": "윤항기 - 나는 행복합니다 [가요무대/Music Stage] | KBS 220117 방송",
+      "channel": "KBS 레전드 케이팝"
+    },
+    "youtube:-pBpLVeN4ws": {
+      "title": "[인기가요 Rewind] 신화 전진 / T.O.P",
+      "channel": "SBS 옛날 예능 - 빽능"
+    },
+    "youtube:-vWI0O0SZ7w": {
+      "title": "[크큭티비] 렛잇비 : 795회 |  상사한텐 져주는 게 이기는 거야! | KBS150531 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:-xMbsGVZ0o8": {
+      "title": "파리의 연인 6회 핵심만 다시 또보기🔎 ＂이 안에 너 있다＂《박신양, 김정은, 이동건, 김서형 / 드라마 또보기 / 스브스캐치》",
+      "channel": "SBS Catch"
+    },
+    "youtube:0P0aQreFs8w": {
+      "title": "Stray Kids \"Chk Chk Boom\" M/V",
+      "channel": "JYP Entertainment"
+    },
+    "youtube:0_wejfs0jPE": {
+      "title": "종목기도회 EP.01 SK하이닉스 #종목기도회 #SK하이닉스 #국내주식",
+      "channel": "장투교 최병욱 전도사"
+    },
+    "youtube:0eafnEBd05w": {
+      "title": "신화(SHINHWA) - Wild Eyes [뮤직플러스] | KBS 20011103 방송",
+      "channel": "Again 가요톱10 : KBS KPOP Classic"
+    },
+    "youtube:0g-_cDxZzMg": {
+      "title": "쿨 Cool - 애상 Official M/V",
+      "channel": "GENIE MUSIC"
+    },
+    "youtube:0nPniUvUBfU": {
+      "title": "aespa 에스파 'Armageddon' MV (Performance Ver.)",
+      "channel": "SMTOWN"
+    },
+    "youtube:0oM6yFTH8-E": {
+      "title": "[크큭티비] 봉숭아학당 : 170회 너라니요?! 제 이름은 옥동자예요~ #정종철 #도전 #개콘",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:0wnbcAwUnvg": {
+      "title": "[애니OST] 탑블레이드 V 오프닝 - 투 더 탑 | Topblade V Opening - To the Top",
+      "channel": "소리바다 Soribada"
+    },
+    "youtube:1EN8spg6PSg": {
+      "title": "⭐삼둥이 첫방 10주년 기념⭐ 대한민국만세 레전드 편 몰아보기♥️ | 슈퍼맨이 돌아왔다 KBS 방송",
+      "channel": "KBS 슈퍼맨이 돌아왔다"
+    },
+    "youtube:1F4Ai7SkWoY": {
+      "title": "공식이 말아주는 강호동의 봄동비빔밥 먹방 🥗 #1박2일｜KBS 080203 방송",
+      "channel": "KBS 한국방송"
+    },
+    "youtube:1IGlMlf57ek": {
+      "title": "[문명특급 EP.30] 숨어서 듣는 명곡 아는 사람? (feat.노동요) / 스브스뉴스",
+      "channel": "스브스뉴스 SUBUSUNEWS"
+    },
+    "youtube:1IzBSnKDQRU": {
+      "title": "대한민국 축구 역사의 명장면, 안정환의 골든골✨ 2002 FIFA 월드컵 한국/일본 | 16강 연장전 | 대한민국 VS 이탈리아",
+      "channel": "JTBC Sports"
+    },
+    "youtube:1Kg4yomNEgs": {
+      "title": "[TWICE - Cheer Up] Comeback Stage l M COUNTDOWN 160428 EP.471",
+      "channel": "Mnet K-POP"
+    },
+    "youtube:1SNf5k67Q4M": {
+      "title": "[PUMP IT UP - PHOENIX 2] Dizzy Dance, Street Light (취낙원무) D24",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:1XpyBBHTRhk": {
+      "title": "[휴먼다큐 자식이 좋다] EP.01 '엄마라는 이름으로'Jamie맘 이소담 씨의 별난 하루 (20250204 방송) #이수지 #핫이슈지 #자식이좋다",
+      "channel": "핫이슈지"
+    },
+    "youtube:1ZbDtOxAxwY": {
+      "title": "[우루사] 차두리X김아영 2023 간때문이야 Short 부장 편",
+      "channel": "대웅제약_컨슈머헬스케어"
+    },
+    "youtube:1iYRWZ7d4Ao": {
+      "title": "[지식iN 20주년] 모두가 지식인이십니다",
+      "channel": "네이버 NAVER"
+    },
+    "youtube:1o5O2YvV3HU": {
+      "title": "NCT WISH 엔시티 위시 'Ode to Love' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:1pBgMBBsv4k": {
+      "title": "AOA - 심쿵해 (Heart Attack) Music Video",
+      "channel": "AOA"
+    },
+    "youtube:1yltOKilU94": {
+      "title": "일본으로 돌아간 다나카 \"한국생활 그리워 매일 눈물로 밤을 보내요\"",
+      "channel": "나몰라패밀리 핫쇼"
+    },
+    "youtube:25DZo9ANEfU": {
+      "title": "[Choreography Video]SEVENTEEN(세븐틴)-Wild Eyes(원곡:신화)",
+      "channel": "SEVENTEEN"
+    },
+    "youtube:26gYD2CdPAA": {
+      "title": "[크큭티비] 금요스트리밍: 대화가필요해1987.zip | KBS 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:2T4im93iKvE": {
+      "title": "[YB] 2016 Mannequin Challenge(마네킹챌린지)",
+      "channel": "YB"
+    },
+    "youtube:2bDURW_z_1s": {
+      "title": "(2000년) 엽기야~ 미안해🥺 나도 어쩔 수 없는... 도파민 중독인가봐🙄ㅣ빽투더뉴스ㅣ엽기사이트ㅣ엽기유행ㅣ엽기ㅣ도파민",
+      "channel": "KBS 뉴스 부산"
+    },
+    "youtube:2cZ3hRoGOwk": {
+      "title": "[Official MV] 유산슬 \"사랑의 재개발\"",
+      "channel": "놀면 뭐하니?"
+    },
+    "youtube:2gUNh30Cx5E": {
+      "title": "[PUMP IT UP - PHOENIX 2] Digitalis (디기탈리스) D24",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:2gzrjRm5emg": {
+      "title": "[크큭티비] 갈갈이삼형제 : 무를 주세요~ | ep.101-추석특집 | KBS방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:2iaiuOQM458": {
+      "title": "드라마도 이렇게는 못 쓴다...😂 경우의 수보다 중요한 건 '꺾이지 않는 마음'  [카타르월드컵 H조 대한민국 vs 포르투갈]",
+      "channel": "스탐"
+    },
+    "youtube:2jc9IL0S4tw": {
+      "title": "Infinite Challenge, Butterfly Effect, #07, 나비효과 20101218",
+      "channel": "MBCentertainment"
+    },
+    "youtube:2nEnd5pKdi0": {
+      "title": "[실화탐사대] 계곡 살인 사건, 20년 전 신동엽이 기억하는 러브하우스 이은해 #엠뚜루마뚜루​ #엠트루 MBC220421방송",
+      "channel": "엠뚜루마뚜루 : MBC 공식 종합 채널"
+    },
+    "youtube:2vj-OpMPWNE": {
+      "title": "야 이사람들아!!! 도레미 단체 멘붕시킨 '새로운' 5분의1초 | 놀라운 토요일-도레미마켓 amazingsaturday EP.108",
+      "channel": "tvN Joy"
+    },
+    "youtube:2wz9YM1dz1M": {
+      "title": "【짝 애정촌】 짝 애정촌 야생마 8년 후 여자5호의 짝은?//|| ep.29",
+      "channel": "촌장엔터테인먼트TV"
+    },
+    "youtube:3NUaXU1d-NY": {
+      "title": "H.O.T. 'Candy' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:3Uyoe-0AWJE": {
+      "title": "싸이(PSY) - 젠틀맨(GENTLEMAN) [불후의 명곡2 전설을 노래하다/Immortal Songs 2] | KBS 231125 방송",
+      "channel": "KBS 레전드 케이팝"
+    },
+    "youtube:3XwPBKUisDg": {
+      "title": "“정몽규 나가!!”",
+      "channel": "엠빅뉴스"
+    },
+    "youtube:3aNtTUHJeDY": {
+      "title": "프랑스어 강사 정일영 '프랑스에서 살아남기' 특강",
+      "channel": "침착맨"
+    },
+    "youtube:3dBAmkKEPus": {
+      "title": "박재범도 인정한 국힙 핵인싸 & 올드앤리치 염따를 알아보자! 빠끄!!",
+      "channel": "df 디에프"
+    },
+    "youtube:3kzEw7ELIBc": {
+      "title": "정국 (Jung Kook) #SevenDaysAWeek Challenge Compilation Video",
+      "channel": "BANGTANTV"
+    },
+    "youtube:3lHU039wRZc": {
+      "title": "[하이라이트] “걱정마시오, 모든 게 좋아질 거요” 현빈X손예진표 로맨스 12/14(토) 첫방송 | 사랑의불시착 Crash Landing on You EP.0",
+      "channel": "tvN DRAMA"
+    },
+    "youtube:4BKuhNhsO40": {
+      "title": "[Mnet 30주년 차트쇼/2회] '60초 후에'는 처음이라💦 그 시절 MC 김성주의 사연 | Mnet 250313 방송",
+      "channel": "Mnet TV"
+    },
+    "youtube:4CecAFOAARU": {
+      "title": "[유물발굴] 1993년이라 믿기지 않는 퀄리티 무대 - 현진영 “흐린 기억 속의 그대”",
+      "channel": "MBCkpop"
+    },
+    "youtube:4En4iv0lYiY": {
+      "title": "[스틱] 찔러맨 3편 1화",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:4KZJzEU-RrM": {
+      "title": "응원의 미친 열기가 느껴지십니까? 축구가 한국 사람들을 미치게 만든 날 | 2002월드컵 16강 진출 직후 레전드 현장 분위기",
+      "channel": "스탐"
+    },
+    "youtube:4kBQYiyxjJo": {
+      "title": "[MV] Uhm Jung Hwa(엄정화) _ Poison",
+      "channel": "1theK (원더케이)"
+    },
+    "youtube:4z-u936rMSk": {
+      "title": "[MV] Lim Young Woong(임영웅) _ Warmth(온기)",
+      "channel": "1theK (원더케이)"
+    },
+    "youtube:5-_9qhHjWSY": {
+      "title": "[#댓글이벤트 ] [유포자] 열심히 일한 당신 떠나라! 포천 촌캉스 투어🚩",
+      "channel": "포천시청"
+    },
+    "youtube:5Rpu3yZsSzg": {
+      "title": "[PUMP IT UP - PHOENIX 2] Cynical (시니컬) D14",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:5S76IVOM_38": {
+      "title": "✨2000년대 초 ‘아바타’ 꾸미기 열풍✨ 세이클럽·버디버디에서 큐플레이까지｜크랩",
+      "channel": "크랩 KLAB"
+    },
+    "youtube:5Zd1SWxJtKE": {
+      "title": "[단독 인터뷰] 2002년 히딩크가 \"아직 배고프다\"고 말한 이유는 '일본 탈락'?",
+      "channel": "올스"
+    },
+    "youtube:5ZzklOEGW0w": {
+      "title": "LeBron James and Cleveland Cavaliers Mannequin Challenge with First Lady Michelle Obama!",
+      "channel": "NBA"
+    },
+    "youtube:5frG3gLqqmk": {
+      "title": "Seo Tai-ji - Ultramania, 서태지 - 울트라맨이야, Music Camp 20000930",
+      "channel": "MBCkpop"
+    },
+    "youtube:5iIBr6gANNc": {
+      "title": "[런닝맨] 뒤돌아서면 쏜다...돌아온 '유임스본드'| RunningMan EP.91",
+      "channel": "SBS 옛날 예능 - 빽능"
+    },
+    "youtube:5kYYHmY33GM": {
+      "title": "국물이 끝내줘요! 생생우동 🍜 | 농심 생생우동",
+      "channel": "농심 nongshim"
+    },
+    "youtube:5mw3h58DOsU": {
+      "title": "[🗨️#달리Talk] 감독 경질 이후 독립 리그로 컴백? 소외된 선수들에게 열정을 심어주는 야신 김성근 #SBS스페셜 #달리톡 #달리 #DALI",
+      "channel": "달리 [SBS DALI] - SBS 공식 교양 채널"
+    },
+    "youtube:5vWd6YiD2Zw": {
+      "title": "AI 업스케일 | [2001.11.16] 2001 SKY배 온게임넷 스타리그 16강 A조 5경기 (크림슨 아일즈) 조창우(Zerg) vs 박정석(Protoss)",
+      "channel": "OGN"
+    },
+    "youtube:60o8g06vewQ": {
+      "title": "투명 인간이 된 '개벽'이 사람들에게 장난을 치고 있어요!ㅣ한글용사 아이야ㅣ27화  투명 인간이 된 개벽",
+      "channel": "EBS 키즈"
+    },
+    "youtube:67egdJtRR9w": {
+      "title": "[크큭티비] 개그콘서트 달인 : 582회 스피드의 달인 '거북' 김병만 선생",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:6KmeldG_uFM": {
+      "title": "Roo'Ra - Three!Four!, 룰라 - 3!4!, MBC Top Music 19960629",
+      "channel": "MBCkpop"
+    },
+    "youtube:6L4JSIoXgL0": {
+      "title": "[크큭티비] 개그콘서트 달인 : 534회 링의 달인 '양파' 김병만 선생",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:6SrNsoDomho": {
+      "title": "[Official MV] 클론 - 쿵따리샤바라 #Remastered",
+      "channel": "Media Line Entertainment"
+    },
+    "youtube:6XaTURP8nDo": {
+      "title": "[크큭티비] 금요스트리밍: 마빡이 모음.zip | KBS 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:6p17uH7nweQ": {
+      "title": "[무릎팍도사] 강호동이랑 현피각? \"이영자\" 레전드",
+      "channel": "올끌 (All of MBClassic)"
+    },
+    "youtube:75J26hLiYao": {
+      "title": "백종원 뒷목주의보!! 역대급 無노력 홍탁집 아들 (ft.조보아도 입틀막) 《백종원의 골목식당 / 화제의 모먼트 / 스브스캐치》",
+      "channel": "SBS Catch"
+    },
+    "youtube:75rTfBRk_H8": {
+      "title": "[스틱] 찔러맨 2편 1화",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:78ULUYsN1hc": {
+      "title": "[MV] Lee jung Hyun (이정현) - Bakkwo (바꿔) (Official Music Video)",
+      "channel": "MUSIC&NEW 뮤직앤뉴"
+    },
+    "youtube:7BVvC8lIMzI": {
+      "title": "(꿀잼) 창조의 밤 \"표절제로\" (with 카피추) 1부",
+      "channel": "유병재"
+    },
+    "youtube:7C2z4GqqS5E": {
+      "title": "BTS (방탄소년단) 'FAKE LOVE' Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:7HtztXQip9o": {
+      "title": "[뿌까] 순삭 애니메이션 뿌까 - ep7. 까다로운 음식 평론가",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:7NLT5UcbvOo": {
+      "title": "(ENG) 1️⃣어제 내 세상이 무너졌어 한순간에 활동 접더라 너무 힘들어 내 목숨을 가져가도 좋아 제발 다시 컴백해줘 (feat.컴눈명) / [문명특급 EP.178]",
+      "channel": "MMTG 문명특급"
+    },
+    "youtube:7UecFm_bSTU": {
+      "title": "NMIXX “DASH” M/V",
+      "channel": "JYP Entertainment"
+    },
+    "youtube:7d0Qwf2bcAU": {
+      "title": "작은 손길이 만든 큰 기적, 따뜻한 집🏠 러브하우스💕 [위즈티비]",
+      "channel": "kt wiz - 위즈TV"
+    },
+    "youtube:7ggXa28ADLE": {
+      "title": "H.O.T. '전사의 후예 (폭력시대) (Age of Violence)' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:7mDDM0eBWR0": {
+      "title": "소연 (SOYEON) '퇴사할게여 (Narr. 기안84)' Official Music Video",
+      "channel": "i-dle (아이들)"
+    },
+    "youtube:7wfhdzigTfM": {
+      "title": "[마음의 소리] Ep. 1 벤허",
+      "channel": "네이버웹툰"
+    },
+    "youtube:80IyTu2hIRY": {
+      "title": "KHÔNG SAO CẢ - 7dnight \"khó chịu vô cùng\" khiến khán giả phải nhún nhảy |Rap Việt 2024 [Performance]",
+      "channel": "Vie Channel - MUSIC"
+    },
+    "youtube:8Ebqe2Dbzls": {
+      "title": "ROSÉ & Bruno Mars - APT. (Official Lyric Video)",
+      "channel": "Bruno Mars"
+    },
+    "youtube:8FdoGeGl9VY": {
+      "title": "가다실의 여성시대..? 미미 역대급 발언에 현장 초토화🤣 #뿅뿅지구오락실3 EP.2 | tvN 250502 방송",
+      "channel": "tvN Joy"
+    },
+    "youtube:8Gstb_82DgE": {
+      "title": "[씨름의전설 1990][바로 그 경기] 1990년 18대 천하장사 [강호동vs이만기] 씨름역사가 뒤바뀐 날",
+      "channel": "KBS Entertain: 깔깔티비"
+    },
+    "youtube:8RE2sg2pWyA": {
+      "title": "[크큭티비] 개그콘서트 달인 : 555회 쌍절곤의 달인 '아뵤' 김병만 선생",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:8cNz9awcVqg": {
+      "title": "나훈아 2020 대한민국 어게인 ‘테스형!’",
+      "channel": "DanalEntertainment"
+    },
+    "youtube:8h3JPJjjbjQ": {
+      "title": "[슈가송] 시대를 앞서간 비운의 천재 양준일의 ′리베카′♬ 슈가맨3(SUGARMAN3) 2회",
+      "channel": "JTBC Entertainment"
+    },
+    "youtube:8uiR4SrDGZk": {
+      "title": "S.E.S. 'Dreams Come True' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:8vKJY_CVNSM": {
+      "title": "[PUMP IT UP - PHOENIX 2] Freedom Dive (프리덤 다이브) D27",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:96jR5nbX57Q": {
+      "title": "[크큭티비] 큭클라우드: 마빡이와 함께 하는 홈트레이닝.zip",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:9A7Up8XrCeg": {
+      "title": "[크큭티비] 봉숭아학당 : 311회 그까이거 대~충~! #장동민 #경비아저씨 #그까이꺼 #가을소풍",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:9L7ESX5jEfQ": {
+      "title": "할아버지 할머니도 종묘 공원에서 춤추게 만든 세기말 DDR 인기 / 14F",
+      "channel": "14F 일사에프"
+    },
+    "youtube:9X_6vh0PScw": {
+      "title": "[요약] 일할 때 더 빛나는✨ 찐 걸크러쉬 김혜수! #엣지_있게_해! 《드라마 스타일 / 스브스캐치》",
+      "channel": "SBS Catch"
+    },
+    "youtube:9bZkp7q19f0": {
+      "title": "PSY - GANGNAM STYLE(강남스타일) M/V",
+      "channel": "officialpsy"
+    },
+    "youtube:9d1n65VZl84": {
+      "title": "[모래시계] 나... 떨고있니? | 24회",
+      "channel": "SBS 옛날 드라마 - 빽드"
+    },
+    "youtube:AFHXIo1x6O8": {
+      "title": "[PUMP IT UP - PHOENIX 2] Cynical (시니컬) S16, S18",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:AJUCkCxEdRA": {
+      "title": "우리 민호 예민하네? 화났네? 다시봐도 극적인 13년 전 여름 [팀코리아 다시보기] ep.05 베이징올림픽 야구 준결승 & 결승│KBS방송",
+      "channel": "올스"
+    },
+    "youtube:AKg_9dn_VmA": {
+      "title": "(여자)아이들((G)I-DLE) - '퀸카 (Queencard)' M/V (Performance Ver.)",
+      "channel": "i-dle (아이들)"
+    },
+    "youtube:AM3JhMoi6TM": {
+      "title": "[뿌까] 뿌까의 달콤한 상상! 우리에게도 봄날은 있다",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:AYns7emScHk": {
+      "title": "첫 눈에 반해 이미 손주까지 본 땡구에게 봄은 올까요? [검정고무신] KBS 001215 방송",
+      "channel": "KBS동물티비 : 애니멀포유 animal4u"
+    },
+    "youtube:Ag2R7Mt8yI8": {
+      "title": "150905 여자친구(GFRIEND) - 오늘부터 우리는 (Me gustas tu) @인제 SBS 라디오 공개방송 직캠/Fancam by -wA-",
+      "channel": "smile -wA-"
+    },
+    "youtube:AobmJjcTKJE": {
+      "title": "[뿌까] 뿌까의 생일파티 현장! 생일 축하해 뿌까야",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:ArmDp-zijuc": {
+      "title": "NewJeans (뉴진스) 'Super Shy' Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:AwuMcqgE5TA": {
+      "title": "[#나혼자산다] 날렵해진 팜유즈의 턱선✨ 대장 내시경 디톡스(?)로 10년 정도 회춘한 팜유즈🌴 | #전현무 #박나래 #이장우 #팜유즈 MBC230317방송",
+      "channel": "엠뚜루마뚜루 : MBC 공식 종합 채널"
+    },
+    "youtube:AzOK2_TL-ZA": {
+      "title": "[뿌까] 순삭 애니메이션 뿌까 - ep2. 링링의 등장",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:B4l0UqvJuyI": {
+      "title": "결국 사실로... 롯데 자이언츠 주전급 4명 대만 원정 도박 인정 '즉시 귀국 조치' / KNN",
+      "channel": "KNN NEWS"
+    },
+    "youtube:BBXFQ_SFxik": {
+      "title": "‘코리안 메시’ 이승우 잡아라… 최고가 ‘러브콜’",
+      "channel": "채널A News"
+    },
+    "youtube:BBdC1rl5sKY": {
+      "title": "윤하(YOUNHA) - 사건의 지평선 M/V",
+      "channel": "YOUNHA OFFICIAL"
+    },
+    "youtube:BHjmvnbZg_k": {
+      "title": "어미 대신 인형…일본 울린 아기 원숭이 ‘펀치’ [잇슈 SNS] / KBS  2026.02.20.",
+      "channel": "KBS News"
+    },
+    "youtube:BSLgJxFc4UA": {
+      "title": "[MV] SECHSKIES(젝스키스) _ 학원별곡 (學園別曲)",
+      "channel": "1theK (원더케이)"
+    },
+    "youtube:BUU0ggmUjpM": {
+      "title": "[스틱] 찔러맨 1편 5화",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:BVwAVbKYYeM": {
+      "title": "[MV] BTS(방탄소년단) _ DOPE(쩔어)",
+      "channel": "1theK (원더케이)"
+    },
+    "youtube:B_X7n0AaLqA": {
+      "title": "[한국관광공사+이날치+앰비규어스댄스컴퍼니 - 범 내려온다] 한국관광 해외홍보 영상(Feel the rhythm of Korea) l Ep.1 서울",
+      "channel": "한국관광공사TV"
+    },
+    "youtube:BcyBDG-e_iQ": {
+      "title": "[PUMP IT UP - PHOENIX 2] Cynical (시니컬) D23",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:BiorIyrjTHc": {
+      "title": "PRODUCE 101 (프로듀스 101) - PICK ME MV",
+      "channel": "STONE MUSIC"
+    },
+    "youtube:Bszf3WTL9Lk": {
+      "title": "[HIT] 개그콘서트 - '렛잇비' 송필근, 설 연휴 후유증 \"출근해야지\" 폭풍오열.20150222",
+      "channel": "KBS Entertain"
+    },
+    "youtube:ByirCSSopew": {
+      "title": "다시 시작된 그 게임, 무궁화 꽃이 피었습니다 | 오징어 게임 시즌2 | 넷플릭스",
+      "channel": "Netflix Korea 넷플릭스 코리아"
+    },
+    "youtube:Bz_uK_izhMQ": {
+      "title": "[큭쇼츠] 마술의 #달인 '그날' 김병만 선생 #Shorts | KBS 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:C1Kr1RcO2c0": {
+      "title": "[상암동 비디오] 전 국민이 'Be the Reds' 입던 시절  / 왓슈",
+      "channel": "YTN쏙 YTNSSOK"
+    },
+    "youtube:C7YADf9cfjE": {
+      "title": "˝이 무슨 퐝당한 시츄에이숀~?˝ 집으로 돌아온 희진을 반기는 건 검고 낯선 사람들과,,👥 사랑,,,💗? | 프란체스카⏱오분순삭 MBC050131방송",
+      "channel": "오분순삭"
+    },
+    "youtube:CL0Z4yZVVWs": {
+      "title": "[B대면데이트]#1. 첫번째 데이트 이호창/34/재벌3세",
+      "channel": "피식대학Psick Univ"
+    },
+    "youtube:CLj9ijrdOWw": {
+      "title": "[싸펑피펑 스페셜] 쫄지 마, 연기야~ 돼소드 \"피 팍팍 나고시퍼!!\" 아는 형님(Knowing bros) 71회",
+      "channel": "JTBC Entertainment"
+    },
+    "youtube:CRR9Wsqf8Ls": {
+      "title": "[MV] Fin.K.L(핑클) _ 영원한 사랑",
+      "channel": "1theK (원더케이)"
+    },
+    "youtube:CbanaefvtK8": {
+      "title": "할 수 있 다ㅣ올림픽은 MBCㅣ2016 리우올림픽 펜싱 에페 결승 박상영 : 게자 임레",
+      "channel": "스탐"
+    },
+    "youtube:CjZEY6UVyZc": {
+      "title": "🔗god - Friday Night + 촛불하나ㅣZion.T ➡ godㅣ#라이브와이어 12화 | Mnet 250905 방송",
+      "channel": "Mnet TV"
+    },
+    "youtube:Ct6BUPvE2sM": {
+      "title": "PIKOTARO - PPAP (Pen Pineapple Apple Pen) (Long Version) (Official Video) [Ultra Records]",
+      "channel": "Ultra Records"
+    },
+    "youtube:CuI41taGDCE": {
+      "title": "[뿌까] 봄의 향기",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:D2oi5SQ7ltc": {
+      "title": "[크큭티비] 2023 설특집 스트리밍 : 달인 Best 몰아보기 | KBS 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:D3-5KZd0yXA": {
+      "title": "[Kiiiword] 라부부 언박싱📦",
+      "channel": "KiiiKiii"
+    },
+    "youtube:D968qfUZMUE": {
+      "title": "A2O LITE 'NEON' Official Video",
+      "channel": "A2O WORLD"
+    },
+    "youtube:DCYC58zNfOI": {
+      "title": "미야오 HANDS UP 퍼센트 챌린지🤣 | #MEOVV #HANDSUP #Shorts",
+      "channel": "FRONTING 프론팅"
+    },
+    "youtube:DKBP7VyV9ZM": {
+      "title": "우영우 팽나무 촬영지ㅣ '소덕동 이야기' 촬영장소는 창원 대산면 동부마을 #shorts #이상한변호사우영우 #우영우 #소덕동 #팽나무",
+      "channel": "경남신문"
+    },
+    "youtube:DRekclfJ804": {
+      "title": "[크큭티비] 개그콘서트 달인 : 614회 물마시기의 달인 '하마' 김병만 선생",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:DTE3oymdnok": {
+      "title": "무쇠팔 최동원⚾️ 그가 던진 것은 뜨거웠던 인생이었다! 2011년 9월 14일, 영웅은 영원한 전설이 되다 | KBS 스페셜 | KBS 20110925 방송",
+      "channel": "KBS 다큐"
+    },
+    "youtube:Db1_korYk6Y": {
+      "title": "신화(SHINHWA) - Wild Eyes [뮤직플러스] | KBS 20010901 방송",
+      "channel": "Again 가요톱10 : KBS KPOP Classic"
+    },
+    "youtube:DrtxS_zcieo": {
+      "title": "[#뿅뿅지구오락실2] 🌟김미미 레전드의 시작 (feat. 또루뀨막똫)🌟 지락이들이 말아주는 대환장 '오답 차력쇼' | #티전드",
+      "channel": "tvN D ENT"
+    },
+    "youtube:DzZbM2uwNNU": {
+      "title": "[05학번이즈백] 안녕, 로로코 1화 : 혁과 용남 끝나다",
+      "channel": "피식대학Psick Univ"
+    },
+    "youtube:EQ9cWy9GUCU": {
+      "title": "[크큭티비] 안생겨요 : 하아 진짜 아닌데.. 저기요! 나와봐요~",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:ETG5J2FxZnU": {
+      "title": "[SUB]내 직업 몰라? Google me 📲 | 디바마을 퀸가비👑 | EP01",
+      "channel": "가비 걸 GABEE GIRL"
+    },
+    "youtube:EgwNIHmzcLE": {
+      "title": "[#인기급상승] 곽윤기 뒷선수 시점, 고글 김아랑 아직 안 본 사람 없죠? 올림픽이 낳은 국가대표 선수들의 레전드 짤 비하인드🇰🇷 | #유퀴즈온더블럭 #디글",
+      "channel": "디글 :Diggle"
+    },
+    "youtube:EkBT8lq7YH8": {
+      "title": "\"최선을 다할 뿐\" 금메달을 놓고 맞붙은 한국 vs 한국 ｜2004 아테네 올림픽 배드민턴 남자 복식 결승",
+      "channel": "올림픽"
+    },
+    "youtube:Epv_8OxmMT8": {
+      "title": "[도전 골든벨] 1대 골든벨부터 10대 골든벨까지! 역대 골든벨 50번째 문제 모음 ｜ KBS 방송",
+      "channel": "에헤라 티비 : KBS LIFE"
+    },
+    "youtube:EyV7Ygyrb1g": {
+      "title": "\"새로운 여제\" \"람보르길리 맞네\" 김길리에 찬사 보낸 외신｜지금 올림픽",
+      "channel": "JTBC News"
+    },
+    "youtube:F4-SxcCO5d0": {
+      "title": "Girls' Generation 소녀시대 '훗 (Hoot)' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:FQKqZWGwmso": {
+      "title": "그동안 감사했습니다. | 장성규 | 마지막회 | 워크맨2",
+      "channel": "워크맨-Workman"
+    },
+    "youtube:FTPNQLnMdDQ": {
+      "title": "간 때문이야 | 흑백요리사: 요리 계급 전쟁",
+      "channel": "Netflix Korea 넷플릭스 코리아"
+    },
+    "youtube:FkweUESmoh8": {
+      "title": "[영상] 김보름 인터뷰 “왕따? 괴롭힘 당한 건 나” / KBS뉴스(News)",
+      "channel": "KBS News"
+    },
+    "youtube:Fsm-xGn8t2M": {
+      "title": "[크큭티비] 금요스트리밍 : 두분토론 몰아보기 1탄!",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:FzTDNsGmyBI": {
+      "title": "탈출 늑대 ‘늑구’ 생포…물고기 잡아 먹으며 버텼다 / KBS  2026.04.17.",
+      "channel": "KBS News"
+    },
+    "youtube:G0ChmBUkohA": {
+      "title": "[스틱] 찔러맨 3편 예고편",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:G0Mj_DepmGQ": {
+      "title": "\"정몽규 나가!\" 영상을 본 반응은? / #채널A #shorts #30짤",
+      "channel": "채널A News"
+    },
+    "youtube:GDIU3F3BVGQ": {
+      "title": "20세기말 전설의 Y2K 때 실제 있었던 일들 / 14F",
+      "channel": "14F 일사에프"
+    },
+    "youtube:Gnn4GRSzRXI": {
+      "title": "LE SSERAFIM (르세라핌) 'BOOMPALA' OFFICIAL PERFORMANCE FILM",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:GoBLWClS4ts": {
+      "title": "[릴레이댄스] 브레이브걸스(Brave Girls) - Rollin' (4K)",
+      "channel": "M2"
+    },
+    "youtube:GrK7Yliv0p0": {
+      "title": "장수원, 유라 AI 시대 로봇연기 레슨 [사랑과전쟁2] KBS 130913 방송",
+      "channel": "에헤라 티비 : KBS LIFE"
+    },
+    "youtube:H3t-B7rKSxw": {
+      "title": "[뿌까] 애니메이션 파트2 티저 영상 공개!",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:H3z-CXOB4iA": {
+      "title": "치열한 비주얼 싸움.. 본인 코너 오지 말라고 오지헌 멱살 잡는 마빡이 정종철 ㅋㅋ | 개콘 마빡이 KBS 방송 070128, 070204",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:H4OxkX1Jj3M": {
+      "title": "크레이지아케이드 꽁꽁 3D댄스",
+      "channel": "넥슨 YouTube"
+    },
+    "youtube:H4dGpz6cnHo": {
+      "title": "The Backrooms (Found Footage)",
+      "channel": "Kane Pixels"
+    },
+    "youtube:HA68ctIWaVw": {
+      "title": "[자막뉴스] 네티즌 '돈쭐'에 영업중단...한 치킨집에 무슨 일이? / YTN",
+      "channel": " YTN"
+    },
+    "youtube:HALG3Ty52mY": {
+      "title": "[BE ORIGINAL] Jimin(지민) 'Like Crazy' (4K)",
+      "channel": "STUDIO CHOOM [스튜디오 춤]"
+    },
+    "youtube:HLkDrMdZ8ZI": {
+      "title": "[푹 쉬면 다행이야] 호흡이 척척🎶 god와 박진영의 ＜촛불 하나＞ 리허설 무대, MBC 251110 방송",
+      "channel": "MBCentertainment"
+    },
+    "youtube:HSAC-m_zWYc": {
+      "title": "SEVENTEEN(세븐틴) - Wild Eyes(Original: SHINHWA) [The 2016 KBS Song Festival / ENG / 2016.12.29]",
+      "channel": "KBS WORLD TV"
+    },
+    "youtube:HV3K6yTQUq0": {
+      "title": "줄다리기 달인 | 개그콘서트 Gagconcert | KBS 250831 방송",
+      "channel": " 개그콘서트"
+    },
+    "youtube:Hu_sQgGx_p0": {
+      "title": "듀스(DEUX) - 나를 돌아봐 [뮤직스테이션] | KBS 19930531 방송",
+      "channel": "Again 가요톱10 : KBS KPOP Classic"
+    },
+    "youtube:I5pee7L9Kr8": {
+      "title": "전설은 아니고 레/전/드였던 김수로의 꼭짓점 D.A.N.C.E😎🕺 [상상플러스 레전드 11화] | KBS 060131 방송",
+      "channel": "KBS Entertain: 깔깔티비"
+    },
+    "youtube:I7I1LScjNsw": {
+      "title": "안본사이에…?🙄 “찐친 완전체\"에게 래호재희의 신메뉴 대.공.개 하기 (+찐친여행 스포)",
+      "channel": "LeoJ Makeup"
+    },
+    "youtube:IET5MfmbnhQ": {
+      "title": "젠슨 황, 이재용·정의선과 치맥·러브샷...'AI 깐부' 맺었다 / YTN",
+      "channel": " YTN"
+    },
+    "youtube:IHNzOHi8sJs": {
+      "title": "BLACKPINK - ‘뚜두뚜두 (DDU-DU DDU-DU)’ M/V",
+      "channel": "BLACKPINK"
+    },
+    "youtube:IJRo4GJqTfE": {
+      "title": "촛불하나",
+      "channel": "지오디 (god) - Topic"
+    },
+    "youtube:IPFuUk3pvLY": {
+      "title": "\"죄책감 줄여보자\" 열풍 불었던 '제로슈거' 소주, 알고 보니… / JTBC 뉴스룸",
+      "channel": "JTBC News"
+    },
+    "youtube:ITvNeFBSpEs": {
+      "title": "Tom Holland doesn't need rizz. he plays the long game #shorts",
+      "channel": "BuzzFeed Celeb"
+    },
+    "youtube:IbtxpXFykhM": {
+      "title": "＂히끄를 만나고 달라진 삶＂ 애교냥이에 힐링😚 길냥이→스타냥이가 된 제주도에 사는 고양이 히끄!｜팩추얼｜JTBC 210327 방송 외",
+      "channel": "JTBC Life"
+    },
+    "youtube:JB76pi1Jvyw": {
+      "title": "죽이는 아이디어가 진짜 널 죽이는거였냐💦 #개그콘서트 #마빡이 #김시덕",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:JBrZSPFWY0k": {
+      "title": "[브랜대웅] 대웅 직원들이 직접 부른  'NEW 간 때문이야' SONG 뮤직비디오🎬",
+      "channel": "대웅제약"
+    },
+    "youtube:JO-EOAQM4qc": {
+      "title": "친한 친구 이름 대기",
+      "channel": "STAYC"
+    },
+    "youtube:JWZmdWP67DA": {
+      "title": "런던의 불닭볶음면 도전!!  //  FIRE NOODLE CHALLENGE!!",
+      "channel": "영국남자 Korean Englishman"
+    },
+    "youtube:J_JOkJOmFNo": {
+      "title": "[올 타임 레전드] 넝쿨째 굴러온 시월드 ＜넝쿨째 굴러온 당신＞ [연중 라이브] | KBS 210219 방송",
+      "channel": "KBS Entertain"
+    },
+    "youtube:JdARgD321wA": {
+      "title": "붉은악마 응원가 - 8. 승리를 위하여",
+      "channel": "붉은악마 \"리얼레드\" - Reddevil Realred YouTube Channel"
+    },
+    "youtube:Jfyg8lwHD20": {
+      "title": "최대 난제 탕수육 부먹 vs 찍먹! ′과학적′으로 분석해본다면...? #유퀴즈온더블럭 | YOU QUIZ ON THE BLOCK EP.71",
+      "channel": "tvN Joy"
+    },
+    "youtube:Jk98yaHF9VY": {
+      "title": "(여자)아이들 - TOMBOY Challenge | (G)I-DLE 톰보이 챌린지 #shorts",
+      "channel": "FRONTING 프론팅"
+    },
+    "youtube:JnQu_5O4lh4": {
+      "title": "[스맨파/3회] 리더 계급 댄스 비디오 (Choreo by 위댐보이즈 바타) | 새삥 (Prod. ZICO) @계급미션#스맨파 | Mnet 220906 방송",
+      "channel": "The CHOOM (더 춤)"
+    },
+    "youtube:KARSCdB946A": {
+      "title": "[곤지암] 갑툭튀 장면 모음 | 위하준 박지현 오아연 문예원 박성훈",
+      "channel": "쇼박스 SHOWBOX"
+    },
+    "youtube:KJg7Wi7D3oo": {
+      "title": "In To The Arena",
+      "channel": "신해철 - Topic"
+    },
+    "youtube:KJuFjhtiEfY": {
+      "title": "[PUMP IT UP - PHOENIX 2] Dizzy Dance, Street Light (취낙원무) D18",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:KNexS61fjus": {
+      "title": "LE SSERAFIM (르세라핌) 'Smart' OFFICIAL MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:KX1LgI-dfT4": {
+      "title": "[마이리틀텔레비전1] 코딱지 친구들 안녕! 동심의 끝! 색종이 아저씨 김영만의 영맨 티비",
+      "channel": "올끌 (All of MBClassic)"
+    },
+    "youtube:KYaAa0TEtYQ": {
+      "title": "\"약과에 빠졌어요\"...'약켓팅'·'품절 대란' 약과의 재발견 / YTN",
+      "channel": " YTN"
+    },
+    "youtube:KpJBkeTyvp8": {
+      "title": "❝형님 먼저, 아우 먼저❞ | 2025년 60주년 농심, '농심라면'",
+      "channel": "농심 nongshim"
+    },
+    "youtube:KyJ8uQNTBBM": {
+      "title": "화성인 바이러스 - Ep.241 : 치즈중독녀의 치즈범벅 사육식단!",
+      "channel": "tvN Joy"
+    },
+    "youtube:L-JgOi4KyqM": {
+      "title": "[뿌까] 아뵤랑 가루가 싸워요! 싸움 중재하는 법",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:LFINgZRdfEw": {
+      "title": "HAPPY(prod.hedyy) _  차노을 | 랩 뮤직비디오",
+      "channel": "노을이의 작업실"
+    },
+    "youtube:LFmWxuL3I1g": {
+      "title": "[평창] 눈물 쏟은 이상화..맞수 고다이라와 아름다운 경쟁",
+      "channel": "MBCNEWS"
+    },
+    "youtube:LrX5GBwn_Xc": {
+      "title": "[청춘불패⛺️ 시즌1 #5] 성인돌 나르샤❤️ 천호동에서 탄생한 강철 치아?! 매운맛 걸그룹 | KBS 091120 방송",
+      "channel": "KBS StarTV: 인물사전"
+    },
+    "youtube:MEYzqH2EJ-o": {
+      "title": "[우루사] 두리하고 뭉실한 소리는 맑눈광을 불안하게 해요 I 2023 차두리 X김아영 간 때문이야 I 우루사 CF #shorts",
+      "channel": "대웅제약"
+    },
+    "youtube:MKuEvJ8Hqm0": {
+      "title": "사람들의 공감을 이끌어 낸 ＜렛잇비＞ [개그 콘서트/Gag Concert] 20200229",
+      "channel": "KBS Entertain"
+    },
+    "youtube:MPywGQPLJPo": {
+      "title": "【MV】可愛くてごめん／高嶺のなでしこ【HoneyWorks】",
+      "channel": "高嶺のなでしこ Official"
+    },
+    "youtube:MUaxCa8t7LM": {
+      "title": "촛불하나 - god [광복 80주년 특별 생방송 - 우리는 대한민국] | KBS 250815 방송",
+      "channel": "KBS 레전드 케이팝"
+    },
+    "youtube:M_e8oo3j7E4": {
+      "title": "#의료진 #덕분에 챌린지 참여방법",
+      "channel": "보건복지부TV"
+    },
+    "youtube:MdliP3k28o0": {
+      "title": "'야신' 김성근이 9회 말 역전을 꿈꾸는 이들에게 전하는 메시지 | SBS스페셜",
+      "channel": "달리 [SBS DALI] - SBS 공식 교양 채널"
+    },
+    "youtube:MhQKe-aERsU": {
+      "title": "Ed Sheeran - Shape Of You ( cover by J.Fla )",
+      "channel": "JFlaMusic"
+    },
+    "youtube:MkbEjHULSnQ": {
+      "title": "[티비냥] 버스 안에서의 복통 편💩 하나님 부처님 알라신 한번만 살려주세요. 예? 저 진짜 착하게 살게요 ༼;´༎ຶ ۝༎ຶ`༽ | #롤러코스터 #남녀탐구생활 100313",
+      "channel": "디글 클래식 :Diggle Classic"
+    },
+    "youtube:MlcNCcxdciM": {
+      "title": "PENG-SOO 펭수 '자이언트 펭TV(Giant Peng TV Opening)' M/V (Director's cut)",
+      "channel": "자이언트 펭TV"
+    },
+    "youtube:NFnEPyXapEQ": {
+      "title": "2014_비락식혜(으리의 김보성,20초)",
+      "channel": "팔도 공식 채널"
+    },
+    "youtube:NLbEWqnc3gs": {
+      "title": "[오늘의 영상]“왼손은 거들 뿐”…슬램덩크 찐 덕후들이 떴다",
+      "channel": "채널A News"
+    },
+    "youtube:NPqtL1dtrlA": {
+      "title": "[MV] BESTie(베스티) _ Love Options(연애의 조건)",
+      "channel": "1theK (원더케이)"
+    },
+    "youtube:NaAEgpZMZU8": {
+      "title": "[스페셜] 조선의 4번 타자 이대호, 몬스터즈의 '진정한' 4번 타자가 되기까지! | 최강야구 | JTBC 230515 방송",
+      "channel": "JTBC Entertainment"
+    },
+    "youtube:Nn8pgNZPMwg": {
+      "title": "조성모 아시나요 뮤직비디오 오리지널® 4K복원 / Legendary Kpop Music Video",
+      "channel": "김세훈 감독의 K-POP 뮤직비디오"
+    },
+    "youtube:NnTEZCxhxF4": {
+      "title": "[BE ORIGINAL] LE SSERAFIM(르세라핌) 'UNFORGIVEN (feat. Nile Rodgers)' (4K)",
+      "channel": "STUDIO CHOOM [스튜디오 춤]"
+    },
+    "youtube:NqlzTlfqTnA": {
+      "title": "(감탄 주의) 투수 손짓만 봐도 모든 걸 알고 있는 감독?! 김성근이 야신이라 불리는 이유 ㄷㄷ｜최강야구｜JTBC 241111 방송",
+      "channel": "JTBC Voyage"
+    },
+    "youtube:NsY-9MCOIAQ": {
+      "title": "STAYC(스테이씨) 'ASAP' MV",
+      "channel": "STAYC"
+    },
+    "youtube:O1wh4bv7oLo": {
+      "title": "[JTALK] 'SKY 캐슬' 염정아 편, 아갈머리 대사에 쾌감",
+      "channel": "JTBC JTALK"
+    },
+    "youtube:O8xT5OAnHYs": {
+      "title": "[스페셜] 몬스터즈를 승리로 이끈 주역, '야신' 김성근 감독의 짜릿한 작전 성공의 순간들⚡ | 최강야구 | JTBC 240122 방송",
+      "channel": "JTBC Entertainment"
+    },
+    "youtube:OFlxQZNWNMU": {
+      "title": "[MV] 지오디 (god) - 길",
+      "channel": "RIAK OFFICIAL"
+    },
+    "youtube:OIF0MR9XT0Q": {
+      "title": "[스틱] 찔러맨 3편 프롤로그",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:OeDCRNHd4wo": {
+      "title": "[#강연자들] ※방송최초※ 마취없이 암 수술 하는 독기! 야신 김성근 감독님이 젊은 세대에게 전하는 진심이 담긴 메시지ㅣ#김성근 #오은영 MBC240712방송",
+      "channel": "엠뚜루마뚜루 : MBC 공식 종합 채널"
+    },
+    "youtube:Or6EgCUubOo": {
+      "title": "[이말년 씨리즈] Ep. 1 암내 대장 뿍뿍이",
+      "channel": "네이버웹툰"
+    },
+    "youtube:Os_heh8vPfs": {
+      "title": "aespa 에스파 'Spicy' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:OyVlUipl-J4": {
+      "title": "[무도] 유난히 쭈구리였던 어릴 적 명수🥲 혼자인 명수를 위해 모인 칭구들! 근데 이제 아이들이 꽤나 조숙하네요... '명수는 12살' 1편 MBC111203방송",
+      "channel": "올끌 (All of MBClassic)"
+    },
+    "youtube:P3j4RexyOBI": {
+      "title": "YENA(최예나) - '캐치 캐치' Dance Practice Video",
+      "channel": "YENA(최예나)"
+    },
+    "youtube:PPI9qt6_2-k": {
+      "title": "[크큭티비] 크큭정주행 : 폭소클럽 FULL VOD | ep.09 | KBS 021227 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:PSrcQoFz4XM": {
+      "title": "엄마! 나 챔피언 먹었어~ 4전 5기 영원한 챔피언 권투선수 홍수환의 진정한 도전",
+      "channel": "가족의 힘"
+    },
+    "youtube:PV1U2Qa9Xwc": {
+      "title": "크큭티비 : 070325 385회 개그콘서트 마빡이 박준형, 정종철, 김대범, 김시덕",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:PXv1o9sV1H8": {
+      "title": "GOT7 “Stop stop it(하지하지마)” M/V Dance Ver.",
+      "channel": "JYP Entertainment"
+    },
+    "youtube:PYHaUoApEDE": {
+      "title": "[PUMP IT UP - PHOENIX 2] Cynical (시니컬) D19",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:PnaKtFPlKoo": {
+      "title": "맥도날드에서 랩으로 주문하는 존박(with 로꼬)",
+      "channel": "존이냐박이냐"
+    },
+    "youtube:Po5fv-UlcCk": {
+      "title": "추억의 세기말 가수 소환…온라인 탑골공원 열풍 / 연합뉴스TV (YonhapnewsTV)",
+      "channel": "연합뉴스TV"
+    },
+    "youtube:Qa5ve47TD4E": {
+      "title": "Baby V.O.X - Get Up, 베이비복스 - 겟 업, Music Camp 19990710",
+      "channel": "MBCkpop"
+    },
+    "youtube:Qakfh0t8PWg": {
+      "title": "[스틱] 찔러맨 1편 1화",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:Qc7_zRjH808": {
+      "title": "FIFTY FIFTY (피프티피프티) - 'Cupid'  Official MV",
+      "channel": "FIFTY FIFTY Official"
+    },
+    "youtube:QcjzkCy3HUQ": {
+      "title": "[뿌까] 칭❤︎소소, 과거 한 때 연인?",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:Qcp47ImNGYw": {
+      "title": "신화(Shinhwa) - 해결사 [브라보신세대] | KBS 19980429 방송",
+      "channel": "Again 가요톱10 : KBS KPOP Classic"
+    },
+    "youtube:QdRCMFCzFYM": {
+      "title": "티라미수 케익 밈 본인 등판 #김성철 의 챌린지를 공개합니다🍰",
+      "channel": "싱글즈"
+    },
+    "youtube:Qpf26PtBXgo": {
+      "title": "Girls' Generation 소녀시대 'FOREVER 1' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:R2VY8qyLmQI": {
+      "title": "BOYNEXTDOOR (보이넥스트도어) 'One and Only' Official MV (Performance ver.)",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:R79irpUkncU": {
+      "title": "\"1초 오심, 그때를 기억하시나요?\" 런던올림픽 최악의 판정, 누구보다 마음 아플 신아람 선수에게 금메달과 그녀의 노력에 뜨거운 박수를 쳐 준 대한민국 사람들｜어머니 전｜알고e즘",
+      "channel": "EBSCulture (EBS 교양)"
+    },
+    "youtube:R8uY1qxApkw": {
+      "title": "\"4대 미드 보존의 법칙\" | 2022 월드 챔피언십",
+      "channel": "LCK"
+    },
+    "youtube:RA-l1g4Mrq0": {
+      "title": "무조건 유행할 것 같다는 2025년 MZ 신조어",
+      "channel": "빠더너스 BDNS"
+    },
+    "youtube:REyEtEuXQd8": {
+      "title": "[우루사] 차두리 X 김아영 2023 간 때문이야 FULL",
+      "channel": "대웅제약_컨슈머헬스케어"
+    },
+    "youtube:RHVFijc9MEM": {
+      "title": "\"마빡이, 8년 만에 무대에 올렸어요\" 30년차 개그맨, 박준형을 만든 것들 l 리즈콘서트 박준형 2부",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:RHVq3kZuH4U": {
+      "title": "[PUMP IT UP - PHOENIX] Yoropiku Pikuyoro ! (요로피쿠 피쿠요로 !) D24",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:RMGlxorcypk": {
+      "title": "[뿌까] 라떼는 말이야~ 거품 키스! 내 입술 따뜻한 커피처럼",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:ROeJPKkDSIg": {
+      "title": "이상한 변호사 우영우 고래에 숨겨진 비밀 이야기 ※스포주의※",
+      "channel": "뉴스1 연예TV"
+    },
+    "youtube:Rc2JQpKRuhg": {
+      "title": "간.절.하.게 다시 보고픈 조합 ❤여진구X김유정❤ 떡잎부터 남달랐던 연기력 | #해를품은달 #엠깨비 MBC120104방송",
+      "channel": "엠뚜루마뚜루 : MBC 공식 종합 채널"
+    },
+    "youtube:RdBoyzmKOVY": {
+      "title": "파리의 연인 4회 핵심만 다시 또보기🔎＂애기야 가자＂ 《박신양, 김정은, 이동건, 김서형 / 드라마 또보기 / 스브스캐치》",
+      "channel": "SBS Catch"
+    },
+    "youtube:Rr7iWqwqtJk": {
+      "title": "[PUMP IT UP - PHOENIX 2] BLAZOR (블레이저) D24",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:Rrf8uQFvICE": {
+      "title": "NewJeans (뉴진스) 'Hype Boy' Official MV (MINJI ver.)",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:S1lBDUyMusw": {
+      "title": "[HIT] 개그콘서트 - '렛잇비' 송필근 \"직장인이 일하기 싫은 계절? 사계절\". 20150607",
+      "channel": "KBS Entertain"
+    },
+    "youtube:SNb4OmaeEq0": {
+      "title": "[뿌까] 애니메이션 뿌까 파트1 티저",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:SSMuzZcYbww": {
+      "title": "Infinite Challenge, Gangbyeon Expressway(1) #03, 강변북로 가요제(1) 20070707",
+      "channel": "MBCentertainment"
+    },
+    "youtube:SXkhnmdxVYw": {
+      "title": "[더 퍼스트 슬램덩크] 1차 예고편",
+      "channel": "SMG HOLDINGS CO.,LTD."
+    },
+    "youtube:SYcHS5UHmFY": {
+      "title": "[추억팔이 1탄] 'MSN·버디버디·네이트온·카톡' 이거 알면 너도 최소 000! // 이투데이TV",
+      "channel": "이투데이TV"
+    },
+    "youtube:SbNgWiYaTwc": {
+      "title": "[#유퀴즈온더블럭] 일평생 징크스에 갇혀 사는 야신 김성근🔥 4일 내내 한 팬티만 고집했던 김성근 감독의 지긋지긋한(?) 징크스 이야기⚾️",
+      "channel": "디글 클래식 :Diggle Classic"
+    },
+    "youtube:SygWDIfYeqE": {
+      "title": "14개 대회 연속 우승 대기록의 주인공!! 배드민턴 올림픽 레전드 김동문이 전합니다 | 원광대 스포츠과학부 교수 김동문 | 전주MBC 반갑습니다 | 전주MBC 210731 방송",
+      "channel": "전주MBC Original"
+    },
+    "youtube:T9RUDILLmS0": {
+      "title": "show me the money6 [7회/단독] 에이솔&우원재 vs 조우찬&넉살 @ 팀 배틀 미션 170811 EP.7",
+      "channel": "Mnet TV"
+    },
+    "youtube:TgIu38fUnio": {
+      "title": "[크레이지아케이드 공식 방송 CATV] 1회. 복불복 먹방 대결쇼!_FULL",
+      "channel": "오스카 엔터테인먼트"
+    },
+    "youtube:U7mPqycQ0tQ": {
+      "title": "Girls' Generation 소녀시대 'Gee' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:U8-0vEQNoyE": {
+      "title": "2년 만에 국내 복귀하는 '지메시'…수원FC 위민 합류 / 연합뉴스TV (YonhapnewsTV)",
+      "channel": "연합뉴스TV"
+    },
+    "youtube:UCvZyNQDYB4": {
+      "title": "god - 촛불 하나  [강남페스티벌 영동대로 K-POP 콘서트 2025] | KBS 251014 방송",
+      "channel": "KBS Kpop"
+    },
+    "youtube:UiIDzqrZIX0": {
+      "title": "[크큭티비] 개그콘서트 달인 : 523회 염력의 달인 '호이' 김병만 선생",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:UuV2BmJ1p_I": {
+      "title": "[MV] ZICO(지코) _ Any song(아무노래)",
+      "channel": "1theK (원더케이)"
+    },
+    "youtube:V2V9-9VhYJo": {
+      "title": "ILLIT (아일릿) '체포하겠어 (You’re Under Arrest)’ Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:V8S--05LCSo": {
+      "title": "[#미스터트롯] 트롯의 신세계를 보여준 임영웅의 봐도봐도 또 보고 싶은 미스터트롯 경연무대 전체 모음! #TV조선조이 #TVCHOSUNJOY",
+      "channel": "TVCHOSUN JOY"
+    },
+    "youtube:VBmD6Mq1vik": {
+      "title": "[리플레이] 이을용의 그림 같은 프리킥골과 마지막을 장식하는 송종국의 골(ft. 차두리)💥 ｜2002 FIFA 월드컵 한국/일본",
+      "channel": "JTBC Sports"
+    },
+    "youtube:VNKU4hSz3SU": {
+      "title": "MattyBRaps - Little Bit (feat. Haschak Sisters)",
+      "channel": "MattyBRaps"
+    },
+    "youtube:VTASffPQGhY": {
+      "title": "SHINee 샤이니 '누난 너무 예뻐 (Replay)' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:VTDw-VWYpVg": {
+      "title": "[MV] Orange Caramel - 샹하이 로맨스",
+      "channel": "PLEDIS ENTERTAINMENT"
+    },
+    "youtube:ViFHruS6oO8": {
+      "title": "HALCALI / おつかれSUMMER (Official Music Video)",
+      "channel": "FOR LIFE MUSIC ENTERTAINMENT"
+    },
+    "youtube:Vk5-c_v4gMU": {
+      "title": "ILLIT (아일릿) ‘Magnetic’ Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:Vp9I_m6znMM": {
+      "title": "[BE ORIGINAL] ITZY(있지) 'WANNABE' (4K)",
+      "channel": "STUDIO CHOOM [스튜디오 춤]"
+    },
+    "youtube:VrbEPUXD_BY": {
+      "title": "god - 촛불 하나 [KBS대기획 ㅇㅁㄷ 지오디] | KBS 230928 방송",
+      "channel": "KBS Kpop"
+    },
+    "youtube:Vu_kdZNcltM": {
+      "title": "[희귀자료] 베이비복스 ‘야야야’ @1998년 리듬천국 | 퀴음사 화요일 저녁 8시 본방송 200421 EP.4",
+      "channel": "Mnet TV"
+    },
+    "youtube:VvxmFaxJRTw": {
+      "title": "힘들어야 웃긴 개그😨 #개그콘서트 #마빡이 #정종철",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:VysCULEzWuA": {
+      "title": "[페이스캠4K] 지수 'ADDICTED' (JISOO FaceCam) @SBS Inkigayo 261108",
+      "channel": "SBSKPOP ZOOM"
+    },
+    "youtube:WMweEpGlu_U": {
+      "title": "BTS (방탄소년단) 'Butter' Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:WgHDx2cSASk": {
+      "title": "[남자의 자격 ＃96][2010 송년의 밤 2부] ♬넬라판타지아~♪ 저만 가슴 뭉클해지나요? (그리고 화려한 공연들..★) ❘ KBS 101226 방송",
+      "channel": "KBS Entertain: 깔깔티비"
+    },
+    "youtube:X7soUqSvey0": {
+      "title": "[개콘 달인] 저는 '영감'이 넘치는 사람. 조형예술의 달인 '고물' 김병만 선생 l KBS 091004, 091011, 091018 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:XS6ysDFTbLU": {
+      "title": "Bill Gates ALS Ice Bucket Challenge",
+      "channel": "Bill Gates"
+    },
+    "youtube:XgfkswWJhp0": {
+      "title": "지수 FLOWER Challenge🌹 | JISOO 꽃 챌린지 #shorts",
+      "channel": "FRONTING 프론팅"
+    },
+    "youtube:XqZsoesa55w": {
+      "title": "Baby Shark Dance | #babyshark Most Viewed Video | Animal Songs | PINKFONG Songs for Children",
+      "channel": "Baby Shark - Pinkfong Kids’ Songs & Stories"
+    },
+    "youtube:XyUGtgfvRjI": {
+      "title": "The Shark Dance | Sing Along with Baby Shark | Pinkfong Songs for Children",
+      "channel": "Baby Shark - Pinkfong Kids’ Songs & Stories"
+    },
+    "youtube:Y0QYWychk68": {
+      "title": "2017 오버워치 월드컵  |  대한민국 대표팀 인터뷰",
+      "channel": "오버워치"
+    },
+    "youtube:Y8JFxS1HlDo": {
+      "title": "IVE 아이브 'LOVE DIVE' MV",
+      "channel": "STARSHIP"
+    },
+    "youtube:YXnYYA8BKHc": {
+      "title": "찔러맨 리부트 4화 - 더 파워 (中)",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:YuEVcF9Ivi0": {
+      "title": "몬주익의 언덕을 극복한 몬주익의 영웅ㅣ올림픽은 MBCㅣ1992 바르셀로나 올림픽 남자 마라톤 황영조",
+      "channel": "스탐"
+    },
+    "youtube:ZLJuc-2Mn_A": {
+      "title": "[8月의 무도] 🥟어머니의 사랑이 배송 완료되었습니다📦 “배달의 무도” 2편 infinite challenge",
+      "channel": "올끌 (All of MBClassic)"
+    },
+    "youtube:ZLvjMOpIsyo": {
+      "title": "[#shorts] ★2002 월드컵★ 개막 직전 붉은악마 티셔츠 품귀 현상 | KBS방송",
+      "channel": "옛날티비 : KBS Archive"
+    },
+    "youtube:ZRebVq_TseY": {
+      "title": "[MV] SS501 _ U R Man",
+      "channel": "1theK (원더케이)"
+    },
+    "youtube:ZTpLdZnmlXk": {
+      "title": "줄게 - 조현아 [뮤직뱅크/Music Bank] | KBS 240705 방송",
+      "channel": "KBS Kpop"
+    },
+    "youtube:ZVU1J-WKfz4": {
+      "title": "[스틱] 찔러맨 2편 4화",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:ZZvIVRQ4E7I": {
+      "title": "TVアニメ「しかのこのこのここしたんたん」ノンクレジットオープニング映像『シカ色デイズ』",
+      "channel": "TWIN ENGINE"
+    },
+    "youtube:ZkFuu8sx9NQ": {
+      "title": "[ENG]여은파(매운맛)화사x혜진x나래 새벽4시 한강!주차된 차들에 웬 습기?!이습기들아!!Hwasa&Narae&Hyejin–Night Eating Show(Seoul/Korea)",
+      "channel": "나혼자산다 STUDIO"
+    },
+    "youtube:Zv6JKobJyFY": {
+      "title": "BTS (방탄소년단) 'Hooligan' Official Performance Video",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:_-GwbFEU99E": {
+      "title": "[다시, 올림픽] 애국가 영상에 빠지지 않던 장면, 황영조의 마라톤 금메달...경기장엔 손기정이 기다리고 있었다 / JTBC News",
+      "channel": "JTBC News"
+    },
+    "youtube:_MEK-bAAfjQ": {
+      "title": "따름🏃따름🏃🏃🏃🏃🏃 #TWS #따름챌린지",
+      "channel": "TWS"
+    },
+    "youtube:_QTx1lw740A": {
+      "title": "[KCON LA 2024] god - 촛불하나 (One Candle) | Mnet 240814 방송",
+      "channel": "KCON official"
+    },
+    "youtube:_c-cZPbIakY": {
+      "title": "god – 촛불 하나 [불후의 명곡2 전설을 노래하다/Immortal Songs 2] | KBS 250621 방송",
+      "channel": "KBS 레전드 케이팝"
+    },
+    "youtube:_kNFZzIvErw": {
+      "title": "[지식iN 20주년] Q.제가 MZ세대가 맞나요?",
+      "channel": "네이버 NAVER"
+    },
+    "youtube:_oRFSxj3XSY": {
+      "title": "[PUMP IT UP - PHOENIX 2] Legendary Dominion (레전더리 도미니언) D27",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:_vlni9o-vVo": {
+      "title": "[스틱] 찔러맨 1편 2화",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:a1vHjBy85TU": {
+      "title": "CORTIS (코르티스) 'REDRED' Conceptual Performance Film",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:a757VHcoJUc": {
+      "title": "[명대사 탄생 비화] ＂너나 잘하세요＂ 박찬욱(Park Chan Wook) 감독 경험에서 나온 말! 방구석1열(movieroom) 46회",
+      "channel": "JTBC Entertainment"
+    },
+    "youtube:aC9ycFZWhfk": {
+      "title": "[EN/JP] [스우파2/3회] 리더 계급 댄스 비디오 (Choreo by 베베 바다) | Smoke @계급 미션 #스트릿우먼파이터2 | Mnet 230905 방송",
+      "channel": "The CHOOM (더 춤)"
+    },
+    "youtube:aK1zxCo7vUA": {
+      "title": "재료는 들기름으로 하겠습니다. 근데 이제 최강록과 승우아빠를 곁들인. | 흑백요리사: 요리 계급 전쟁 | 넷플릭스",
+      "channel": "Netflix Korea 넷플릭스 코리아"
+    },
+    "youtube:aPkCAqOq9zk": {
+      "title": "라면 먹고 갈래요 - 라면 끓여줘요 - 라면이나 끓여 - 내가 라면으로 보이니 전설의 라면 시리즈 [봄날은 간다] #홍진경의영화로운덕후생활 EP.97",
+      "channel": "tvN Joy"
+    },
+    "youtube:aSwn8u9dq7U": {
+      "title": "[PUMP IT UP - PHOENIX 2] BLAZOR (블레이저) S22",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:aWP6guLTsuQ": {
+      "title": "박진영 & god - 촛불 하나 [KBS 대기획 – 딴따라 JYP 박진영] | KBS 240916 방송",
+      "channel": "KBS Kpop"
+    },
+    "youtube:a_0wpolY6bU": {
+      "title": "[MV] SG Wannabe(SG워너비) _ Timeless",
+      "channel": "1theK (원더케이)"
+    },
+    "youtube:aeaJ05OG4qY": {
+      "title": "[K-Choreo 8K] 지오디 직캠 '촛불하나' (god Choreography) @KBS 대기획 ‘ㅇㅁㄷ 지오디’ 230928",
+      "channel": "KBS Kpop"
+    },
+    "youtube:askghfiyH3E": {
+      "title": "[Weekly Idol] 신화 'Wild Eyes' 2배속 댄스 최초공개! l EP.287",
+      "channel": "ALL THE K-POP"
+    },
+    "youtube:b96oSVw75lA": {
+      "title": "오징어 게임 | 공식 예고편 | 넷플릭스",
+      "channel": "Netflix Korea 넷플릭스 코리아"
+    },
+    "youtube:bGeUZwMUNHc": {
+      "title": "💝'러브하우스' 건축가가 지은 급(?)이 다른 본인 집😮!! 📌[Full영상]은 댓글 링크 확인!! #shorts #집공사",
+      "channel": "한국일보(hankookilbo.com)"
+    },
+    "youtube:bNKXxwOQYB8": {
+      "title": "LE SSERAFIM (르세라핌) 'EASY' OFFICIAL MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:bVwG1sdShiY": {
+      "title": "[엔딩] 누군가의 엄마였고 딸이었고 ′나′였을 그대들에게 눈이 부시게(Dazzling) 12회",
+      "channel": "JTBC Drama"
+    },
+    "youtube:bYAP2Asrclg": {
+      "title": "[1박2일 시즌1 레전드 #94] 진짜 나왔다 \"나만 아니면 돼↗! 모음\" 살벌한 복불복판에서 살아남으려면 동료애 따윈 버렷!!",
+      "channel": "KBS Entertain: 깔깔티비"
+    },
+    "youtube:bmqaZMc1jnc": {
+      "title": "RIIZE 라이즈 'Get A Guitar' MV (Performance Ver.)",
+      "channel": "SMTOWN"
+    },
+    "youtube:c330ov8bsxI": {
+      "title": "Hearts2Hearts(하츠투하츠) 'RUDE!' (4K) | STUDIO CHOOM ORIGINAL",
+      "channel": "STUDIO CHOOM [스튜디오 춤]"
+    },
+    "youtube:cBY5gg7t9fg": {
+      "title": "[크큭티비] 봉숭아학당 : 312회 출산드라님! 요즘 다이어트 하신다면서요?",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:cD6lvujPcoA": {
+      "title": "[스틱] 겟타맨 본편 오프닝 데모",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:caooKcGKLAc": {
+      "title": "전 국민의 다 아는 박세리의 전설의 명경기! 1998 US 오픈 | KBS 210708 방송",
+      "channel": "KBS Entertain"
+    },
+    "youtube:cqDkL0BjBBY": {
+      "title": "간 때문이야🎼 노래 부르는 앵무새ㅋㅋ #shorts 풀영상 보기 👉 bit.ly/3BjDd7Y",
+      "channel": "SBS TV동물농장x애니멀봐"
+    },
+    "youtube:cvDlsxXeyRs": {
+      "title": "[크큭티비] 멘붕스쿨 : 655회 갸루상이무니다! 갸루상은 사진을 찍을 수 없스무니다!",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:cztI-LBODN0": {
+      "title": "[우루사] 차두리X김아영 2023 간때문이야 Short 상사 편",
+      "channel": "대웅제약_컨슈머헬스케어"
+    },
+    "youtube:czuXPQk6X4c": {
+      "title": "열심히 일한 당신 떠나라 // 힐링프로그램",
+      "channel": "서귀포119"
+    },
+    "youtube:d4GaQ30slGI": {
+      "title": "EP6-09 ❄명장면❄ \"날이 좋아서, 날이 좋지 않아서, 날이 적당해서\" 공유의 고백 | 도깨비",
+      "channel": "tvN DRAMA"
+    },
+    "youtube:d9P6Srfd1vg": {
+      "title": "아기판다 푸바오, 1년간의 성장 기록 다큐멘터리  | 에버랜드 판다월드 #푸바오 (Panda FuBao)",
+      "channel": "에버랜드 - EVERLAND"
+    },
+    "youtube:dMVlFBedhcs": {
+      "title": "소녀시대 - 다시 만난 세계 #무대모음 #인기가요",
+      "channel": "SBS 옛날 예능 - 빽능"
+    },
+    "youtube:dgvf3uQNzbI": {
+      "title": "[고향에서 온 편지] 타잔이 십원짜리 팬티를 입고~ | EP.23",
+      "channel": "SBS 옛날 예능 - 빽능"
+    },
+    "youtube:dh8_ydRcslg": {
+      "title": "해외서 난리난 사격 김예지…'2천만뷰 영상' 머스크도 댓글을 #소셜픽 / JTBC 아침&",
+      "channel": "JTBC News"
+    },
+    "youtube:djE-BLrdDDc": {
+      "title": "Ace Hood - Bugatti (Official Music Video) ft. Future, Rick Ross",
+      "channel": "AceHoodVEVO"
+    },
+    "youtube:dnBxj30nDO4": {
+      "title": "[PUMP IT UP - PHOENIX 2] Dizzy Dance, Street Light (취낙원무) D22",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:dnGRk2r3l98": {
+      "title": "슈퍼스타 '각' 섰던 #허각 〈슈퍼스타K2〉 무대 다시보기👀 (지원자 모집 ~7/31) l #초대형노래방서바이벌VS",
+      "channel": "Mnet TV"
+    },
+    "youtube:e82A3DulBxA": {
+      "title": "[크큭티비] 개그콘서트 달인 : 617회 미스터리의 달인 '빵상' 김병만 선생",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:eJRTki9HyhA": {
+      "title": "'피식대학' 한사랑산악회 '피치스' 커버…스눕독도 웃었다 / SBS / 굿모닝연예",
+      "channel": "SBS 뉴스"
+    },
+    "youtube:e_9-IUzPwdY": {
+      "title": "[지오디의 육아일기] [지오디의 육아일기] 낯설어하는 재민이를 위해 펼쳐진 형들의 재롱잔치",
+      "channel": "MBCentertainment"
+    },
+    "youtube:ekr2nIex040": {
+      "title": "ROSÉ & Bruno Mars - APT. (Official Music Video)",
+      "channel": "ROSÉ"
+    },
+    "youtube:eny0BqmSwmM": {
+      "title": "사자 보이즈(Saja Boys) - SODA POP (Official Lyric Video) | 케이팝 데몬 헌터스 | 넷플릭스",
+      "channel": "Netflix Korea 넷플릭스 코리아"
+    },
+    "youtube:epbOEKyYqPc": {
+      "title": "[뿌까] 환한 얼굴, 조명 킨 줄 알아떠!",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:eqVgcjMnU4E": {
+      "title": "[문화연예 플러스] 에픽하이 'Love Love Love' 음원차트 역주행 (2026.01.06/뉴스투데이/MBC)",
+      "channel": "MBCNEWS"
+    },
+    "youtube:f-o92WkGt0c": {
+      "title": "희대의 사기꾼 or 세기의 예언가? 본업은 의사였던 '노스트라다무스'의 예언은 얼마나 들어맞았을까? | 종말론 | 아는 사람 몰랐던 이야기 | 인물사담회",
+      "channel": "EBS 컬렉션 - 사이언스"
+    },
+    "youtube:f1oxxEDj2AY": {
+      "title": "Kaz Hirai ALS Ice Bucket Challenge",
+      "channel": "Sony"
+    },
+    "youtube:fBge8oUfFwU": {
+      "title": "S.E.S. '('Cause) I'm Your Girl' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:fHowwndHvuU": {
+      "title": "500만명의 랜선 동창회 '아이러브스쿨' [그 때를 아십니까 19]#프리한19 | free19 EP.243 | XtvN 210118 방송",
+      "channel": "XtvN"
+    },
+    "youtube:fLB-Q0soz0o": {
+      "title": "[PUMP IT UP PHOENIX] Murdoch vs Otada (머독 vs 오타다) D25",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:fVnF8YvSRHs": {
+      "title": "우리 집 서열1위 큰 형님이 된 금쪽이?! 오은영 전문가가 영상을 멈추게 한 이유는! | 요즘 육아 금쪽같은 내새끼 1 회",
+      "channel": "채널에이드: 채널A Drama & Enjoy"
+    },
+    "youtube:fk9PhueqCC8": {
+      "title": "[스틱] 찔러맨 1편 4화",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:flaVvWmX1tI": {
+      "title": "둥글게 둥글게 공식 안무 | 오징어 게임 시즌2 | 넷플릭스",
+      "channel": "Netflix Korea 넷플릭스 코리아"
+    },
+    "youtube:g0-O16Bj304": {
+      "title": "네이버 ‘지식인’ 오류…익명 답변 그대로 노출",
+      "channel": "서울경제TV"
+    },
+    "youtube:gGYUnUhSEtM": {
+      "title": "관객이 앵콜 요청할 때 마빡이 반응 ㅋㅋ | 개콘 마빡이 KBS 방송 061112, 061119",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:gHnJHnruf7U": {
+      "title": "[뿌까] 여자의 변신은 무죄",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:gNcjp_TAuOg": {
+      "title": "얼굴도 인성도 갓벽한 임시완의 미생 '장그래' 모음! 미생에 러브라인이 없는 이유? 편집자랑 이미 혼인신고 도장 찍음ㅎ | #빠져드는혼종_미생 | #Diggle",
+      "channel": "tvN D STUDIO"
+    },
+    "youtube:gUUQVGF5dlc": {
+      "title": "달고나 커피 만들어 봤습니다!  성공? 실패?",
+      "channel": "거제시 공식 유튜브"
+    },
+    "youtube:g_QZWd8rmIA": {
+      "title": "'중꺾마'의 유래를 아십니까? 롤드컵 우승한 '데프트' 김혁규 선수의 서사🏆 [중요한 건 꺾이지 않는 마음 19] #프리한19 EP.348 | tvN SHOW 230130 방송",
+      "channel": "tvN Joy"
+    },
+    "youtube:gdZLi9oWNZg": {
+      "title": "BTS (방탄소년단) 'Dynamite' Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:h9w8TWOJIC4": {
+      "title": "[크큭티비] 고음불가 : 327회 조성모 - To Heaven / 휘성 - 안 되나요",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:hAsB2i0VPQQ": {
+      "title": "런닝맨 이광수-김종국, 호랑이 잡는 기린 모먼트 《런닝맨 / 화제의 모먼트 / 스브스캐치》",
+      "channel": "SBS Catch"
+    },
+    "youtube:hBLOjVC09tQ": {
+      "title": "[PUMP IT UP - PHOENIX 2] BGA : Legendary Dominion (레전더리 도미니언) - Laur",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:hBwaYS1qyZo": {
+      "title": "[이휘재의 인생극장]  첫방! \"가난한 애인과 결혼? vs 애인을 버리고 돈 많은 여자\"",
+      "channel": "올끌 (All of MBClassic)"
+    },
+    "youtube:hYq4PWBRzuo": {
+      "title": "\"뉴진스의 하입보이요\"는 어쩌다 밈이 된 걸까?｜뉴쓱 #JTBC #Shorts",
+      "channel": "JTBC News"
+    },
+    "youtube:hYqE_mlPeHc": {
+      "title": "폭싹 속았수다 | 공식 예고편 | 넷플릭스",
+      "channel": "Netflix Korea 넷플릭스 코리아"
+    },
+    "youtube:he7I_dt07uc": {
+      "title": "이거 개그 아니고 다큐다.. 마빡이 네 명이 17분 동안 유산소 뛰는 영상 | 개콘 마빡이 KBS 방송 060827, 060903, 061001",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:hohuFW0zQUw": {
+      "title": "HUNTR/X (Huntrix) - ‘Golden’ Music Video | KPop Demon Hunters | Netflix Philippines",
+      "channel": "Netflix Philippines"
+    },
+    "youtube:huu7edcLZTA": {
+      "title": "SEVENTEEN - Wild Eyes [2016 KBS Song Festival / 2017.01.01]",
+      "channel": "KBS WORLD TV"
+    },
+    "youtube:i0TatPKl2xM": {
+      "title": "[Official MV] 유산슬 \"합정역 5번 출구\"",
+      "channel": "놀면 뭐하니?"
+    },
+    "youtube:iDQZshiypTM": {
+      "title": "AI 업스케일 | [2001.11.23] 2001 SKY배 온게임넷 스타리그 16강 A조 6경기 (크림슨 아일즈) 임요환(Terran) vs 김재훈(Terran)",
+      "channel": "OGN"
+    },
+    "youtube:iHAM3Z-mETA": {
+      "title": "\"모태범 금메달! 첫 출전에 일을 냅니다!\" 2010 밴쿠버 동계올림픽 스피드스케이팅 남자 500m 모태범 금메달 / SBS / 다시 보는 동계올림픽",
+      "channel": "SBS 뉴스"
+    },
+    "youtube:iNCyq1RM0-A": {
+      "title": "[스틱] 찔러맨 1편 예고편",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:iTu8K6WeAKg": {
+      "title": "[와일드 씽] 최성곤 '니가 좋아' MV",
+      "channel": "롯데엔터테인먼트"
+    },
+    "youtube:iVHp_QNkTSI": {
+      "title": "65.8% 더 이상 깨질 수 없는 역대급 시청률로 전설이 되다.  '첫사랑'(1996) [세대공감토요일: 별들의고향] | KBS 20120728 방송",
+      "channel": "옛날티비 : KBS Archive"
+    },
+    "youtube:ib4LrSSEqmM": {
+      "title": "[크큭티비] 생활의발견 : 고민의 버튼을 눌러주세요!!! 여기서 이러시면 안됩니다~ 여기는 개콘 입니다 | KBS130106 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:ismBTTacG-Q": {
+      "title": "노아주다 (noahjooda) - 힙합보단 사랑, 사랑보단 돈 [더 시즌즈-10CM의 쓰담쓰담] | KBS 260220 방송",
+      "channel": "KBS Kpop"
+    },
+    "youtube:j0tREV1haSM": {
+      "title": "[PUMP IT UP - PHOENIX 2] BANG BANG (뱅 뱅) D23",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:jAz8ErGvKdU": {
+      "title": "크레이지아케이드 꽁꽁대작전! 꽁꽁 댄스 (15s)",
+      "channel": "넥슨 YouTube"
+    },
+    "youtube:jPry6wnwyqU": {
+      "title": "god - One candle, 지오디 - 촛불 하나, Music Camp 20001223",
+      "channel": "MBCkpop"
+    },
+    "youtube:je_R3gEtDbw": {
+      "title": "LILI's FILM #3 - LISA Dance Performance Video",
+      "channel": "Lilifilm Official"
+    },
+    "youtube:jh0NT2EYarA": {
+      "title": "유희열의 스케치북 - UV - 쿨하지 못해 미안해, 난 진짜 괜찮은뎅 20181019",
+      "channel": "KBS Kpop"
+    },
+    "youtube:jrruPm_tU_A": {
+      "title": "이건 사과 껍데기🍎 넌 돼지 껍데기🐷 #개그콘서트 #달인",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:jsbyHDXT1zM": {
+      "title": "[PUMP IT UP - PHOENIX 2] Cynical (시니컬) S21",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:k-6n9dsaRaI": {
+      "title": "[MPD직캠] 있지 직캠 4K ‘달라달라(DALLA DALLA)’ (ITZY FanCam) | @MCOUNTDOWN_2019.2.14",
+      "channel": "M2"
+    },
+    "youtube:k4cRvIqQiXk": {
+      "title": "[뿌까] 철벽남 가루! 직진녀 뿌까! 우산을 건네줬더니..",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:k6rPiNd24is": {
+      "title": "\"라면 먹을래요?\" 영화 '봄날은 간다' 명장면 시나리오 비교｜[씬-나리오] EP.1",
+      "channel": "한국영상자료원(KOFA)"
+    },
+    "youtube:kGj0374osLM": {
+      "title": "Mr. Sunshine '합시다. 러브. 나랑 같이' 애신에게 다가선 유진 180722 EP.6 | tvN 180722 방송",
+      "channel": "tvN DRAMA"
+    },
+    "youtube:kQq-9Zh-IrY": {
+      "title": "[HIT] 개그콘서트 - '렛잇비' 박은영, 친동생 소개해준다는 이동윤에 \"재수없어요\" . 20150510",
+      "channel": "KBS Entertain"
+    },
+    "youtube:kXXFlw5n6LE": {
+      "title": "김건모 - '잘못된 만남'(1995) | Kim Gun mo - 'Wrongful Encounter' 【KBS 가요톱10】",
+      "channel": "Again 가요톱10 : KBS KPOP Classic"
+    },
+    "youtube:khW04CpOEHI": {
+      "title": "[평창] 4살 꼬마도 \"영미야\"…전국이 컬링 열풍",
+      "channel": "MBCNEWS"
+    },
+    "youtube:kkHXRKNQBnc": {
+      "title": "내 버디버디(혹은 세이클럽) 아이디는? / 스브스뉴스",
+      "channel": "스브스뉴스 SUBUSUNEWS"
+    },
+    "youtube:krMWlcogNao": {
+      "title": "[1박2일 스페셜] 버라이어티 정신!  \"전국일주\"│KBS 100502 방송",
+      "channel": "KBS Entertain: 깔깔티비"
+    },
+    "youtube:ksU41KvitXk": {
+      "title": "바디프로필 열풍 극혐..",
+      "channel": "빨리요"
+    },
+    "youtube:lBMLD5jEaf8": {
+      "title": "(여자)아이들((G)I-DLE) #TOMBOY_Challenge #Shorts",
+      "channel": "i-dle (아이들)"
+    },
+    "youtube:lBsbtNxtX7w": {
+      "title": "[TV는 사랑을 싣고] 석광렬&전원주 | 1회 KBS 1994.05.03. 방송",
+      "channel": "KBS 같이삽시다"
+    },
+    "youtube:lJA7d3Fw77k": {
+      "title": "[올 타임 레전드] 명대사의 시작 ＂얼마면 될까?＂ 〈가을동화〉 中 [연중 라이브] | KBS 201009 방송",
+      "channel": "KBS Entertain"
+    },
+    "youtube:lJGb5VYPzDQ": {
+      "title": "[이런뉴스] 케이트 블란쳇이 오징어게임3 ‘딱지녀’ 배역 수락한 이유 / KBS 2025.07.01.",
+      "channel": "KBS News"
+    },
+    "youtube:lVreX4udyUY": {
+      "title": "찔러맨 리부트 1화 - 루시퍼의 타락",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:ldxnTvJb5qQ": {
+      "title": "[크큭티비] 개그콘서트 달인 : 465회 한글의 달인 'A' 김병만 선생",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:leofkxaVCUk": {
+      "title": "[EBS] 원영적 사고의 특별함도 알고~ 원영이도 보고~🥹 | 완전 럭키비키잖아~ | #지식채널e",
+      "channel": "EBS 지식채널e"
+    },
+    "youtube:ljc2Kqq5ZgE": {
+      "title": "[크큭티비] 봉숭아학당 : 182회 루이 윌리암스 세바스찬 주니어 3세예요~ | KBS030427 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:lkQ6uHr0TQE": {
+      "title": "Megan Thee Stallion - Savage [Animated Video]",
+      "channel": "Megan Thee Stallion"
+    },
+    "youtube:lqAx6wPGalU": {
+      "title": "[무도 special] 2014년 토요일 토요일은 가수다 무대영상 모음.zip(1)",
+      "channel": "올끌 (All of MBClassic)"
+    },
+    "youtube:luKUcFX0LZk": {
+      "title": "SUPERMOON 🌕 Bo Gyeong Moon makes World Baseball Classic HISTORY with 11 RBI during Pool Play! 🇰🇷",
+      "channel": "MLB"
+    },
+    "youtube:lv0B_bvlHRQ": {
+      "title": "[MPD직캠] 2PM 준호 직캠 '우리집(My house)' (2PM JUNHO Fancam) | @MCOUNTDOWN_2015.06.18",
+      "channel": "M2"
+    },
+    "youtube:lxd5LCzrvDo": {
+      "title": "[좋은·나쁜·이상한 늬우스] 국민학교 명칭 변경 / YTN 쏙",
+      "channel": "YTN쏙 YTNSSOK"
+    },
+    "youtube:lzEiBSOHLSQ": {
+      "title": "[무삭제풀버전✂] 조회수 300만뷰 찍음; 역대급 애드립에 방송사고 날 뻔한 '데프콘 어때요' [개그 콘서트/Gag Concert Ep.1054] | KBS 231203 방송",
+      "channel": " 개그콘서트"
+    },
+    "youtube:mBXBOLG06Wc": {
+      "title": "부석순 (SEVENTEEN) '파이팅 해야지 (Feat. 이영지)' Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:mIfvukkQmsw": {
+      "title": "[15-16회 하이라이트] 송중기, 자신만의 방식으로 순양그룹을 손에 넣다😎✌ | 재벌집 막내아들 | JTBC 221225 방송",
+      "channel": "JTBC Drama"
+    },
+    "youtube:mJSzsecTAfc": {
+      "title": "[야인시대] '포딸라 주겠소!' 미군 VS 김두한 '4딸라 사딸라!!' | EP.84",
+      "channel": "SBS 옛날 드라마 - 빽드"
+    },
+    "youtube:mM3su9pxkJQ": {
+      "title": "\"똥물\" \"중국이야?\" 피식대학 '영양군 비하 논란'에 주민들 '폭발'…피해 업주·공무원도 입 열었다 (현장영상) / SBS",
+      "channel": "SBS 뉴스"
+    },
+    "youtube:mPE8jP104bU": {
+      "title": "[뿌까] 둘 만의 결혼식❤︎",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:mZPkoLfdGQg": {
+      "title": "꽁꽁 얼어붙은 한강 위로 고양이가 걸어다닙니다 #CHUU #츄",
+      "channel": "CHUU Official"
+    },
+    "youtube:mbq4II_EOvE": {
+      "title": "1R(3) #21, Yim Jae-beum : You, 임재범 : 여러분 I Am A Singer 20110522",
+      "channel": "MBCkpop"
+    },
+    "youtube:mlAvbTt3cuo": {
+      "title": "앤디, 업텐션위해 신화 ‘와일드 와이즈’ 출격 @사장님이 보고있다 20160206",
+      "channel": "SBS Entertainment"
+    },
+    "youtube:mnHPROgSH4U": {
+      "title": "[개콘 생활사투리] 옥동자 정종철에게는 엄청난 능력이 있어... ㅣ KBS 030914, 030921, 030928 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:mz-XGrPkf0k": {
+      "title": "[#삼시세끼어촌편] 한 입 먹자마자 폭발적인 반응🔥 만재도 자연산 홍합을 넣은 차승원 표 홍합 짬뽕🍜",
+      "channel": "디글 :Diggle"
+    },
+    "youtube:n6B5gQXlB-0": {
+      "title": "LE SSERAFIM (르세라핌) 'CRAZY' OFFICIAL MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:n7-y0X5reVc": {
+      "title": "김건모 - '핑계' | Kim Gun mo - 'Excuses' 【KBS 가요톱10, 1994】",
+      "channel": "Again 가요톱10 : KBS KPOP Classic"
+    },
+    "youtube:nECFcvPdAXc": {
+      "title": "\"한국팀은 GG의 아이들\"…'고마워요 사토!' 유쾌한 관전평 / JTBC 뉴스룸",
+      "channel": "JTBC News"
+    },
+    "youtube:naycxzsbFXQ": {
+      "title": "[현장기록⏮️그때] 테란의 황제. e스포츠의 개척자. BoxeR 임요환 | 몰아보기 1부 | KBS 2003년 방송",
+      "channel": "KBS 다큐"
+    },
+    "youtube:nrfU0z0mCJ0": {
+      "title": "[저쩔티비 크큭티비] 달인 : 화석 발굴의 달인 삽질 김병만 선생 l KBS방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:nxtpyEQXFCU": {
+      "title": "김동률 - 기억의 습작 ( 1998년 11워 14일)",
+      "channel": "KBS Entertain: 깔깔티비"
+    },
+    "youtube:o3qjOC0jSkE": {
+      "title": "[이티]전설의 3연벙 경기 EVER 스타리그 2004 4강 1,2,3경기 연속재생 임요환 vs 홍진호",
+      "channel": "ET Star TV"
+    },
+    "youtube:o4bmSqpVRlU": {
+      "title": "[뿌까] 뿌까와 함께하는 신분당선 이용 에티켓 - 음식물 섭취편, 지하철 예절 캠페인",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:o9WGjm-RcR4": {
+      "title": "POV : When you forgot your Airpods #Shorts",
+      "channel": "ATEEZ"
+    },
+    "youtube:oEHdZnCDyeA": {
+      "title": "조성모 - To Heaven [이소라의 프로포즈 1998년 10월 17일] | KBS 방송",
+      "channel": "Again 가요톱10 : KBS KPOP Classic"
+    },
+    "youtube:oWcv7ZOA6aw": {
+      "title": "[리플레이] ＜전반전＞ 11초 만에 내준 선제골에 이을용 프리킥 골로 따라가보는 대한민국⚡ ㅣ2002 FIFA 월드컵 한국/일본",
+      "channel": "JTBC Sports"
+    },
+    "youtube:oleuCAlHWsY": {
+      "title": "[뿌까] 이건 명백히 가루가 먼저 키스한거야❣",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:oqXNc_NFX1o": {
+      "title": "[PUMP IT UP - PHOENIX 2] Dizzy Dance, Street Light (취낙원무) S18, S20",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:os7Msl2yToA": {
+      "title": "[스틱] 찔러맨 2편 2화",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:p3hkvshy5ko": {
+      "title": "RIIZE 라이즈 'Do your dance' Dance Practice",
+      "channel": "RIIZE"
+    },
+    "youtube:p7K6-9YDTiQ": {
+      "title": "\"I am 신뢰에요\" 전청조 새 어록…\"나랑 결혼, 안 무서워?\" #JTBC #Shorts",
+      "channel": "JTBC News"
+    },
+    "youtube:pDqFAFJl6cI": {
+      "title": "서희태 부부의 러브하우스 공개 @좋은 아침 130820",
+      "channel": "SBS Entertainment"
+    },
+    "youtube:pKUln8KBp0w": {
+      "title": "긴 설 연휴를 책임질 스타리그 모음집 Part.1",
+      "channel": "OGN"
+    },
+    "youtube:pMRLQqQazB0": {
+      "title": "[PUMP IT UP - PHOENIX 2] Dizzy Dance, Street Light (취낙원무) S6, S16",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:pdo6zM5fSfY": {
+      "title": "god + 전 출연자 - 촛불 하나 [서울 스프링 페스타 2025 - 서울원더쇼] | KBS 250504 방송",
+      "channel": "KBS Kpop"
+    },
+    "youtube:pkgxXe1VWjg": {
+      "title": "열심히 일한 당신! 떠나라! 동네 책방 북캉스로~~",
+      "channel": "전주MBC Original"
+    },
+    "youtube:pm-w7PmR9lA": {
+      "title": "god - To my mother & Observation, 지오디 - 어머님께 & 관찰, Music Camp 19990626",
+      "channel": "MBCkpop"
+    },
+    "youtube:prfACzll2hs": {
+      "title": "[26화~30화 모아보기] 개벽이가 눈앞에서 사라졌다?! 🫥 투명인간이 된 개벽｜#한글 표현｜TV로 보는 한글용사 아이야｜[EBS놀이터]",
+      "channel": "EBS 키즈"
+    },
+    "youtube:qBEPmtBwpMg": {
+      "title": "아빠들 오열하는 Z세대의 ‘엄마 동결건조’ - 정은우 센터장 (대학내일) [성공예감 이대호입니다]｜KBS 260618 방송",
+      "channel": "KBS 1라디오"
+    },
+    "youtube:qJwymrRXOLI": {
+      "title": "[MV] 황가람(Hwang Karam) - 나는 반딧불",
+      "channel": " 더블엑스엔터테인먼트 xxentertainment"
+    },
+    "youtube:ql-q-biGUlU": {
+      "title": "[BE ORIGINAL] (G)I-DLE ((여자)아이들) 'TOMBOY' (4K)",
+      "channel": "STUDIO CHOOM [스튜디오 춤]"
+    },
+    "youtube:qpVT_FzTWQ4": {
+      "title": "[세로캠] さくらんぼ(사쿠란보) | 김준수(XIA)",
+      "channel": "김준수 XIA"
+    },
+    "youtube:r5-4KPxSja0": {
+      "title": "AI 업스케일 | [2000.11.01] 2000 프리챌배 온게임넷 스타리그 결승전 1경기 (아방가르드) 봉준구(Zerg) vs 김동수(Protoss)",
+      "channel": "OGN"
+    },
+    "youtube:rLx1_U8mjB4": {
+      "title": "[마리텔1] 모든 사람이 누워서 일하는 그 날까지!!! ※명예 개무부 장관※ 이경규 방송",
+      "channel": "올끌 (All of MBClassic)"
+    },
+    "youtube:rMVM4X8RWCs": {
+      "title": "PSY - Champion, 싸이 - 챔피언, Music Camp 20021116",
+      "channel": "MBCkpop"
+    },
+    "youtube:rQ9dHHY99wA": {
+      "title": "고구마ㆍ사이다?…드라마가 만든 '은어' 세계",
+      "channel": "연합뉴스TV"
+    },
+    "youtube:rWWzqwvcN2w": {
+      "title": "호날두 '등 어시스트'…수비수 김영권 동점골로 이어졌다 / SBS",
+      "channel": "SBS 뉴스"
+    },
+    "youtube:rcWzZB8Ib00": {
+      "title": "터보 (TURBO)-회상 (December) (Remaster Ver.)",
+      "channel": "OGAM Entertainment"
+    },
+    "youtube:rjvdT9taTwo": {
+      "title": "👩‍❤‍👨찐 신혼부부의 러브하우스를 공개합니다~!🏡📌[Full영상]은 댓글 링크 확인!! #shorts #집공간사람",
+      "channel": "한국일보(hankookilbo.com)"
+    },
+    "youtube:rkd_P7Y5pNQ": {
+      "title": "[뿌까] 애니메이션 뿌까 파트1 예고편",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:rm2iC51sg3k": {
+      "title": "[뿌까] 할많하않. 레스토랑 서빙하는 다다! 1일 1접시깨기",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:roughtzsCDI": {
+      "title": "SHINee 샤이니 'Ring Ding Dong' MV",
+      "channel": "SMTOWN"
+    },
+    "youtube:rpMrFegoDQc": {
+      "title": "[웃찾사 레전드 코너] 웃찾사 EP 79 / '택아' '그때 그때 달라요'",
+      "channel": "SBS 옛날 예능 - 빽능"
+    },
+    "youtube:ruh_PsUWfgA": {
+      "title": "확산하는 '1인 문화'…대학가는 혼밥 대세 / 연합뉴스TV (YonhapnewsTV)",
+      "channel": "연합뉴스TV"
+    },
+    "youtube:s3N0vWjrSeQ": {
+      "title": "개인기 타임⭐️ 슬릭백 댄스 챌린지 (ft. 온앤오프 유&제베원 한유진&JD1) [불후의 명곡2 전설을 노래하다/Immortal Songs 2] | KBS 240302 방송",
+      "channel": "KBS 레전드 케이팝"
+    },
+    "youtube:s4R-ImbDnpc": {
+      "title": "[스우파/9회 직캠] 웨이비 노제 @Hey Mama (Halloween ver.)#스트릿우먼파이터",
+      "channel": "Mnet TV"
+    },
+    "youtube:s7l9lSCuUHU": {
+      "title": "솔로대첩 그 현장을 가다! (여의도공원) ㅣ KBS방송",
+      "channel": "KBS 한국방송"
+    },
+    "youtube:sCptN9888p0": {
+      "title": "[버거킹] 김영철 아저씨 사딸라! ALL DAY KING 사딸라! TVCF 30\" (BURGER KING ALL DAY KING TVCF 30\")",
+      "channel": "버거킹"
+    },
+    "youtube:sFRJ5GrEMdM": {
+      "title": "옥동자의 암살시도 #박성호 #리즈콘서트",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:srEFpCfThNQ": {
+      "title": "#연애의조건🤍#최예나 #예나 #YENA",
+      "channel": "YENA(최예나)"
+    },
+    "youtube:t7X8qhESIfs": {
+      "title": "Wonder Girls - Tell Me, 원더걸스 - 텔미, Music Core 20070908",
+      "channel": "MBCkpop"
+    },
+    "youtube:tFYDE58Xej4": {
+      "title": "“부캉이 보러왔어요”…전국서 인파 / KBS  2026.09.25.",
+      "channel": "KBS News"
+    },
+    "youtube:tX5t7JM61lM": {
+      "title": "신화(SHINHWA) - Wild Eyes [뮤직플러스] | KBS 20010707 방송",
+      "channel": "Again 가요톱10 : KBS KPOP Classic"
+    },
+    "youtube:tZ54vfRWxgA": {
+      "title": "비투비 \"소리지르지 말고 박수쳐!\" BTOB \"Don't shout, clap!\" BTOB - Outsider K-POP in Suncheon 2021 순천케이팝콘서트",
+      "channel": "여수MBC Music+(Kpop&Trot)"
+    },
+    "youtube:tZDaFitMml4": {
+      "title": "⭐ tvN 유튜브 멤버십 OPEN ⭐ 응답하라 1997 1화 #10분미리보기",
+      "channel": "tvN Joy"
+    },
+    "youtube:tdErrq_Lw90": {
+      "title": "2018 오버워치 월드컵 | 결승전 대한민국 vs 중국 4세트",
+      "channel": "오버워치 컨텐더스"
+    },
+    "youtube:tqUGPRtENaU": {
+      "title": "팬들이 불러낸 ‘야신’ 김성근 감독 @[SBS 뉴스토리] 141104",
+      "channel": "SBS STORY"
+    },
+    "youtube:tqir-CwSncY": {
+      "title": "[무한도전] 정총무가 쏜다! 와,,진짜 소름,,w(°ｏ°)w 혹시,,정천재님이세요? 3차전 \"초밥 해전\"",
+      "channel": "MBCentertainment"
+    },
+    "youtube:trVSDH_7H4U": {
+      "title": "[크큭티비] 큭클라우드 : 봉숭아학당 옥동자(with.맹구).zip",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:trzeUClQIIg": {
+      "title": "ZEROBASEONE (제로베이스원) 'In Bloom' MV",
+      "channel": "ZEROBASEONE"
+    },
+    "youtube:twoimHJOGZo": {
+      "title": "[뿌까] 가루랑 링링이랑 결혼해요? 나빼고?!",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:u4SrYHBHsPc": {
+      "title": "[스틱] 신세기겟타맨 1화",
+      "channel": "스틱맨 애니메이트"
+    },
+    "youtube:u4y33o36cz0": {
+      "title": "감독님 사랑해 예~~ '야신' 김성근 자기님과 야구 인생⚾ #highlight#유퀴즈온더블럭 | YOU QUIZ ON THE BLOCK EP.180",
+      "channel": "유 퀴즈 온 더 튜브"
+    },
+    "youtube:u8CKwPmRpMM": {
+      "title": "네? 도전먹방 1등 기록이 일반인이라고요?? 도전먹방 원탑 히밥도 경악한 초대형피자 도전 먹방 갈수록 점점 미궁속으로 빠지는 대식가들의 리그",
+      "channel": "히밥heebab"
+    },
+    "youtube:uP75XkRB4BE": {
+      "title": "[뿌까] 뿌까랑 가루 뽀뽀 키스신 모음집 vol.1",
+      "channel": "PUCCA Asia Official Channel"
+    },
+    "youtube:uPyanc-CTu8": {
+      "title": "역대급 재미가 난리자베스 😎 돈 없었는데.. 항공기 납치? 오히려 좋아 🥵❤️‍🔥 #개그콘서트｜KBS 260104 방송",
+      "channel": "KBS 한국방송"
+    },
+    "youtube:uXdBptQc0cg": {
+      "title": "[폭스클럽] EP.1 여자들의 헌팅준비 과정",
+      "channel": "밈고리즘"
+    },
+    "youtube:u_ziPVJyO1o": {
+      "title": "성기훈 - 얼음",
+      "channel": "제프프 [JFF]"
+    },
+    "youtube:ugczDUSWGL8": {
+      "title": "[#유퀴즈온더블럭] 빛나는 세리머니...★🥰 골 넣은 순간 기분이 너무~~ 좋아 냅다 혓바닥 내밀었다는 조규성👅 카타르 월드컵 혓바닥 세리머니의 비하인드 스토리!",
+      "channel": "디글 :Diggle"
+    },
+    "youtube:uyRhlufyyIM": {
+      "title": "[크큭티비] 개그콘서트 달인 : 533회 냉탕의 달인 '동태' 김병만 선생",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:uyjxNCrV4dQ": {
+      "title": "[🔎실검돌] 어느날 갑자기, '깡'고리즘이 날 이곳으로 이끌었다...1일 1깡 l #비(RAIN)",
+      "channel": "ALL THE K-POP"
+    },
+    "youtube:v-U5Sr0pQ-g": {
+      "title": "[환승연애2] “내일 봬요 누나” 훅 들어온 현규의 돌직구 데이트 신청| 15화 클립",
+      "channel": "TVING 티빙"
+    },
+    "youtube:v3YbaqL9rV8": {
+      "title": "'음주운전' 강정호, 의문 가득한 복귀...키움은 왜? / YTN",
+      "channel": " YTN"
+    },
+    "youtube:v5n5OtnCKk8": {
+      "title": "Squid Game Cast Tries the Dalgona Challenge | Netflix",
+      "channel": "Still Watching Netflix"
+    },
+    "youtube:v6FPNCzWqwo": {
+      "title": "당신은 국민학교 vs 초등학교❓ #태풍상사",
+      "channel": "tvN DRAMA"
+    },
+    "youtube:vU1g8yjCSVs": {
+      "title": "[해피타임 명작극장] 행님아~다시보는 강호동의  '소나기(1994)'",
+      "channel": "MBCentertainment"
+    },
+    "youtube:v_bvGdY3_TM": {
+      "title": "[HIT] 개그콘서트 - '렛잇비' 송필근 “부장님은 요섹남, 나를 지지고 볶아” . 20150524",
+      "channel": "KBS Entertain"
+    },
+    "youtube:vedybK38UyI": {
+      "title": "[스페셜] '야신' 김성근 감독을 믿는 몬스터즈에게는 복이 있나니..🙏 짜릿함 폭발 그 자체인 작전 성공의 순간.zip | 최강야구 | JTBC 230918 방송",
+      "channel": "JTBC Entertainment"
+    },
+    "youtube:vqKoI56Zpy8": {
+      "title": "너에겐 선택권이 없다😎 #개그콘서트 #마빡이 #박준형",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:wADKjfLo_5c": {
+      "title": "[KNN 뉴스] 허니버터칩 품귀현상, 사기 피해자 속출",
+      "channel": "KNN NEWS"
+    },
+    "youtube:wCvUVhG45YU": {
+      "title": "자이언티(Zion.T) - '양화대교 (Yanghwa BRDG)' M/V",
+      "channel": "Amoeba Culture (아메바컬쳐)"
+    },
+    "youtube:wHALzbrTfbY": {
+      "title": "[잘생겼다 LTE-A] 전지현, 이정재의 잘생겼다 song! - 런칭편",
+      "channel": "SK telecom"
+    },
+    "youtube:wNDPzgt_G84": {
+      "title": "[크큭티비] 추석스트리밍: 달인 FULL 몰아보기 2탄.zip | KBS 방송",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:wPuGIiR3OTM": {
+      "title": "세기말 미션 : Y2K를 막아라💥🔥 | 1999년 마지막날에 우리는...? | [그땐그랬지 : #밀레니엄버그 #Y2K]",
+      "channel": "옛날티비 : KBS Archive"
+    },
+    "youtube:wSw7Dpoc3rI": {
+      "title": "저 목욕하는 펭귄입니다 [EP.181] (ENG)",
+      "channel": "자이언트 펭TV"
+    },
+    "youtube:wVkv2DaRp68": {
+      "title": "\"아프냐, 나도 아프다\"의 말에 그윽한 눈빛으로 바라보는 하지원☆Look with a   deep gaze",
+      "channel": "MBCdrama"
+    },
+    "youtube:wiAI6AUtltE": {
+      "title": "Wonder Girls - So Hot, 원더걸스 - 쏘 핫, Music Core 20080621",
+      "channel": "MBCkpop"
+    },
+    "youtube:wyp4kDtWJEM": {
+      "title": "[크큭티비] 개그콘서트 달인 : 442회 오목의 달인 '쌍삼' 김병만 선생",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:x3eqqoZPV_E": {
+      "title": "BABYMONSTER - '춤 (CHOOM)' M/V",
+      "channel": "BABYMONSTER"
+    },
+    "youtube:xEESGt8_UFk": {
+      "title": "20년 전 강풀 작가 웹툰을‥ #Shorts (MBC뉴스)",
+      "channel": "MBCNEWS"
+    },
+    "youtube:xHHSfqs80F4": {
+      "title": "짐승돌 등장 ‘2PM’ [대케가수] / KBS 방송",
+      "channel": "KBS대전 [CULTURE&DOCUMENTARY]"
+    },
+    "youtube:xHzymq43fyI": {
+      "title": "오마카세 열광하던 2030 발길 뚝…3년간 2593곳 망했다 [경제콘서트] / KBS  2026.06.09.",
+      "channel": "KBS News"
+    },
+    "youtube:xPdtXJvsnnU": {
+      "title": "그 때 그 짤방 '연예계 대표 슬픈 소라게'Be representative of entertainment industry",
+      "channel": "MBCdrama"
+    },
+    "youtube:xRD0KNlcRC0": {
+      "title": "개꿀빨던 갈빡이 박준형 마지막화에선..ㅋㅋ | 개콘 마빡이 KBS 방송 070318, 070325",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:xUa928AhpAs": {
+      "title": "줄을 서시오",
+      "channel": "풀무원 Pulmuone"
+    },
+    "youtube:x_RYZsOfpKY": {
+      "title": "ILLIT (아일릿) 'NOT CUTE ANYMORE’ Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:xfqBQ2XhBCg": {
+      "title": "ZICO (지코) ‘SPOT! (feat. JENNIE)’ Official MV",
+      "channel": "HYBE LABELS"
+    },
+    "youtube:xqFvYsy4wE4": {
+      "title": "비 RAIN - 깡 GANG Official M/V",
+      "channel": "GENIE MUSIC"
+    },
+    "youtube:xrlVYuADAlE": {
+      "title": "Infinite Challenge, Dance Sports(1) #04, 댄스 스포츠 특집(1) 20071124",
+      "channel": "MBCentertainment"
+    },
+    "youtube:ydf7Udb77jw": {
+      "title": "Roo'Ra - The angel who lost wings, 룰라 - 날개 잃은 천사, MBC Top Music 19950505",
+      "channel": "MBCkpop"
+    },
+    "youtube:yraS7L8s25g": {
+      "title": "시작부터 끝까지 모든 걸 복불복으로 정하는 복불복 여행 | KBS 100801 방송",
+      "channel": "KBS Entertain: 깔깔티비"
+    },
+    "youtube:yreTzhZ2P5M": {
+      "title": "김수희 - 남행열차 [가요무대/Music Stage] 20200127",
+      "channel": "KBS 레전드 케이팝"
+    },
+    "youtube:z1rOGZpffec": {
+      "title": "린의지는 어떻게 현실 세계에서 집행검을 뽑게 됐나 / 스포츠머그",
+      "channel": "스포츠머그 - SPORTSMUG"
+    },
+    "youtube:zIoc7b6FSNw": {
+      "title": "[런닝맨] 초능력 대전 2011 오리지널: 초능력을 찾아라| RunningMan EP.74",
+      "channel": "SBS 옛날 예능 - 빽능"
+    },
+    "youtube:zLr6KsNZOr8": {
+      "title": "\"비켜달라\" 고함에 길 막고 '찰칵'…민폐 러닝크루, 결국 / SBS 8뉴스",
+      "channel": "SBS 뉴스"
+    },
+    "youtube:zVHxG-v5lOA": {
+      "title": "바나나도 냠냠 주먹밥도 냠냠...'삐약이' 신유빈의 저력은 먹방에서 나온다? / 스포츠머그",
+      "channel": "스포츠머그 - SPORTSMUG"
+    },
+    "youtube:zaK1dVYE3GM": {
+      "title": "[크큭티비] 개그콘서트 달인 : 443회 구조의 달인 '실종' 김병만 선생",
+      "channel": "KBS COMEDY: 크큭티비"
+    },
+    "youtube:zbLzHHxWYJ8": {
+      "title": "[PUMP IT UP - PHOENIX 2] SUPER☆HARAGURO☆POP (슈퍼☆하라구로☆팝) S20, S22",
+      "channel": "펌프잇업공식 PUMP IT UP Official"
+    },
+    "youtube:ztE4vVrAL_E": {
+      "title": "네이버 지식인, AI 답변 종료…검색 재편 속 기로",
+      "channel": "서울경제TV"
+    }
+  }
+}

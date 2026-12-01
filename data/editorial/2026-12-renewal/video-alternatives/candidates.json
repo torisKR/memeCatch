@@ -1,0 +1,678 @@
+{
+  "checked_at": "2026-12-01T00:00:00.000Z",
+  "slice": "t10-alternatives",
+  "results": [
+    {
+      "meme_slug": "원더걸스-So-Hot-V라인댄스",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=wiAI6AUtltE",
+          "platform": "youtube",
+          "external_id": "wiAI6AUtltE",
+          "title": "Wonder Girls - So Hot, 원더걸스 - 쏘 핫, Music Core 20080621",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "2008년 음악중심 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "god-어머님께",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=pm-w7PmR9lA",
+          "platform": "youtube",
+          "external_id": "pm-w7PmR9lA",
+          "title": "god - To my mother & Observation, 지오디 - 어머님께 & 관찰, Music Camp 19990626",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1999년 음악캠프 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "ITZY-Wannabe-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Vp9I_m6znMM",
+          "platform": "youtube",
+          "external_id": "Vp9I_m6znMM",
+          "title": "[BE ORIGINAL] ITZY(있지) 'WANNABE' (4K)",
+          "channel_name": "STUDIO CHOOM [스튜디오 춤]",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "공식 안무 영상"
+        }
+      ]
+    },
+    {
+      "meme_slug": "샤샤샤-(트와이스-CHEER-UP)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=1Kg4yomNEgs",
+          "platform": "youtube",
+          "external_id": "1Kg4yomNEgs",
+          "title": "[TWICE - Cheer Up] Comeback Stage l M COUNTDOWN 160428 EP.471",
+          "channel_name": "Mnet K-POP",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "2016년 엠카운트다운 컴백 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "To-Heaven",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=oEHdZnCDyeA",
+          "platform": "youtube",
+          "external_id": "oEHdZnCDyeA",
+          "title": "조성모 - To Heaven [이소라의 프로포즈 1998년 10월 17일] | KBS 방송",
+          "channel_name": "Again 가요톱10 : KBS KPOP Classic",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1998년 10월 17일 첫 방송 출연 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "달라달라-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=k-6n9dsaRaI",
+          "platform": "youtube",
+          "external_id": "k-6n9dsaRaI",
+          "title": "[MPD직캠] 있지 직캠 4K ‘달라달라(DALLA DALLA)’ (ITZY FanCam) | @MCOUNTDOWN_2019.2.14",
+          "channel_name": "M2",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "2019년 엠카운트다운 단체 직캠(방송사 제작)"
+        }
+      ]
+    },
+    {
+      "meme_slug": "SK텔레콤-잘생겼다",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=wHALzbrTfbY",
+          "platform": "youtube",
+          "external_id": "wHALzbrTfbY",
+          "title": "[잘생겼다 LTE-A] 전지현, 이정재의 잘생겼다 song! - 런칭편",
+          "channel_name": "SK telecom",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "SK텔레콤 공식 런칭 광고"
+        }
+      ]
+    },
+    {
+      "meme_slug": "나야-들기름",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=aK1zxCo7vUA",
+          "platform": "youtube",
+          "external_id": "aK1zxCo7vUA",
+          "title": "재료는 들기름으로 하겠습니다. 근데 이제 최강록과 승우아빠를 곁들인. | 흑백요리사: 요리 계급 전쟁 | 넷플릭스",
+          "channel_name": "Netflix Korea 넷플릭스 코리아",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "넷플릭스 공식 장면 클립"
+        }
+      ]
+    },
+    {
+      "meme_slug": "라이즈-Get-A-Guitar-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=bmqaZMc1jnc",
+          "platform": "youtube",
+          "external_id": "bmqaZMc1jnc",
+          "title": "RIIZE 라이즈 'Get A Guitar' MV (Performance Ver.)",
+          "channel_name": "SMTOWN",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "SMTOWN 퍼포먼스 MV"
+        }
+      ]
+    },
+    {
+      "meme_slug": "쿨-애상",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=0g-_cDxZzMg",
+          "platform": "youtube",
+          "external_id": "0g-_cDxZzMg",
+          "title": "쿨 Cool - 애상 Official M/V",
+          "channel_name": "GENIE MUSIC",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "공식 MV(지니뮤직)"
+        }
+      ]
+    },
+    {
+      "meme_slug": "하츠투하츠-RUDE!-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=c330ov8bsxI",
+          "platform": "youtube",
+          "external_id": "c330ov8bsxI",
+          "title": "Hearts2Hearts(하츠투하츠) 'RUDE!' (4K) | STUDIO CHOOM ORIGINAL",
+          "channel_name": "STUDIO CHOOM [스튜디오 춤]",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "스튜디오 춤 공식 안무"
+        }
+      ]
+    },
+    {
+      "meme_slug": "기억의-습작",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=nxtpyEQXFCU",
+          "platform": "youtube",
+          "external_id": "nxtpyEQXFCU",
+          "title": "김동률 - 기억의 습작 ( 1998년 11워 14일)",
+          "channel_name": "KBS Entertain: 깔깔티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1998년 KBS 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "산타는-없거든",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=T9RUDILLmS0",
+          "platform": "youtube",
+          "external_id": "T9RUDILLmS0",
+          "title": "show me the money6 [7회/단독] 에이솔&우원재 vs 조우찬&넉살 @ 팀 배틀 미션 170811 EP.7",
+          "channel_name": "Mnet TV",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "쇼미더머니6 7회 팀배틀 원본"
+        }
+      ]
+    },
+    {
+      "meme_slug": "힙사사돈-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=ismBTTacG-Q",
+          "platform": "youtube",
+          "external_id": "ismBTTacG-Q",
+          "title": "노아주다 (noahjooda) - 힙합보단 사랑, 사랑보단 돈 [더 시즌즈-10CM의 쓰담쓰담] | KBS 260220 방송",
+          "channel_name": "KBS Kpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "원곡자 KBS 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "신화-해결사",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Qcp47ImNGYw",
+          "platform": "youtube",
+          "external_id": "Qcp47ImNGYw",
+          "title": "신화(Shinhwa) - 해결사 [브라보신세대] | KBS 19980429 방송",
+          "channel_name": "Again 가요톱10 : KBS KPOP Classic",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1998년 데뷔 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "빛나리-타잔송",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=dgvf3uQNzbI",
+          "platform": "youtube",
+          "external_id": "dgvf3uQNzbI",
+          "title": "[고향에서 온 편지] 타잔이 십원짜리 팬티를 입고~ | EP.23",
+          "channel_name": "SBS 옛날 예능 - 빽능",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 〈고향에서 온 편지〉 타잔송 회차(코너 원본 여부 확인 필요)"
+        }
+      ]
+    },
+    {
+      "meme_slug": "베이비복스---Get-Up",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Qa5ve47TD4E",
+          "platform": "youtube",
+          "external_id": "Qa5ve47TD4E",
+          "title": "Baby V.O.X - Get Up, 베이비복스 - 겟 업, Music Camp 19990710",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1999년 음악캠프 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "지민-Like-Crazy-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=HALG3Ty52mY",
+          "platform": "youtube",
+          "external_id": "HALG3Ty52mY",
+          "title": "[BE ORIGINAL] Jimin(지민) 'Like Crazy' (4K)",
+          "channel_name": "STUDIO CHOOM [스튜디오 춤]",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "스튜디오 춤 공식 안무"
+        }
+      ]
+    },
+    {
+      "meme_slug": "나는-행복합니다-(한화-이글스-행복송)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=-p2U6VKL3YQ",
+          "platform": "youtube",
+          "external_id": "-p2U6VKL3YQ",
+          "title": "윤항기 - 나는 행복합니다 [가요무대/Music Stage] | KBS 220117 방송",
+          "channel_name": "KBS 레전드 케이팝",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "원곡자 윤항기 무대(응원가 원곡)"
+        }
+      ]
+    },
+    {
+      "meme_slug": "백종원의-골목식당-포방터시장-홍탁집",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=75J26hLiYao",
+          "platform": "youtube",
+          "external_id": "75J26hLiYao",
+          "title": "백종원 뒷목주의보!! 역대급 無노력 홍탁집 아들 (ft.조보아도 입틀막) 《백종원의 골목식당 / 화제의 모먼트 / 스브스캐치》",
+          "channel_name": "SBS Catch",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 공식 클립"
+        }
+      ]
+    },
+    {
+      "meme_slug": "아프냐-나도-아프다",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=wVkv2DaRp68",
+          "platform": "youtube",
+          "external_id": "wVkv2DaRp68",
+          "title": "\"아프냐, 나도 아프다\"의 말에 그윽한 눈빛으로 바라보는 하지원☆Look with a   deep gaze",
+          "channel_name": "MBCdrama",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 드라마 공식 〈다모〉 장면"
+        }
+      ]
+    },
+    {
+      "meme_slug": "서태지---울트라맨이야",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=5frG3gLqqmk",
+          "platform": "youtube",
+          "external_id": "5frG3gLqqmk",
+          "title": "Seo Tai-ji - Ultramania, 서태지 - 울트라맨이야, Music Camp 20000930",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "2000년 음악캠프 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "젠틀맨",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=3Uyoe-0AWJE",
+          "platform": "youtube",
+          "external_id": "3Uyoe-0AWJE",
+          "title": "싸이(PSY) - 젠틀맨(GENTLEMAN) [불후의 명곡2 전설을 노래하다/Immortal Songs 2] | KBS 231125 방송",
+          "channel_name": "KBS 레전드 케이팝",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "싸이 본인 KBS 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "핑계",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=n7-y0X5reVc",
+          "platform": "youtube",
+          "external_id": "n7-y0X5reVc",
+          "title": "김건모 - '핑계' | Kim Gun mo - 'Excuses' 【KBS 가요톱10, 1994】",
+          "channel_name": "Again 가요톱10 : KBS KPOP Classic",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1994년 가요톱10 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "롤린-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=GoBLWClS4ts",
+          "platform": "youtube",
+          "external_id": "GoBLWClS4ts",
+          "title": "[릴레이댄스] 브레이브걸스(Brave Girls) - Rollin' (4K)",
+          "channel_name": "M2",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "2021년 M2 릴레이댄스"
+        }
+      ]
+    },
+    {
+      "meme_slug": "2008-베이징올림픽-야구-금메달-전원-병역면제",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=AJUCkCxEdRA",
+          "platform": "youtube",
+          "external_id": "AJUCkCxEdRA",
+          "title": "우리 민호 예민하네? 화났네? 다시봐도 극적인 13년 전 여름 [팀코리아 다시보기] ep.05 베이징올림픽 야구 준결승 & 결승│KBS방송",
+          "channel_name": "올스",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 준결승·결승 다시보기"
+        }
+      ]
+    },
+    {
+      "meme_slug": "Into-the-Arena",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=KJg7Wi7D3oo",
+          "platform": "youtube",
+          "external_id": "KJg7Wi7D3oo",
+          "title": "In To The Arena",
+          "channel_name": "신해철 - Topic",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "신해철 공식 음원(Topic)"
+        }
+      ]
+    },
+    {
+      "meme_slug": "병맛만화(마음의소리)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=7wfhdzigTfM",
+          "platform": "youtube",
+          "external_id": "7wfhdzigTfM",
+          "title": "[마음의 소리] Ep. 1 벤허",
+          "channel_name": "네이버웹툰",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "네이버웹툰 공식 애니메이션 1화"
+        }
+      ]
+    },
+    {
+      "meme_slug": "BTS-다이너마이트-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=gdZLi9oWNZg",
+          "platform": "youtube",
+          "external_id": "gdZLi9oWNZg",
+          "title": "BTS (방탄소년단) 'Dynamite' Official MV",
+          "channel_name": "HYBE LABELS",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "HYBE 공식 MV"
+        }
+      ]
+    },
+    {
+      "meme_slug": "그래-결심했어",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=hBwaYS1qyZo",
+          "platform": "youtube",
+          "external_id": "hBwaYS1qyZo",
+          "title": "[이휘재의 인생극장]  첫방! \"가난한 애인과 결혼? vs 애인을 버리고 돈 많은 여자\"",
+          "channel_name": "올끌 (All of MBClassic)",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "인생극장 첫 회"
+        }
+      ]
+    },
+    {
+      "meme_slug": "강호동-소나기-코너",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=vU1g8yjCSVs",
+          "platform": "youtube",
+          "external_id": "vU1g8yjCSVs",
+          "title": "[해피타임 명작극장] 행님아~다시보는 강호동의  '소나기(1994)'",
+          "channel_name": "MBCentertainment",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 소나기 다시보기"
+        }
+      ]
+    },
+    {
+      "meme_slug": "현진영-흐린-기억-속의-그대",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=4CecAFOAARU",
+          "platform": "youtube",
+          "external_id": "4CecAFOAARU",
+          "title": "[유물발굴] 1993년이라 믿기지 않는 퀄리티 무대 - 현진영 “흐린 기억 속의 그대”",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1993년 MBC 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "화성인-바이러스",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=KyJ8uQNTBBM",
+          "platform": "youtube",
+          "external_id": "KyJ8uQNTBBM",
+          "title": "화성인 바이러스 - Ep.241 : 치즈중독녀의 치즈범벅 사육식단!",
+          "channel_name": "tvN Joy",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "tvN 화성인 바이러스 회차"
+        }
+      ]
+    },
+    {
+      "meme_slug": "형님먼저-아우먼저",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=KpJBkeTyvp8",
+          "platform": "youtube",
+          "external_id": "KpJBkeTyvp8",
+          "title": "❝형님 먼저, 아우 먼저❞ | 2025년 60주년 농심, '농심라면'",
+          "channel_name": "농심 nongshim",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "농심 공식 2025년 농심라면 광고(원조 카피 재사용)"
+        }
+      ]
+    },
+    {
+      "meme_slug": "베이비복스-야야야",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Vu_kdZNcltM",
+          "platform": "youtube",
+          "external_id": "Vu_kdZNcltM",
+          "title": "[희귀자료] 베이비복스 ‘야야야’ @1998년 리듬천국 | 퀴음사 화요일 저녁 8시 본방송 200421 EP.4",
+          "channel_name": "Mnet TV",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1998년 Mnet 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "삼시세끼-차줌마",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=mz-XGrPkf0k",
+          "platform": "youtube",
+          "external_id": "mz-XGrPkf0k",
+          "title": "[#삼시세끼어촌편] 한 입 먹자마자 폭발적인 반응🔥 만재도 자연산 홍합을 넣은 차승원 표 홍합 짬뽕🍜",
+          "channel_name": "디글 :Diggle",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "tvN(디글) 삼시세끼 어촌편 만재도 차승원 요리 장면"
+        }
+      ]
+    },
+    {
+      "meme_slug": "검정고무신-애니메이션",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=AYns7emScHk",
+          "platform": "youtube",
+          "external_id": "AYns7emScHk",
+          "title": "첫 눈에 반해 이미 손주까지 본 땡구에게 봄은 올까요? [검정고무신] KBS 001215 방송",
+          "channel_name": "KBS동물티비 : 애니멀포유 animal4u",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 공식 채널의 2000-12-15 방송 회차(땡구의 봄)"
+        }
+      ]
+    },
+    {
+      "meme_slug": "사랑의-불시착-일본-유행어-대상",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=3lHU039wRZc",
+          "platform": "youtube",
+          "external_id": "3lHU039wRZc",
+          "title": "[하이라이트] “걱정마시오, 모든 게 좋아질 거요” 현빈X손예진표 로맨스 12/14(토) 첫방송 | 사랑의불시착 Crash Landing on You EP.0",
+          "channel_name": "tvN DRAMA",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "tvN DRAMA 공식 드라마 하이라이트"
+        }
+      ]
+    },
+    {
+      "meme_slug": "3!4!",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=6KmeldG_uFM",
+          "platform": "youtube",
+          "external_id": "6KmeldG_uFM",
+          "title": "Roo'Ra - Three!Four!, 룰라 - 3!4!, MBC Top Music 19960629",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1996년 6월 29일 MBC 인기가요베스트50 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "삼사(3!-4!)-구호",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=6KmeldG_uFM",
+          "platform": "youtube",
+          "external_id": "6KmeldG_uFM",
+          "title": "Roo'Ra - Three!Four!, 룰라 - 3!4!, MBC Top Music 19960629",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1996년 6월 29일 MBC 무대(도입부 3! 4! 외침)"
+        }
+      ]
+    },
+    {
+      "meme_slug": "파이어-누들-챌린지-(불닭볶음면-챌린지)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=JWZmdWP67DA",
+          "platform": "youtube",
+          "external_id": "JWZmdWP67DA",
+          "title": "런던의 불닭볶음면 도전!!  //  FIRE NOODLE CHALLENGE!!",
+          "channel_name": "영국남자 Korean Englishman",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "영국남자 2014년 원조 불닭볶음면 도전 영상"
+        }
+      ]
+    },
+    {
+      "meme_slug": "STAYC-ASAP-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=NsY-9MCOIAQ",
+          "platform": "youtube",
+          "external_id": "NsY-9MCOIAQ",
+          "title": "STAYC(스테이씨) 'ASAP' MV",
+          "channel_name": "STAYC",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "STAYC 공식 MV"
+        }
+      ]
+    }
+  ]
+}

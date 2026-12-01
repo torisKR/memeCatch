@@ -8,8 +8,14 @@
 use sqlx::Row;
 
 use crate::db::{Db, DbIdentity, IdentityOptions};
+use crate::pages::content_depth::{LocalizedText, localized_prose_chars};
 use crate::routes::public::js_date;
 use crate::routes::public::{js, labels::meme_path};
+
+/// A translation is indexed with at least this much prose of its own
+/// language: `MIN_PROSE_CHARS_INDEX` of `content_depth.rs`, the Korean
+/// index bar (02 §4.6-3).
+pub const LOCALIZED_MIN_PROSE_CHARS: usize = 250;
 
 /// `fetchReviewedTranslationRows`, the columns the pages use.
 const REVIEWED: &str = "\
@@ -37,6 +43,11 @@ pub struct Version {
     pub open_graph: &'static str,
     /// `localizedMemePath(locale, short_id, slug)`.
     pub path: String,
+    /// It passes the edition gate (02 §4.6): the Korean document is
+    /// publishable and the translation has enough prose. Only such a
+    /// translation is indexed and paired with hreflang; another is served
+    /// with `noindex, follow`.
+    pub indexed: bool,
 }
 
 /// The Korean row a translation must have been written from.
@@ -45,8 +56,11 @@ pub struct Original<'a> {
     pub short_id: &'a str,
     pub slug: &'a str,
     pub updated_at: Option<&'a str>,
-    /// The Korean document passes the index test.
+    /// The Korean document passes the index test: without it no
+    /// translation is served.
     pub indexable: bool,
+    /// The Korean document passes the publication rule (02 §4.1).
+    pub publishable: bool,
 }
 
 /// One reviewed `meme_translations` row.
@@ -72,6 +86,17 @@ impl Stored {
             "" => korean,
             slug => slug,
         }
+    }
+
+    /// The translation's prose in its own language (02 §4.6-3).
+    pub fn prose_chars(&self) -> usize {
+        localized_prose_chars(&LocalizedText {
+            description: &self.texts[2],
+            origin: &self.texts[3],
+            usage_note: self.usage_note.as_deref(),
+            caution: self.caution.as_deref(),
+            usage_examples: &self.usage_examples,
+        })
     }
 }
 
@@ -103,6 +128,7 @@ pub fn version(original: &Original<'_>, row: &Stored) -> Option<Version> {
             row.locale,
             meme_path(original.short_id, row.slug(original.slug))
         ),
+        indexed: original.publishable && row.prose_chars() >= LOCALIZED_MIN_PROSE_CHARS,
     })
 }
 
@@ -191,6 +217,7 @@ mod tests {
             slug: "parity-passport",
             updated_at: Some("2026-07-02T00:00:00+00:00"),
             indexable: true,
+            publishable: true,
         };
         assert_eq!(
             version(
@@ -201,7 +228,9 @@ mod tests {
                 code: "zh-tw",
                 hreflang: "zh-Hant",
                 open_graph: "zh_TW",
-                path: "/zh-tw/memes/pgpas006-passport".to_owned()
+                path: "/zh-tw/memes/pgpas006-passport".to_owned(),
+                // Two characters of prose: served, not indexed.
+                indexed: false,
             })
         );
         assert_eq!(
@@ -224,5 +253,32 @@ mod tests {
             version(&thin, &row("en", "2026-07-02T00:00:00+00:00", "o")),
             None
         );
+    }
+
+    #[test]
+    fn a_translation_is_indexed_from_250_characters_of_a_publishable_document() {
+        let original = Original {
+            id: "m",
+            short_id: "pgpas006",
+            slug: "parity-passport",
+            updated_at: Some("2026-07-02T00:00:00+00:00"),
+            indexable: true,
+            publishable: true,
+        };
+        let with_prose = |chars: usize| Stored {
+            usage_note: Some("n".repeat(chars - 2)),
+            ..row("en", "2026-07-02T00:00:00+00:00", "o")
+        };
+        // "d" and "o" are the other two characters.
+        let indexed = |original: &Original<'_>, chars| {
+            version(original, &with_prose(chars)).map(|version| version.indexed)
+        };
+        assert_eq!(indexed(&original, 249), Some(false));
+        assert_eq!(indexed(&original, 250), Some(true));
+        let unpublished = Original {
+            publishable: false,
+            ..original
+        };
+        assert_eq!(indexed(&unpublished, 400), Some(false));
     }
 }

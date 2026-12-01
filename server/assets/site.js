@@ -3529,20 +3529,72 @@ for (const visual of document.querySelectorAll("[data-house-visual]")) {
     };
     for (const box of document.querySelectorAll("[data-social]"))
         watch(box);
+    const YOUTUBE = "https://www.youtube-nocookie.com";
+    const players = new Set();
     document.addEventListener("click", (event) => {
         const still = event.target instanceof Element ? event.target.closest("[data-youtube]") : null;
         if (!still)
             return;
+        const box = still.parentElement;
+        const [width, height] = still.hasAttribute("data-youtube-short") ? [720, 1280] : [1280, 720];
         const frame = document.createElement("iframe");
-        frame.src = `https://www.youtube-nocookie.com/embed/${still.dataset.youtube}?rel=0&autoplay=1`;
+        frame.src = `${YOUTUBE}/embed/${still.dataset.youtube}?rel=0&autoplay=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
         frame.title = still.dataset.youtubeTitle;
+        frame.width = width;
+        frame.height = height;
         frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-presentation");
-        frame.allow = "autoplay; encrypted-media; picture-in-picture";
+        frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
         frame.allowFullscreen = true;
-        frame.loading = "lazy";
-        frame.className = "h-full w-full border-0";
+        frame.className = "absolute left-1/2 top-1/2 max-w-none border-0";
+        frame.style.transform = "translate(-50%, -50%) scale(var(--player-scale, 1))";
+        const fit = () => {
+            if (box.clientWidth && box.clientHeight)
+                box.style.setProperty("--player-scale", String(Math.min(box.clientWidth / width, box.clientHeight / height)));
+        };
+        fit();
+        new ResizeObserver(fit).observe(box);
+        frame.addEventListener("load", () => {
+            frame.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}', YOUTUBE);
+        }, { once: true });
         still.replaceWith(frame);
+        players.add(frame);
+        frame.focus();
+        if (still.dataset.playShortId)
+            track("meme_video_play", { short_id: still.dataset.playShortId }, "ga");
     });
+    window.addEventListener("message", (event) => {
+        if (event.origin !== YOUTUBE || typeof event.data !== "string")
+            return;
+        const frame = [...players].find((player) => player.contentWindow === event.source);
+        if (!frame)
+            return;
+        let message;
+        try {
+            message = JSON.parse(event.data);
+        }
+        catch {
+            return;
+        }
+        const quality = message?.info?.playbackQuality;
+        if (message?.event === "infoDelivery" && typeof quality === "string" && quality !== "unknown")
+            frame.parentElement.dataset.quality = quality;
+    });
+    const checkStill = (image) => {
+        const fallback = image.dataset.stillFallback;
+        if (!fallback || image.naturalWidth > 120 || image.src === fallback)
+            return;
+        image.src = fallback;
+    };
+    const onStill = (event) => {
+        if (event.target instanceof HTMLImageElement && event.target.dataset.stillFallback)
+            checkStill(event.target);
+    };
+    document.addEventListener("load", onStill, true);
+    document.addEventListener("error", onStill, true);
+    for (const image of document.querySelectorAll("img[data-still-fallback]")) {
+        if (image.complete)
+            checkStill(image);
+    }
     const BATCH = 4;
     for (const details of document.querySelectorAll("details[data-related-extra]")) {
         const region = details.querySelector("#related-videos-extra");

@@ -85,7 +85,9 @@ test.describe("signing out when the server cannot end the session", () => {
       const button = page.getByRole("button", { name: `${session.nickname} · 내 계정` });
       await button.click();
       const answer = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/auth/sign-out");
-      await page.getByRole("menu", { name: "내 계정" }).getByRole("menuitem", { name: "로그아웃" }).click();
+      const logout = page.getByRole("menu", { name: "내 계정" }).getByRole("menuitem", { name: "로그아웃" });
+      await expect(logout).toBeVisible();
+      await logout.press("Enter");
       await page.waitForURL((url) => url.pathname === "/");
       expect((await answer).status()).toBe(500);
       expect(await cookieValue(page, session.cookieName)).toBeNull();

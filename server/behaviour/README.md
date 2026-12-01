@@ -52,7 +52,10 @@ B2 seeds build on them), `b2*` (lists, explore, global, meme cards, news,
 quiz), `b3-seed.sql` (the meme document), `b4-seed.sql` (the home page),
 `b5-seed.sql` (the translated editions), `b6-*` (account, community, submit;
 `b6-my.sql` is for one signed-in user and not in the standard set),
-`b7-seed.sql` (the operator screens).
+`b7-seed.sql` (the operator screens), and last `renewal-gate.sql`: the
+renewal lists a meme only with a YouTube video and two sources besides
+indexable prose (02-plan §4.2), so it gives those to the public memes the
+index test passes and that have no video, and leaves the rest as they are.
 
 The Korean home recent deck and `/explore` browse grid only list cards with
 an eligible thumbnail or editorial illustration. Name searches still return

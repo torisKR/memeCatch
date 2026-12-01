@@ -13,11 +13,11 @@ const PAGES = [
   ["/offline", "지금은 오프라인이에요"],
   ["/originals", "우리가 직접 만든 밈을 한곳에서"],
   ["/memes", "밈 전체 목록"],
-  ["/collections", "흩어진 밈을,맥락별로 모았습니다."],
-  ["/collections/challenge", "챌린지 모음"],
-  ["/weekly", /^\d{4}년 \d{1,2}월 \d주차 밈 결산$/],
+  ["/collections", "분류로 찾기"],
+  ["/collections/challenge", "챌린지"],
+  ["/weekly", "이번 주 밈"],
   ["/timeline", "한국 밈 연표"],
-  ["/slang", "줄임말·유행어 사전"],
+  ["/slang", "유행어·줄임말"],
 ];
 
 for (const [path, heading] of PAGES) {

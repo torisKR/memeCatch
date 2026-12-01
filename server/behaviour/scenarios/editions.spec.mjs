@@ -126,12 +126,12 @@ test.describe("an edition's meme document", () => {
     await passport.getByRole("link", { name: /Edition rich/ }).click();
     await expect(page).toHaveURL(/\/en\/memes\/pgrich01-parity-rich-en$/);
 
+    // Related memes are memes with a real relation (two shared tags, the same
+    // work or a semantic neighbour), never the same category to fill the row
+    // (02-plan §6.2, AC-L1-07): pgb2art1 has none, so no section.
     await open(page, "/en/memes/pgb2art1-pgb2art1-en");
-    const related = page.getByRole("region", { name: "Related memes" });
-    await expect(related.getByRole("link")).toHaveCount(3);
-    await related.locator('a[href="/en/memes/pgb2g14e-pgb2g14e-en"]').click();
-    await expect(page).toHaveURL(/\/en\/memes\/pgb2g14e-pgb2g14e-en$/);
-    await expect(page.locator("h1")).toHaveText("Edition g14e");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.getByRole("region", { name: "Related memes" })).toHaveCount(0);
   });
 
   test("saving asks to sign in, and the card export speaks the edition's language", async ({ page }) => {

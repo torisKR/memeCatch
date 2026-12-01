@@ -1,0 +1,965 @@
+{
+  "batch_id": "2026-12-02-latest",
+  "checked_at": "2026-12-01T18:00:00.000Z",
+  "memes": [
+    {
+      "slug": "꿈꾸던-어른이-되었나요",
+      "title": "꿈꾸던 어른이 되었나요?",
+      "aliases": [
+        "머무르 꿈꾸던 어른이 되었나요",
+        "Have You Become the Adult You Dreamed Of"
+      ],
+      "summary": "AI 보컬로 만든 머무르의 노래가 숏폼 배경음악으로 퍼져 2026년 11월 멜론 1위에 오르며 질문형 자조 밈이 된 말",
+      "description": "음악 크리에이터 머무르가 2026년 6월 발표한 록 발라드 '꿈꾸던 어른이 되었나요?'의 제목이다. 어린 시절 상상한 어른의 모습과 여전히 불안과 고민을 안고 사는 지금의 자신을 견주는 가사로, 기획과 작사는 머무르가 맡고 보컬은 생성형 음악 AI 수노(Suno)로 만들었다. 9월부터 릴스·쇼츠 배경음악으로 입소문을 타 10월 15일 멜론 톱100 3위까지 올랐고, 유튜브 뮤직 한국 인기곡 차트에서는 2위를 했다. 11월 13일 오후 5시 기준으로는 리센느 'With'와 A2O LITE 'NEON'을 제치고 멜론 톱100 1위에 올랐는데, AI로 작곡과 가창을 한 곡이 이 차트 정상에 선 것은 처음으로 보도됐다. 11월 말 지상파 음악방송에서도 음원 점수만으로 1위를 하자 가수 김재중이 \"실제 땀 흘려 노력한 아티스트분들이 너무 안쓰럽다\"고 밝히는 등 AI 음악 논쟁으로도 번졌다. 릴스에서는 제목의 '꿈꾸던' 자리에 다른 말을 넣은 템플릿이 돌고, 제목을 질문처럼 던진 뒤 현실적인 답을 붙이는 식으로 쓴다.",
+      "origin": "머무르가 2026년 6월 발표한 '꿈꾸던 어른이 되었나요?'가 숏폼 배경음악으로 퍼져 11월 13일 멜론 톱100 1위에 오른 데서 나왔다.",
+      "category": "song",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "지금의 처지를 스스로 놀릴 때 제목을 질문처럼 던지고 바로 현실적인 답을 붙인다. 연말 회고 글이나 출근길 푸념에 잘 어울린다.",
+      "caution": "AI로 만든 곡이라 저작권 사용료 배분과 음원 차트 공정성을 두고 논쟁이 이어지고 있다. 곡을 소개할 때 사람 가수가 부른 노래처럼 적지 않는다.",
+      "usage_examples": [
+        {
+          "situation": "야근하다 막차를 놓쳤을 때",
+          "text": "꿈꾸던 어른이 되었나요? 아니요, 막차 놓친 어른이 되었습니다."
+        },
+        {
+          "situation": "친구가 연말 회고 글을 올렸을 때",
+          "text": "너는 꿈꾸던 어른 됐네. 나는 아직 꿈만 꾸는 어른."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "온라인-절-산사",
+      "title": "온라인 절 산사",
+      "aliases": [
+        "산사",
+        "온라인 산사",
+        "산사 온라인 절"
+      ],
+      "summary": "20대 취업준비생이 AI로 30분 만에 만든 웹사이트 속 절에 일주일 만에 100만 명이 몰린 2026년 10월 말 유행",
+      "description": "취업을 준비하던 20대가 만든 웹사이트 '산사'에서 시작된 유행이다. 로그인이나 설치 없이 링크만 누르면 숲속 법당에 들어가 동자승 캐릭터로 합장하고 절하고, 목탁을 두드리거나 염주를 굴리고 염불을 들을 수 있다. 다른 이용자와 대화하거나 경쟁하는 기능은 없다. 만든 사람은 영어영문학을 전공한 26세 취업준비생으로, 하반기 공채 서류 탈락이 이어지던 날 AI 코딩 도구 코덱스에 절을 지어 달라고 해 30분이 안 돼 첫 버전을 만들었다고 밝혔다. 2026년 10월 26일 스레드와 인스타그램에 공개된 뒤 사흘 만에 60만 명, 일주일 만에 누적 100만 명이 다녀갔다. 앉을 방석이 모자라 '법당 웨이팅'이 생겼고 방석은 20개에서 1만 개까지 늘었다. 방문자의 20%는 베트남·대만·태국 등 해외에서 접속했고, 산사를 본뜬 온라인 교회·추모관·요가원도 잇따라 나왔다. 일하다 지칠 때 \"온라인 절에서 마음 식히자\"처럼 잠깐 쉬러 간다는 뜻으로 쓴다.",
+      "origin": "2026년 10월 26일 20대 취업준비생이 AI로 만들어 스레드와 인스타그램에 공개한 온라인 절 웹사이트 '산사'에서 시작됐다.",
+      "category": "image",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "회사나 학교에서 지쳤을 때 잠깐 쉬고 오겠다는 뜻으로 \"산사 다녀올게\"처럼 말한다. 실제로 절에 가지 않아도 된다는 점이 웃음 포인트다.",
+      "caution": "실제 사찰이나 불교 종단이 운영하는 곳이 아니라 개인이 만든 웹사이트다. 인기를 틈타 이름을 딴 코인이 나왔다는 이야기도 있으니 공식 주소로 접속한다.",
+      "usage_examples": [
+        {
+          "situation": "회의가 길어져 머리가 아플 때",
+          "text": "점심시간에 산사 가서 108배 하고 올게."
+        },
+        {
+          "situation": "친구가 시험 결과 때문에 우울하다고 할 때",
+          "text": "온라인 절에서 마음 좀 식히자. 방석 하나 맡아 둘게."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "동두천-자연인",
+      "title": "동두천 자연인",
+      "aliases": [
+        "김민 따라하기",
+        "동두천 자연인 김민",
+        "나혼산 김민"
+      ],
+      "summary": "배우 김민이 2026년 10월 MBC '나 혼자 산다'에서 보여 준 동두천 구옥 생활에 붙은 별명이자, 그 모습을 흉내 내는 패러디",
+      "description": "배우 김민이 2026년 10월 2일 MBC '나 혼자 산다' 667회에서 소개된 별명이다. 그는 경기 동두천의 약 90년 된 구옥에서 발전기를 돌려 전기를 쓰고, 금 간 바닥에 직접 시멘트를 바르고, 마당에서 무술을 수련하며 지내는 일상을 보여 줬다. 바게트를 통째로 뜯어 먹고 샤인머스캣을 한 입 베어 문 채 오토바이에 오르는 장면도 화제가 됐다. 이 회차 시청률은 전국 6.0%로 직전 회차 3.5%보다 2.5%포인트 올랐고, MBC 공식 채널의 석쇠 고기 영상은 10월 5일까지 433만 회 재생됐다. 시청자들은 \"나 혼자 자연인이다\", '조선 보헤미안' 같은 댓글을 달았다. 설정 의혹이 나오자 김민은 조작이나 설정은 정말 없다고 밝혔고 제작진도 실제 거주지라고 설명했다. 3년 전 김대희의 유튜브 '꼰대희'에 나온 영상도 1200만 회를 넘기며 역주행했다. 이후 음식을 손으로 뜯어 먹거나 오토바이에 누워 책을 읽는 모습을 흉내 낸 '김민 따라하기' 패러디가 퍼졌고, 김민도 이를 모은 영상을 SNS에 올렸다.",
+      "origin": "2026년 10월 2일 MBC '나 혼자 산다'가 동두천 구옥에 사는 배우 김민을 '동두천 자연인'으로 소개한 데서 나왔다.",
+      "category": "phrase",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "꾸밈없이 투박하게 지내는 모습이나 손으로 고기를 뜯는 캠핑 사진에 '동두천 자연인 모드'처럼 붙인다. 일부러 불편하게 사는 친구를 놀릴 때도 쓴다.",
+      "caution": "실존 배우의 실제 생활에서 나온 별명이다. 생김새를 두고 국적을 묻는 식의 농담은 피하고, 동두천이라는 지역을 낮춰 보는 말로 쓰지 않는다.",
+      "usage_examples": [
+        {
+          "situation": "캠핑장에서 집게 없이 고기를 먹을 때",
+          "text": "오늘은 동두천 자연인 모드. 집게는 사치다."
+        },
+        {
+          "situation": "휴대폰 없이 주말을 보냈다는 친구에게",
+          "text": "이 정도면 김민 따라하기 완성이다. 발전기만 돌리면 돼."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "곶감-챌린지",
+      "title": "곶감 챌린지",
+      "aliases": [
+        "미안 이제 곶감",
+        "미안 곶감"
+      ],
+      "summary": "'곧 감'을 '곶감'으로 바꾼 \"미안, 이제 곶감\"에 맞춰 짧게 춤추는 왜요쌤의 2026년 가을 숏폼 챌린지",
+      "description": "\"미안, 이제 곶감\"이라는 말에 맞춰 짧은 춤을 추는 숏폼 챌린지다. 여기서 곶감은 말린 감이 아니라 '곧 감'을 소리 나는 대로 바꾼 말장난으로, 약속에 늦은 사람이 \"미안, 곧 갈게\"를 장난스럽게 하는 말이다. 2026년 초 '윤정아 윤정아 왜요 쌤' 챌린지로 알려진 크리에이터 왜요쌤이 만들었고, 그의 유튜브 채널에는 10월 26일 '곶감 챌린지' 쇼츠가 처음 올라왔다. 짧게 반복되는 음원과 힘을 뺀 춤이 따라 하기 쉬워 왜요쌤 채널에는 가족, 다른 크리에이터와 함께 춘 곶감 챌린지 영상이 잇따라 올라왔다. 11월 9일에는 걸그룹 엔믹스의 릴리와 지우가 '미안 이제 곶감'이라는 제목으로 공식 유튜브 채널에 챌린지 영상을 올렸다. 춤 없이 지각한 친구가 단톡방에 \"미안 이제 곶감\"이라고만 보내는 식으로 말로도 쓴다.",
+      "origin": "2026년 초 '윤정아' 챌린지로 알려진 크리에이터 왜요쌤이 10월 26일 유튜브 쇼츠에 올린 '곶감 챌린지'에서 시작됐다.",
+      "category": "challenge",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "약속에 조금 늦을 때 \"곧 갈게\" 대신 \"미안 이제 곶감\"이라고 보낸다. 실제로 출발했는지 애매할 때 쓰는 핑계 같은 말이라는 점이 웃음 포인트다.",
+      "caution": "왜요쌤의 이전 영상인 '윤정아' 챌린지와는 다른 챌린지다. 실제로 많이 늦어 놓고 이 말로만 넘기면 상대가 더 서운해할 수 있으니 장난이 통하는 사이에서 쓴다.",
+      "usage_examples": [
+        {
+          "situation": "약속 시간 10분 전 친구가 어디냐고 물을 때",
+          "text": "미안 이제 곶감… 지금 신발 신는 중."
+        },
+        {
+          "situation": "팀 점심 장소에 혼자 늦을 때",
+          "text": "먼저 주문해 주세요. 저 이제 곶감입니다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "어쩔까-걍-죽을까-no",
+      "title": "어쩔까? 걍 죽을까? No",
+      "aliases": [
+        "Angel Bite 가사 밈",
+        "엔젤 바이트 밈",
+        "토해도 네 옆에서"
+      ],
+      "summary": "TXT가 2026년 11월 발표한 'Angel Bite'에서 과장된 한탄을 던졌다가 바로 \"No\"로 끊는 가사가 온라인 밈이 된 것",
+      "description": "투모로우바이투게더(TXT)가 2026년 11월 16일 발표한 미니 9집 'PERFECT STORM'의 타이틀곡 'Angel Bite' 가사에서 나온 밈이다. 곡은 경제적 불안과 무력감, 박탈감을 자조적으로 바라보면서도 소중한 사람 곁을 지키겠다는 마음을 담았고, \"토해도 네 옆에서\", \"가진 게 없는데 내 미래를 뭘로 살 수 있나요\" 같은 직설적인 가사가 화제가 됐다. 그중 \"어쩔까? 걍 죽을까?\"라고 묻고 곧바로 \"No\"라고 끊는 대목이 온라인에서 밈으로 퍼졌다. 게임 효과음을 떠올리게 하는 경쾌한 디스코플러그 사운드 위에 무거운 말을 얹은 대비가 웃음 포인트다. 앨범은 빌보드 200에서 3위에 올랐고, 타이틀곡은 국내 음악방송 4관왕을 했으며 스포티파이 한국 주간 차트(11월 20~26일)에서 전주보다 110계단 오른 19위를 기록했다. TXT는 앞선 미니 8집 타이틀곡 '하루에 하루만 더'로도 주말을 하루 더 늘리고 싶은 마음을 담은 밈으로 회자된 바 있다.",
+      "origin": "TXT가 2026년 11월 16일 발표한 'Angel Bite'의 가사 \"어쩔까? 걍 죽을까? No\"가 온라인에서 퍼지며 시작됐다.",
+      "category": "song",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "rising",
+      "safety_level": "yellow",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "yellow",
+        "sns": "green"
+      },
+      "usage_note": "일이 꼬였을 때 과장된 한탄을 던졌다가 바로 \"No\"로 접고 다시 버티겠다는 뜻으로 쓴다. 'No'를 짧고 단호하게 붙여야 원래 가사의 맛이 산다.",
+      "caution": "'죽을까'라는 말이 들어 있어 실제로 힘들어하는 사람 앞이나 진지한 대화에서는 쓰지 않는다. 곡은 끝까지 곁에 남겠다는 내용이며, 자해를 부추기는 말로 바꿔 쓰면 안 된다.",
+      "usage_examples": [
+        {
+          "situation": "월요일 아침 알람이 울릴 때",
+          "text": "어쩔까? 걍 죽을까? No… 출근은 한다."
+        },
+        {
+          "situation": "마감 직전 파일이 날아갔을 때 동료에게",
+          "text": "어쩔까? 걍 죽을까? No. 백업부터 찾아볼게."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "진영과-나",
+      "title": "진영과 나",
+      "aliases": [
+        "진영과 나 챌린지",
+        "또또 진영과 나"
+      ],
+      "summary": "유튜브 '디바마을 퀸가비'에서 또또가 배우 박진영 앞에서 즉석으로 부른 노래가 2026년 11월 다시 퍼진 밈",
+      "description": "유튜브 '디바마을 퀸가비'의 출연자 또또가 배우 박진영(갓세븐 진영)을 위해 즉석에서 부른 노래 '진영과 나'에서 나온 밈이다. 또또는 수면 내시경을 받다가 박진영과 바닷가 데이트를 하는 꿈을 꿨다고 말했고, 제작진이 실제로 박진영을 섭외해 2025년 7월 11일 공개된 EP46 '개꿈인줄 알았는데 예지몽'에서 두 사람이 만났다. 영상 끝부분에 노래를 부탁받은 또또가 \"진영과 나, 진영과 나, 너와 나는 어떤 사이일까?\"로 시작하는 노래를 부르고 제목을 '진영과 나'라고 붙였다. 진지한 표정으로 단순한 가사를 반복하는 노래는 2026년 11월 다시 퍼져 '진영과 나 챌린지'가 됐다. 가사를 바꿔 쓰는 게시물, 박진영이 나온 드라마 장면에 노래를 입힌 영상, 네컷 사진을 이용한 영상이 나왔고, 박진영 영상만 봐도 이 노래가 자동 재생된다는 반응이 이어졌다. 또또는 2026년 5월 자신의 채널에 박진영을 다시 만난 영상을 올리며 \"너와 나는 또 볼 수 있는 사이일까?\"라고 가사를 바꿔 적기도 했다.",
+      "origin": "2025년 7월 11일 유튜브 '디바마을 퀸가비' EP46에서 또또가 배우 박진영 앞에서 부른 노래 '진영과 나'에서 시작됐다.",
+      "category": "song",
+      "media_type": "text",
+      "origin_year": 2025,
+      "year_precision": "exact",
+      "lifecycle_status": "rising",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "애매한 관계를 말할 때 이름만 바꿔 \"○○과 나, ○○과 나, 너와 나는 어떤 사이일까?\"라고 노래하듯 늘여 말한다. 진지한 표정으로 부를수록 웃기다.",
+      "caution": "노래 속 진영은 JYP엔터테인먼트 대표 박진영이 아니라 배우 박진영(갓세븐 진영)이다. 실존 인물을 향한 짝사랑 노래이니 당사자를 곤란하게 만드는 댓글로 쓰지 않는다.",
+      "usage_examples": [
+        {
+          "situation": "헬스장 회원권만 끊고 한 달째 안 갔을 때",
+          "text": "헬스장과 나, 헬스장과 나, 너와 나는 어떤 사이일까?"
+        },
+        {
+          "situation": "최애 배우의 새 드라마 예고편을 공유할 때",
+          "text": "이 장면 보자마자 진영과 나 자동 재생됨."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "하늘-나는-테슬라-패러디",
+      "title": "하늘 나는 테슬라 패러디",
+      "aliases": [
+        "로드스터 패러디",
+        "테슬라 로드스터 밈",
+        "밥솥도 하늘로"
+      ],
+      "summary": "테슬라가 2026년 10월 공개한 '하늘을 나는' 로드스터 시연을 기업 광고와 AI 영상으로 흉내 낸 패러디 유행",
+      "description": "테슬라가 공개한 '하늘을 나는' 스포츠카 로드스터의 시연 장면을 흉내 낸 패러디 놀이다. 테슬라는 2026년 10월 15일(현지시각) 미국 텍사스주 맥그레거의 스페이스X 시험장에서 2세대 로드스터를 공개했다. 차가 롤러코스터처럼 휘어진 트랙을 타고 올라 뒤집힌 채 멈췄다가 가스를 뿜으며 내려오고, 나란히 선 차 다섯 대를 향해 달리다 솟구쳐 한 바퀴 돈 뒤 착지하는 장면이 퍼졌다. 일론 머스크는 이 시연이 AI가 아니라는 걸 증명하려면 관객이 필요하다고 말했다. 이후 도미노피자는 피자가 경사로를 타고 솟구쳐 회전하는 영상을, 맥도날드는 차들이 공중을 날아 드라이브스루로 들어가는 영상을, 이케아는 발사대 위 밥솥이 증기를 뿜으며 날아오르는 광고를 올렸다. 누리꾼들은 생성형 AI로 로드스터가 공중에서 택배를 건네거나 마지막 남은 주차 자리를 공중제비로 가로채고, 끊어진 다리를 뛰어넘는 영상을 만들었다. 날아오르는 순간 차 안에 커피가 쏟아지는 식의 현실 반전도 단골 소재다.",
+      "origin": "2026년 10월 15일(현지시각) 테슬라가 공개한 2세대 로드스터의 공중 회전 시연을 기업과 누리꾼이 패러디하면서 퍼졌다.",
+      "category": "image",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "cooling",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "막히는 길이나 꽉 찬 주차장처럼 날아서라도 벗어나고 싶은 상황에 로드스터 시연을 빗댄다. 무엇이든 경사로를 타고 솟구쳐 한 바퀴 도는 구도가 기본이다.",
+      "caution": "누리꾼 패러디는 대부분 AI로 만든 가상 영상이라 실제 장면처럼 퍼뜨리면 오해를 부른다. 로드스터의 출시 일정이나 실제 비행 성능을 설명하는 자료로 쓰지 않는다.",
+      "usage_examples": [
+        {
+          "situation": "퇴근길 정체에 갇혔을 때",
+          "text": "지금 로드스터였으면 한 바퀴 돌고 집 앞에 착지했다."
+        },
+        {
+          "situation": "주차장을 세 바퀴째 돌 때",
+          "text": "마지막 자리, 테슬라 패러디처럼 공중제비로 들어가고 싶다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "한국인은-언제든-먹잖아요",
+      "title": "한국인은 언제든 먹잖아요",
+      "aliases": [
+        "한국인은 언제든 마시잖아",
+        "바나나우유 양보",
+        "뚱바 양보"
+      ],
+      "summary": "인천공항에서 외국인 관광객이 번역 화면으로 바나나맛우유 양보를 청한 사연이 2026년 10~11월 화제가 되며 퍼진 말",
+      "description": "외국인 관광객이 바나나맛우유를 양보해 달라며 내민 번역 문구에서 나온 말이다. 한 시민이 2026년 10월 24일 SNS의 인천공항 편의점 바나나맛우유 사진 게시물에 댓글로 사연을 남겼다. 공항 편의점에서 이른바 '뚱바'를 사려는데 한 외국인 관광객이 휴대전화 번역 화면을 보여 줬고, 화면에는 \"너는 한국인이니까 언제든 먹을 수 있으니 나에게 양보해 줄래?\"라고 적혀 있었다. 그는 흔쾌히 우유를 건넸다고 적었고, 이 댓글은 '좋아요' 1만2000여 개를 받으며 여러 곳으로 옮겨졌다. 제조사 빙그레는 이 시민을 찾아 \"외국인의 과감한 요청에 기꺼이 양보하는 투철한 희생정신\"을 치하하는 '명예 앰배서더' 상장과 기념품을 보냈다. 빙그레 공식 계정은 \"양보해주신 건 '단지' 한 병, 전해진 감동은 단지 그 이상\"이라는 댓글을 달았고, 11월 16일에는 바나나맛우유를 양보하거나 선물한 사연을 받는 명예 앰배서더 모집 이벤트를 열었다. KBS 뉴스도 11월 15일 이 사연을 소개했다.",
+      "origin": "2026년 10월 한 시민이 인천공항 편의점에서 외국인 관광객에게 바나나맛우유를 양보한 경험을 SNS 댓글로 올린 데서 시작됐다.",
+      "category": "phrase",
+      "media_type": "text",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "cooling",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "마지막 하나 남은 간식이나 한정판을 두고 '넌 언제든 먹을 수 있잖아'라는 논리로 양보를 청할 때 빌려 쓴다. 번역기 화면을 내미는 시늉을 곁들이면 원래 장면과 가까워진다.",
+      "caution": "사연의 주인공은 이름이 알려지지 않은 일반인이다. 외국인 관광객을 비꼬거나 특정 국적을 탓하는 말로 쓰면 양보와 감사로 끝난 원래 맥락과 어긋난다.",
+      "usage_examples": [
+        {
+          "situation": "탕비실에 과자가 하나 남았을 때",
+          "text": "선배님은 언제든 드실 수 있잖아요. 이건 제가 먹을게요."
+        },
+        {
+          "situation": "해외에서 놀러 온 친구가 마지막 바나나우유를 집었을 때",
+          "text": "그래, 한국인은 언제든 먹잖아. 너 가져."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "조모",
+      "title": "조모 (JOMO)",
+      "aliases": [
+        "조모",
+        "JOMO",
+        "Joy Of Missing Out"
+      ],
+      "summary": "포모(FOMO)의 반대말로, 유행이나 모임을 놓치는 것을 오히려 즐긴다는 뜻의 말. 2026년 10월 Z세대 생활 습관으로 소개되며 다시 퍼졌다",
+      "description": "영어 'Joy Of Missing Out'의 앞 글자를 딴 말로, 남들이 누리는 유행이나 모임을 놓치는 것을 오히려 즐긴다는 뜻이다. 남들만 좋은 기회를 누리고 나만 뒤처질까 불안해하는 '포모(FOMO, Fear Of Missing Out)'의 반대말로 쓰인다. 2026년 10월 23일 MBC '뉴스투데이'의 '와글와글' 코너는 Z세대를 중심으로 '조모' 현상이 유행처럼 번지고 있다고 전했다. 유행이나 남의 관심을 무작정 따라 하기보다 자신에게 중요한 것에 집중하고, 모든 것을 경험해야 한다는 생각에서 벗어나 의도적으로 무언가를 포기하는 태도를 '행복한 포기'라고 소개했다. 실천법으로는 OTT 대신 라디오 듣기, 직접 요리하기, 메신저 대신 손 편지 쓰기가 꼽혔다. 이 보도 영상은 MBC 유튜브에서 450만 회 넘게 재생됐다. SNS를 멀리하는 디지털 디톡스, 약속을 줄이고 취미와 독서, 휴식에 집중하는 생활, 미니멀리즘도 조모의 한 형태로 이야기된다.",
+      "origin": "포모(FOMO)의 반대말인 영어 약어 JOMO를 한국어로 읽은 말로, 2026년 10월 Z세대 생활 습관으로 방송에 소개되며 다시 퍼졌다.",
+      "category": "phrase",
+      "media_type": "text",
+      "origin_year": null,
+      "year_precision": "unknown",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "약속이나 유행을 일부러 건너뛸 때 \"이번엔 조모할게\"처럼 붙여 쓴다. 따라가지 못한 게 아니라 스스로 고른 쉼이라는 뉘앙스를 담는다.",
+      "caution": "모임 초대를 거절하는 핑계로만 쓰면 성의 없게 들릴 수 있다. 세상과의 관계를 끊는 고립을 미화하는 말로 오해받지 않게, 쉬고 싶다는 뜻을 함께 밝히는 편이 낫다.",
+      "usage_examples": [
+        {
+          "situation": "금요일 회식 대신 집에 가고 싶을 때",
+          "text": "이번 주는 조모할게요. 집에서 라디오 듣다 일찍 잘래요."
+        },
+        {
+          "situation": "친구가 요즘 뜨는 팝업 오픈런을 가자고 할 때",
+          "text": "나 요즘 조모 중이라 패스. 후기만 들려줘."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "꿈꾸던-어른이-되었나요",
+      "url": "https://weekly.khan.co.kr/article/202611132235001",
+      "title": "AI 작곡·노래 '멜론 톱 100' 첫 1위···'꿈꾸던 어른이 되었나요'",
+      "publisher": "주간경향"
+    },
+    {
+      "meme_slug": "꿈꾸던-어른이-되었나요",
+      "url": "https://www.wikitree.co.kr/articles/1166383",
+      "title": "리센느 제쳤다…멜론 '3위'까지 찍은 노래, 뒤늦게 알려진 '가수 정체'에 술렁",
+      "publisher": "위키트리"
+    },
+    {
+      "meme_slug": "꿈꾸던-어른이-되었나요",
+      "url": "https://news.kbs.co.kr/news/view.do?ncd=8725981",
+      "title": "아이돌 꺾고 지상파 1위 한 AI…김재중 \"가수들 안쓰러워\" [잇슈#태그]",
+      "publisher": "KBS"
+    },
+    {
+      "meme_slug": "꿈꾸던-어른이-되었나요",
+      "url": "https://maily.so/trendaword/posts/32z831ppon4",
+      "title": "[Trend A Word #659] 트둥이들은 모두 '꿈꾸던 어른'이 되었나요?",
+      "publisher": "트렌드어워드"
+    },
+    {
+      "meme_slug": "온라인-절-산사",
+      "url": "https://www.koreadaily.com/article/20261101002249145",
+      "title": "일주일 된 절에 100만명 몰렸다…26살이 지은 '산사' 정체 [팩플]",
+      "publisher": "미주중앙일보"
+    },
+    {
+      "meme_slug": "온라인-절-산사",
+      "url": "https://kbmaeil.com/article/20261031500130",
+      "title": "누워서 108배…온라인 절에 사흘간 60만명 몰렸다",
+      "publisher": "경북매일"
+    },
+    {
+      "meme_slug": "온라인-절-산사",
+      "url": "https://toss.im/apps-in-toss/blog/sansa",
+      "title": "30분 만에 만든 절에, 100만 명 넘는 사람이 찾아왔어요",
+      "publisher": "앱인토스"
+    },
+    {
+      "meme_slug": "온라인-절-산사",
+      "url": "https://maily.so/trendaword/posts/w6ovx279zk5",
+      "title": "[Trend A Word #647] 온라인 절에서도 구석 자리만 찾게 되는 사람 등장",
+      "publisher": "트렌드어워드"
+    },
+    {
+      "meme_slug": "동두천-자연인",
+      "url": "https://www.tenasia.co.kr/article/2026100319184",
+      "title": "\"'나혼산' 독하게 살아남았다\"…연출 논란 뒤집은 '찐 자연인' 김민, 기안84·김대호 긴장",
+      "publisher": "텐아시아"
+    },
+    {
+      "meme_slug": "동두천-자연인",
+      "url": "https://www.wikitree.co.kr/articles/1164016",
+      "title": "'나혼자산다' 김민 동두천 집 화제인 이유… 국적부터 근황 알아보니",
+      "publisher": "위키트리"
+    },
+    {
+      "meme_slug": "동두천-자연인",
+      "url": "https://www.tenasia.co.kr/article/2026100930254",
+      "title": "김민 '나혼산' 조작설에 3년 전 영상까지 역주행…김대희는 하이닉스 10만원에 산 기분일 듯?",
+      "publisher": "텐아시아"
+    },
+    {
+      "meme_slug": "동두천-자연인",
+      "url": "https://www.instablank.com/meme/272",
+      "title": "김민 따라하기 밈: 동두천 자연인 총정리",
+      "publisher": "인스타공백닷컴"
+    },
+    {
+      "meme_slug": "곶감-챌린지",
+      "url": "https://maily.so/trendaword/posts/x1zg6gn3rqg",
+      "title": "(광고) [Trend A Word #660] 곶감이 춤까지 추는 세상… 요즘 숏폼 근황",
+      "publisher": "트렌드어워드"
+    },
+    {
+      "meme_slug": "곶감-챌린지",
+      "url": "https://www.youtube.com/shorts/ERUgWMyYpcM",
+      "title": "곶감 챌린지",
+      "publisher": "왜요쌤",
+      "platform": "YouTube"
+    },
+    {
+      "meme_slug": "어쩔까-걍-죽을까-no",
+      "url": "https://www.starnewskorea.com/music/2026/12/01/2026120108322366868",
+      "title": "TXT, 'Angel Bite'로 담아낸 청춘의 민낯..'글로벌 폭풍 공감'",
+      "publisher": "스타뉴스"
+    },
+    {
+      "meme_slug": "어쩔까-걍-죽을까-no",
+      "url": "https://www.tenasia.co.kr/article/2026120106494",
+      "title": "\"토해도 네 옆에서\"… TXT, K팝 문법 벗어났더니 음원 차트 110계단 상승",
+      "publisher": "텐아시아"
+    },
+    {
+      "meme_slug": "진영과-나",
+      "url": "https://maily.so/trendaword/posts/1do183d0rx6",
+      "title": "[Trend A Word #665] 진영과 나… 도대체 무슨 사이일까?",
+      "publisher": "트렌드어워드"
+    },
+    {
+      "meme_slug": "진영과-나",
+      "url": "https://www.youtube.com/watch?v=9k171iKyTpw",
+      "title": "[SUB] 개꿈인줄 알았는데 예지몽 | 디바마을 퀸가비👑 | EP46",
+      "publisher": "가비 걸 GABEE GIRL",
+      "platform": "YouTube"
+    },
+    {
+      "meme_slug": "진영과-나",
+      "url": "https://www.youtube.com/watch?v=eNLf5h-6MZc",
+      "title": "[SUB] 드디어 현실 세계에서 만난 꿈속의 남자✨ | 또 볼 수 있을까?",
+      "publisher": "권또또 KWONTTOTTO",
+      "platform": "YouTube"
+    },
+    {
+      "meme_slug": "하늘-나는-테슬라-패러디",
+      "url": "https://news.kbs.co.kr/news/view.do?ncd=8688439",
+      "title": "\"끊어진 다리 건너고 주차 새치기까지?\"…테슬라 '로드스터'가 쏘아올린 패러디 열풍 [잇슈#태그]",
+      "publisher": "KBS"
+    },
+    {
+      "meme_slug": "하늘-나는-테슬라-패러디",
+      "url": "https://imnews.imbc.com/replay/2026/nwtoday/article/6858873_37012.html",
+      "title": "'밥솥도 하늘로'‥하늘 나는 테슬라 패러디 열풍",
+      "publisher": "MBC"
+    },
+    {
+      "meme_slug": "하늘-나는-테슬라-패러디",
+      "url": "https://www.youtube.com/watch?v=63GjAOzOEDU",
+      "title": "[현장영상] 벽 타고 공중제비 도는 테슬라 로드스터…\"직접 안 봤으면 AI라 했을 것\" / KBS 2026.10.16.",
+      "publisher": "KBS News",
+      "platform": "YouTube"
+    },
+    {
+      "meme_slug": "한국인은-언제든-먹잖아요",
+      "url": "https://news.kbs.co.kr/news/view.do?ncd=8713167",
+      "title": "\"한국인은 언제든 먹잖아요\"에 우유 양보…빙그레도 나섰다 [잇슈#태그]",
+      "publisher": "KBS"
+    },
+    {
+      "meme_slug": "한국인은-언제든-먹잖아요",
+      "url": "https://supple.kr/news/cmwf1nadst6edal9pdh1evdq3",
+      "title": "\"한국인은 언제든 마시잖아\"…외국인에 뚱바 양보했다가 생긴 일",
+      "publisher": "서플"
+    },
+    {
+      "meme_slug": "한국인은-언제든-먹잖아요",
+      "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1439951",
+      "title": "빙그레, 바나나맛우유 명예 앰배서더 첫 모집…10명 선정",
+      "publisher": "한민족센터(연합뉴스)"
+    },
+    {
+      "meme_slug": "조모",
+      "url": "https://imnews.imbc.com/replay/2026/nwtoday/article/6860109_37012.html",
+      "title": "[와글와글] Z세대 중심으로 '조모' 현상 확산",
+      "publisher": "MBC"
+    },
+    {
+      "meme_slug": "조모",
+      "url": "https://kbmaeil.com/article/20261110500642",
+      "title": "포모와 조모를 넘어",
+      "publisher": "경북매일"
+    }
+  ],
+  "translations": [
+    {
+      "meme_slug": "꿈꾸던-어른이-되었나요",
+      "locale": "en",
+      "localized_slug": "have-you-become-the-adult-you-dreamed-of-meomuru",
+      "title": "Have You Become the Adult You Dreamed Of? (꿈꾸던 어른이 되었나요?)",
+      "summary": "A song by Meomuru with an AI-generated vocal spread as short-form background music and hit No. 1 on Melon in November 2026; its title became a self-mocking question.",
+      "description": "This is the title of a rock ballad released in June 2026 by the music creator Meomuru. The lyrics compare the adult you imagined as a child with the anxious adult you are now. Meomuru planned and wrote the song, and the vocal was generated with the AI music service Suno. It spread as Reels and Shorts background music from September, reached No. 3 on the Melon Top 100 on 15 October and No. 1 on 13 November, which was reported as the first time a song composed and sung with AI topped that chart. When it also won a terrestrial TV music show at the end of November, singer Kim Jae-joong criticised it, and the debate over AI music grew. People ask the title as a question and answer it with their real situation.",
+      "origin": "It comes from Meomuru's June 2026 song, which spread as short-form background music and reached No. 1 on the Melon Top 100 on 13 November.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "꿈꾸던-어른이-되었나요",
+      "locale": "ja",
+      "localized_slug": "have-you-become-the-adult-you-dreamed-of-meomuru",
+      "title": "「夢見た大人になれましたか?」 (꿈꾸던 어른이 되었나요?)",
+      "summary": "AIボーカルで作られたモムルの曲がショート動画のBGMとして広まり、2026年11月にメロン1位となって自虐の問いかけミームになった言葉。",
+      "description": "音楽クリエイターのモムル(머무르)が2026年6月に発表したロックバラードのタイトル。子どもの頃に思い描いた大人と、不安を抱えて生きる今の自分を比べる歌詞で、企画と作詞はモムルが担当し、ボーカルは生成AI音楽サービスSunoで作った。9月からリール・ショートのBGMとして広まり、10月15日にメロンTOP100で3位、11月13日には1位になった。AIで作曲と歌唱をした曲が同チャートの首位に立ったのは初めてと報じられた。11月末には地上波の音楽番組でも1位となり、歌手キム・ジェジュンが批判するなどAI音楽をめぐる議論にも広がった。タイトルを問いかけのように投げ、現実的な答えを続けて使う。",
+      "origin": "モムルが2026年6月に発表した曲がショート動画のBGMとして広まり、11月13日にメロンTOP100の1位になったことから生まれた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "꿈꾸던-어른이-되었나요",
+      "locale": "zh",
+      "localized_slug": "have-you-become-the-adult-you-dreamed-of-meomuru",
+      "title": "“你成为梦想中的大人了吗？”（꿈꾸던 어른이 되었나요?）",
+      "summary": "用AI人声制作的Meomuru歌曲作为短视频背景音乐走红，2026年11月登上Melon第一，歌名成了自嘲式提问。",
+      "description": "这是音乐创作者Meomuru（머무르）2026年6月发布的摇滚抒情曲的歌名。歌词把小时候想象中的大人和如今仍带着不安生活的自己相比较。企划和作词由Meomuru完成，人声由生成式AI音乐服务Suno制作。歌曲从9月起作为Reels和Shorts背景音乐走红，10月15日进入Melon TOP100第3名，11月13日登上第1名，报道称这是首次有用AI作曲和演唱的歌曲登顶该榜。11月底又在无线电视台音乐节目中拿下第一，歌手金在中提出批评，引发关于AI音乐的讨论。人们把歌名当作问题抛出，再接上现实的回答。",
+      "origin": "源自Meomuru在2026年6月发布的歌曲，该曲作为短视频背景音乐走红，并于11月13日登上Melon TOP100第一。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "꿈꾸던-어른이-되었나요",
+      "locale": "zh-tw",
+      "localized_slug": "have-you-become-the-adult-you-dreamed-of-meomuru",
+      "title": "「你成為夢想中的大人了嗎？」（꿈꾸던 어른이 되었나요?）",
+      "summary": "用AI人聲製作的Meomuru歌曲作為短影音背景音樂爆紅，2026年11月登上Melon第一，歌名成了自嘲式提問。",
+      "description": "這是音樂創作者Meomuru（머무르）2026年6月發表的搖滾抒情曲的歌名。歌詞把小時候想像中的大人和現在仍帶著不安生活的自己相比較。企劃和作詞由Meomuru完成，人聲由生成式AI音樂服務Suno製作。歌曲從9月起作為Reels和Shorts背景音樂走紅，10月15日進入Melon TOP100第3名，11月13日登上第1名，報導稱這是首次有用AI作曲和演唱的歌曲登頂該榜。11月底又在無線電視台音樂節目拿下第一，歌手金在中提出批評，引發關於AI音樂的討論。大家把歌名當作問題拋出，再接上現實的回答。",
+      "origin": "源自Meomuru在2026年6月發表的歌曲，該曲作為短影音背景音樂走紅，並於11月13日登上Melon TOP100第一。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "온라인-절-산사",
+      "locale": "en",
+      "localized_slug": "sansa-online-temple-2026",
+      "title": "Sansa, the online temple (온라인 절 산사)",
+      "summary": "A website temple built with AI in 30 minutes by a jobseeker in his twenties drew 1 million visitors in a week in late October 2026.",
+      "description": "Sansa is a website where, without logging in or installing anything, you enter a forest temple hall as a little monk character, put your palms together, bow, tap a wooden moktak, roll prayer beads and listen to chanting. There is no chat or competition. Its maker, a 26-year-old English literature graduate looking for a job, said he asked the AI coding tool Codex to build a temple on a day of repeated application rejections and had the first version in under 30 minutes. After he posted it on Threads and Instagram on 26 October 2026, 600,000 people visited in three days and 1 million in a week. Seats ran out, creating a 'temple hall queue', and the cushions grew from 20 to 10,000. About 20% of visitors came from abroad, and copycat online churches, memorials and yoga studios followed. People use it to mean taking a short mental break.",
+      "origin": "It began with Sansa, an online temple website a jobseeker in his twenties built with AI and posted on Threads and Instagram on 26 October 2026.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "온라인-절-산사",
+      "locale": "ja",
+      "localized_slug": "sansa-online-temple-2026",
+      "title": "オンライン寺「サンサ」 (온라인 절 산사)",
+      "summary": "20代の就活生がAIで30分で作ったウェブサイトの寺に、1週間で100万人が訪れた2026年10月末の流行。",
+      "description": "「サンサ(山寺)」はログインやインストールなしでリンクを押すだけで森の中の法堂に入り、小僧キャラクターで合掌し、礼拝し、木魚を叩き、数珠を回し、読経を聞けるウェブサイト。ほかの利用者との会話や競争はない。作ったのは英文学を専攻した26歳の就活生で、書類選考の不合格が続いた日にAIコーディングツールCodexに寺を作ってほしいと頼み、30分足らずで最初の版を作ったという。2026年10月26日にThreadsとInstagramで公開されると、3日で60万人、1週間で累計100万人が訪れた。座布団が足りず「法堂の順番待ち」が起き、座布団は20枚から1万枚に増えた。訪問者の2割はベトナム・台湾・タイなど海外からで、サンサをまねたオンライン教会や追悼館、ヨガ教室も現れた。少し心を休めに行くという意味で使う。",
+      "origin": "2026年10月26日に20代の就活生がAIで作り、ThreadsとInstagramで公開したオンライン寺のウェブサイト「サンサ」から始まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "온라인-절-산사",
+      "locale": "zh",
+      "localized_slug": "sansa-online-temple-2026",
+      "title": "线上寺庙“山寺”（온라인 절 산사）",
+      "summary": "20多岁的求职者用AI在30分钟内做出的网页寺庙，一周吸引100万人到访，是2026年10月底的流行。",
+      "description": "“山寺”是一个无需登录或安装、点开链接就能进入林中佛堂的网站，用户以小和尚角色合掌、礼拜、敲木鱼、转念珠、听诵经，没有聊天或竞争功能。制作者是一名主修英语文学的26岁求职者，他说在接连收到简历落选通知的那天，请AI编程工具Codex帮他建一座寺，不到30分钟就做出了第一版。2026年10月26日在Threads和Instagram公开后，三天有60万人、一周累计100万人到访。因为座位不够出现了“佛堂排队”，蒲团从20个增加到1万个。约20%的访客来自越南、台湾、泰国等海外，模仿山寺的线上教堂、追悼馆、瑜伽馆也相继出现。人们用它表示去短暂放空一下。",
+      "origin": "源自20多岁的求职者用AI制作、于2026年10月26日在Threads和Instagram公开的线上寺庙网站“山寺”。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "온라인-절-산사",
+      "locale": "zh-tw",
+      "localized_slug": "sansa-online-temple-2026",
+      "title": "線上寺廟「山寺」（온라인 절 산사）",
+      "summary": "20多歲的求職者用AI在30分鐘內做出的網頁寺廟，一週吸引100萬人造訪，是2026年10月底的流行。",
+      "description": "「山寺」是一個不用登入或安裝、點開連結就能進入林中佛堂的網站，使用者以小沙彌角色合掌、禮拜、敲木魚、轉念珠、聽誦經，沒有聊天或競爭功能。製作者是一名主修英語文學的26歲求職者，他說在接連收到履歷落選通知的那天，請AI程式工具Codex幫他蓋一座寺，不到30分鐘就做出第一版。2026年10月26日在Threads和Instagram公開後，三天有60萬人、一週累計100萬人造訪。因為座位不夠出現「佛堂排隊」，蒲團從20個增加到1萬個。約20%的訪客來自越南、台灣、泰國等海外，模仿山寺的線上教會、追思館、瑜伽教室也陸續出現。大家用它表示去短暫放空一下。",
+      "origin": "源自20多歲的求職者用AI製作、於2026年10月26日在Threads和Instagram公開的線上寺廟網站「山寺」。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "동두천-자연인",
+      "locale": "en",
+      "localized_slug": "dongducheon-natural-man-kim-min",
+      "title": "Dongducheon Natural Man (동두천 자연인)",
+      "summary": "A nickname for actor Kim Min's life in an old house in Dongducheon, shown on MBC's I Live Alone in October 2026, and the parodies that copy it.",
+      "description": "Actor Kim Min was introduced as the 'Dongducheon natural man' on episode 667 of MBC's I Live Alone on 2 October 2026. He showed life in a roughly 90-year-old house in Dongducheon, Gyeonggi Province: running a generator for power, patching a cracked floor with cement himself and practising martial arts in the yard. Scenes of him tearing into a whole baguette and riding off on his motorbike with a bite of Shine Muscat grapes also spread. The episode's rating rose to 6.0% nationwide from 3.5% the week before, and MBC's clip of him grilling meat reached 4.33 million views by 5 October. When some suspected staging, Kim said nothing was set up and the production team confirmed it was his real home. A three-year-old video of him on Kim Dae-hee's YouTube channel also passed 12 million views. 'Copying Kim Min' parodies followed, and Kim himself posted a compilation.",
+      "origin": "It comes from MBC's I Live Alone introducing actor Kim Min, who lives in an old house in Dongducheon, as the 'Dongducheon natural man' on 2 October 2026.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "동두천-자연인",
+      "locale": "ja",
+      "localized_slug": "dongducheon-natural-man-kim-min",
+      "title": "東豆川の自然人 (동두천 자연인)",
+      "summary": "俳優キム・ミンが2026年10月にMBC『私は一人で暮らす』で見せた東豆川の古民家暮らしに付いたあだ名と、それをまねるパロディ。",
+      "description": "俳優キム・ミンが2026年10月2日のMBC『私は一人で暮らす』667回で紹介されたあだ名。京畿道東豆川(トンドゥチョン)の築約90年の古民家で、発電機を回して電気を使い、ひびの入った床に自分でセメントを塗り、庭で武術の修練をする日常を見せた。バゲットを丸ごとかじり、シャインマスカットをひと口かじってバイクに乗る場面も話題になった。この回の視聴率は全国6.0%で前回の3.5%から上がり、MBC公式チャンネルの網焼き肉の動画は10月5日までに433万回再生された。演出疑惑が出ると、キム・ミンは操作や設定はないと明かし、制作陣も実際の住まいだと説明した。3年前にキム・デヒのYouTube『コンデヒ』に出た動画も1200万回を超えて再浮上した。その後「キム・ミンのまね」パロディが広まり、本人もそれを集めた動画をSNSに上げた。",
+      "origin": "2026年10月2日、MBC『私は一人で暮らす』が東豆川の古民家に住む俳優キム・ミンを「東豆川の自然人」と紹介したことから生まれた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "동두천-자연인",
+      "locale": "zh",
+      "localized_slug": "dongducheon-natural-man-kim-min",
+      "title": "东豆川自然人（동두천 자연인）",
+      "summary": "演员金珉2026年10月在MBC《我独自生活》中展示的东豆川老房子生活所得到的外号，以及模仿这种生活的恶搞。",
+      "description": "这是演员金珉在2026年10月2日MBC《我独自生活》第667期中被介绍时用的外号。他住在京畿道东豆川一栋约90年的老房子里，用发电机发电，亲手给裂开的地板抹水泥，在院子里练武术。整根撕咬法棍、咬一口阳光玫瑰葡萄就骑上摩托车的画面也引发热议。这一期全国收视率为6.0%，比前一期的3.5%上升，MBC官方频道的烤肉片段到10月5日播放量达433万次。出现造假质疑后，金珉表示绝无操作或设定，制作组也说明那是他的真实住所。他三年前参加金大熙YouTube频道“꼰대희”的视频也突破1200万次播放。之后“模仿金珉”的恶搞视频流行起来，金珉本人也在社交媒体上发布了合集。",
+      "origin": "源自2026年10月2日MBC《我独自生活》把住在东豆川老房子里的演员金珉介绍为“东豆川自然人”。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "동두천-자연인",
+      "locale": "zh-tw",
+      "localized_slug": "dongducheon-natural-man-kim-min",
+      "title": "東豆川自然人（동두천 자연인）",
+      "summary": "演員金珉2026年10月在MBC《我獨自生活》中展示的東豆川老房子生活所得到的外號，以及模仿這種生活的惡搞。",
+      "description": "這是演員金珉在2026年10月2日MBC《我獨自生活》第667集中被介紹時用的外號。他住在京畿道東豆川一棟約90年的老房子裡，用發電機發電，親手替裂開的地板抹水泥，在院子裡練武術。整根撕咬法國麵包、咬一口麝香葡萄就騎上機車的畫面也引發熱議。這一集全國收視率為6.0%，比前一集的3.5%上升，MBC官方頻道的烤肉片段到10月5日播放次數達433萬次。出現造假質疑後，金珉表示絕無操作或設定，製作組也說明那是他的真實住所。他三年前上金大熙YouTube頻道「꼰대희」的影片也突破1200萬次播放。之後「模仿金珉」的惡搞影片流行起來，金珉本人也在社群上發布了合輯。",
+      "origin": "源自2026年10月2日MBC《我獨自生活》把住在東豆川老房子的演員金珉介紹為「東豆川自然人」。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "곶감-챌린지",
+      "locale": "en",
+      "localized_slug": "dried-persimmon-challenge-gotgam",
+      "title": "Dried Persimmon Challenge (곶감 챌린지)",
+      "summary": "An autumn 2026 short-form challenge by creator Waeyo-ssaem: a quick dance to \"Sorry, I'm a dried persimmon now\", a pun on \"I'm coming soon\".",
+      "description": "A short-form challenge where people do a short dance to the line \"Sorry, now gotgam\". Gotgam means dried persimmon, but here it is a sound-alike pun on 'got gam' (I'm coming soon), so it is a playful way for someone running late to say \"Sorry, I'll be there soon\". It was made by the creator Waeyo-ssaem, known for the early-2026 'Yoonjung-ah' challenge, who first posted the 'Dried Persimmon Challenge' Short on 26 October. The short looping sound and limp dance are easy to copy, and many versions with family and other creators followed on the channel. On 9 November, Lily and Jiwoo of NMIXX posted their own version on the group's official YouTube channel. People also just text the line without dancing when they are late.",
+      "origin": "It began with the 'Dried Persimmon Challenge' Short that creator Waeyo-ssaem posted on YouTube on 26 October 2026.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "곶감-챌린지",
+      "locale": "ja",
+      "localized_slug": "dried-persimmon-challenge-gotgam",
+      "title": "干し柿チャレンジ (곶감 챌린지)",
+      "summary": "「すぐ行く」を「干し柿」に掛けた「ごめん、もう干し柿」に合わせて短く踊る、ウェヨッセムの2026年秋のショート動画チャレンジ。",
+      "description": "「ごめん、もう干し柿(コッカム)」という言葉に合わせて短いダンスを踊るショート動画チャレンジ。コッカムは干し柿のことだが、ここでは「コッ カム(すぐ行く)」の音を掛けたダジャレで、約束に遅れた人が「ごめん、すぐ行く」をふざけて言う言葉だ。2026年初めの「ユンジョンア」チャレンジで知られるクリエイターのウェヨッセムが作り、10月26日に自身のYouTubeに「干し柿チャレンジ」のショートを初めて上げた。短く繰り返す音源と力の抜けたダンスがまねしやすく、家族やほかのクリエイターと踊った動画が続いた。11月9日にはNMIXXのリリーとジウが公式YouTubeにチャレンジ動画を上げた。踊らずにメッセージだけで使うこともある。",
+      "origin": "クリエイターのウェヨッセムが2026年10月26日にYouTubeショートに上げた「干し柿チャレンジ」から始まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "곶감-챌린지",
+      "locale": "zh",
+      "localized_slug": "dried-persimmon-challenge-gotgam",
+      "title": "柿饼挑战（곶감 챌린지）",
+      "summary": "把“马上到”谐音成“柿饼”的“抱歉，现在柿饼”，配合它跳一小段舞，是创作者왜요쌤在2026年秋天发起的短视频挑战。",
+      "description": "这是配合“抱歉，现在柿饼（곶감）”这句话跳一小段舞的短视频挑战。곶감是柿饼，但这里是“곧 감（马上到）”的谐音梗，迟到的人用它俏皮地说“抱歉，马上就到”。发起者是因2026年初“允贞啊”挑战走红的创作者왜요쌤，他在10月26日首次把“柿饼挑战”Shorts发到YouTube频道。短促重复的音乐和松垮的舞步容易模仿，频道上陆续出现他和家人、其他创作者一起跳的版本。11月9日，女团NMIXX的Lily和Jiwoo也在官方YouTube频道上传了挑战视频。不跳舞时，迟到的人也会直接在群聊里发这句话。",
+      "origin": "源自创作者왜요쌤在2026年10月26日发布到YouTube Shorts的“柿饼挑战”。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "곶감-챌린지",
+      "locale": "zh-tw",
+      "localized_slug": "dried-persimmon-challenge-gotgam",
+      "title": "柿餅挑戰（곶감 챌린지）",
+      "summary": "把「馬上到」諧音成「柿餅」的「抱歉，現在柿餅」，配合它跳一小段舞，是創作者왜요쌤在2026年秋天發起的短影音挑戰。",
+      "description": "這是配合「抱歉，現在柿餅（곶감）」這句話跳一小段舞的短影音挑戰。곶감是柿餅，但這裡是「곧 감（馬上到）」的諧音梗，遲到的人用它俏皮地說「抱歉，馬上就到」。發起者是因2026年初「允貞啊」挑戰走紅的創作者왜요쌤，他在10月26日首次把「柿餅挑戰」Shorts上傳到YouTube頻道。短促重複的音樂和鬆垮的舞步容易模仿，頻道上陸續出現他和家人、其他創作者一起跳的版本。11月9日，女團NMIXX的Lily和Jiwoo也在官方YouTube頻道上傳挑戰影片。不跳舞時，遲到的人也會直接在群組裡傳這句話。",
+      "origin": "源自創作者왜요쌤在2026年10月26日上傳到YouTube Shorts的「柿餅挑戰」。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "어쩔까-걍-죽을까-no",
+      "locale": "en",
+      "localized_slug": "angel-bite-just-die-no-txt-lyric",
+      "title": "\"What should I do? Just die? No\" (어쩔까? 걍 죽을까? No)",
+      "summary": "A lyric from TXT's November 2026 song 'Angel Bite' that throws out an exaggerated sigh and cuts it off with \"No\" became an online meme.",
+      "description": "The meme comes from the lyrics of 'Angel Bite', the title track of TOMORROW X TOGETHER's ninth mini album PERFECT STORM, released on 16 November 2026. The song looks at economic anxiety, helplessness and deprivation with self-mockery while promising to stay by someone precious, and blunt lines such as \"Even if I throw up, I'm by your side\" drew attention. The part that asks \"What should I do? Just die?\" and immediately answers \"No\" spread online as a meme. The joke is the contrast between heavy words and a bright, game-sound-like discoplug track. The album reached No. 3 on the Billboard 200, the song won four domestic music show trophies and rose 110 places to No. 19 on Spotify's weekly Korea chart for 20–26 November. TXT's previous title track 'Stick With You' had also become a meme about wanting one more day of weekend.",
+      "origin": "It began when the 'Angel Bite' lyric \"What should I do? Just die? No\", released by TXT on 16 November 2026, spread online.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "어쩔까-걍-죽을까-no",
+      "locale": "ja",
+      "localized_slug": "angel-bite-just-die-no-txt-lyric",
+      "title": "「どうしよう? もう死ぬ? No」 (어쩔까? 걍 죽을까? No)",
+      "summary": "TXTが2026年11月に発表した『Angel Bite』で、大げさな嘆きを口にしてすぐ「No」で打ち消す歌詞がネットミームになったもの。",
+      "description": "TOMORROW X TOGETHER(TXT)が2026年11月16日に発表した9thミニアルバム『PERFECT STORM』のタイトル曲『Angel Bite』の歌詞から生まれたミーム。経済的な不安や無力感、剥奪感を自嘲的に見つめながらも、大切な人のそばにいようとする気持ちを歌い、「吐いても君のそばで」のような率直な歌詞が話題になった。中でも「どうしよう? もう死ぬ?」と問いかけてすぐ「No」と切る部分がネットでミームとして広まった。ゲーム効果音のような軽快なディスコプラグのサウンドに重い言葉を乗せた対比が笑いどころ。アルバムはビルボード200で3位、タイトル曲は国内音楽番組4冠、Spotify韓国週間チャート(11月20〜26日)で110ランク上昇の19位となった。前作のタイトル曲『Stick With You』も週末をもう一日延ばしたい気持ちのミームとして語られた。",
+      "origin": "TXTが2026年11月16日に発表した『Angel Bite』の歌詞「どうしよう? もう死ぬ? No」がネットで広まったことから始まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "어쩔까-걍-죽을까-no",
+      "locale": "zh",
+      "localized_slug": "angel-bite-just-die-no-txt-lyric",
+      "title": "“怎么办？干脆死了吧？No”（어쩔까? 걍 죽을까? No）",
+      "summary": "TXT在2026年11月发表的《Angel Bite》里，先抛出夸张的叹气再立刻用“No”打断的歌词成了网络梗。",
+      "description": "这个梗出自TOMORROW X TOGETHER（TXT）2026年11月16日发行的第九张迷你专辑《PERFECT STORM》主打歌《Angel Bite》的歌词。歌曲自嘲地面对经济不安、无力感和被剥夺感，同时表达要守在珍贵之人身边的心意，“就算吐了也在你身边”等直白歌词引发关注。其中先问“怎么办？干脆死了吧？”再立刻回答“No”的段落在网上作为梗传开。轻快、像游戏音效的disco plug曲风配上沉重歌词，这种反差就是笑点。专辑登上Billboard 200第3名，主打歌拿下韩国音乐节目四冠，并在Spotify韩国周榜（11月20日至26日）上升110名至第19名。TXT前一张专辑的主打歌《Stick With You》也曾作为“想让周末再多一天”的梗被热议。",
+      "origin": "源自TXT于2026年11月16日发表的《Angel Bite》歌词“怎么办？干脆死了吧？No”在网上传开。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "어쩔까-걍-죽을까-no",
+      "locale": "zh-tw",
+      "localized_slug": "angel-bite-just-die-no-txt-lyric",
+      "title": "「怎麼辦？乾脆死了吧？No」（어쩔까? 걍 죽을까? No）",
+      "summary": "TXT在2026年11月發表的〈Angel Bite〉裡，先拋出誇張的嘆氣再立刻用「No」打斷的歌詞成了網路迷因。",
+      "description": "這個迷因出自TOMORROW X TOGETHER（TXT）2026年11月16日發行的第九張迷你專輯《PERFECT STORM》主打歌〈Angel Bite〉的歌詞。歌曲自嘲地面對經濟不安、無力感和被剝奪感，同時表達要守在珍貴之人身邊的心意，「就算吐了也在你身邊」等直白歌詞引發關注。其中先問「怎麼辦？乾脆死了吧？」再立刻回答「No」的段落在網路上作為迷因傳開。輕快、像遊戲音效的disco plug曲風配上沉重歌詞，這種反差就是笑點。專輯登上Billboard 200第3名，主打歌拿下韓國音樂節目四冠，並在Spotify韓國週榜（11月20日至26日）上升110名至第19名。TXT前一張專輯的主打歌〈Stick With You〉也曾作為「想讓週末再多一天」的迷因被熱議。",
+      "origin": "源自TXT於2026年11月16日發表的〈Angel Bite〉歌詞「怎麼辦？乾脆死了吧？No」在網路上傳開。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "진영과-나",
+      "locale": "en",
+      "localized_slug": "jinyoung-and-me-ttotto-song",
+      "title": "Jinyoung and Me (진영과 나)",
+      "summary": "A song Ttotto made up on the spot for actor Park Jin-young on the YouTube show Diva Village Queen Gabee spread again in November 2026.",
+      "description": "The meme comes from 'Jinyoung and Me', a song that Ttotto, a cast member of the YouTube show Diva Village Queen Gabee, sang on the spot for actor Park Jin-young (GOT7's Jinyoung). Ttotto had said she dreamed of a beach date with Park while under sedation for an endoscopy, and the production team actually booked him; the two met in EP46, released on 11 July 2025. Near the end, asked for a song, Ttotto sang \"Jinyoung and me, Jinyoung and me, what kind of relationship are you and me?\" and named it 'Jinyoung and Me'. The simple, earnest song spread again in November 2026 as the 'Jinyoung and Me challenge': posts rewriting the lyrics, drama scenes of Park set to the song and four-cut photo videos appeared, and fans said the song plays in their heads whenever they see him. In May 2026 Ttotto met Park again on her own channel and rewrote the line as \"can you and I meet again?\"",
+      "origin": "It began with the song Ttotto sang in front of actor Park Jin-young in EP46 of Diva Village Queen Gabee, released on 11 July 2025.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "진영과-나",
+      "locale": "ja",
+      "localized_slug": "jinyoung-and-me-ttotto-song",
+      "title": "ジニョンと私 (진영과 나)",
+      "summary": "YouTube『ディーバ村のクイーンガビ』でトトが俳優パク・ジニョンの前で即興で歌った歌が、2026年11月に再び広まったミーム。",
+      "description": "YouTube『ディーバ村のクイーンガビ』の出演者トトが、俳優パク・ジニョン(GOT7のジニョン)のために即興で歌った「ジニョンと私」から生まれたミーム。トトは睡眠内視鏡の最中にパク・ジニョンと海辺でデートする夢を見たと話し、制作陣が実際に本人を招いて、2025年7月11日公開のEP46で二人が会った。動画の終わりに歌を頼まれたトトが「ジニョンと私、ジニョンと私、君と私はどんな関係?」で始まる歌を歌い、タイトルを「ジニョンと私」と名付けた。真顔で単純な歌詞を繰り返す歌は2026年11月に再び広まり「ジニョンと私チャレンジ」になった。歌詞を替えた投稿、パク・ジニョンのドラマ場面に歌を重ねた動画、4カット写真を使った動画が登場し、本人の映像を見るだけでこの歌が自動再生されるという反応も続いた。トトは2026年5月に自分のチャンネルで再会動画を上げ、「君と私はまた会える関係?」と歌詞を替えて書いた。",
+      "origin": "2025年7月11日公開のYouTube『ディーバ村のクイーンガビ』EP46で、トトが俳優パク・ジニョンの前で歌った歌から始まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "진영과-나",
+      "locale": "zh",
+      "localized_slug": "jinyoung-and-me-ttotto-song",
+      "title": "《珍荣与我》（진영과 나）",
+      "summary": "YouTube节目《Diva村Queen Gabee》中，또또在演员朴珍荣面前即兴演唱的歌曲，于2026年11月再次走红。",
+      "description": "这个梗出自YouTube节目《Diva村Queen Gabee》的出演者또또为演员朴珍荣（GOT7珍荣）即兴演唱的歌曲《珍荣与我》。또또说自己做睡眠内窥镜时梦见和朴珍荣在海边约会，制作组真的邀请到了本人，两人在2025年7月11日公开的EP46中见面。视频结尾，또또应要求唱起以“珍荣与我，珍荣与我，你和我是什么关系？”开头的歌，并把歌名定为《珍荣与我》。一本正经地重复简单歌词的这首歌在2026年11月再次流行，成为“珍荣与我挑战”：有人改写歌词，有人把歌配到朴珍荣出演的剧集画面上，也有人用四格照片做视频，还有人说只要看到朴珍荣的视频脑中就会自动播放这首歌。또또在2026年5月于自己的频道发布与朴珍荣再次见面的视频，并把歌词改成“你和我还能再见面吗？”。",
+      "origin": "源自2025年7月11日公开的YouTube《Diva村Queen Gabee》EP46中，또또在演员朴珍荣面前演唱的歌曲。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "진영과-나",
+      "locale": "zh-tw",
+      "localized_slug": "jinyoung-and-me-ttotto-song",
+      "title": "〈珍榮與我〉（진영과 나）",
+      "summary": "YouTube節目《Diva村Queen Gabee》中，또또在演員朴珍榮面前即興演唱的歌曲，於2026年11月再次走紅。",
+      "description": "這個迷因出自YouTube節目《Diva村Queen Gabee》的出演者또또為演員朴珍榮（GOT7珍榮）即興演唱的歌曲〈珍榮與我〉。또또說自己做無痛胃鏡時夢到和朴珍榮在海邊約會，製作組真的邀請到本人，兩人在2025年7月11日公開的EP46見面。影片結尾，또또應要求唱起以「珍榮與我，珍榮與我，你和我是什麼關係？」開頭的歌，並把歌名定為〈珍榮與我〉。一本正經重複簡單歌詞的這首歌在2026年11月再次流行，成為「珍榮與我挑戰」：有人改寫歌詞，有人把歌配到朴珍榮演出的劇集畫面，也有人用四格照片做影片，還有人說只要看到朴珍榮的影片腦中就會自動播放這首歌。또또在2026年5月於自己的頻道發布與朴珍榮再次見面的影片，並把歌詞改成「你和我還能再見面嗎？」。",
+      "origin": "源自2025年7月11日公開的YouTube《Diva村Queen Gabee》EP46中，또또在演員朴珍榮面前演唱的歌曲。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "하늘-나는-테슬라-패러디",
+      "locale": "en",
+      "localized_slug": "flying-tesla-roadster-parody",
+      "title": "Flying Tesla parody (하늘 나는 테슬라 패러디)",
+      "summary": "A wave of brand ads and AI videos imitating the 'flying' Roadster demo Tesla unveiled in October 2026.",
+      "description": "A parody trend imitating the demo of Tesla's 'flying' Roadster sports car. Tesla unveiled the second-generation Roadster on 15 October 2026 (local time) at SpaceX's test site in McGregor, Texas. Clips of the car climbing a roller-coaster-like track, stopping upside down and coming down on gas thrusters, then charging at five parked cars, launching, spinning once and landing, spread widely. Elon Musk said an audience was needed to prove the demo was not AI. Domino's Pizza then posted a pizza launching off a ramp and spinning, McDonald's showed cars flying into a drive-through, and IKEA ran an ad of a rice cooker blasting off a launch pad. Netizens used generative AI to make Roadsters handing over parcels mid-air, flipping into the last parking spot and leaping broken bridges; coffee spilling inside the car at take-off is a common twist.",
+      "origin": "It spread as brands and netizens parodied the mid-air flip demo of the second-generation Roadster that Tesla unveiled on 15 October 2026 (local time).",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "하늘-나는-테슬라-패러디",
+      "locale": "ja",
+      "localized_slug": "flying-tesla-roadster-parody",
+      "title": "空飛ぶテスラのパロディ (하늘 나는 테슬라 패러디)",
+      "summary": "テスラが2026年10月に公開した「空を飛ぶ」ロードスターの実演を、企業広告やAI動画でまねたパロディの流行。",
+      "description": "テスラの「空を飛ぶ」スポーツカー、ロードスターの実演場面をまねたパロディ遊び。テスラは2026年10月15日(現地時間)、米テキサス州マクレガーのスペースX試験場で第2世代ロードスターを公開した。車がジェットコースターのように曲がったトラックを登って逆さまに止まり、ガスを噴いて降りてくる場面や、並んだ車5台に向かって走り、飛び上がって一回転して着地する場面が広まった。イーロン・マスクは、この実演がAIでないことを証明するには観客が必要だと語った。その後ドミノ・ピザはピザがスロープから飛び上がって回転する動画を、マクドナルドは車が空を飛んでドライブスルーに入る動画を、イケアは発射台の炊飯器が蒸気を噴いて飛び立つ広告を出した。ネットユーザーは生成AIで、ロードスターが空中で宅配を渡したり、最後の駐車スペースに宙返りで割り込んだり、崩れた橋を飛び越えたりする動画を作った。",
+      "origin": "2026年10月15日(現地時間)にテスラが公開した第2世代ロードスターの空中回転の実演を、企業やネットユーザーがパロディにして広まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "하늘-나는-테슬라-패러디",
+      "locale": "zh",
+      "localized_slug": "flying-tesla-roadster-parody",
+      "title": "会飞的特斯拉恶搞（하늘 나는 테슬라 패러디）",
+      "summary": "模仿特斯拉2026年10月公开的“会飞”Roadster演示的品牌广告和AI视频恶搞潮流。",
+      "description": "这是模仿特斯拉“会飞”的跑车Roadster演示画面的恶搞玩法。特斯拉于2026年10月15日（当地时间）在美国得克萨斯州麦格雷戈的SpaceX试验场发布第二代Roadster。车辆沿着像过山车一样弯曲的轨道爬升、倒挂停住后喷气落地，以及冲向并排停放的五辆车、腾空旋转一圈后着地的画面广泛流传。埃隆·马斯克说，需要观众才能证明这次演示不是AI。随后达美乐披萨发布了披萨冲上坡道腾空旋转的视频，麦当劳发布了汽车飞进得来速的视频，宜家则推出发射台上的电饭锅喷着蒸汽飞起的广告。网友用生成式AI制作了Roadster在空中递快递、翻跟头抢走最后一个停车位、飞越断桥等视频，起飞瞬间车里咖啡洒出的现实反转也很常见。",
+      "origin": "源自企业和网友恶搞特斯拉于2026年10月15日（当地时间）发布的第二代Roadster空中翻转演示。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "하늘-나는-테슬라-패러디",
+      "locale": "zh-tw",
+      "localized_slug": "flying-tesla-roadster-parody",
+      "title": "會飛的特斯拉惡搞（하늘 나는 테슬라 패러디）",
+      "summary": "模仿特斯拉2026年10月公開的「會飛」Roadster展示的品牌廣告和AI影片惡搞潮流。",
+      "description": "這是模仿特斯拉「會飛」的跑車Roadster展示畫面的惡搞玩法。特斯拉於2026年10月15日（當地時間）在美國德州麥格雷戈的SpaceX試驗場發表第二代Roadster。車輛沿著像雲霄飛車一樣彎曲的軌道爬升、倒掛停住後噴氣落地，以及衝向並排停放的五輛車、騰空旋轉一圈後著地的畫面廣為流傳。伊隆·馬斯克說，需要觀眾才能證明這次展示不是AI。之後達美樂披薩發布披薩衝上坡道騰空旋轉的影片，麥當勞發布汽車飛進得來速的影片，IKEA則推出發射台上的電鍋噴著蒸氣飛起的廣告。網友用生成式AI製作Roadster在空中遞包裹、翻跟斗搶走最後一個車位、飛越斷橋等影片，起飛瞬間車內咖啡灑出的現實反轉也很常見。",
+      "origin": "源自企業和網友惡搞特斯拉於2026年10月15日（當地時間）發表的第二代Roadster空中翻轉展示。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "한국인은-언제든-먹잖아요",
+      "locale": "en",
+      "localized_slug": "koreans-can-have-it-anytime-banana-milk",
+      "title": "\"Koreans can have it anytime\" (한국인은 언제든 먹잖아요)",
+      "summary": "A phrase from a story that went viral in October–November 2026: at Incheon Airport a foreign tourist used a translation screen to ask a Korean to give up her banana milk.",
+      "description": "The phrase comes from a translated message a foreign tourist showed while asking for a bottle of banana-flavoured milk. On 24 October 2026 a member of the public commented on a social media post showing banana milk at an Incheon Airport convenience store. She wrote that while buying one, a tourist showed her a phone translation reading \"You're Korean, so you can have it anytime. Could you let me have it?\", and she happily handed it over. The comment got about 12,000 likes and spread. The maker Binggrae found her and sent an 'honorary ambassador' certificate praising her \"devoted spirit of sacrifice in readily yielding to a foreigner's bold request\" along with goods, commented on her post, and on 16 November opened an event collecting stories of giving away or gifting banana milk. KBS News covered the story on 15 November.",
+      "origin": "It began in October 2026 when a member of the public posted, as a social media comment, how she gave her banana milk to a foreign tourist at an Incheon Airport convenience store.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "한국인은-언제든-먹잖아요",
+      "locale": "ja",
+      "localized_slug": "koreans-can-have-it-anytime-banana-milk",
+      "title": "「韓国人はいつでも飲めるでしょ」 (한국인은 언제든 먹잖아요)",
+      "summary": "仁川空港で外国人観光客が翻訳画面でバナナ牛乳を譲ってほしいと頼んだエピソードが2026年10〜11月に話題になって広まった言葉。",
+      "description": "外国人観光客がバナナ味牛乳を譲ってほしいと見せた翻訳文から生まれた言葉。2026年10月24日、ある市民がSNSの仁川空港コンビニのバナナ牛乳の写真投稿にコメントでエピソードを書いた。空港のコンビニでバナナ牛乳を買おうとしたところ、外国人観光客がスマートフォンの翻訳画面を見せ、そこには「あなたは韓国人だからいつでも飲めるので、私に譲ってくれる?」と書かれていた。快く牛乳を渡したというこのコメントは「いいね」約1万2000件を集めて広まった。メーカーのビングレはこの市民を探し、「外国人の大胆な頼みに快く譲った献身的な精神」をたたえる「名誉アンバサダー」の賞状と記念品を贈り、11月16日にはバナナ牛乳を譲ったり贈ったりしたエピソードを募るイベントも開いた。KBSニュースも11月15日にこの話を紹介した。",
+      "origin": "2026年10月、ある市民が仁川空港のコンビニで外国人観光客にバナナ牛乳を譲った経験をSNSのコメントに書いたことから始まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "한국인은-언제든-먹잖아요",
+      "locale": "zh",
+      "localized_slug": "koreans-can-have-it-anytime-banana-milk",
+      "title": "“韩国人随时都能喝嘛”（한국인은 언제든 먹잖아요）",
+      "summary": "仁川机场一名外国游客用翻译画面请人让出香蕉牛奶，这段经历在2026年10至11月走红，这句话随之流传。",
+      "description": "这句话来自一名外国游客请求让出香蕉味牛奶时出示的翻译文字。2026年10月24日，一位市民在社交媒体上一则仁川机场便利店香蕉牛奶照片的帖子下留言讲述经历：她在机场便利店买香蕉牛奶时，一名外国游客给她看手机翻译画面，上面写着“你是韩国人，随时都能喝，可以让给我吗？”，她便爽快地把牛奶让了出去。这条留言获得约1.2万个赞并被到处转载。生产商宾格瑞找到这位市民，送上表彰她“乐于满足外国人大胆请求的奉献精神”的“名誉大使”奖状和纪念品，并于11月16日举办征集让出或赠送香蕉牛奶故事的活动。KBS新闻也在11月15日报道了此事。",
+      "origin": "源自2026年10月一位市民在社交媒体留言中讲述自己在仁川机场便利店把香蕉牛奶让给外国游客的经历。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "한국인은-언제든-먹잖아요",
+      "locale": "zh-tw",
+      "localized_slug": "koreans-can-have-it-anytime-banana-milk",
+      "title": "「韓國人隨時都能喝嘛」（한국인은 언제든 먹잖아요）",
+      "summary": "仁川機場一名外國遊客用翻譯畫面請人讓出香蕉牛奶，這段經歷在2026年10至11月爆紅，這句話隨之流傳。",
+      "description": "這句話來自一名外國遊客請求讓出香蕉牛奶時出示的翻譯文字。2026年10月24日，一位民眾在社群上一則仁川機場便利商店香蕉牛奶照片的貼文下留言分享經歷：她在機場便利商店買香蕉牛奶時，一名外國遊客給她看手機翻譯畫面，上面寫著「你是韓國人，隨時都能喝，可以讓給我嗎？」，她便爽快地把牛奶讓出去。這則留言獲得約1.2萬個讚並被到處轉載。製造商賓格瑞找到這位民眾，送上表揚她「樂於回應外國人大膽請求的奉獻精神」的「名譽大使」獎狀和紀念品，並在11月16日舉辦徵集讓出或贈送香蕉牛奶故事的活動。KBS新聞也在11月15日報導此事。",
+      "origin": "源自2026年10月一位民眾在社群留言中分享自己在仁川機場便利商店把香蕉牛奶讓給外國遊客的經歷。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "조모",
+      "locale": "en",
+      "localized_slug": "jomo-joy-of-missing-out",
+      "title": "JOMO (조모)",
+      "summary": "The opposite of FOMO: enjoying missing out on trends and gatherings. It spread again in October 2026 when it was introduced as a Gen Z habit.",
+      "description": "JOMO takes the initials of 'Joy Of Missing Out' and means actually enjoying missing the trends and gatherings others are part of. It is used as the opposite of FOMO (Fear Of Missing Out), the anxiety that everyone else is getting good chances while you fall behind. On 23 October 2026 the 'Waggle Waggle' segment of MBC's News Today reported that a 'JOMO' trend was spreading among Gen Z, describing a habit of focusing on what matters to you rather than following trends, and deliberately giving things up as 'happy giving up'. Suggested ways included listening to the radio instead of OTT, cooking for yourself and writing letters by hand instead of messaging. The report video has been played more than 4.5 million times on MBC's YouTube channel. Digital detox, fewer appointments with more time for hobbies, reading and rest, and minimalism are also described as forms of JOMO.",
+      "origin": "The Korean reading of the English acronym JOMO, the opposite of FOMO; it spread again after being introduced on TV as a Gen Z habit in October 2026.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "조모",
+      "locale": "ja",
+      "localized_slug": "jomo-joy-of-missing-out",
+      "title": "ジョモ(JOMO) (조모)",
+      "summary": "FOMOの反対語で、流行や集まりを逃すことをむしろ楽しむという意味の言葉。2026年10月にZ世代の生活習慣として紹介され再び広まった。",
+      "description": "英語「Joy Of Missing Out」の頭文字を取った言葉で、他人が楽しむ流行や集まりを逃すことをむしろ楽しむという意味。自分だけが取り残されるのではと不安になる「FOMO(Fear Of Missing Out)」の反対語として使われる。2026年10月23日、MBC『ニューストゥデイ』の「ワグルワグル」コーナーは、Z世代を中心に「ジョモ」現象が広がっていると伝え、流行や他人の関心をむやみに追わず自分に大切なことに集中し、意図的に何かを手放す態度を「幸せな手放し」と紹介した。実践法としてOTTの代わりにラジオを聴く、自炊する、メッセンジャーの代わりに手紙を書くことなどが挙げられた。この報道映像はMBCのYouTubeで450万回以上再生された。SNSから離れるデジタルデトックスや、約束を減らして趣味・読書・休息に集中する暮らし、ミニマリズムもジョモの一形態とされる。",
+      "origin": "FOMOの反対語である英語の略語JOMOを韓国語で読んだ言葉で、2026年10月にZ世代の生活習慣として放送で紹介され再び広まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "조모",
+      "locale": "zh",
+      "localized_slug": "jomo-joy-of-missing-out",
+      "title": "JOMO（조모）",
+      "summary": "FOMO的反义词，意为反而享受错过流行和聚会。2026年10月作为Z世代的生活习惯被介绍后再次流行。",
+      "description": "JOMO取自英语“Joy Of Missing Out”的首字母，意思是反而享受错过别人参与的流行和聚会。它被用作FOMO（Fear Of Missing Out，担心别人都抓住好机会而自己落后的焦虑）的反义词。2026年10月23日，MBC《新闻今日》的“哇咕哇咕”栏目报道，以Z世代为中心，“JOMO”现象正在扩散：与其盲目追随潮流和他人的关注，不如专注于对自己重要的事，有意识地放弃一些东西，被称为“幸福的放弃”。实践方法包括用收听广播代替看OTT、自己做饭、用手写信代替即时通讯等。这段报道视频在MBC的YouTube频道播放量超过450万次。远离社交媒体的数字排毒、减少约会专注于爱好、阅读和休息的生活，以及极简主义也被视为JOMO的形式。",
+      "origin": "这是FOMO的反义词、英语缩写JOMO的韩语读法，2026年10月作为Z世代生活习惯在电视上被介绍后再次流行。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "조모",
+      "locale": "zh-tw",
+      "localized_slug": "jomo-joy-of-missing-out",
+      "title": "JOMO（조모）",
+      "summary": "FOMO的反義詞，意思是反而享受錯過流行和聚會。2026年10月作為Z世代的生活習慣被介紹後再次流行。",
+      "description": "JOMO取自英文「Joy Of Missing Out」的字首，意思是反而享受錯過別人參與的流行和聚會。它被當作FOMO（Fear Of Missing Out，擔心別人都抓住好機會而自己落後的焦慮）的反義詞。2026年10月23日，MBC《新聞今日》的「哇咕哇咕」單元報導，以Z世代為中心，「JOMO」現象正在擴散：與其盲目追隨潮流和他人的關注，不如專注於對自己重要的事，有意識地放棄一些東西，被稱為「幸福的放棄」。實踐方法包括以收聽廣播取代看OTT、自己做飯、用手寫信取代通訊軟體等。這段報導影片在MBC的YouTube頻道播放超過450萬次。遠離社群的數位排毒、減少約會專注於興趣、閱讀和休息的生活，以及極簡主義也被視為JOMO的形式。",
+      "origin": "這是FOMO的反義詞、英文縮寫JOMO的韓語讀法，2026年10月作為Z世代生活習慣在電視上被介紹後再次流行。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    }
+  ]
+}

@@ -1,0 +1,611 @@
+{
+ "checked_at": "2026-12-02T00:00:00.000Z",
+ "slice": "recover-a1",
+ "results": [
+  {
+   "meme_slug": "안-나오면-쳐들어간다",
+   "short_id": "xedax3m5",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=RJxLpntDWI4",
+     "platform": "youtube",
+     "external_id": "RJxLpntDWI4",
+     "title": "아일릿 신곡 제목이 〈안 나오면 쳐들어간다〉⁉️ ㄴ아닙니다;; 신개념 리믹스로 모두를 혼란스럽게 만든 붐ㅋㅋ #놀라운토요일",
+     "channel_name": "디글 클래식 :Diggle Classic",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "2026년 5월 2일 〈놀라운 토요일〉에서 붐이 아일릿 '잇츠 미'에 '안 나오면 쳐들어간다'를 붙인 원 장면을 tvN·CJ ENM 공식 클립 채널(디글 클래식)이 올린 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "두쫀쿠-신드롬",
+   "short_id": "6mcwe79h",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=3jZFc23APuY",
+     "platform": "youtube",
+     "external_id": "3jZFc23APuY",
+     "title": "품절 대란 '두쫀쿠'가 뭐기에…오픈런 해보니 / 연합뉴스TV (YonhapnewsTV)",
+     "channel_name": "연합뉴스TV",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "두쫀쿠 품절 대란과 매장 오픈런을 취재한 연합뉴스TV 공식 채널의 2026년 1월 보도 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "샤갈",
+   "short_id": "d8kf6t9w",
+   "decision": "none",
+   "note": "출처가 지목한 유튜브 채널 '여단오'에서 말버릇이 나온 장면을 찾지 못했고, 검색되는 '샤갈' 영상은 제3자 해설·리믹스 쇼츠뿐이라 권리자 영상이 없다."
+  },
+  {
+   "meme_slug": "셋로그",
+   "short_id": "g43hqn23",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=Iv4vOJ8BHbs",
+     "platform": "youtube",
+     "external_id": "Iv4vOJ8BHbs",
+     "title": "2초 일상 공유…'셋로그'에 빠진 MZ세대 / 연합뉴스TV (YonhapnewsTV)",
+     "channel_name": "연합뉴스TV",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "2초 영상으로 일상을 공유하는 셋로그 열풍을 다룬 연합뉴스TV 공식 채널의 2026년 5월 보도 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "내-마음속에-저장",
+   "short_id": "t4n9can6",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=IpBedkQlsRo",
+     "platform": "youtube",
+     "external_id": "IpBedkQlsRo",
+     "title": "PRODUCE 101 season2 [5회] 박지훈 vs 배진영 \"비주얼 센터 1위는?\" 170505 EP.5",
+     "channel_name": "Mnet TV",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "프로듀스101 시즌2 5회(2017.5.5) 비주얼 센터 1위 발표 뒤 박지훈이 '내 마음속에 저장'을 외치는 장면을 Mnet 공식 채널이 올린 클립이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "고무짜기",
+   "short_id": "epzwegpc",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=2l4z_sL2Iq4",
+     "platform": "youtube",
+     "external_id": "2l4z_sL2Iq4",
+     "title": "Satisfying Natural Rubber Production Process !  Asia's Largest Rubber Farm !",
+     "channel_name": "Satisfying Tech",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "한국경제가 소개한 2025년 6월 공개 '아시아 최대 고무 농장' 영상으로, 고무 수액을 손으로 짜고 뭉치는 장면을 촬영한 Satisfying Tech 채널의 원본 업로드다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "도마도마-챌린지",
+   "short_id": "2au7br9f",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/shorts/miOq9FPaUPs",
+     "platform": "youtube_shorts",
+     "external_id": "miOq9FPaUPs",
+     "title": "🤙🤙🤙 #RIIZE #라이즈 #WONBIN #원빈 #RISEandREALIZE",
+     "channel_name": "RIIZE",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "라이즈 원빈이 2025년 7월 22일 MENTE MÁ에 맞춰 춘 도마도마 안무 원본으로, 라이즈 공식 채널의 쇼츠다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "위키드-디파잉그래비티-챌린지",
+   "short_id": "3ecruq3z",
+   "decision": "none",
+   "note": "Wicked Movie 공식 채널의 'Defying Gravity Sing-Along'은 이중창 부분만 담겨 챌린지의 끝 고음 리프가 나오지 않고, Republic Records·Cynthia Erivo 공식 음원은 정지 이미지라 장면이 없다. 제3자 장면 업로드만 남아 비워 둔다."
+  },
+  {
+   "meme_slug": "요아정",
+   "short_id": "uhe6h8eu",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=JoKJEpc21HQ",
+     "platform": "youtube",
+     "external_id": "JoKJEpc21HQ",
+     "title": "너무 비싼 요아정, “내가 직접 만들어 먹정” [경제콘서트] / KBS  2024.09.03.",
+     "channel_name": "KBS News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "요아정 토핑 조합 유행과 가격 문제를 다룬 KBS 뉴스 공식 채널의 2024년 9월 보도 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "묵찌빠(오페라-리타)-밈",
+   "short_id": "kq34dyyr",
+   "decision": "none",
+   "note": "2015년 오페라 '리타' 공연 영상의 제작사 공식 업로드를 찾지 못했다. 남아 있는 영상은 뮤지컬 소개 채널·잡지 하이라이트·개인 업로드라 권리자 채널이 아니다."
+  },
+  {
+   "meme_slug": "마라탕후루-챌린지",
+   "short_id": "hbhbyd3t",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=jtHqPohjG6w",
+     "platform": "youtube",
+     "external_id": "jtHqPohjG6w",
+     "title": "[공식]서이브의 #마라탕후루 뮤직비디오 M/V 풀버전 #서이브 #뮤비",
+     "channel_name": "서이브 Seo_EVE",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "서이브 본인 공식 채널에 올라온 '마라탕후루' 공식 뮤직비디오 풀버전이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "스시-구다사이",
+   "short_id": "9evd86p2",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/shorts/lQi2PNlZDPo",
+     "platform": "youtube_shorts",
+     "external_id": "lQi2PNlZDPo",
+     "title": "Sushi Kudasai",
+     "channel_name": "Devin Halbal",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "Know Your Meme이 시작점으로 꼽은 2024년 1월 27일 같은 날 데빈 할발 본인 채널에 올라온 'Sushi Kudasai' 원본 쇼츠다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "김동현-밈-(운동-많이-된다)",
+   "short_id": "5ppgrnbr",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=Kr4MQzBov5g",
+     "platform": "youtube",
+     "external_id": "Kr4MQzBov5g",
+     "title": "UFC 25전 베테랑이랑 스파링 운동 많이 될 거야ㅣEP.6 베가스 전지훈련",
+     "channel_name": "매미킴",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "김동현 본인 유튜브 채널(매미킴)의 베가스 전지훈련 EP.6으로, 후배들과 스파링하며 '운동 많이 될 거야'를 말하는 원 장면이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "모시모시-챌린지",
+   "short_id": "ebs8nb43",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=OmLdvsZAqq4",
+     "platform": "youtube",
+     "external_id": "OmLdvsZAqq4",
+     "title": "楽音 - mosi mosi? [Official Video]",
+     "channel_name": "楽音",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "사사네(楽音) 본인 공식 채널에 올라온 'mosi mosi?' 공식 뮤직비디오다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "매끈매끈하다",
+   "short_id": "x4xec2sx",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/shorts/mOy4gULpZLE",
+     "platform": "youtube_shorts",
+     "external_id": "mOy4gULpZLE",
+     "title": "혼자 공부 못하는 사람",
+     "channel_name": "광 gwang series",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "MBC 웹예능 '카니를 찾아서' 공식 채널(광 gwang series)이 EP.20 공개일(2025.10.29)에 올린, 카니가 '매끈매끈하다 매끈매끈한' 형용사 랩을 만드는 원 장면 쇼츠다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "조째즈-모르시나요",
+   "short_id": "wkyfyry2",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=tfmwbxBKPh0",
+     "platform": "youtube",
+     "external_id": "tfmwbxBKPh0",
+     "title": "[MV] ZO ZAZZ(조째즈) _ Don`t you know(PROD.ROCOBERRY)(모르시나요(PROD.로코베리))",
+     "channel_name": "1theK (원더케이)",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "조째즈 '모르시나요(PROD.로코베리)' 공식 뮤직비디오를 공식 유통 채널 1theK가 2025년 1월 7일 공개했다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "두바이초콜릿-신드롬",
+   "short_id": "z6zarg9q",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=ibOvIAO_wG4",
+     "platform": "youtube",
+     "external_id": "ibOvIAO_wG4",
+     "title": "'두바이초콜릿' 열풍…긴 줄에 품절 사태 / SBS",
+     "channel_name": "SBS 뉴스",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "편의점 출시 직후 품절 사태와 긴 줄을 취재한 SBS 뉴스 공식 채널의 2024년 7월 보도 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "저숭라라",
+   "short_id": "fbmmjgmr",
+   "decision": "none",
+   "note": "X 트윗에서 파생된 말이라 원본 영상이 없고, 이 말을 다룬 방송사·신문사 보도 영상도 찾지 못했다. 공식 채널 영상은 제목에 말을 빌려 쓴 것뿐이다."
+  },
+  {
+   "meme_slug": "김도영-니-땀시-살어야-밈",
+   "short_id": "wjdwmwxp",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=swceRVvZXu0",
+     "platform": "youtube",
+     "external_id": "swceRVvZXu0",
+     "title": "\"올해 운 다 썼어요\"부터 \"팬들땀시 살어야~\"…김도영 어록 모음집│지금 이 장면",
+     "channel_name": "JTBC News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "'도영아 니땀시 살어야' 장면과 김도영의 '팬들 땀시 살어야' 답을 담은 JTBC 뉴스 공식 채널의 2024년 9월 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "트리피-트로피(Trippi-Troppi)",
+   "short_id": "w8qjvg87",
+   "decision": "none",
+   "note": "AI 이미지와 틱톡 음원에서 시작돼 권리자를 특정할 수 없고, 유튜브에는 제3자 2차 창작 영상만 있다."
+  },
+  {
+   "meme_slug": "간바레-챌린지",
+   "short_id": "r46decj8",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/shorts/g4HcHl78aks",
+     "platform": "youtube_shorts",
+     "external_id": "g4HcHl78aks",
+     "title": "頑張りたい人へ/おだまよ先生【轟はじめ】#shorts #vtuber",
+     "channel_name": "Hajime Ch. 轟はじめ ‐ ReGLOSS",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "간바레 챌린지 음원 '頑張りたい人へ'의 목소리 주인공인 홀로라이브 토도로키 하지메 본인 공식 채널이 올린 원조 안무 쇼츠다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "이즈나-메트로놈(METRONOME)-챌린지",
+   "short_id": "dukhfbku",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/shorts/kQW6LJqfbW8",
+     "platform": "youtube_shorts",
+     "external_id": "kQW6LJqfbW8",
+     "title": "𝑴𝒐𝒗𝒊𝒏𝒈 𝒍𝒊𝒌𝒆 𝒂 𝑴𝑬𝑻𝑹𝑶𝑵𝑶𝑴𝑬 #izna #이즈나 #SET_THE_TEMPO #METRONOME_challenge",
+     "channel_name": "izna (이즈나)",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "이즈나 공식 채널이 'SET THE TEMPO' 발매 전 2026년 6월 3일 올린 멤버 전원의 METRONOME 챌린지 쇼츠다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "베리-데뮤어-베리-마인드풀(Very-Demure)",
+   "short_id": "tnnfvu2g",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=gQk4iShWPXA",
+     "platform": "youtube",
+     "external_id": "gQk4iShWPXA",
+     "title": "How Jools Lebron made \"demure\" the latest TikTok trend",
+     "channel_name": "CBS Mornings",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "줄스 르브론의 틱톡 영상과 'very demure' 유행을 소개한 CBS Mornings 공식 채널의 2024년 8월 보도 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "남쟈-없냐-남쟈",
+   "short_id": "j7fqfjm4",
+   "decision": "none",
+   "note": "커뮤니티 대화 캡처에서 시작된 텍스트 밈이라 원본 영상이 없고, 이 말을 다룬 공식 보도 영상도 찾지 못했다. MBC 클립은 제목에만 문구를 썼다."
+  },
+  {
+   "meme_slug": "햄부기햄북-온앤온-챌린지",
+   "short_id": "eq2s5wtx",
+   "decision": "none",
+   "note": "원 게시물이 글과 사진이고, 핑크퐁 공식 챌린지는 틱톡에만 있다. 유튜브에는 TOVI 음원 자동 생성 트랙(정지 이미지)과 제3자 영상뿐이다."
+  },
+  {
+   "meme_slug": "삐끼삐끼-챌린지",
+   "short_id": "u5a9yfwr",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/shorts/4b5zAzpPqT8",
+     "platform": "youtube_shorts",
+     "external_id": "4b5zAzpPqT8",
+     "title": "삐끼삐끼 추는 법",
+     "channel_name": "기아타이거즈 KIA TIGERS",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "삐끼삐끼 아웃송과 안무의 권리자인 KIA 타이거즈 공식 채널이 올린 삐끼삐끼 춤 시범 쇼츠다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "멧챠-카멜레온",
+   "short_id": "b97ffh93",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=hnXbU-pIgN8",
+     "platform": "youtube",
+     "external_id": "hnXbU-pIgN8",
+     "title": "MECCHA CHAMELEON – Nintendo Direct 9.9.2026",
+     "channel_name": "Nintendo of America",
+     "source_role": "official_reupload",
+     "rights_basis": "official_embed",
+     "why": "몸에 그림을 그려 사물로 숨는 게임 화면을 담은 멧챠 카멜레온 공식 트레일러로, 닌텐도 다이렉트에서 공개된 Nintendo of America 공식 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "눈-내리는-밤",
+   "short_id": "ntryvds9",
+   "decision": "none",
+   "note": "메이투·스노우 공식 채널 영상이나 방송사 보도 영상을 찾지 못했고, 검색되는 것은 개인 사용법 쇼츠와 다른 앱 홍보 영상뿐이다."
+  },
+  {
+   "meme_slug": "트와이스-날-바라바라봐-챌린지",
+   "short_id": "yzxswwzs",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/shorts/E63PhmwNWJ8",
+     "platform": "youtube_shorts",
+     "external_id": "E63PhmwNWJ8",
+     "title": "All eyes on TWICE👀 New album dropping 2/23‼️#lookatme #트와이스 #TWICE#WithYOUth❤‍🔥 #ONESPARK💥",
+     "channel_name": "TWICE",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "해외 팬 챌린지로 역주행한 '날 바라바라봐'에 트와이스가 직접 참여한 2024년 2월 공식 채널 쇼츠다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "텐미닛-챌린지",
+   "short_id": "ye43arv5",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=6qJEOhpLZ3U",
+     "platform": "youtube",
+     "external_id": "6qJEOhpLZ3U",
+     "title": "이효리(Lee Hyori) - 10 MINUTES [하이! 5] | KBS 2003.08.23 방송",
+     "channel_name": "Again 가요톱10 : KBS KPOP Classic",
+     "source_role": "official_reupload",
+     "rights_basis": "official_embed",
+     "why": "챌린지가 재현하는 이효리 '10 MINUTES' 활동기 무대로, KBS 공식 클래식 채널(Again 가요톱10)이 올린 2003년 8월 23일 방송분이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "우즈(WOODZ)-Drowning-커버-챌린지",
+   "short_id": "4vncsqnc",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=tiKFuzpX-NA",
+     "platform": "youtube",
+     "external_id": "tiKFuzpX-NA",
+     "title": "WOODZ 'Drowning' Live Clip",
+     "channel_name": "WOODZ",
+     "source_role": "official_reupload",
+     "rights_basis": "official_embed",
+     "why": "우즈 본인 공식 채널에 올라온 'Drowning' 라이브 클립으로, 역주행의 중심이 된 곡의 공식 무대 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "나이별-반응-챌린지",
+   "short_id": "nkq4dtbg",
+   "decision": "none",
+   "note": "여러 계정이 만든 숏폼 포맷이라 단일 원본이 없고, 이 포맷을 다룬 공식 보도 영상도 찾지 못했다."
+  },
+  {
+   "meme_slug": "치트키",
+   "short_id": "5yx4nu7y",
+   "decision": "none",
+   "note": "게임 치트키에서 온 일반 어휘라 원본 장면이 없고, 이 말을 다룬 공식 보도 영상도 찾지 못했다."
+  },
+  {
+   "meme_slug": "회크닉",
+   "short_id": "pfzyjkpp",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=6HK3m4yyAVs",
+     "platform": "youtube",
+     "external_id": "6HK3m4yyAVs",
+     "title": "[잇슈#태그] “한강=치킨” 공식 깨졌다…요즘 대세는 ‘회’ / KBS 2026.09.29.",
+     "channel_name": "KBS News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "노량진에서 회를 포장해 한강에서 먹는 '회크닉' 유행을 다룬 KBS 뉴스 공식 채널의 2026년 9월 29일 보도 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "오살힘",
+   "short_id": "rv2a3ke6",
+   "decision": "none",
+   "note": "팬덤 게시물에서 쓰인 줄임말이라 원본 영상이 없고, 이 말을 다룬 공식 방송·보도 영상도 찾지 못했다."
+  },
+  {
+   "meme_slug": "브실골",
+   "short_id": "ksbbx9pt",
+   "decision": "none",
+   "note": "리그 오브 레전드 이용자 속어라 원본 장면이 없고, 라이엇게임즈 공식 영상이나 방송 보도 중 이 말을 다룬 영상을 찾지 못했다. 검색 결과는 개인 게임 채널뿐이다."
+  },
+  {
+   "meme_slug": "책없쾌",
+   "short_id": "qkts8872",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=4k0CIYITTr0",
+     "platform": "youtube",
+     "external_id": "4k0CIYITTr0",
+     "title": "타 팀 응원, 조카 돌보기…2030 세대가 '책없쾌'에 열광하는 이유 - 정은우 센터장 (대학내일)[성공예감 이대호입니다]｜KBS 260903 방송",
+     "channel_name": "KBS 1라디오",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "타 팀 응원·조카 돌보기 등 2030 세대의 '책없쾌' 현상을 다룬 KBS 1라디오 공식 채널의 2026년 9월 3일 방송 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "떡지순례",
+   "short_id": "6ut5g2xw",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=TDBJZzrLVCE",
+     "platform": "youtube",
+     "external_id": "TDBJZzrLVCE",
+     "title": "“떡 하나 먹으러 전국을 돈다”…새로운 미식 여행 ‘떡지순례’ 열풍 [경제콘서트] / KBS 2026.09.02.",
+     "channel_name": "KBS News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "유명 떡집을 찾아 전국을 도는 '떡지순례' 열풍을 다룬 KBS 뉴스 공식 채널의 2026년 9월 2일 보도 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "왁뿌볼",
+   "short_id": "7rhhthrd",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=SMTwwT4ypSs",
+     "platform": "youtube",
+     "external_id": "SMTwwT4ypSs",
+     "title": "\"조물조물 행복해\" MZ 사로잡은 '왁뿌볼'‥안전성 우려 (2026.09.23/뉴스데스크/MBC)",
+     "channel_name": "MBCNEWS",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "MZ세대에게 인기를 끈 왁뿌볼과 그 안전성 문제를 다룬 MBC 뉴스데스크 공식 채널의 2026년 9월 23일 보도 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "드루와",
+   "short_id": "n7w4an8b",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=JEtaeDlRkMY",
+     "platform": "youtube",
+     "external_id": "JEtaeDlRkMY",
+     "title": "황정민 자기님의 계획적인 애드리브, \"드루와 드루와\" 영화 신세계의 비하인드?!#유퀴즈온더블럭 | YOU QUIZ ON THE BLOCK EP.120 | tvN 210825 방송",
+     "channel_name": "유 퀴즈 온 더 튜브",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "황정민이 영화 '신세계'의 '드루와'가 애드리브였다고 설명하는 장면을 tvN 유퀴즈 공식 채널이 올린 클립이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "라을라",
+   "short_id": "4qy999u6",
+   "decision": "none",
+   "note": "직장인 사연에서 퍼진 말이라 원본 영상이 없고, 이 말을 다룬 공식 보도 영상도 찾지 못했다."
+  },
+  {
+   "meme_slug": "좋좋소",
+   "short_id": "pasuhpck",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=kEH-ABsHbFI",
+     "platform": "youtube",
+     "external_id": "kEH-ABsHbFI",
+     "title": "좋좋소 몰아보기- 【시즌 1~3】",
+     "channel_name": "이과장",
+     "source_role": "official_reupload",
+     "rights_basis": "official_embed",
+     "why": "웹드라마 '좋좋소'를 만든 이과장 본인 채널이 시즌 1~3을 묶어 올린 공식 몰아보기 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "뒷광고",
+   "short_id": "tpzes9t5",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=KIIpJ30yTqA",
+     "platform": "youtube",
+     "external_id": "KIIpJ30yTqA",
+     "title": "믿고 보던 유튜버 영상, 알고보니 '기만'?…커지는 '뒷광고' 논란 / JTBC 사건반장",
+     "channel_name": "JTBC News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "2020년 8월 유튜버 광고 미표기 폭로로 커진 '뒷광고' 논란을 다룬 JTBC 뉴스 공식 채널의 보도 영상이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "시그마보이",
+   "short_id": "gq2zdefh",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=ueNY30Cs8Lk",
+     "platform": "youtube",
+     "external_id": "ueNY30Cs8Lk",
+     "title": "Betsy, Мария Янковская – Sigma Boy (Official Music Video)",
+     "channel_name": "Бэтси Girl",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "벳시 본인 공식 채널(Бэтси Girl)에 올라온 'Sigma Boy' 공식 뮤직비디오다."
+    }
+   ]
+  }
+ ]
+}

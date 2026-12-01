@@ -16,8 +16,8 @@ use crate::pages::content_depth::{
 };
 use crate::pages::dates::{self, korean_date};
 use crate::pages::documents::editorial::corrections_for;
-use crate::pages::editor;
 use crate::pages::kit::{self, Icon};
+use crate::pages::{editor, weekly};
 use crate::routes::public::js;
 use crate::routes::public::meme_delivery::{source_platform, url_key};
 
@@ -241,6 +241,10 @@ pub fn editorial(view: &Editorial<'_>) -> Markup {
                 }
             }
             div class="flex flex-wrap gap-2" {
+                // The weekly issues that carried this meme (02 §8.6).
+                @for issue in weekly::issues_for(&meme.short_id) {
+                    (kit::chip_link(Icon::Newspaper, &format!("/weekly/{}", issue.slug), &format!("이번 주 밈 제{}호", issue.number)))
+                }
                 @if corrections > 0 {
                     (kit::chip_link(Icon::History, "/editorial#corrections", &format!("정정 기록 {corrections}건")))
                 }

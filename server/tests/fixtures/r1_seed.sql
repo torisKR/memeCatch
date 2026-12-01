@@ -137,7 +137,7 @@ insert into public.meme_contents (id, meme_id, type, availability, moderation_st
 -- the exports list, and those with a translation, get a video and, when they
 -- have none, two sources. The exports print neither.
 insert into public.meme_contents (meme_id, type, platform, content_id, url, availability, moderation_status)
-select id, 'video', 'YouTube', 'gate' || short_id, 'https://www.youtube.com/watch?v=gate' || short_id,
+select id, 'video', 'YouTube', 'r1v' || short_id, 'https://www.youtube.com/watch?v=r1v' || short_id,
        'unchecked', 'approved'
 from public.memes
 where slug like 'axum-r1-gen-%'

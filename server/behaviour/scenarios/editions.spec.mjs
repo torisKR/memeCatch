@@ -1,7 +1,7 @@
 // Batch B5, the translated editions' pages besides the home (home.spec.mjs):
 // /{locale}/meme-cards, /{locale}/rankings and /{locale}/search, on
 // seeds/b2b-seed.sql and b5-seed.sql.
-import { expect, open, recordGaEvents, test } from "../lib.mjs";
+import { databaseSql, expect, expirePageCaches, open, recordGaEvents, test } from "../lib.mjs";
 
 const reveal = (page) => page.locator("section").filter({ has: page.locator("#meme-card-reveal-title") });
 
@@ -167,15 +167,24 @@ test.describe("an edition's meme document", () => {
     });
   });
 
-  test("a TikTok post's player stays, with the edition's words around it", async ({ page }) => {
-    await page.route(/^https:\/\/www\.tiktok\.com\//, (route) =>
-      route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>player</title>" }));
-    await page.route("**/api/oembed?*", (route) => route.fulfill({ status: 502, contentType: "application/json", body: "{}" }));
-    await open(page, "/en/memes/pgb2tik3-pgb2tik3-en");
-    await expect(page.getByText("If the video appears blank, open it directly on TikTok.")).toBeVisible();
-    await expect(page.getByRole("link", { name: "View on TikTok" })).toBeVisible();
-    const player = page.locator("figure").filter({ has: page.locator('iframe[src^="https://www.tiktok.com/player/v1/"]') });
-    await expect(player).toHaveCount(1);
-    await expect(player.getByRole("alert")).toHaveCount(0);
+  test("a TikTok-only document keeps its localized player with noindex", async ({ page }) => {
+    const youtube = "where content_id = left(md5('pgb2tik3'),11) and platform='YouTube'";
+    databaseSql(`update public.meme_contents set availability='dead' ${youtube}`);
+    try {
+      await expirePageCaches();
+      await page.route(/^https:\/\/www\.tiktok\.com\//, (route) =>
+        route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>player</title>" }));
+      await page.route("**/api/oembed?*", (route) => route.fulfill({ status: 502, contentType: "application/json", body: "{}" }));
+      await open(page, "/en/memes/pgb2tik3-pgb2tik3-en");
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+      await expect(page.getByText("If the video appears blank, open it directly on TikTok.")).toBeVisible();
+      await expect(page.getByRole("link", { name: "View on TikTok" })).toBeVisible();
+      const player = page.locator("figure").filter({ has: page.locator('iframe[src^="https://www.tiktok.com/player/v1/"]') });
+      await expect(player).toHaveCount(1);
+      await expect(player.getByRole("alert")).toHaveCount(0);
+    } finally {
+      databaseSql(`update public.meme_contents set availability='unchecked' ${youtube}`);
+      await expirePageCaches();
+    }
   });
 });

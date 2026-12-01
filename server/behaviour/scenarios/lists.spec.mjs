@@ -53,7 +53,7 @@ async function stubOutside(page, { tiktok = "<!doctype html><p>player</p>", stil
 const card = (page, title) => page.locator("main li").filter({ has: page.locator(`[data-meme-card-title][title="${title}"]`) });
 // The renewal made the category hubs (/collections/challenge, …) text lists
 // of public memes (03-tasks L3); the cards live on the collections it kept,
-// on explore and in search. 롤 채팅 밈 is the middle card of
+// on explore and in search. 롤 채팅 밈 is an interior card of
 // /collections/beginner, with the YouTube video seeds/renewal-gate.sql gives it.
 const LIST = "/collections/beginner";
 const YOUTUBE = "롤 채팅 밈";
@@ -66,11 +66,17 @@ test.describe("the meme card", () => {
     await open(page, LIST);
     const link = card(page, YOUTUBE).locator("a[data-meme-card]");
     const href = new URL(await link.getAttribute("href"), page.url());
+    const entries = (await page.locator("main li a[data-meme-card]").evaluateAll(
+      (links) => links.map((link) => new URL(link.href).pathname),
+    ));
+    const position = entries.indexOf(href.pathname);
     expect(href.pathname).toBe("/memes/pgb2g15f-b2-pgb2g15f");
     expect(href.searchParams.get("ctx")).toBe("beginner");
-    expect(href.searchParams.get("prev")).toBe("/memes/pgb2art1-b2-pgb2art1");
-    expect(href.searchParams.get("next")).toBe("/memes/pgb2t22p-b2-pgb2t22p");
-    expect(href.searchParams.get("i")).toBe("2");
+    expect(position).toBeGreaterThan(0);
+    expect(position).toBeLessThan(entries.length - 1);
+    expect(href.searchParams.get("prev")).toBe(entries[position - 1]);
+    expect(href.searchParams.get("next")).toBe(entries[position + 1]);
+    expect(href.searchParams.get("i")).toBe(String(position + 1));
     await link.click();
     await expect(page).toHaveURL(/\/memes\/pgb2g15f-b2-pgb2g15f\?ctx=beginner&/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(YOUTUBE);

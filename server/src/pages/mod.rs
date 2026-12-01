@@ -21,6 +21,7 @@ pub mod error;
 pub mod explore;
 pub mod global;
 pub mod home;
+pub mod hubs;
 pub mod i18n;
 pub mod json_ld;
 pub mod kit;
@@ -457,6 +458,19 @@ async fn frame_fragment(
             (CACHE_CONTROL, DYNAMIC_PAGE_CACHE),
         ],
         body.to_string(),
+    )
+        .into_response()
+}
+
+/// A permanent redirect (301) to `location`, a path of this site: a page
+/// the renewal folded into another (02-plan §5.2).
+pub fn moved(location: &str) -> Response {
+    (
+        StatusCode::MOVED_PERMANENTLY,
+        [
+            (axum::http::header::LOCATION, location.to_owned()),
+            (CACHE_CONTROL, "public, max-age=3600".to_owned()),
+        ],
     )
         .into_response()
 }

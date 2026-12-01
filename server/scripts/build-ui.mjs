@@ -78,8 +78,6 @@ const UI_FILES = [
   "pointer.js",
   "originals.js",
   "card.js",
-  "timeline.js",
-  "slang.js",
   "export.js",
   "contribute.js",
   "community.js",

@@ -50,7 +50,8 @@ pub struct ContentRow {
     pub moderation_status: Option<String>,
 }
 
-/// `ContentDepthInput`.
+/// `ContentDepthInput`. External dictionary quotations are read separately
+/// by the detail page and contribute neither prose nor source credit here.
 pub struct DepthInput<'a> {
     pub description: &'a str,
     pub origin: &'a str,

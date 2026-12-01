@@ -27,7 +27,7 @@ const ROUND_BUTTON: &str = "inline-flex min-h-11 items-center rounded-full borde
 
 pub fn page(site: &Site, body: Markup) -> Markup {
     html! {
-        main class="bg-background pb-14 text-foreground" data-ads=[site.ads_client()] {
+        main class="bg-background pb-14 text-foreground" {
             div class="mx-auto max-w-site px-4 pt-8" {
                 (json_ld::explore(site))
                 div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 pb-2" {

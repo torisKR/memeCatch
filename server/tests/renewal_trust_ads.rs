@@ -39,6 +39,7 @@ fn site() -> Site {
         js_href: String::new(),
         page_js: Vec::new(),
         page_css: Vec::new(),
+        works_public: Default::default(),
     }
 }
 

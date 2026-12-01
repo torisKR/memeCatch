@@ -252,7 +252,7 @@ fn live(
 ) -> Markup {
     let for_schema = fallback.unwrap_or(today);
     html! {
-        main class="mx-auto max-w-site px-4 py-6" data-ads=[site.ads_client()] {
+        main class="mx-auto max-w-site px-4 py-6" {
             @if !for_schema.is_empty() { (schema(site, for_schema)) }
             h1 class="page-title" { "밈캐치 내 급상승" }
             p class="page-lede" { "밈캐치 내부 조회·반응 신호를 기준으로 모았어요." }
@@ -383,7 +383,7 @@ fn rank_item(meme: &RankedMeme, rank: usize) -> Markup {
 /// `PublishedWeeklyList`.
 fn published(memes: &[RankedMeme], site: &document::Site) -> Markup {
     html! {
-        main class="mx-auto max-w-site px-4 py-6" data-ads=[site.ads_client()] {
+        main class="mx-auto max-w-site px-4 py-6" {
             (schema(site, memes))
             h1 class="page-title" { "이번 주 많이 본 밈" }
             p class="page-lede" { "공개된 밈 기록에서 최근 글을 모았어요." }

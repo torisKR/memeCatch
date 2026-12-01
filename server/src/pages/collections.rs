@@ -26,6 +26,7 @@ use crate::db::Db;
 
 const COLLECTIONS_JSON: &str = include_str!("../../i18n/collections.json");
 const INDEX_TITLE: &str = "밈 분류 — 유행어·챌린지·밈송·짤";
+const WORKS_TITLE: &str = "작품에서 나온 밈";
 const INDEX_DESCRIPTION: &str = "유행어·줄임말, 챌린지, 밈송, 짤·장면 네 분류와 연도별 연표로 밈캐치의 공개 밈을 찾아보세요. 분류마다 편집 소개와 출처, 연대별 목록이 있습니다.";
 /// The `Cache-Control` of the index.
 const INDEX_CACHE: &str = "s-maxage=3600, stale-while-revalidate=31532400";
@@ -132,6 +133,7 @@ pub fn lists(freshness: &Freshness) -> Lists {
 
 pub async fn index(State(state): State<AppState>, request: Request) -> Response {
     let site = &state.pages.site;
+    let works = super::works::has_public_hub(&state).await;
     let head = Head {
         title: INDEX_TITLE.to_owned(),
         description: Some(INDEX_DESCRIPTION.to_owned()),
@@ -149,6 +151,9 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
         .map(|hub| (hub.title.clone(), hub.path.clone()))
         .collect();
     items.push(("한국 밈 연표".to_owned(), "/timeline".to_owned()));
+    if works {
+        items.push((WORKS_TITLE.to_owned(), super::works::INDEX_PATH.to_owned()));
+    }
     items.extend(lists.iter().map(|collection| {
         (
             collection.title.clone(),
@@ -177,6 +182,14 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
                     a href="/timeline" class="group flex min-h-20 flex-col justify-center gap-1 py-4" {
                         span class="text-lg font-bold group-hover:text-accent-text" { "한국 밈 연표" }
                         span class="text-sm leading-6 text-muted" { "1990년대 PC통신부터 2020년대 숏폼까지, 연대 소개와 해마다 공개한 밈을 한 줄씩 정리했습니다." }
+                    }
+                }
+                @if works {
+                    li {
+                        a href=(super::works::INDEX_PATH) class="group flex min-h-20 flex-col justify-center gap-1 py-4" {
+                            span class="text-lg font-bold group-hover:text-accent-text" { (WORKS_TITLE) }
+                            span class="text-sm leading-6 text-muted" { "영화·드라마·예능마다 작품 정보와 거기서 나온 밈을 모았습니다." }
+                        }
                     }
                 }
                 @for collection in &lists {
@@ -283,7 +296,7 @@ pub async fn list(
         .map(|card| (card.title.clone(), card.path()))
         .collect();
     let main = html! {
-        main class="mx-auto max-w-site px-4 pb-14 pt-8" data-ads=[site.ads_client()] {
+        main class="mx-auto max-w-site px-4 pb-14 pt-8" {
             @if stays {
                 (json_ld::collection_page(site, &collection.title, Some(&collection.description), &path, cards.len(), 0, &items))
             }

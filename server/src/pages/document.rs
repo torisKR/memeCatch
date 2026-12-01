@@ -4,6 +4,8 @@
 //! Everything is in the first bytes of the response: the metadata is always
 //! in `<head>`, for crawlers that run no script too.
 
+use std::sync::atomic::{AtomicBool, Ordering};
+
 use maud::{DOCTYPE, Markup, html};
 
 use super::chrome::{Frame, chat, footer, header, overlays};
@@ -26,7 +28,7 @@ const FEEDS: [(&str, &str); 2] = [
 const SHARE_IMAGE_WIDTH: &str = "1200";
 const SHARE_IMAGE_HEIGHT: &str = "630";
 
-/// Values fixed for the life of the process.
+/// Values fixed for the life of the process, but `works_public`.
 pub struct Site {
     /// `SITE_URL` in lib/site.ts: no trailing slash.
     pub url: String,
@@ -42,15 +44,12 @@ pub struct Site {
     pub page_js: Vec<(&'static str, String)>,
     /// The stylesheet of each page that has one of its own: name and path.
     pub page_css: Vec<(&'static str, String)>,
+    /// Whether a work hub was public at the last read of the directory
+    /// (`directory::load`): the frame links `/works` only then.
+    pub works_public: AtomicBool,
 }
 
 impl Site {
-    /// Legacy page renderers still call this while the renewal lanes merge.
-    /// Only the document renderer emits the loader attribute.
-    pub fn ads_client(&self) -> Option<&str> {
-        None
-    }
-
     /// `new URL(path, metadataBase)` for a path of this site.
     pub fn absolute(&self, path: &str) -> String {
         format!("{}{path}", self.url)
@@ -387,7 +386,7 @@ pub fn page_in(
                 (json_ld::organization(site))
                 (overlays::nav_progress())
                 div class="flex min-w-0 flex-1 flex-col" {
-                    (header::header(&frame))
+                    (header::header(&frame, site.works_public.load(Ordering::Relaxed)))
                     div class="min-w-0 flex-1" { (main) }
                     (footer::footer(&frame))
                 }
@@ -424,6 +423,7 @@ mod tests {
             js_href: "/_axum/site.js".to_owned(),
             page_js: Vec::new(),
             page_css: Vec::new(),
+            works_public: Default::default(),
         }
     }
 

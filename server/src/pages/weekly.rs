@@ -313,15 +313,19 @@ pub async fn issue_page(
         canonical: Some(path.clone()),
         image: Some(ShareImage::site_default(site)),
         article: true,
+        ads: Some(ads::Page::WeeklyIssue),
         ..Head::default()
     };
+    let published = Issue::date_text(issue.published);
+    let modified = issue.modified.map(Issue::date_text);
     let list: Vec<(String, String)> = items
         .iter()
         .map(|(_, meme)| (meme.title.clone(), meme.path()))
         .collect();
     let main = html! {
-        main class="mx-auto max-w-3xl px-4 pb-14 pt-8" data-ads=[site.ads_client()] {
+        main class="mx-auto max-w-3xl px-4 pb-14 pt-8" {
             (json_ld::collection_page(site, &issue.heading(), Some(&issue.intro), &path, list.len(), 0, &list))
+            (json_ld::article(site, &path, &issue.heading(), Some(&published), modified.as_deref()))
             (issue_body(site, issue, &items))
         }
     };
@@ -488,11 +492,15 @@ mod tests {
             url: "https://memes.example".to_owned(),
             ga_id: None,
             adsense_client: None,
-            adsense_auto_ads: false,
+            ads_loader: false,
+            ads_slots: false,
+            adsense_slot_inarticle: None,
+            adsense_slot_display: None,
             css_href: String::new(),
             js_href: String::new(),
             page_js: Vec::new(),
             page_css: Vec::new(),
+            works_public: Default::default(),
         };
         for count in 1..=5 {
             let ids: Vec<String> = (0..count).map(|n| n.to_string()).collect();

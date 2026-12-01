@@ -778,6 +778,7 @@ fn render(
     let path = meme.path();
     let depth = meme.depth();
     let indexable = publishable;
+    let (after_meaning, before_related) = meme.ad_eligibility(&depth, publishable);
 
     let head = Head {
         title: seo::title(&meme.title, meme.is_house_original()),
@@ -816,6 +817,8 @@ fn render(
             alt: meme.title.clone(),
         }),
         canonical: Some(path.clone()),
+        // The loader comes with the first slot's eligibility (02 §9, L4 table).
+        ads: after_meaning.then_some(ads::Page::Detail),
         ..Head::default()
     };
 
@@ -842,16 +845,12 @@ fn render(
             (breadcrumb)
         }
     };
-    let (after_meaning, before_related) = meme.ad_eligibility(&depth, publishable);
     let usage_examples = parse_usage_examples(&meme.usage_examples);
     let main = view::main(&view::DetailView {
         meme,
         path: &path,
         usage_examples: &usage_examples,
         json_ld,
-        // `AdsenseScript`: switched on, the client is the site's own, and
-        // the document may carry an ad.
-        ads_client: site.ads_client().filter(|_| after_meaning),
         context_nav: context_nav::nav(&query_pairs_of(target)),
         scene: media.scene,
         other_scenes: media.other_scenes,

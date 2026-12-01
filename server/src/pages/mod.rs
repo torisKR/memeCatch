@@ -44,6 +44,7 @@ pub mod weekly;
 pub mod works;
 
 use std::sync::Arc;
+use std::sync::atomic::Ordering;
 use std::time::Duration;
 
 use axum::Router;
@@ -200,6 +201,7 @@ impl Pages {
                     .iter()
                     .map(|(name, file, _)| (*name, format!("{ASSET_PREFIX}{file}")))
                     .collect(),
+                works_public: Default::default(),
             },
             css_name,
             js_name,
@@ -253,6 +255,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         )
         .add("page-about", "/about", get(about::page))
         .add("page-meme", "/memes/{key}", get(meme_detail::page))
+        .add("page-works", works::INDEX_PATH, get(works::index))
         .add("page-work", "/works/{slug}", get(works::page))
         .add_all(
             "page-locale-meme",
@@ -452,7 +455,8 @@ async fn frame_fragment(
             locale,
             path_and_query: &path,
         };
-        Ok::<_, std::convert::Infallible>(Arc::from(chrome::fragment(&frame).to_string()))
+        let works = state.pages.site.works_public.load(Ordering::Relaxed);
+        Ok::<_, std::convert::Infallible>(Arc::from(chrome::fragment(&frame, works).to_string()))
     };
     let Ok(body) = state
         .pages

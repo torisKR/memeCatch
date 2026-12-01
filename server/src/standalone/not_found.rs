@@ -137,6 +137,7 @@ mod tests {
             js_href: "/_axum/site.js".to_owned(),
             page_js: Vec::new(),
             page_css: Vec::new(),
+            works_public: Default::default(),
         };
         let page = global(&site);
         assert!(page.contains("<title>페이지를 찾을 수 없어요 | 밈캐치</title>"));

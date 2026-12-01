@@ -16,7 +16,7 @@ use maud::{Markup, html};
 use super::ads::{self, Placement};
 use super::document::{self, Head, ShareImage, Site};
 use super::meme_card::CardMeme;
-use super::{explore, html_cached, json_ld, path_and_query, weekly};
+use super::{explore, html_cached, json_ld, path_and_query, weekly, works};
 use crate::AppState;
 
 /// The page's `Cache-Control`: an hour at the CDN.
@@ -107,6 +107,7 @@ fn head(site: &Site, code: &'static str) -> Head {
         }),
         alternate_locales: true,
         edition: (!korean).then_some(code),
+        ads: korean.then_some(ads::Page::Home),
         ..Head::default()
     }
 }
@@ -115,7 +116,8 @@ fn head(site: &Site, code: &'static str) -> Head {
 const MAIN: &str = "mx-auto w-full max-w-site px-4 pb-16 pt-6 text-foreground";
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
-    let data = load(&state).await;
+    let (data, works) = tokio::join!(load(&state), works::has_public_hub(&state));
+    let works_href = works.then_some(works::INDEX_PATH);
     let site = &state.pages.site;
     let copy = copy::copy("ko");
     let seo = &copy.seo;
@@ -126,11 +128,10 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .map(|(_, card)| card.clone())
         .collect();
     let main = html! {
-        main class=(MAIN) data-ads=[site.ads_client()] {
+        main class=(MAIN) {
             (json_ld::home_website(site, "", &seo.site_name, "ko", "/search"))
             (json_ld::home_glossary(site, "", &seo.glossary_name, &seo.glossary_description, "ko"))
-            // T3: pass `Some("/works")` once a works hub has three public memes.
-            (front::view("ko", copy, data.weekly.as_ref(), &cards, ads::slot(site, Placement::HomeAfterRecent, true), None))
+            (front::view("ko", copy, data.weekly.as_ref(), &cards, ads::slot(site, Placement::HomeAfterRecent, !cards.is_empty()), works_href))
         }
     };
     html_cached(

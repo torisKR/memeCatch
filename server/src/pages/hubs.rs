@@ -211,19 +211,23 @@ fn breadcrumb(hub: &Hub) -> Markup {
     }
 }
 
-/// The way to the other hubs and the timeline.
-fn others(hub: &Hub) -> Markup {
+/// The way to the other hubs, the timeline and, when one is public, the
+/// work hubs.
+fn others(hub: &Hub, works: bool) -> Markup {
     html! {
         div class="flex flex-wrap gap-2" {
             @for other in all().iter().filter(|other| other.slug != hub.slug) {
                 (kit::chip_link(other.icon(), &other.path, &other.title))
             }
             (kit::chip_link(Icon::History, "/timeline", "연도별"))
+            @if works {
+                (kit::chip_link(Icon::Film, super::works::INDEX_PATH, "작품별"))
+            }
         }
     }
 }
 
-fn body(hub: &Hub, memes: &[CardMeme]) -> Markup {
+fn body(hub: &Hub, memes: &[CardMeme], works: bool) -> Markup {
     let groups = by_decade(memes);
     let prefix = format!("hub-{}", hub.slug);
     html! {
@@ -256,7 +260,7 @@ fn body(hub: &Hub, memes: &[CardMeme]) -> Markup {
         }
         section aria-labelledby="hub-others" class="mt-10" {
             h2 id="hub-others" class="text-lg font-bold" { (kit::lead(Icon::Compass, "다른 분류")) }
-            div class="mt-3" { (others(hub)) }
+            div class="mt-3" { (others(hub, works)) }
         }
     }
 }
@@ -264,11 +268,13 @@ fn body(hub: &Hub, memes: &[CardMeme]) -> Markup {
 /// The hub's page; `target` is the request's path and query.
 pub async fn page(state: &AppState, hub: &'static Hub, target: &str) -> Response {
     let site = &state.pages.site;
-    let loaded = state
-        .pages
-        .collections
-        .get_or_load(hub.slug.as_str(), || read(&state.db, hub))
-        .await;
+    let (loaded, works) = tokio::join!(
+        state
+            .pages
+            .collections
+            .get_or_load(hub.slug.as_str(), || read(&state.db, hub)),
+        super::works::has_public_hub(state)
+    );
     let memes = match loaded {
         Ok(memes) => memes,
         Err(error) => {
@@ -286,7 +292,7 @@ pub async fn page(state: &AppState, hub: &'static Hub, target: &str) -> Response
     let main = html! {
         main class="mx-auto max-w-3xl px-4 pb-16 pt-8" {
             (schema(site, hub, &memes))
-            (body(hub, &memes))
+            (body(hub, &memes, works))
         }
     };
     html_cached(
@@ -438,7 +444,7 @@ mod tests {
     #[test]
     fn a_hub_page_has_no_card_images_nor_empty_copy() {
         let hub = find("song").unwrap();
-        let html = body(hub, &[meme(Some(2020))]).into_string();
+        let html = body(hub, &[meme(Some(2020))], false).into_string();
         assert!(!html.contains("<img"));
         assert!(!html.contains("meme-card-art"));
         for empty in ["아직", "준비 중", "곧 열려요"] {
@@ -458,7 +464,7 @@ mod tests {
             meme.summary = "가".repeat(120);
             meme.safety_level = Some(crate::pages::labels::SafetyLevel::Yellow);
         }
-        let html = body(hub, &memes).into_string();
+        let html = body(hub, &memes, false).into_string();
         assert!(html.len() < 280 * 1024, "{} bytes", html.len());
     }
 }

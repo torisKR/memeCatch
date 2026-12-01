@@ -836,6 +836,7 @@ async fn export_ga4_playwright_previews() {
         js_href: String::new(),
         page_js: Vec::new(),
         page_css: Vec::new(),
+        works_public: Default::default(),
     };
     for tab in Tab::ALL {
         let selection = Selection {

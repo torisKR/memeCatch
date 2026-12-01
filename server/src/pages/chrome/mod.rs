@@ -36,13 +36,14 @@ impl Frame<'_> {
 }
 
 /// Everything the language switch replaces, as `ui/locale.js` reads it.
-pub fn fragment(frame: &Frame) -> Value {
+/// `works`: a work hub is public (`Site::works_public`).
+pub fn fragment(frame: &Frame, works: bool) -> Value {
     let info = frame.locale.info();
     let mut fragment = json!({
         "lang": info.lang,
         "dir": info.dir,
         "parts": {
-            "header": header::header(frame).into_string(),
+            "header": header::header(frame, works).into_string(),
             "footer": footer::footer(frame).into_string(),
             "bottom-nav": footer::bottom_nav(frame).into_string(),
             "chat": chat::chat(frame).into_string(),
@@ -98,7 +99,7 @@ mod tests {
             path_and_query: "/about?x=1",
         };
         assert_eq!(frame.pathname(), "/about");
-        let value = fragment(&frame);
+        let value = fragment(&frame, false);
         assert_eq!(value["lang"], "ar");
         assert_eq!(value["dir"], "rtl");
         for part in ["header", "footer", "bottom-nav", "chat"] {

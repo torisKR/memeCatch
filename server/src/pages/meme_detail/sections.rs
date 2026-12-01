@@ -11,9 +11,12 @@ use super::related::{self, Current};
 use super::{passport, sources};
 use crate::AppState;
 use crate::pages::content_depth::SourceRow;
-use crate::pages::directory;
+use crate::pages::{directory, works};
 
 pub struct Blocks {
+    /// "이 밈이 나온 작품" and the answer card's work chip: the work
+    /// `works.json` links this meme to, with its hub when the hub is public.
+    pub work: Option<(&'static works::Work, Option<String>)>,
     pub passport: Markup,
     pub sources: Markup,
     pub editorial: Markup,
@@ -31,6 +34,7 @@ pub async fn blocks(
     let tag_ids: Vec<String> = meme.tags.iter().map(|tag| tag.tag_id.clone()).collect();
     let current = Current {
         id: &meme.id,
+        short_id: &meme.short_id,
         tag_ids: &tag_ids,
     };
     let (related, directory, contributors, passport) = tokio::join!(
@@ -44,7 +48,17 @@ pub async fn blocks(
         &related,
         directory.as_ref().map(|catalog| &catalog.indexable_ids),
     );
+    // The hub is linked only when the route would serve it.
+    let work = works::work_for(&meme.short_id).map(|work| {
+        let hub = directory.as_deref().filter(|catalog| {
+            works::is_public_hub(&work.slug, |id| {
+                catalog.iter().any(|item| item.short_id == id)
+            })
+        });
+        (work, hub.map(|_| format!("/works/{}", work.slug)))
+    });
     Blocks {
+        work,
         passport: passport::section(passport.as_ref(), "ko"),
         sources: sources::list(meme, public_sources, OffsetDateTime::now_utc()),
         editorial: sources::editorial(&sources::Editorial {

@@ -28,7 +28,8 @@ fn search_icon(class: &str) -> Markup {
     }
 }
 
-pub fn header(frame: &Frame) -> Markup {
+/// `works`: a work hub is public, so the category menu links `/works`.
+pub fn header(frame: &Frame, works: bool) -> Markup {
     let locale = frame.locale;
     let messages = locale.messages();
     let search_href = localized_static_path("/search", locale.code());
@@ -42,7 +43,7 @@ pub fn header(frame: &Frame) -> Markup {
                     }
                     (language_selector(frame))
                 }
-                (discovery_links(frame))
+                (discovery_links(frame, works))
                 div class="flex w-full flex-wrap items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:shrink-0 sm:flex-nowrap sm:justify-start *:shrink-0" {
                     form role="search" class="hidden lg:block" action=(search_href) {
                         label for="header-search" class="sr-only" { (messages.search) }
@@ -56,7 +57,7 @@ pub fn header(frame: &Frame) -> Markup {
                         (search_icon("h-5 w-5"))
                     }
                     (account(frame))
-                    (menu(frame))
+                    (menu(frame, works))
                 }
             }
         }
@@ -100,6 +101,7 @@ const HUBS: [(&str, &str, Icon); 5] = [
     ("/collections/image", "짤·장면", Icon::Film),
     ("/timeline", "연표", Icon::History),
 ];
+const WORKS: (&str, &str, Icon) = ("/works", "작품", Icon::Film);
 const NAV_LINK: &str = "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 lg:px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ";
 const NAV_ON: &str = "bg-surface-2 font-semibold text-foreground";
 const NAV_OFF: &str = "font-medium text-muted hover:bg-surface-2 hover:text-foreground";
@@ -110,7 +112,12 @@ fn is_under(pathname: &str, path: &str) -> bool {
 
 /// The desktop links (02-plan §5.1): 이번 주 밈 · 밈 찾기 · 분류▾ in Korean,
 /// the edition's explore elsewhere.
-fn discovery_links(frame: &Frame) -> Markup {
+/// The category hubs, with the works list when a work hub is public.
+fn hubs(works: bool) -> impl Iterator<Item = (&'static str, &'static str, Icon)> {
+    HUBS.into_iter().chain(works.then_some(WORKS))
+}
+
+fn discovery_links(frame: &Frame, works: bool) -> Markup {
     let locale = frame.locale;
     let messages = locale.messages();
     let pathname = parse_locale_path(frame.pathname()).1;
@@ -136,7 +143,7 @@ fn discovery_links(frame: &Frame) -> Markup {
             ),
         );
     }
-    let in_hub = HUBS.iter().any(|(path, _, _)| is_under(pathname, path))
+    let in_hub = hubs(works).any(|(path, _, _)| is_under(pathname, path))
         || is_under(pathname, "/collections");
     html! {
         nav aria-label=(messages.discovery_nav) class="hidden shrink-0 items-center gap-0.5 md:flex lg:gap-1" {
@@ -152,7 +159,7 @@ fn discovery_links(frame: &Frame) -> Markup {
                     }
                     template data-panel {
                         ul id="header-hubs-panel" class="menu-pop absolute start-0 top-[calc(100%+8px)] z-50 w-52 rounded-2xl border border-border bg-surface p-2 shadow-lg" {
-                            @for (href, label, mark) in HUBS {
+                            @for (href, label, mark) in hubs(works) {
                                 @let active = is_under(pathname, href);
                                 li {
                                     a aria-current=[current(active)] class={(MENU_ITEM) " " (if active { NAV_ON } else { "font-medium text-foreground/85 hover:bg-surface-2" })} href=(href) {
@@ -205,7 +212,7 @@ fn account(frame: &Frame) -> Markup {
 }
 
 /// `components/header-menu.tsx`: a disclosure, not a modal.
-fn menu(frame: &Frame) -> Markup {
+fn menu(frame: &Frame, works: bool) -> Markup {
     let locale = frame.locale;
     let messages = locale.messages();
     let mut items: Vec<(String, &str, Icon)> = vec![(
@@ -219,10 +226,7 @@ fn menu(frame: &Frame) -> Markup {
     )];
     if locale.is_korean() {
         items.insert(0, ("/weekly".to_owned(), "이번 주 밈", Icon::Newspaper));
-        items.extend(
-            HUBS.iter()
-                .map(|(href, label, mark)| ((*href).to_owned(), *label, *mark)),
-        );
+        items.extend(hubs(works).map(|(href, label, mark)| (href.to_owned(), label, mark)));
     } else {
         items.push((
             "/timeline".to_owned(),
@@ -270,7 +274,7 @@ mod tests {
             locale: Locale::get(code).expect("locale"),
             path_and_query: path,
         };
-        header(&frame).into_string()
+        header(&frame, false).into_string()
     }
 
     #[test]
@@ -323,5 +327,26 @@ mod tests {
         let english = render("en", "/en");
         assert!(!english.contains(r#"href="/community""#));
         assert!(english.contains(r#"href="/en/explore""#));
+    }
+
+    #[test]
+    fn the_works_list_is_linked_only_when_a_work_hub_is_public() {
+        let frame = Frame {
+            locale: Locale::get("ko").expect("locale"),
+            path_and_query: "/",
+        };
+        assert!(
+            !header(&frame, false)
+                .into_string()
+                .contains(r#"href="/works""#)
+        );
+        // The category menu and the mobile menu.
+        assert_eq!(
+            header(&frame, true)
+                .into_string()
+                .matches(r#"href="/works""#)
+                .count(),
+            2
+        );
     }
 }

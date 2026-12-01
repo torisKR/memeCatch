@@ -361,6 +361,7 @@ async fn related_cards(
     let tag_ids: Vec<String> = meme.tags.iter().map(|tag| tag.tag_id.clone()).collect();
     let current = related::Current {
         id: &meme.id,
+        short_id: &meme.short_id,
         tag_ids: &tag_ids,
     };
     let related =

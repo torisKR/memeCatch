@@ -9,6 +9,7 @@
 //! not-found document, and a catalog that cannot be read the error document.
 
 use std::collections::HashSet;
+use std::sync::atomic::Ordering;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
@@ -20,7 +21,7 @@ use sqlx::{AssertSqlSafe, Row};
 
 use super::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
 use super::document::{self, Head, ShareImage, Site};
-use super::{Pages, directory_order, json_ld, labels, path_and_query};
+use super::{Pages, directory_order, json_ld, labels, path_and_query, works};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::routes::public::labels::meme_path;
@@ -78,12 +79,18 @@ pub type Directory = Arc<Catalog>;
 /// The directory, from the cache or the database. `None` when the catalog
 /// cannot be read: an outage is not an empty list.
 pub async fn load(pages: &Pages, db: &Db) -> Option<Directory> {
-    pages
+    let catalog = pages
         .directory
         .get_or_load(|| read(db))
         .await
         .inspect_err(|error| tracing::warn!(%error, "meme directory failed"))
-        .ok()
+        .ok()?;
+    // The frame links `/works` while a work hub is public.
+    pages
+        .site
+        .works_public
+        .store(works::any_public_hub(&catalog), Ordering::Relaxed);
+    Some(catalog)
 }
 
 async fn read(db: &Db) -> Result<Directory, sqlx::Error> {

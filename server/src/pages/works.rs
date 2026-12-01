@@ -1,6 +1,6 @@
 //! Editorial work facts and verified short-id associations shipped with the app.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
 use axum::extract::{Path, Request, State};
@@ -18,6 +18,9 @@ use crate::AppState;
 use crate::routes::public::labels::meme_path;
 
 const MIN_HUB_MEMES: usize = 3;
+/// The list of the public hubs.
+pub const INDEX_PATH: &str = "/works";
+const INDEX_TITLE: &str = "작품에서 나온 밈";
 /// `WorkAfterList` shows only under a list this long (renewal plan, L4 table).
 const MIN_AD_MEMES: usize = 6;
 const NOINDEX_FOLLOW: &str = "noindex, follow";
@@ -100,12 +103,13 @@ pub fn hub_slugs() -> impl Iterator<Item = &'static str> {
         .filter(|work| {
             (200..=400).contains(&work.intro.chars().count())
                 && !work.intro_sources.is_empty()
-                && short_ids(&work.slug).count() >= MIN_HUB_MEMES
+                && short_ids_of(&work.slug).count() >= MIN_HUB_MEMES
         })
         .map(|work| work.slug.as_str())
 }
 
-fn short_ids<'a>(slug: &'a str) -> impl Iterator<Item = &'static str> + 'a {
+/// The short ids the file links to a work, public or not.
+pub fn short_ids_of<'a>(slug: &'a str) -> impl Iterator<Item = &'static str> + 'a {
     CATALOG
         .memes
         .iter()
@@ -158,7 +162,7 @@ fn attribution(work: &Work) -> Markup {
 /// The detail page supplies a hub link only when the public count permits it.
 pub fn work_block(work: &Work, hub_href: Option<&str>) -> Markup {
     html! {
-        section aria-labelledby="meme-origin-work" data-detail-order="origin-work" class="space-y-3 rounded-2xl border border-border bg-surface p-4 [word-break:keep-all]" {
+        section aria-labelledby="meme-origin-work" data-detail-order="work" class="space-y-3 rounded-2xl border border-border bg-surface p-4 [word-break:keep-all]" {
             h2 id="meme-origin-work" class="text-lg font-bold" { (kit::lead(Icon::Play, "이 밈이 나온 작품")) }
             p class="text-base font-bold" { (work.title) }
             (facts(work))
@@ -176,7 +180,7 @@ pub fn work_block(work: &Work, hub_href: Option<&str>) -> Markup {
 /// read of the same gate, so both list the same hubs.
 pub fn is_public_hub(slug: &str, is_public: impl Fn(&str) -> bool) -> bool {
     hub_slugs().any(|candidate| candidate == slug)
-        && short_ids(slug).filter(|id| is_public(id)).count() >= MIN_HUB_MEMES
+        && short_ids_of(slug).filter(|id| is_public(id)).count() >= MIN_HUB_MEMES
 }
 
 /// The work's memes in the public directory, in its order.
@@ -190,6 +194,72 @@ fn public_memes<'a>(catalog: &'a [Item], slug: &str) -> Vec<&'a Item> {
                 .is_some_and(|work| work == slug)
         })
         .collect()
+}
+
+/// Whether the directory makes any work hub public.
+pub fn any_public_hub(catalog: &[Item]) -> bool {
+    let listed: HashSet<&str> = catalog.iter().map(|item| item.short_id.as_str()).collect();
+    hub_slugs().any(|slug| is_public_hub(slug, |id| listed.contains(id)))
+}
+
+/// Whether a work hub is public, from the directory (cached). Reading it
+/// also tells the frame (`Site::works_public`).
+pub async fn has_public_hub(state: &AppState) -> bool {
+    directory::load(&state.pages, &state.db)
+        .await
+        .is_some_and(|catalog| any_public_hub(&catalog))
+}
+
+/// The hubs the directory makes public, in file order, with how many of
+/// their memes it lists. What `/works`, the frame and the sitemap link.
+pub fn public_hubs(catalog: &[Item]) -> Vec<(&'static Work, usize)> {
+    hub_slugs()
+        .filter_map(|slug| {
+            let count = public_memes(catalog, slug).len();
+            is_public_hub(slug, |id| catalog.iter().any(|item| item.short_id == id))
+                .then(|| (lookup(slug).expect("a hub slug names a work"), count))
+        })
+        .collect()
+}
+
+/// `GET /works`: the public work hubs. Without one there is no page.
+pub async fn index(State(state): State<AppState>, request: Request) -> Response {
+    let site = &state.pages.site;
+    let target = path_and_query(&request);
+    let Some(catalog) = directory::load(&state.pages, &state.db).await else {
+        return error::response(site, target);
+    };
+    let hubs = public_hubs(&catalog);
+    if hubs.is_empty() {
+        return not_found::response_titled(site, target, "작품 목록이 아직 없어요", NOINDEX_FOLLOW);
+    }
+    let head = Head {
+        title: INDEX_TITLE.to_owned(),
+        description: Some(format!(
+            "영화·드라마·예능 {}편에서 나온 밈을 작품 정보와 함께 모았습니다.",
+            hubs.len()
+        )),
+        canonical: Some(INDEX_PATH.to_owned()),
+        ..Head::default()
+    };
+    let main = html! {
+        main class="mx-auto max-w-3xl space-y-6 px-4 pb-14 pt-8 [word-break:keep-all]" {
+            h1 class="page-title" { (kit::lead(Icon::Film, INDEX_TITLE)) }
+            ul class="grid gap-2 sm:grid-cols-2" {
+                @for (work, count) in &hubs {
+                    li {
+                        a href=(format!("/works/{}", work.slug)) class="block h-full rounded-xl border border-border bg-surface p-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
+                            span class="block text-base font-bold" { (kit::lead(Icon::Film, &work.title)) }
+                            span class="mt-1 block text-sm text-muted" {
+                                (work.kind.label()) " · " (work.years) " · 밈 " (count) "개"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    };
+    html_response(StatusCode::OK, document::page(site, &head, target, main))
 }
 
 pub async fn page(
@@ -282,8 +352,6 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[&Item]) -> Markup {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::HashSet;
-
     use super::*;
 
     #[test]
@@ -332,7 +400,7 @@ mod tests {
                 }
             }
             assert!(!work.license.is_empty());
-            if short_ids(&work.slug).count() >= MIN_HUB_MEMES {
+            if short_ids_of(&work.slug).count() >= MIN_HUB_MEMES {
                 assert!(
                     (200..=400).contains(&work.intro.chars().count()),
                     "{}",
@@ -352,7 +420,7 @@ mod tests {
 
     #[test]
     fn a_hub_needs_three_public_memes_of_a_candidate() {
-        let friend: Vec<_> = short_ids("friend-2001").collect();
+        let friend: Vec<_> = short_ids_of("friend-2001").collect();
         assert!(friend.len() >= MIN_HUB_MEMES);
         let public = |count: usize| {
             let ids: HashSet<_> = friend.iter().take(count).copied().collect();
@@ -361,7 +429,7 @@ mod tests {
         assert!(is_public_hub("friend-2001", public(MIN_HUB_MEMES)));
         assert!(!is_public_hub("friend-2001", public(MIN_HUB_MEMES - 1)));
         // A work outside the file candidates never becomes a hub.
-        let sassy: HashSet<_> = short_ids("my-sassy-girl-2001").collect();
+        let sassy: HashSet<_> = short_ids_of("my-sassy-girl-2001").collect();
         assert!(!is_public_hub("my-sassy-girl-2001", |id| sassy.contains(id)));
     }
 
@@ -396,6 +464,7 @@ mod tests {
             js_href: String::new(),
             page_js: Vec::new(),
             page_css: Vec::new(),
+            works_public: Default::default(),
         }
     }
 

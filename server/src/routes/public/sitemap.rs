@@ -186,11 +186,7 @@ fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
                 &issue.modified.unwrap_or(issue.published).to_string(),
                 now,
             ),
-            ..Entry::new(
-                site.absolute(&format!("/weekly/{}", issue.slug)),
-                "weekly",
-                "0.6",
-            )
+            ..Entry::new(site.absolute(&issue.path()), "weekly", "0.6")
         });
     }
     entries.push(Entry {
@@ -247,9 +243,17 @@ async fn build(state: &AppState) -> (Arc<str>, bool) {
 /// The work hubs the route serves: `works::is_public_hub` over the memes this
 /// sitemap lists.
 fn add_work_hubs(site: &Site<'_>, entries: &mut Vec<Entry>, listed: &HashSet<String>) {
-    for slug in
-        works::hub_slugs().filter(|slug| works::is_public_hub(slug, |id| listed.contains(id)))
-    {
+    let hubs: Vec<&str> = works::hub_slugs()
+        .filter(|slug| works::is_public_hub(slug, |id| listed.contains(id)))
+        .collect();
+    if !hubs.is_empty() {
+        entries.push(Entry::new(
+            site.absolute(works::INDEX_PATH),
+            "weekly",
+            "0.6",
+        ));
+    }
+    for slug in hubs {
         entries.push(Entry::new(
             site.absolute(&format!("/works/{slug}")),
             "weekly",

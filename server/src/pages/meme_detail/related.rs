@@ -1,6 +1,6 @@
 //! "관련 밈" (02 §6.2): memes with a real relation to this one — at least
-//! two shared tags, or a semantic neighbour — never a popular meme put in to
-//! fill the row. Fewer than two and there is no section; at most six.
+//! two shared tags, the same work (`works.json`), or a semantic neighbour —
+//! never a popular meme put in to fill the row. Fewer than two and there is no section; at most six.
 //!
 //! Read for each document (`PLAN.md` B3).
 
@@ -12,6 +12,7 @@ use sqlx::{AssertSqlSafe, Row};
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::pages::kit::{self, Icon};
 use crate::pages::meme_card::{self, CardMeme, TitleSize};
+use crate::pages::works;
 use crate::routes::public::labels::meme_path;
 use crate::routes::public::localized::LocalizedMeme;
 
@@ -33,6 +34,7 @@ const SEMANTIC_MAX: usize = 40;
 /// The meme whose page this is.
 pub struct Current<'a> {
     pub id: &'a str,
+    pub short_id: &'a str,
     pub tag_ids: &'a [String],
 }
 
@@ -75,6 +77,34 @@ async fn tagged_ids(db: &Db, current: &Current<'_>) -> Result<Vec<String>, sqlx:
         .collect()
 }
 
+/// The other memes `works.json` links to this meme's work.
+async fn same_work_ids(db: &Db, current: &Current<'_>) -> Result<Vec<String>, sqlx::Error> {
+    let Some(work) = works::work_for(current.short_id) else {
+        return Ok(Vec::new());
+    };
+    let siblings: Vec<String> = works::short_ids_of(&work.slug)
+        .filter(|short_id| *short_id != current.short_id)
+        .map(str::to_owned)
+        .collect();
+    if siblings.is_empty() {
+        return Ok(Vec::new());
+    }
+    let rows = db
+        .with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
+            Box::pin(async move {
+                sqlx::query(
+                    "select m.id::text as meme_id from public.memes m \
+                      where m.short_id = any(string_to_array($1, ',')) order by m.id",
+                )
+                .bind(siblings.join(","))
+                .fetch_all(tx)
+                .await
+            })
+        })
+        .await?;
+    rows.iter().map(|row| row.try_get("meme_id")).collect()
+}
+
 /// The listed rows of `ids` (Postgres refuses a constant `order by`).
 async fn rows_of(db: &Db, ids: &[String]) -> Result<Vec<CardMeme>, sqlx::Error> {
     if ids.is_empty() {
@@ -115,10 +145,10 @@ async fn semantic_ids(db: &Db, current: &Current<'_>) -> Vec<String> {
     .unwrap_or_default()
 }
 
-/// The related memes: those that share two tags (×3) or are semantic
-/// neighbours (×2), then by trend among equals. Nothing else is added: a
-/// meme with no relation has no related memes. Any failure of the tag read
-/// is an empty list.
+/// The related memes: those that share two tags or the work (×3 each) or
+/// are semantic neighbours (×2), then by trend among equals. Nothing else is
+/// added: a meme with no relation has no related memes. Any failure of the
+/// tag or work read is an empty list.
 pub async fn related_memes(db: &Db, semantic: bool, current: &Current<'_>) -> Vec<CardMeme> {
     let semantic_ids = async {
         if semantic {
@@ -127,25 +157,30 @@ pub async fn related_memes(db: &Db, semantic: bool, current: &Current<'_>) -> Ve
             Vec::new()
         }
     };
-    let (tagged, semantic_ids) = tokio::join!(tagged_ids(db, current), semantic_ids);
-    let Ok(tagged) = tagged else {
+    let (tagged, same_work, semantic_ids) = tokio::join!(
+        tagged_ids(db, current),
+        same_work_ids(db, current),
+        semantic_ids
+    );
+    let (Ok(tagged), Ok(same_work)) = (tagged, same_work) else {
         return Vec::new();
     };
     let mut ids: Vec<String> = tagged.clone();
-    ids.extend(
-        semantic_ids
-            .iter()
-            .filter(|id| !tagged.contains(id))
-            .cloned(),
-    );
+    for id in same_work.iter().chain(&semantic_ids) {
+        if !ids.contains(id) {
+            ids.push(id.clone());
+        }
+    }
     ids.retain(|id| id != current.id);
     let Ok(rows) = rows_of(db, &ids).await else {
         return Vec::new();
     };
     let tagged: HashSet<&str> = tagged.iter().map(String::as_str).collect();
+    let same_work: HashSet<&str> = same_work.iter().map(String::as_str).collect();
     let semantic: HashSet<&str> = semantic_ids.iter().map(String::as_str).collect();
     let score = |row: &CardMeme| {
         u8::from(tagged.contains(row.id.as_str())) * 3
+            + u8::from(same_work.contains(row.id.as_str())) * 3
             + u8::from(semantic.contains(row.id.as_str())) * 2
     };
     let mut rows = rows;

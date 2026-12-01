@@ -17,6 +17,7 @@ const HOVER_PATH = process.env.E2E_HOVER_PATH ?? "/memes/rl1rel01-renewal-l1-rel
 const ORDER = [
   "scene",
   "other-scenes",
+  "work",
   "meaning",
   "origin",
   "usage",

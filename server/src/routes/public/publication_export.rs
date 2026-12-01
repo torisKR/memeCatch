@@ -1,7 +1,9 @@
 //! Port of `lib/publication-export.ts`: the Korean discovery corpus the feeds
 //! and the llms exports list. Approved and limited memes are the candidates,
 //! read a thousand at a time as the anonymous visitor (`createStaticClient`);
-//! the approved ones that pass `isIndexableMeme` are exported.
+//! the approved ones that pass the publication rule (02 §4.2,
+//! `pages::content_depth::is_publishable`) and are no merge alias are
+//! exported, as the directory and the sitemap list them.
 //!
 //! The SQL is what `lib/db/execute.ts` compiles for these queries, and it is
 //! sent unprepared, as node-pg sends it, so Postgres plans it the same way.
@@ -15,8 +17,8 @@ use serde::Deserialize;
 use serde::de::{DeserializeOwned, IgnoredAny};
 use serde_json::Value;
 
-use super::content_depth::{self, ContentRef, DepthInput, SourceRef};
 use crate::db::{Db, DbIdentity, IdentityOptions};
+use crate::pages::content_depth::{self, ContentRow, DepthInput, SourceRow};
 
 const PAGE_SIZE: i32 = 1_000;
 const MAX_CANDIDATES: i32 = 50_000;
@@ -86,20 +88,21 @@ pub struct ExportRow {
     pub aliases: Vec<Option<String>>,
     pub safety_level: String,
     moderation_status: String,
-    meme_sources: Vec<SourceRef>,
-    meme_contents: Vec<ContentRef>,
+    meme_sources: Vec<SourceRow>,
+    meme_contents: Vec<ContentRow>,
     meme_tags_map: Vec<IgnoredAny>,
 }
 
 impl ExportRow {
     fn is_exported(&self) -> bool {
         self.moderation_status == "approved"
-            && content_depth::is_indexable(&DepthInput {
+            && !content_depth::is_listing_alias(&self.short_id)
+            && content_depth::is_publishable(&DepthInput {
                 description: &self.description,
                 origin: &self.origin,
                 usage_note: self.usage_note.as_deref(),
                 caution: self.caution.as_deref(),
-                usage_examples: self.usage_examples.as_ref(),
+                usage_examples: self.usage_examples.as_ref().unwrap_or(&Value::Null),
                 sources: &self.meme_sources,
                 contents: &self.meme_contents,
                 tag_count: self.meme_tags_map.len(),

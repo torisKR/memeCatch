@@ -8,10 +8,11 @@ use maud::{Markup, html};
 
 use super::sources::{HOUSE_ORIGINAL_LABEL, origin_year_label};
 use super::{MemeDocument, UsageExample};
-use super::{appendix, export, sections, signal_trace};
+use super::{appendix, dictionary_citation, export, sections, signal_trace};
 use crate::pages::i18n::Locale;
 use crate::pages::kit::{self, Icon};
 use crate::pages::labels::{self, Lifecycle, SafetyLevel};
+use crate::pages::works;
 
 const SAVED_CLASS: &str = "border-accent bg-accent-soft text-accent shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_22%,transparent),0_8px_32px_-8px_color-mix(in_srgb,var(--flame-500)_42%,transparent)]";
 const UNSAVED_CLASS: &str = "border-border bg-surface text-foreground";
@@ -62,10 +63,6 @@ pub struct DetailView<'a> {
     pub usage_examples: &'a [UsageExample],
     /// JSON-LD blocks, in page order.
     pub json_ld: Markup,
-    /// The AdSense client, when this document may carry ads and the loader
-    /// is switched on. Nothing is rendered for it: the loader is added in the
-    /// browser, on the live host only (`ui/page.js`).
-    pub ads_client: Option<&'a str>,
     /// `ContextNav`, from the request's query.
     pub context_nav: Markup,
     /// The original scene (`mod.rs` `deliver`).
@@ -112,16 +109,17 @@ pub fn main(view: &DetailView<'_>) -> Markup {
         && !origin_repeats_meaning(&meme.origin, &meme.description))
     .then_some(meme.origin.as_str());
     html! {
-        main class="mx-auto max-w-site px-4 py-5 pb-14" data-meme-id=(meme.id) data-ads=[view.ads_client] {
+        main class="mx-auto max-w-site px-4 py-5 pb-14" data-meme-id=(meme.id) {
             (view.json_ld)
             article class="mx-auto max-w-3xl space-y-6" {
                 (breadcrumb(meme))
                 (view.context_nav)
-                (answer_card(meme, view.path))
+                (answer_card(meme, view.path, view.blocks.work.as_ref().map(|(work, _)| *work)))
                 (view.scene)
                 (view.other_scenes)
-                // T3: the work block (`works::work_block`) goes here, when the
-                // meme is linked to a work.
+                @if let Some((work, hub)) = &view.blocks.work {
+                    (works::work_block(work, hub.as_deref()))
+                }
                 @if !meme.description.is_empty() {
                     section aria-labelledby="meme-meaning" data-detail-order="meaning" {
                         h2 id="meme-meaning" class=(HEADING) { (kit::lead(Icon::BookOpen, "뜻")) }
@@ -158,8 +156,7 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                     }
                 }
                 (appendix::context_signals(meme))
-                // T4: the standard dictionary block
-                // (`dictionary_citation::section`) goes here.
+                (dictionary_citation::section(&meme.short_id))
                 (view.blocks.passport)
                 (view.blocks.sources)
                 (view.blocks.editorial)
@@ -192,7 +189,7 @@ fn breadcrumb(meme: &MemeDocument) -> Markup {
 /// `components/answer-card.tsx`: name, one-line meaning, kind and year,
 /// the signal, the lifecycle, and what can be done with it. The entrance and
 /// the glow are CSS animations (`ui/site.css`).
-fn answer_card(meme: &MemeDocument, path: &str) -> Markup {
+fn answer_card(meme: &MemeDocument, path: &str, work: Option<&works::Work>) -> Markup {
     let safety = SafetyLevel::parse(&meme.safety_level);
     let lifecycle = Lifecycle::parse(&meme.lifecycle_status);
     html! {
@@ -205,13 +202,13 @@ fn answer_card(meme: &MemeDocument, path: &str) -> Markup {
             // What kind of meme and from when, at a glance.
             @let category = labels::category_tag(&meme.category, "");
             @let year = origin_year_label(meme.origin_year, &meme.year_precision);
-            @if category.is_some() || year.is_some() {
+            @if category.is_some() || year.is_some() || work.is_some() {
                 dl class="mt-3 flex flex-wrap items-center gap-2" {
                     @if let Some(tag) = category {
                         div { dt class="sr-only" { "분류" } dd { (tag) } }
                     }
                     @if let Some(year) = year { (kit::fact(Icon::Calendar, "처음 나온 해", &year)) }
-                    // T3: the work chip goes here, when the meme has a work.
+                    @if let Some(work) = work { (kit::fact(Icon::Film, "작품", &work.title)) }
                 }
             }
             @if meme.doc_class == "event" {

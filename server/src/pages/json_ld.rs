@@ -767,6 +767,7 @@ mod tests {
             js_href: String::new(),
             page_js: Vec::new(),
             page_css: Vec::new(),
+            works_public: Default::default(),
         }
     }
 

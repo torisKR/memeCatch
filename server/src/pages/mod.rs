@@ -259,6 +259,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .add("page-memes", "/memes", get(directory::page))
         .add("page-collections", "/collections", get(collections::index))
         .add("page-weekly", "/weekly", get(weekly::page))
+        .add("page-weekly", "/weekly/{slug}", get(weekly::issue_page))
         .add("page-timeline", "/timeline", get(timeline::page))
         .add("page-slang", "/slang", get(slang::page))
         .add("page-explore", "/explore", get(explore::page))

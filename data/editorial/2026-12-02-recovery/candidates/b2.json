@@ -1,0 +1,171 @@
+{
+ "checked_at": "2026-12-02T00:00:00.000Z",
+ "slice": "recover-b2",
+ "results": [
+  {
+   "meme_slug": "르세라핌-HOT-챌린지",
+   "short_id": "traeh9pb",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=bMg3OSnnKAg",
+     "platform": "youtube",
+     "external_id": "bMg3OSnnKAg",
+     "title": "[LE▶️PLAY] 열정이 가득했던 HOT 챌린지 🔥 | I’m burning HOT 🎵",
+     "channel_name": "LE SSERAFIM",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "르세라핌 공식 채널이 올린 'HOT' 챌린지 촬영 영상으로, 아티스트 본인 채널의 공식 업로드다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "눈빛은-예전부터-에스파-씹어먹었고-외모는-한결같이-전지현",
+   "short_id": "h9kbvhzy",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=U4BeeWasYXI",
+     "platform": "youtube",
+     "external_id": "U4BeeWasYXI",
+     "title": "UNEDUCATED KID - 연예인병 (Celebrity Disease) (Official Music Video)",
+     "channel_name": "Yng & Rich Records",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "밈 문장이 처음 댓글로 달린 원본 뮤직비디오로, 언에듀케이티드 키드 소속 레이블의 공식 업로드다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "장항준적-사고",
+   "short_id": "ddcy6545",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=LOc0fJE22r0",
+     "platform": "youtube",
+     "external_id": "LOc0fJE22r0",
+     "title": "장항준, 김은희 작가 없이 장모님과 단둘이 동거.. 세계 최초❗️하다하다 장모님께도 효도 받는 장항준 | 아침먹고 가2 EP.19",
+     "channel_name": "스튜디오 수제",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "장항준이 '아무리 부자라도 결국 지팡이 짚는다'고 말한 원본 회차(14분 25초 무렵)로, 프로그램 제작 채널의 공식 업로드다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "윤정아-윤정아-챌린지",
+   "short_id": "zrzfgfev",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=gllYM5264bM",
+     "platform": "youtube",
+     "external_id": "gllYM5264bM",
+     "title": "[쇼팽피아노학원] 2026년, 어른이 되어 다시 찾은 쇼팽 피아노 🎹 #정이랑 #김규원 #윤정이 #왜요쌤 #부캐",
+     "channel_name": "정이랑의 진기명기",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "챌린지가 따온 콩트 '쇼팽피아노학원'을 만든 정이랑 본인 채널 영상으로, 원조 챌린지를 만든 초등학생들이 출연해 챌린지를 추는 장면이 담겼다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "보이넥스트도어-I-Feel-Good-챌린지",
+   "short_id": "yfhvxpdh",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/shorts/1qhBGDPCnZA",
+     "platform": "youtube_shorts",
+     "external_id": "1qhBGDPCnZA",
+     "title": "rockstar🎸#BOYNEXTDOOR #보이넥스트도어 #BND #I_Feel_Good #I_Feel_Good_Challenge",
+     "channel_name": "BOYNEXTDOOR",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "보이넥스트도어 공식 채널이 처음 올린 'I Feel Good' 챌린지 쇼츠로, 같은 날 틱톡 공식 계정에도 올라온 원본이다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "Like-JENNIE-챌린지",
+   "short_id": "uqqn4k4g",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=JSFG-IE8n_c",
+     "platform": "youtube",
+     "external_id": "JSFG-IE8n_c",
+     "title": "JENNIE - like JENNIE (Official Video)",
+     "channel_name": "JennieRubyJaneVEVO",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "챌린지 안무가 나온 'like JENNIE' 공식 뮤직비디오로, 제니 공식 VEVO 채널의 업로드다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "아이브-REBEL-HEART-챌린지",
+   "short_id": "s6gsuz27",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=g36q0ZLvygQ",
+     "platform": "youtube",
+     "external_id": "g36q0ZLvygQ",
+     "title": "IVE 아이브 'REBEL HEART' MV",
+     "channel_name": "STARSHIP",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "챌린지 대상 곡 'REBEL HEART'의 공식 뮤직비디오로, 아이브 소속사 스타쉽엔터테인먼트 공식 채널의 업로드다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "몰랐어-(원피스-루피-짤)",
+   "short_id": "cnz7qf3n",
+   "decision": "none",
+   "note": "짤에 쓰인 원피스 장면이 몇 화인지 확인되지 않아 토에이 등 권리자 공식 클립을 특정하지 못함. 기존 zsy 영상은 팬 편집 영상이라 부적합."
+  },
+  {
+   "meme_slug": "나무-챌린지",
+   "short_id": "bxaqfq2p",
+   "decision": "none",
+   "note": "카더가든 본인 챌린지 영상이나 방송사 보도 영상을 찾지 못함. 원곡 공식 MV에는 챌린지 장면이 없고, 기존 댄싱꽥꽥 영상은 제3자 참여 쇼츠라 부적합."
+  },
+  {
+   "meme_slug": "케데헌-Golden-챌린지",
+   "short_id": "czzvakr7",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=yebNIHKAC4A",
+     "platform": "youtube",
+     "external_id": "yebNIHKAC4A",
+     "title": "“Golden” Official Lyric Video | KPop Demon Hunters | Sony Animation",
+     "channel_name": "Sony Pictures Animation",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "커버 대상 곡 'Golden'을 영화 장면과 함께 담은 공식 리릭 비디오로, 제작사 소니 픽처스 애니메이션 공식 채널의 업로드다."
+    }
+   ]
+  },
+  {
+   "meme_slug": "QWER-눈물참기-챌린지",
+   "short_id": "fefq3632",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=pifz9JH1Re8",
+     "platform": "youtube",
+     "external_id": "pifz9JH1Re8",
+     "title": "QWER '눈물참기' Official MV",
+     "channel_name": "QWER",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "챌린지 대상 곡 '눈물참기'의 공식 뮤직비디오로, QWER 공식 채널의 업로드다."
+    }
+   ]
+  }
+ ]
+}

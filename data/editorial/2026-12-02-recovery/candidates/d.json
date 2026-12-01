@@ -1,0 +1,172 @@
+{
+ "checked_at": "2026-12-01T18:00:00.000Z",
+ "slice": "recover-d",
+ "results": [
+  {
+   "meme_slug": "한정선",
+   "short_id": "7hgpw8mh",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=OobgC4HRozs",
+     "platform": "youtube",
+     "external_id": "OobgC4HRozs",
+     "title": "\"먹어보니 별거 없던데?\"...그런데도 줄 서는 '진짜 이유' [한방이슈] / YTN",
+     "channel_name": "YTN",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "YTN 공식 채널의 2026년 11월 보도로 한정선 서울역점의 긴 대기 줄을 직접 보여 줌(유래 장면이 없는 소비 현상이라 언론 보도로 대체)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "치이카와 캐릭터 열풍",
+   "short_id": "c6bu6up2",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=TxZtf47rct4",
+     "platform": "youtube",
+     "external_id": "TxZtf47rct4",
+     "title": "극장가 비수기에 ‘치이카와’ 돌풍…흥행 비결은? [9시 뉴스] / KBS 2026.11.22.",
+     "channel_name": "KBS News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "KBS 9시 뉴스 공식 보도로 극장가 치이카와 열풍과 성인 관객의 공감을 다룸(원작 캐릭터 영상의 국내 공식 업로드는 확인 못 함)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "한한미일",
+   "short_id": "bcqczenq",
+   "decision": "none",
+   "note": "트렌드어워드 #657(11/16)을 출처로 추가해 CREATREND와 교차 확인. 원본은 인스타그램 릴스이고 soya 본인 유튜브 채널을 찾지 못해 영상 없음."
+  },
+  {
+   "meme_slug": "전여친-감자칼",
+   "short_id": "nnbbyd7y",
+   "decision": "none",
+   "note": "원본은 스레드 글이라 유래 영상이 없고, 방송사·언론 보도 영상도 찾지 못해 영상 없음. 언론 기사도 찾지 못해 기존 두 출처(트렌드어워드 #644, 인스타공백닷컴)만으로 다시 씀."
+  },
+  {
+   "meme_slug": "이거-제-이모지야",
+   "short_id": "39hjpu7n",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=iEnE_AVaTLQ",
+     "platform": "youtube",
+     "external_id": "iEnE_AVaTLQ",
+     "title": "안녕하세요 광수입니다! 😰 〈 이거 제 이모지야;; 밥값 내기 져서 도경수에게 극딜 당하는 이광수🤣 #콩콩팥팥",
+     "channel_name": "디글 클래식 :Diggle Classic",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "CJ ENM 공식 클립 채널 디글이 올린 '콩콩팥팥' 장면으로 이광수가 '이거 제 이모지야'로 자기소개함(아이찡 원본 인터뷰는 공식 유튜브 업로드를 찾지 못함)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "나이별-반응-챌린지",
+   "short_id": "nkq4dtbg",
+   "decision": "none",
+   "note": "기존 쇼츠(nSbNe5KNDlw)는 비공식 채널로 이미 제외됨. 최초 원본이 확인되지 않고 방송사·언론 보도 영상도 찾지 못해 영상 없음."
+  },
+  {
+   "meme_slug": "딸깍",
+   "short_id": "6tnvkf59",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=LA2_TUw_-OE",
+     "platform": "youtube",
+     "external_id": "LA2_TUw_-OE",
+     "title": "AI로 손쉽게 만드는 ‘딸깍앱’…보안은? [9시 뉴스] / KBS 2026.09.07.",
+     "channel_name": "KBS News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "KBS 9시 뉴스 공식 보도로 AI로 클릭 몇 번에 만드는 '딸깍앱'을 다뤄 밈의 현재 쓰임을 보여 줌(원본은 만화라 유래 영상 없음)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "l을-가져가",
+   "short_id": "nwrkxzua",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/shorts/iqxGedQNi3E",
+     "platform": "youtube_shorts",
+     "external_id": "iqxGedQNi3E",
+     "title": "라이벌 춤 현실 VS 게임 #2",
+     "channel_name": "권루트 로블록스",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "국내 유행을 시작한 권루트 본인 채널(인증)의 2026년 4월 25일 쇼츠로, 로블록스 RIVALS 춤을 따라 하며 'L을 가져가'를 외치는 원본 장면"
+    }
+   ]
+  },
+  {
+   "meme_slug": "빼난지원금",
+   "short_id": "x5avxybn",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=qjn-LOlGmDk",
+     "platform": "youtube",
+     "external_id": "qjn-LOlGmDk",
+     "title": "웃으면 안되는 아일릿 팬미팅",
+     "channel_name": "유병재",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "유병재 본인 채널(인증)의 2026년 11월 6일 원본 영상으로, 출연 초등학생이 '빼난지원금'을 소개하는 장면이 담김"
+    }
+   ]
+  },
+  {
+   "meme_slug": "gananage-keosseo-quote",
+   "short_id": "c8r7v2h9",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=-rIjHa6I6N8",
+     "platform": "youtube",
+     "external_id": "-rIjHa6I6N8",
+     "title": "남지현, 훅 들어온 선배 공민정의 한마디에 상처 #작은아씨들 EP.1 | tvN 220903 방송",
+     "channel_name": "tvN DRAMA",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "tvN 공식 드라마 채널의 '작은 아씨들' 1회 클립으로 공민정이 남지현에게 '가난하게 컸어?'라고 묻는 원본 장면"
+    }
+   ]
+  },
+  {
+   "meme_slug": "davichi-turtle-blanket-challenge",
+   "short_id": "8mmzuvt9",
+   "decision": "none",
+   "note": "기존 영상(S98vfStAxyA)은 '빡쏘'(구독자 821명 개인 채널)의 참여 영상으로 권리자 채널이 아니어서 쓰지 않음. 다비치 공식 채널이나 방송사의 챌린지 영상을 찾지 못해 영상 없음. 언론 기사가 없어 트렌드어워드 #636과 인스타공백닷컴으로만 씀."
+  },
+  {
+   "meme_slug": "아무것도-모르는-대상과-모든-걸-찍는-나",
+   "short_id": "94yjvum2",
+   "decision": "none",
+   "note": "원본은 인스타그램 릴스이고, 템플릿에 쓰인 '모던 패밀리' 장면은 어느 회차인지 확인되지 않아 공식 클립을 지정하지 못함. 기존 영상(zvntpt1e_m8)은 비공식 채널로 이미 제외. 영상 없음."
+  },
+  {
+   "meme_slug": "영원할-건가-보다",
+   "short_id": "jnvtdwtz",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=j7uAo_AYgl8",
+     "platform": "youtube",
+     "external_id": "j7uAo_AYgl8",
+     "title": "행복 찾아가는 태양고 5인방! 지금 이 순간 영원하자♡ #스물다섯스물하나 EP.10 | tvN 220313 방송",
+     "channel_name": "tvN DRAMA",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "tvN 공식 드라마 채널의 '스물다섯 스물하나' 10회 클립으로 '나 왜 이 순간이 영원할 것 같지?' 대사가 나오는 원본 장면"
+    }
+   ]
+  }
+ ]
+}

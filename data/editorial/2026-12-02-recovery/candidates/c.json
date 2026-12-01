@@ -1,0 +1,159 @@
+{
+ "checked_at": "2026-12-01T18:00:00.000Z",
+ "slice": "recover-c",
+ "results": [
+  {
+   "meme_slug": "꿈꾸던-어른이-되었나요",
+   "short_id": "825zwnk4",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=GxChUrrY4bc",
+     "platform": "youtube",
+     "external_id": "GxChUrrY4bc",
+     "title": "꿈꾸던 어른이 되었나요?",
+     "channel_name": "머무르 MEOMURU",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "곡을 만든 음악 크리에이터 머무르의 공식 채널(인증)에 2026년 6월 23일 올라온 원곡 영상, 2160p"
+    }
+   ]
+  },
+  {
+   "meme_slug": "온라인-절-산사",
+   "short_id": "3zt72kgw",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=iOue9AjC06A",
+     "platform": "youtube",
+     "external_id": "iOue9AjC06A",
+     "title": "\"다들 마음이 많이 번잡한가\" 이용자 매료시킨 온라인 절 '산사' / KNN",
+     "channel_name": "KNN NEWS",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "단일 원본 장면이 없는 웹사이트 유행이라 방송사 KNN 공식 뉴스 채널(인증)의 10월 30일 산사 소개 보도를 붙임, 1080p"
+    }
+   ]
+  },
+  {
+   "meme_slug": "동두천-자연인",
+   "short_id": "sft9pjx5",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=hqm35Y1LQhE",
+     "platform": "youtube",
+     "external_id": "hqm35Y1LQhE",
+     "title": "[나혼자산다] 현실감 zero💦 동두천 출신 김민의 90년 된 구옥 아침 일상 | #김민 MBC261002방송",
+     "channel_name": "엠뚜루마뚜루 : MBC 공식 종합 채널",
+     "source_role": "official_reupload",
+     "rights_basis": "official_embed",
+     "why": "2026년 10월 2일 MBC '나 혼자 산다' 김민 편 원장면을 MBC 공식 종합 채널이 올린 클립, 1080p"
+    }
+   ]
+  },
+  {
+   "meme_slug": "곶감-챌린지",
+   "short_id": "rqjcm7af",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/shorts/ERUgWMyYpcM",
+     "platform": "youtube_shorts",
+     "external_id": "ERUgWMyYpcM",
+     "title": "곶감 챌린지",
+     "channel_name": "왜요쌤",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "챌린지를 만든 크리에이터 왜요쌤 본인 채널(인증)에 2026년 10월 26일 올라온 곶감 챌린지 쇼츠, 1440x2560"
+    }
+   ]
+  },
+  {
+   "meme_slug": "어쩔까-걍-죽을까-no",
+   "short_id": "e3b2t7rv",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=M9G4guYg-i8",
+     "platform": "youtube",
+     "external_id": "M9G4guYg-i8",
+     "title": "TXT (투모로우바이투게더) 'Angel Bite' Official MV",
+     "channel_name": "HYBE LABELS",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "밈이 된 가사가 담긴 'Angel Bite'의 공식 뮤직비디오, 소속 레이블 HYBE LABELS 채널 2026년 11월 16일 공개, 2160p"
+    }
+   ]
+  },
+  {
+   "meme_slug": "진영과-나",
+   "short_id": "vmyzpbcj",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=9k171iKyTpw",
+     "platform": "youtube",
+     "external_id": "9k171iKyTpw",
+     "title": "[SUB] 개꿈인줄 알았는데 예지몽 | 디바마을 퀸가비👑 | EP46",
+     "channel_name": "가비 걸 GABEE GIRL",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "또또가 박진영 앞에서 '진영과 나'를 처음 부른 디바마을 퀸가비 EP46 원본(2025년 7월 11일), 제작 채널 공식 업로드, 1080p"
+    }
+   ]
+  },
+  {
+   "meme_slug": "하늘-나는-테슬라-패러디",
+   "short_id": "ujgvhuha",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=r5vsHHPVhJg",
+     "platform": "youtube",
+     "external_id": "r5vsHHPVhJg",
+     "title": "The Kickflip | Roadster",
+     "channel_name": "Tesla",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "패러디의 원본인 로드스터 공중 회전 시연(차 5대 위로 솟구쳐 회전 후 착지)을 테슬라 공식 채널(인증)이 2026년 10월 16일 올린 영상, 2160p"
+    }
+   ]
+  },
+  {
+   "meme_slug": "한국인은-언제든-먹잖아요",
+   "short_id": "tj5rze52",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=M093PzApHYA",
+     "platform": "youtube",
+     "external_id": "M093PzApHYA",
+     "title": "[잇슈#태그] “한국인은 언제든 먹잖아요”에 우유 양보…빙그레도 나섰다 / KBS 2026.11.15.",
+     "channel_name": "KBS News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "원 사연이 SNS 댓글이라 영상 원본이 없어, 이 사연과 빙그레 대응을 전한 KBS 공식 뉴스 채널 보도(11월 15일)를 붙임, 1080p"
+    }
+   ]
+  },
+  {
+   "meme_slug": "조모",
+   "short_id": "f92grz6m",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=5suLT2KastQ",
+     "platform": "youtube",
+     "external_id": "5suLT2KastQ",
+     "title": "[와글와글] Z세대 중심으로 '조모' 현상 확산 (2026.10.23/뉴스투데이/MBC)",
+     "channel_name": "MBCNEWS",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "단일 원본 장면이 없는 신조어라 이 유행을 소개한 MBC 뉴스투데이 '와글와글' 공식 보도(10월 23일)를 붙임, 1080p"
+    }
+   ]
+  }
+ ]
+}

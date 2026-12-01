@@ -1,0 +1,91 @@
+{
+ "checked_at": "2026-12-02T00:00:00.000Z",
+ "slice": "recover-b1",
+ "results": [
+  {
+   "meme_slug": "줴줴이야",
+   "short_id": "uvft4u9n",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=1WIjAZbz1TA",
+     "platform": "youtube",
+     "external_id": "1WIjAZbz1TA",
+     "title": "첫 발로란트 대회에서 \"킬 1등\" 아 줴줴~이야!",
+     "channel_name": "저라뎃 JUSTLIKETHAT",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "저라뎃 본인 유튜브 채널의 2025년 4월 대회 영상으로 본인이 '아 줴줴이야'를 외치는 장면이 담김(최초 유래 장면인지는 미확인)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "매끈매끈하다-매끈매끈한",
+   "short_id": "x9z6mkbj",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=qpj2yd1G0uw",
+     "platform": "youtube",
+     "external_id": "qpj2yd1G0uw",
+     "title": "얼마나 중독적이길래, 수능금지곡으로 지정됐을까? 링딩동 버금가는 이 챌린지 / 14F",
+     "channel_name": "14F 일사에프",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "원본 회차를 만든 MBC의 뉴스 채널 14F가 카니의 매끈매끈 장면과 키와의 챌린지를 소개한 HD 보도 영상(원본 회차 영상은 HD 썸네일 없음)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "2026-이즈-더-뉴-2016",
+   "short_id": "sexkn7zy",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=xV6uNlzIgWM",
+     "platform": "youtube",
+     "external_id": "xV6uNlzIgWM",
+     "title": "Viral Social Media Trend Has People Taking Things Back a Decade",
+     "channel_name": "TODAY",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "NBC 'TODAY' 공식 채널이 2016년 회고 게시물 유행을 보도한 1080p 리포트로, 단일 원본이 없는 현상 밈의 공식 보도 영상"
+    }
+   ]
+  },
+  {
+   "meme_slug": "나니가-스키",
+   "short_id": "5m3kfrkx",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=8Yy7Jzle338",
+     "platform": "youtube",
+     "external_id": "8Yy7Jzle338",
+     "title": "#AiScReam 『愛♡スクリ～ム！』Music Video",
+     "channel_name": "(Love Live! series)ラブライブ！シリーズ公式チャンネル",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "'何が好き?' 구간이 담긴 원곡 공식 뮤직비디오로, 러브라이브! 시리즈 공식 채널(권리자)이 올린 1080p 영상"
+    }
+   ]
+  },
+  {
+   "meme_slug": "첫번째-레슨",
+   "short_id": "fgbs726e",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=ylUX9pfdBbs",
+     "platform": "youtube",
+     "external_id": "ylUX9pfdBbs",
+     "title": "U-KNOW 유노윤호 'Thank U' MV",
+     "channel_name": "SMTOWN",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "'이건 첫 번째 레슨' 가사가 나오는 유노윤호 'Thank U' 공식 뮤직비디오(SMTOWN 공식 채널)"
+    }
+   ]
+  }
+ ]
+}

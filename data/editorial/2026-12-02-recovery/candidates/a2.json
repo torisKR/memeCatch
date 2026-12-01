@@ -1,0 +1,594 @@
+{
+ "checked_at": "2026-12-02T00:00:00.000Z",
+ "slice": "recover-a2",
+ "results": [
+  {
+   "meme_slug": "ballerina-cappuccina",
+   "short_id": "djjz3enf",
+   "decision": "none",
+   "note": "AI 생성 캐릭터로 원작자가 확정되지 않아 권리자 채널이 없다. 이 캐릭터를 주제로 다룬 방송사·신문 공식 보도 영상은 찾지 못했고(14F 브레인롯 리포트에는 잠깐만 나옴), 검색 결과는 키즈·재가공 채널뿐이다."
+  },
+  {
+   "meme_slug": "john-politics",
+   "short_id": "p57qky85",
+   "decision": "none",
+   "note": "원본은 GQ 화보 사진(정지 이미지)이라 장면 영상이 없다. GQ 공식 채널에 해당 화보 영상이 없고, 'John Politics' 밈 영상은 해설·재업로드 채널뿐이다."
+  },
+  {
+   "meme_slug": "italian-brainrot",
+   "short_id": "us5jg4gj",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=9h-UNBZPcf8",
+     "platform": "youtube",
+     "external_id": "9h-UNBZPcf8",
+     "title": "“이게 무슨 뜻이야?” 알고리즘을 장악한 ‘이탈리안 브레인롯’의 정체 / 14F",
+     "channel_name": "14F 일사에프",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "이탈리안 브레인롯 캐릭터들과 유행을 소개한 MBC 디지털 뉴스 채널 14F 리포트"
+    }
+   ]
+  },
+  {
+   "meme_slug": "치킨조키-밈",
+   "short_id": "dqdg5gfe",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=EY4h38NaXwU",
+     "platform": "youtube",
+     "external_id": "EY4h38NaXwU",
+     "title": "A Minecraft Movie | Chicken Jockey | Movie Clip | Warner Bros. Entertainment",
+     "channel_name": "Warner Bros. Entertainment",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "영화 '마인크래프트 무비'에서 '치킨 조키!' 대사가 나오는 본편 장면 클립, 배급사 워너브러더스 공식 채널 업로드"
+    }
+   ]
+  },
+  {
+   "meme_slug": "누칼협",
+   "short_id": "qua4sabb",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=yKkeNODXf60",
+     "platform": "youtube",
+     "external_id": "yKkeNODXf60",
+     "title": "'누칼협' 냉소에도 '철밥통' 박살 공무원 얼마 받나 봤더니..  [뉴스.zip/MBC뉴스]",
+     "channel_name": "MBCNEWS",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "'누가 칼 들고 공무원 하라 했나'는 냉소와 청년 공무원 처우 문제를 다룬 MBC 뉴스 묶음, MBC 공식 뉴스 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "tralalero-tralala",
+   "short_id": "py3fd5gq",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=7TkRa4A8Odw",
+     "platform": "youtube",
+     "external_id": "7TkRa4A8Odw",
+     "title": "트랄랄레로 트랄랄라…뇌가 녹아버리는 요즘 밈 | 오지랖",
+     "channel_name": "조선일보",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "세 다리에 운동화를 신은 AI 상어 '트랄랄레로 트랄랄라'와 그 유행을 설명한 조선일보 영상, 신문사 공식 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "배우-도전-1일차",
+   "short_id": "mh5rhpfd",
+   "decision": "none",
+   "note": "최초 게시자가 확인되지 않은 릴스 챌린지다. 원작자 채널도, 현상을 다룬 방송사·신문 공식 보도 영상도 찾지 못했다."
+  },
+  {
+   "meme_slug": "넷플릭스-다큐멘터리-인터뷰",
+   "short_id": "xqabv2j4",
+   "decision": "none",
+   "note": "최초 게시자가 확인되지 않은 상황극 챌린지다. 넷플릭스 공식 채널에도 이 형식의 영상이 없고, 공식 보도 영상도 찾지 못했다."
+  },
+  {
+   "meme_slug": "석가머니",
+   "short_id": "yrxra5fe",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=qN7W_3al94c",
+     "platform": "youtube",
+     "external_id": "qN7W_3al94c",
+     "title": "[BTN뉴스] \"앱 염주로 화 가라앉혔다\"‥디지털로 ‘수행’",
+     "channel_name": "BTN News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "앱 '석가머니'로 염주를 굴리는 유행과 제작자를 소개한 불교TV BTN 뉴스 리포트, BTN 공식 뉴스 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "아무것도-모르는-대상과-모든-걸-찍는-나",
+   "short_id": "94yjvum2",
+   "decision": "none",
+   "note": "최초 게시자가 확인되지 않은 릴스 형식이다. 원작자 채널이나 현상을 다룬 공식 보도 영상을 찾지 못했다."
+  },
+  {
+   "meme_slug": "권모술수-권민우",
+   "short_id": "ae4w3npz",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=QJEEtUe9Jgw",
+     "platform": "youtube",
+     "external_id": "QJEEtUe9Jgw",
+     "title": "⚡일촉즉발⚡ 우당탕탕 우영우 VS 권모술수 권민우 | 이상한 변호사 우영우 I EP05 I ENA 채널 I 매주 수, 목 오후 9시",
+     "channel_name": "ENA 이엔에이",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "ENA '이상한 변호사 우영우' 5회 '우당탕탕 우영우 VS 권모술수 권민우' 장면, 방송사 ENA 공식 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "개노답-삼형제",
+   "short_id": "ayqnkrqa",
+   "decision": "none",
+   "note": "원전은 만화 '맛의 달인'의 한 컷을 쓴 커뮤니티 패러디 이미지라 영상 원본이 없다. 공식 보도 영상도 찾지 못했다."
+  },
+  {
+   "meme_slug": "술은-마셨지만-음주운전은-하지-않았다",
+   "short_id": "yrnftxbf",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=7G2dry5LR9Y",
+     "platform": "youtube",
+     "external_id": "7G2dry5LR9Y",
+     "title": "[긴급 기자회견] 클릭비 김상혁 근황 최초공개",
+     "channel_name": "만리장성규",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "김상혁 본인이 출연해 '술은 마셨지만' 발언을 직접 소환하는 장성규 공식 채널 '만리장성규' 영상(2026년 4월), 2005년 기자회견 원장면은 아님"
+    }
+   ]
+  },
+  {
+   "meme_slug": "그건-니-생각이고",
+   "short_id": "ca47qw8m",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=8PNOI6l4of4",
+     "platform": "youtube",
+     "external_id": "8PNOI6l4of4",
+     "title": "[크큭티비] 봉숭아학당 : 479회 왕비호가 샤이니(SHINee)의 사. 계. 한 (Love Should Go On)으로 삼행시를 해봤다! | KBS 090111 방송",
+     "channel_name": "KBS COMEDY: 크큭티비",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "2009년 1월 11일 KBS2 '개그콘서트' 봉숭아학당 회차로 박영진의 '니 생각이고' 대사 포함, KBS 공식 코미디 채널 크큭티비"
+    }
+   ]
+  },
+  {
+   "meme_slug": "귀여니-신드롬",
+   "short_id": "4yfes3nd",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=edyVQtXNAmo",
+     "platform": "youtube",
+     "external_id": "edyVQtXNAmo",
+     "title": "[문명특급 EP.9] 인터넷 소설계의 조상님 귀여니 근황을 찾아서",
+     "channel_name": "스브스뉴스 SUBUSUNEWS",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "인터넷 소설 붐을 이끈 귀여니의 작품과 근황을 다룬 SBS 스브스뉴스 '문명특급', SBS 공식 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "공기반-소리반",
+   "short_id": "e9zf42th",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=RTh_ss4HkRE",
+     "platform": "youtube",
+     "external_id": "RTh_ss4HkRE",
+     "title": "SBS [K팝스타3] - 척추를 울린 공기반 소리반의 주인공, 남영주",
+     "channel_name": "SBS ",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "SBS 'K팝스타 3'에서 박진영의 '공기반 소리반' 심사평이 다시 나온 무대 클립, SBS 공식 채널(시즌1 원장면은 아님)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "나노바나나-피규어",
+   "short_id": "2tu3nws9",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=w8P3lcRQ41E",
+     "platform": "youtube",
+     "external_id": "w8P3lcRQ41E",
+     "title": "AI가 만든 '피규어'에 로고까지?…반다이 \"저작권 침해\" #소셜픽 / JTBC 아침&",
+     "channel_name": "JTBC News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "AI로 만든 3D 피규어 이미지 유행과 반다이의 저작권 경고를 다룬 JTBC 뉴스 리포트, JTBC 공식 뉴스 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "스쿼트-홀드-챌린지",
+   "short_id": "7pya42zg",
+   "decision": "none",
+   "note": "특정 원작자가 없는 운동 챌린지다. 원작자 채널이나 현상을 다룬 방송사·신문 공식 보도 영상을 찾지 못했다."
+  },
+  {
+   "meme_slug": "회사에-억울하게-갇혀있는-직장인들-퇴근시켜라",
+   "short_id": "x5ktuksv",
+   "decision": "none",
+   "note": "원전인 대선 후보 피켓 장면의 공식 영상을 찾지 못했다. 아이돌 공식 채널이 문구를 제목에 쓴 영상은 있지만 밈 장면 자체가 아니어서 제외했다."
+  },
+  {
+   "meme_slug": "엔믹스하다",
+   "short_id": "32u4kg8y",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=3GWscde8rM8",
+     "platform": "youtube",
+     "external_id": "3GWscde8rM8",
+     "title": "NMIXX \"O.O\" M/V",
+     "channel_name": "JYP Entertainment",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "곡 안에서 장르가 확 바뀌는 엔믹스 '믹스팝'을 보여 주는 데뷔곡 'O.O' 공식 뮤직비디오, JYP 공식 채널(특정 밈 장면은 없음)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "호통-개그",
+   "short_id": "bhpsehh2",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=TrQ94u0PzUE",
+     "platform": "youtube",
+     "external_id": "TrQ94u0PzUE",
+     "title": "[#무한도전] 되로 주고 말로 받는 킹경규&명수의 호통 모음 ★레전드 십분순삭★ | 무한도전⏱오분순삭 MBC060311방송",
+     "channel_name": "오분순삭",
+     "source_role": "official_reupload",
+     "rights_basis": "official_embed",
+     "why": "'무한도전' 속 박명수의 호통 장면을 모은 MBC 공식 클립 채널 오분순삭 영상(2006년 방송분)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "미친-존재감",
+   "short_id": "5wb3hkzd",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=I_XfG2euocY",
+     "platform": "youtube",
+     "external_id": "I_XfG2euocY",
+     "title": "[7月의 무도] 이것이 오리지널의 ★미친 존재감★! 미존개오와 6갈치의 춘천 기차 여행🤫 ＂시크릿 바캉스＂ 1편 infinite challenge",
+     "channel_name": "올끌 (All of MBClassic)",
+     "source_role": "official_reupload",
+     "rights_basis": "official_embed",
+     "why": "2010년 7월 17일 '무한도전'에서 정형돈의 '미친 존재감' 별명 '미존개오'가 탄생한 회차, MBC 공식 클래식 채널 올끌"
+    }
+   ]
+  },
+  {
+   "meme_slug": "제-점수는요",
+   "short_id": "pc3kyccf",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=24bfcXXAR0g",
+     "platform": "youtube",
+     "external_id": "24bfcXXAR0g",
+     "title": "[슈퍼스타 LookBack] 최고의 심사위원 최고의 심사평, 그 순간들",
+     "channel_name": "Mnet K-POP",
+     "source_role": "official_reupload",
+     "rights_basis": "official_embed",
+     "why": "'슈퍼스타K' 심사위원들의 심사평과 '제 점수는요' 멘트를 모은 Mnet 공식 채널 영상"
+    }
+   ]
+  },
+  {
+   "meme_slug": "택진이형",
+   "short_id": "ypg44479",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=MjfPc0cT2kM",
+     "platform": "youtube",
+     "external_id": "MjfPc0cT2kM",
+     "title": "[Lineage M] 리니지M 스페셜무비 IV | 엔씨소프트(NCSOFT)",
+     "channel_name": "NC Official",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "김택진 대표가 직접 출연한 2017년 리니지M 광고(스페셜무비 IV), 엔씨소프트 공식 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "빠져봅시다",
+   "short_id": "ftx8z7bz",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=YKn27_L3LMA",
+     "platform": "youtube",
+     "external_id": "YKn27_L3LMA",
+     "title": "[크큭티비] 깜빡홈쇼핑 : 260회 '전자수첩 편' 마데 인 제팬!",
+     "channel_name": "KBS COMEDY: 크큭티비",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "2004년 10월 24일 KBS2 '개그콘서트' 깜빡홈쇼핑 '전자수첩 편', 안상태가 연기한 안어벙의 '마데 인' 홈쇼핑 장면, KBS 공식 코미디 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "참-쉽죠잉",
+   "short_id": "xuj96bbu",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=ETvUNhfirKI",
+     "platform": "youtube",
+     "external_id": "ETvUNhfirKI",
+     "title": "[크큭티비] 봉숭아학당 : 481회 괜히 편집당하는 게 아니야~~ | KBS 090125 방송",
+     "channel_name": "KBS COMEDY: 크큭티비",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "2009년 1월 25일 KBS2 '개그콘서트' 봉숭아학당 회차로 박지선의 '참 쉽죠' 장면 포함, KBS 공식 코미디 채널 크큭티비"
+    }
+   ]
+  },
+  {
+   "meme_slug": "애니팡-하트",
+   "short_id": "9ryyw3kv",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=v3WO2658Qqo",
+     "platform": "youtube",
+     "external_id": "v3WO2658Qqo",
+     "title": "[애니팡] 1주년 기념 영상",
+     "channel_name": "위메이드플레이",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "애니팡 출시 1주년 영상으로 하트를 주고받는 이용자들과 하트 전송 수를 보여 줌, 개발사 선데이토즈(현 위메이드플레이) 공식 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "단종-오빠",
+   "short_id": "8ccs2jws",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=wg13l4PPBAw",
+     "platform": "youtube",
+     "external_id": "wg13l4PPBAw",
+     "title": "'왕과 사는 남자' 400만 돌파…'단종 오빠' 신드롬까지 / YTN star",
+     "channel_name": "YTN star",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "'왕과 사는 남자' 400만 돌파와 '단종 오빠' 신드롬을 다룬 YTN star 리포트, YTN 공식 연예 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "유리-과일-asmr",
+   "short_id": "gfbpxss3",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=DhBcnAnI_q0",
+     "platform": "youtube",
+     "external_id": "DhBcnAnI_q0",
+     "title": "[잇슈#태그] “이게 진짜가 아니라고?”…음성까지 AI로, 구글 ‘비오 3’ 놀라운 이유 / KBS 2025.06.23.",
+     "channel_name": "KBS News",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "구글 비오 3로 만든 유리 과일 자르기 ASMR 유행을 다룬 KBS 뉴스 '잇슈#태그', KBS 공식 뉴스 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "세상에서-제일-하찮은-프롬프트",
+   "short_id": "ush4aczt",
+   "decision": "none",
+   "note": "원전은 스레드 텍스트 게시물이고, 이 유행을 다룬 방송사·신문 공식 보도 영상을 찾지 못했다."
+  },
+  {
+   "meme_slug": "시공의-폭풍은-정말-최고야",
+   "short_id": "w43bcuqt",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=8GSF9Ui16k8",
+     "platform": "youtube",
+     "external_id": "8GSF9Ui16k8",
+     "title": "한국 플레이어에 드리는 게임 디렉터 앨런 다비리의 감사 인사",
+     "channel_name": "히어로즈 오브 더 스톰",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "게임 디렉터 앨런 다비리가 한국 플레이어에게 인사하며 끝에 '시공조아'를 외치는 히어로즈 오브 더 스톰 공식 채널 영상(2017년 7월)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "아프면-환자지",
+   "short_id": "wg6trgyk",
+   "decision": "none",
+   "note": "2014년 tvN 'SNL 코리아' 원장면은 개인 재업로드(SD)만 남아 있고, tvN·CJ ENM 공식 채널 업로드를 찾지 못했다."
+  },
+  {
+   "meme_slug": "잊어-달라-하였느냐",
+   "short_id": "26d9s8cn",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=N6kFJ7dt1KM",
+     "platform": "youtube",
+     "external_id": "N6kFJ7dt1KM",
+     "title": "[해를 품은 달] 6회 l “잊어달라 하였느냐” 잊어주길 원했던 김유정과 잊지 못하는 여진구의 인연 ＜드라맛집＞",
+     "channel_name": "옛드",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "MBC '해를 품은 달' 6회 '잊어달라 하였느냐' 장면, MBC 공식 클래식 드라마 채널 옛드"
+    }
+   ]
+  },
+  {
+   "meme_slug": "얼마나-성공하고-싶은지-감도-안-온다",
+   "short_id": "3hrcaf37",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=YH6LvBpdZjI",
+     "platform": "youtube",
+     "external_id": "YH6LvBpdZjI",
+     "title": "숏폼 대통령이 된 이준! ＜캐치 캐치＞ 챌린지 반응에 당황한 이유는?! [1박 2일 시즌4/Two Days and One Night 4] | KBS 260510 방송",
+     "channel_name": "KBS Entertain",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "이준이 '캐치 캐치' 챌린지 영상과 예상 밖의 댓글 반응을 이야기하는 KBS '1박 2일' 클립, KBS 공식 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "젠지-스테어",
+   "short_id": "97ndn7nz",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=QC7zLz1AAXs",
+     "platform": "youtube",
+     "external_id": "QC7zLz1AAXs",
+     "title": "\"대답 없이 쳐다만 보더라\"...'젠지 스테어' 현상에 엇갈리는 반응 [지금이뉴스] / YTN",
+     "channel_name": " YTN",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "질문에 대답 없이 빤히 쳐다보는 '젠지 스테어' 현상과 엇갈린 반응을 다룬 YTN 뉴스 리포트, YTN 공식 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "전업자녀",
+   "short_id": "uxr68d8h",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=b2BNAbO459s",
+     "platform": "youtube",
+     "external_id": "b2BNAbO459s",
+     "title": "취직 대신 '집에서 생존'..\"엄마, 시켜만 주세요\" / SBS / 실시간 e뉴스",
+     "channel_name": "SBS 뉴스",
+     "source_role": "usage_example",
+     "rights_basis": "official_embed",
+     "why": "취업 대신 부모 집에서 가사·돌봄을 맡는 '전업자녀' 현상을 다룬 SBS 뉴스 리포트, SBS 공식 뉴스 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "서담시",
+   "short_id": "877s2576",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=t3Lq2i3py6U",
+     "platform": "youtube",
+     "external_id": "t3Lq2i3py6U",
+     "title": "두 아이가 살던 집",
+     "channel_name": "서담시",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "서담시 시리즈 제작 계정이 직접 올린 '두 아이가 살던 집' 편, Trend A Word가 인스타그램 계정과 함께 소개한 서담시 공식 유튜브(@seodamcity)"
+    }
+   ]
+  },
+  {
+   "meme_slug": "옥상으로-따라와",
+   "short_id": "ktaycx57",
+   "decision": "none",
+   "note": "'말죽거리 잔혹사' 예고편은 소속이 불분명한 채널의 SD 업로드뿐이고, 배급·제작사 공식 HD 클립을 찾지 못했다. '스위치'의 셀프 패러디는 영상이 아닌 이미지였다."
+  },
+  {
+   "meme_slug": "sns는-인생의-낭비",
+   "short_id": "jevskmyw",
+   "decision": "none",
+   "note": "퍼거슨 감독 발언의 공식 영상(구단·방송사)을 찾지 못했고, 검색 결과는 해설·개인 채널뿐이다."
+  },
+  {
+   "meme_slug": "왕관을-쓰려는-자-그-무게를-견뎌라",
+   "short_id": "4h5yppbe",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=czBS05rX8t8",
+     "platform": "youtube",
+     "external_id": "czBS05rX8t8",
+     "title": "SBS [상속자들] - Coming soon Teaser 1차",
+     "channel_name": "SBS ",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "부제 '왕관을 쓰려는 자, 그 무게를 견뎌라'가 타이틀과 함께 나오는 SBS '상속자들' 1차 티저, SBS 공식 채널"
+    }
+   ]
+  },
+  {
+   "meme_slug": "느그-서장-남천동-살제",
+   "short_id": "77r6cm4k",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=8ZRhaUlUzjs",
+     "platform": "youtube",
+     "external_id": "8ZRhaUlUzjs",
+     "title": "탈북한 수학 천재인 내가… 전생에는 부산 반달?!💢💥(이상한 나라의 최민식) | 범죄와의 전쟁 | 최민식",
+     "channel_name": "쇼박스 SHOWBOX",
+     "source_role": "official_reupload",
+     "rights_basis": "official_embed",
+     "why": "최익현(최민식)이 경찰서에서 '느그 서장 남천동 살제' 하고 따지는 장면이 포함된 배급사 쇼박스 공식 채널 영상"
+    }
+   ]
+  },
+  {
+   "meme_slug": "즐",
+   "short_id": "cyapy83p",
+   "decision": "none",
+   "note": "2000년대 초 PC통신·게임 채팅에서 생긴 텍스트 은어라 원장면이 없고, 이를 다룬 공식 보도 영상도 찾지 못했다."
+  },
+  {
+   "meme_slug": "분좋카",
+   "short_id": "wezsd8he",
+   "decision": "found",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/watch?v=WdrtUer3xi8",
+     "platform": "youtube",
+     "external_id": "WdrtUer3xi8",
+     "title": "[#전참시] 군대에서 전우애 다진 태양의 군뱅 멤버들 집합📢 신조어의 새로운 길을 뚫어버린 컨디션 좋은 멤버들의 회동🤣😂ㅣ#태양 #대성 #고경표 #주원 MBC230204방송",
+     "channel_name": "엠뚜루마뚜루 : MBC 공식 종합 채널",
+     "source_role": "original",
+     "rights_basis": "official_embed",
+     "why": "2023년 2월 4일 MBC '전지적 참견 시점'에서 대성 등이 '분좋카' 줄임말을 두고 이야기하는 방송분, MBC 공식 클립 채널"
+    }
+   ]
+  }
+ ]
+}

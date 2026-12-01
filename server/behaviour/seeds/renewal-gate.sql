@@ -93,3 +93,26 @@ update public.meme_translations t
                                                     then t.usage_examples else '[]'::jsonb end) e
                     where jsonb_typeof(e->'situation') = 'string' and jsonb_typeof(e->'text') = 'string'
                       and btrim(e->>'situation') <> '' and btrim(e->>'text') <> ''), 0) < 250;
+
+-- Name search has a qualified database match without an image or a curated card.
+insert into public.memes (short_id,slug,title,summary,description,origin,category,moderation_status,trend_score)
+values ('q1seek01','renewal-search-sample','renewalneedle 검색 표본','검색 화면 표본',
+        repeat('체크한 문장을 뜻과 쓰임에 맞게 설명한다. ',16),
+        repeat('원본 기록을 두 곳 대조해서 유래를 설명한다. ',8),
+        'phrase','approved',-10000);
+
+-- Keep just a few feed fixtures eligible on each platform; include one
+-- eligible red card and one without YouTube to exercise both exclusions.
+update public.memes
+   set description = repeat('공개 심사를 마친 밈의 뜻을 설명한다. ',16),
+       origin = repeat('이 표현이 퍼진 맥락을 출처에서 확인했다. ',8)
+ where short_id in ('pggl0001','pggl0002','pggl0042','pggl0053','pggl0054','pggl0055','pggl0060','pggl0061');
+insert into public.meme_sources (meme_id,platform,source_url)
+select id,'web','https://example.org/q1-fixture/' || short_id || '/' || n
+  from public.memes cross join generate_series(1,2) n
+ where short_id in ('q1seek01','pggl0001','pggl0002','pggl0042','pggl0053','pggl0054',
+                    'pggl0055','pggl0060','pggl0061','pgb2tik3','pgb2rel4','pgb2pst5','pgb2ver6','pgb2two7');
+insert into public.meme_contents (meme_id,type,platform,content_id,availability,moderation_status)
+select id,'video','YouTube',left(md5(short_id),11),'unchecked','approved'
+  from public.memes
+ where short_id in ('q1seek01','pggl0053','pggl0054','pggl0060','pggl0061','pgb2tik3','pgb2rel4','pgb2pst5','pgb2ver6','pgb2two7');

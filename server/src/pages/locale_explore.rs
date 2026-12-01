@@ -1,6 +1,6 @@
 //! `GET /{locale}/explore` (`app/[locale]/explore/page.tsx`): the reviewed
 //! translations of an edition, as cards (`getLocalizedExploreMemes`). It is
-//! indexable only when the list has entries and the address has no query.
+//! indexable only when the list meets the sitemap minimum and the address has no query.
 
 use std::collections::HashMap;
 use std::sync::LazyLock;
@@ -20,7 +20,8 @@ use super::meme_card;
 use super::{DYNAMIC_PAGE_CACHE, html_in, path_and_query};
 use crate::AppState;
 use crate::routes::public::labels::meme_path;
-use crate::routes::public::localized::explored;
+use crate::routes::public::localized::{EXPLORE_ITEMS, explore_is_indexable, explored};
+use crate::routes::public::sitemap::explore_languages;
 
 /// `LOCALIZED_EXPLORE_COPY` (`server/i18n/locale-explore.json`).
 #[derive(Deserialize)]
@@ -58,6 +59,15 @@ pub fn paths() -> Vec<String> {
 /// `hasQuery`: any parameter with a value.
 fn has_query(pairs: &[(String, String)]) -> bool {
     pairs.iter().any(|(_, value)| !value.is_empty())
+}
+
+fn page_path(path: &str, recent: bool, page: usize) -> String {
+    match (recent, page) {
+        (false, 1) => path.to_owned(),
+        (true, 1) => format!("{path}?sort=recent"),
+        (false, _) => format!("{path}?page={page}"),
+        (true, _) => format!("{path}?sort=recent&page={page}"),
+    }
 }
 
 /// `ExploreJsonLd`.
@@ -98,14 +108,37 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .iter()
         .find(|(key, _)| key == "sort")
         .is_some_and(|(_, value)| value == "recent");
+    let page = pairs
+        .iter()
+        .find(|(key, _)| key == "page")
+        .and_then(|(_, value)| value.parse::<usize>().ok())
+        .unwrap_or(1)
+        .max(1);
     let target = path_and_query(&request).to_owned();
-    let result = explored(&state.db, code, recent)
+    let result = explored(&state.db, code, recent, page)
         .await
         .inspect_err(|error| tracing::warn!(%error, code, "localized explore not read"));
     let available = result.is_ok();
-    let items = result.unwrap_or_default();
-    let indexable = !items.is_empty() && !has_query(&pairs);
+    let mut items = result.unwrap_or_default();
+    let next = items.len() > EXPLORE_ITEMS;
+    items.truncate(EXPLORE_ITEMS);
+    let mut languages = if explore_is_indexable(items.len()) && !has_query(&pairs) {
+        explore_languages(&state).await
+    } else {
+        Vec::new()
+    };
+    let path = format!("/{code}/explore");
+    let indexable = languages.iter().any(|(_, url)| url == &path);
+    if !indexable {
+        languages.clear();
+    }
     let copy = &COPY[code];
+    let (previous_page, next_page) = match code {
+        "ja" => ("前のページ", "次のページ"),
+        "zh" => ("上一页", "下一页"),
+        "zh-tw" => ("上一頁", "下一頁"),
+        _ => ("Previous page", "Next page"),
+    };
     let site = &state.pages.site;
     let locale = Locale::get(code).expect("an edition is a locale");
     let language = locale.info().lang.as_str();
@@ -117,7 +150,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         } else {
             "noindex, follow"
         }),
-        canonical: Some(format!("/{code}/explore")),
+        canonical: Some(path.clone()),
+        languages,
         image: Some(ShareImage::edition_default(site, code)),
         edition: Some(code),
         ..Head::default()
@@ -160,6 +194,16 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                             li class="min-w-0" {
                                 (meme_card::card_priority(&meme.card, Some(&localized(code, &meme_path(&meme.short_id, &meme.slug))), index < 6, code))
                             }
+                        }
+                    }
+                }
+                @if available && (page > 1 || next) {
+                    div class="mt-6 flex gap-3" {
+                        @if page > 1 {
+                            a rel="prev" class="inline-flex min-h-11 items-center underline" href=(page_path(&path, recent, page - 1)) { (previous_page) }
+                        }
+                        @if next {
+                            a rel="next" class="inline-flex min-h-11 items-center underline" href=(page_path(&path, recent, page.saturating_add(1))) { (next_page) }
                         }
                     }
                 }

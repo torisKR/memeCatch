@@ -235,9 +235,15 @@ fn video_preview(content: &PreviewContent) -> Option<String> {
 /// `meme_detail::embed::is_verified_youtube`): approved, available, a YouTube
 /// video whose id matches its link.
 fn is_verified_youtube(content: &PreviewContent) -> bool {
-    content.moderation_status.as_deref() == Some("approved")
-        && matches!(content.availability.as_deref(), Some("live" | "unchecked"))
-        && youtube_video_preview(content).is_some()
+    crate::pages::content_depth::verified_youtube_id(
+        content.moderation_status.as_deref(),
+        content.availability.as_deref(),
+        content.kind.as_deref(),
+        content.platform.as_deref(),
+        content.content_id.as_deref(),
+        content.url.as_deref(),
+    )
+    .is_some()
 }
 
 /// The still of the scene a public document opens with

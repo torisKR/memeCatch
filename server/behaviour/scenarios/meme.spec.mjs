@@ -1,7 +1,7 @@
 // Batch B3, the Korean meme document: what its sections do below the answer
 // card (the frame and saving are in frame.spec.mjs and account.spec.mjs). On
 // seeds/seed.sql and seeds/b3-seed.sql.
-import { MEME, databaseSql, expect, open, requestsDuring, sqlText, test } from "../lib.mjs";
+import { MEME, databaseSql, expect, expirePageCaches, open, requestsDuring, sqlText, test } from "../lib.mjs";
 
 // components/export-button.tsx. The PNG is answered here: what is compared
 // is the request and the download, not Next's image renderer.
@@ -337,16 +337,25 @@ test.describe("the media", () => {
   });
 
   test("a social post's player the link names stays when the post cannot be checked", async ({ page }) => {
-    const checked = [];
-    await stubPlayers(page, { status: 502, contentType: "application/json", body: JSON.stringify({ error: "게시물을 확인하지 못했어요." }) });
-    page.on("request", (request) => {
-      if (request.url().includes("/api/oembed?")) checked.push(new URL(request.url()).searchParams.get("url"));
-    });
-    await open(page, "/memes/pgb2rel4-b2-pgb2rel4");
-    const slot = page.getByRole("region", { name: "대표 콘텐츠" });
-    await expect.poll(() => checked).toEqual(["https://www.instagram.com/reel/B2reelCode1/"]);
-    await expect(slot.locator("iframe")).toHaveAttribute("src", "https://www.instagram.com/reel/B2reelCode1/embed/captioned/");
-    await expect(slot.getByRole("alert")).toHaveCount(0);
-    await expect(slot.getByRole("link", { name: "게시물 열기" })).toHaveAttribute("href", "https://www.instagram.com/reel/B2reelCode1/");
+    const youtube = "where content_id = left(md5('pgb2rel4'),11) and platform='YouTube'";
+    databaseSql(`update public.meme_contents set availability='dead' ${youtube}`);
+    try {
+      await expirePageCaches();
+      const checked = [];
+      await stubPlayers(page, { status: 502, contentType: "application/json", body: JSON.stringify({ error: "게시물을 확인하지 못했어요." }) });
+      page.on("request", (request) => {
+        if (request.url().includes("/api/oembed?")) checked.push(new URL(request.url()).searchParams.get("url"));
+      });
+      await open(page, "/memes/pgb2rel4-b2-pgb2rel4");
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+      const slot = page.getByRole("region", { name: "대표 콘텐츠" });
+      await expect.poll(() => checked).toEqual(["https://www.instagram.com/reel/B2reelCode1/"]);
+      await expect(slot.locator("iframe")).toHaveAttribute("src", "https://www.instagram.com/reel/B2reelCode1/embed/captioned/");
+      await expect(slot.getByRole("alert")).toHaveCount(0);
+      await expect(slot.getByRole("link", { name: "게시물 열기" })).toHaveAttribute("href", "https://www.instagram.com/reel/B2reelCode1/");
+    } finally {
+      databaseSql(`update public.meme_contents set availability='unchecked' ${youtube}`);
+      await expirePageCaches();
+    }
   });
 });

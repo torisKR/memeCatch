@@ -2145,7 +2145,7 @@ const { mpeComponents } = lib.adminMpe;
                     form.remove();
                 const submit = form.querySelector("button[type=submit]");
                 submit.disabled = busy();
-                submit.textContent = pending ? (name === "approve" ? "생성 중…" : "처리 중…") : name === "approve" ? "밈 생성 및 게시" : "반려하기";
+                submit.textContent = pending ? (name === "approve" ? "생성 중…" : "처리 중…") : name === "approve" ? "밈 생성 및 검수" : "반려하기";
             }
             for (const label of forms.reject.querySelectorAll("[data-admin-choice]")) {
                 const on = label.querySelector("input").checked;
@@ -2244,7 +2244,7 @@ const { mpeComponents } = lib.adminMpe;
                 say("error", result.error);
                 return;
             }
-            saved = { id: result.data.memeId, published: true };
+            saved = { id: result.data.memeId, published: result.data.published };
             if (result.data.warning) {
                 say("warning", result.data.warning);
                 return;

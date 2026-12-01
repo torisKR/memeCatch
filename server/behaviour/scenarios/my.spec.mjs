@@ -159,7 +159,12 @@ test("the daily quiz: today's question, an answer counted for the account, and t
   }));
   const completions = () => databaseSql(`select count(*) || '|' || coalesce(bool_and(correct)::text, '') from public.daily_meme_quiz_completions where user_id = ${sqlText(session.userId)}`);
   expect(completions()).toBe("0|");
-  await open(page, "/my");
+  const [status] = await Promise.all([
+    page.waitForResponse((response) => new URL(response.url()).pathname === "/api/db/query"
+      && response.request().postDataJSON()?.plan?.fn === "get_daily_meme_quiz_status"),
+    open(page, "/my"),
+  ]);
+  expect(status.ok()).toBe(true);
   const quiz = page.locator('section[data-home-section="daily-quiz"]');
   await expect(quiz.getByText(date.slice(5).replace("-", "."))).toBeVisible();
   const options = quiz.getByRole("listitem").getByRole("button");

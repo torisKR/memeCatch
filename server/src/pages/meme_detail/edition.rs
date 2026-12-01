@@ -108,6 +108,9 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
 /// `None` when the winner is not public or a read fails.
 async fn merged_target(state: &AppState, code: &str, winner: &str) -> Option<String> {
     let winner = load(&state.db, winner.to_owned()).await.ok()??;
+    if !winner.publishable() {
+        return None;
+    }
     let rows = translations::reviewed(&state.db, &winner.id).await.ok()?;
     let original = Original {
         id: &winner.id,
@@ -142,10 +145,11 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
     let missing = || not_found::response(&state.pages.site, &target);
 
     let requested_short_id = short_id_from_param(key);
-    if let Some(winner) = merges.winner(&requested_short_id)
-        && let Some(path) = merged_target(&state, code, winner).await
-    {
-        return moved_permanently_in(&path, query.as_deref(), language);
+    if let Some(winner) = merges.winner(&requested_short_id) {
+        return match merged_target(&state, code, winner).await {
+            Some(path) => moved_permanently_in(&path, query.as_deref(), language),
+            None => missing(),
+        };
     }
     let target_short_id = CANONICAL_ALIASES
         .iter()
@@ -270,10 +274,6 @@ async fn render(
             site_name: &seo.site_name,
             glossary_name: &seo.glossary_name,
             home_name: &copy.home,
-            category_name: seo
-                .categories
-                .get(&meme.category)
-                .map_or("", String::as_str),
         }),
     };
     let json_ld = html! {
@@ -281,9 +281,7 @@ async fn render(
             (json_ld::meme_web_page(site, &term, OffsetDateTime::now_utc()))
             (json_ld::meme_defined_term(site, &term))
         }
-        @if let Some(breadcrumb) = json_ld::meme_breadcrumb(site, &term) {
-            (breadcrumb)
-        }
+        (json_ld::meme_breadcrumb(site, &term))
     };
     let head = head(
         state,
@@ -344,7 +342,7 @@ async fn render(
             site,
             &head,
             target,
-            edition_view::article(&document),
+            maud::html! { main { (edition_view::article(&document)) } },
             locale,
         ),
     )

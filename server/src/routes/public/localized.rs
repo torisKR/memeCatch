@@ -28,6 +28,11 @@ use crate::pages::content_depth::{self, ContentRow, DepthInput, LocalizedText, S
 use crate::pages::labels::SafetyLevel;
 use crate::pages::meme_card::CardMeme;
 
+pub(crate) const EXPLORE_ITEMS: usize = 24;
+pub(crate) fn explore_is_indexable(eligible: usize) -> bool {
+    eligible >= EXPLORE_ITEMS
+}
+
 const DISCOVERY_PAGE: i32 = 1_000;
 const DISCOVERY_MAX_ROWS: i32 = 50_000;
 /// `MEME_COUNTRIES` in lib/meme-country.ts.
@@ -82,15 +87,15 @@ impl Translation {
         })
     }
 
-    /// `isIndexableLocalizedMeme` for a meme already in the discovery index:
-    /// reviewed, of the meme's current revision, with all four texts.
+    /// `isIndexableLocalizedMeme` for a meme already in the discovery index.
     pub(crate) fn is_indexable(&self, meme_updated_ms: i64) -> bool {
-        self.status == "reviewed"
-            && js_date::parse_ms(&self.source_updated_at) == Some(meme_updated_ms)
-            && [&self.title, &self.summary, &self.description, &self.origin]
-                .iter()
-                .all(|text| !js::trim(text).is_empty())
-            && self.prose_chars() >= content_depth::MIN_PROSE_CHARS_INDEX
+        translation_is_indexable(
+            &self.status,
+            &self.source_updated_at,
+            Some(meme_updated_ms),
+            &[&self.title, &self.summary, &self.description, &self.origin],
+            self.prose_chars(),
+        )
     }
 }
 
@@ -200,10 +205,17 @@ pub struct LocalizedMeme {
     pub card: CardMeme,
 }
 
-/// `isSameStoredRevision`: the same instant at JavaScript's millisecond
-/// precision.
-fn is_same_revision(left: &str, right: &str) -> bool {
-    js_date::parse_ms(left).is_some_and(|ms| js_date::parse_ms(right) == Some(ms))
+fn translation_is_indexable(
+    status: &str,
+    source_revision: &str,
+    current_revision: Option<i64>,
+    required: &[&String],
+    prose_chars: usize,
+) -> bool {
+    status == "reviewed"
+        && current_revision.is_some_and(|ms| js_date::parse_ms(source_revision) == Some(ms))
+        && required.iter().all(|text| !js::trim(text).is_empty())
+        && prose_chars >= content_depth::MIN_PROSE_CHARS_INDEX
 }
 
 impl TranslationRow {
@@ -232,17 +244,19 @@ impl TranslationRow {
         } else {
             &[&self.title, &self.summary, &self.description, &self.origin]
         };
-        let indexable = self.status == "reviewed"
-            && is_same_revision(&self.source_updated_at, &meme.updated_at)
-            && required.iter().all(|text| !js::trim(text).is_empty())
-            && content_depth::localized_prose_chars(&LocalizedText {
+        let indexable = translation_is_indexable(
+            &self.status,
+            &self.source_updated_at,
+            js_date::parse_ms(&meme.updated_at),
+            required,
+            content_depth::localized_prose_chars(&LocalizedText {
                 description: &self.description,
                 origin: &self.origin,
                 usage_note: self.usage_note.as_deref(),
                 caution: self.caution.as_deref(),
                 usage_examples: self.usage_examples.as_ref().unwrap_or(&Value::Null),
-            }) >= content_depth::MIN_PROSE_CHARS_INDEX
-            && !content_depth::is_listing_alias(&meme.short_id)
+            }),
+        ) && !content_depth::is_listing_alias(&meme.short_id)
             && content_depth::is_publishable(&meme.depth());
         if !(overlays && indexable) {
             return None;
@@ -389,53 +403,65 @@ pub(crate) async fn load_discovery_ids(db: &Db) -> Result<HashSet<String>, sqlx:
 /// `getLocalizedExploreMemes(locale, sort)`: the explore list's candidates
 /// in the order the planner compiles (the trend order lands on the embedded
 /// row, so the rows come by `meme_id`, or by `updated_at` first for
-/// `?sort=recent`), of which the first 24 that pass. `Err` is the
+/// `?sort=recent`), returning one page of eligible entries plus a lookahead. `Err` is the
 /// "unavailable" status.
 pub(crate) async fn explored(
     db: &Db,
     locale: &'static str,
     recent: bool,
+    page: usize,
 ) -> Result<Vec<LocalizedMeme>, sqlx::Error> {
-    const CANDIDATES: i32 = 1_200;
-    const RESULTS: usize = 24;
+    const CANDIDATES: i32 = 400;
     let order = if recent {
         r#"ORDER BY r1."updated_at" DESC NULLS LAST, r1."meme_id" DESC "#
     } else {
         r#"ORDER BY r1."meme_id" DESC "#
     };
-    let sql = FEATURED_SQL.replacen("LIMIT $5::int)", &format!("{order}LIMIT $5::int)"), 1);
-    let rows: Vec<String> = db
-        .with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
-            Box::pin(async move {
-                let statuses = PUBLIC_STATUSES.map(str::to_owned).to_vec();
-                sqlx::query_scalar(sqlx::AssertSqlSafe(sql))
+    let sql = FEATURED_SQL.replacen(
+        "LIMIT $5::int)",
+        &format!("{order}LIMIT $5::int OFFSET $6::int)"),
+        1,
+    );
+    db.with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
+        Box::pin(async move {
+            let statuses = PUBLIC_STATUSES.map(str::to_owned).to_vec();
+            let mut listed = Vec::new();
+            let mut offset = 0;
+            let mut skip = page.saturating_sub(1).saturating_mul(EXPLORE_ITEMS);
+            loop {
+                let rows: Vec<String> = sqlx::query_scalar(sqlx::AssertSqlSafe(sql.as_str()))
                     .persistent(false)
-                    .bind(statuses.clone())
+                    .bind(&statuses)
                     .bind(locale)
                     .bind("reviewed")
-                    .bind(statuses)
+                    .bind(&statuses)
                     .bind(CANDIDATES)
-                    .fetch_all(tx)
-                    .await
-            })
+                    .bind(offset)
+                    .fetch_all(&mut *tx)
+                    .await?;
+                for row in &rows {
+                    let parsed: TranslationRow = serde_json::from_str(row)
+                        .map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
+                    if let Some(mut meme) = parsed.into_overlaid(locale) {
+                        if skip > 0 {
+                            skip -= 1;
+                            continue;
+                        }
+                        with_card_contents(&mut meme, row);
+                        listed.push(meme);
+                        if listed.len() > EXPLORE_ITEMS {
+                            return Ok(listed);
+                        }
+                    }
+                }
+                if rows.len() < CANDIDATES as usize {
+                    return Ok(listed);
+                }
+                offset += CANDIDATES;
+            }
         })
-        .await?;
-    let mut listed: Vec<LocalizedMeme> = Vec::new();
-    for row in rows {
-        let parsed: TranslationRow =
-            serde_json::from_str(&row).map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
-        let Some(mut meme) = parsed.into_overlaid(locale) else {
-            continue;
-        };
-        with_card_contents(&mut meme, &row);
-        if !listed.iter().any(|seen| seen.card.id == meme.card.id) {
-            listed.push(meme);
-        }
-        if listed.len() == RESULTS {
-            break;
-        }
-    }
-    Ok(listed)
+    })
+    .await
 }
 
 /// The card reads `meme_contents` whole, the depth test only a part.
@@ -450,6 +476,7 @@ pub(crate) async fn featured(
     db: &Db,
     locale: &'static str,
     limit: usize,
+    recommendations: bool,
 ) -> Result<Vec<LocalizedMeme>, sqlx::Error> {
     // `Math.min(Math.max(safeLimit * 8, 96), 1_200)`.
     let candidate_limit = (limit * 8).clamp(96, 1_200);
@@ -465,7 +492,9 @@ pub(crate) async fn featured(
     for row in rows {
         let parsed: TranslationRow =
             serde_json::from_str(&row).map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
-        if !discovery.contains(&parsed.memes.id) {
+        if !discovery.contains(&parsed.memes.id)
+            || (recommendations && parsed.memes.safety_level.as_deref() == Some("red"))
+        {
             continue;
         }
         if let Some(mut meme) = parsed.into_listed(locale) {
@@ -551,10 +580,12 @@ pub(crate) async fn search(
 /// limit of at most 400. A failed read is an empty list, as in the
 /// TypeScript.
 pub async fn featured_memes(db: &Db, locale: &'static str, limit: usize) -> Vec<LocalizedMeme> {
-    featured(db, locale, limit).await.unwrap_or_else(|error| {
-        tracing::warn!(%error, locale, "localized featured memes not read");
-        Vec::new()
-    })
+    featured(db, locale, limit, false)
+        .await
+        .unwrap_or_else(|error| {
+            tracing::warn!(%error, locale, "localized featured memes not read");
+            Vec::new()
+        })
 }
 
 #[cfg(test)]
@@ -579,7 +610,7 @@ mod tests {
                     {"source_url": "https://example.com/b"},
                 ],
                 "meme_contents": [
-                    {"platform": "YouTube", "type": "video", "availability": "live", "moderation_status": "approved"},
+                    {"platform": "YouTube", "type": "video", "availability": "live", "moderation_status": "approved", "content_id": "abcdefghijk"},
                 ],
                 "meme_tags_map": [],
                 "meme_market_profiles": [

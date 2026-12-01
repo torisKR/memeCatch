@@ -73,7 +73,7 @@ fn lucide(name: &str, class: &str, stroke_width: &str, children: &'static str) -
 pub(crate) fn brand_tile(size: &str) -> Markup {
     html! {
         span aria-hidden="true" class=(format!("inline-grid shrink-0 place-items-center rounded-[30%] bg-accent {size}")) {
-            svg viewBox="0 0 64 64" class="h-[74%] w-[74%]" fill="none" {
+            svg viewBox="0 0 64 64" class="h-[74%] w-[74%]" fill="none" aria-hidden="true" {
                 path d="M 37.4 11.7 A 21 21 0 1 0 52.9 33.8" stroke="#FFF9F5" stroke-width="10" stroke-linecap="round" {}
                 circle cx="49.2" cy="20" r="6" fill="#FFF9F5" {}
                 path fill="#FFF9F5" d="M14.5 44.5 10.5 58.5 25.5 53.5Z" {}

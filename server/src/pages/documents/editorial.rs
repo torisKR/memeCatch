@@ -114,11 +114,11 @@ fn main() -> Markup {
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "영상 기준" }
-                        p { "제작사·방송사·창작자의 공식 또는 원본 채널에서 장면과 HD 화질(720p 이상)을 확인합니다. 다시 올린 사본이나 TikTok·Instagram 영상 하나만으로는 공개 기준을 충족할 수 없습니다. 매일 링크를 확인하며, 장면이 삭제되면 확인한 날 문서를 비공개로 전환합니다." }
+                        p { "제작사·방송사·창작자의 공식 또는 원본 채널에서 장면과 HD 화질(720p 이상)을 확인합니다. 공식 채널의 HD 영상은 오래된 장면에도 같은 기준을 적용합니다. 매일 영상 링크를 확인하고, 재생 가능한 공식 장면이 남아 있는지 점검합니다." }
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "출처 기준" }
-                        p { "서로 독립된 출처를 두 곳 이상 대조합니다. 그중 한 곳 이상은 원 게시물이나 원 보도처럼 위키 밖에서 확인할 수 있는 자료를 씁니다. 출처가 뒷받침하는 문장 끝에 번호를 붙여 원문을 열어 볼 수 있게 합니다." }
+                        p { "서로 독립된 출처를 두 곳 이상 대조합니다. 그중 한 곳 이상은 원 게시물이나 원 보도처럼 위키 밖에서 확인할 수 있는 자료를 씁니다. 인용한 자료는 문서 끝의 번호가 붙은 출처 목록에서 원문을 열어 볼 수 있습니다." }
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "사용 안전 신호" }
@@ -131,16 +131,12 @@ fn main() -> Markup {
                         }
                     }
                     section class=(SECTION) {
-                        h2 class=(HEADING) { "유행 단계" }
-                        p { "편집자가 최근에 확인한 용례와 다시 쓰이는 맥락을 보고 급상승, 유행 중, 식는 중, 추억으로 구분합니다." }
-                    }
-                    section class=(SECTION) {
                         h2 class=(HEADING) { "날짜" }
-                        p { "‘처음 공개’는 밈캐치에 문서를 처음 공개한 날입니다. ‘내용 검토’는 편집자가 본문과 출처를 대조한 기록이 있는 날에 표시합니다. 조회 수와 자동 상태 갱신은 내용 검토일에 반영하지 않습니다." }
+                        p { "‘처음 공개’는 밈캐치에 문서를 처음 공개한 날입니다. 검토일이 있는 문서는 ‘내용 검토’에 그 날짜를 표시합니다. 조회 수와 자동 상태 갱신은 내용 검토일에 반영하지 않습니다." }
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "AI 사용" }
-                        p { "자료 검색과 글·번역의 초안에 AI를 활용합니다. 공개 문장은 편집자가 출처와 대조해 고칩니다. 편집자 검수를 거쳐 공개합니다." }
+                        p { "자료 검색과 글·번역 초안에 AI를 활용합니다. 뜻과 유래에 충분한 설명이 있고, 독립된 출처 두 곳과 공식 HD 영상을 확인한 밈을 공개합니다." }
                     }
                     section id="external-materials" class="scroll-mt-24 space-y-3" {
                         h2 class=(HEADING) { "외부 자료와 라이선스" }
@@ -206,5 +202,15 @@ fn main() -> Markup {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn repository_corrections_parse_as_typed_editorial_entries() {
+    for correction in CORRECTIONS.iter() {
+        assert!(!correction.date.trim().is_empty());
+        assert!(!correction.what.trim().is_empty());
+        assert!(!correction.why.trim().is_empty());
     }
 }

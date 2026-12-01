@@ -26,6 +26,7 @@ pub mod openrouter;
 pub mod ops;
 pub mod origin;
 pub mod public;
+mod publication_guard;
 pub mod request;
 pub mod search;
 pub mod sources;

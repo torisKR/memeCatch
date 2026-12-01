@@ -17,7 +17,7 @@ use serde::Deserialize;
 use super::document::{self, Head, ShareImage};
 use super::i18n::Locale;
 use super::kit::{self, Icon};
-use super::labels::{Lifecycle, SafetyLevel};
+use super::labels::SafetyLevel;
 use super::{DYNAMIC_PAGE_CACHE, html_in, json_ld, path_and_query};
 use crate::AppState;
 use crate::routes::public::csp_report::now_ms;
@@ -338,16 +338,6 @@ fn safety_icon(level: SafetyLevel) -> &'static str {
     }
 }
 
-/// `LIFECYCLE_STATUS[status].token`.
-fn lifecycle_token(status: &str) -> &'static str {
-    match status {
-        "rising" => "life-rising",
-        "cooling" => "life-cooling",
-        "archived" => "life-archived",
-        _ => "life-active",
-    }
-}
-
 /// `RankItem`.
 fn rank_item(meme: &RankedMeme, rank: usize) -> Markup {
     let safety = SafetyLevel::parse(&meme.safety_level);
@@ -366,12 +356,6 @@ fn rank_item(meme: &RankedMeme, rank: usize) -> Markup {
                         span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-sm font-medium" style=(format!("color:var(--safety-{0});background-color:var(--safety-{0}-bg)", safety.token())) {
                             span aria-hidden="true" { (safety_icon(safety)) }
                             (safety.label())
-                        }
-                        span class="inline-flex items-center gap-1 text-sm font-medium" style=(format!("color:var(--{})", lifecycle_token(&meme.lifecycle_status))) {
-                            svg class={"h-3.5 w-3.5 " @if meme.lifecycle_status == "rising" { "flame-rising" }} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {
-                                path d="M12 2c.6 3-0.6 4.7-2 6.3C8.5 10 7 11.7 7 14.5A5.3 5.3 0 0 0 12.3 20 5.7 5.7 0 0 0 18 14.2c0-2.6-1.3-4.4-2.6-5.9-.4 1-.9 1.7-1.8 2.2.2-3.2-.4-6.3-1.6-8.5Z" {}
-                            }
-                            (Lifecycle::parse(&meme.lifecycle_status).label())
                         }
                     }
                 }

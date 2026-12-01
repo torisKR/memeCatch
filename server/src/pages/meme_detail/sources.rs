@@ -43,11 +43,11 @@ pub fn source_links(
         .filter(is_public_display_source)
         .filter_map(|source| {
             let url = public_source_url(source.source_url.as_deref())?;
-            seen.insert(source_document_key(&url).to_owned())
-                .then_some(SourceRow {
-                    source_url: Some(url),
-                    ..source
-                })
+            let key = source_document_key(&url).into_owned();
+            seen.insert(key).then_some(SourceRow {
+                source_url: Some(url),
+                ..source
+            })
         })
         .filter(|source| {
             url_key(source.source_url.as_deref()).is_none_or(|key| !unavailable.contains(&key))
@@ -79,6 +79,13 @@ fn clean(value: &Option<String>) -> Option<&str> {
         .filter(|text| !text.is_empty())
 }
 
+pub(super) fn bare_youtube_title(title: &str, domain: &str) -> bool {
+    title.eq_ignore_ascii_case(domain)
+        || ["youtube.com", "www.youtube.com", "youtu.be"]
+            .iter()
+            .any(|host| title.eq_ignore_ascii_case(host))
+}
+
 /// One entry of the list: link, title, publisher, when it was collected.
 pub struct Cited<'a> {
     pub url: &'a str,
@@ -91,15 +98,37 @@ pub struct Cited<'a> {
 /// (public, valid, once per document). The title falls back to the domain,
 /// the publisher is the stored creator, else the domain.
 pub fn cited(sources: &[SourceRow], now: OffsetDateTime) -> Vec<Cited<'_>> {
+    cited_with(sources, now, &crate::pages::video_audit::AUDIT)
+}
+
+fn cited_with<'a>(
+    sources: &'a [SourceRow],
+    now: OffsetDateTime,
+    audit: &crate::pages::video_audit::Audit,
+) -> Vec<Cited<'a>> {
     sources
         .iter()
         .filter_map(|source| {
             let url = source.source_url.as_deref()?;
             let domain = domain(url)?;
+            let stored_title = clean(&source.title);
+            let video = crate::pages::video_audit::url_id(url);
+            let metadata = video.as_deref().and_then(|id| audit.details(id));
+            let bare = |title: &str| bare_youtube_title(title, &domain);
+            let title = stored_title
+                .filter(|title| metadata.is_none() || !bare(title))
+                .or_else(|| metadata.map(|details| details.title.as_str()))
+                .unwrap_or(&domain)
+                .to_owned();
+            let publisher = clean(&source.creator_name)
+                .filter(|name| metadata.is_none() || !bare(name))
+                .or_else(|| metadata.map(|details| details.channel.as_str()))
+                .unwrap_or(&domain)
+                .to_owned();
             Some(Cited {
                 url,
-                title: clean(&source.title).map_or_else(|| domain.clone(), str::to_owned),
-                publisher: clean(&source.creator_name).map_or(domain, str::to_owned),
+                title,
+                publisher,
                 captured: dates::evidence_timestamp(source.captured_at.as_deref(), now),
             })
         })
@@ -313,6 +342,30 @@ fn contribute(meme: &MemeDocument, enabled: bool) -> Markup {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn youtube_source_aliases_are_one_citation_with_the_audited_title_and_channel() {
+        let rows = source_links(
+            [
+                source(
+                    "https://www.youtube.com/watch?v=q2valid0001",
+                    Some("youtube.com"),
+                ),
+                source("https://youtu.be/q2valid0001?t=2", None),
+                source("https://www.youtube.com/shorts/q2valid0001", None),
+            ],
+            &Default::default(),
+        );
+        let audit = crate::pages::video_audit::fixture();
+        let citations = cited_with(&rows, OffsetDateTime::now_utc(), &audit);
+        assert_eq!(citations.len(), 1);
+        assert_eq!(citations[0].title, "공식 제목");
+        assert_eq!(citations[0].publisher, "방송사");
+        assert!(!crate::pages::content_depth::has_two_sources(&[
+            source("https://www.youtube.com/watch?v=q2valid0001", None),
+            source("https://youtu.be/q2valid0001", None),
+        ]));
+    }
 
     fn source(url: &str, title: Option<&str>) -> SourceRow {
         SourceRow {

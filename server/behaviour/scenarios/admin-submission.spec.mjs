@@ -52,18 +52,18 @@ test.describe("admin submission review", () => {
     expect(databaseSql(`select reject_reason from meme_submissions where id = '${PENDING}'`)).toBe("[출처 부족] 출처가 없어요");
   });
 
-  test("a year outside the range is refused, then the approval publishes", async ({ page, signIn }) => {
+  test("a year outside the range is refused, then the approval queues fact checking", async ({ page, signIn }) => {
     await signIn("operator");
     await open(page, `/admin/submissions/${PENDING}`);
     await page.getByRole("button", { name: "승인 → 밈 생성" }).click();
     await page.getByLabel("제목").fill("B7 화면 승인");
     await page.getByLabel("한 줄 요약").fill("화면에서 승인한 밈");
     await page.getByLabel("유행 시작 연도").fill("1979");
-    await page.getByRole("button", { name: "밈 생성 및 게시" }).click();
+    await page.getByRole("button", { name: "밈 생성 및 검수" }).click();
     await expect(page.getByRole("status")).toHaveText("연도는 1980~2100 사이 숫자로 입력해 주세요.");
     await page.getByLabel("유행 시작 연도").fill("2024");
-    await page.getByRole("button", { name: "밈 생성 및 게시" }).click();
+    await page.getByRole("button", { name: "밈 생성 및 검수" }).click();
     await page.waitForURL((url) => url.pathname === "/admin/submissions");
-    expect(databaseSql("select moderation_status || '|' || origin_year from memes where title = 'B7 화면 승인'")).toBe("approved|2024");
+    expect(databaseSql("select moderation_status || '|' || origin_year from memes where title = 'B7 화면 승인'")).toBe("fact_checking|2024");
   });
 });

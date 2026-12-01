@@ -94,39 +94,7 @@ pub(crate) async fn discovery(state: &AppState) -> Option<Arc<Vec<String>>> {
         .ok()
 }
 
-fn curated_items(filters: &Filters) -> Vec<Item> {
-    filters.q.as_deref().map(curated).unwrap_or_default()
-}
-
-/// `curatedSearchCards(q)` as grid items (also /search's).
-pub(crate) fn curated(q: &str) -> Vec<Item> {
-    search::curated_search_cards(q)
-        .into_iter()
-        .map(|card| Item {
-            meme: CardMeme {
-                id: card.id,
-                category: card.category,
-                short_id: card.short_id,
-                slug: card.slug,
-                title: card.title,
-                summary: card.summary,
-                safety_level: card
-                    .safety_level
-                    .as_deref()
-                    .and_then(super::labels::SafetyLevel::parse_known),
-                origin_year: card.origin_year,
-                trend_score: Some(100.0),
-                // Its one content is a data: URL card, which is not owned art.
-                contents: Vec::new(),
-            },
-            curated: true,
-            contents: Vec::new(),
-        })
-        .collect()
-}
-
-/// The page's `initialLoad`: the curated cards of a search, then the
-/// window, one card per presentation key.
+/// The first window deduplicates eligible cards by presentation key.
 async fn first_window(state: &AppState, filters: &Filters) -> Load {
     let Some(ids) = discovery(state).await else {
         return Load::failed();
@@ -138,10 +106,7 @@ async fn first_window(state: &AppState, filters: &Filters) -> Load {
             return Load::failed();
         }
     };
-    let pool: Vec<Item> = curated_items(filters)
-        .into_iter()
-        .chain(window.items)
-        .collect();
+    let pool = window.items;
     let idents: Vec<(usize, String, String)> = pool
         .iter()
         .enumerate()
@@ -311,8 +276,15 @@ async fn body(state: &AppState, params: &Params) -> Markup {
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let params = Params::parse(request.uri().query());
     let site = &state.pages.site;
+    let canonical = request.uri().query().is_none_or(str::is_empty);
+    let languages = if canonical {
+        crate::routes::public::sitemap::explore_languages(&state).await
+    } else {
+        Vec::new()
+    };
     let head = Head {
         title: TITLE.to_owned(),
+        languages,
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/explore".to_owned()),
         // A filtered address is a view of `/explore`, not a page of its own.

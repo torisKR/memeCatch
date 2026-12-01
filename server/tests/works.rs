@@ -105,6 +105,12 @@ async fn a_work_hub_lists_three_memes_that_pass_the_publication_gate() {
 
     // The list of hubs, which the frame links once a hub is public.
     assert_eq!(index.status, StatusCode::OK);
+    assert!(
+        index
+            .body
+            .contains("어느 작품에서 나왔는지 찾을 수 있는 목록")
+    );
+    assert!(!index.body.contains("noindex, follow"));
     assert!(index.body.contains(r#"href="/works/friend-2001""#));
     assert!(!index.body.contains(r#"href="/works/tazza-2006""#));
     assert!(index.body.contains(r#"href="/works""#));

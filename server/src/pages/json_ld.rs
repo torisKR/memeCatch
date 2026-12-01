@@ -257,7 +257,7 @@ pub fn citations(sources: &[SourceRow]) -> Vec<String> {
         let Some(url) = public_source_url(source.source_url.as_deref()) else {
             continue;
         };
-        let key = source_document_key(&url).to_owned();
+        let key = source_document_key(&url).into_owned();
         if seen.contains(&key) {
             continue;
         }
@@ -299,8 +299,6 @@ pub struct TermEdition<'a> {
     pub glossary_name: &'a str,
     /// The breadcrumb's first entry (the page's `DETAIL_COPY.home`).
     pub home_name: &'a str,
-    /// `getSeoCopy(locale).categories[category]`.
-    pub category_name: &'a str,
 }
 
 impl MemeTerm<'_> {
@@ -415,22 +413,12 @@ pub fn meme_defined_term(site: &Site, meme: &MemeTerm<'_>) -> Markup {
     ]))
 }
 
-/// `MemeBreadcrumbJsonLd`: home, the category's explore list, the document.
-/// `None` for a category outside the enum.
-pub fn meme_breadcrumb(site: &Site, meme: &MemeTerm<'_>) -> Option<Markup> {
-    let display = labels::display_category(meme.category)?;
-    let (home_name, category_name, explore) = match &meme.edition {
-        None => (
-            SITE_NAME,
-            labels::category_label(meme.category)?,
-            format!("/explore?category={display}"),
-        ),
-        Some(edition) => (
-            edition.home_name,
-            edition.category_name,
-            format!("/{}/explore?category={display}", edition.code),
-        ),
-    };
+/// The same trail as the visible breadcrumb: home, any Korean category hub, and the meme.
+pub fn meme_breadcrumb(site: &Site, meme: &MemeTerm<'_>) -> Markup {
+    let home_name = meme
+        .edition
+        .as_ref()
+        .map_or(SITE_NAME, |edition| edition.home_name);
     let item = |position: u32, name: &str, url: String| {
         Json::Object(vec![
             ("@type", text("ListItem")),
@@ -439,18 +427,22 @@ pub fn meme_breadcrumb(site: &Site, meme: &MemeTerm<'_>) -> Option<Markup> {
             ("item", text(url)),
         ])
     };
-    Some(script(&Json::Object(vec![
+    let mut entries = vec![item(1, home_name, meme.home(site))];
+    if meme.edition.is_none()
+        && let Some((name, path)) = labels::category_hub(meme.category)
+    {
+        entries.push(item(2, name, site.absolute(path)));
+    }
+    entries.push(item(
+        entries.len() as u32 + 1,
+        meme.name,
+        site.absolute(meme.path),
+    ));
+    script(&Json::Object(vec![
         ("@context", text("https://schema.org")),
         ("@type", text("BreadcrumbList")),
-        (
-            "itemListElement",
-            Json::List(vec![
-                item(1, home_name, meme.home(site)),
-                item(2, category_name, site.absolute(&explore)),
-                item(3, meme.name, site.absolute(meme.path)),
-            ]),
-        ),
-    ])))
+        ("itemListElement", Json::List(entries)),
+    ]))
 }
 
 /// The `CollectionPage` of a list page: the page, and the first of its
@@ -780,10 +772,10 @@ mod tests {
     }
 
     #[test]
-    fn breadcrumb_is_byte_for_byte_what_next_writes() {
+    fn breadcrumb_names_the_indexable_category_hub() {
         // The structured data of the seeded meme pgrich01 with
         // NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3001.
-        const NEXT: &str = r#"<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"밈캐치","item":"http://127.0.0.1:3001"},{"@type":"ListItem","position":2,"name":"밈 용어(유행어)","item":"http://127.0.0.1:3001/explore?category=meme_term"},{"@type":"ListItem","position":3,"name":"패리티 리치","item":"http://127.0.0.1:3001/memes/pgrich01-parity-rich"}]}</script>"#;
+        const EXPECTED: &str = r#"<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"밈캐치","item":"http://127.0.0.1:3001"},{"@type":"ListItem","position":2,"name":"유행어·줄임말","item":"http://127.0.0.1:3001/slang"},{"@type":"ListItem","position":3,"name":"패리티 리치","item":"http://127.0.0.1:3001/memes/pgrich01-parity-rich"}]}</script>"#;
         let meme = MemeTerm {
             name: "패리티 리치",
             summary: "",
@@ -795,12 +787,7 @@ mod tests {
             sources: &[],
             edition: None,
         };
-        assert_eq!(
-            meme_breadcrumb(&site(), &meme)
-                .expect("a known category")
-                .into_string(),
-            NEXT
-        );
+        assert_eq!(meme_breadcrumb(&site(), &meme).into_string(), EXPECTED);
     }
 
     #[test]

@@ -26,7 +26,8 @@ const SHOWN: usize = 6;
 const MIN_SHOWN: usize = 2;
 /// Tags another meme must share with this one to be related by tags.
 const MIN_SHARED_TAGS: i64 = 2;
-const PUBLIC: &str = "m.moderation_status in ('approved', 'limited')";
+const PUBLIC: &str =
+    "m.moderation_status in ('approved', 'limited') and m.safety_level is distinct from 'red'";
 const TAGGED_IDS: usize = 30;
 /// `getSemanticRelatedMemeIds` asks for at most this many.
 const SEMANTIC_MAX: usize = 40;
@@ -56,7 +57,8 @@ async fn tagged_ids(db: &Db, current: &Current<'_>) -> Result<Vec<String>, sqlx:
     let id = current.id.to_owned();
     let sql = format!(
         "select t.meme_id::text as meme_id from public.meme_tags_map t \
-          where t.tag_id = any(string_to_array($1, ',')::uuid[]) and t.meme_id <> $2::uuid \
+           join public.memes m on m.id = t.meme_id \
+          where {PUBLIC} and t.tag_id = any(string_to_array($1, ',')::uuid[]) and t.meme_id <> $2::uuid \
           group by t.meme_id having count(distinct t.tag_id) >= {MIN_SHARED_TAGS} \
           order by count(distinct t.tag_id) desc, t.meme_id \
           limit {TAGGED_IDS}"

@@ -50,6 +50,7 @@ static SENSITIVE: LazyLock<HashSet<String>> = LazyLock::new(|| {
 #[derive(Serialize)]
 struct Audit<'a> {
     generated_at: String,
+    video_audit_sha256: String,
     public_total: usize,
     memes: Vec<Meme>,
     duplicate_candidates: Vec<Duplicate<'a>>,
@@ -399,6 +400,10 @@ fn report(rows: &[PgRow]) -> sqlx::Result<serde_json::Value> {
         generated_at: OffsetDateTime::now_utc()
             .format(&Rfc3339)
             .expect("current UTC timestamp"),
+        video_audit_sha256: {
+            use sha2::{Digest, Sha256};
+            hex::encode(Sha256::digest(crate::pages::video_audit::JSON))
+        },
         public_total: memes.len(),
         memes,
         duplicate_candidates: duplicates(&candidates),
@@ -428,6 +433,46 @@ pub(super) async fn run(_: CronAuthorized, State(state): State<AppState>) -> Res
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_lone_excluded_video_is_a_b1_candidate() {
+        use crate::pages::content_depth::{ContentRow, has_verified_video_with};
+        let audit = crate::pages::video_audit::fixture();
+        let videos = [ContentRow {
+            kind: Some("embed".into()),
+            platform: Some("YouTube Shorts".into()),
+            url: Some("https://www.youtube.com/shorts/abcdefghijk".into()),
+            availability: Some("live".into()),
+            moderation_status: Some("approved".into()),
+            ..ContentRow::default()
+        }];
+        let mut meme = Meme {
+            id: String::new(),
+            short_id: "q2audit1".into(),
+            title: String::new(),
+            status: "approved".into(),
+            origin_kind: None,
+            doc_class: "meme".into(),
+            safety_level: "green".into(),
+            depth_passes: true,
+            has_video: has_verified_video_with(&videos, &audit),
+            has_sources: true,
+            prose_chars: 300,
+            score: 5,
+            source_count: 2,
+            published_at: None,
+            content_reviewed_at: None,
+            action: "",
+        };
+        assert!(!meme.has_video);
+        assert_eq!(meme.action(), "B1");
+        let alternate = ContentRow {
+            url: Some("https://youtu.be/q2valid0001".into()),
+            ..videos[0].clone()
+        };
+        meme.has_video = has_verified_video_with(&[videos[0].clone(), alternate], &audit);
+        assert_eq!(meme.action(), "keep");
+    }
 
     #[test]
     fn duplicate_rules_normalize_titles_and_find_all_jaccard_pairs() {
@@ -470,4 +515,16 @@ mod tests {
             }
         }
     }
+}
+
+#[cfg(test)]
+#[test]
+fn repository_sensitive_decisions_parse_and_name_valid_short_ids() {
+    assert!(!SENSITIVE.is_empty());
+    assert!(SENSITIVE.iter().all(|id| {
+        id.len() == 8
+            && id
+                .bytes()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
+    }));
 }

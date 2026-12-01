@@ -63,7 +63,11 @@ const WINDOW_MS: i64 = 60_000;
 const VIDEO_VERIFICATION: &str = "record_instagram_post_video_verification";
 const SERIALIZATION_FAILURE: &str = "40001";
 const VIDEO_ATTEMPTS: usize = 3;
-const SAFE_MESSAGES: [&str; 2] = ["login_required", "premium_save_limit"];
+const SAFE_MESSAGES: [&str; 3] = [
+    "login_required",
+    "premium_save_limit",
+    "publication_gate_failed",
+];
 
 /// The route's process state: what the TypeScript keeps in module scope.
 pub struct DbQuery {

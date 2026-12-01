@@ -40,6 +40,7 @@ pub mod search;
 pub mod slang;
 pub mod studio;
 pub mod timeline;
+pub(crate) mod video_audit;
 pub mod weekly;
 pub mod works;
 
@@ -145,6 +146,7 @@ pub struct Shared {
     home: Timed<home::Data>,
     /// The reviewed translations of each edition's home (`home/edition.rs`).
     home_editions: Keyed<&'static str, home::edition::Featured>,
+    pub(crate) sitemap: crate::routes::public::sitemap::SitemapCache,
     /// The ids of the discovery index (`explore.rs`).
     discovery: Timed<Arc<Vec<String>>>,
     /// The rate limits and read slots of `/api/explore/previews`, which the
@@ -217,6 +219,7 @@ impl Pages {
             collections: collections::lists(&freshness),
             timeline: Timed::new(timeline::TIMELINE_TTL, &freshness),
             retired_cards: Timed::new(retired::RETIRED_CARDS_TTL, &freshness),
+            sitemap: crate::routes::public::sitemap::SitemapCache::new(&freshness),
             discovery: Timed::new(explore::DISCOVERY_TTL, &freshness),
             home: home::cache(&freshness),
             home_editions: home::edition::cache(&freshness),
@@ -392,6 +395,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
             "page-search",
             "/_axum/search/body",
             get(search::body_fragment),
+        )
+        .add(
+            "page-search",
+            "/_axum/search/suggestions",
+            get(search::suggestions),
         )
         .add_all(
             "page-locale-search",

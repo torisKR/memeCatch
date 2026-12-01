@@ -12,7 +12,7 @@ use sqlx::{AssertSqlSafe, Row};
 use super::csp_report::now_ms;
 use super::js_date;
 use super::labels::meme_path;
-use super::localized::{TRANSLATION_COLUMNS, Translation};
+use super::localized::{TRANSLATION_COLUMNS, Translation, explore_is_indexable};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::next_rules;
@@ -24,7 +24,6 @@ use crate::routes::ops::radar_text::iso_string;
 
 const CACHE_TTL: Duration = Duration::from_secs(60 * 60);
 const MAX_SITEMAP_URLS: usize = 50_000;
-const MIN_LOCALIZED_EXPLORE_ITEMS: usize = 24;
 const PAGE: i64 = 1_000;
 const PAGE_LIMIT: i64 = 49_000;
 const SEO_CONTENT_LOCALES: [&str; 4] = ["en", "ja", "zh", "zh-tw"];
@@ -42,34 +41,59 @@ const STATIC_PAGES: [&str; 10] = [
 ];
 
 pub struct SitemapCache {
-    body: Timed<Arc<str>>,
+    snapshot: Timed<Arc<Snapshot>>,
 }
 
 impl SitemapCache {
     pub fn new(freshness: &Freshness) -> Self {
         Self {
-            body: Timed::new(CACHE_TTL, freshness),
+            snapshot: Timed::new(CACHE_TTL, freshness),
         }
     }
 }
 
-pub async fn sitemap(state: AppState, cache: Arc<SitemapCache>) -> Response {
-    let body = cache
-        .body
+struct Snapshot {
+    body: String,
+    explore_languages: Vec<(String, String)>,
+}
+
+async fn snapshot(state: &AppState) -> Arc<Snapshot> {
+    state
+        .pages
+        .sitemap
+        .snapshot
         .get_or_load(|| async {
-            let (body, available) = build(&state).await;
+            let (snapshot, available) = build(state).await;
             // An outage is not kept: the next request reads again.
-            if available { Ok(body) } else { Err(body) }
+            if available {
+                Ok(snapshot)
+            } else {
+                Err(snapshot)
+            }
         })
         .await
-        .unwrap_or_else(|unavailable| unavailable);
+        .unwrap_or_else(|unavailable| unavailable)
+}
+
+pub(crate) async fn explore_languages(state: &AppState) -> Vec<(String, String)> {
+    let site = super::labels::site_url(&state.config.site_url);
+    snapshot(state)
+        .await
+        .explore_languages
+        .iter()
+        .filter_map(|(lang, url)| Some((lang.clone(), url.strip_prefix(site)?.to_owned())))
+        .collect()
+}
+
+pub async fn sitemap(axum::extract::State(state): axum::extract::State<AppState>) -> Response {
+    let snapshot = snapshot(&state).await;
     let cache_control = next_rules::config_cache_control("/sitemap.xml").unwrap_or_default();
     (
         [
             (CONTENT_TYPE, "application/xml"),
             (CACHE_CONTROL, cache_control),
         ],
-        body.to_string(),
+        snapshot.body.clone(),
     )
         .into_response()
 }
@@ -217,7 +241,7 @@ struct Localized {
     work_memes: HashSet<String>,
 }
 
-async fn build(state: &AppState) -> (Arc<str>, bool) {
+async fn build(state: &AppState) -> (Arc<Snapshot>, bool) {
     let site = Site(super::labels::site_url(&state.config.site_url));
     let now = now_ms();
     let (mut entries, explore_index) = static_entries(&site, now);
@@ -237,7 +261,13 @@ async fn build(state: &AppState) -> (Arc<str>, bool) {
         entries.truncate(static_count);
     }
     entries.truncate(MAX_SITEMAP_URLS);
-    (Arc::from(serialize(&entries)), available)
+    (
+        Arc::new(Snapshot {
+            body: serialize(&entries),
+            explore_languages: entries[explore_index].languages.clone(),
+        }),
+        available,
+    )
 }
 
 /// The work hubs the route serves: `works::is_public_hub` over the memes this
@@ -274,8 +304,7 @@ fn add_localized_explore(
         .iter()
         .copied()
         .filter(|locale| {
-            localized.explore_counts.get(locale).copied().unwrap_or(0)
-                >= MIN_LOCALIZED_EXPLORE_ITEMS
+            explore_is_indexable(localized.explore_counts.get(locale).copied().unwrap_or(0))
         })
         .collect();
     if active.is_empty() {

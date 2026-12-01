@@ -94,6 +94,8 @@ struct Counts {
     circuit_breaker: bool,
     #[serde(skip)]
     pending: Vec<Link>,
+    #[serde(skip)]
+    newly_blocked: Vec<String>,
 }
 
 impl Counts {
@@ -260,11 +262,12 @@ async fn scan(
                 })
                 .await
                 .map_err(|error: sqlx::Error| error.to_string())?;
-            for (platform, _) in updated {
-                platforms
+            for (platform, meme_id) in updated {
+                let counts = platforms
                     .get_mut(platform.as_str())
-                    .expect("a checked platform")
-                    .region_blocked += 1;
+                    .expect("a checked platform");
+                counts.region_blocked += 1;
+                counts.newly_blocked.push(meme_id);
             }
             crate::pages::expire_catalog(state);
         }
@@ -508,41 +511,61 @@ async fn update_community(
     Ok(updated.len())
 }
 
-// Lock the affected catalog rows in a deterministic order. The cap is on
-// distinct memes that lost their last qualifying video, across all platforms.
+// Unavailable videos remain the durable backlog. New losses still trip the
+// fuse as a group; a healthy later run drains older work within the same cap.
 const DEMOTE: &str = "
     with candidates as materialized (
-        select m.id from public.memes m
-         where m.id = any($1::uuid[])
-           and m.moderation_status in ('approved', 'limited')
+        select m.id, m.id = any($1::uuid[]) as fresh from public.memes m
+         where m.moderation_status in ('approved', 'limited')
            and m.origin_kind is distinct from 'house_original'
+           and (m.id = any($1::uuid[]) or $3)
+           and exists (
+               select 1 from public.meme_contents c
+                cross join lateral (/*VIDEO_ID*/) locator(id)
+                where c.meme_id = m.id and c.moderation_status = 'approved'
+                  and c.availability in ('dead', 'region_blocked')
+                  and lower(c.platform) in ('youtube', 'youtube_shorts', 'youtube shorts')
+                  and c.type in ('video', 'embed')
+                  and locator.id is not null and locator.id <> all($4::text[])
+           )
            and not exists (
                select 1 from public.meme_contents c
+                cross join lateral (/*VIDEO_ID*/) locator(id)
                 where c.meme_id = m.id and c.moderation_status = 'approved'
                   and c.availability in ('live', 'unchecked')
                   and lower(c.platform) in ('youtube', 'youtube_shorts', 'youtube shorts')
                   and c.type in ('video', 'embed')
+                  and locator.id is not null and locator.id <> all($4::text[])
            )
          order by m.id for update
+    ), next as (
+        select id from candidates order by fresh desc, id limit $2
     ), demoted as (
         update public.memes m set moderation_status = 'fact_checking'
-          from candidates
-         where candidates.id = m.id and (select count(*) from candidates) <= $2
+          from next
+         where next.id = m.id and (select count(*) from candidates where fresh) <= $2
            and m.moderation_status in ('approved', 'limited')
            and m.origin_kind is distinct from 'house_original'
         returning m.short_id
     )
-    select (select count(*) from candidates),
+    select (select count(*) from candidates where fresh),
            coalesce(array_agg(short_id order by short_id), '{}'::text[])
       from demoted";
 
-async fn demote(tx: &mut PgConnection, meme_ids: Vec<String>) -> sqlx::Result<Vec<String>> {
-    if meme_ids.is_empty() {
-        return Ok(Vec::new());
-    }
-    let (count, demoted): (i64, Vec<String>) = sqlx::query_as(DEMOTE)
+async fn demote(
+    tx: &mut PgConnection,
+    meme_ids: Vec<String>,
+    recover: bool,
+) -> sqlx::Result<Vec<String>> {
+    let sql = DEMOTE.replace(
+        "/*VIDEO_ID*/",
+        include_str!("../../pages/youtube_video_id.sql"),
+    );
+    let (count, demoted): (i64, Vec<String>) = sqlx::query_as(sqlx::AssertSqlSafe(sql))
         .bind(meme_ids)
         .bind(DEMOTION_LIMIT)
+        .bind(recover)
+        .bind(crate::pages::video_audit::AUDIT.excluded_ids())
         .fetch_one(tx)
         .await?;
     if count > DEMOTION_LIMIT {
@@ -571,7 +594,9 @@ async fn finish(
                 platforms.get_mut(platform.as_str()).expect("a checked platform").dead += 1;
                 meme_ids.push(meme_id);
             }
-            let demoted = demote(tx, meme_ids).await?;
+            let recover = scan == Ok(true) && platforms.values().all(|c| c.errors == 0 && !c.circuit_breaker);
+            meme_ids.extend(platforms.values_mut().flat_map(|c| std::mem::take(&mut c.newly_blocked)));
+            let demoted = demote(tx, meme_ids, recover).await?;
             community.live = update_community(tx, &community.pending_live, "live").await?;
             community.region_blocked =
                 update_community(tx, &community.pending_blocked, "region_blocked").await?;

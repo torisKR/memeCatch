@@ -140,14 +140,22 @@ pub async fn review(State(state): State<AppState>, request: Request) -> Response
     }
     // `reason || undefined`: a blank reason is not passed, so the default applies.
     let reason = reason.filter(|reason| !reason.is_empty());
-    let result = match &reason {
-        Some(_) => rpc(&state, &actor, "select 1 from public.review_mpe_candidate(p_candidate_id => $1::uuid, p_stage => $2, p_decision => $3, p_reason => $4)",
-            vec![Some(candidate.clone()), Some(stage.clone()), Some(decision.clone()), reason.clone()]).await,
-        None => rpc(&state, &actor, "select 1 from public.review_mpe_candidate(p_candidate_id => $1::uuid, p_stage => $2, p_decision => $3)",
-            vec![Some(candidate.clone()), Some(stage.clone()), Some(decision.clone())]).await,
-    };
+    let (id, review_stage, review_decision) = (candidate.clone(), stage.clone(), decision.clone());
+    let guard = publishing && state.config.publish_guard;
+    let result = as_operator(&state, &actor, Box::new(move |tx| {
+        Box::pin(async move {
+            let target: Option<String> = sqlx::query_scalar(
+                "select target_meme_id::text from public.review_mpe_candidate(                   p_candidate_id => $1::uuid, p_stage => $2, p_decision => $3, p_reason => $4)"
+            ).bind(id).bind(review_stage).bind(review_decision).bind(reason)
+             .fetch_one(&mut *tx).await?;
+            if guard && let Some(target) = target {
+                crate::routes::publication_guard::check_public_catalog(tx, &target).await?;
+            }
+            Ok(())
+        })
+    })).await;
     if let Err(error) = result {
-        return fail(&message(&error));
+        return fail(crate::routes::publication_guard::message(&error).unwrap_or(&message(&error)));
     }
     audit(
         &state,

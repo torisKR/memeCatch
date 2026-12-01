@@ -34,8 +34,8 @@ use crate::routes::public::js;
 
 const SEO_LOCALES: [&str; 4] = ["en", "ja", "zh", "zh-tw"];
 
-/// The meme as the route reads it: id, title, summary, safety, lifecycle.
-const MEME_SQL: &str = "select id::text, title, summary, safety_level::text, lifecycle_status::text \
+/// The meme as the route reads it: id, title, summary and safety.
+const MEME_SQL: &str = "select id::text, title, summary, safety_level::text \
                           from public.memes where short_id = $1 \
                            and moderation_status::text = any(array['approved', 'limited']) limit 2";
 
@@ -78,7 +78,7 @@ fn requested_locale(query: Option<&str>) -> Option<String> {
     param(query, "locale")
 }
 
-type MemeRow = (String, String, String, Option<String>, Option<String>);
+type MemeRow = (String, String, String, Option<String>);
 type TranslationRow = (String, String, String, String, Option<bool>);
 
 pub async fn export(state: State<AppState>, renderer: Renderer, request: Request) -> Response {
@@ -153,7 +153,7 @@ pub async fn export(state: State<AppState>, renderer: Renderer, request: Request
             );
         }
     };
-    let (id, mut title, mut summary, safety, lifecycle) = meme;
+    let (id, mut title, mut summary, safety) = meme;
     if let Some(locale) = &locale {
         let (id, locale) = (id.clone(), locale.clone());
         let found: Result<Vec<TranslationRow>, sqlx::Error> = state
@@ -195,7 +195,6 @@ pub async fn export(state: State<AppState>, renderer: Renderer, request: Request
         title,
         summary,
         safety: safety.unwrap_or_default(),
-        lifecycle: lifecycle.unwrap_or_default(),
         locale: locale.clone().unwrap_or_else(|| "ko".to_owned()),
         template,
         format,

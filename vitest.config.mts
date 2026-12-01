@@ -9,7 +9,7 @@ const disableNativeWebStorageFlag = [
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["**/*.test.ts"],
+    include: ["**/*.test.ts", "scripts/renewal/*.test.mjs"],
     exclude: [
       ...configDefaults.exclude,
       ".local/**",

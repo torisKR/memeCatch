@@ -33,7 +33,6 @@ mod passport;
 mod related;
 mod sections;
 mod seo;
-pub mod signal_trace;
 mod sources;
 mod translations;
 mod view;
@@ -51,7 +50,6 @@ use serde::Deserialize;
 use serde_json::Value;
 use sqlx::Row;
 use time::OffsetDateTime;
-use unicode_normalization::UnicodeNormalization;
 
 use super::ads::{self, Placement};
 use super::content_depth::{
@@ -89,7 +87,7 @@ const MEME_BY_SHORT_ID: &str = "\
 select m.id::text as id, m.short_id, m.slug, m.title, m.summary, m.description, m.origin, \
        m.usage_note, m.caution, m.usage_examples::text as usage_examples, \
        m.category::text as category, m.origin_year, m.year_precision, \
-       m.safety_level::text as safety_level, m.lifecycle_status::text as lifecycle_status, \
+       m.safety_level::text as safety_level, \
        m.moderation_status::text as moderation_status, m.doc_class, m.origin_kind, \
        to_json(m.published_at) #>> '{}' as published_at, \
        to_json(m.updated_at) #>> '{}' as updated_at, \
@@ -128,7 +126,6 @@ pub struct MemeDocument {
     pub origin_year: Option<i32>,
     pub year_precision: String,
     pub safety_level: String,
-    pub lifecycle_status: String,
     pub moderation_status: String,
     pub doc_class: String,
     pub origin_kind: String,
@@ -273,10 +270,10 @@ fn short_id_from_param(key: &str) -> String {
 /// canonical path, unless `key` already is its last segment, encoded or
 /// decoded. The stored slug is normalized (NFC) before it is encoded.
 fn canonical_redirect_path(key: &str, short_id: &str, slug: &str) -> Option<String> {
-    let slug: String = slug.nfc().collect();
-    let encoded_key = format!("{short_id}-{}", js::encode_uri_component(&slug));
-    let decoded_key = format!("{short_id}-{slug}");
-    (key != encoded_key && key != decoded_key).then(|| format!("/memes/{encoded_key}"))
+    let path = meme_path(short_id, slug);
+    let encoded_key = path.trim_start_matches("/memes/");
+    (key != encoded_key && decode_uri_component(encoded_key).as_deref() != Some(key))
+        .then_some(path)
 }
 
 /// `parseUsageExamples` in lib/usage-examples.ts.
@@ -354,6 +351,24 @@ fn json_rows<T: for<'de> Deserialize<'de>>(text: &str) -> Result<Vec<T>, sqlx::E
     serde_json::from_str(text).map_err(|error| sqlx::Error::Decode(Box::new(error)))
 }
 
+// Public RLS hides a demoted row. Only check existence under service role;
+// the details of a private row must never enter the response.
+async fn catalog_contains(db: &Db, short_id: String) -> sqlx::Result<bool> {
+    db.with_identity(
+        &DbIdentity::service_role(),
+        IdentityOptions::default(),
+        |tx| {
+            Box::pin(async move {
+                sqlx::query_scalar("select exists (select 1 from public.memes where short_id = $1)")
+                    .bind(short_id)
+                    .fetch_one(tx)
+                    .await
+            })
+        },
+    )
+    .await
+}
+
 async fn load(db: &Db, short_id: String) -> Result<Option<MemeDocument>, sqlx::Error> {
     // As the anonymous visitor (`createStaticClient`): row-level security
     // decides which sources and contents a reader may see.
@@ -389,7 +404,6 @@ async fn load(db: &Db, short_id: String) -> Result<Option<MemeDocument>, sqlx::E
         origin_year: row.try_get("origin_year")?,
         year_precision: row.try_get("year_precision")?,
         safety_level: row.try_get("safety_level")?,
-        lifecycle_status: row.try_get("lifecycle_status")?,
         moderation_status: row.try_get("moderation_status")?,
         doc_class: row.try_get("doc_class")?,
         origin_kind: row.try_get("origin_kind")?,
@@ -476,12 +490,13 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
     // winner that is not public leaves the request to the steps below.
     if let Some(winner) = merges.winner(&requested_short_id) {
         match load(&state.db, winner.to_owned()).await {
-            Ok(Some(winner)) => {
+            Ok(Some(winner)) if winner.publishable() => {
                 return moved_permanently_in(&winner.path(), query.as_deref(), "ko");
             }
-            Ok(None) => {}
+            Ok(_) => {}
             Err(error) => tracing::warn!(%error, "merge winner read failed"),
         }
+        return not_found::response(&state.pages.site, &target);
     }
     let target_short_id = CANONICAL_ALIASES
         .iter()
@@ -493,7 +508,20 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         // editorial memes itself (an alias of one is not), which has its
         // own article at any key.
         Ok(None) => {
-            return match curated::find(&requested_short_id) {
+            let curated = match curated::find(&requested_short_id) {
+                Some(candidate) => {
+                    match catalog_contains(&state.db, target_short_id.to_owned()).await {
+                        Ok(false) => Some(candidate),
+                        Ok(true) => None,
+                        Err(error) => {
+                            tracing::warn!(%error, "curated fallback existence check failed");
+                            return crate::pages::error::response(&state.pages.site, &target);
+                        }
+                    }
+                }
+                None => None,
+            };
+            return match curated {
                 Some(curated) => {
                     let site = &state.pages.site;
                     html_response(
@@ -626,8 +654,10 @@ fn delivery_links(
                 ..SourceRow::default()
             });
         sources::source_links(
-            contents
-                .chain(meme.sources.iter().cloned())
+            meme.sources
+                .iter()
+                .cloned()
+                .chain(contents)
                 .chain(link_only),
             &delivery.unavailable,
         )
@@ -841,9 +871,7 @@ fn render(
             (json_ld::meme_web_page(site, &term, OffsetDateTime::now_utc()))
             (json_ld::meme_defined_term(site, &term))
         }
-        @if let Some(breadcrumb) = json_ld::meme_breadcrumb(site, &term) {
-            (breadcrumb)
-        }
+        (json_ld::meme_breadcrumb(site, &term))
     };
     let usage_examples = parse_usage_examples(&meme.usage_examples);
     let main = view::main(&view::DetailView {
@@ -867,6 +895,7 @@ fn render(
 mod tests {
     use super::*;
     use serde_json::json;
+    use unicode_normalization::UnicodeNormalization;
 
     #[test]
     fn short_id_is_what_precedes_the_first_dash_of_the_decoded_key() {
@@ -989,7 +1018,6 @@ mod tests {
             origin_year: None,
             year_precision: "year".to_owned(),
             safety_level: "green".to_owned(),
-            lifecycle_status: "active".to_owned(),
             moderation_status: "approved".to_owned(),
             doc_class: "meme".to_owned(),
             origin_kind: "catalog".to_owned(),

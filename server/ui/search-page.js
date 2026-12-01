@@ -8,7 +8,7 @@
 // (scripts/build-ui.mjs, PAGE_FILES). /{locale}/search uses it too, with its
 // copy and body route in the page's data; a suggestion still opens the
 // Korean meme page, as search-input.tsx does.
-import { createSearchSuggestionCache, SEARCH_SUGGESTION_COLUMNS } from "@/server/ui/lib/search-suggestions";
+import { createSearchSuggestionCache } from "@/server/ui/lib/search-suggestions";
 import { track } from "@/server/ui/lib/analytics";
 import { referenceSearch } from "@/server/ui/reference-search";
 
@@ -46,7 +46,6 @@ import { referenceSearch } from "@/server/ui/reference-search";
     const form = box.querySelector("form");
     const tags = box.querySelector("template[data-search-tags]").content;
     const cache = createSearchSuggestionCache();
-    const memePath = (item) => `/memes/${item.short_id}-${encodeURIComponent(item.slug)}`;
 
     const el = (tag, className, text) => {
       const node = document.createElement(tag);
@@ -216,21 +215,12 @@ import { referenceSearch } from "@/server/ui/reference-search";
       }, DEBOUNCE_MS);
     }
 
-    // `db.rpc("search_memes", { p_query, p_limit: 6 }).select(SEARCH_SUGGESTION_COLUMNS)`.
     async function fetchSuggestions(query, signal) {
-      const fields = SEARCH_SUGGESTION_COLUMNS.split(", ").map((name) => ({ kind: "column", name }));
-      const plan = {
-        op: "rpc", fn: "search_memes", fields, filters: [], orGroups: [], orders: [], limit: null, offset: null,
-        single: false, maybeSingle: false, count: null, head: false, onConflict: null, ignoreDuplicates: false,
-        returning: true, args: { p_query: query, p_limit: 6 },
-      };
-      const response = await fetch("/api/db/query", {
-        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plan }), signal,
-      });
+      const response = await fetch(`/_axum/search/suggestions?q=${encodeURIComponent(query)}`, { signal });
       if (!response.ok) throw new Error(String(response.status));
-      const body = await response.json();
-      if (body?.error || !Array.isArray(body?.data)) throw new Error("search_memes");
-      return body.data;
+      const items = await response.json();
+      if (!Array.isArray(items)) throw new Error("search suggestions");
+      return items;
     }
 
     // `router.replace(?q=)`: the address, then the body Next would render.
@@ -277,7 +267,7 @@ import { referenceSearch } from "@/server/ui/reference-search";
       recordRecent(trimmed());
       open = false;
       render();
-      location.assign(memePath(item));
+      location.assign(item.href);
     }
 
     function selectTerm(term) {

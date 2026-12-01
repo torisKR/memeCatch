@@ -84,7 +84,7 @@ fn main() -> Markup {
                 section {
                     h2 class="text-xl font-bold" { "4. 처리 위탁·외부 서비스 및 국외 이전" }
                     p class="mt-3" { "서비스 운영을 위해 아래 업체에 개인정보 처리를 위탁하거나 외부 서비스를 이용합니다. 국외 업체로의 이전은 서비스 이용 시점에 암호화된 네트워크(HTTPS)로 이루어지며, 보유 기간은 회원 탈퇴 또는 위탁 계약 종료 시까지(각 업체의 법정 보관 기간 제외)입니다." }
-                    div class="mt-3 overflow-x-auto" {
+                    div class="mt-3 overflow-x-auto focus-visible:outline-2 focus-visible:outline-accent" tabindex="0" role="region" aria-label="개인정보 보관 기간 표" {
                         table class="w-full min-w-[40rem] border-collapse text-sm" {
                             thead {
                                 tr class="border-b border-border text-left" {

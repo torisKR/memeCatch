@@ -7,7 +7,7 @@ use serde_json::json;
 
 use super::Load;
 use super::query::{
-    DIFFICULTIES, DISPLAY_CATEGORIES, Filters, LIFECYCLES, MEDIA, PLATFORMS, Params, SORTS, YEARS,
+    DIFFICULTIES, DISPLAY_CATEGORIES, Filters, MEDIA, PLATFORMS, Params, SORTS, YEARS,
     display_tokens,
 };
 use crate::pages::document::Site;
@@ -96,7 +96,6 @@ struct Raw<'a> {
     sort: &'a str,
     platform: &'a str,
     difficulty: &'a str,
-    lifecycle: &'a str,
     year: &'a str,
     media: &'a str,
     query: &'a str,
@@ -116,18 +115,11 @@ fn toolbar(params: &Params) -> Markup {
         sort: params.first("sort").unwrap_or("trending"),
         platform: params.first("platform").unwrap_or_default(),
         difficulty: params.first("difficulty").unwrap_or_default(),
-        lifecycle: params.first("lifecycle").unwrap_or_default(),
         year: params.first("year").unwrap_or_default(),
         media: params.first("media").unwrap_or_default(),
         query: params.first("q").unwrap_or_default(),
     };
-    let singles = [
-        raw.difficulty,
-        raw.year,
-        raw.media,
-        raw.lifecycle,
-        raw.platform,
-    ];
+    let singles = [raw.difficulty, raw.year, raw.media, raw.platform];
     let count = raw.display.len() + singles.iter().filter(|value| !value.is_empty()).count();
     let any_state = count > 0 || !raw.query.is_empty() || raw.sort != "trending";
     let years: Vec<(&str, &str)> = YEARS
@@ -148,7 +140,6 @@ fn toolbar(params: &Params) -> Markup {
     for (name, value, table) in [
         ("platform", raw.platform, &PLATFORMS[..]),
         ("difficulty", raw.difficulty, &DIFFICULTIES[..]),
-        ("lifecycle", raw.lifecycle, &LIFECYCLES[..]),
         ("year", raw.year, &years[..]),
         ("media", raw.media, &MEDIA[..]),
     ] {
@@ -251,7 +242,6 @@ fn panel(raw: &Raw<'_>, years: &[(&'static str, &'static str)]) -> Markup {
             }
             div class="grid gap-5 md:grid-cols-2" {
                 (group("난이도", "difficulty", raw.difficulty, &DIFFICULTIES))
-                (group("생애주기", "lifecycle", raw.lifecycle, &LIFECYCLES))
                 (group("연도대", "year", raw.year, years))
                 (group("미디어", "media", raw.media, &MEDIA))
             }

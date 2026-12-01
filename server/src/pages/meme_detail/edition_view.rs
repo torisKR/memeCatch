@@ -72,7 +72,12 @@ fn source_label(copy: &Detail, source: &SourceRow, url: &str) -> String {
     if domain == "namu.wiki" || domain.ends_with(".namu.wiki") {
         return copy.namu_wiki.clone();
     }
+    let audit = &crate::pages::video_audit::AUDIT;
+    let video = crate::pages::video_audit::url_id(url);
+    let metadata = video.as_deref().and_then(|id| audit.details(id));
     filled(&source.title)
+        .filter(|title| metadata.is_none() || !sources::bare_youtube_title(title, &domain))
+        .or_else(|| metadata.map(|details| details.title.as_str()))
         .or(filled(&source.creator_name))
         .map_or(domain, str::to_owned)
 }
@@ -126,7 +131,7 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
         article lang=(locale.info().lang) dir="ltr" class="mx-auto max-w-3xl px-4 py-8 pb-16 text-foreground" {
             (doc.json_ld)
             nav aria-label="Breadcrumb" class="mb-6 text-sm text-muted" {
-                a href=(format!("/{code}")) class="inline-flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline" { (copy.home) }
+                a href=(format!("/{code}")) class="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-foreground hover:underline" { (copy.home) }
                 span aria-hidden="true" class="mx-2" { "/" }
                 span aria-current="page" { (translation.title()) }
             }

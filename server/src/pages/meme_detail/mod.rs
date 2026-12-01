@@ -18,6 +18,7 @@ mod appendix;
 mod community;
 mod context_nav;
 mod curated;
+mod dictionary_citation;
 pub mod edition;
 mod edition_copy;
 mod edition_view;

@@ -45,6 +45,7 @@ pub async fn right_rail(
         .unwrap_or_default();
     // The page keeps both wrappers when a section is empty.
     html! {
+        (super::dictionary_citation::section(&meme.short_id))
         div data-detail-order="related" { (related::similar(&similar)) }
         div data-detail-order="neighbours" {
             (related::neighbour_links(&current, &same_category, &same_year))

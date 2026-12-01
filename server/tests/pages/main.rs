@@ -334,6 +334,87 @@ async fn meme_db_document_is_indexed_only_when_it_passes_the_index_gate() {
 }
 
 #[tokio::test]
+async fn meme_db_dictionary_quote_renders_without_adding_content_depth() {
+    const TITLE: &str = "사전에서 확인한 뜻";
+    const NO_QUOTE_PATH: &str = "/memes/pt000002-axum-page-thin";
+    let citations: serde_json::Value =
+        serde_json::from_str(include_str!("../../../data/external/urimalsaem.json")).unwrap();
+    let citation = &citations[0];
+    let short_id = citation["short_id"].as_str().unwrap();
+    let link = citation["dictionary_url"].as_str().unwrap();
+    let definition = citation["definition"].as_str().unwrap();
+    let quoted_path = format!("/memes/{short_id}-{SLUG_PREFIX}quoted");
+    let memes = TestMemes::lock().await;
+    memes.insert().await;
+    // Both documents have score 5 and 249 original prose characters. Even
+    // one character of quoted text would push them over the prose threshold.
+    run_sql(
+        &memes.db,
+        vec![
+            format!(
+                "update memes set moderation_status = 'approved',
+                        description = repeat('가', 207), origin = repeat('나', 40),
+                        usage_examples = '[{{\"situation\":\"때\",\"text\":\"말\"}}]'::jsonb
+                  where short_id = '{THIN}'"
+            ),
+            format!(
+                "insert into memes (short_id, slug, title, summary, description, origin,
+                                    usage_examples, category, moderation_status)
+                 select '{short_id}', '{SLUG_PREFIX}quoted', title, summary, description, origin,
+                        usage_examples, category, moderation_status
+                   from memes where short_id = '{THIN}'"
+            ),
+            format!(
+                "insert into meme_sources (meme_id, platform, source_url, title)
+                 select id, '기사', url, '테스트 출처' from memes,
+                        unnest(array['https://news.example.org/a', 'https://news.example.org/b']) as url
+                  where short_id in ('{THIN}', '{short_id}')"
+            ),
+        ],
+    )
+    .await;
+    let server = app(&database_url(), &[]).await;
+    let without_quote = get(server, NO_QUOTE_PATH, &[]).await;
+    let with_quote = get(server, &quoted_path, &[]).await;
+    let sitemap = get(server, "/sitemap.xml", &[]).await;
+    memes.remove().await;
+
+    for page in [&without_quote, &with_quote] {
+        assert_eq!(page.status, StatusCode::OK);
+        assert!(
+            page.body
+                .contains(r#"<meta name="robots" content="noindex, follow">"#)
+        );
+        assert!(page.body.contains("아직 정리 중인 문서예요"));
+        assert!(!page.body.contains(r#""@type":"WebPage""#));
+        assert!(!page.body.contains(r#""citation":"#));
+    }
+    assert!(!without_quote.body.contains(TITLE));
+    assert!(with_quote.body.contains(TITLE));
+    assert!(
+        with_quote
+            .body
+            .contains(&format!(r#"<blockquote cite="{link}""#))
+    );
+    assert!(
+        with_quote
+            .body
+            .contains(&maud::html! { (definition) }.into_string())
+    );
+    assert!(with_quote.body.contains("출처: 국립국어원 우리말샘, "));
+    assert!(
+        with_quote
+            .body
+            .contains("https://creativecommons.org/licenses/by-sa/2.0/kr/")
+    );
+    assert!(with_quote.body.contains("CC BY-SA 2.0 KR"));
+    assert!(with_quote.body.contains("사전 원문"));
+    assert_eq!(sitemap.status, StatusCode::OK);
+    assert!(!sitemap.body.contains(NO_QUOTE_PATH));
+    assert!(!sitemap.body.contains(&quoted_path));
+}
+
+#[tokio::test]
 async fn meme_db_other_keys_redirect_once_and_a_missing_meme_is_a_404() {
     let memes = TestMemes::lock().await;
     memes.insert().await;

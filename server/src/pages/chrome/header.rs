@@ -15,12 +15,6 @@ const SEARCH_ICON: &str =
     r#"<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>"#;
 const CHEVRON_DOWN: &str = r#"<path d="m6 9 6 6 6-6"></path>"#;
 const GRID: &str = r#"<path d="M12 3v18"></path><path d="M3 12h18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect>"#;
-const LAYERS: &str = r#"<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path>"#;
-const EARTH: &str = r#"<path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path><circle cx="12" cy="12" r="10"></circle>"#;
-const WAND: &str = r#"<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"></path><path d="m14 7 3 3"></path><path d="M5 6v4"></path><path d="M19 14v4"></path><path d="M10 2v2"></path><path d="M7 8H3"></path><path d="M21 16h-4"></path><path d="M11 3H9"></path>"#;
-const MILESTONE: &str = r#"<path d="M12 13v8"></path><path d="M12 3v3"></path><path d="M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"></path>"#;
-const TROPHY: &str = r#"<path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"></path><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"></path><path d="M18 9h1.5a1 1 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6 9H4.5a1 1 0 0 1 0-5H6"></path>"#;
-const NEWSPAPER: &str = r#"<path d="M15 18h-5"></path><path d="M18 14h-8"></path><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"></path><rect width="8" height="4" x="10" y="6" rx="1"></rect>"#;
 const DICES: &str = r#"<rect width="12" height="12" x="2" y="10" rx="2" ry="2"></rect><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"></path><path d="M6 18h.01"></path><path d="M10 14h.01"></path><path d="M15 6h.01"></path><path d="M18 9h.01"></path>"#;
 
 const MENU_ITEM: &str = "hover-glow-flame flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent";
@@ -58,7 +52,6 @@ pub fn header(frame: &Frame) -> Markup {
                             kbd aria-hidden="true" class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-border bg-surface px-1.5 font-sans text-xs font-semibold leading-5 text-muted peer-focus:hidden" { "/" }
                         }
                     }
-                    a rel="nofollow" class="hidden min-h-11 items-center gap-1.5 rounded-xl bg-accent-strong px-4 text-sm font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:inline-flex" href="/submit" { (kit::icon(Icon::Plus, "size-4")) (messages.submit) }
                     a aria-label=(messages.search) class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-transparent text-foreground transition-colors hover:border-border hover:bg-surface-2 lg:hidden" href=(search_href) {
                         (search_icon("h-5 w-5"))
                     }
@@ -98,48 +91,78 @@ fn language_selector(frame: &Frame) -> Markup {
     }
 }
 
-/// `components/header-discovery-links.tsx`.
+/// The category hubs and the timeline (02-plan §5.1): the 분류 dropdown and
+/// the menu. Korean pages, so the Korean frame alone lists them.
+const HUBS: [(&str, &str, Icon); 5] = [
+    ("/slang", "유행어·줄임말", Icon::Quote),
+    ("/collections/challenge", "챌린지", Icon::Activity),
+    ("/collections/song", "밈송", Icon::Play),
+    ("/collections/image", "짤·장면", Icon::Film),
+    ("/timeline", "연표", Icon::History),
+];
+const NAV_LINK: &str = "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 lg:px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ";
+const NAV_ON: &str = "bg-surface-2 font-semibold text-foreground";
+const NAV_OFF: &str = "font-medium text-muted hover:bg-surface-2 hover:text-foreground";
+
+fn is_under(pathname: &str, path: &str) -> bool {
+    pathname == path || pathname.starts_with(&format!("{path}/"))
+}
+
+/// The desktop links (02-plan §5.1): 이번 주 밈 · 밈 찾기 · 분류▾ in Korean,
+/// the edition's explore elsewhere.
 fn discovery_links(frame: &Frame) -> Markup {
     let locale = frame.locale;
     let messages = locale.messages();
     let pathname = parse_locale_path(frame.pathname()).1;
-    // The component's own table, with `messages.explore` for the rest.
-    let latest = match locale.code() {
-        "ko" => "최신 밈",
-        "en" => "Latest",
-        "ja" | "zh" | "zh-tw" => "最新",
-        _ => messages.explore.as_str(),
-    };
-    let items = [
-        (
-            localized_static_path("/explore?sort=recent", locale.code()),
-            "/explore",
-            latest,
-            Icon::Compass,
-        ),
-        // Korean has the phrase dictionary, the way in from a phrase card;
-        // the other editions keep the community.
+    let pathname = pathname.as_str();
+    let mut links = vec![(
+        localized_static_path("/explore", locale.code()),
+        "/explore",
         if locale.is_korean() {
-            (
-                "/slang".to_owned(),
-                "/slang",
-                "유행어 사전",
-                Icon::MessageCircle,
-            )
+            "밈 찾기"
         } else {
-            (
-                "/community".to_owned(),
-                "/community",
-                messages.community.as_str(),
-                Icon::MessagesSquare,
-            )
+            messages.explore.as_str()
         },
-    ];
+        Icon::Compass,
+    )];
+    if locale.is_korean() {
+        links.insert(
+            0,
+            (
+                "/weekly".to_owned(),
+                "/weekly",
+                "이번 주 밈",
+                Icon::Newspaper,
+            ),
+        );
+    }
+    let in_hub = HUBS.iter().any(|(path, _, _)| is_under(pathname, path))
+        || is_under(pathname, "/collections");
     html! {
         nav aria-label=(messages.discovery_nav) class="hidden shrink-0 items-center gap-0.5 md:flex lg:gap-1" {
-            @for (href, path, label, mark) in items {
-                @let active = pathname == path || pathname.starts_with(&format!("{path}/"));
-                a aria-current=[current(active)] class={"inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 lg:px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " (if active { "bg-surface-2 font-semibold text-foreground" } else { "font-medium text-muted hover:bg-surface-2 hover:text-foreground" })} href=(href) { (kit::icon(mark, "size-4")) (label) }
+            @for (href, path, label, mark) in links {
+                @let active = is_under(pathname, path);
+                a aria-current=[current(active)] class={(NAV_LINK) (if active { NAV_ON } else { NAV_OFF })} href=(href) { (kit::icon(mark, "size-4")) (label) }
+            }
+            @if locale.is_korean() {
+                div data-menu class="relative" {
+                    button type="button" aria-expanded="false" aria-controls="header-hubs-panel" class={(NAV_LINK) (if in_hub { NAV_ON } else { NAV_OFF })} {
+                        (kit::icon(Icon::Layers, "size-4")) "분류"
+                        (lucide("chevron-down", "h-3.5 w-3.5", "2", CHEVRON_DOWN))
+                    }
+                    template data-panel {
+                        ul id="header-hubs-panel" class="menu-pop absolute start-0 top-[calc(100%+8px)] z-50 w-52 rounded-2xl border border-border bg-surface p-2 shadow-lg" {
+                            @for (href, label, mark) in HUBS {
+                                @let active = is_under(pathname, href);
+                                li {
+                                    a aria-current=[current(active)] class={(MENU_ITEM) " " (if active { NAV_ON } else { "font-medium text-foreground/85 hover:bg-surface-2" })} href=(href) {
+                                        (kit::icon(mark, "size-[18px] text-muted")) (label)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -185,33 +208,30 @@ fn account(frame: &Frame) -> Markup {
 fn menu(frame: &Frame) -> Markup {
     let locale = frame.locale;
     let messages = locale.messages();
-    let korean = locale.is_korean();
-    let items: [(&str, &str, &str, &'static str); 6] = [
-        ("/meme-cards", locale.meme_cards_nav(), "layers", LAYERS),
-        (
-            "/global",
-            if korean {
-                "글로벌 피드"
-            } else {
-                "Global feed"
-            },
-            "earth",
-            EARTH,
-        ),
-        (
-            "/studio",
-            if korean {
-                "밈 스튜디오"
-            } else {
-                "Meme studio (Korean)"
-            },
-            "wand-sparkles",
-            WAND,
-        ),
-        ("/timeline", &messages.timeline, "milestone", MILESTONE),
-        ("/rankings", &messages.rankings, "trophy", TROPHY),
-        ("/news", &messages.news, "newspaper", NEWSPAPER),
-    ];
+    let mut items: Vec<(String, &str, Icon)> = vec![(
+        localized_static_path("/explore", locale.code()),
+        if locale.is_korean() {
+            "밈 찾기"
+        } else {
+            messages.explore.as_str()
+        },
+        Icon::Compass,
+    )];
+    if locale.is_korean() {
+        items.insert(0, ("/weekly".to_owned(), "이번 주 밈", Icon::Newspaper));
+        items.extend(
+            HUBS.iter()
+                .map(|(href, label, mark)| ((*href).to_owned(), *label, *mark)),
+        );
+    } else {
+        items.push((
+            "/timeline".to_owned(),
+            messages.timeline.as_str(),
+            Icon::History,
+        ));
+    }
+    let pathname = parse_locale_path(frame.pathname()).1;
+    let pathname = pathname.as_str();
     html! {
         div data-menu class="relative" {
             button type="button" aria-expanded="false" aria-controls="header-menu-panel" aria-label=(messages.menu) class="flex h-11 w-11 items-center justify-center rounded-full border border-transparent transition-colors hover:border-(--signal-cyan) active:scale-[0.95] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent text-foreground hover:bg-surface-2" {
@@ -220,11 +240,11 @@ fn menu(frame: &Frame) -> Markup {
             template data-panel {
             nav id="header-menu-panel" aria-label=(messages.menu) class="menu-pop instrument-grid absolute end-0 top-[calc(100%+10px)] z-50 w-60 rounded-2xl border border-border bg-surface/95 p-2 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md" {
                 ul {
-                    @for (href, label, icon, paths) in items {
-                        @let active = frame.pathname().starts_with(href);
+                    @for (href, label, mark) in &items {
+                        @let active = is_under(pathname, href.split('?').next().unwrap_or_default());
                         li {
                             a aria-current=[current(active)] class={(MENU_ITEM) " " (if active { "bg-surface-2 font-semibold text-foreground" } else { "font-medium text-foreground/85 hover:bg-surface-2 hover:text-foreground" })} href=(href) {
-                                (lucide(icon, if active { "size-[18px] text-accent" } else { "size-[18px] text-muted" }, "1.8", paths))
+                                (kit::icon(*mark, if active { "size-[18px] text-accent" } else { "size-[18px] text-muted" }))
                                 (label)
                             }
                         }
@@ -270,7 +290,38 @@ mod tests {
         assert!(html.contains("ログイン"));
         assert!(html.contains(r#"action="/ja/search""#));
         assert!(html.contains(r#"href="/login?next=%2Fja%2Frankings""#));
-        let korean = render("ko", "/rankings");
+        let korean = render("ko", "/slang");
         assert!(korean.contains(r#"aria-current="page" class="hover-glow-flame"#));
+    }
+
+    #[test]
+    fn the_header_links_no_closed_page_and_has_the_category_menu() {
+        let korean = render("ko", "/");
+        for closed in [
+            "/community",
+            "/rankings",
+            "/news",
+            "/quiz",
+            "/studio",
+            "/meme-cards",
+            "/global",
+            "/submit",
+        ] {
+            assert!(!korean.contains(&format!(r#"href="{closed}""#)), "{closed}");
+        }
+        assert!(korean.contains(r#"href="/weekly""#));
+        assert!(korean.contains(r#"aria-controls="header-hubs-panel""#));
+        for hub in [
+            "/slang",
+            "/collections/challenge",
+            "/collections/song",
+            "/collections/image",
+            "/timeline",
+        ] {
+            assert!(korean.contains(&format!(r#"href="{hub}""#)), "{hub}");
+        }
+        let english = render("en", "/en");
+        assert!(!english.contains(r#"href="/community""#));
+        assert!(english.contains(r#"href="/en/explore""#));
     }
 }

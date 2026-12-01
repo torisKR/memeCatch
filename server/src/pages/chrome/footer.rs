@@ -13,17 +13,15 @@ const FOOTER_LINK: &str = "-mx-1 inline-flex min-h-11 items-center px-1 font-med
 pub fn footer(frame: &Frame) -> Markup {
     let locale = frame.locale;
     let m = locale.messages();
-    // `FOOTER_LINKS`, after the two links only the Korean frame has.
+    // 02-plan §5.1, with the index of every meme first. Contact and the
+    // corrections log are Korean pages with Korean labels only.
     let links = [
-        ("/about", &m.about),
-        ("/editorial", &m.editorial),
-        ("/guides", &m.guides),
-        ("/privacy", &m.privacy),
-        ("/terms", &m.terms),
-        ("/rankings", &m.rankings),
-        ("/news", &m.news),
-        ("/submit", &m.submit),
-        ("/support", &m.support),
+        ("/about", m.about.as_str()),
+        ("/editorial", m.editorial.as_str()),
+        ("/guides", m.guides.as_str()),
+        ("/privacy", m.privacy.as_str()),
+        ("/terms", m.terms.as_str()),
+        ("/feed.xml", "RSS"),
     ];
     html! {
         footer data-frame="footer" class="instrument-grid mt-16 border-t border-border bg-surface-2" {
@@ -32,10 +30,15 @@ pub fn footer(frame: &Frame) -> Markup {
                     ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm" {
                         @if locale.is_korean() {
                             li { a class=(FOOTER_LINK) href="/memes" { "밈 전체 목록" } }
-                            li { a class=(FOOTER_LINK) href="/contact" { "문의" } }
                         }
                         @for (href, label) in links {
                             li { a class=(FOOTER_LINK) href=(href) { (label) } }
+                            @if locale.is_korean() && href == "/editorial" {
+                                li { a class=(FOOTER_LINK) href="/editorial#corrections" { "정정 기록" } }
+                            }
+                            @if locale.is_korean() && href == "/guides" {
+                                li { a class=(FOOTER_LINK) href="/contact" { "문의" } }
+                            }
                         }
                     }
                 }
@@ -66,19 +69,18 @@ struct Tab {
     href: String,
     label: String,
     icon: &'static str,
-    stroke_width: &'static str,
-    emphasized: bool,
     nofollow: bool,
     active: bool,
 }
 
 const HOME_ICON: &str = r#"<path d="M3 10.5 12 3l9 7.5V21H3z" stroke-linejoin="round"></path>"#;
+const NEWSPAPER_ICON: &str = r#"<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 1 1-4 0V9h4" stroke-linejoin="round"></path><path d="M10 6h8m-8 4h8m-8 4h8" stroke-linecap="round"></path>"#;
 const COMPASS_ICON: &str = r#"<circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z" stroke-linejoin="round"></path>"#;
-const COMMUNITY_ICON: &str = r#"<path d="M4 5.5h16v11H9l-5 3v-14Z" stroke-linejoin="round"></path><path d="M8 10h8M8 13h5" stroke-linecap="round"></path>"#;
-const PLUS_ICON: &str = r#"<path d="M12 5v14M5 12h14" stroke-linecap="round"></path>"#;
 const USER_ICON: &str = r#"<circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5" stroke-linecap="round"></path>"#;
 
-fn tabs(frame: &Frame) -> [Tab; 5] {
+/// The four tabs of 02-plan §5.1: 홈 · 이번 주 · 찾기 · MY. Submitting a meme
+/// is reached from MY and from a meme page.
+fn tabs(frame: &Frame) -> [Tab; 4] {
     let locale = frame.locale;
     let m = locale.messages();
     let code = locale.code();
@@ -88,7 +90,6 @@ fn tabs(frame: &Frame) -> [Tab; 5] {
         let target = target.split('?').next().unwrap_or_default().to_owned();
         current_path == target || current_path.starts_with(&format!("{target}/"))
     };
-    // `homeLabel` and `latestLabel` of the component.
     let home = match code {
         "ko" => "홈",
         "ja" => "ホーム",
@@ -97,19 +98,23 @@ fn tabs(frame: &Frame) -> [Tab; 5] {
         "ar" => "الرئيسية",
         _ => "Home",
     };
-    let latest = match code {
-        "ko" => "최신",
-        "ja" | "zh" | "zh-tw" => "最新",
-        "ar" => "استكشاف",
-        _ => "Latest",
+    let week = match code {
+        "ko" => "이번 주",
+        "ja" => "今週",
+        "zh" => "本周",
+        "zh-tw" => "本週",
+        "ar" => "هذا الأسبوع",
+        _ => "This week",
     };
-    let latest_href = localized_static_path("/explore?sort=recent", code);
-    let tab = |href: String, label: &str, icon, emphasized, nofollow, active| Tab {
+    let find = match code {
+        "ko" => "찾기",
+        _ => m.explore.as_str(),
+    };
+    let explore = localized_static_path("/explore", code);
+    let tab = |href: String, label: &str, icon, nofollow, active| Tab {
         href,
         label: label.to_owned(),
         icon,
-        stroke_width: if emphasized { "2.2" } else { "2" },
-        emphasized,
         nofollow,
         active,
     };
@@ -119,38 +124,26 @@ fn tabs(frame: &Frame) -> [Tab; 5] {
             home,
             HOME_ICON,
             false,
-            false,
             current_path == "/" || current_path == "/index",
         ),
         tab(
-            latest_href.clone(),
-            latest,
+            "/weekly".to_owned(),
+            week,
+            NEWSPAPER_ICON,
+            false,
+            target_active("/weekly"),
+        ),
+        tab(
+            explore.clone(),
+            find,
             COMPASS_ICON,
             false,
-            false,
-            target_active(&latest_href),
-        ),
-        tab(
-            "/community".to_owned(),
-            &m.community,
-            COMMUNITY_ICON,
-            false,
-            false,
-            target_active("/community"),
-        ),
-        tab(
-            "/submit".to_owned(),
-            &m.submit,
-            PLUS_ICON,
-            true,
-            true,
-            target_active("/submit"),
+            target_active(&explore),
         ),
         tab(
             "/my".to_owned(),
             &m.my,
             USER_ICON,
-            false,
             true,
             target_active("/my"),
         ),
@@ -163,14 +156,13 @@ pub fn bottom_nav(frame: &Frame) -> Markup {
             ul class="mx-auto flex min-w-[19.25rem] max-w-2xl items-stretch justify-around" {
                 @for tab in tabs(frame) {
                     li class="flex min-w-11 flex-1" {
-                        a rel=[tab.nofollow.then_some("nofollow")] aria-current=[current(tab.active)] class={"no-press flex min-h-14 min-w-11 flex-1 flex-col items-center justify-center gap-0.5 text-xs " (if tab.emphasized || tab.active { "text-accent-text font-semibold" } else { "text-muted" })} href=(tab.href) {
-                            span class="relative grid h-5 w-5 place-items-center" {
-                                @if tab.active && !tab.emphasized {
-                                    span aria-hidden="true" class="signal-live absolute -top-0.5 right-0 size-1.5 rounded-full bg-(--signal-cyan)" {}
-                                }
-                                svg class={"h-5 w-5 " (if tab.emphasized { "rounded-full bg-accent-soft p-0.5 shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_50%,transparent),0_0_10px_1px_color-mix(in_srgb,var(--flame-500)_55%,transparent)]" } else { "" })} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=(tab.stroke_width) aria-hidden="true" {
-                                    (PreEscaped(tab.icon))
-                                }
+                        a rel=[tab.nofollow.then_some("nofollow")] aria-current=[current(tab.active)] class={"no-press relative flex min-h-14 min-w-11 flex-1 flex-col items-center justify-center gap-0.5 text-xs " (if tab.active { "text-accent-text font-semibold" } else { "text-muted" })} href=(tab.href) {
+                            @if tab.active {
+                                // The current tab is marked by a bar as well as its colour.
+                                span aria-hidden="true" data-tab-bar class="absolute inset-x-4 top-0 h-0.5 rounded-full bg-accent" {}
+                            }
+                            svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" {
+                                (PreEscaped(tab.icon))
                             }
                             span class="whitespace-nowrap text-xs leading-none" { (tab.label) }
                         }
@@ -200,16 +192,34 @@ mod tests {
         let english = footer(&frame("en", "/about")).into_string();
         assert!(!english.contains(r#"href="/memes""#));
         assert!(english.contains("mailto:toris@toris.kr"));
+        for closed in ["/community", "/rankings", "/news", "/quiz", "/studio"] {
+            assert!(!korean.contains(&format!(r#"href="{closed}""#)), "{closed}");
+        }
+        assert!(
+            korean.contains(r#"href="/editorial#corrections""#)
+                && korean.contains(r#"href="/feed.xml""#)
+        );
     }
 
     #[test]
     fn the_bottom_nav_marks_the_current_tab() {
         let home = bottom_nav(&frame("ko", "/")).into_string();
         assert_eq!(home.matches(r#"aria-current="page""#).count(), 1);
-        assert!(home.contains("signal-live"));
+        assert_eq!(home.matches("data-tab-bar").count(), 1);
+        assert_eq!(home.matches("<li").count(), 4);
+        for closed in [
+            "/community",
+            "/rankings",
+            "/news",
+            "/quiz",
+            "/studio",
+            "/submit",
+        ] {
+            assert!(!home.contains(&format!(r#"href="{closed}""#)), "{closed}");
+        }
         let about = bottom_nav(&frame("ko", "/about")).into_string();
         assert!(!about.contains("aria-current"));
         let arabic = bottom_nav(&frame("ar", "/about")).into_string();
-        assert!(arabic.contains("الرئيسية") && arabic.contains("استكشاف"));
+        assert!(arabic.contains("الرئيسية") && arabic.contains("هذا الأسبوع"));
     }
 }

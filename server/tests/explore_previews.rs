@@ -73,6 +73,20 @@ async fn seeded_cases_db_get_the_recorded_previews() {
     let db = Db::connect_lazy(&database_url(), 1).expect("database url");
     // Adds its own memes and deletes only those, so it needs no guard.
     as_service_role(&db, include_str!("fixtures/previews_seed.sql")).await;
+    // Only memes that pass the publication gate get a card (renewal plan 4.2):
+    // the seeded memes get the prose and two sources, so their contents decide.
+    as_service_role(
+        &db,
+        "update public.memes
+            set description = repeat('미리보기 사례를 설명하는 문장입니다. ', 25),
+                origin = repeat('미리보기 사례의 유래입니다. ', 6)
+          where slug like 'axum-r1-preview-%';
+         insert into public.meme_sources (meme_id, platform, source_url)
+         select id, 'web', 'https://example.org/preview-case/' || short_id || '/' || n
+           from public.memes, generate_series(1, 2) n
+          where slug like 'axum-r1-preview-%'",
+    )
+    .await;
     let app = app(&database_url(), &[]).await;
 
     let reply = post(app, &[SAME_ORIGIN], seeded_ids(1, 15)).await;
@@ -97,7 +111,18 @@ async fn seeded_cases_db_get_the_recorded_previews() {
     let expected = include_str!("fixtures/previews.json");
     // 14 cards: the pending meme is not listed.
     assert_eq!(cards(expected).len(), 14);
-    assert_eq!(cards(&reply.body), cards(expected));
+    // Without an approved, available YouTube video a meme is not public, so it
+    // gets no card: 05 pending content, 06 dead, 09 TikTok, 14 text, 15 none.
+    let not_public = ["05\"", "06\"", "09\"", "14\"", "15\""];
+    let expected: Vec<&str> = cards(expected)
+        .into_iter()
+        .filter(|card| {
+            let id = card.split_once(',').map_or(*card, |(id, _)| id);
+            !not_public.iter().any(|suffix| id.ends_with(suffix))
+        })
+        .collect();
+    assert_eq!(expected.len(), 9);
+    assert_eq!(cards(&reply.body), expected);
     assert_eq!(unknown.status, StatusCode::OK);
     assert_eq!(unknown.body, "{\"previews\":[]}");
 }

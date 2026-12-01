@@ -56,7 +56,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1aaaa02/1)
+- [Source 2](https://example.org/r1-gate/r1aaaa02/2)
 
 Translation updated: 2026-05-03T00:00:00+00:00
 
@@ -80,7 +81,8 @@ Not specified
 Limited caution
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1aaaa08/1)
+- [Source 2](https://example.org/r1-gate/r1aaaa08/2)
 
 Translation updated: 2026-05-03T00:00:00+00:00
 
@@ -104,7 +106,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg01/1)
+- [Source 2](https://example.org/r1-gate/r1gggg01/2)
 
 Translation updated: 2026-05-05T00:00:01+00:00
 
@@ -128,7 +131,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg02/1)
+- [Source 2](https://example.org/r1-gate/r1gggg02/2)
 
 Translation updated: 2026-05-05T00:00:02+00:00
 
@@ -152,7 +156,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg03/1)
+- [Source 2](https://example.org/r1-gate/r1gggg03/2)
 
 Translation updated: 2026-05-05T00:00:03+00:00
 
@@ -176,7 +181,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg04/1)
+- [Source 2](https://example.org/r1-gate/r1gggg04/2)
 
 Translation updated: 2026-05-05T00:00:04+00:00
 
@@ -200,7 +206,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg05/1)
+- [Source 2](https://example.org/r1-gate/r1gggg05/2)
 
 Translation updated: 2026-05-05T00:00:05+00:00
 
@@ -224,7 +231,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg06/1)
+- [Source 2](https://example.org/r1-gate/r1gggg06/2)
 
 Translation updated: 2026-05-05T00:00:06+00:00
 
@@ -248,7 +256,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg07/1)
+- [Source 2](https://example.org/r1-gate/r1gggg07/2)
 
 Translation updated: 2026-05-05T00:00:07+00:00
 
@@ -272,7 +281,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg08/1)
+- [Source 2](https://example.org/r1-gate/r1gggg08/2)
 
 Translation updated: 2026-05-05T00:00:08+00:00
 
@@ -296,7 +306,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg09/1)
+- [Source 2](https://example.org/r1-gate/r1gggg09/2)
 
 Translation updated: 2026-05-05T00:00:09+00:00
 
@@ -320,7 +331,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg10/1)
+- [Source 2](https://example.org/r1-gate/r1gggg10/2)
 
 Translation updated: 2026-05-05T00:00:10+00:00
 
@@ -344,7 +356,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg11/1)
+- [Source 2](https://example.org/r1-gate/r1gggg11/2)
 
 Translation updated: 2026-05-05T00:00:11+00:00
 
@@ -368,7 +381,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg12/1)
+- [Source 2](https://example.org/r1-gate/r1gggg12/2)
 
 Translation updated: 2026-05-05T00:00:12+00:00
 
@@ -392,7 +406,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg13/1)
+- [Source 2](https://example.org/r1-gate/r1gggg13/2)
 
 Translation updated: 2026-05-05T00:00:13+00:00
 
@@ -416,7 +431,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg14/1)
+- [Source 2](https://example.org/r1-gate/r1gggg14/2)
 
 Translation updated: 2026-05-05T00:00:14+00:00
 
@@ -440,7 +456,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg15/1)
+- [Source 2](https://example.org/r1-gate/r1gggg15/2)
 
 Translation updated: 2026-05-05T00:00:15+00:00
 
@@ -464,7 +481,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg16/1)
+- [Source 2](https://example.org/r1-gate/r1gggg16/2)
 
 Translation updated: 2026-05-05T00:00:16+00:00
 
@@ -488,7 +506,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg17/1)
+- [Source 2](https://example.org/r1-gate/r1gggg17/2)
 
 Translation updated: 2026-05-05T00:00:17+00:00
 
@@ -512,7 +531,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg18/1)
+- [Source 2](https://example.org/r1-gate/r1gggg18/2)
 
 Translation updated: 2026-05-05T00:00:18+00:00
 
@@ -536,7 +556,8 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg19/1)
+- [Source 2](https://example.org/r1-gate/r1gggg19/2)
 
 Translation updated: 2026-05-05T00:00:19+00:00
 
@@ -560,6 +581,7 @@ Not specified
 Not specified
 
 ### Sources
-- Not specified
+- [Source 1](https://example.org/r1-gate/r1gggg20/1)
+- [Source 2](https://example.org/r1-gate/r1gggg20/2)
 
 Translation updated: 2026-05-05T00:00:20+00:00

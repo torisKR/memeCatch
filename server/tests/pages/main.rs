@@ -174,9 +174,7 @@ impl TestMemes {
 
 /// The number in "오늘까지 N건의 밈을 기록하고 있습니다."
 fn recorded_count(body: &str) -> u32 {
-    let (_, rest) = body
-        .split_once("1990년대부터오늘까지 ")
-        .expect("the recorded sentence");
+    let (_, rest) = body.split_once("오늘까지 ").expect("the recorded sentence");
     let (count, _) = rest.split_once("건의 밈을").expect("a count");
     count.replace(',', "").parse().expect("a number")
 }
@@ -250,10 +248,11 @@ async fn about_db_counts_the_memes_that_pass_the_index_gate() {
     assert_eq!(after.header("vary"), Some(NEXT_VARY));
     assert_eq!(after.header("x-memecatch-release-sha"), Some("abc123"));
     assert!(after.header("content-security-policy").is_some());
-    // Two rich memes were added and one thin one: the thin one is not counted.
+    // Two rich memes were added and one thin one. Only the rich one with a
+    // video passes the publication gate (G·V·S, renewal plan 4.2).
     assert_eq!(
         recorded_count(&after.body),
-        recorded_count(&before.body) + 2
+        recorded_count(&before.body) + 1
     );
     assert!(after.body.contains("<title>소개 | 밈캐치</title>"));
     assert!(
@@ -590,7 +589,7 @@ async fn closed_submissions_close_the_endpoint_and_hide_the_form() {
 
 #[tokio::test]
 async fn about_renders_without_the_catalog_and_links_assets_that_never_change() {
-    // No database: the page says so in its copy instead of failing.
+    // No database: the page renders its copy and leaves out the count.
     let app = app(UNUSED_DATABASE_URL, &[("NEXT_PUBLIC_GA_ID", "G-TEST")]).await;
 
     let about = get(app, "/about", &[("sec-fetch-mode", "navigate")]).await;
@@ -598,8 +597,9 @@ async fn about_renders_without_the_catalog_and_links_assets_that_never_change() 
     assert!(
         about
             .body
-            .contains("1990년대부터오늘까지 공개된 한국 밈을 기록하고 있습니다.")
+            .contains("밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다.")
     );
+    assert!(!about.body.contains("건의 밈을 기록하고 있습니다."));
     assert!(
         about
             .body

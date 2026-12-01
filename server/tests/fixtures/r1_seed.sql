@@ -164,13 +164,18 @@ from public.memes where slug like 'axum-r1-gen-%' order by slug;
 
 -- Translations. `source_updated_at` equal to the meme's `updated_at` makes a
 -- translation current; row-level security hides the others from anon.
+-- Each carries one usage example of about 300 characters: a listed translation
+-- needs 250 characters of prose (`content_depth::localized_prose_chars`,
+-- renewal plan 2026-12), and the llms exports do not print the examples.
 insert into public.meme_translations
   (meme_id, locale, localized_slug, title, summary, description, origin, usage_note, caution,
-   aliases, status, source_updated_at, provider, model, translated_at, reviewed_at, reviewed_by,
-   created_at, updated_at)
+   aliases, usage_examples, status, source_updated_at, provider, model, translated_at,
+   reviewed_at, reviewed_by, created_at, updated_at)
 select
   seed.meme_id::uuid, seed.locale, seed.localized_slug, seed.title, seed.summary,
-  seed.description, seed.origin, seed.usage_note, seed.caution, '{}', seed.status,
+  seed.description, seed.origin, seed.usage_note, seed.caution, '{}',
+  jsonb_build_array(jsonb_build_object('situation', 'In a group chat', 'text', repeat('An example sentence long enough to count. ', 7))),
+  seed.status,
   case when seed.stale then meme.updated_at - interval '1 microsecond' else meme.updated_at end,
   'seed', 'seed', '2026-05-01T00:00:00+00',
   case when seed.status = 'reviewed' then timestamptz '2026-05-02T00:00:00+00' end,
@@ -220,10 +225,11 @@ order by seed.locale, seed.meme_id;
 
 -- English for the first twenty generated memes: more than the index lists.
 insert into public.meme_translations
-  (meme_id, locale, localized_slug, title, summary, description, origin, status,
+  (meme_id, locale, localized_slug, title, summary, description, origin, usage_examples, status,
    source_updated_at, provider, model, translated_at, reviewed_at, reviewed_by, created_at, updated_at)
 select id, 'en', 'axum-r1-en-gen-' || right(slug, 2), 'Generated ' || right(slug, 2),
-  'Generated summary ' || right(slug, 2), 'Generated meaning', 'Generated origin', 'reviewed',
+  'Generated summary ' || right(slug, 2), 'Generated meaning', 'Generated origin',
+  jsonb_build_array(jsonb_build_object('situation', 'In a group chat', 'text', repeat('An example sentence long enough to count. ', 7))), 'reviewed',
   updated_at, 'seed', 'seed', '2026-05-01T00:00:00+00', '2026-05-02T00:00:00+00',
   'a1000000-0000-4000-8000-00000000ffff', '2026-05-01T00:00:00+00',
   timestamptz '2026-05-05T00:00:00+00' + right(slug, 2)::int * interval '1 second'

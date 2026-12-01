@@ -163,6 +163,7 @@ async fn battle_rpc_excludes_posts_without_live_origin_and_dead_link_sweep_demot
            ('b9100000-0000-4000-8000-000000000001', 'web', 'https://www.yna.co.kr/view/AKR20260604132000011', '기사 1'),
            ('b9100000-0000-4000-8000-000000000001', 'web', 'https://view.asiae.co.kr/article/2025103021491964835', '기사 2'),
            ('b9100000-0000-4000-8000-000000000002', 'youtube', 'https://www.youtube.com/watch?v=bgl00000002', '원본 영상'),
+           ('b9100000-0000-4000-8000-000000000002', 'web', 'https://www.yna.co.kr/view/AKR20260604132000012', '기사'),
            ('b9100000-0000-4000-8000-000000000003', 'youtube', 'https://www.youtube.com/watch?v=bgd00000003', '삭제 영상');
 
          insert into public.meme_contents (meme_id, type, platform, content_id, url, is_representative, availability, moderation_status)

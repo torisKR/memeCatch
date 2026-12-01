@@ -274,10 +274,6 @@ async fn render(
             site_name: &seo.site_name,
             glossary_name: &seo.glossary_name,
             home_name: &copy.home,
-            category_name: seo
-                .categories
-                .get(&meme.category)
-                .map_or("", String::as_str),
         }),
     };
     let json_ld = html! {
@@ -285,9 +281,7 @@ async fn render(
             (json_ld::meme_web_page(site, &term, OffsetDateTime::now_utc()))
             (json_ld::meme_defined_term(site, &term))
         }
-        @if let Some(breadcrumb) = json_ld::meme_breadcrumb(site, &term) {
-            (breadcrumb)
-        }
+        (json_ld::meme_breadcrumb(site, &term))
     };
     let head = head(
         state,
@@ -348,7 +342,7 @@ async fn render(
             site,
             &head,
             target,
-            edition_view::article(&document),
+            maud::html! { main { (edition_view::article(&document)) } },
             locale,
         ),
     )

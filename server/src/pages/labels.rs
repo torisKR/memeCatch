@@ -3,8 +3,6 @@
 
 use maud::{Markup, html};
 
-use super::meme_detail::signal_trace;
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SafetyLevel {
     Green,
@@ -88,65 +86,6 @@ impl SafetyLevel {
             Self::Gray => "이미 늦음",
             Self::Red => "쓰면 위험",
         }
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Lifecycle {
-    Rising,
-    Active,
-    Cooling,
-    Archived,
-}
-
-impl Lifecycle {
-    /// A Postgres enum with these four values; `active` is its default.
-    pub fn parse(value: &str) -> Self {
-        match value {
-            "rising" => Self::Rising,
-            "cooling" => Self::Cooling,
-            "archived" => Self::Archived,
-            _ => Self::Active,
-        }
-    }
-
-    /// `LIFECYCLE_STATUS[status].user`.
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::Rising => "급상승",
-            Self::Active => "유행 중",
-            Self::Cooling => "식는 중",
-            Self::Archived => "추억 밈",
-        }
-    }
-
-    /// `STROKE` in `components/signal-trace.tsx`.
-    pub fn stroke(self) -> &'static str {
-        match self {
-            Self::Rising => "text-(--flame-500)",
-            Self::Active => "text-(--life-active)",
-            Self::Cooling => "text-(--life-cooling)",
-            Self::Archived => "text-(--life-archived)",
-        }
-    }
-
-    pub fn trace(self) -> &'static str {
-        match self {
-            Self::Rising => signal_trace::RISING,
-            Self::Active => signal_trace::ACTIVE,
-            Self::Cooling => signal_trace::COOLING,
-            Self::Archived => signal_trace::ARCHIVED,
-        }
-    }
-
-    /// The dot at the head of the trace: only while the signal is alive.
-    pub fn live(self) -> bool {
-        matches!(self, Self::Rising | Self::Active)
-    }
-
-    /// Only the rising trace is drawn in.
-    pub fn draws(self) -> bool {
-        self == Self::Rising
     }
 }
 

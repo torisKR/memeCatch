@@ -8,10 +8,10 @@ use maud::{Markup, html};
 
 use super::sources::{HOUSE_ORIGINAL_LABEL, origin_year_label};
 use super::{MemeDocument, UsageExample};
-use super::{appendix, dictionary_citation, export, sections, signal_trace};
+use super::{appendix, dictionary_citation, export, sections};
 use crate::pages::i18n::Locale;
 use crate::pages::kit::{self, Icon};
-use crate::pages::labels::{self, Lifecycle, SafetyLevel};
+use crate::pages::labels::{self, SafetyLevel};
 use crate::pages::works;
 
 const SAVED_CLASS: &str = "border-accent bg-accent-soft text-accent shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_22%,transparent),0_8px_32px_-8px_color-mix(in_srgb,var(--flame-500)_42%,transparent)]";
@@ -170,7 +170,7 @@ pub fn main(view: &DetailView<'_>) -> Markup {
 /// Home › the category's hub › this meme. A category without a hub has
 /// no middle step.
 fn breadcrumb(meme: &MemeDocument) -> Markup {
-    const LINK: &str = "inline-flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline";
+    const LINK: &str = "inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-foreground hover:underline";
     html! {
         nav aria-label="이동 경로" class="text-sm text-muted" {
             ol class="flex flex-wrap items-center gap-x-1.5" {
@@ -187,11 +187,10 @@ fn breadcrumb(meme: &MemeDocument) -> Markup {
 }
 
 /// `components/answer-card.tsx`: name, one-line meaning, kind and year,
-/// the signal, the lifecycle, and what can be done with it. The entrance and
+/// the signal and what can be done with it. The entrance and
 /// the glow are CSS animations (`ui/site.css`).
 fn answer_card(meme: &MemeDocument, path: &str, work: Option<&works::Work>) -> Markup {
     let safety = SafetyLevel::parse(&meme.safety_level);
-    let lifecycle = Lifecycle::parse(&meme.lifecycle_status);
     html! {
         section aria-label="정답 카드" class="answer-card-in rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-8" {
             div class="flex items-start justify-between gap-3" {
@@ -227,16 +226,6 @@ fn answer_card(meme: &MemeDocument, path: &str, work: Option<&works::Work>) -> M
                         span class="text-sm font-medium opacity-80" { "사용 안전 신호" }
                         span class="text-xl font-bold leading-tight" { (safety.label()) }
                     }
-                }
-            }
-            div class="mt-4 flex items-center gap-4" {
-                p class="flex shrink-0 items-center gap-1.5 text-sm text-muted" {
-                    (kit::icon(Icon::Activity, "size-4"))
-                    span class="sr-only" { "유행 단계 " }
-                    strong class="font-bold text-foreground" { (lifecycle.label()) }
-                }
-                div class="min-w-0 flex-1" {
-                    (signal_trace::large(lifecycle))
                 }
             }
             div class="mt-5 flex flex-wrap items-start gap-2 border-t border-border pt-4" {

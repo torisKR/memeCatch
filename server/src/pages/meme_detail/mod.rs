@@ -33,7 +33,6 @@ mod passport;
 mod related;
 mod sections;
 mod seo;
-pub mod signal_trace;
 mod sources;
 mod translations;
 mod view;
@@ -88,7 +87,7 @@ const MEME_BY_SHORT_ID: &str = "\
 select m.id::text as id, m.short_id, m.slug, m.title, m.summary, m.description, m.origin, \
        m.usage_note, m.caution, m.usage_examples::text as usage_examples, \
        m.category::text as category, m.origin_year, m.year_precision, \
-       m.safety_level::text as safety_level, m.lifecycle_status::text as lifecycle_status, \
+       m.safety_level::text as safety_level, \
        m.moderation_status::text as moderation_status, m.doc_class, m.origin_kind, \
        to_json(m.published_at) #>> '{}' as published_at, \
        to_json(m.updated_at) #>> '{}' as updated_at, \
@@ -127,7 +126,6 @@ pub struct MemeDocument {
     pub origin_year: Option<i32>,
     pub year_precision: String,
     pub safety_level: String,
-    pub lifecycle_status: String,
     pub moderation_status: String,
     pub doc_class: String,
     pub origin_kind: String,
@@ -406,7 +404,6 @@ async fn load(db: &Db, short_id: String) -> Result<Option<MemeDocument>, sqlx::E
         origin_year: row.try_get("origin_year")?,
         year_precision: row.try_get("year_precision")?,
         safety_level: row.try_get("safety_level")?,
-        lifecycle_status: row.try_get("lifecycle_status")?,
         moderation_status: row.try_get("moderation_status")?,
         doc_class: row.try_get("doc_class")?,
         origin_kind: row.try_get("origin_kind")?,
@@ -657,8 +654,10 @@ fn delivery_links(
                 ..SourceRow::default()
             });
         sources::source_links(
-            contents
-                .chain(meme.sources.iter().cloned())
+            meme.sources
+                .iter()
+                .cloned()
+                .chain(contents)
                 .chain(link_only),
             &delivery.unavailable,
         )
@@ -872,9 +871,7 @@ fn render(
             (json_ld::meme_web_page(site, &term, OffsetDateTime::now_utc()))
             (json_ld::meme_defined_term(site, &term))
         }
-        @if let Some(breadcrumb) = json_ld::meme_breadcrumb(site, &term) {
-            (breadcrumb)
-        }
+        (json_ld::meme_breadcrumb(site, &term))
     };
     let usage_examples = parse_usage_examples(&meme.usage_examples);
     let main = view::main(&view::DetailView {
@@ -1021,7 +1018,6 @@ mod tests {
             origin_year: None,
             year_precision: "year".to_owned(),
             safety_level: "green".to_owned(),
-            lifecycle_status: "active".to_owned(),
             moderation_status: "approved".to_owned(),
             doc_class: "meme".to_owned(),
             origin_kind: "catalog".to_owned(),

@@ -351,6 +351,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         title: "검색".to_owned(),
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/search".to_owned()),
+        robots: Some("noindex, follow"),
         image: Some(ShareImage::site_default(site)),
         script: Some("search-page"),
         ..Head::default()

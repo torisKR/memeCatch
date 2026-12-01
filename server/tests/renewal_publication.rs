@@ -155,6 +155,31 @@ async fn lists_and_sitemap_show_only_publishable() {
 }
 
 #[tokio::test]
+async fn public_detail_omits_automatic_lifecycle_and_links_its_indexable_category() {
+    let _db = DB.lock().await;
+    seed().await;
+    exec("update public.memes set lifecycle_status='rising', trend_score=450, origin_year=2009, category='phrase' where short_id='l2gate09';").await;
+    let app = app(&[]).await;
+    let response = get(app, "/memes/l2gate09-renewal-l2-9").await;
+    assert_eq!(response.status, StatusCode::OK);
+    assert!(!response.body.contains("유행 단계"));
+    assert!(!response.body.contains(">급상승<"));
+    let breadcrumb = response
+        .body
+        .split("\"@type\":\"BreadcrumbList\"")
+        .nth(1)
+        .expect("breadcrumb JSON-LD");
+    assert!(
+        breadcrumb
+            .split("</script>")
+            .next()
+            .unwrap()
+            .contains("/slang")
+    );
+    cleanup().await;
+}
+
+#[tokio::test]
 async fn sitemap_excludes_closed_pages_and_page_n() {
     let app = app(&[]).await;
     let reply = get(app, "/sitemap.xml").await;
@@ -853,7 +878,7 @@ async fn mpe_projection_rolls_back_when_the_candidate_has_no_verified_video() {
 }
 
 #[tokio::test]
-async fn locale_explore_finds_the_twenty_four_after_ineligible_windows() {
+async fn locale_explore_finds_eligible_pages_after_ineligible_windows() {
     let _db = DB.lock().await;
     seed().await;
     let reviewer = create_user(test_db().pool()).await;
@@ -869,11 +894,11 @@ async fn locale_explore_finds_the_twenty_four_after_ineligible_windows() {
         from public.memes where slug like 'renewal-l2-explore-%';
         insert into public.meme_contents (meme_id,platform,type,availability,content_id)
         select id,'YouTube','embed','live','q1enid' || right(short_id,4) || 'x'
-        from public.memes where short_id between 'q1en0001' and 'q1en0024';
+        from public.memes where short_id between 'q1en0001' and 'q1en0025';
         insert into public.meme_sources (meme_id,platform,source_url)
         select id,'web','https://example.org/explore/' || short_id || '/' || n
         from public.memes cross join generate_series(1,2) n
-        where short_id between 'q1en0001' and 'q1en0024';
+        where short_id between 'q1en0001' and 'q1en0025';
     ", reviewer.id)).await;
     let app = app(&[]).await;
     let page = get(app, "/en/explore").await;
@@ -882,6 +907,20 @@ async fn locale_explore_finds_the_twenty_four_after_ineligible_windows() {
             .contains(r#"name="robots" content="index, follow""#)
     );
     assert!(page.body.contains("/en/memes/q1en0024-"));
+    assert!(page.body.contains(r#"href="/en/explore?page=2""#));
+    assert!(!page.body.contains("/en/memes/q1en0001-"));
+    let second = get(app, "/en/explore?page=2").await;
+    assert!(second.body.contains("/en/memes/q1en0001-"));
+    assert!(
+        second
+            .body
+            .contains(r#"name="robots" content="noindex, follow""#)
+    );
+    assert!(
+        second
+            .body
+            .contains(r#"rel="canonical" href="https://memes.example/en/explore""#)
+    );
     assert!(
         page.body
             .contains(&format!(r#"hreflang="ko" href="{SITE}/explore""#))
@@ -893,6 +932,8 @@ async fn locale_explore_finds_the_twenty_four_after_ineligible_windows() {
             .contains(&format!(r#"hreflang="en" href="{SITE}/en/explore""#))
     );
     assert!(entry(&get(app, "/sitemap.xml").await.body, "/en/explore").is_some());
+    let first_meme = get(app, "/en/memes/q1en0025-renewal-l2-explore-25").await;
+    assert!(first_meme.body.contains("<main><article"));
     cleanup().await;
 }
 

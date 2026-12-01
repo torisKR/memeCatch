@@ -1345,8 +1345,6 @@ document.addEventListener("disclosure", (event) => {
 }
 {
     const MAX_TURNS = 6;
-    const STILL = "/images/meme-chat/mascot-idle.png";
-    const LOOP = "/images/meme-chat/mascot-wave.gif";
     const ERRORS = { 429: "limited", 504: "timeout", 400: "invalid", 413: "invalid" };
     const isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
     const isChatItem = (value) => isRecord(value)
@@ -1370,7 +1368,6 @@ document.addEventListener("disclosure", (event) => {
         if (!character || character.dataset.characterState === state)
             return;
         character.dataset.characterState = state;
-        character.querySelector("img").src = state === "ready" || state === "found" ? STILL : LOOP;
         character.querySelector(".meme-chatbot-character-state")?.remove();
         const icon = chat.root.querySelector(`template[data-chat-icon="${state === "found" ? "ready" : state}"]`);
         if (icon)
@@ -3497,6 +3494,7 @@ for (const visual of document.querySelectorAll("[data-house-visual]")) {
         const fallback = image.dataset.stillFallback;
         if (!fallback || image.naturalWidth > 120 || image.src === fallback)
             return;
+        image.removeAttribute("srcset");
         image.src = fallback;
     };
     const onStill = (event) => {

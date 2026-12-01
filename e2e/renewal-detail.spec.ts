@@ -80,12 +80,22 @@ for (const width of [390, 1280]) {
     });
 
     test("the original scene is a still until it is played", async ({ page }) => {
+      await page.route("https://i.ytimg.com/vi/**", (route) => route.fulfill({
+        path: "public/images/meme-chat/mascot-idle.png",
+      }));
       await page.goto(DETAILS[0], { waitUntil: "domcontentloaded" });
       const scene = page.locator('section[aria-labelledby="meme-scene"]');
       await expect(scene.locator("iframe")).toHaveCount(0);
       await expect(page.locator("main iframe")).toHaveCount(0);
       const play = scene.locator("button[data-youtube]");
       await expect(play).toHaveAccessibleName(/장면 재생/);
+      const still = play.locator("img");
+      await expect(still).toHaveAttribute("srcset", /hqdefault\.jpg 480w, .*maxresdefault\.jpg 1280w/);
+      if (width === 390) {
+        await expect.poll(() => still.evaluate((image) => (image as HTMLImageElement).currentSrc))
+          .toMatch(/\/hqdefault\.jpg$/);
+      }
+      await expect(page.locator("[data-chat-launcher] img")).toHaveAttribute("src", /mascot-idle\.png$/);
       // The box keeps the video's shape before anything loads.
       const box = await scene.locator("[data-youtube-box]").boundingBox();
       expect(Math.abs(box!.width / box!.height - 16 / 9)).toBeLessThan(0.02);

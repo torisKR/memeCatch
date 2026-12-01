@@ -81,7 +81,7 @@ fn language_selector(frame: &Frame) -> Markup {
             }
             span aria-hidden="true" { (locale.info().short) }
             (lucide("chevron-down", "h-3.5 w-3.5 text-muted", "2", CHEVRON_DOWN))
-            select data-locale-select aria-label=(locale.messages().language_menu) class="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0" {
+            select data-locale-select aria-label=(locale.messages().language_menu) class="absolute inset-0 h-full w-full cursor-pointer appearance-none text-base opacity-0" {
                 @for option in options {
                     option value=(option.code()) selected[option.code() == locale.code()] data-dest=[locale_destination(frame.path_and_query, option.code())] {
                         (option.info().flag) " " (option.info().name)

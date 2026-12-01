@@ -240,6 +240,7 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
             hubs.len()
         )),
         canonical: Some(INDEX_PATH.to_owned()),
+        robots: Some(NOINDEX_FOLLOW),
         ..Head::default()
     };
     let main = html! {

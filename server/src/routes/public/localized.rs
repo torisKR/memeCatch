@@ -403,12 +403,13 @@ pub(crate) async fn load_discovery_ids(db: &Db) -> Result<HashSet<String>, sqlx:
 /// `getLocalizedExploreMemes(locale, sort)`: the explore list's candidates
 /// in the order the planner compiles (the trend order lands on the embedded
 /// row, so the rows come by `meme_id`, or by `updated_at` first for
-/// `?sort=recent`), of which the first 24 that pass. `Err` is the
+/// `?sort=recent`), returning one page of eligible entries plus a lookahead. `Err` is the
 /// "unavailable" status.
 pub(crate) async fn explored(
     db: &Db,
     locale: &'static str,
     recent: bool,
+    page: usize,
 ) -> Result<Vec<LocalizedMeme>, sqlx::Error> {
     const CANDIDATES: i32 = 400;
     let order = if recent {
@@ -426,6 +427,7 @@ pub(crate) async fn explored(
             let statuses = PUBLIC_STATUSES.map(str::to_owned).to_vec();
             let mut listed = Vec::new();
             let mut offset = 0;
+            let mut skip = page.saturating_sub(1).saturating_mul(EXPLORE_ITEMS);
             loop {
                 let rows: Vec<String> = sqlx::query_scalar(sqlx::AssertSqlSafe(sql.as_str()))
                     .persistent(false)
@@ -441,9 +443,13 @@ pub(crate) async fn explored(
                     let parsed: TranslationRow = serde_json::from_str(row)
                         .map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
                     if let Some(mut meme) = parsed.into_overlaid(locale) {
+                        if skip > 0 {
+                            skip -= 1;
+                            continue;
+                        }
                         with_card_contents(&mut meme, row);
                         listed.push(meme);
-                        if explore_is_indexable(listed.len()) {
+                        if listed.len() > EXPLORE_ITEMS {
                             return Ok(listed);
                         }
                     }

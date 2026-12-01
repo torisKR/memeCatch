@@ -88,12 +88,12 @@ fn main(count: Option<usize>) -> Markup {
                             li { "공식 채널에서 원본 장면과 화질을 확인합니다." }
                             li { "독립된 출처 두 곳 이상을 대조합니다." }
                             li { "뜻과 유래를 쓰고 실제 용례로 사용 안전 신호를 정합니다." }
-                            li { "검수를 마치면 공개하고 오류가 확인되면 고칩니다." }
+                            li { "설명과 출처, 영상이 공개 조건을 충족하면 공개합니다. 검토 기록이 있는 문서에는 검토일을 표시합니다." }
                         }
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "AI를 어디에 쓰나" }
-                        p { "자료 검색과 글·번역의 초안에 AI를 활용합니다. 공개 문장은 편집자가 출처와 대조해 고칩니다. 편집자 검수를 거쳐 공개합니다." }
+                        p { "자료 검색과 글·번역 초안에 AI를 활용합니다. 확인된 오류는 원문을 대조해 고치고 정정 기록에 남깁니다." }
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "외부 자료" }
@@ -102,6 +102,10 @@ fn main(count: Option<usize>) -> Markup {
                             a class=(LINK) href="/editorial#external-materials" { "외부 자료와 라이선스" }
                             "에 공개합니다."
                         }
+                    }
+                    section class=(SECTION) {
+                        h2 class=(HEADING) { "자체 제작" }
+                        p { a class=(LINK) href="/originals" { "밈캐치가 그린 오리지널 밈 보기" } }
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "수익과 독립성" }

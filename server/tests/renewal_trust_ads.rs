@@ -134,6 +134,10 @@ async fn about_and_editorial_have_no_stale_claims() {
             "누구나 무료로 쓰는 커뮤니티",
             "실시간 조회 데이터",
             "이 판정의 근거",
+            "문장 끝에 번호를 붙여",
+            "편집자 검수를 거쳐 공개",
+            "유행 단계를",
+            "편집자가 최근에 확인한 용례",
         ] {
             assert!(!response.body.contains(stale), "{path} contains {stale}");
         }
@@ -142,12 +146,34 @@ async fn about_and_editorial_have_no_stale_claims() {
             assert!(response.body.contains("제작용 소재"));
             assert!(response.body.contains("CC BY-SA 2.0 KR"));
             assert!(response.body.contains("KMDb"));
+            assert!(response.body.contains("문서 끝의 번호가 붙은 출처 목록"));
+            assert!(response.body.contains("720p 이상"));
+            assert!(response.body.contains("검토일이 있는 문서"));
+        } else {
+            assert!(response.body.contains(r#"href="/originals""#));
         }
     }
     assert_eq!(editorial::corrections_for("nonexistent"), 0);
     let contact = get(app, "/contact").await;
     assert!(contact.body.contains("id=\"correction\""));
     assert!(contact.body.contains("정정 제보"));
+}
+
+#[tokio::test]
+async fn search_views_are_noindex_and_privacy_table_can_receive_focus() {
+    let app = spawn_app(config(UNUSED_DATABASE_URL, &[])).await;
+    for path in ["/search", "/search?q=example", "/en/search?q=example"] {
+        let response = get(app, path).await;
+        assert_eq!(response.status, StatusCode::OK);
+        assert!(
+            response
+                .body
+                .contains(r#"name="robots" content="noindex, follow""#),
+            "{path}"
+        );
+    }
+    let response = get(app, "/privacy").await;
+    assert!(response.body.contains(r#"tabindex="0" role="region""#));
 }
 
 #[tokio::test]

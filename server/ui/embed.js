@@ -178,6 +178,7 @@
   const checkStill = (image) => {
     const fallback = image.dataset.stillFallback;
     if (!fallback || image.naturalWidth > 120 || image.src === fallback) return;
+    image.removeAttribute("srcset");
     image.src = fallback;
   };
   const onStill = (event) => {

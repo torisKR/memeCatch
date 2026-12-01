@@ -8,7 +8,7 @@ use crate::pages::i18n::routing::{localized_static_path, parse_locale_path};
 
 /// `CONTACT_EMAIL` in lib/site.ts.
 const CONTACT_EMAIL: &str = "toris@toris.kr";
-const FOOTER_LINK: &str = "-mx-1 inline-flex min-h-11 items-center px-1 font-medium text-muted underline decoration-transparent decoration-2 underline-offset-4 transition-[color,text-decoration-color] hover:text-foreground hover:decoration-flame-500 focus-visible:decoration-flame-500";
+const FOOTER_LINK: &str = "-mx-1 inline-flex min-h-11 min-w-11 items-center px-1 font-medium text-muted underline decoration-transparent decoration-2 underline-offset-4 transition-[color,text-decoration-color] hover:text-foreground hover:decoration-flame-500 focus-visible:decoration-flame-500";
 
 pub fn footer(frame: &Frame) -> Markup {
     let locale = frame.locale;

@@ -1,6 +1,6 @@
 //! The card `GET /memes/{key}/export` downloads (`renderMemeCard` of
 //! lib/meme-card.tsx): the logo row, the title and its one-line meaning,
-//! the safety badge and the lifecycle gauge, and the `catchmeme.com`
+//! the safety badge, and the `catchmeme.com`
 //! watermark, in three templates and two formats.
 //!
 //! The layout is built as SVG by hand (a column whose three
@@ -14,7 +14,7 @@ use super::share_fonts::{Script, ShareFonts};
 use super::svg_open;
 use crate::og::font::Font;
 
-/// `CARD_TEMPLATES`: background, text, secondary text, accent, empty cell.
+/// `CARD_TEMPLATES`: background, text, secondary text and accent.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Template {
     Classic,
@@ -27,7 +27,6 @@ struct Colors {
     fg: &'static str,
     sub: &'static str,
     accent: &'static str,
-    cell: &'static str,
 }
 
 impl Template {
@@ -55,21 +54,18 @@ impl Template {
                 fg: "#f0efec",
                 sub: "#9c99a3",
                 accent: "#ff6b47",
-                cell: "#26262c",
             },
             Self::Minimal => Colors {
                 bg: "#faf9f7",
                 fg: "#1a1a1e",
                 sub: "#6b6870",
                 accent: "#ff6b47",
-                cell: "#e7e5e0",
             },
             Self::Bold => Colors {
                 bg: "#ff6b47",
                 fg: "#ffffff",
                 sub: "#ffe6de",
                 accent: "#ffffff",
-                cell: "#ffffff",
             },
         }
     }
@@ -113,8 +109,6 @@ pub struct ExportCard {
     pub summary: String,
     /// `safety_level`; an unknown value is drawn as `yellow`.
     pub safety: String,
-    /// `lifecycle_status`; an unknown value is drawn as `active`.
-    pub lifecycle: String,
     pub locale: String,
     pub template: Template,
     pub format: Format,
@@ -131,24 +125,16 @@ fn safety(level: &str) -> (&'static str, &'static str, &'static str) {
     }
 }
 
-/// `LIFECYCLE_STATUS[status].flame` and `LIFE_COLOR[status]`.
-fn lifecycle(status: &str) -> (usize, &'static str) {
-    match status {
-        "rising" => (4, "#ff6b47"),
-        "cooling" => (2, "#7d93aa"),
-        "archived" => (1, "#6f6a60"),
-        _ => (3, "#ffb054"),
-    }
-}
-
-/// `CARD_COPY[locale]`: the tagline, the safety label, the lifecycle label.
-fn copy(locale: &str, safety: &str, lifecycle: &str) -> (&'static str, &'static str, &'static str) {
-    let index = |order: [&str; 4], value: &str, fallback: usize| {
-        order.iter().position(|v| *v == value).unwrap_or(fallback)
+/// `CARD_COPY[locale]`: the tagline and the safety label.
+fn copy(locale: &str, safety: &str) -> (&'static str, &'static str) {
+    let index = |values: [&str; 4], value: &str, default: usize| {
+        values
+            .iter()
+            .position(|candidate| *candidate == value)
+            .unwrap_or(default)
     };
     let s = index(["green", "yellow", "gray", "red"], safety, 1);
-    let l = index(["rising", "active", "cooling", "archived"], lifecycle, 1);
-    let (tagline, safeties, lifecycles): (&str, [&str; 4], [&str; 4]) = match locale {
+    let (tagline, safeties): (&str, [&str; 4]) = match locale {
         "en" => (
             "Korean Memes Explained",
             [
@@ -157,30 +143,25 @@ fn copy(locale: &str, safety: &str, lifecycle: &str) -> (&'static str, &'static 
                 "Past its prime",
                 "Risky to use",
             ],
-            ["Rising", "Active", "Cooling", "Archived"],
         ),
         "ja" => (
             "韓国ミームをわかりやすく解説",
             ["使ってOK", "文脈に注意", "旬を過ぎた", "使用注意"],
-            ["急上昇", "流行中", "落ち着き中", "懐かしミーム"],
         ),
         "zh" => (
             "看懂韩国网络迷因",
             ["可以使用", "注意语境", "已经过时", "谨慎使用"],
-            ["上升中", "流行中", "降温中", "怀旧迷因"],
         ),
         "zh-tw" => (
             "看懂韓國網路迷因",
             ["可以使用", "注意語境", "已經過時", "謹慎使用"],
-            ["上升中", "流行中", "降溫中", "懷舊迷因"],
         ),
         _ => (
             "그 밈, 3초 안에 알려드려요",
             ["써도 됨", "맥락 주의", "이미 늦음", "쓰면 위험"],
-            ["급상승", "유행 중", "식는 중", "추억 밈"],
         ),
     };
-    (tagline, safeties[s], lifecycles[l])
+    (tagline, safeties[s])
 }
 
 /// `truncate(text, max)`: at most `max` UTF-16 units, the last one an
@@ -268,9 +249,7 @@ impl ExportCard {
         } else {
             (safety_bg, safety_fg)
         };
-        let (flame, life_color) = lifecycle(&self.lifecycle);
-        let life_fg = if bold { "#ffffff" } else { life_color };
-        let (tagline, safety_label, life_label) = copy(&self.locale, &self.safety, &self.lifecycle);
+        let (tagline, safety_label) = copy(&self.locale, &self.safety);
         let title = truncate(
             if self.title.is_empty() {
                 "밈캐치"
@@ -327,22 +306,13 @@ impl ExportCard {
         );
         let middle_gap = if story { 32.0 } else { 22.0 };
         let middle_h = title.height + middle_gap + summary.height;
-        // Bottom: the badge (border 2, padding 14 × 30) and the gauge.
+        // Bottom: the badge (border 2, padding 14 × 30).
         let icon = line(icon, 30.0);
         let safety_text = line(safety_label, 32.0);
         let badge_inner = icon.height.max(safety_text.height);
         let badge_w = 2.0 + 30.0 + icon.width + 14.0 + safety_text.width + 30.0 + 2.0;
         let badge_h = 2.0 + 14.0 + badge_inner + 14.0 + 2.0;
-        let life = line(life_label, 30.0);
-        let cells_w = 4.0 * 44.0 + 3.0 * 8.0;
-        let gauge_w = cells_w + 16.0 + life.width;
-        let gauge_h = life.height.max(20.0);
-        let bottom_h = if story {
-            badge_h + 28.0 + gauge_h
-        } else {
-            badge_h.max(gauge_h)
-        };
-        let spread = ((h - 2.0 * pad_y - top_h - middle_h - bottom_h) / 2.0).max(0.0);
+        let spread = ((h - 2.0 * pad_y - top_h - middle_h - badge_h) / 2.0).max(0.0);
 
         let mut svg = svg_open(width, height);
         svg.push_str(&format!(
@@ -366,12 +336,7 @@ impl ExportCard {
         y += title.height + middle_gap;
         svg.push_str(&summary.paint(pad_x, y, colors.sub, None));
 
-        let bottom = h - pad_y - bottom_h;
-        let badge_y = if story {
-            bottom
-        } else {
-            bottom + (bottom_h - badge_h) / 2.0
-        };
+        let badge_y = h - pad_y - badge_h;
         svg.push_str(&format!(
             r#"<rect x="{}" y="{}" width="{}" height="{}" rx="{}" fill="{badge_bg}" stroke="{badge_fg}" stroke-width="2"/>"#,
             pad_x + 1.0,
@@ -392,30 +357,6 @@ impl ExportCard {
             icon_x + icon.width + 14.0,
             content_y + (badge_inner - safety_text.height) / 2.0,
             badge_fg,
-            None,
-        ));
-
-        let (gauge_x, gauge_y) = if story {
-            (pad_x, bottom + badge_h + 28.0)
-        } else {
-            (w - pad_x - gauge_w, bottom + (bottom_h - gauge_h) / 2.0)
-        };
-        for cell in 0..4u8 {
-            let fill = if usize::from(cell) < flame {
-                life_fg
-            } else {
-                colors.cell
-            };
-            svg.push_str(&format!(
-                r#"<rect x="{}" y="{}" width="44" height="20" rx="6" fill="{fill}"/>"#,
-                gauge_x + f64::from(cell) * 52.0,
-                gauge_y + (gauge_h - 20.0) / 2.0
-            ));
-        }
-        svg.push_str(&life.paint(
-            gauge_x + cells_w + 16.0,
-            gauge_y + (gauge_h - life.height) / 2.0,
-            life_fg,
             None,
         ));
 
@@ -444,7 +385,6 @@ mod tests {
                 "상대의 말을 받아치며 대화를 끝내는 초등학생발 유행어로, 길게 쓰면 두 줄이 된다"
                     .into(),
             safety: "green".into(),
-            lifecycle: "cooling".into(),
             locale: locale.into(),
             template,
             format,
@@ -460,7 +400,7 @@ mod tests {
     }
 
     #[test]
-    fn every_template_and_format_draws_a_card_of_its_size() {
+    fn every_template_and_format_draws_a_card_without_a_lifecycle_gauge() {
         for template in [Template::Classic, Template::Minimal, Template::Bold] {
             for format in [Format::Card, Format::Story] {
                 for locale in ["ko", "en", "ja", "zh", "zh-tw"] {
@@ -471,9 +411,10 @@ mod tests {
                     let (width, height) = format.size();
                     assert_eq!((reader.info().width, reader.info().height), (width, height));
                     assert!(svg.contains(template.colors().bg), "{template:?}");
+                    assert!(!svg.contains(r#"width="44" height="20""#));
                     // Every text is glyph paths.
                     assert!(
-                        svg.matches("<path").count() >= 8,
+                        svg.matches("<path").count() >= 7,
                         "{template:?} {format:?} {locale}"
                     );
                 }
@@ -487,11 +428,11 @@ mod tests {
         for text in [
             "●▲◌×",
             "밈캐치 catchmeme.com",
-            "그 밈, 3초 안에 알려드려요 써도 됨 맥락 주의 이미 늦음 쓰면 위험 급상승 유행 중 식는 중 추억 밈",
+            "그 밈, 3초 안에 알려드려요 써도 됨 맥락 주의 이미 늦음 쓰면 위험",
             "Korean Memes Explained Safe to use Context needed Past its prime Risky",
-            "韓国ミームをわかりやすく解説 使ってOK 文脈に注意 旬を過ぎた 使用注意 急上昇 流行中 落ち着き中 懐かしミーム",
-            "看懂韩国网络迷因 可以使用 注意语境 已经过时 谨慎使用 上升中 降温中 怀旧迷因",
-            "看懂韓國網路迷因 注意語境 已經過時 謹慎使用 降溫中 懷舊迷因",
+            "韓国ミームをわかりやすく解説 使ってOK 文脈に注意 旬を過ぎた 使用注意",
+            "看懂韩国网络迷因 可以使用 注意语境 已经过时 谨慎使用",
+            "看懂韓國網路迷因 注意語境 已經過時 謹慎使用",
         ] {
             for c in text.chars().filter(|c| !c.is_whitespace()) {
                 assert!(

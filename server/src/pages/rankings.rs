@@ -17,7 +17,7 @@ use serde::Deserialize;
 use super::document::{self, Head, ShareImage};
 use super::i18n::Locale;
 use super::kit::{self, Icon};
-use super::labels::{Lifecycle, SafetyLevel};
+use super::labels::SafetyLevel;
 use super::{DYNAMIC_PAGE_CACHE, html_in, json_ld, path_and_query};
 use crate::AppState;
 use crate::routes::public::csp_report::now_ms;
@@ -223,6 +223,8 @@ async fn render(
 fn live_head(site: &document::Site, title: &str, description: &str) -> Head {
     Head {
         title: title.to_owned(),
+        // Closed (02-plan §5): with little traffic the board is no signal.
+        robots: Some("noindex, follow"),
         description: Some(description.to_owned()),
         canonical: Some("/rankings".to_owned()),
         image: Some(ShareImage::site_default(site)),
@@ -250,7 +252,7 @@ fn live(
 ) -> Markup {
     let for_schema = fallback.unwrap_or(today);
     html! {
-        main class="mx-auto max-w-site px-4 py-6" data-ads=[site.ads_client()] {
+        main class="mx-auto max-w-site px-4 py-6" {
             @if !for_schema.is_empty() { (schema(site, for_schema)) }
             h1 class="page-title" { "밈캐치 내 급상승" }
             p class="page-lede" { "밈캐치 내부 조회·반응 신호를 기준으로 모았어요." }
@@ -336,16 +338,6 @@ fn safety_icon(level: SafetyLevel) -> &'static str {
     }
 }
 
-/// `LIFECYCLE_STATUS[status].token`.
-fn lifecycle_token(status: &str) -> &'static str {
-    match status {
-        "rising" => "life-rising",
-        "cooling" => "life-cooling",
-        "archived" => "life-archived",
-        _ => "life-active",
-    }
-}
-
 /// `RankItem`.
 fn rank_item(meme: &RankedMeme, rank: usize) -> Markup {
     let safety = SafetyLevel::parse(&meme.safety_level);
@@ -365,12 +357,6 @@ fn rank_item(meme: &RankedMeme, rank: usize) -> Markup {
                             span aria-hidden="true" { (safety_icon(safety)) }
                             (safety.label())
                         }
-                        span class="inline-flex items-center gap-1 text-sm font-medium" style=(format!("color:var(--{})", lifecycle_token(&meme.lifecycle_status))) {
-                            svg class={"h-3.5 w-3.5 " @if meme.lifecycle_status == "rising" { "flame-rising" }} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {
-                                path d="M12 2c.6 3-0.6 4.7-2 6.3C8.5 10 7 11.7 7 14.5A5.3 5.3 0 0 0 12.3 20 5.7 5.7 0 0 0 18 14.2c0-2.6-1.3-4.4-2.6-5.9-.4 1-.9 1.7-1.8 2.2.2-3.2-.4-6.3-1.6-8.5Z" {}
-                            }
-                            (Lifecycle::parse(&meme.lifecycle_status).label())
-                        }
                     }
                 }
             }
@@ -381,7 +367,7 @@ fn rank_item(meme: &RankedMeme, rank: usize) -> Markup {
 /// `PublishedWeeklyList`.
 fn published(memes: &[RankedMeme], site: &document::Site) -> Markup {
     html! {
-        main class="mx-auto max-w-site px-4 py-6" data-ads=[site.ads_client()] {
+        main class="mx-auto max-w-site px-4 py-6" {
             (schema(site, memes))
             h1 class="page-title" { "이번 주 많이 본 밈" }
             p class="page-lede" { "공개된 밈 기록에서 최근 글을 모았어요." }

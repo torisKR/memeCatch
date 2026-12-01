@@ -264,7 +264,7 @@ fn review(submission: &Submission, claimed_by_me: bool, has_openai_key: bool) ->
                     }
                     label class="block" { span class="mb-1 block text-base font-medium" { "태그 (쉼표로 구분)" } input class=(INPUT) value=(submission.tags.join(", ")) data-admin-field="tags"; }
                     p class="text-sm text-muted" { "승인하면 밈이 생성되고 검수 상태가 대기 → 사실 확인 → 저작권 확인 → 게시 순서로 전이돼요. (신호등 라벨: " (legend) ")" }
-                    button type="submit" class="min-h-11 rounded-lg bg-accent-strong px-5 text-base font-semibold text-white disabled:opacity-50" { "밈 생성 및 게시" }
+                    button type="submit" class="min-h-11 rounded-lg bg-accent-strong px-5 text-base font-semibold text-white disabled:opacity-50" { "밈 생성 및 검수" }
                 }
             }
             template data-admin-form="reject" {

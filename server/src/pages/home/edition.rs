@@ -1,8 +1,8 @@
-//! `GET /{locale}` (`app/[locale]/page.tsx`, with the `[locale]` layout):
-//! a translated edition's home. The same `HomeExperience` as `/`, in the
-//! edition's language, without the Korean home's daily quiz, battle and
-//! edition hint; its deck is the newest reviewed translations
-//! (`getLocalizedFeaturedMemes`), topped up with curated memes.
+//! `GET /{locale}`: a translated edition's home. The same page as `/` in
+//! the edition's language (02-plan §6.1), with the newest reviewed
+//! translations (`getLocalizedFeaturedMemes`) in place of the Korean-only
+//! weekly issue and category hubs. It links only those translations: a
+//! Korean meme has no page under an edition's path.
 
 use std::cmp::Ordering;
 use std::sync::Arc;
@@ -13,14 +13,13 @@ use axum::response::Response;
 use maud::{Markup, PreEscaped, html};
 use serde_json::json;
 
-use super::sections::Entry;
-use super::{CACHE, HOME_TTL, copy, experience, guaranteed, head, localized};
+use super::{CACHE, HOME_TTL, MAIN, copy, front, head, localized};
 use crate::AppState;
 use crate::pages::cache::Freshness;
 use crate::pages::cache::Keyed;
 use crate::pages::document::{self, Site};
 use crate::pages::i18n::Locale;
-use crate::pages::{html_in, path_and_query};
+use crate::pages::{html_in, meme_card, path_and_query};
 use crate::routes::public::js_date;
 use crate::routes::public::labels::meme_path;
 use crate::routes::public::localized::{LocalizedMeme, featured};
@@ -73,24 +72,18 @@ fn newest(available: &[LocalizedMeme]) -> Vec<&LocalizedMeme> {
     sorted
 }
 
-fn deck(code: &'static str, available: &[LocalizedMeme]) -> Vec<Entry> {
-    let copy = copy::copy(code);
-    let live = newest(available)
+/// The cards of the newest translations, linked to their edition pages,
+/// without a phrase card for a picture.
+fn deck(code: &'static str, available: &[LocalizedMeme]) -> Vec<Markup> {
+    newest(available)
         .into_iter()
-        .map(|meme| Entry {
-            href: localized(code, &meme_path(&meme.short_id, &meme.slug)),
-            category_label: copy
-                .seo
-                .categories
-                .get(&meme.card.category)
-                .cloned()
-                .unwrap_or_default(),
-            original_title: Some(meme.original_title.clone()),
-            meme: meme.card.clone(),
-            image_card: None,
+        .enumerate()
+        .map(|(index, meme)| {
+            let href = localized(code, &meme_path(&meme.short_id, &meme.slug));
+            meme_card::card_priority(&meme.card, Some(&href), index < 2, code)
         })
-        .collect();
-    guaranteed(code, copy, live)
+        .filter(|card| !front::is_phrase_card(card))
+        .collect()
 }
 
 /// The page's `@graph`: the edition's `WebSite` and its glossary.
@@ -138,7 +131,9 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .pages
         .home_editions
         .get_or_load(code, || async {
-            featured(&state.db, code, AVAILABLE).await.map(Arc::new)
+            featured(&state.db, code, AVAILABLE, true)
+                .await
+                .map(Arc::new)
         })
         .await
         .inspect_err(|error| tracing::warn!(%error, code, "edition featured memes not read"))
@@ -147,9 +142,9 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let locale = Locale::get(code).expect("an edition is a locale");
     let language = locale.info().lang.as_str();
     let main = html! {
-        main lang=(language) dir="ltr" class="bg-background text-foreground" {
+        main lang=(language) dir="ltr" class=(MAIN) {
             (json_ld(site, code))
-            (experience(site, code, &deck(code, &available), &[]))
+            (front::view(code, copy::copy(code), None, &deck(code, &available), html! {}, None))
         }
     };
     html_in(
@@ -164,4 +159,17 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
             locale,
         ),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_edition_links_only_its_reviewed_translations() {
+        // The curated Korean memes have no page under an edition's path.
+        for code in EDITIONS {
+            assert!(deck(code, &[]).is_empty());
+        }
+    }
 }

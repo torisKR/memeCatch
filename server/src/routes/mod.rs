@@ -26,6 +26,7 @@ pub mod openrouter;
 pub mod ops;
 pub mod origin;
 pub mod public;
+mod publication_guard;
 pub mod request;
 pub mod search;
 pub mod sources;
@@ -43,7 +44,7 @@ use crate::{AppState, headers};
 
 /// The id of every native route. `Routes::add` takes no other id, so this
 /// list cannot fall behind the routes.
-pub const ROUTE_IDS: [&str; 191] = [
+pub const ROUTE_IDS: [&str; 195] = [
     "page-admin-mpe-candidate",
     "page-admin-mpe",
     "admin-action-mpe-reprocess",
@@ -128,6 +129,8 @@ pub const ROUTE_IDS: [&str; 191] = [
     "page-weekly",
     "page-timeline",
     "page-slang",
+    "page-works",
+    "page-work",
     "page-explore",
     "page-global",
     "page-meme-cards",
@@ -137,6 +140,7 @@ pub const ROUTE_IDS: [&str; 191] = [
     "page-rankings",
     "page-search",
     "page-studio",
+    "page-studio-classics",
     "health",
     "media-signed",
     "robots",
@@ -187,6 +191,7 @@ pub const ROUTE_IDS: [&str; 191] = [
     "og-meme",
     "og-meme-locale",
     "meme-export",
+    "content-audit",
     "growth-baseline",
     "saved-state-emails",
     "source-refresh",
@@ -238,7 +243,7 @@ pub const ROUTE_IDS: [&str; 191] = [
 ];
 
 /// The route ids of the pages.
-pub const PAGE_ROUTE_IDS: [&str; 102] = [
+pub const PAGE_ROUTE_IDS: [&str; 105] = [
     "page-admin-mpe-candidate",
     "page-admin-mpe",
     "admin-action-mpe-reprocess",
@@ -322,6 +327,8 @@ pub const PAGE_ROUTE_IDS: [&str; 102] = [
     "page-weekly",
     "page-timeline",
     "page-slang",
+    "page-works",
+    "page-work",
     "page-explore",
     "page-global",
     "page-meme-cards",
@@ -331,6 +338,7 @@ pub const PAGE_ROUTE_IDS: [&str; 102] = [
     "page-rankings",
     "page-search",
     "page-studio",
+    "page-studio-classics",
     "page-forgot-password",
     "page-reset-password",
     "page-login",

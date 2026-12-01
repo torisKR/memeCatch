@@ -93,7 +93,7 @@ fn safe_sources(sources: &[SourceRow]) -> Vec<String> {
         let Some(url) = content_depth::public_source_url(source.source_url.as_deref()) else {
             continue;
         };
-        if seen.insert(content_depth::source_document_key(&url).to_owned()) {
+        if seen.insert(content_depth::source_document_key(&url).into_owned()) {
             safe.push(url);
         }
     }

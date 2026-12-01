@@ -10,8 +10,9 @@ use super::{korean_share, respond};
 use crate::AppState;
 use crate::pages::document::Head;
 
-const TITLE: &str = "개인정보처리방침";
-const DESCRIPTION: &str = "밈캐치 개인정보처리방침 — 수집 항목, 이용 목적, 보관 기간, 이용자 권리.";
+pub const REVISED_ON: &str = "2026-12-01";
+const TITLE: &str = "개인정보처리방침 — 수집 항목·보관 기간·이용자 권리";
+const DESCRIPTION: &str = "밈캐치 가입·로그인과 서비스 이용 중 수집하는 개인정보의 항목, 이용 목적, 보관 기간을 확인하세요. 정보 열람·정정·삭제 등 이용자 권리와 행사 방법도 안내합니다.";
 
 /// The privacy policy. Its robots tag says `index, follow` explicitly.
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
@@ -26,7 +27,10 @@ fn main() -> Markup {
     html! {
         main class="mx-auto max-w-site px-4 pb-16 pt-10" {
             h1 class="page-title" { "개인정보처리방침" }
-            p class="mt-2 text-sm text-muted" { "시행일: 2026년 11월 25일 (이전 방침 시행일: 2026년 8월 18일)" }
+            p class="mt-2 text-sm text-muted" {
+                (super::revision_date(REVISED_ON))
+                " · 기존 방침 시행일 2026년 11월 25일"
+            }
             div class="prose-sm mt-8 max-w-3xl space-y-8 text-base leading-relaxed" {
                 section {
                     h2 class="text-xl font-bold" { "1. 수집하는 개인정보와 방법" }
@@ -80,7 +84,7 @@ fn main() -> Markup {
                 section {
                     h2 class="text-xl font-bold" { "4. 처리 위탁·외부 서비스 및 국외 이전" }
                     p class="mt-3" { "서비스 운영을 위해 아래 업체에 개인정보 처리를 위탁하거나 외부 서비스를 이용합니다. 국외 업체로의 이전은 서비스 이용 시점에 암호화된 네트워크(HTTPS)로 이루어지며, 보유 기간은 회원 탈퇴 또는 위탁 계약 종료 시까지(각 업체의 법정 보관 기간 제외)입니다." }
-                    div class="mt-3 overflow-x-auto" {
+                    div class="mt-3 overflow-x-auto focus-visible:outline-2 focus-visible:outline-accent" tabindex="0" role="region" aria-label="개인정보 보관 기간 표" {
                         table class="w-full min-w-[40rem] border-collapse text-sm" {
                             thead {
                                 tr class="border-b border-border text-left" {
@@ -137,12 +141,12 @@ fn main() -> Markup {
                     p class="mt-3" {
                         "본 서비스는 이용 통계 분석을 위해 "
                         strong { "Google 애널리틱스" }
-                        "를 사용합니다. 수집되는 정보는 익명화된 이용 행태(방문 페이지, 유입 경로, 기기 유형, 문서 내 출처 링크·정정 제보 링크 클릭 — 문서 ID와 플랫폼명만 기록하며 개인을 식별할 수 있는 정보는 포함하지 않습니다)이며 개인을 식별하지 않습니다."
+                        "를 사용합니다. 방문 페이지, 유입 경로, 기기 유형과 문서 내 링크 이용을 집계합니다. 원본 장면 재생 이벤트(meme_video_play)에는 밈의 짧은 문서 ID(short_id)만 전송합니다. 이벤트의 사용자 지정 항목에 이메일이나 이름 같은 개인정보를 넣지 않습니다."
                     }
                     p class="mt-3" {
                         "본 서비스는 광고 게재를 위해 "
                         strong { "Google AdSense" }
-                        "를 사용할 수 있습니다. Google을 포함한 제3자 광고 사업자는 쿠키를 사용해 이용자의 이전 방문 기록을 기반으로 광고를 게재하며, Google의 광고 쿠키 사용으로 이용자에게 맞춤형 광고가 표시될 수 있습니다."
+                        "를 사용할 수 있습니다. 광고 게재 시 Google 등 제3자 광고 사업자가 브라우저에 쿠키를 배치하거나 읽고, 웹 비콘·IP 주소·기기 식별자를 이용해 정보를 수집할 수 있습니다. 이 정보는 광고 게재와 측정에 쓰이며, 이전 방문 기록을 바탕으로 맞춤 광고가 표시될 수 있습니다. 검색 결과에는 광고를 게재하지 않으며, 광고 요청에 검색어와 개인을 식별하는 정보를 넣지 않습니다."
                     }
                     ul class="mt-3 list-disc space-y-1.5 pl-5" {
                         li {
@@ -151,11 +155,13 @@ fn main() -> Markup {
                             "에서 맞춤 광고를 해제할 수 있습니다."
                         }
                         li {
-                            "제3자 광고 사업자의 쿠키 사용은 "
-                            a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener noreferrer" class="text-accent-text underline underline-offset-2" { "Google 광고 정책" }
+                            "쿠키 등 광고 관련 정보의 사용 방식은 "
+                            a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer" class="text-accent-text underline underline-offset-2" { "Google이 파트너 사이트의 정보를 사용하는 방식" }
                             "을 참고하세요."
                         }
                     }
+                    p class="mt-3" { "광고가 활성화된 경우 유럽 경제 지역(EEA)·영국·스위스 방문자에게 Google의 동의 메시지가 표시됩니다. 동의 설정은 메시지에서 선택하고 언제든 다시 열어 바꿀 수 있습니다." }
+                    p class="mt-3" { "밈캐치는 일반 대중을 대상으로 운영하며 아동 대상 서비스로 지정하지 않습니다." }
                 }
                 section {
                     h2 class="text-xl font-bold" { "7. 개인정보의 안전성 확보 조치" }

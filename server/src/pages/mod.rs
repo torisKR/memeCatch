@@ -5,6 +5,7 @@
 pub mod about;
 pub mod account;
 pub mod admin;
+pub mod ads;
 pub mod cache;
 pub mod chrome;
 pub mod collections;
@@ -15,10 +16,12 @@ pub mod directory;
 pub mod directory_order;
 pub mod document;
 pub mod documents;
+pub mod editor;
 pub mod error;
 pub mod explore;
 pub mod global;
 pub mod home;
+pub mod hubs;
 pub mod i18n;
 pub mod json_ld;
 pub mod kit;
@@ -37,9 +40,12 @@ pub mod search;
 pub mod slang;
 pub mod studio;
 pub mod timeline;
+pub(crate) mod video_audit;
 pub mod weekly;
+pub mod works;
 
 use std::sync::Arc;
+use std::sync::atomic::Ordering;
 use std::time::Duration;
 
 use axum::Router;
@@ -140,8 +146,7 @@ pub struct Shared {
     home: Timed<home::Data>,
     /// The reviewed translations of each edition's home (`home/edition.rs`).
     home_editions: Keyed<&'static str, home::edition::Featured>,
-    /// The vote highlights of /news (`news.rs`).
-    news: Timed<news::Highlights>,
+    pub(crate) sitemap: crate::routes::public::sitemap::SitemapCache,
     /// The ids of the discovery index (`explore.rs`).
     discovery: Timed<Arc<Vec<String>>>,
     /// The rate limits and read slots of `/api/explore/previews`, which the
@@ -184,7 +189,10 @@ impl Pages {
                 url: config.site_url.clone(),
                 ga_id: config.ga_id.clone(),
                 adsense_client: config.adsense_client.clone(),
-                adsense_auto_ads: config.adsense_auto_ads,
+                ads_loader: config.ads_loader,
+                ads_slots: config.ads_slots,
+                adsense_slot_inarticle: config.adsense_slot_inarticle.clone(),
+                adsense_slot_display: config.adsense_slot_display.clone(),
                 css_href: format!("{ASSET_PREFIX}{css_name}"),
                 js_href: format!("{ASSET_PREFIX}{js_name}"),
                 page_js: page_js
@@ -195,6 +203,7 @@ impl Pages {
                     .iter()
                     .map(|(name, file, _)| (*name, format!("{ASSET_PREFIX}{file}")))
                     .collect(),
+                works_public: Default::default(),
             },
             css_name,
             js_name,
@@ -210,8 +219,8 @@ impl Pages {
             collections: collections::lists(&freshness),
             timeline: Timed::new(timeline::TIMELINE_TTL, &freshness),
             retired_cards: Timed::new(retired::RETIRED_CARDS_TTL, &freshness),
+            sitemap: crate::routes::public::sitemap::SitemapCache::new(&freshness),
             discovery: Timed::new(explore::DISCOVERY_TTL, &freshness),
-            news: Timed::new(news::HIGHLIGHTS_TTL, &freshness),
             home: home::cache(&freshness),
             home_editions: home::edition::cache(&freshness),
             rankings: Arc::new(RankingsVisibility::new(&freshness)),
@@ -249,6 +258,8 @@ pub fn router(state: &AppState) -> Router<AppState> {
         )
         .add("page-about", "/about", get(about::page))
         .add("page-meme", "/memes/{key}", get(meme_detail::page))
+        .add("page-works", works::INDEX_PATH, get(works::index))
+        .add("page-work", "/works/{slug}", get(works::page))
         .add_all(
             "page-locale-meme",
             &meme_detail::edition::paths(),
@@ -257,6 +268,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .add("page-memes", "/memes", get(directory::page))
         .add("page-collections", "/collections", get(collections::index))
         .add("page-weekly", "/weekly", get(weekly::page))
+        .add("page-weekly", "/weekly/{slug}", get(weekly::issue_page))
         .add("page-timeline", "/timeline", get(timeline::page))
         .add("page-slang", "/slang", get(slang::page))
         .add("page-explore", "/explore", get(explore::page))
@@ -287,6 +299,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
             get(locale_search::page),
         )
         .add("page-studio", "/studio", get(studio::page))
+        .add(
+            "page-studio-classics",
+            "/studio/classics",
+            get(studio::classics::page),
+        )
         .add("page-quiz-result", "/quiz/r/{token}", get(quiz::result))
         .add(
             "page-collection",
@@ -379,6 +396,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
             "/_axum/search/body",
             get(search::body_fragment),
         )
+        .add(
+            "page-search",
+            "/_axum/search/suggestions",
+            get(search::suggestions),
+        )
         .add_all(
             "page-locale-search",
             &locale_search::body_paths(),
@@ -441,7 +463,8 @@ async fn frame_fragment(
             locale,
             path_and_query: &path,
         };
-        Ok::<_, std::convert::Infallible>(Arc::from(chrome::fragment(&frame).to_string()))
+        let works = state.pages.site.works_public.load(Ordering::Relaxed);
+        Ok::<_, std::convert::Infallible>(Arc::from(chrome::fragment(&frame, works).to_string()))
     };
     let Ok(body) = state
         .pages
@@ -454,6 +477,19 @@ async fn frame_fragment(
             (CACHE_CONTROL, DYNAMIC_PAGE_CACHE),
         ],
         body.to_string(),
+    )
+        .into_response()
+}
+
+/// A permanent redirect (301) to `location`, a path of this site: a page
+/// the renewal folded into another (02-plan §5.2).
+pub fn moved(location: &str) -> Response {
+    (
+        StatusCode::MOVED_PERMANENTLY,
+        [
+            (axum::http::header::LOCATION, location.to_owned()),
+            (CACHE_CONTROL, "public, max-age=3600".to_owned()),
+        ],
     )
         .into_response()
 }

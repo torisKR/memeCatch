@@ -1,7 +1,7 @@
 //! `POST /api/memes/semantic-search`: `app/api/memes/semantic-search/route.ts`,
 //! `searchMemeReferences` (lib/meme-reference-search.server.ts) and the
 //! keyword search it falls back to, `searchMemes` (lib/queries.ts) with the
-//! curated cards and the presentation merge. Route id `memes-semantic-search`.
+//! publication gate and the presentation merge. Route id `memes-semantic-search`.
 //!
 //! Every answer is the keyword search, with reason `disabled` (semantic
 //! search off, as in production) or `model_unavailable`. The semantic path
@@ -10,7 +10,7 @@
 
 use std::collections::HashSet;
 use std::net::SocketAddr;
-use std::sync::{Arc, LazyLock};
+use std::sync::Arc;
 
 use axum::Router;
 use axum::extract::{ConnectInfo, Request, State};
@@ -18,29 +18,19 @@ use axum::http::StatusCode;
 use axum::http::header::{CACHE_CONTROL, RETRY_AFTER};
 use axum::response::Response;
 use axum::routing::post;
-use serde::de::IgnoredAny;
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
-use unicode_normalization::UnicodeNormalization;
 use url::Url;
 
 use super::Routes;
-use super::public::content_depth::{self, ContentRef, DepthInput, SourceRef};
 use super::public::csp_report::now_ms;
 use super::public::js;
 use super::public::rate_limit::{self, RateLimit, RateLimiter};
 use super::request::{self, Json, SiteOrigin};
 use crate::AppState;
-use crate::db::{DbIdentity, IdentityOptions};
 
 const MAX_BODY_BYTES: usize = 2048;
 const LIMIT: usize = 20;
 const WINDOW_MS: i64 = 60_000;
-/// `searchMemes` asks for `Math.max(limit, 50)` and keeps 50 listable rows.
-const ROWS: usize = 50;
-// What lib/db/execute.ts compiles for `rpc("search_memes", …).select(INDEXABLE_LIST_SELECT).in(…)`.
-const SEARCH_SQL: &str = r#"WITH __q AS (SELECT r1."id", r1."short_id", r1."slug", r1."title", r1."summary", r1."category", r1."safety_level", r1."lifecycle_status", r1."media_type", r1."origin_year", r1."trend_score", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2."thumbnail_url", r2."is_representative", r2."platform", r2."url", r2."content_id", r2."availability", r2."moderation_status", r2."manual_video_verified", r2."type" FROM public."meme_contents" r2 WHERE r2."meme_id" = r1."id" AND TRUE) e) AS "meme_contents", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."source_url", r3."hidden_from_public" FROM public."meme_sources" r3 WHERE r3."meme_id" = r1."id" AND TRUE) e) AS "meme_sources", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r4."tag_id" FROM public."meme_tags_map" r4 WHERE r4."meme_id" = r1."id" AND TRUE) e) AS "meme_tags_map", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r5."market_code", r5."role", r5."review_state" FROM public."meme_market_profiles" r5 WHERE r5."meme_id" = r1."id" AND TRUE) e) AS "meme_market_profiles" FROM public."search_memes"("p_query" => $1, "p_limit" => $2) r1 WHERE r1."moderation_status"::text = ANY($3::text[])) SELECT row_to_json(__q)::text FROM __q"#;
-
 /// `MemeReference`: what each result carries.
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
 pub(crate) struct Reference {
@@ -57,64 +47,6 @@ struct Keyword {
     mode: &'static str,
     reason: &'static str,
     items: Vec<Reference>,
-}
-
-/// One curated meme, from `curated.json` (`parity/curated-search-catalog.mjs`).
-#[derive(Deserialize)]
-struct Curated {
-    #[serde(flatten)]
-    reference: Reference,
-    haystack: String,
-    listed: bool,
-    category: String,
-    safety_level: Option<String>,
-    origin_year: Option<i32>,
-}
-
-/// A curated card as `/explore` lists it (`curatedSearchCards`).
-pub(crate) struct CuratedCard {
-    pub(crate) id: String,
-    pub(crate) short_id: String,
-    pub(crate) slug: String,
-    pub(crate) title: String,
-    pub(crate) summary: String,
-    pub(crate) category: String,
-    pub(crate) safety_level: Option<String>,
-    pub(crate) origin_year: Option<i32>,
-}
-
-static CURATED: LazyLock<Vec<Curated>> = LazyLock::new(|| {
-    serde_json::from_str(include_str!("search/curated.json")).expect("curated.json")
-});
-
-/// One `search_memes` row with the signals `isIndexableMeme` reads.
-#[derive(Deserialize)]
-struct Row {
-    #[serde(flatten)]
-    reference: Reference,
-    description: String,
-    origin: String,
-    usage_note: Option<String>,
-    caution: Option<String>,
-    usage_examples: Option<Value>,
-    meme_sources: Vec<SourceRef>,
-    meme_contents: Vec<ContentRef>,
-    meme_tags_map: Vec<IgnoredAny>,
-}
-
-impl Row {
-    fn is_listed(&self) -> bool {
-        content_depth::is_indexable(&DepthInput {
-            description: &self.description,
-            origin: &self.origin,
-            usage_note: self.usage_note.as_deref(),
-            caution: self.caution.as_deref(),
-            usage_examples: self.usage_examples.as_ref(),
-            sources: &self.meme_sources,
-            contents: &self.meme_contents,
-            tag_count: self.meme_tags_map.len(),
-        })
-    }
 }
 
 /// `embeddingEndpoint(env) !== null`: whether the TypeScript would try the
@@ -254,86 +186,29 @@ async fn search(
     }
 }
 
-/// `curatedSearchCards(query)`: the listable curated memes whose text holds
-/// the query (NFC, trimmed, lower-cased).
-fn curated_cards(query: &str) -> Vec<Reference> {
-    curated_matches(query)
-        .map(|meme| meme.reference.clone())
-        .collect()
-}
-
-fn curated_matches(query: &str) -> impl Iterator<Item = &'static Curated> {
-    let normalized: String = query.nfc().collect();
-    let needle = js::trim(&normalized).to_lowercase();
-    CURATED
-        .iter()
-        .filter(move |meme| !needle.is_empty() && meme.listed && meme.haystack.contains(&needle))
-}
-
-/// `curatedSearchCards(query)` with what a card shows.
-pub(crate) fn curated_search_cards(query: &str) -> Vec<CuratedCard> {
-    curated_matches(query)
-        .map(|meme| CuratedCard {
-            id: meme.reference.id.clone(),
-            short_id: meme.reference.short_id.clone(),
-            slug: meme.reference.slug.clone(),
-            title: meme.reference.title.clone(),
-            summary: meme.reference.summary.clone(),
-            category: meme.category.clone(),
-            safety_level: meme.safety_level.clone(),
-            origin_year: meme.origin_year,
-        })
-        .collect()
-}
-
-/// The `search_memes` rows as `anon`, listable ones, at most 50.
-async fn rows(state: &AppState, query: &str) -> Result<Vec<Reference>, sqlx::Error> {
-    let query = query.to_owned();
-    let rows: Vec<String> = state
-        .db
-        .with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
-            Box::pin(async move {
-                sqlx::query_scalar(SEARCH_SQL)
-                    .persistent(false)
-                    .bind(query)
-                    .bind(ROWS as i32)
-                    .bind(vec!["approved".to_owned(), "limited".to_owned()])
-                    .fetch_all(tx)
-                    .await
-            })
-        })
-        .await?;
-    let rows: Vec<Row> = rows
-        .iter()
-        .map(|row| serde_json::from_str(row))
-        .collect::<Result<_, _>>()
-        .map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
-    Ok(rows
-        .into_iter()
-        .filter(Row::is_listed)
-        .take(ROWS)
-        .map(|row| row.reference)
-        .collect())
-}
-
-/// `searchMemes(q, limit)`, then `reference` of each item.
+/// The same publication-eligible cards the search page offers.
 pub(crate) async fn keyword_search(
     state: &AppState,
     query: &str,
     limit: usize,
 ) -> Result<Vec<Reference>, sqlx::Error> {
-    let query = js::trim(query);
-    let candidates: Vec<Reference> = curated_cards(query)
-        .into_iter()
-        .chain(rows(state, query).await?)
-        .collect();
-    let mut end = limit;
-    let mut merged = merge(&candidates[..end.min(candidates.len())]);
-    while merged.len() < limit && end < candidates.len() {
-        end += limit - merged.len();
-        merged = merge(&candidates[..end.min(candidates.len())]);
-    }
-    Ok(merged)
+    Ok(
+        crate::pages::search::search_memes(&state.db, js::trim(query))
+            .await?
+            .into_iter()
+            .take(limit)
+            .map(|item| {
+                let card = item.meme;
+                Reference {
+                    id: card.id,
+                    short_id: card.short_id,
+                    slug: card.slug,
+                    title: card.title,
+                    summary: card.summary,
+                }
+            })
+            .collect(),
+    )
 }
 
 /// `CURATED_CATALOG_EQUIVALENTS` of lib/search-presentation.ts.
@@ -401,6 +276,7 @@ pub(crate) fn merge_presentation<T: Clone>(
         .collect()
 }
 
+#[cfg(test)]
 fn merge(items: &[Reference]) -> Vec<Reference> {
     merge_presentation(items, |item| (item.id.as_str(), item.short_id.as_str()))
 }
@@ -453,33 +329,5 @@ mod tests {
         ]);
         let ids: Vec<&str> = merged.iter().map(|item| item.id.as_str()).collect();
         assert_eq!(ids, ["row-1", "row-2"]);
-    }
-
-    #[test]
-    fn curated_cards_match_the_query_in_their_text_when_listed() {
-        let found: Vec<String> = curated_cards("중꺾마")
-            .into_iter()
-            .map(|item| item.short_id)
-            .collect();
-        assert!(found.contains(&"jkm2022k".to_owned()), "{found:?}");
-        assert!(curated_cards("  ").is_empty());
-        assert!(CURATED.iter().any(|meme| !meme.listed));
-    }
-}
-
-#[cfg(test)]
-mod listing_tests {
-    use super::*;
-
-    #[test]
-    fn a_curated_meme_that_is_not_listable_is_never_a_card() {
-        for meme in CURATED.iter().filter(|meme| !meme.listed) {
-            let found = curated_cards(&meme.reference.slug);
-            assert!(
-                found.iter().all(|card| card.id != meme.reference.id),
-                "{}",
-                meme.reference.id
-            );
-        }
     }
 }

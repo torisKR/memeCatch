@@ -1,7 +1,7 @@
 // Batch B5, the translated editions' pages besides the home (home.spec.mjs):
 // /{locale}/meme-cards, /{locale}/rankings and /{locale}/search, on
 // seeds/b2b-seed.sql and b5-seed.sql.
-import { expect, open, recordGaEvents, test } from "../lib.mjs";
+import { databaseSql, expect, expirePageCaches, open, recordGaEvents, test } from "../lib.mjs";
 
 const reveal = (page) => page.locator("section").filter({ has: page.locator("#meme-card-reveal-title") });
 
@@ -126,12 +126,12 @@ test.describe("an edition's meme document", () => {
     await passport.getByRole("link", { name: /Edition rich/ }).click();
     await expect(page).toHaveURL(/\/en\/memes\/pgrich01-parity-rich-en$/);
 
+    // Related memes are memes with a real relation (two shared tags, the same
+    // work or a semantic neighbour), never the same category to fill the row
+    // (02-plan §6.2, AC-L1-07): pgb2art1 has none, so no section.
     await open(page, "/en/memes/pgb2art1-pgb2art1-en");
-    const related = page.getByRole("region", { name: "Related memes" });
-    await expect(related.getByRole("link")).toHaveCount(3);
-    await related.locator('a[href="/en/memes/pgb2g14e-pgb2g14e-en"]').click();
-    await expect(page).toHaveURL(/\/en\/memes\/pgb2g14e-pgb2g14e-en$/);
-    await expect(page.locator("h1")).toHaveText("Edition g14e");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.getByRole("region", { name: "Related memes" })).toHaveCount(0);
   });
 
   test("saving asks to sign in, and the card export speaks the edition's language", async ({ page }) => {
@@ -167,15 +167,24 @@ test.describe("an edition's meme document", () => {
     });
   });
 
-  test("a TikTok post's player stays, with the edition's words around it", async ({ page }) => {
-    await page.route(/^https:\/\/www\.tiktok\.com\//, (route) =>
-      route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>player</title>" }));
-    await page.route("**/api/oembed?*", (route) => route.fulfill({ status: 502, contentType: "application/json", body: "{}" }));
-    await open(page, "/en/memes/pgb2tik3-pgb2tik3-en");
-    await expect(page.getByText("If the video appears blank, open it directly on TikTok.")).toBeVisible();
-    await expect(page.getByRole("link", { name: "View on TikTok" })).toBeVisible();
-    const player = page.locator("figure").filter({ has: page.locator('iframe[src^="https://www.tiktok.com/player/v1/"]') });
-    await expect(player).toHaveCount(1);
-    await expect(player.getByRole("alert")).toHaveCount(0);
+  test("a TikTok-only document keeps its localized player with noindex", async ({ page }) => {
+    const youtube = "where content_id = left(md5('pgb2tik3'),11) and platform='YouTube'";
+    databaseSql(`update public.meme_contents set availability='dead' ${youtube}`);
+    try {
+      await expirePageCaches();
+      await page.route(/^https:\/\/www\.tiktok\.com\//, (route) =>
+        route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>player</title>" }));
+      await page.route("**/api/oembed?*", (route) => route.fulfill({ status: 502, contentType: "application/json", body: "{}" }));
+      await open(page, "/en/memes/pgb2tik3-pgb2tik3-en");
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+      await expect(page.getByText("If the video appears blank, open it directly on TikTok.")).toBeVisible();
+      await expect(page.getByRole("link", { name: "View on TikTok" })).toBeVisible();
+      const player = page.locator("figure").filter({ has: page.locator('iframe[src^="https://www.tiktok.com/player/v1/"]') });
+      await expect(player).toHaveCount(1);
+      await expect(player.getByRole("alert")).toHaveCount(0);
+    } finally {
+      databaseSql(`update public.meme_contents set availability='unchecked' ${youtube}`);
+      await expirePageCaches();
+    }
   });
 });

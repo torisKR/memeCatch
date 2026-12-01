@@ -231,15 +231,55 @@ fn video_preview(content: &PreviewContent) -> Option<String> {
     is_cover(thumb, &path).then_some(path)
 }
 
+/// A content the publication rule counts as the meme's video (02 §4.2 V,
+/// `meme_detail::embed::is_verified_youtube`): approved, available, a YouTube
+/// video whose id matches its link.
+fn is_verified_youtube(content: &PreviewContent) -> bool {
+    crate::pages::content_depth::verified_youtube_id(
+        content.moderation_status.as_deref(),
+        content.availability.as_deref(),
+        content.kind.as_deref(),
+        content.platform.as_deref(),
+        content.content_id.as_deref(),
+        content.url.as_deref(),
+    )
+    .is_some()
+}
+
+/// The still of the scene a public document opens with
+/// (`meme_detail::embed::scene_video`): the representative content when it is
+/// a verified YouTube video, else the first such video the ledger lets play.
+fn scene_still(
+    contents: &[PreviewContent],
+    representative: Option<usize>,
+    sources: &[ReviewedMediaSource],
+    now_ms: i64,
+) -> Option<String> {
+    let playable = |content: &PreviewContent| {
+        is_verified_youtube(content)
+            && preview_index(std::slice::from_ref(content), sources, now_ms).is_some()
+    };
+    representative
+        .map(|index| &contents[index])
+        .filter(|content| playable(content))
+        .or_else(|| contents.iter().find(|content| playable(content)))
+        .and_then(youtube_video_preview)
+}
+
 /// `representativeImageUrl({ contents, reviewedMediaSources })` for a
-/// ledger that was read (`ok`).
+/// ledger that was read (`ok`). A meme with a verified video shows its scene
+/// and never a phrase card or another picture (AC-L1-04), as its page does.
 pub fn representative_image_url(
     contents: &[PreviewContent],
     sources: &[ReviewedMediaSource],
     now_ms: i64,
     hosts: &SiteHosts,
 ) -> Option<String> {
-    let content = &contents[preview_index(contents, sources, now_ms)?];
+    let representative = preview_index(contents, sources, now_ms);
+    if contents.iter().any(is_verified_youtube) {
+        return scene_still(contents, representative, sources, now_ms);
+    }
+    let content = &contents[representative?];
     let thumb = content
         .thumbnail_url
         .as_deref()
@@ -288,6 +328,43 @@ mod tests {
         );
         assert_eq!(canonical("https://example.com/a.png"), None);
         assert_eq!(canonical("https://catchmeme.com:8443/a.png"), None);
+    }
+
+    fn content(kind: &str, platform: &str, id: &str, thumb: Option<&str>) -> PreviewContent {
+        PreviewContent {
+            kind: Some(kind.to_owned()),
+            thumbnail_url: thumb.map(str::to_owned),
+            is_representative: Some(kind == "image"),
+            platform: Some(platform.to_owned()),
+            url: (platform == "YouTube").then(|| format!("https://www.youtube.com/watch?v={id}")),
+            content_id: Some(id.to_owned()),
+            availability: Some("live".to_owned()),
+            moderation_status: Some("approved".to_owned()),
+            manual_video_verified: None,
+        }
+    }
+
+    #[test]
+    fn a_meme_with_a_verified_video_shares_its_scene_not_a_phrase_card() {
+        let card = content(
+            "image",
+            "MemeCatch",
+            "card",
+            Some("/api/media/meme-card-art/abc.png"),
+        );
+        let video = content("video", "YouTube", "dQw4w9WgXcQ", None);
+        let image = representative_image_url(&[card.clone(), video.clone()], &[], 0, &hosts());
+        assert_eq!(
+            image.as_deref(),
+            Some("https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg")
+        );
+        // Without a verified video the card still stands for the meme.
+        let dead = PreviewContent {
+            availability: Some("dead".to_owned()),
+            ..video
+        };
+        let image = representative_image_url(&[card, dead], &[], 0, &hosts());
+        assert!(image.is_some_and(|url| url.contains("meme-card-art")));
     }
 
     #[test]

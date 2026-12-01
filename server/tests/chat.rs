@@ -93,9 +93,17 @@ async fn insert_meme(db: &Db, id: &str, title: &str) {
             .bind(&id)
             .bind(format!("chat{}", &id[30..]))
             .bind(title)
-            .execute(tx)
-            .await
-            .map(|_| ())
+            .execute(&mut *tx)
+            .await?;
+            sqlx::query("insert into public.meme_sources (meme_id,platform,source_url)
+                         values ($1::uuid,'web','https://example.org/chat/one'),
+                                ($1::uuid,'web','https://example.org/chat/two')")
+                .bind(&id).execute(&mut *tx).await?;
+            sqlx::query("insert into public.meme_contents
+                         (meme_id,type,platform,content_id,availability,moderation_status)
+                         values ($1::uuid,'embed','YouTube','chatTest001','live','approved')")
+                .bind(&id).execute(tx).await?;
+            Ok::<(), sqlx::Error>(())
         })
     })
     .await
@@ -201,7 +209,10 @@ async fn answers_retrieve_or_generate_and_a_client_leaving_cancels_the_provider_
         ("AXUM_TEST_OPENROUTER_ORIGIN", origin.as_str()),
     ];
     let generated = ask(app(&url, &key).await, &question, &[]).await;
-    let request = seen.recv().await.expect("the provider was asked");
+    let request = tokio::time::timeout(Duration::from_secs(5), seen.recv())
+        .await
+        .expect("provider did not receive a request")
+        .expect("the provider was asked");
 
     let (hanging, mut seen, mut closed) = provider(None).await;
     let origin = format!("http://{hanging}");
@@ -210,7 +221,10 @@ async fn answers_retrieve_or_generate_and_a_client_leaving_cancels_the_provider_
         ("AXUM_TEST_OPENROUTER_ORIGIN", origin.as_str()),
     ];
     let (lines, client) = first_lines(app(&url, &key).await, &question).await;
-    seen.recv().await.expect("the provider was asked");
+    tokio::time::timeout(Duration::from_secs(5), seen.recv())
+        .await
+        .expect("provider did not receive a request")
+        .expect("the provider was asked");
     drop(client);
     let hung_up = tokio::time::timeout(Duration::from_secs(2), closed.recv()).await;
     delete_meme(&db, &id).await;

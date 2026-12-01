@@ -34,7 +34,9 @@ async fn as_service(db: &Db, sql: String) -> Option<String> {
     found.expect("service statement")
 }
 
-/// A published meme with enough prose to be listed. Its title sorts first.
+/// A published meme that passes the publication gate (prose, two sources and
+/// a YouTube video, `content_depth::is_publishable`). Its title sorts first.
+/// The video is `unchecked`, so the dead-link sweep of other tests skips it.
 async fn listed_meme(db: &Db, title: &str) -> String {
     let slug = title.replace(' ', "-");
     let description = "가".repeat(420);
@@ -42,9 +44,19 @@ async fn listed_meme(db: &Db, title: &str) -> String {
     as_service(
         db,
         format!(
-            "insert into public.memes (title, slug, summary, description, origin, moderation_status) \
-             values ('{title}', '{slug}', '요약', '{description}', '{origin}', 'approved') \
-             returning id::text"
+            "with meme as ( \
+               insert into public.memes (title, slug, summary, description, origin, moderation_status) \
+               values ('{title}', '{slug}', '요약', '{description}', '{origin}', 'approved') \
+               returning id), \
+             sources as ( \
+               insert into public.meme_sources (meme_id, platform, source_url) \
+               select id, 'web', 'https://example.org/cache-expiry/' || id || '/' || n \
+                 from meme, generate_series(1, 2) n), \
+             video as ( \
+               insert into public.meme_contents (meme_id, type, platform, content_id, url, availability, moderation_status) \
+               select id, 'video', 'YouTube', 'cacheExpiry', 'https://www.youtube.com/watch?v=cacheExpiry', \
+                      'unchecked', 'approved' from meme) \
+             select id::text from meme"
         ),
     )
     .await

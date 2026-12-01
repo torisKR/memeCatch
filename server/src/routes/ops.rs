@@ -15,6 +15,7 @@
 //! caches (`routes/ops/cache_expiry.rs`).
 
 mod cache_expiry;
+pub(crate) mod content_audit;
 mod growth_baseline;
 mod radar;
 mod radar_approved;
@@ -42,6 +43,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .patch(retired::gone)
         .delete(retired::gone);
     let mut routes = Routes::new(state)
+        .add(
+            "content-audit",
+            "/api/ops/content-audit",
+            get(content_audit::run),
+        )
         .add(
             "growth-baseline",
             "/api/cron/growth-baseline",

@@ -8,9 +8,15 @@
 //!    indexable Korean document in that language: 404 with the Korean "no
 //!    such meme" document (Korean in every header too);
 //! 2. the key is not the canonical one (the translation's slug): 308;
-//! 3. otherwise the document. It is indexed when the discovery index lists
-//!    the meme (or cannot be read), and links Korean, every other current
-//!    translation and `x-default` (English, else Korean).
+//! 3. otherwise the document. It is indexed only when it passes the edition
+//!    gate (02 §4.6: the Korean document is publishable, the translation has
+//!    250 characters of prose) and the discovery index lists the meme (or
+//!    cannot be read); otherwise `noindex, follow`. It links Korean, the
+//!    translations that pass the gate and `x-default` (Korean).
+//!
+//! Before all this, a merged loser (`merge.rs`) is sent with a 301 to its
+//! winner: the winner's translation in this language when that passes the
+//! gate, else the Korean winner.
 //!
 //! A failed read of the row or its translations is the error document, as
 //! on the Korean page. Only a reviewed, current translation is
@@ -25,11 +31,12 @@ use time::OffsetDateTime;
 
 use super::translations::{self, Original, Stored, Version};
 use super::{
-    CANONICAL_ALIASES, MemeDocument, canonical_redirect_path, delivery_links, edition_view, embed,
-    load, passport, permanent_redirect_in, related, resolve_delivery, share_version_of,
-    short_id_from_param, site_host,
+    CANONICAL_ALIASES, MemeDocument, NOINDEX_FOLLOW, canonical_redirect_path, delivery_links,
+    edition_view, embed, load, merge, moved_permanently_in, passport, permanent_redirect_in,
+    related, resolve_delivery, share_version_of, short_id_from_param, site_host,
 };
 use crate::AppState;
+use crate::pages::dates;
 use crate::pages::document::{self, Head, ShareImage};
 use crate::pages::home::copy as home_copy;
 use crate::pages::home::edition::EDITIONS;
@@ -64,7 +71,11 @@ pub(super) struct EditionDocument<'a> {
     /// The current translations, this one among them, as Postgres returns them.
     pub versions: Vec<Version>,
     pub source_links: Vec<crate::pages::content_depth::SourceRow>,
-    pub video: Option<embed::MediaContent>,
+    /// The original scene, or the player a document that is not public had.
+    pub scene: Markup,
+    /// `dateModified` of the translation (02 §4.8): its `updated_at`, when
+    /// that is not before the Korean first publication.
+    pub modified: Option<&'a str>,
     pub passport: Markup,
     pub related: Markup,
     pub json_ld: Markup,
@@ -89,6 +100,38 @@ impl Stored {
 }
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
+    page_with(state, request, merge::merges()).await
+}
+
+/// The translation of `winner` a merged loser of edition `code` is sent to:
+/// the translation when it passes the edition gate, else the Korean winner.
+/// `None` when the winner is not public or a read fails.
+async fn merged_target(state: &AppState, code: &str, winner: &str) -> Option<String> {
+    let winner = load(&state.db, winner.to_owned()).await.ok()??;
+    if !winner.publishable() {
+        return None;
+    }
+    let rows = translations::reviewed(&state.db, &winner.id).await.ok()?;
+    let original = Original {
+        id: &winner.id,
+        short_id: &winner.short_id,
+        slug: &winner.slug,
+        updated_at: winner.updated_at.as_deref(),
+        indexable: winner.depth().is_indexable(),
+        publishable: winner.publishable(),
+    };
+    Some(
+        rows.iter()
+            .filter(|row| row.locale == code)
+            .filter_map(|row| translations::version(&original, row))
+            .find(|version| version.indexed)
+            .map_or_else(|| winner.path(), |version| version.path),
+    )
+}
+
+/// The translated document, with `merges` as the merge list (the
+/// repository's, or a test's fixture).
+pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges) -> Response {
     let request_path = request.uri().path().to_owned();
     let query = request.uri().query().map(str::to_owned);
     let target = path_and_query(&request).to_owned();
@@ -102,6 +145,12 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let missing = || not_found::response(&state.pages.site, &target);
 
     let requested_short_id = short_id_from_param(key);
+    if let Some(winner) = merges.winner(&requested_short_id) {
+        return match merged_target(&state, code, winner).await {
+            Some(path) => moved_permanently_in(&path, query.as_deref(), language),
+            None => missing(),
+        };
+    }
     let target_short_id = CANONICAL_ALIASES
         .iter()
         .find(|(alias, _)| *alias == requested_short_id)
@@ -128,6 +177,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         slug: &meme.slug,
         updated_at: meme.updated_at.as_deref(),
         indexable: meme.depth().is_indexable(),
+        publishable: meme.publishable(),
     };
     // `localizedDocumentSlug` (proxy.ts) and `getLocalizedMemeByShortId`.
     let Some(translation) = rows
@@ -168,18 +218,32 @@ async fn render(
         .map(|index| &meme.media[*index])
         .collect();
     let representative = delivery.representative.map(|index| &meme.media[index]);
+    let publishable = meme.publishable();
+    // A public document opens with its verified video, as in Korean; the
+    // translation of one that is not public keeps the player it had.
+    let scene_video = if publishable {
+        embed::scene_video(&embeddable, representative).cloned()
+    } else {
+        embed::main_video(&embeddable)
+    };
     let photo = embed::share_photo(
-        representative,
+        scene_video.as_ref().or(representative),
         delivery.embedding_allowed,
         ledger.is_some(),
         &site_host(&site.url),
     );
+    let edition = versions
+        .iter()
+        .find(|version| version.code == code)
+        .expect("the served translation is current");
 
     let discovery = explore::discovery(state).await;
-    // `detailIndexableFromDiscovery`: listed, or the index was not read.
-    let indexable = discovery
-        .as_deref()
-        .is_none_or(|ids| ids.contains(&meme.id));
+    // The edition gate (02 §4.6), and `detailIndexableFromDiscovery`:
+    // listed, or the index was not read.
+    let indexable = edition.indexed
+        && discovery
+            .as_deref()
+            .is_none_or(|ids| ids.contains(&meme.id));
     let (passport, related) = tokio::join!(
         passport::load_in(
             &state.db,
@@ -194,18 +258,16 @@ async fn render(
 
     let seo = &home_copy::copy(code).seo;
     let copy = super::edition_copy::detail(code);
-    let edition = versions
-        .iter()
-        .find(|version| version.code == code)
-        .expect("the served translation is current");
+    let modified = modified_at(meme, translation);
     let term = MemeTerm {
         name: translation.title(),
+        aliases: &translation.aliases,
         summary: translation.summary(),
         description: translation.description(),
         path: &canonical,
         category: &meme.category,
         published_at: meme.published_at.as_deref(),
-        updated_at: translation.updated_at.as_deref(),
+        updated_at: modified,
         sources: &source_links,
         edition: Some(TermEdition {
             code,
@@ -213,10 +275,6 @@ async fn render(
             site_name: &seo.site_name,
             glossary_name: &seo.glossary_name,
             home_name: &copy.home,
-            category_name: seo
-                .categories
-                .get(&meme.category)
-                .map_or("", String::as_str),
         }),
     };
     let json_ld = html! {
@@ -224,9 +282,7 @@ async fn render(
             (json_ld::meme_web_page(site, &term, OffsetDateTime::now_utc()))
             (json_ld::meme_defined_term(site, &term))
         }
-        @if let Some(breadcrumb) = json_ld::meme_breadcrumb(site, &term) {
-            (breadcrumb)
-        }
+        (json_ld::meme_breadcrumb(site, &term))
     };
     let head = head(
         state,
@@ -238,6 +294,33 @@ async fn render(
         indexable,
         photo.as_ref(),
     );
+    let scene = match &scene_video {
+        Some(video) if publishable => embed::scene(&embed::Scene {
+            content: video,
+            title: translation.title(),
+            short_id: &meme.short_id,
+            channel: embed::channel(video, &source_links),
+            locale: code,
+        }),
+        Some(video) => embed::embed(&embed::Embed {
+            content: Some(video),
+            fallback_source_url: None,
+            fallback_reason: None,
+            embedding_allowed: true,
+            title: translation.title(),
+            representative: video.is_representative == Some(true),
+            category: None,
+            origin_year: None,
+            locale: code,
+            short_id: Some(&meme.short_id),
+        }),
+        None => Markup::default(),
+    };
+    // The language links name the translations that pass the gate, and this one.
+    let versions: Vec<Version> = versions
+        .into_iter()
+        .filter(|version| version.indexed || version.code == code)
+        .collect();
     let document = EditionDocument {
         code,
         meme,
@@ -245,7 +328,8 @@ async fn render(
         canonical: canonical.clone(),
         versions,
         source_links,
-        video: embed::main_video(&embeddable),
+        scene,
+        modified,
         passport: passport::section(passport.as_ref(), code),
         related,
         json_ld,
@@ -259,7 +343,7 @@ async fn render(
             site,
             &head,
             target,
-            edition_view::article(&document),
+            maud::html! { main { (edition_view::article(&document)) } },
             locale,
         ),
     )
@@ -276,8 +360,7 @@ async fn related_cards(
     let tag_ids: Vec<String> = meme.tags.iter().map(|tag| tag.tag_id.clone()).collect();
     let current = related::Current {
         id: &meme.id,
-        category: &meme.category,
-        origin_year: meme.origin_year,
+        short_id: &meme.short_id,
         tag_ids: &tag_ids,
     };
     let related =
@@ -293,9 +376,21 @@ async fn related_cards(
     related::similar_in(code, &related, &translated)
 }
 
+/// `dateModified` of a translation (02 §4.8): its `updated_at`, unless that
+/// does not parse or is before the Korean first publication.
+fn modified_at<'a>(meme: &MemeDocument, translation: &'a Stored) -> Option<&'a str> {
+    let updated = translation.updated_at.as_deref()?;
+    let time = dates::parse(updated)?;
+    let published = meme.published_at.as_deref().and_then(dates::parse);
+    published
+        .is_none_or(|first| time >= first)
+        .then_some(updated)
+}
+
 /// The metadata of `generateMetadata`: the edition's title and description,
-/// `noindex, nofollow` when the meme is not indexed, Korean and the current
-/// translations with `x-default`, and the translation's share card.
+/// `noindex, follow` when the translation is not indexed, Korean and the
+/// translations that pass the edition gate with `x-default` (Korean), and the
+/// translation's share card.
 #[allow(clippy::too_many_arguments)]
 fn head(
     state: &AppState,
@@ -309,25 +404,20 @@ fn head(
 ) -> Head {
     let site = &state.pages.site;
     let korean = meme.path();
-    let x_default = versions
-        .iter()
-        .find(|version| version.code == "en")
-        .map_or_else(|| korean.clone(), |version| version.path.clone());
-    let languages = std::iter::once(("ko".to_owned(), korean))
+    let paired: Vec<&Version> = versions.iter().filter(|version| version.indexed).collect();
+    let languages = std::iter::once(("ko".to_owned(), korean.clone()))
         .chain(
-            versions
+            paired
                 .iter()
                 .map(|version| (version.hreflang.to_owned(), version.path.clone())),
         )
-        .chain([("x-default".to_owned(), x_default)])
+        .chain([("x-default".to_owned(), korean)])
         .collect();
+    let ms = |value: Option<&str>| value.and_then(js_date::parse_ms);
     let version = share_version_of(
         &[
-            Some(meme.updated_ms),
-            translation
-                .updated_at
-                .as_deref()
-                .and_then(js_date::parse_ms),
+            ms(meme.published_at.as_deref()),
+            ms(modified_at(meme, translation)),
         ],
         photo,
     );
@@ -342,16 +432,17 @@ fn head(
             &super::seo::EditionDescription {
                 title: translation.title(),
                 summary: translation.summary(),
+                meaning: translation.description(),
                 origin_year: meme.origin_year,
                 safety_level: &meme.safety_level,
                 usage_example_count: translation.usage_examples.as_array().map_or(0, Vec::len),
                 has_caution: caution,
             },
         )),
-        robots: (!indexable).then_some("noindex, nofollow"),
+        robots: (!indexable).then_some(NOINDEX_FOLLOW),
         canonical: Some(canonical.to_owned()),
         languages,
-        og_alternates: versions
+        og_alternates: paired
             .iter()
             .filter(|version| version.code != code)
             .map(|version| version.open_graph)

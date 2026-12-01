@@ -5,17 +5,17 @@
 
 use maud::{Markup, PreEscaped, html};
 use time::OffsetDateTime;
-use time::format_description::well_known::Rfc3339;
 
 use super::content_depth::{
     SourceRow, is_public_display_source, public_source_url, source_document_key,
 };
+use super::dates::evidence_timestamp;
 use super::document::Site;
-use super::labels;
+use super::{dates, editor, labels};
 use crate::routes::public::js;
 
 const SITE_NAME: &str = "밈캐치";
-const GLOSSARY_NAME: &str = "밈캐치 밈 사전";
+pub(super) const GLOSSARY_NAME: &str = "밈캐치 밈 해설";
 const CONTACT_EMAIL: &str = "toris@toris.kr";
 
 /// A JSON value whose object keys keep the order they were written in.
@@ -80,6 +80,60 @@ fn script(data: &Json) -> Markup {
     html! { script type="application/ld+json" { (PreEscaped(json.replace('<', "\\u003c"))) } }
 }
 
+/// Facts from a verified KMDb movie record.
+pub(super) fn movie(site: &Site, path: &str, work: &super::works::Work) -> Markup {
+    let mut fields = vec![
+        ("@context", text("https://schema.org")),
+        ("@type", text("Movie")),
+        ("@id", text(format!("{}#movie", site.absolute(path)))),
+        ("url", text(site.absolute(path))),
+        ("name", text(&work.title)),
+        ("dateCreated", text(&work.years)),
+        ("sameAs", text(&work.facts_source.url)),
+    ];
+    let alternate_names: Vec<_> = work
+        .original_title
+        .iter()
+        .chain(&work.english_title)
+        .filter(|name| *name != &work.title)
+        .map(text)
+        .collect();
+    if !alternate_names.is_empty() {
+        fields.push(("alternateName", Json::List(alternate_names)));
+    }
+    let directors: Vec<_> = work
+        .director
+        .iter()
+        .flat_map(|names| names.split(" · "))
+        .collect();
+    let cast: Vec<_> = work.cast.iter().map(String::as_str).collect();
+    let companies: Vec<_> = work
+        .production_companies
+        .iter()
+        .map(String::as_str)
+        .collect();
+    for (property, class, names) in [
+        ("director", "Person", directors),
+        ("actor", "Person", cast),
+        ("productionCompany", "Organization", companies),
+    ] {
+        if !names.is_empty() {
+            fields.push((
+                property,
+                Json::List(
+                    names
+                        .into_iter()
+                        .map(|name| {
+                            Json::Object(vec![("@type", text(class)), ("name", text(name))])
+                        })
+                        .collect(),
+                ),
+            ));
+        }
+    }
+    script(&Json::Object(fields))
+}
+
 /// `OrganizationJsonLd`: once on every page.
 pub fn organization(site: &Site) -> Markup {
     let url = &site.url;
@@ -97,18 +151,11 @@ pub fn organization(site: &Site) -> Markup {
         (
             "description",
             text(
-                "요즘 유행하는 밈·유행어·챌린지의 뜻과 유래, 그리고 지금 써도 되는지까지 알려주는 한국 밈 실시간 사전.",
+                "원본 장면으로 이해하는 한국 밈 해설 아카이브. 뜻과 유래, 사용 안전 신호를 출처와 함께 정리합니다.",
             ),
         ),
         ("email", text(CONTACT_EMAIL)),
-        (
-            "founder",
-            Json::Object(vec![
-                ("@type", text("Person")),
-                ("name", text("toris-dev")),
-                ("url", text("https://github.com/toris-dev")),
-            ]),
-        ),
+        ("founder", editor_person(site)),
         ("publishingPrinciples", text(format!("{url}/editorial"))),
         (
             "correctionsPolicy",
@@ -120,31 +167,75 @@ pub fn organization(site: &Site) -> Markup {
                 ("@type", text("ContactPoint")),
                 ("contactType", text("customer support")),
                 ("email", text(CONTACT_EMAIL)),
-                ("url", text(format!("{url}/support"))),
+                ("url", text(format!("{url}/contact"))),
                 (
                     "availableLanguage",
                     Json::List(vec![text("ko"), text("en")]),
                 ),
             ]),
         ),
-        (
-            "sameAs",
-            Json::List(vec![
-                text("https://github.com/toris-dev/memeCatch"),
-                text("https://fairy.hada.io/@toris-dev"),
-            ]),
-        ),
     ]))
 }
 
-/// `evidenceTimestamp`: a stored timestamp, unless it is malformed or in the
-/// future. The text is passed on as stored.
-fn evidence_timestamp(value: Option<&str>, now: OffsetDateTime) -> Option<&str> {
-    let value = js::trim(value?);
-    OffsetDateTime::parse(value, &Rfc3339)
-        .ok()
-        .filter(|time| *time <= now)
-        .map(|_| value)
+fn editor_person(site: &Site) -> Json {
+    let url = site.absolute(editor::URL);
+    Json::Object(vec![
+        ("@type", text("Person")),
+        ("@id", text(&url)),
+        ("name", text(editor::NAME)),
+        ("url", text(url)),
+        ("sameAs", text(editor::GITHUB)),
+        ("jobTitle", text(editor::ROLE)),
+    ])
+}
+
+fn publisher(site: &Site) -> Json {
+    Json::Object(vec![
+        ("@type", text("Organization")),
+        ("@id", text(format!("{}#org", site.url))),
+        ("name", text(SITE_NAME)),
+    ])
+}
+
+/// The Korean guide, weekly issue, or work article with its visible byline.
+pub fn article(
+    site: &Site,
+    path: &str,
+    headline: &str,
+    published: Option<&str>,
+    modified: Option<&str>,
+) -> Markup {
+    let url = site.absolute(path);
+    let mut fields = vec![
+        ("@context", text("https://schema.org")),
+        ("@type", text("Article")),
+        ("headline", text(headline)),
+        ("url", text(&url)),
+        ("mainEntityOfPage", text(url)),
+        ("inLanguage", text("ko")),
+        ("author", editor_person(site)),
+        ("publisher", publisher(site)),
+    ];
+    append_dates(&mut fields, published, modified, OffsetDateTime::now_utc());
+    script(&Json::Object(fields))
+}
+
+fn append_dates(
+    fields: &mut Vec<(&'static str, Json)>,
+    published: Option<&str>,
+    modified: Option<&str>,
+    now: OffsetDateTime,
+) {
+    let published = evidence_timestamp(published, now);
+    if let Some(published) = published {
+        fields.push(("datePublished", text(published)));
+    }
+    let published = published.and_then(dates::parse);
+    if let Some(modified) = evidence_timestamp(modified, now).filter(|date| {
+        published.is_none_or(|first| dates::parse(date).is_some_and(|last| last >= first))
+    }) {
+        fields.push(("dateModified", text(modified)));
+    }
 }
 
 /// `sourceLinksWithContent(sources, [])` then `citableSources(...).map(url)`:
@@ -159,7 +250,7 @@ pub fn citations(sources: &[SourceRow]) -> Vec<String> {
         let Some(url) = public_source_url(source.source_url.as_deref()) else {
             continue;
         };
-        let key = source_document_key(&url).to_owned();
+        let key = source_document_key(&url).into_owned();
         if seen.contains(&key) {
             continue;
         }
@@ -179,6 +270,7 @@ pub fn citations(sources: &[SourceRow]) -> Vec<String> {
 
 pub struct MemeTerm<'a> {
     pub name: &'a str,
+    pub aliases: &'a [String],
     pub summary: &'a str,
     pub description: &'a str,
     /// `memePathFrom(short_id, slug)`.
@@ -201,8 +293,6 @@ pub struct TermEdition<'a> {
     pub glossary_name: &'a str,
     /// The breadcrumb's first entry (the page's `DETAIL_COPY.home`).
     pub home_name: &'a str,
-    /// `getSeoCopy(locale).categories[category]`.
-    pub category_name: &'a str,
 }
 
 impl MemeTerm<'_> {
@@ -243,6 +333,31 @@ impl MemeTerm<'_> {
             ("url", text(home)),
         ])
     }
+
+    fn definition(&self, site: &Site) -> Vec<(&'static str, Json)> {
+        let url = site.absolute(self.path);
+        let paragraph = super::meme_detail::seo::first_paragraph(self.description);
+        let definition = if paragraph.is_empty() {
+            self.summary
+        } else {
+            &paragraph
+        };
+        let mut fields = vec![
+            ("@type", text("DefinedTerm")),
+            ("name", text(self.name)),
+            ("description", text(definition)),
+            ("url", text(&url)),
+            ("@id", text(format!("{url}#term"))),
+            ("inDefinedTermSet", self.glossary(site)),
+        ];
+        if !self.aliases.is_empty() {
+            fields.push((
+                "alternateName",
+                Json::List(self.aliases.iter().map(text).collect()),
+            ));
+        }
+        fields
+    }
 }
 
 /// `MemeWebPageJsonLd`: only for a document that is indexed.
@@ -256,12 +371,7 @@ pub fn meme_web_page(site: &Site, meme: &MemeTerm<'_>, now: OffsetDateTime) -> M
         ("url", text(&url)),
         ("inLanguage", text(meme.in_language())),
     ];
-    if let Some(published) = evidence_timestamp(meme.published_at, now) {
-        fields.push(("datePublished", text(published)));
-    }
-    if let Some(modified) = evidence_timestamp(meme.updated_at, now) {
-        fields.push(("dateModified", text(modified)));
-    }
+    append_dates(&mut fields, meme.published_at, meme.updated_at, now);
     let citations = citations(meme.sources);
     if !citations.is_empty() {
         fields.push((
@@ -269,11 +379,6 @@ pub fn meme_web_page(site: &Site, meme: &MemeTerm<'_>, now: OffsetDateTime) -> M
             Json::List(citations.into_iter().map(text).collect()),
         ));
     }
-    let definition = if meme.description.is_empty() {
-        meme.summary
-    } else {
-        meme.description
-    };
     fields.extend([
         (
             "isPartOf",
@@ -283,10 +388,8 @@ pub fn meme_web_page(site: &Site, meme: &MemeTerm<'_>, now: OffsetDateTime) -> M
                 ("url", text(meme.home(site))),
             ]),
         ),
-        (
-            "publisher",
-            Json::Object(vec![("@id", text(format!("{}#org", site.url)))]),
-        ),
+        ("author", editor_person(site)),
+        ("publisher", publisher(site)),
         (
             "speakable",
             Json::Object(vec![
@@ -297,49 +400,24 @@ pub fn meme_web_page(site: &Site, meme: &MemeTerm<'_>, now: OffsetDateTime) -> M
                 ),
             ]),
         ),
-        (
-            "mainEntity",
-            Json::Object(vec![
-                ("@type", text("DefinedTerm")),
-                ("name", text(meme.name)),
-                ("description", text(definition)),
-                ("url", text(&url)),
-                ("inDefinedTermSet", meme.glossary(site)),
-            ]),
-        ),
+        ("mainEntity", Json::Object(meme.definition(site))),
     ]);
     script(&Json::Object(fields))
 }
 
 /// `MemeDefinedTermJsonLd`: the dictionary entry on its own.
 pub fn meme_defined_term(site: &Site, meme: &MemeTerm<'_>) -> Markup {
-    script(&Json::Object(vec![
-        ("@context", text("https://schema.org")),
-        ("@type", text("DefinedTerm")),
-        ("name", text(meme.name)),
-        ("description", text(meme.summary)),
-        ("url", text(site.absolute(meme.path))),
-        ("inLanguage", text(meme.in_language())),
-        ("inDefinedTermSet", meme.glossary(site)),
-    ]))
+    let mut fields = vec![("@context", text("https://schema.org"))];
+    fields.extend(meme.definition(site));
+    script(&Json::Object(fields))
 }
 
-/// `MemeBreadcrumbJsonLd`: home, the category's explore list, the document.
-/// `None` for a category outside the enum.
-pub fn meme_breadcrumb(site: &Site, meme: &MemeTerm<'_>) -> Option<Markup> {
-    let display = labels::display_category(meme.category)?;
-    let (home_name, category_name, explore) = match &meme.edition {
-        None => (
-            SITE_NAME,
-            labels::category_label(meme.category)?,
-            format!("/explore?category={display}"),
-        ),
-        Some(edition) => (
-            edition.home_name,
-            edition.category_name,
-            format!("/{}/explore?category={display}", edition.code),
-        ),
-    };
+/// The same trail as the visible breadcrumb: home, any Korean category hub, and the meme.
+pub fn meme_breadcrumb(site: &Site, meme: &MemeTerm<'_>) -> Markup {
+    let home_name = meme
+        .edition
+        .as_ref()
+        .map_or(SITE_NAME, |edition| edition.home_name);
     let item = |position: u32, name: &str, url: String| {
         Json::Object(vec![
             ("@type", text("ListItem")),
@@ -348,18 +426,22 @@ pub fn meme_breadcrumb(site: &Site, meme: &MemeTerm<'_>) -> Option<Markup> {
             ("item", text(url)),
         ])
     };
-    Some(script(&Json::Object(vec![
+    let mut entries = vec![item(1, home_name, meme.home(site))];
+    if meme.edition.is_none()
+        && let Some((name, path)) = labels::category_hub(meme.category)
+    {
+        entries.push(item(2, name, site.absolute(path)));
+    }
+    entries.push(item(
+        entries.len() as u32 + 1,
+        meme.name,
+        site.absolute(meme.path),
+    ));
+    script(&Json::Object(vec![
         ("@context", text("https://schema.org")),
         ("@type", text("BreadcrumbList")),
-        (
-            "itemListElement",
-            Json::List(vec![
-                item(1, home_name, meme.home(site)),
-                item(2, category_name, site.absolute(&explore)),
-                item(3, meme.name, site.absolute(meme.path)),
-            ]),
-        ),
-    ])))
+        ("itemListElement", Json::List(entries)),
+    ]))
 }
 
 /// The `CollectionPage` of a list page: the page, and the first of its
@@ -446,10 +528,8 @@ pub fn news(site: &Site, briefs: &[(String, String)]) -> Markup {
         ("url", text(site.absolute("/news"))),
         ("inLanguage", text("ko")),
         ("isPartOf", website(site)),
-        (
-            "publisher",
-            Json::Object(vec![("@id", text(format!("{}#org", site.url)))]),
-        ),
+        ("author", editor_person(site)),
+        ("publisher", publisher(site)),
         (
             "mainEntity",
             Json::Object(vec![
@@ -611,10 +691,8 @@ pub fn home_website(site: &Site, home: &str, name: &str, language: &str, search:
         ("name", text(name)),
         ("url", text(site.absolute(home))),
         ("inLanguage", text(language)),
-        (
-            "publisher",
-            Json::Object(vec![("@id", text(format!("{}#org", site.url)))]),
-        ),
+        ("author", editor_person(site)),
+        ("publisher", publisher(site)),
         (
             "potentialAction",
             Json::Object(vec![
@@ -672,11 +750,15 @@ mod tests {
             url: "http://127.0.0.1:3001".to_owned(),
             ga_id: None,
             adsense_client: None,
-            adsense_auto_ads: false,
+            ads_loader: false,
+            ads_slots: false,
+            adsense_slot_inarticle: None,
+            adsense_slot_display: None,
             css_href: String::new(),
             js_href: String::new(),
             page_js: Vec::new(),
             page_css: Vec::new(),
+            works_public: Default::default(),
         }
     }
 
@@ -689,12 +771,13 @@ mod tests {
     }
 
     #[test]
-    fn breadcrumb_is_byte_for_byte_what_next_writes() {
+    fn breadcrumb_names_the_indexable_category_hub() {
         // The structured data of the seeded meme pgrich01 with
         // NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3001.
-        const NEXT: &str = r#"<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"밈캐치","item":"http://127.0.0.1:3001"},{"@type":"ListItem","position":2,"name":"밈 용어(유행어)","item":"http://127.0.0.1:3001/explore?category=meme_term"},{"@type":"ListItem","position":3,"name":"패리티 리치","item":"http://127.0.0.1:3001/memes/pgrich01-parity-rich"}]}</script>"#;
+        const EXPECTED: &str = r#"<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"밈캐치","item":"http://127.0.0.1:3001"},{"@type":"ListItem","position":2,"name":"유행어·줄임말","item":"http://127.0.0.1:3001/slang"},{"@type":"ListItem","position":3,"name":"패리티 리치","item":"http://127.0.0.1:3001/memes/pgrich01-parity-rich"}]}</script>"#;
         let meme = MemeTerm {
             name: "패리티 리치",
+            aliases: &[],
             summary: "",
             description: "",
             path: "/memes/pgrich01-parity-rich",
@@ -704,12 +787,7 @@ mod tests {
             sources: &[],
             edition: None,
         };
-        assert_eq!(
-            meme_breadcrumb(&site(), &meme)
-                .expect("a known category")
-                .into_string(),
-            NEXT
-        );
+        assert_eq!(meme_breadcrumb(&site(), &meme).into_string(), EXPECTED);
     }
 
     #[test]
@@ -717,6 +795,7 @@ mod tests {
         let sources = [source("https://a.example.org/x", None)];
         let meme = MemeTerm {
             name: "</script><b>",
+            aliases: &[],
             summary: "요약",
             description: "",
             path: "/memes/abc-x",
@@ -742,6 +821,39 @@ mod tests {
         assert!(out.contains(&escaped(
             r#""mainEntity":{"@type":"DefinedTerm","name":"</script><b>","description":"요약""#
         )));
+    }
+
+    #[test]
+    fn defined_term_carries_the_first_paragraph_and_visible_aliases() {
+        let aliases = ["다른 이름".to_owned(), "<별칭>".to_owned()];
+        let meme = MemeTerm {
+            name: "밈 제목",
+            aliases: &aliases,
+            summary: "카드 요약",
+            description: "뜻의 첫 문장. 같은 문단의 두 번째 문장.\n\n다음 문단입니다.",
+            path: "/memes/abc-x",
+            category: "phrase",
+            published_at: None,
+            updated_at: None,
+            sources: &[],
+            edition: None,
+        };
+        let html = meme_defined_term(&site(), &meme).into_string();
+        let data: serde_json::Value = serde_json::from_str(
+            html.strip_prefix(r#"<script type="application/ld+json">"#)
+                .unwrap()
+                .strip_suffix("</script>")
+                .unwrap(),
+        )
+        .unwrap();
+        assert_eq!(data["@context"], "https://schema.org");
+        assert_eq!(data["@type"], "DefinedTerm");
+        assert_eq!(
+            data["description"],
+            "뜻의 첫 문장. 같은 문단의 두 번째 문장."
+        );
+        assert_eq!(data["alternateName"], serde_json::json!(aliases));
+        assert_eq!(data["inDefinedTermSet"]["@type"], "DefinedTermSet");
     }
 
     #[test]

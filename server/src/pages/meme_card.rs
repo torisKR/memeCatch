@@ -12,7 +12,7 @@ use maud::{Markup, html};
 use serde::Deserialize;
 use url::Url;
 
-use super::content_depth::{DEPTH_COLUMNS, row_depth};
+use super::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
 use super::kit::{self, Icon};
 use super::labels::SafetyLevel;
 use crate::db::{Db, DbIdentity, IdentityOptions};
@@ -126,12 +126,14 @@ pub async fn indexable(
             })
         })
         .await?;
+    use sqlx::Row;
+
     let mut cards = Vec::new();
     for row in rows {
         if cards.len() == take {
             break;
         }
-        if row_depth(&row)?.is_indexable() {
+        if !is_listing_alias(row.try_get("short_id")?) && row_is_publishable(&row)? {
             cards.push(CardMeme::from_row(&row)?);
         }
     }
@@ -616,9 +618,16 @@ fn frame(face: &Face<'_>, art: &Art, size: TitleSize, priority: bool, locale: &s
                 div class="meme-card-copy" {
                     p title=(face.title) data-meme-card-title="" data-title-size=(size.name()) class="meme-card-title" { (face.title) }
                     @if let Some((_, question, _)) = phrase {
-                        p aria-hidden="true" class="meme-card-tease" { (question) }
-                    }
-                    @if !js::trim(face.summary).is_empty() {
+                        // The question and the summary share one cell, as tall
+                        // as the taller: a hover swaps them without moving the
+                        // card (site.css, `.meme-card-reveal`).
+                        div class="meme-card-reveal" {
+                            p aria-hidden="true" class="meme-card-tease" { (question) }
+                            @if !js::trim(face.summary).is_empty() {
+                                p title=(face.summary) data-meme-card-summary="" class="meme-card-summary" { (face.summary) }
+                            }
+                        }
+                    } @else if !js::trim(face.summary).is_empty() {
                         p title=(face.summary) data-meme-card-summary="" class="meme-card-summary" { (face.summary) }
                     }
                     @if let Some((_, _, way_in)) = phrase {
@@ -663,7 +672,7 @@ fn art_image(face: &Face<'_>, art: &Art, size: TitleSize, priority: bool, locale
     html! {
         @match art {
             Art::Video(src, hover) => {
-                img src=(src) alt="" loading=(loading) fetchpriority=[fetch_priority] decoding="async" referrerpolicy="no-referrer" data-meme-card-art="video" data-youtube-id=[hover.as_ref().map(|h| h.id.as_str())] data-youtube-short=[hover.as_ref().filter(|h| h.short).map(|_| "")] class=(ART_CLASS);
+                img src=(src) alt="" aria-hidden="true" loading=(loading) fetchpriority=[fetch_priority] decoding="async" referrerpolicy="no-referrer" data-meme-card-art="video" data-youtube-id=[hover.as_ref().map(|h| h.id.as_str())] data-youtube-short=[hover.as_ref().filter(|h| h.short).map(|_| "")] class=(ART_CLASS);
             }
             Art::Owned(path) => {
                 img src=(format!("{path}?w={ART_WIDTH}")) srcset=(ART_WIDTHS.map(|w| format!("{path}?w={w} {w}w")).join(", ")) sizes=(size.image_sizes()) width=(ART_WIDTH) height=(ART_HEIGHT) alt=(phrase_art_alt(face.title, locale)) loading=(loading) fetchpriority=[fetch_priority] decoding="async" draggable="false" data-meme-card-art="image" class=(ART_CLASS);

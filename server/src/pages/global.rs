@@ -10,13 +10,16 @@
 //! own beyond the thumbnail's fallback (`ui/thumbnail.js`).
 
 use std::collections::{HashMap, HashSet};
+use std::sync::LazyLock;
 
 use axum::extract::{Request, State};
 use axum::http::StatusCode;
 use axum::response::Response;
 use maud::{Markup, html};
 use serde::Deserialize;
+use sqlx::{AssertSqlSafe, Row};
 
+use super::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
 use super::document::{self, Head, ShareImage};
 use super::labels::SafetyLevel;
 use super::meme_card::{self, CardContent};
@@ -56,7 +59,10 @@ const TABS: [(&str, &str, &[&str]); 3] = [
 
 // What lib/db/execute.ts compiles for the feed's window (statement log),
 // the constants inline and the statuses compared as text.
-const FEED_SQL: &str = r#"WITH __q AS (SELECT r1."id", r1."short_id", r1."slug", r1."title", r1."summary", r1."category", r1."safety_level", r1."origin_year", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2."platform", r2."content_id", r2."url", r2."thumbnail_url", r2."availability", r2."moderation_status", r2."is_representative", r2."manual_video_verified" FROM public."meme_contents" r2 WHERE r2."meme_id" = r1."id" AND r2."platform" = ANY($1::text[]) AND r2."moderation_status"::text = 'approved' AND r2."availability"::text = 'live') e) AS "meme_contents", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."market_code", r3."role", r3."review_state" FROM public."meme_market_profiles" r3 WHERE r3."meme_id" = r1."id" AND r3."role" = 'origin' AND r3."review_state" = 'reviewed') e) AS "meme_market_profiles" FROM public."memes" r1 WHERE r1."moderation_status"::text = 'approved' AND EXISTS (SELECT 1 FROM public."meme_contents" r4 WHERE r4."meme_id" = r1."id" AND r4."platform" = ANY($1::text[]) AND r4."moderation_status"::text = 'approved' AND r4."availability"::text = 'live') AND EXISTS (SELECT 1 FROM public."meme_market_profiles" r5 WHERE r5."meme_id" = r1."id" AND r5."role" = 'origin' AND r5."review_state" = 'reviewed') ORDER BY r1."trend_score" DESC, r1."id" ASC LIMIT $2::int OFFSET $3::int) SELECT row_to_json(__q)::text FROM __q"#;
+static FEED_SQL: LazyLock<String> = LazyLock::new(|| {
+    let feed = r#"WITH __q AS (SELECT r1."id", r1."short_id", r1."slug", r1."title", r1."summary", r1."category", r1."safety_level", r1."origin_year", r1."trend_score", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2."platform", r2."content_id", r2."url", r2."thumbnail_url", r2."availability", r2."moderation_status", r2."is_representative", r2."manual_video_verified" FROM public."meme_contents" r2 WHERE r2."meme_id" = r1."id" AND r2."platform" = ANY($1::text[]) AND r2."moderation_status"::text = 'approved' AND r2."availability"::text = 'live') e) AS "meme_contents", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."market_code", r3."role", r3."review_state" FROM public."meme_market_profiles" r3 WHERE r3."meme_id" = r1."id" AND r3."role" = 'origin' AND r3."review_state" = 'reviewed') e) AS "meme_market_profiles" FROM public."memes" r1 WHERE r1."moderation_status"::text = 'approved' AND r1."safety_level" IS DISTINCT FROM 'red' AND EXISTS (SELECT 1 FROM public."meme_contents" r4 WHERE r4."meme_id" = r1."id" AND r4."platform" = ANY($1::text[]) AND r4."moderation_status"::text = 'approved' AND r4."availability"::text = 'live') AND EXISTS (SELECT 1 FROM public."meme_market_profiles" r5 WHERE r5."meme_id" = r1."id" AND r5."role" = 'origin' AND r5."review_state" = 'reviewed') ORDER BY r1."trend_score" DESC, r1."id" ASC LIMIT $2::int OFFSET $3::int) SELECT row_to_json(__q)::text as feed, {DEPTH} FROM __q JOIN public.memes m ON m.id = __q.id ORDER BY __q.trend_score DESC, __q.id ASC"#;
+    feed.replace("{DEPTH}", DEPTH_COLUMNS)
+});
 // The ledger of those memes: approved, embeddable rights, an embeddable
 // source that was not removed.
 const LEDGER_SQL: &str = r#"WITH __q AS (SELECT r1."meme_id", (SELECT row_to_json(e) FROM (SELECT r2."platform", r2."external_id", r2."canonical_url" FROM public."media_sources" r2 WHERE r2."id" = r1."source_id" AND r2."embeddable" = true AND r2."removed_at" IS NULL) e) AS "media_sources" FROM public."meme_media" r1 WHERE r1."meme_id" = ANY($1::uuid[]) AND r1."review_state" = 'approved' AND r1."rights_basis" = ANY($2::text[]) AND EXISTS (SELECT 1 FROM public."media_sources" r3 WHERE r3."id" = r1."source_id" AND r3."embeddable" = true AND r3."removed_at" IS NULL)) SELECT row_to_json(__q)::text FROM __q"#;
@@ -211,17 +217,29 @@ fn pick(row: &FeedRow, sources: &[&Source]) -> Option<(&'static str, Option<Stri
     Some((platform, meme_card::video_preview(&[content])))
 }
 
-async fn window(db: &Db, stored: Vec<String>, from: i32) -> Result<Vec<FeedRow>, sqlx::Error> {
+async fn window(
+    db: &Db,
+    stored: Vec<String>,
+    from: i32,
+) -> Result<(Vec<FeedRow>, usize), sqlx::Error> {
     db.with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
         Box::pin(async move {
-            let rows = sqlx::query_scalar(FEED_SQL)
+            let rows = sqlx::query(AssertSqlSafe(FEED_SQL.as_str()))
                 .persistent(false)
                 .bind(stored)
                 .bind(BATCH)
                 .bind(from)
                 .fetch_all(tx)
                 .await?;
-            parse_rows(rows)
+            let mut eligible = Vec::new();
+            for row in &rows {
+                let card: FeedRow = serde_json::from_str(row.try_get("feed")?)
+                    .map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
+                if !is_listing_alias(&card.short_id) && row_is_publishable(row)? {
+                    eligible.push(card);
+                }
+            }
+            Ok((eligible, rows.len()))
         })
     })
     .await
@@ -254,12 +272,16 @@ async fn feed(db: &Db, stored: &[&str]) -> Option<Vec<Item>> {
     let mut items = Vec::new();
     let mut from = 0;
     while items.len() < LIMIT {
-        let batch = window(db, stored.clone(), from)
+        let (batch, examined) = window(db, stored.clone(), from)
             .await
             .inspect_err(|error| tracing::warn!(%error, "global feed not read"))
             .ok()?;
         if batch.is_empty() {
-            break;
+            if examined < BATCH as usize {
+                break;
+            }
+            from += BATCH;
+            continue;
         }
         let ids: Vec<String> = batch
             .iter()
@@ -307,7 +329,7 @@ async fn feed(db: &Db, stored: &[&str]) -> Option<Vec<Item>> {
                 break;
             }
         }
-        if batch.len() < BATCH as usize {
+        if examined < BATCH as usize {
             break;
         }
         from += BATCH;
@@ -338,6 +360,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         title: TITLE.to_owned(),
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/global".to_owned()),
+        // A feed of cards, kept for its readers but not indexed (02-plan §5).
+        robots: Some("noindex, follow"),
         image: Some(ShareImage::site_default(site)),
         alternate_locales: true,
         ..Head::default()
@@ -490,7 +514,7 @@ fn thumbnail(item: &Item, priority: bool) -> Markup {
     };
     match &item.thumbnail {
         Some(src) => html! {
-            img src=(src) alt="" loading=(if priority { "eager" } else { "lazy" }) fetchpriority=[priority.then_some("high")] decoding="async" referrerpolicy="no-referrer" draggable="false" data-thumbnail-state="image" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100";
+            img src=(src) alt="" aria-hidden="true" loading=(if priority { "eager" } else { "lazy" }) fetchpriority=[priority.then_some("high")] decoding="async" referrerpolicy="no-referrer" draggable="false" data-thumbnail-state="image" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100";
             template data-thumbnail-fallback { (fallback) }
         },
         None => fallback,

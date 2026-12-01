@@ -107,7 +107,7 @@ fn main(query: &Query) -> Markup {
         main class="mx-auto w-full max-w-site px-4 py-10" {
             div class="mx-auto grid w-full max-w-md overflow-hidden rounded-3xl lg:max-w-4xl lg:grid-cols-[0.85fr_1.15fr] lg:border lg:border-border lg:bg-surface" {
                 div aria-hidden="true" class="relative hidden lg:block" {
-                    img src="/brand/login-signal.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover";
+                    img src="/brand/login-signal.webp" alt="" aria-hidden="true" width="1024" height="1536" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover";
                     div class="absolute inset-x-6 bottom-6 border-l-2 border-(--flame-400) pl-3" {
                         p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55" { "Save / Submit / Catch first" }
                         p class="mt-1 text-lg font-bold leading-snug text-white" { "저장하고, 제보하고, 가장 먼저 캐치하세요." }

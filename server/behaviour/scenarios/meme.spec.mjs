@@ -1,7 +1,7 @@
 // Batch B3, the Korean meme document: what its sections do below the answer
 // card (the frame and saving are in frame.spec.mjs and account.spec.mjs). On
 // seeds/seed.sql and seeds/b3-seed.sql.
-import { MEME, databaseSql, expect, open, requestsDuring, sqlText, test } from "../lib.mjs";
+import { MEME, databaseSql, expect, expirePageCaches, open, requestsDuring, sqlText, test } from "../lib.mjs";
 
 // components/export-button.tsx. The PNG is answered here: what is compared
 // is the request and the download, not Next's image renderer.
@@ -77,26 +77,15 @@ test.describe("the card export", () => {
   });
 });
 
-// ContinueStream and MemeNeighbourLinks: plain links to other documents.
+// The renewal's document (02-plan §6.2) has no "비슷한 밈" stream, no
+// "이어서 읽을 밈" and no link to the full list: only "관련 밈", for memes
+// with a real relation (tests/renewal_detail.rs, e2e/renewal-detail.spec.ts).
 test.describe("the links to other memes", () => {
-  test("a similar meme's card and a neighbour link open their documents", async ({ page }) => {
+  test("no stream of other memes fills the page", async ({ page }) => {
     await open(page, MEME.path);
-    const similar = page.getByRole("region", { name: "비슷한 밈" });
-    const card = similar.getByRole("link").first();
-    const title = (await card.locator("[data-meme-card-title]").textContent()).trim();
-    await card.click();
-    await expect(page).toHaveURL(/\/memes\/[a-z0-9]{8}-/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
-
-    await open(page, MEME.path);
-    const neighbours = page.getByRole("region", { name: "이어서 읽을 밈" });
-    const link = neighbours.getByRole("listitem").first().getByRole("link");
-    const name = (await link.textContent()).trim();
-    await link.click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
-    await open(page, MEME.path);
-    await page.getByRole("link", { name: "밈 전체 목록(가나다순) 보기" }).click();
-    await expect(page).toHaveURL(/\/memes$/);
+    await expect(page.getByRole("region", { name: "비슷한 밈" })).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "이어서 읽을 밈" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "밈 전체 목록(가나다순) 보기" })).toHaveCount(0);
   });
 });
 
@@ -107,12 +96,12 @@ const THIN_ID = "00000000-0000-4000-8000-000000000002";
 const SUBMITTED = (request) => request.method === "POST" && ["/api/memes/contribution"].includes(request.path);
 
 test.describe("the contribution form", () => {
-  test("the page's links open it on their tab, and the button waits for the fields", async ({ page }) => {
+  test("its summary opens it on the source tab, and the button waits for the fields", async ({ page }) => {
     await open(page, THIN);
     const form = page.locator("details#contribute");
     await expect(form).not.toHaveAttribute("open");
-    await page.getByRole("link", { name: "출처를 아시면 알려 주세요" }).click();
-    await expect(page).toHaveURL(/#contribute-source$/);
+    // The editorial block's folded form (02-plan §6.2 "접힌 보태기").
+    await form.getByText("출처·예문 보태기").click();
     await expect(form).toHaveAttribute("open");
     await expect(form.getByRole("radio", { name: "출처 링크" })).toBeChecked();
     const send = form.getByRole("button", { name: "검수 요청 보내기" });
@@ -122,8 +111,7 @@ test.describe("the contribution form", () => {
     await form.getByRole("textbox", { name: "링크" }).fill("https://news.example.org/x");
     await expect(send).toBeEnabled();
 
-    await page.getByRole("link", { name: "아는 내용 보태기" }).click();
-    await expect(page).toHaveURL(/#contribute-example$/);
+    await form.getByText("사용 예문").click();
     await expect(form.getByRole("radio", { name: "사용 예문" })).toBeChecked();
     await expect(form.getByRole("textbox", { name: "링크" })).toHaveCount(0);
     await expect(send).toBeDisabled();
@@ -181,25 +169,16 @@ test.describe("the contribution form", () => {
   });
 });
 
-// components/auth-invite.tsx: held invisible until the session is known.
+// The renewal dropped the sign-in invite from the document (02-plan §6.2):
+// the same block on every page is a template, not content.
 test.describe("the sign-in invite", () => {
-  test("a guest sees it, can reach its links, and they come back to this page", async ({ page }) => {
+  test("neither a guest nor a member sees one", async ({ page, signIn }) => {
     await open(page, MEME.path);
-    const invite = page.getByRole("complementary", { name: "로그인 안내" });
-    await expect(invite).toBeVisible();
-    await expect(invite).toContainText("로그인하면 밈캐치를 200% 즐길 수 있어요");
-    const login = invite.getByRole("link", { name: "로그인", exact: true });
-    await expect(login).toHaveAttribute("href", `/login?next=${encodeURIComponent(MEME.path)}`);
-    await expect(invite.getByRole("link", { name: "회원가입" })).toHaveAttribute("href", `/login?tab=signup&next=${encodeURIComponent(MEME.path)}`);
-    await login.focus();
-    await expect(login).toBeFocused();
-  });
-
-  test("a member does not see it", async ({ page, signIn }) => {
+    await expect(page.getByRole("complementary", { name: "로그인 안내" })).toHaveCount(0);
+    await expect(page.getByText("로그인하면 밈캐치를 200% 즐길 수 있어요")).toHaveCount(0);
     await signIn("user");
     await open(page, MEME.path);
     await expect(page.locator("header").getByRole("link", { name: "로그인", exact: true })).toHaveCount(0);
-    await expect(page.getByRole("complementary", { name: "로그인 안내" })).toHaveCount(0);
     await expect(page.getByText("로그인하면 밈캐치를 200% 즐길 수 있어요")).toHaveCount(0);
   });
 });
@@ -217,29 +196,15 @@ test.describe("the market passport", () => {
   });
 });
 
-// components/meme-lifecycle-guide.tsx: the suggestion's copy button.
-test.describe("the lifecycle guide", () => {
-  test.use({ permissions: ["clipboard-read", "clipboard-write"] });
-
-  test("copies the suggestion for the meme's stage", async ({ page }) => {
-    await open(page, MEME.path);
-    const guide = page.getByRole("region", { name: "지금도 쓰이나요? · 트렌드 수명 분석" });
-    await expect(guide).toContainText("유행 중");
-    await guide.getByRole("button", { name: "실전 사용 제안 복사" }).click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "대다수가 맥락을 이해하므로 편하게 쓰셔도 좋습니다. 직장 내에서는 친밀한 동료와의 슬랙이나 티타임에 유쾌하게 쓸 수 있습니다.",
-    );
-  });
-});
-
 // components/context-nav.tsx: a meme opened from a collection.
 test.describe("the collection navigation", () => {
   test("steps to the next meme of the collection and back to the collection", async ({ page }) => {
-    await open(page, "/memes/pgrich01-parity-rich?ctx=challenge&prev=%2Fmemes%2Fpgthin02-parity-thin&next=%2Fmemes%2Fpgevt004-parity-event&i=2&total=10");
-    const nav = page.getByRole("navigation", { name: "챌린지 모음 이어보기" });
-    const collection = nav.getByRole("link", { name: "챌린지 모음" });
-    await expect(collection).toHaveAttribute("href", "/collections/challenge");
-    await expect(collection).toHaveText("챌린지 모음(2/10)");
+    // The collections that keep their cards link with a context (lists.spec.mjs).
+    await open(page, "/memes/pgrich01-parity-rich?ctx=beginner&prev=%2Fmemes%2Fpgthin02-parity-thin&next=%2Fmemes%2Fpgevt004-parity-event&i=2&total=10");
+    const nav = page.getByRole("navigation", { name: "밈 입문 — 왕초보 필수 밈 이어보기" });
+    const collection = nav.getByRole("link", { name: "밈 입문 — 왕초보 필수 밈" });
+    await expect(collection).toHaveAttribute("href", "/collections/beginner");
+    await expect(collection).toHaveText("밈 입문 — 왕초보 필수 밈(2/10)");
     await nav.getByRole("link", { name: "다음", exact: true }).click();
     await expect(page).toHaveURL(/\/memes\/pgevt004-parity-event$/);
     await expect(page.getByRole("navigation", { name: /이어보기$/ })).toHaveCount(0);
@@ -295,10 +260,10 @@ const gaEvents = (page, name) =>
   page.evaluate((wanted) => JSON.parse(sessionStorage.getItem("ga-events") || "[]").filter(([event]) => event === wanted), name);
 
 test.describe("what the sections report", () => {
-  test("an evidence link, the trust note's and the status note's links, and a collection step", async ({ page }) => {
+  test("a source link, the editorial block's report link, and a collection step", async ({ page }) => {
     await recordGaEvents(page);
     await open(page, MEME.path);
-    const evidence = page.getByRole("region", { name: "이 문서가 참고한 자료" });
+    const evidence = page.getByRole("region", { name: "출처", exact: true });
     const popup = page.waitForEvent("popup");
     await evidence.getByRole("link", { name: /패리티 리치가 퍼진 과정/ }).click();
     await (await popup).close();
@@ -306,18 +271,20 @@ test.describe("what the sections report", () => {
       ["meme_source_opened", { short_id: "pgrich01", platform: "other", to: "https://news.example.org/articles/parity-rich" }],
     ]);
 
+    // The trust and status notes are gone (02-plan §6.2); the editorial block
+    // says where to report a mistake.
     await open(page, THIN);
-    await page.getByRole("link", { name: "출처를 아시면 알려 주세요" }).click();
-    await page.getByRole("link", { name: "아는 내용 보태기" }).click();
+    await page.route("**/contact", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>contact</title>" }));
+    await page.getByRole("region", { name: "편집 정보" }).getByRole("link", { name: "틀린 곳 알리기" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
     expect(await gaEvents(page, "correction_report_started")).toEqual([
-      ["correction_report_started", { short_id: "pgthin02", from: "trust_note", to: "#contribute-source" }],
-      ["correction_report_started", { short_id: "pgthin02", from: "doc_status", to: "#contribute-example" }],
+      ["correction_report_started", { short_id: "pgthin02", from: "editorial", to: "/contact" }],
     ]);
 
-    await open(page, "/memes/pgrich01-parity-rich?ctx=challenge&prev=%2Fmemes%2Fpgthin02-parity-thin&i=2&total=10");
-    await page.getByRole("navigation", { name: "챌린지 모음 이어보기" }).getByRole("link", { name: "이전", exact: true }).click();
+    await open(page, "/memes/pgrich01-parity-rich?ctx=beginner&prev=%2Fmemes%2Fpgthin02-parity-thin&i=2&total=10");
+    await page.getByRole("navigation", { name: "밈 입문 — 왕초보 필수 밈 이어보기" }).getByRole("link", { name: "이전", exact: true }).click();
     await expect(page).toHaveURL(/\/memes\/pgthin02-parity-thin$/);
-    expect(await gaEvents(page, "context_nav")).toEqual([["context_nav", { dir: "prev", ctx: "challenge" }]]);
+    expect(await gaEvents(page, "context_nav")).toEqual([["context_nav", { dir: "prev", ctx: "beginner" }]]);
   });
 
   test("a contribution that was taken", async ({ page, signIn }) => {
@@ -345,45 +312,50 @@ async function stubPlayers(page, oembed) {
 }
 
 test.describe("the media", () => {
-  test("the representative video plays in place; a related still becomes its player when pressed", async ({ page }) => {
+  // L1's player (02-plan §6.2): a still with a play button, and the player
+  // only once it is pressed; the other scenes are stills of their own.
+  test("the scene plays in place only when it is pressed", async ({ page }) => {
     await stubPlayers(page, { status: 502, contentType: "application/json", body: "{}" });
     await open(page, "/memes/pgvid012-parity-video");
     const slot = page.getByRole("region", { name: "대표 콘텐츠" });
-    await expect(slot.locator('iframe[title="패리티 영상 — 대표 영상"]')).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/pgvid012aaa?rel=0");
-    const related = page.getByRole("region", { name: "관련 영상" });
-    await expect(related).toContainText("검수된 공개 사용 예시 5개예요.");
-    const stills = related.getByRole("button", { name: "패리티 영상 관련 영상 재생" });
-    await expect(stills).toHaveCount(4);
-    await stills.first().click();
-    await expect(related.locator('iframe[title="패리티 영상 — 관련 영상"]')).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/pgvid012bbb?rel=0&autoplay=1");
-    await expect(stills).toHaveCount(3);
+    await expect(slot.locator("iframe")).toHaveCount(0);
+    await slot.getByRole("button", { name: "패리티 영상 장면 재생" }).click();
+    await expect(slot.locator("iframe")).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\/pgvid012aaa\?rel=0&autoplay=1&/);
   });
 
-  test("past four, the related videos wait as links until their region opens", async ({ page }) => {
+  test("each other scene plays in its own place when pressed", async ({ page }) => {
     await stubPlayers(page, { status: 502, contentType: "application/json", body: "{}" });
     await open(page, "/memes/pgvid012-parity-video");
-    const related = page.getByRole("region", { name: "관련 영상" });
-    const more = related.getByText("관련 영상 1개 더 보기");
-    await expect(related.getByRole("link", { name: "YouTube 관련 영상 5", includeHidden: true })).toHaveAttribute("href", "https://www.youtube.com/watch?v=pgvid012fff");
-    await more.click();
-    await expect(related.getByRole("button", { name: "패리티 영상 관련 영상 재생" })).toHaveCount(5);
-    await expect(related.getByRole("link", { name: "YouTube 관련 영상 5" })).toHaveCount(0);
-    await expect(related.getByRole("button", { name: /더 재생하기/ })).toHaveCount(0);
-    await more.click();
-    await expect(related.getByRole("button", { name: "패리티 영상 관련 영상 재생" })).toHaveCount(4);
+    const others = page.getByRole("region", { name: "다른 장면" });
+    const stills = others.getByRole("button", { name: "패리티 영상 장면 재생" });
+    // Four at first (embed.rs INITIAL_RELATED); the fifth waits behind its toggle.
+    await expect(stills).toHaveCount(4);
+    await expect(others.locator("iframe")).toHaveCount(0);
+    await stills.first().click();
+    await expect(others.locator("iframe")).toHaveCount(1);
+    await expect(others.locator("iframe")).toHaveAttribute("src", /\/embed\/pgvid012bbb\?rel=0&autoplay=1&/);
   });
 
   test("a social post's player the link names stays when the post cannot be checked", async ({ page }) => {
-    const checked = [];
-    await stubPlayers(page, { status: 502, contentType: "application/json", body: JSON.stringify({ error: "게시물을 확인하지 못했어요." }) });
-    page.on("request", (request) => {
-      if (request.url().includes("/api/oembed?")) checked.push(new URL(request.url()).searchParams.get("url"));
-    });
-    await open(page, "/memes/pgb2rel4-b2-pgb2rel4");
-    const slot = page.getByRole("region", { name: "대표 콘텐츠" });
-    await expect.poll(() => checked).toEqual(["https://www.instagram.com/reel/B2reelCode1/"]);
-    await expect(slot.locator("iframe")).toHaveAttribute("src", "https://www.instagram.com/reel/B2reelCode1/embed/captioned/");
-    await expect(slot.getByRole("alert")).toHaveCount(0);
-    await expect(slot.getByRole("link", { name: "게시물 열기" })).toHaveAttribute("href", "https://www.instagram.com/reel/B2reelCode1/");
+    const youtube = "where content_id = left(md5('pgb2rel4'),11) and platform='YouTube'";
+    databaseSql(`update public.meme_contents set availability='dead' ${youtube}`);
+    try {
+      await expirePageCaches();
+      const checked = [];
+      await stubPlayers(page, { status: 502, contentType: "application/json", body: JSON.stringify({ error: "게시물을 확인하지 못했어요." }) });
+      page.on("request", (request) => {
+        if (request.url().includes("/api/oembed?")) checked.push(new URL(request.url()).searchParams.get("url"));
+      });
+      await open(page, "/memes/pgb2rel4-b2-pgb2rel4");
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+      const slot = page.getByRole("region", { name: "대표 콘텐츠" });
+      await expect.poll(() => checked).toEqual(["https://www.instagram.com/reel/B2reelCode1/"]);
+      await expect(slot.locator("iframe")).toHaveAttribute("src", "https://www.instagram.com/reel/B2reelCode1/embed/captioned/");
+      await expect(slot.getByRole("alert")).toHaveCount(0);
+      await expect(slot.getByRole("link", { name: "게시물 열기" })).toHaveAttribute("href", "https://www.instagram.com/reel/B2reelCode1/");
+    } finally {
+      databaseSql(`update public.meme_contents set availability='unchecked' ${youtube}`);
+      await expirePageCaches();
+    }
   });
 });

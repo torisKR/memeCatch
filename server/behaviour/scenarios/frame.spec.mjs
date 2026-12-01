@@ -4,13 +4,16 @@
 import { MEME, cookieValue, desktopOnly, expect, focusRing, focused, localStorageItem, mobileOnly, open, test } from "../lib.mjs";
 
 const PAGES = ["/about", MEME.path];
+// The renewal's menu (03-tasks L3, AC-L3-09): this week, finding memes, the
+// category hubs and the timeline. No community, rankings, news, quiz or studio.
 const MENU = [
-  ["밈카드", "/meme-cards"],
-  ["글로벌 피드", "/global"],
-  ["밈 스튜디오", "/studio"],
+  ["이번 주 밈", "/weekly"],
+  ["밈 찾기", "/explore"],
+  ["유행어·줄임말", "/slang"],
+  ["챌린지", "/collections/challenge"],
+  ["밈송", "/collections/song"],
+  ["짤·장면", "/collections/image"],
   ["연표", "/timeline"],
-  ["밈캐치 내 급상승", "/rankings"],
-  ["세대별 밈 소식", "/news"],
   ["아무 밈이나 보기", "/memes/random"],
 ];
 
@@ -34,7 +37,7 @@ for (const path of PAGES) {
       // Not a modal: Tab walks from the button into the list.
       await button.focus();
       await page.keyboard.press("Tab");
-      expect(await focused(page)).toBe("a: 밈카드");
+      expect(await focused(page)).toBe("a: 이번 주 밈");
 
       await page.keyboard.press("Escape");
       await expect(panel).toHaveCount(0);
@@ -99,7 +102,7 @@ for (const path of PAGES) {
       await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     });
 
-    test("bottom navigation: five destinations on a phone, none on a desktop", async ({ page, isMobile }) => {
+    test("bottom navigation: four destinations on a phone, none on a desktop", async ({ page, isMobile }) => {
       await open(page, path);
       const nav = page.getByRole("navigation", { name: "주 내비게이션" });
       if (!isMobile) {
@@ -107,9 +110,9 @@ for (const path of PAGES) {
         return;
       }
       await expect(nav).toBeVisible();
-      await expect(nav.getByRole("link")).toHaveText(["홈", "최신", "커뮤니티", "제보", "MY"]);
+      await expect(nav.getByRole("link")).toHaveText(["홈", "이번 주", "찾기", "MY"]);
       expect(await nav.getByRole("link").evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toEqual([
-        "/", "/explore?sort=recent", "/community", "/submit", "/my",
+        "/", "/weekly", "/explore", "/my",
       ]);
       await expect(nav.locator('[aria-current="page"]')).toHaveCount(0);
     });
@@ -156,7 +159,7 @@ for (const path of PAGES) {
       await open(page, path);
       const nav = page.getByRole("navigation", { name: "사이트 정보" });
       await expect(nav.getByRole("link")).toHaveText([
-        "밈 전체 목록", "문의", "밈캐치 소개", "편집 원칙", "가이드", "개인정보처리방침", "이용약관", "밈캐치 내 급상승", "세대별 밈 소식", "제보", "고객센터",
+        "밈 전체 목록", "밈캐치 소개", "편집 원칙", "정정 기록", "가이드", "문의", "개인정보처리방침", "이용약관", "RSS",
       ]);
       const notice = page.getByText("밈캐치는 한국 밈·유행어의 뜻과 유래를 기록하는 사전 서비스입니다.", { exact: false });
       await expect(notice).toBeVisible();
@@ -185,7 +188,7 @@ for (const path of PAGES) {
         // Hold the next page back, however the server asks for it. Only after
         // the page has loaded: Next fetches linked pages ahead of the click.
         let hold = false;
-        await page.route(/\/rankings(\?.*)?$/, async (route) => {
+        await page.route(/\/timeline(\?.*)?$/, async (route) => {
           if (hold) await new Promise((resolve) => setTimeout(resolve, 3000));
           await route.continue();
         });
@@ -219,10 +222,10 @@ for (const path of PAGES) {
         // A destination with no loading screen of its own, reached from the
         // header menu so that no scrolling is involved.
         await page.getByRole("button", { name: "메뉴", exact: true }).click();
-        await page.getByRole("navigation", { name: "메뉴", exact: true }).getByRole("link", { name: "밈캐치 내 급상승" }).click({ noWaitAfter: true });
+        await page.getByRole("navigation", { name: "메뉴", exact: true }).getByRole("link", { name: "연표" }).click({ noWaitAfter: true });
         // Drawn on the page being left, before the next one arrives.
         await expect.poll(() => drawnOn, { timeout: 2500 }).toEqual([new URL(path, "http://x").pathname]);
-        await expect(page).toHaveURL(/\/rankings$/);
+        await expect(page).toHaveURL(/\/timeline$/);
       });
     });
   });

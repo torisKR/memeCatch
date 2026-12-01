@@ -20,7 +20,6 @@ const HIDDEN_PATHS: [&str; 6] = [
     "/reset-password",
 ];
 const STILL: &str = "/images/meme-chat/mascot-idle.png";
-const LOOP: &str = "/images/meme-chat/mascot-wave.gif";
 const CLOSE_ICON: &str = r#"<path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>"#;
 const SMALL_CLOSE: &str = r#"<path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>"#;
 const CHECK: &str = r#"<path d="M20 6 9 17l-5-5"></path>"#;
@@ -46,7 +45,6 @@ const STATE_ICONS: [(&str, &str, &str); 4] = [
 
 /// `MemeChatCharacter`. `ui/chat.js` changes its state the same way.
 fn character(state: &str, size: u32) -> Markup {
-    let animated = state != "ready" && state != "found";
     let icon = STATE_ICONS
         .iter()
         .find(|(name, _, _)| *name == state || (state == "found" && *name == "ready"));
@@ -54,7 +52,7 @@ fn character(state: &str, size: u32) -> Markup {
         span class="meme-chatbot-character" data-character-state=(state) aria-hidden="true" style=(format!("width:{size}px;height:{size}px")) {
             picture {
                 source media="(prefers-reduced-motion: reduce)" srcset=(STILL);
-                img src=(if animated { LOOP } else { STILL }) alt="" width=(size) height=(size) class="meme-chatbot-character-image" decoding="async" draggable="false";
+                img src=(STILL) alt="" aria-hidden="true" width=(size) height=(size) class="meme-chatbot-character-image" decoding="async" draggable="false";
             }
             @if let Some((_, name, paths)) = icon {
                 (state_icon(name, paths))

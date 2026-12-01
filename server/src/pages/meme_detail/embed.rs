@@ -9,12 +9,15 @@ use maud::{Markup, html};
 use serde::Deserialize;
 use url::Url;
 
-use crate::pages::content_depth::is_context_source_url;
+use crate::pages::content_depth::{SourceRow, is_context_source_url};
 use crate::pages::kit::{self, Icon};
 use crate::pages::labels;
 use crate::pages::meme_card::{self, CardContent};
+use crate::pages::video_audit::{AUDIT, Audit};
 use crate::routes::public::js;
-use crate::routes::public::meme_delivery::{PreviewContent, normalize_source_url, source_platform};
+use crate::routes::public::meme_delivery::{
+    PreviewContent, normalize_source_url, source_platform, url_key,
+};
 
 use super::edition_copy;
 
@@ -23,6 +26,47 @@ const HERO_IMAGE: &str =
 const LINK_BUTTON: &str = "mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-base font-semibold text-foreground transition-colors hover:border-accent hover:text-accent";
 const ART_WIDTHS: [u32; 3] = [600, 900, 1200];
 const INITIAL_RELATED: usize = 4;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_excluded_representative_yields_to_an_eligible_scene_with_a_caption() {
+        let excluded = MediaContent {
+            kind: Some("embed".into()),
+            platform: Some("YouTube Shorts".into()),
+            url: Some("https://www.youtube.com/shorts/abcdefghijk".into()),
+            moderation_status: Some("approved".into()),
+            availability: Some("live".into()),
+            ..MediaContent::default()
+        };
+        let alternate = MediaContent {
+            url: Some("https://youtu.be/q2valid0001".into()),
+            caption: Some("  ".into()),
+            ..excluded.clone()
+        };
+        let audit = crate::pages::video_audit::fixture();
+        assert!(scene_video_with(&[&excluded], Some(&excluded), &audit).is_none());
+        let scene = scene_video_with(&[&excluded, &alternate], Some(&excluded), &audit).unwrap();
+        let rendered = scene_with(
+            &Scene {
+                content: scene,
+                title: "밈",
+                short_id: "q2meme01",
+                channel: None,
+                locale: "ko",
+            },
+            &audit,
+        )
+        .into_string();
+        assert!(rendered.contains("data-youtube=\"q2valid0001\""));
+        assert!(!rendered.contains("abcdefghijk"));
+        assert!(rendered.contains("공식 제목</span>"));
+        assert!(rendered.contains("방송사</span>"));
+        assert!(rendered.contains("hqdefault.jpg 480w"));
+    }
+}
 
 /// A `meme_contents` row (`*`), the columns the page reads.
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -239,6 +283,8 @@ pub struct Embed<'a> {
     pub origin_year: Option<i32>,
     /// The page's language (`ko` or an edition): the players' copy.
     pub locale: &'static str,
+    /// The meme's short id, sent with `meme_video_play` when a still is played.
+    pub short_id: Option<&'a str>,
 }
 
 /// `MemeEmbed` for a catalog meme (a house original has its own visual).
@@ -298,9 +344,23 @@ pub fn embed(view: &Embed<'_>) -> Markup {
         let short = content
             .and_then(|c| c.url.as_deref())
             .is_some_and(|url| url.contains("/shorts/"));
+        let copy = edition_copy::player(view.locale);
+        let label = if view.representative {
+            &copy.representative_video
+        } else {
+            &copy.related_video
+        };
         return html! {
             figure {
-                (lite_youtube(content_id.unwrap_or_default(), view.title, short, view.representative, view.locale))
+                (youtube_facade(&Facade {
+                    video_id: content_id.unwrap_or_default(),
+                    title: view.title,
+                    short,
+                    label,
+                    play: &copy.play_scene,
+                    short_id: view.short_id,
+                    eager: false,
+                }))
                 (caption(content))
             }
         };
@@ -381,40 +441,50 @@ fn playback_note(art: Option<&str>, view: &Embed<'_>, body: Markup) -> Markup {
     }
 }
 
-/// `LiteYouTube`: the representative video's player in the document; a
-/// related video's still behind a button `ui/embed.js` turns into the player.
-fn lite_youtube(
-    video_id: &str,
-    title: &str,
+/// What a YouTube still behind a play button needs.
+struct Facade<'a> {
+    video_id: &'a str,
+    title: &'a str,
     short: bool,
-    representative: bool,
-    locale: &str,
-) -> Markup {
-    let copy = edition_copy::player(locale);
-    let id = js::encode_uri_component(video_id);
-    let box_class = if short {
+    /// What the player is: "대표 영상", "관련 영상".
+    label: &'a str,
+    /// The button's visible label.
+    play: &'a str,
+    short_id: Option<&'a str>,
+    /// The first screen's still: fetched at once instead of lazily.
+    eager: bool,
+}
+
+/// A YouTube video before it is played (02 §6.2): its still and a labelled
+/// play button in a box of the video's shape, so nothing moves when the
+/// player arrives. `ui/embed.js` puts the player there on a press, laid out
+/// at 1280×720 (720×1280 for a Short) and scaled down to the box, so YouTube
+/// plays it in HD as the card players do (DESIGN.md §20). No iframe is in the
+/// document before the visitor asks for one.
+fn youtube_facade(view: &Facade<'_>) -> Markup {
+    let id = js::encode_uri_component(view.video_id);
+    let full = format!("https://i.ytimg.com/vi/{id}/maxresdefault.jpg");
+    let small = format!("https://i.ytimg.com/vi/{id}/hqdefault.jpg");
+    let sizes = if view.short {
+        "(max-width: 426px) calc(100vw - 32px), 394px"
+    } else {
+        "(max-width: 768px) calc(100vw - 32px), 736px"
+    };
+    let box_class = if view.short {
         "mx-auto aspect-[9/16] w-full max-w-[394px]"
     } else {
-        "aspect-video w-full lg:max-h-[420px]"
-    };
-    let label = if representative {
-        &copy.representative_video
-    } else {
-        &copy.related_video
+        "aspect-video w-full"
     };
     html! {
-        div class={"relative max-h-[70vh] overflow-hidden rounded-xl border border-border bg-surface-2 " (box_class)} {
-            @if representative {
-                (youtube_frame(&id, title, label, false))
-            } @else {
-                button type="button" aria-label=(format!("{title} {}", copy.play_related_video)) class="group relative block h-full w-full" data-youtube=(id) data-youtube-title=(format!("{title} — {label}")) {
-                    img src=(format!("https://i.ytimg.com/vi/{id}/hqdefault.jpg")) alt="" loading="lazy" class="h-full w-full object-cover";
-                    span class="absolute inset-0 flex items-center justify-center" {
-                        span class="hover-glow-flame flex h-16 w-16 items-center justify-center rounded-full bg-background/85 shadow-lg transition-transform group-hover:scale-105" {
-                            svg viewBox="0 0 24 24" class="ml-1 h-7 w-7 text-accent" fill="currentColor" aria-hidden="true" {
-                                path d="M8 5.5v13l11-6.5z" {}
-                            }
-                        }
+        div class={"relative overflow-hidden rounded-xl border border-border bg-[#141414] " (box_class)} data-youtube-box {
+            button type="button" aria-label=(format!("{} {}", view.title, view.play)) class="group absolute inset-0 block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" data-youtube=(id) data-youtube-short=[view.short.then_some("")] data-youtube-title=(format!("{} — {}", view.title, view.label)) data-play-short-id=[view.short_id] {
+                // maxresdefault is missing for some videos; `ui/embed.js`
+                // falls back to the still every video has.
+                img src=(full) srcset=[view.eager.then(|| format!("{small} 480w, {full} 1280w"))] sizes=[view.eager.then_some(sizes)] data-still-fallback=(small) alt="" aria-hidden="true" width="1280" height="720" loading=[(!view.eager).then_some("lazy")] fetchpriority=[view.eager.then_some("high")] decoding="async" referrerpolicy="no-referrer" class="h-full w-full object-cover";
+                span class="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover:bg-black/0" {
+                    span class="inline-flex min-h-12 items-center gap-2 rounded-full bg-background/90 px-5 text-base font-bold text-foreground shadow-lg transition-transform group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" {
+                        (kit::icon(Icon::Play, "size-5 text-accent"))
+                        (view.play)
                     }
                 }
             }
@@ -422,9 +492,145 @@ fn lite_youtube(
     }
 }
 
-fn youtube_frame(id: &str, title: &str, label: &str, autoplay: bool) -> Markup {
+/// `true` for a content the publication rule counts as the meme's video
+/// (02 §4.2 V): an approved, available YouTube video with a valid id.
+fn youtube_scene_id(content: &MediaContent) -> Option<String> {
+    youtube_scene_id_with(content, &AUDIT)
+}
+
+fn youtube_scene_id_with(content: &MediaContent, audit: &Audit) -> Option<String> {
+    crate::pages::content_depth::verified_youtube_id_with(
+        content.moderation_status.as_deref(),
+        content.availability.as_deref(),
+        content.kind.as_deref(),
+        content.platform.as_deref(),
+        content.content_id.as_deref(),
+        content.url.as_deref(),
+        audit,
+    )
+}
+
+fn is_verified_youtube(content: &MediaContent) -> bool {
+    youtube_scene_id(content).is_some()
+}
+
+/// The video a public document opens with: the representative content when
+/// it is a verified YouTube video, else the first such video it may embed.
+/// A phrase card or any other picture never stands for a public document.
+pub fn scene_video<'a>(
+    embeddable: &[&'a MediaContent],
+    representative: Option<&'a MediaContent>,
+) -> Option<&'a MediaContent> {
+    scene_video_with(embeddable, representative, &AUDIT)
+}
+
+fn scene_video_with<'a>(
+    embeddable: &[&'a MediaContent],
+    representative: Option<&'a MediaContent>,
+    audit: &Audit,
+) -> Option<&'a MediaContent> {
+    let plays = |content| youtube_scene_id_with(content, audit).is_some();
+    representative
+        .filter(|content| plays(content))
+        .or_else(|| embeddable.iter().copied().find(|content| plays(content)))
+}
+
+/// The channel that published `video`: the stored creator of the public
+/// source that links the same video (a reviewed source stores its channel
+/// name there).
+pub fn channel<'a>(video: &MediaContent, sources: &'a [SourceRow]) -> Option<&'a str> {
+    let key = url_key(related_source_url(video).as_deref())?;
+    sources
+        .iter()
+        .find(|source| url_key(source.source_url.as_deref()).as_deref() == Some(key.as_str()))
+        .and_then(|source| source.creator_name.as_deref())
+        .map(js::trim)
+        .filter(|name| !name.is_empty())
+}
+
+/// The verified YouTube videos besides the scene: the other scenes.
+pub fn other_scenes<'a>(
+    embeddable: &[&'a MediaContent],
+    scene: &MediaContent,
+) -> Vec<&'a MediaContent> {
+    let verified: Vec<&MediaContent> = embeddable
+        .iter()
+        .copied()
+        .filter(|content| is_verified_youtube(content))
+        .collect();
+    select_related(&verified, Some(scene))
+}
+
+/// The original scene block: what the scene needs besides its video.
+pub struct Scene<'a> {
+    pub content: &'a MediaContent,
+    pub title: &'a str,
+    pub short_id: &'a str,
+    /// The channel that published the video, when a source names it.
+    pub channel: Option<&'a str>,
+    /// `ko` or an edition. An edition leaves out the Korean caption.
+    pub locale: &'static str,
+}
+
+/// The original scene (02 §6.2): the heading, the still and its play button,
+/// then what the scene is, whose channel, and a link to the video itself.
+pub fn scene(view: &Scene<'_>) -> Markup {
+    scene_with(view, &AUDIT)
+}
+
+fn scene_with(view: &Scene<'_>, audit: &Audit) -> Markup {
+    let content = view.content;
+    let copy = edition_copy::player(view.locale);
+    let video_id = youtube_scene_id_with(content, audit).unwrap_or_default();
+    let short = source_platform(content.platform.as_deref(), content.url.as_deref())
+        == Some("youtube_shorts")
+        || content
+            .url
+            .as_deref()
+            .is_some_and(|url| url.contains("/shorts/"));
+    let original = related_source_url(content);
+    let metadata = audit.details(&video_id);
+    let caption = (view.locale == "ko")
+        .then(|| MediaContent::truthy(&content.caption))
+        .flatten()
+        .map(js::trim)
+        .filter(|caption| !caption.is_empty())
+        .or_else(|| metadata.map(|details| details.title.as_str()));
+    let channel = metadata
+        .map(|details| details.channel.as_str())
+        .or(view.channel);
     html! {
-        iframe src=(format!("https://www.youtube-nocookie.com/embed/{id}?rel=0{}", if autoplay { "&autoplay=1" } else { "" })) title=(format!("{title} — {label}")) sandbox="allow-scripts allow-same-origin allow-popups allow-presentation" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="" loading="lazy" class="h-full w-full border-0" {}
+        section aria-labelledby="meme-scene" data-detail-order="scene" class="space-y-3" {
+            h2 id="meme-scene" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::Play, &copy.scene)) }
+            figure {
+                (youtube_facade(&Facade {
+                    video_id: &video_id,
+                    title: view.title,
+                    short,
+                    label: &copy.representative_video,
+                    play: &copy.play_scene,
+                    short_id: Some(view.short_id),
+                    eager: true,
+                }))
+                @if caption.is_some() || channel.is_some() || original.is_some() {
+                    figcaption class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted" {
+                        @if let Some(caption) = caption {
+                            span class="text-foreground [word-break:keep-all]" { (caption) }
+                        }
+                        @if let Some(channel) = channel {
+                            @if caption.is_some() { span aria-hidden="true" { "·" } }
+                            span { (channel) }
+                        }
+                        @if let Some(url) = &original {
+                            a href=(url) target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1 font-semibold text-accent-text underline underline-offset-2" {
+                                (copy.open_original)
+                                span aria-hidden="true" { "↗" }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -491,7 +697,7 @@ fn lite_social(
             } @else {
                 div role="status" aria-label=(format!("{name} {}", copy.loading)) class={(frame) " relative overflow-hidden rounded-2xl border border-border bg-surface-2"} {
                     @if let Some(poster) = poster {
-                        img src=(poster) alt="" class="absolute inset-0 h-full w-full object-cover opacity-45 blur-[1px]";
+                        img src=(poster) alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-45 blur-[1px]";
                     }
                     div aria-hidden="true" class="instrument-grid pointer-events-none absolute inset-0" {}
                     div class="absolute inset-0 animate-pulse bg-background/50 motion-reduce:animate-none" {}
@@ -503,6 +709,18 @@ fn lite_social(
 
 /// `relatedVideoSourceUrl`.
 fn related_source_url(content: &MediaContent) -> Option<String> {
+    if let Some(id) = youtube_scene_id(content) {
+        if let Some(source) = content.url.as_deref().and_then(normalize_source_url) {
+            return Some(source.canonical_url);
+        }
+        return Some(
+            if source_platform(content.platform.as_deref(), None) == Some("youtube_shorts") {
+                format!("https://www.youtube.com/shorts/{id}")
+            } else {
+                format!("https://www.youtube.com/watch?v={id}")
+            },
+        );
+    }
     let content_id = MediaContent::truthy(&content.content_id);
     if let Some(url) = content.url.as_deref() {
         let normalized = normalize_source_url(url)?;
@@ -535,8 +753,9 @@ fn platform_label(platform: Option<&str>) -> &'static str {
     }
 }
 
-/// The related videos section: `selectRelatedVideos` happens in the caller.
-pub fn related_videos(contents: &[&MediaContent], title: &str) -> Markup {
+/// The other scenes of a Korean document: `selectRelatedVideos` happens in
+/// the caller. The first four are stills; the rest are links until opened.
+pub fn related_videos(contents: &[&MediaContent], title: &str, short_id: &str) -> Markup {
     if contents.is_empty() {
         return html! {};
     }
@@ -552,14 +771,12 @@ pub fn related_videos(contents: &[&MediaContent], title: &str) -> Markup {
             category: None,
             origin_year: None,
             locale: "ko",
+            short_id: Some(short_id),
         })
     };
     html! {
-        section aria-labelledby="related-social-embeds" class="space-y-3" {
-            h2 id="related-social-embeds" class="text-lg font-bold" { (kit::lead(Icon::Play, "관련 영상")) }
-            p class="text-sm text-muted" {
-                "검수된 공개 사용 예시 " (crate::pages::about::grouped(contents.len())) "개예요. 원본 단정이 아니며, 권리·맥락은 출처에서 확인하세요."
-            }
+        section aria-labelledby="related-social-embeds" data-detail-order="other-scenes" class="space-y-3" {
+            h2 id="related-social-embeds" class="text-lg font-bold" { (kit::lead(Icon::Film, &edition_copy::player("ko").other_scenes)) }
             div class="grid gap-4" {
                 @for content in initial { (embed_of(content)) }
             }

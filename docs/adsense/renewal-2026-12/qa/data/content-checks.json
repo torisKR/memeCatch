@@ -1,0 +1,450 @@
+{
+ "weekly": {
+  "title": "이번 주 밈 — 2026년 12월 1주 (제1호) | 밈캐치",
+  "h1": "이번 주 밈 — 2026년 12월 1주 (제1호)",
+  "items": 4,
+  "item_text_len": [
+   180,
+   180,
+   169,
+   165
+  ],
+  "item_paras": [
+   "01 연애의 조건 챌린지 사용 신호 써도 됨 처음 나온 해 2026년 베스티의 '연애의 조건'이 숏폼 배경음",
+   "02 라우럴 사용 신호 써도 됨 처음 나온 해 2026년 11월 8일 SBS '인기가요'에서 블랙핑크 지수가",
+   "03 맥도날드 랩 주문 사용 신호 써도 됨 처음 나온 해 2026년 10월 23일 유튜브 채널 '존이냐박이냐",
+   "04 체포하겠어 챌린지 사용 신호 써도 됨 처음 나온 해 2026년 아일릿의 '체포하겠어' 챌린지에는 아이유"
+  ],
+  "ld_types": [
+   "Organization",
+   "CollectionPage",
+   "Article"
+  ],
+  "byline": "글·검수 토리스",
+  "links": [
+   "/memes/6mshw7z9-%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C-%EB%9E%A9-%EC%A3%BC%EB%AC%B8",
+   "/memes/g2ubgtj4-%EC%97%B0%EC%95%A0%EC%9D%98-%EC%A1%B0%EA%B1%B4-%EC%B1%8C%EB%A6%B0%EC%A7%80",
+   "/memes/qzn5gs9f-%EB%9D%BC%EC%9A%B0%EB%9F%B4",
+   "/memes/xb493bq3-%EC%B2%B4%ED%8F%AC%ED%95%98%EA%B2%A0%EC%96%B4-%EC%B1%8C%EB%A6%B0%EC%A7%80"
+  ],
+  "sources": [
+   "https://www.tenasia.co.kr/article/2026113079784",
+   "https://www.newsis.com/view/NISX20261113_0003867156",
+   "https://www.mydaily.co.kr/page/view/2026111900435261512",
+   "https://www.news1.kr/entertain/broadcast-tv/6368918",
+   "https://www.etoday.co.kr/news/view/2642030",
+   "https://www.brandbrief.co.kr/site/data/html/2026/11/04/2026110450008.html",
+   "https://www.twig24.com/news/entertainments/celebrity/2026/11/11/20261111500130",
+   "https://maily.so/trendaword/posts/8do7pk1yogq",
+   "https://isplus.com/article/view/isp202611180011"
+  ],
+  "article": {
+   "headline": "이번 주 밈 — 2026년 12월 1주 (제1호)",
+   "datePublished": "2026-12-01",
+   "dateModified": null,
+   "author": {
+    "@type": "Person",
+    "@id": "http://127.0.0.1:3091/about#editor",
+    "name": "토리스",
+    "url": "http://127.0.0.1:3091/about#editor",
+    "sameAs": "https://github.com/toris-dev",
+    "jobTitle": "밈캐치 편집자"
+   }
+  }
+ },
+ "/slang": {
+  "title": "유행어·줄임말 — 뜻·유래를 연대별로 | 밈캐치",
+  "h1": "유행어·줄임말",
+  "intro_chars_first3p": 370,
+  "main_chars": 6618,
+  "p_samples": [
+   "유행어는방송대사나게시판글,영상속한마디가제자리를떠나일상대화로옮겨온말이고,줄임말은긴표현을줄여빠"
+  ]
+ },
+ "/collections/challenge": {
+  "title": "챌린지 — 뜻·유래를 연대별로 | 밈캐치",
+  "h1": "챌린지",
+  "intro_chars_first3p": 394,
+  "main_chars": 7782,
+  "p_samples": [
+   "챌린지는같은음악에같은동작을따라찍어올리며이어가는놀이입니다.2020년1월지코의'아무노래'가공개"
+  ]
+ },
+ "/collections/song": {
+  "title": "밈송 — 뜻·유래를 연대별로 | 밈캐치",
+  "h1": "밈송",
+  "intro_chars_first3p": 361,
+  "main_chars": 3770,
+  "p_samples": [
+   "밈송은노래전체보다한구절이나춤동작,무대영상이따로떨어져나와밈처럼쓰이는곡입니다.오래된곡이영상하나"
+  ]
+ },
+ "/collections/image": {
+  "title": "짤·장면 — 뜻·유래를 연대별로 | 밈캐치",
+  "h1": "짤·장면",
+  "intro_chars_first3p": 351,
+  "main_chars": 6849,
+  "p_samples": [
+   "짤은게시물이나대화에붙이는사진,짧은영상,장면캡처를가리키는말입니다.어원으로는'짤방',곧'짤림("
+  ]
+ },
+ "/timeline": {
+  "title": "한국 밈 연표 — 1990년대부터 지금까지 | 밈캐치",
+  "h1": "한국 밈 연표",
+  "intro_chars_first3p": 632,
+  "main_chars": 13441,
+  "p_samples": [
+   "연대마다그시기밈이퍼진환경을출처와함께짧게적고,해마다공개한밈을많이읽힌순서로한줄씩실었습니다.이름",
+   "1990년대항목을읽을때는텔레비전과PC통신,두매체를함께떠올리면좋습니다.KBS2TV《개그콘서트"
+  ]
+ },
+ "/works": {
+  "title": "작품에서 나온 밈 | 밈캐치",
+  "h1": "작품에서 나온 밈",
+  "intro_chars_first3p": 0,
+  "main_chars": 135,
+  "p_samples": []
+ },
+ "/collections": {
+  "title": "밈 분류 — 유행어·챌린지·밈송·짤 | 밈캐치",
+  "h1": "분류로 찾기",
+  "intro_chars_first3p": 61,
+  "main_chars": 392,
+  "p_samples": [
+   "밈을쓰임새에따라네갈래로나눴습니다.분류마다무엇을모았는지와근거가된출처를먼저적고,공개한밈을처음나"
+  ]
+ },
+ "timeline_eras": [
+  [
+   "y1990s",
+   288
+  ],
+  [
+   "y2000s",
+   270
+  ],
+  [
+   "y2010s",
+   295
+  ],
+  [
+   "y2020s",
+   295
+  ]
+ ],
+ "/works/extraordinary-attorney-woo": {
+  "title": "이상한 변호사 우영우에서 나온 밈 | 밈캐치",
+  "cards": 3,
+  "has_label": true,
+  "ext": [
+   "https://ktena.co.kr/bbs/board.php?bo_table=drama&wr_id=25",
+   "https://ktena.co.kr/bbs/board.php?bo_table=drama&wr_id=25",
+   "https://folkency.nfm.go.kr/topic/detail/12116"
+  ],
+  "imgs": [],
+  "intro": 34,
+  "ld": [
+   "Organization",
+   "Article"
+  ]
+ },
+ "/works/gag-concert": {
+  "title": "개그콘서트에서 나온 밈 | 밈캐치",
+  "cards": 15,
+  "has_label": true,
+  "ext": [
+   "https://program.kbs.co.kr/2tv/enter/gagcon/pc/index.html",
+   "https://mylove.kbs.co.kr/index.html?contents_id=70000000400710&sname=mylovekbs&source=mylovekbs&stype=magazine",
+   "https://padmin.static.kbs.co.kr/nbroad/2023/11/17/1700177316984_nbroad.pdf#page=5"
+  ],
+  "imgs": [],
+  "intro": 34,
+  "ld": [
+   "Organization",
+   "Article"
+  ]
+ },
+ "/works/infinite-challenge": {
+  "title": "무한도전에서 나온 밈 | 밈캐치",
+  "cards": 7,
+  "has_label": true,
+  "ext": [
+   "https://m.imbc.com/vod/vodlist/1000786100000100000",
+   "https://www.imbc.com/broad/tv/ent/challenge/info/index.html",
+   "https://imnews.imbc.com/replay/2019/nwtoday/article/5277007_28984.html"
+  ],
+  "imgs": [],
+  "intro": 34,
+  "ld": [
+   "Organization",
+   "Article"
+  ]
+ },
+ "/works/one-night-two-days": {
+  "title": "1박 2일에서 나온 밈 | 밈캐치",
+  "cards": 3,
+  "has_label": true,
+  "ext": [
+   "https://program.kbs.co.kr/2tv/enter/1n2d/pc/index.html",
+   "https://world.kbs.co.kr/service/contents_view.htm?board_code=&board_seq=211603&id=&lang=k&menu_cate=enternews&page=1751",
+   "https://www.youtube.com/watch?v=x_ZWFooybho"
+  ],
+  "imgs": [],
+  "intro": 34,
+  "ld": [
+   "Organization",
+   "Article"
+  ]
+ },
+ "/works/running-man": {
+  "title": "런닝맨에서 나온 밈 | 밈캐치",
+  "cards": 3,
+  "has_label": true,
+  "ext": [
+   "https://programs.sbs.co.kr/enter/runningman/main",
+   "https://programs.sbs.co.kr/enter/runningman/vods/55286?order=old",
+   "https://programs.sbs.co.kr/enter/runningman/cast/67779"
+  ],
+  "imgs": [],
+  "intro": 34,
+  "ld": [
+   "Organization",
+   "Article"
+  ]
+ },
+ "/works/squid-game": {
+  "title": "오징어 게임에서 나온 밈 | 밈캐치",
+  "cards": 6,
+  "has_label": true,
+  "ext": [
+   "https://www.netflix.com/kr/title/81040344",
+   "https://www.netflix.com/kr/title/81040344",
+   "https://about.netflix.com/ko/news/kill-or-be-killed-main-trailer-and-ensemble-poster-released-showing-the"
+  ],
+  "imgs": [],
+  "intro": 35,
+  "ld": [
+   "Organization",
+   "Article"
+  ]
+ },
+ "urimalsaem": {
+  "blocks": 0,
+  "missing_license_or_link": []
+ },
+ "/about": {
+  "title": "소개 | 밈캐치",
+  "h2": [
+   "토리스",
+   "왜 만들었나",
+   "어떻게 만드나",
+   "AI를 어디에 쓰나",
+   "외부 자료",
+   "수익과 독립성",
+   "연락과 정정"
+  ],
+  "chars": 683,
+  "ids": [
+   "editor"
+  ]
+ },
+ "/editorial": {
+  "title": "편집 원칙 | 밈캐치",
+  "h2": [
+   "무엇을 수록하나",
+   "영상 기준",
+   "출처 기준",
+   "사용 안전 신호",
+   "유행 단계",
+   "날짜",
+   "AI 사용",
+   "외부 자료와 라이선스",
+   "정정 기록",
+   "광고와 편집의 분리"
+  ],
+  "chars": 1921,
+  "ids": [
+   "external-materials",
+   "materials",
+   "corrections"
+  ]
+ },
+ "/privacy": {
+  "title": "개인정보처리방침 | 밈캐치",
+  "h2": [
+   "1. 수집하는 개인정보와 방법",
+   "2. 이용 목적",
+   "3. 보관 기간 및 파기",
+   "4. 처리 위탁·외부 서비스 및 국외 이전",
+   "5. 이용자의 권리",
+   "6. 쿠키 및 광고",
+   "7. 개인정보의 안전성 확보 조치",
+   "8. 개인정보 보호책임자 및 문의",
+   "9. 권익침해 구제 방법"
+  ],
+  "chars": 2853,
+  "ids": []
+ },
+ "/contact": {
+  "title": "문의 | 밈캐치",
+  "h2": [
+   "문의 종류별로 보내 주실 내용",
+   "로그인했다면",
+   "누가 답하나요"
+  ],
+  "chars": 457,
+  "ids": [
+   "correction",
+   "rights"
+  ]
+ },
+ "/terms": {
+  "title": "이용약관 | 밈캐치",
+  "h2": [
+   "제1조 (목적과 서비스)",
+   "제2조 (회원)",
+   "제3조 (무료 이용과 광고)",
+   "제4조 (회원이 올린 콘텐츠)",
+   "제5조 (금지 행위)",
+   "제6조 (책임의 제한)",
+   "제7조 (문의 및 분쟁)"
+  ],
+  "chars": 812,
+  "ids": []
+ },
+ "privacy_terms": {
+  "웹 비콘": true,
+  "IP 주소": true,
+  "쿠키": true,
+  "policies.google.com/technologies/partner-sites": false,
+  "adssettings.google.com": false,
+  "유럽": true,
+  "영국": true,
+  "스위스": true,
+  "동의": true,
+  "meme_video_play": true,
+  "기기 식별자": true
+ },
+ "privacy_links": [
+  "https://adssettings.google.com",
+  "https://policies.google.com/technologies/partner-sites?hl=ko"
+ ],
+ "corrections": "정정 기록 정정 제보 로 문서 주소와 고칠 부분, 근거 링크를 보내 주세요. 편집자가 확인하고 영업일 3일 안에 회신합니다. 정정 기록 날짜 유형 변경 내용과 이유 2026-12-01 내용 수정 소개와 편집 원칙에서 사용 안전 신호와 유행 단계의 설명을 고쳤습니다. 유행 단계의 자동 집계에 관한 기존 안내를 고치고, 실제 용례를 검토하는 편집 기준을 적었습니다.",
+ "about_editor": true,
+ "about_text_sample": "토리스 밈캐치 편집자 · 1인 운영자 온라인 커뮤니티와 인터넷 방송 문화를 오래 지켜본 개인 개발자입니다. 공식 영상을 확인하고, 출처를 대조하고, 실제 용례를 바탕으로 사용 안전 신호를 정합니다. 오류 제보도 직접 확인합니다. GitHub 프로필",
+ "/guides/checking-meme-sources": {
+  "ld": [
+   [
+    "Article",
+    "2026-11-20",
+    "2026-12-01",
+    "http://127.0.0.1:3091/about#editor"
+   ]
+  ]
+ },
+ "/guides/usage-signals": {
+  "ld": [
+   [
+    "Article",
+    "2026-11-20",
+    "2026-12-01",
+    "http://127.0.0.1:3091/about#editor"
+   ]
+  ]
+ },
+ "header_links": [
+  [
+   "밈캐치",
+   "/"
+  ],
+  [
+   "이번 주 밈",
+   "/weekly"
+  ],
+  [
+   "밈 찾기",
+   "/explore"
+  ],
+  [
+   "",
+   "/search"
+  ],
+  [
+   "로그인",
+   "/login?next=%2F"
+  ]
+ ],
+ "footer_links": [
+  [
+   "밈 전체 목록",
+   "/memes"
+  ],
+  [
+   "밈캐치 소개",
+   "/about"
+  ],
+  [
+   "편집 원칙",
+   "/editorial"
+  ],
+  [
+   "정정 기록",
+   "/editorial#corrections"
+  ],
+  [
+   "가이드",
+   "/guides"
+  ],
+  [
+   "문의",
+   "/contact"
+  ],
+  [
+   "개인정보처리방침",
+   "/privacy"
+  ],
+  [
+   "이용약관",
+   "/terms"
+  ],
+  [
+   "RSS",
+   "/feed.xml"
+  ],
+  [
+   "toris@toris.kr",
+   "mailto:toris@toris.kr"
+  ]
+ ],
+ "bottom_tabs": [
+  [
+   "홈",
+   "/"
+  ],
+  [
+   "이번 주",
+   "/weekly"
+  ],
+  [
+   "찾기",
+   "/explore"
+  ],
+  [
+   "MY",
+   "/my"
+  ]
+ ],
+ "nav_banned": [],
+ "home_sections": [
+  "그 밈, 원본 장면부터.",
+  "이번 주 밈",
+  "최근 정리한 밈",
+  "어떤 밈을 찾나요?",
+  "이렇게 만듭니다"
+ ],
+ "home_banned": [],
+ "lang_menu": 5,
+ "meta_adsense": [
+  "ca-pub-3004906966180197"
+ ]
+}

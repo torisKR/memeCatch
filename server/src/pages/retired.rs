@@ -19,11 +19,10 @@ use axum::http::{HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
 use maud::{DOCTYPE, Markup, html};
 use serde::Deserialize;
-use serde_json::Value;
-use sqlx::Row;
+use sqlx::{AssertSqlSafe, Row};
 
 use super::chrome::brand_tile;
-use super::content_depth::{ContentRow, DepthInput, SourceRow, content_depth};
+use super::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
 use super::i18n::Locale;
 use super::i18n::routing::SEO_CONTENT_LOCALES;
 use super::labels::SafetyLevel;
@@ -36,11 +35,10 @@ const RETIRED_JSON: &str = include_str!("../../i18n/retired.json");
 /// How long the cards are kept; a catalogue edit drops them at once.
 pub const RETIRED_CARDS_TTL: Duration = Duration::from_secs(300);
 const CARD_COUNT: usize = 4;
-const CATALOG_LIMIT: i64 = 48;
+const CATALOG_LIMIT: usize = 48;
 const TRENDING_LIMIT: usize = 24;
 // `indexableScanLimit(24)` in lib/thin-meme.ts: 24 × 20, capped at 400.
 const TRENDING_SCAN: i64 = 400;
-const TRENDING_YEAR: i32 = 2026;
 const NO_STORE: &str = "private, no-cache, no-store, max-age=0, must-revalidate";
 // `buttonVariants({ size: "lg" })` with the page's own classes.
 const BUTTON: &str = "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap text-sm transition outline-none disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_22%,transparent),0_8px_32px_-8px_color-mix(in_srgb,var(--flame-500)_42%,transparent)] h-12 px-6 has-[>svg]:px-4 mt-6 rounded-xl bg-accent-strong font-bold text-white hover:bg-accent-strong/90";
@@ -54,8 +52,6 @@ struct RetiredJson {
     document: HashMap<String, DocumentCopy>,
     brand: HashMap<String, Brand>,
     nav: HashMap<String, Vec<(String, String)>>,
-    #[serde(rename = "fallbackPicks")]
-    fallback_picks: Vec<FallbackPick>,
     #[serde(rename = "safetyLabels")]
     safety_labels: HashMap<String, HashMap<String, String>>,
 }
@@ -81,19 +77,6 @@ struct Brand {
     name: String,
     home: String,
     home_href: String,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct FallbackPick {
-    id: String,
-    short_id: String,
-    slug: String,
-    title: String,
-    summary: String,
-    safety: String,
-    year: i32,
-    thumbnail: String,
 }
 
 static RETIRED: LazyLock<RetiredJson> =
@@ -264,8 +247,7 @@ async fn cards(state: &AppState) -> Vec<Card> {
         .get_or_load(|| load_cards(&state.db))
         .await;
     loaded.unwrap_or_else(|error: sqlx::Error| {
-        // The two reads each give an empty list on an error; the shipped
-        // illustrations then fill the four places.
+        // A read failure leaves the page without recommendations.
         tracing::warn!(%error, "retired product cards failed");
         choose(&[], &[])
     })
@@ -282,9 +264,8 @@ macro_rules! card_columns {
         "m.id::text as id, m.short_id, m.slug, m.title, m.summary, \
      m.safety_level::text as safety_level, m.origin_year, \
      (select coalesce(json_agg(json_build_object('thumbnail_url', c.thumbnail_url, \
-             'is_representative', c.is_representative, 'availability', c.availability, \
-             'moderation_status', c.moderation_status)), '[]'::json)::text \
-        from public.meme_contents c where c.meme_id = m.id) as contents"
+             'is_representative', c.is_representative)), '[]'::json)::text \
+        from public.meme_contents c where c.meme_id = m.id) as preview_contents"
     };
 }
 
@@ -292,8 +273,6 @@ macro_rules! card_columns {
 struct CardContent {
     thumbnail_url: Option<String>,
     is_representative: Option<bool>,
-    availability: Option<String>,
-    moderation_status: Option<String>,
 }
 
 fn truthy(value: &Option<String>) -> Option<&str> {
@@ -328,96 +307,58 @@ fn card_of(row: &sqlx::postgres::PgRow, contents: &[CardContent]) -> Result<Card
 }
 
 fn contents_of(row: &sqlx::postgres::PgRow) -> Result<Vec<CardContent>, sqlx::Error> {
-    serde_json::from_str(row.try_get("contents")?)
+    serde_json::from_str(row.try_get("preview_contents")?)
         .map_err(|error| sqlx::Error::Decode(Box::new(error)))
 }
 
-/// `loadPublicMemes(48)`.
-async fn catalog(db: &Db) -> Result<Vec<Card>, sqlx::Error> {
-    const SQL: &str = concat!(
-        "select ",
+/// Read tombstone recommendations through the same gate as the directory.
+async fn recommendation_rows(
+    db: &Db,
+    condition: &'static str,
+    scan: i64,
+    take: usize,
+) -> Result<Vec<Card>, sqlx::Error> {
+    let sql = format!(
+        "select {}, {DEPTH_COLUMNS} from public.memes m
+          where m.moderation_status in ('approved', 'limited')
+            and m.safety_level is distinct from 'red' {condition}
+          order by m.trend_score desc, m.published_at desc, m.id asc limit $1",
         card_columns!(),
-        " from public.memes m \
-          where m.moderation_status in ('approved', 'limited') \
-          order by m.trend_score desc, m.published_at desc limit $1"
-    );
-    let rows = db
-        .with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
-            Box::pin(async move { sqlx::query(SQL).bind(CATALOG_LIMIT).fetch_all(tx).await })
-        })
-        .await?;
-    rows.iter()
-        .map(|row| card_of(row, &contents_of(row)?))
-        .collect()
-}
-
-/// `getTrendingMemes(24)`: this year's memes by trend, without the thin ones.
-async fn trending(db: &Db) -> Result<Vec<Card>, sqlx::Error> {
-    const SQL: &str = concat!(
-        "select ",
-        card_columns!(),
-        ", m.description, m.origin, m.usage_note, m.caution, \
-                m.usage_examples::text as usage_examples, \
-                (select coalesce(json_agg(json_build_object('source_url', s.source_url, \
-                        'hidden_from_public', s.hidden_from_public)), '[]'::json)::text \
-                   from public.meme_sources s where s.meme_id = m.id) as sources, \
-                (select count(*) from public.meme_tags_map t where t.meme_id = m.id) as tag_count \
-           from public.memes m \
-          where m.moderation_status in ('approved', 'limited') \
-            and (m.origin_year = $1 or m.korea_viral_year = $1) \
-          order by m.trend_score desc, m.published_at desc, m.id asc limit $2"
     );
     let rows = db
         .with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
             Box::pin(async move {
-                sqlx::query(SQL)
-                    .bind(TRENDING_YEAR)
-                    .bind(TRENDING_SCAN)
+                sqlx::query(AssertSqlSafe(sql))
+                    .bind(scan)
                     .fetch_all(tx)
                     .await
             })
         })
         .await?;
-    let decode = |error: serde_json::Error| sqlx::Error::Decode(Box::new(error));
     let mut cards = Vec::new();
     for row in &rows {
-        let contents = contents_of(row)?;
-        let sources: Vec<SourceRow> =
-            serde_json::from_str(row.try_get("sources")?).map_err(decode)?;
-        let depth_contents: Vec<ContentRow> = contents
-            .iter()
-            .map(|content| ContentRow {
-                availability: content.availability.clone(),
-                moderation_status: content.moderation_status.clone(),
-            })
-            .collect();
-        let usage_examples: Option<String> = row.try_get("usage_examples")?;
-        let usage_examples = usage_examples
-            .and_then(|text| serde_json::from_str(&text).ok())
-            .unwrap_or(Value::Null);
-        let description: Option<String> = row.try_get("description")?;
-        let origin: Option<String> = row.try_get("origin")?;
-        let usage_note: Option<String> = row.try_get("usage_note")?;
-        let caution: Option<String> = row.try_get("caution")?;
-        let tag_count: i64 = row.try_get("tag_count")?;
-        let depth = content_depth(&DepthInput {
-            description: description.as_deref().unwrap_or_default(),
-            origin: origin.as_deref().unwrap_or_default(),
-            usage_note: usage_note.as_deref(),
-            caution: caution.as_deref(),
-            usage_examples: &usage_examples,
-            sources: &sources,
-            contents: &depth_contents,
-            tag_count: usize::try_from(tag_count).unwrap_or_default(),
-        });
-        if depth.is_indexable() {
-            cards.push(card_of(row, &contents)?);
-            if cards.len() == TRENDING_LIMIT {
+        if !is_listing_alias(row.try_get("short_id")?) && row_is_publishable(row)? {
+            cards.push(card_of(row, &contents_of(row)?)?);
+            if cards.len() == take {
                 break;
             }
         }
     }
     Ok(cards)
+}
+
+async fn catalog(db: &Db) -> Result<Vec<Card>, sqlx::Error> {
+    recommendation_rows(db, "", TRENDING_SCAN, CATALOG_LIMIT).await
+}
+
+async fn trending(db: &Db) -> Result<Vec<Card>, sqlx::Error> {
+    recommendation_rows(
+        db,
+        "and (m.origin_year = 2026 or m.korea_viral_year = 2026)",
+        TRENDING_SCAN,
+        TRENDING_LIMIT,
+    )
+    .await
 }
 
 /// `isYouTubeThumbnailUrl` in lib/retired-card-image.ts.
@@ -454,25 +395,7 @@ fn verified_image(value: Option<&str>) -> Option<&str> {
     (named && matches!(extension, "jpg" | "png")).then_some(trimmed)
 }
 
-fn fallback_cards() -> Vec<Card> {
-    RETIRED
-        .fallback_picks
-        .iter()
-        .map(|pick| Card {
-            id: pick.id.clone(),
-            short_id: pick.short_id.clone(),
-            slug: pick.slug.clone(),
-            title: pick.title.clone(),
-            summary: pick.summary.clone(),
-            safety_level: SafetyLevel::parse_known(&pick.safety),
-            origin_year: Some(pick.year),
-            thumbnail: Some(pick.thumbnail.clone()),
-        })
-        .collect()
-}
-
-/// `chooseRetiredProductCards`: verified art first, then this year's memes
-/// without a YouTube still, then the shipped illustrations.
+/// Verified art first, then this year's eligible memes without a YouTube still.
 fn choose(catalog: &[Card], trending: &[Card]) -> Vec<Card> {
     let mut chosen: Vec<Card> = Vec::new();
     let mut seen: HashSet<String> = HashSet::new();
@@ -502,11 +425,6 @@ fn choose(catalog: &[Card], trending: &[Card]) -> Vec<Card> {
     }
     for card in trending {
         push(card, &mut chosen);
-    }
-    if chosen.len() < CARD_COUNT {
-        for card in &fallback_cards() {
-            push(card, &mut chosen);
-        }
     }
     chosen.truncate(CARD_COUNT);
     chosen
@@ -681,10 +599,9 @@ mod tests {
     }
 
     #[test]
-    fn missing_places_are_filled_with_the_shipped_illustrations() {
+    fn missing_places_do_not_link_to_unverified_illustrations() {
         let cards = choose(&[], &[]);
-        assert_eq!(cards.len(), 4);
-        assert_eq!(cards[0].slug, "ai-slop");
+        assert!(cards.is_empty());
         assert_eq!(content_language("/zh/products", None), "zh-Hans");
         assert_eq!(
             content_language("/products/export", Some("locale=ja")),

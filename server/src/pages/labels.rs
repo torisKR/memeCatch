@@ -3,8 +3,6 @@
 
 use maud::{Markup, html};
 
-use super::meme_detail::signal_trace;
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SafetyLevel {
     Green,
@@ -91,65 +89,6 @@ impl SafetyLevel {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Lifecycle {
-    Rising,
-    Active,
-    Cooling,
-    Archived,
-}
-
-impl Lifecycle {
-    /// A Postgres enum with these four values; `active` is its default.
-    pub fn parse(value: &str) -> Self {
-        match value {
-            "rising" => Self::Rising,
-            "cooling" => Self::Cooling,
-            "archived" => Self::Archived,
-            _ => Self::Active,
-        }
-    }
-
-    /// `LIFECYCLE_STATUS[status].user`.
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::Rising => "급상승",
-            Self::Active => "유행 중",
-            Self::Cooling => "식는 중",
-            Self::Archived => "추억 밈",
-        }
-    }
-
-    /// `STROKE` in `components/signal-trace.tsx`.
-    pub fn stroke(self) -> &'static str {
-        match self {
-            Self::Rising => "text-(--flame-500)",
-            Self::Active => "text-(--life-active)",
-            Self::Cooling => "text-(--life-cooling)",
-            Self::Archived => "text-(--life-archived)",
-        }
-    }
-
-    pub fn trace(self) -> &'static str {
-        match self {
-            Self::Rising => signal_trace::RISING,
-            Self::Active => signal_trace::ACTIVE,
-            Self::Cooling => signal_trace::COOLING,
-            Self::Archived => signal_trace::ARCHIVED,
-        }
-    }
-
-    /// The dot at the head of the trace: only while the signal is alive.
-    pub fn live(self) -> bool {
-        matches!(self, Self::Rising | Self::Active)
-    }
-
-    /// Only the rising trace is drawn in.
-    pub fn draws(self) -> bool {
-        self == Self::Rising
-    }
-}
-
 /// `CategoryTag` (components/category-tag.tsx) with its glyph. `None` for a
 /// value outside the enum.
 pub fn category_tag(category: &str, class: &str) -> Option<Markup> {
@@ -198,6 +137,17 @@ pub fn category_label(category: &str) -> Option<&'static str> {
         "song" => "노래",
         "image" => "밈 영상",
         "comment" => "드라마 장면",
+        _ => return None,
+    })
+}
+
+/// The label and canonical path of the category's editorial hub.
+pub fn category_hub(category: &str) -> Option<(&'static str, &'static str)> {
+    Some(match category {
+        "phrase" => ("유행어·줄임말", "/slang"),
+        "dance" | "challenge" => ("챌린지", "/collections/challenge"),
+        "song" => ("밈송", "/collections/song"),
+        "image" | "comment" => ("짤·장면", "/collections/image"),
         _ => return None,
     })
 }

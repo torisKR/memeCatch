@@ -177,18 +177,18 @@ async fn respond(
         None => Prepared::None,
     };
     let raster = match prepared {
-        Prepared::Photo(raster) => Some(raster),
-        Prepared::None => None,
+        Prepared::Photo(raster) => raster,
+        Prepared::None => return default_card(share, locale, SHORT).await,
         Prepared::Unsupported(reason) => {
             tracing::info!(
                 reason,
                 path = request.uri().path(),
-                "share card photo not decoded: drawn without it"
+                "share card photo not decoded: serving the default share image"
             );
-            None
+            return default_card(share, locale, SHORT).await;
         }
     };
-    match share.renderer.share(card, raster).await {
+    match share.renderer.share(card, Some(raster)).await {
         ShareImage::Image {
             body,
             content_type,

@@ -37,6 +37,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         title: TITLE.to_owned(),
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/community/new".to_owned()),
+        robots: Some(super::ROBOTS),
         image: Some(ShareImage::site_default(&state.pages.site)),
         alternate_locales: true,
         script: Some("community-new"),

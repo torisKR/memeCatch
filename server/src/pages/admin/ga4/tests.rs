@@ -828,11 +828,15 @@ async fn export_ga4_playwright_previews() {
         url: "http://127.0.0.1".to_owned(),
         ga_id: None,
         adsense_client: None,
-        adsense_auto_ads: false,
+        ads_loader: false,
+        ads_slots: false,
+        adsense_slot_inarticle: None,
+        adsense_slot_display: None,
         css_href: "/site.css".to_owned(),
         js_href: String::new(),
         page_js: Vec::new(),
         page_css: Vec::new(),
+        works_public: Default::default(),
     };
     for tab in Tab::ALL {
         let selection = Selection {

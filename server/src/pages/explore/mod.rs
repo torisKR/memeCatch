@@ -35,7 +35,7 @@ use crate::routes::search;
 /// How long the discovery index is kept; a catalogue edit drops it at once
 /// (`pages::expire_catalog`).
 pub const DISCOVERY_TTL: Duration = Duration::from_secs(300);
-const TITLE: &str = "밈 탐색";
+const TITLE: &str = "밈 탐색 — 분류·연도별로 찾는 한국 밈";
 const DESCRIPTION: &str = "카테고리·연도·난이도로 거르고 급상승·최신·인기·논쟁 순으로 전체 밈을 탐색해요. 카드마다 뜻과 지금 써도 되는지 사용 신호가 붙어 있고, 플랫폼별 사례로도 좁힐 수 있어요. 가나다순 전체 목록도 있어요.";
 
 /// One card of the grid: the meme, whether it is a curated card, and the
@@ -94,39 +94,7 @@ pub(crate) async fn discovery(state: &AppState) -> Option<Arc<Vec<String>>> {
         .ok()
 }
 
-fn curated_items(filters: &Filters) -> Vec<Item> {
-    filters.q.as_deref().map(curated).unwrap_or_default()
-}
-
-/// `curatedSearchCards(q)` as grid items (also /search's).
-pub(crate) fn curated(q: &str) -> Vec<Item> {
-    search::curated_search_cards(q)
-        .into_iter()
-        .map(|card| Item {
-            meme: CardMeme {
-                id: card.id,
-                category: card.category,
-                short_id: card.short_id,
-                slug: card.slug,
-                title: card.title,
-                summary: card.summary,
-                safety_level: card
-                    .safety_level
-                    .as_deref()
-                    .and_then(super::labels::SafetyLevel::parse_known),
-                origin_year: card.origin_year,
-                trend_score: Some(100.0),
-                // Its one content is a data: URL card, which is not owned art.
-                contents: Vec::new(),
-            },
-            curated: true,
-            contents: Vec::new(),
-        })
-        .collect()
-}
-
-/// The page's `initialLoad`: the curated cards of a search, then the
-/// window, one card per presentation key.
+/// The first window deduplicates eligible cards by presentation key.
 async fn first_window(state: &AppState, filters: &Filters) -> Load {
     let Some(ids) = discovery(state).await else {
         return Load::failed();
@@ -138,10 +106,7 @@ async fn first_window(state: &AppState, filters: &Filters) -> Load {
             return Load::failed();
         }
     };
-    let pool: Vec<Item> = curated_items(filters)
-        .into_iter()
-        .chain(window.items)
-        .collect();
+    let pool = window.items;
     let idents: Vec<(usize, String, String)> = pool
         .iter()
         .enumerate()
@@ -311,10 +276,23 @@ async fn body(state: &AppState, params: &Params) -> Markup {
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let params = Params::parse(request.uri().query());
     let site = &state.pages.site;
+    let canonical = request.uri().query().is_none_or(str::is_empty);
+    let languages = if canonical {
+        crate::routes::public::sitemap::explore_languages(&state).await
+    } else {
+        Vec::new()
+    };
     let head = Head {
         title: TITLE.to_owned(),
+        languages,
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/explore".to_owned()),
+        // A filtered address is a view of `/explore`, not a page of its own.
+        robots: request
+            .uri()
+            .query()
+            .is_some_and(|query| !query.is_empty())
+            .then_some("noindex, follow"),
         image: Some(ShareImage::site_default(site)),
         script: Some("explore"),
         ..Head::default()

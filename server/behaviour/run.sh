@@ -22,7 +22,7 @@ server_bin="${SERVER_BIN:-$root/server/target/release/memecatch-server}"
 state="${TMPDIR:-/tmp}/memecatch-behaviour-$TEST_DB_CONTAINER"
 
 # The seeds every scenario starts from, in this order (README.md).
-SEEDS=(seed b2-catalog b2-seed b2b-seed b3-seed b4-seed b5-seed b6-community b6-meme-community b6-submit b7-seed)
+SEEDS=(seed b2-catalog b2-seed b2b-seed b3-seed b4-seed b5-seed b6-community b6-submit b7-seed renewal-gate)
 
 # By the PIDs this script wrote, never by name.
 stop_pid() {

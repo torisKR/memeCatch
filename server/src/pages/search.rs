@@ -1,10 +1,10 @@
 //! `GET /search` (`app/(default)/search/page.tsx`): the keyword search
-//! (`searchMemes`: curated cards and `search_memes`, merged), the semantic
+//! (`search_memes`, deduplicated), the semantic
 //! reference search's button, the "not caught yet" panel, the themes, and
 //! this year's trending memes as the fallback and the popular terms.
 //!
 //! What happens in the browser is `ui/search-page.js` (its own bundle): the
-//! combobox with suggestions (a `POST /api/db/query` plan), recent
+//! combobox with publication-eligible suggestions, recent
 //! and popular terms, the address that follows the box after 300 ms with
 //! the body below the box replaced in place (`/_axum/search/body`), the
 //! reference search, and the outcome events.
@@ -22,12 +22,13 @@ use super::document::{self, Head, ShareImage};
 use super::explore::{self, Item};
 use super::labels::category_tag;
 use super::meme_card::{self, CARD_COLUMNS, MIN_LISTING};
-use super::{DYNAMIC_PAGE_CACHE, collections, html, path_and_query};
+use super::{DYNAMIC_PAGE_CACHE, html, path_and_query};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
-use crate::pages::content_depth::{DEPTH_COLUMNS, row_depth};
+use crate::pages::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
 use crate::routes::public::explore_previews;
 use crate::routes::search;
+use sqlx::Row;
 
 const DESCRIPTION: &str = "밈 이름, 초성, 별칭으로 무슨 밈인지 바로 찾아보세요.";
 /// `searchMemes(q)`: 20 results; `search_memes` returns at most 50 rows.
@@ -46,7 +47,7 @@ fn indexable(rows: &[sqlx::postgres::PgRow], take: usize) -> Result<Vec<Item>, s
         if items.len() == take {
             break;
         }
-        if row_depth(row)?.is_indexable() {
+        if !is_listing_alias(row.try_get("short_id")?) && row_is_publishable(row)? {
             items.push(explore::query::item(row)?);
         }
     }
@@ -76,13 +77,10 @@ async fn rows(db: &Db, query: &str) -> Result<Vec<Item>, sqlx::Error> {
     indexable(&rows, ROWS)
 }
 
-/// `searchMemes(q, 20)`: the curated cards, then the rows, one per
+/// `searchMemes(q, 20)`: the eligible database rows, one per
 /// presentation key, the prefix widened until twenty or the end.
 pub(crate) async fn search_memes(db: &Db, query: &str) -> Result<Vec<Item>, sqlx::Error> {
-    let candidates: Vec<Item> = explore::curated(query)
-        .into_iter()
-        .chain(rows(db, query).await?)
-        .collect();
+    let candidates = rows(db, query).await?;
     let indexed: Vec<(usize, &Item)> = candidates.iter().enumerate().collect();
     let merge = |end: usize| {
         search::merge_presentation(&indexed[..end.min(indexed.len())], |(_, item)| {
@@ -108,6 +106,7 @@ pub(crate) async fn trending(db: &Db) -> Vec<Item> {
     let sql = format!(
         "select {CARD_COLUMNS}, {DEPTH_COLUMNS} from public.memes m \
           where m.moderation_status in ('approved', 'limited') \
+            and m.safety_level is distinct from 'red' \
             and (m.origin_year = 2026 or m.korea_viral_year = 2026) \
           order by m.trend_score desc, m.published_at desc, m.id asc limit {}",
         meme_card::scan_limit(TRENDING)
@@ -194,12 +193,8 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
         @if !query.is_empty() && results.is_empty() { (not_caught(query)) }
         @if query.is_empty() {
             section aria-labelledby="search-themes" class="mt-7" {
-                h2 id="search-themes" class="text-lg font-bold" { "테마로 시작해 볼까요?" }
-                ul class="mt-3 flex flex-wrap gap-2" {
-                    @for (slug, title) in collections::first(6) {
-                        li { a href=(format!("/collections/{slug}")) class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-accent" { (title) } }
-                    }
-                }
+                h2 id="search-themes" class="text-lg font-bold" { "분류로 찾기" }
+                div class="mt-3" { (super::weekly::hub_links()) }
             }
         }
         @if needs_fallback && trending.len() >= MIN_LISTING {
@@ -272,7 +267,7 @@ pub(crate) fn status_panel(
             div aria-hidden="true" class="instrument-grid pointer-events-none absolute inset-0" {}
             div class="relative mx-auto max-w-md" {
                 @if art {
-                    img src=(image) alt="" width="1024" height="768" loading="lazy" decoding="async" class="mx-auto mb-3 w-44 mix-blend-screen [mask-image:radial-gradient(closest-side,#000_55%,transparent_98%)] sm:w-48";
+                    img src=(image) alt="" aria-hidden="true" width="1024" height="768" loading="lazy" decoding="async" class="mx-auto mb-3 w-44 mix-blend-screen [mask-image:radial-gradient(closest-side,#000_55%,transparent_98%)] sm:w-48";
                 }
                 div class="inline-flex min-h-8 items-center gap-2 rounded-full bg-ink px-3 text-xs font-semibold text-white" {
                     span aria-hidden="true" class="flex items-center gap-1" { (dot(0)) (dot(1)) (dot(2)) }
@@ -356,6 +351,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         title: "검색".to_owned(),
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/search".to_owned()),
+        robots: Some("noindex, follow"),
         image: Some(ShareImage::site_default(site)),
         script: Some("search-page"),
         ..Head::default()
@@ -382,6 +378,34 @@ pub async fn body_fragment(State(state): State<AppState>, request: Request) -> R
         Some(body) => fragment(body.results, body.markup),
         None => StatusCode::SERVICE_UNAVAILABLE.into_response(),
     }
+}
+
+/// The same eligible results, capped for the search combobox.
+pub async fn suggestions(State(state): State<AppState>, request: Request) -> Response {
+    let query = query_of(request.uri().query());
+    let items = if query.is_empty() || query.encode_utf16().count() > 64 {
+        Vec::new()
+    } else {
+        match search_memes(&state.db, &query).await {
+            Ok(items) => items,
+            Err(error) => {
+                tracing::warn!(%error, "search suggestions failed");
+                return StatusCode::SERVICE_UNAVAILABLE.into_response();
+            }
+        }
+    };
+    axum::Json(
+        items
+            .into_iter()
+            .take(6)
+            .map(|item| {
+                let meme = item.meme;
+                json!({ "short_id": meme.short_id, "title": meme.title, "summary": meme.summary,
+            "category": meme.category, "href": meme.path() })
+            })
+            .collect::<Vec<_>>(),
+    )
+    .into_response()
 }
 
 /// The in-place body as `ui/search-page.js` reads it.

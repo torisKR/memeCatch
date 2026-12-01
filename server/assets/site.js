@@ -902,16 +902,59 @@ function frameChanged() {
 }
 window.memecatch = Object.freeze({ track });
 const COPIED_MS = 2000;
-const adsClient = main?.dataset.ads;
+function observeAdSlots() {
+    const slots = [...document.querySelectorAll("main .ad-slot > ins.adsbygoogle")];
+    if (!slots.length || !("IntersectionObserver" in window))
+        return;
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting || document.visibilityState !== "visible")
+                continue;
+            const ins = entry.target;
+            const slot = ins.parentElement;
+            observer.unobserve(ins);
+            ins.dataset.adRequested = "";
+            const status = new MutationObserver(() => {
+                if (ins.dataset.adStatus === "unfilled" && slot.getBoundingClientRect().top >= window.innerHeight) {
+                    slot.dataset.adCollapsed = "";
+                }
+                if (ins.dataset.adStatus === "filled")
+                    delete slot.dataset.adCollapsed;
+            });
+            status.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+            (window.adsbygoogle || (window.adsbygoogle = [])).push({});
+        }
+    }, { rootMargin: "200px 0px" });
+    for (const ins of slots)
+        observer.observe(ins);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible")
+            return;
+        for (const ins of slots) {
+            if (ins.dataset.adRequested !== undefined)
+                continue;
+            observer.unobserve(ins);
+            observer.observe(ins);
+        }
+    });
+}
+const adsClient = root.dataset.ads;
 const liveHost = location.protocol === "https:" && !location.port
     && (location.hostname === "catchmeme.com" || location.hostname === "www.catchmeme.com");
 if (adsClient && liveHost) {
-    const loader = document.createElement("script");
-    loader.id = "adsense";
-    loader.async = true;
-    loader.crossOrigin = "anonymous";
-    loader.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsClient)}`;
-    document.head.append(loader);
+    const startAds = () => {
+        const loader = document.createElement("script");
+        loader.id = "adsense";
+        loader.async = true;
+        loader.crossOrigin = "anonymous";
+        loader.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsClient)}`;
+        loader.addEventListener("load", observeAdSlots, { once: true });
+        document.head.append(loader);
+    };
+    if (document.readyState === "complete")
+        startAds();
+    else
+        window.addEventListener("load", startAds, { once: true });
 }
 const viewedMemeId = main?.dataset.memeId;
 if (viewedMemeId) {
@@ -1302,8 +1345,6 @@ document.addEventListener("disclosure", (event) => {
 }
 {
     const MAX_TURNS = 6;
-    const STILL = "/images/meme-chat/mascot-idle.png";
-    const LOOP = "/images/meme-chat/mascot-wave.gif";
     const ERRORS = { 429: "limited", 504: "timeout", 400: "invalid", 413: "invalid" };
     const isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
     const isChatItem = (value) => isRecord(value)
@@ -1327,7 +1368,6 @@ document.addEventListener("disclosure", (event) => {
         if (!character || character.dataset.characterState === state)
             return;
         character.dataset.characterState = state;
-        character.querySelector("img").src = state === "ready" || state === "found" ? STILL : LOOP;
         character.querySelector(".meme-chatbot-character-state")?.remove();
         const icon = chat.root.querySelector(`template[data-chat-icon="${state === "found" ? "ready" : state}"]`);
         if (icon)
@@ -2078,135 +2118,6 @@ document.addEventListener("keydown", (event) => {
     addEventListener("blur", stopHover);
     addEventListener("pagehide", stopHover);
     hoverPlayback.addEventListener("change", stopHover);
-}
-{
-    const view = document.querySelector("[data-timeline]");
-    if (view) {
-        const ROWS_PER_BATCH = 4;
-        const total = Number(view.dataset.total);
-        let visible = Number(view.dataset.initial);
-        const sentinel = view.querySelector("[data-timeline-sentinel]");
-        let observer = null;
-        const mountRow = () => {
-            let next = view.querySelector("template[data-row], template[data-section]");
-            if (!next)
-                return false;
-            if (next.hasAttribute("data-section")) {
-                const section = next.content.firstElementChild;
-                next.replaceWith(section);
-                next = section.querySelector("template[data-row]");
-            }
-            next.replaceWith(next.content.firstElementChild);
-            visible += 1;
-            return true;
-        };
-        const showRows = (count) => {
-            while (visible < Math.min(count, total) && mountRow())
-                ;
-            if (visible >= total) {
-                observer?.disconnect();
-                sentinel?.remove();
-            }
-        };
-        const observe = () => {
-            observer?.disconnect();
-            if (visible >= total || !sentinel)
-                return;
-            if (typeof IntersectionObserver === "undefined")
-                return showRows(total);
-            observer = new IntersectionObserver((entries) => {
-                if (!entries.some((entry) => entry.isIntersecting))
-                    return;
-                showRows(visible + ROWS_PER_BATCH);
-                observe();
-            }, { rootMargin: "600px 0px" });
-            observer.observe(sentinel);
-        };
-        const startOf = (key) => {
-            const pending = view.querySelector(`template[data-section="${key}"]`);
-            return pending ? Number(pending.dataset.start) : null;
-        };
-        const revealDecade = (key, scroll) => {
-            const start = startOf(key);
-            if (start !== null)
-                showRows(start + 1);
-            observe();
-            if (!scroll)
-                return;
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-                const target = document.getElementById(`decade-${key}`);
-                if (!target)
-                    return;
-                const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-            }));
-        };
-        view.addEventListener("click", (event) => {
-            const tab = event.target.closest("[data-decade-tab]");
-            if (tab) {
-                event.preventDefault();
-                history.replaceState(null, "", `#decade-${tab.dataset.decadeTab}`);
-                revealDecade(tab.dataset.decadeTab, true);
-                return;
-            }
-            const card = event.target.closest("[data-timeline-card]");
-            if (card) {
-                track("timeline_click", { meme_id: card.dataset.timelineCard, year: Number(card.dataset.year), decade: card.dataset.decade });
-            }
-        });
-        const hash = location.hash.match(/^#decade-(.+)$/);
-        const known = (key) => view.querySelector(`[data-decade-tab="${key}"], section[data-decade="${key}"], template[data-section="${key}"]`);
-        if (hash && known(hash[1]))
-            requestAnimationFrame(() => revealDecade(hash[1], true));
-        observe();
-    }
-}
-{
-    const dictionary = document.querySelector("[data-slang]");
-    if (dictionary) {
-        const tabs = [...dictionary.querySelectorAll("[data-era-tab]")];
-        const panels = [...dictionary.querySelectorAll("section[data-era]")];
-        const current = dictionary.dataset.tabCurrent.split(" ");
-        const idle = dictionary.dataset.tabIdle.split(" ");
-        const KEYS = ["now", "2010s", "2000s", "1990s", "risky"];
-        const fromAddress = () => {
-            const era = new URLSearchParams(location.search).get("era");
-            return KEYS.includes(era) && tabs.some((tab) => tab.dataset.eraTab === era) ? era : "now";
-        };
-        const show = (era) => {
-            for (const panel of panels)
-                panel.hidden = panel.dataset.era !== era;
-            for (const tab of tabs) {
-                const on = tab.dataset.eraTab === era;
-                if (on)
-                    tab.setAttribute("aria-current", "page");
-                else
-                    tab.removeAttribute("aria-current");
-                tab.classList.remove(...(on ? idle : current));
-                tab.classList.add(...(on ? current : idle));
-                tab.querySelector("span")?.classList.toggle("text-white/90", on);
-                if (on) {
-                    try {
-                        tab.scrollIntoView({ inline: "center", block: "nearest" });
-                    }
-                    catch {
-                    }
-                }
-            }
-        };
-        dictionary.addEventListener("click", (event) => {
-            const tab = event.target.closest("[data-era-tab]");
-            if (!tab || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
-                return;
-            event.preventDefault();
-            if (tab.href !== location.href)
-                history.pushState(null, "", tab.href);
-            show(fromAddress());
-        });
-        addEventListener("popstate", () => show(fromAddress()));
-        if (fromAddress() !== "now")
-            show(fromAddress());
-    }
 }
 {
     const opener = document.querySelector("[data-export]");
@@ -3529,20 +3440,73 @@ for (const visual of document.querySelectorAll("[data-house-visual]")) {
     };
     for (const box of document.querySelectorAll("[data-social]"))
         watch(box);
+    const YOUTUBE = "https://www.youtube-nocookie.com";
+    const players = new Set();
     document.addEventListener("click", (event) => {
         const still = event.target instanceof Element ? event.target.closest("[data-youtube]") : null;
         if (!still)
             return;
+        const box = still.parentElement;
+        const [width, height] = still.hasAttribute("data-youtube-short") ? [720, 1280] : [1280, 720];
         const frame = document.createElement("iframe");
-        frame.src = `https://www.youtube-nocookie.com/embed/${still.dataset.youtube}?rel=0&autoplay=1`;
+        frame.src = `${YOUTUBE}/embed/${still.dataset.youtube}?rel=0&autoplay=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
         frame.title = still.dataset.youtubeTitle;
+        frame.width = width;
+        frame.height = height;
         frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-presentation");
-        frame.allow = "autoplay; encrypted-media; picture-in-picture";
+        frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
         frame.allowFullscreen = true;
-        frame.loading = "lazy";
-        frame.className = "h-full w-full border-0";
+        frame.className = "absolute left-1/2 top-1/2 max-w-none border-0";
+        frame.style.transform = "translate(-50%, -50%) scale(var(--player-scale, 1))";
+        const fit = () => {
+            if (box.clientWidth && box.clientHeight)
+                box.style.setProperty("--player-scale", String(Math.min(box.clientWidth / width, box.clientHeight / height)));
+        };
+        fit();
+        new ResizeObserver(fit).observe(box);
+        frame.addEventListener("load", () => {
+            frame.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}', YOUTUBE);
+        }, { once: true });
         still.replaceWith(frame);
+        players.add(frame);
+        frame.focus();
+        if (still.dataset.playShortId)
+            track("meme_video_play", { short_id: still.dataset.playShortId }, "ga");
     });
+    window.addEventListener("message", (event) => {
+        if (event.origin !== YOUTUBE || typeof event.data !== "string")
+            return;
+        const frame = [...players].find((player) => player.contentWindow === event.source);
+        if (!frame)
+            return;
+        let message;
+        try {
+            message = JSON.parse(event.data);
+        }
+        catch {
+            return;
+        }
+        const quality = message?.info?.playbackQuality;
+        if (message?.event === "infoDelivery" && typeof quality === "string" && quality !== "unknown")
+            frame.parentElement.dataset.quality = quality;
+    });
+    const checkStill = (image) => {
+        const fallback = image.dataset.stillFallback;
+        if (!fallback || image.naturalWidth > 120 || image.src === fallback)
+            return;
+        image.removeAttribute("srcset");
+        image.src = fallback;
+    };
+    const onStill = (event) => {
+        if (event.target instanceof HTMLImageElement && event.target.dataset.stillFallback)
+            checkStill(event.target);
+    };
+    document.addEventListener("load", onStill, true);
+    document.addEventListener("error", onStill, true);
+    for (const image of document.querySelectorAll("img[data-still-fallback]")) {
+        if (image.complete)
+            checkStill(image);
+    }
     const BATCH = 4;
     for (const details of document.querySelectorAll("details[data-related-extra]")) {
         const region = details.querySelector("#related-videos-extra");

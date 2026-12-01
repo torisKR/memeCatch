@@ -162,6 +162,8 @@ async fn render(state: AppState, request: Request, edition: Option<&'static str>
             title: TITLE.to_owned(),
             description: Some(DESCRIPTION.to_owned()),
             canonical: Some("/meme-cards".to_owned()),
+            // A collecting game, not a document (02-plan §5).
+            robots: Some("noindex, follow"),
             image: Some(ShareImage::site_default(site)),
             script: Some("meme-cards"),
             alternate_locales: true,
@@ -172,6 +174,7 @@ async fn render(state: AppState, request: Request, edition: Option<&'static str>
             title: t.get("title").to_owned(),
             description: Some(t.get("description").to_owned()),
             canonical: Some(format!("/{code}/meme-cards")),
+            robots: Some("noindex, follow"),
             image: Some(ShareImage::edition_default(site, code)),
             script: Some("meme-cards"),
             edition: Some(code),

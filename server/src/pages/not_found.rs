@@ -62,7 +62,7 @@ pub(crate) fn main() -> Markup {
             div class="mx-auto w-full max-w-2xl" {
                 div class="relative overflow-hidden rounded-3xl border border-border bg-surface-2 px-6 py-10 text-center sm:px-10 sm:py-12" style="background-image:radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 52%)" {
                     div class="relative mx-auto max-w-md" {
-                        img src="/brand/state-404.webp" alt="" width="1024" height="768" loading="lazy" decoding="async" class="mx-auto mb-4 w-52 mix-blend-screen [mask-image:radial-gradient(closest-side,#000_55%,transparent_98%)] sm:w-60";
+                        img src="/brand/state-404.webp" alt="" aria-hidden="true" width="1024" height="768" loading="lazy" decoding="async" class="mx-auto mb-4 w-52 mix-blend-screen [mask-image:radial-gradient(closest-side,#000_55%,transparent_98%)] sm:w-60";
                         p class="inline-flex min-h-8 items-center gap-2 rounded-full bg-ink px-3 text-xs font-semibold text-white" {
                             span aria-hidden="true" class="flex items-center gap-1" {
                                 span class="h-2 w-2 rounded-full bg-accent" {}

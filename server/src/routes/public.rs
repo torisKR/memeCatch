@@ -37,7 +37,7 @@ mod random;
 pub(crate) mod rankings;
 pub(crate) mod rate_limit;
 mod robots;
-mod sitemap;
+pub(crate) mod sitemap;
 
 use std::sync::Arc;
 
@@ -53,7 +53,13 @@ use crate::AppState;
 pub fn router(state: &AppState) -> Router<AppState> {
     let config = &state.config;
 
-    let robots_txt = robots::render(&config.site_url);
+    let robots_txt = robots::render(
+        &config.site_url,
+        config
+            .daum_webmaster_pin
+            .as_ref()
+            .map(crate::config::Secret::expose),
+    );
     let mut pages = Routes::new(state).add(
         "robots",
         "/robots.txt",
@@ -72,12 +78,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         ),
     }
 
-    let sitemap = Arc::new(sitemap::SitemapCache::new(&state.pages.freshness));
-    pages = pages.add(
-        "sitemap",
-        "/sitemap.xml",
-        get(move |State(state): State<AppState>| sitemap::sitemap(state, sitemap.clone())),
-    );
+    pages = pages.add("sitemap", "/sitemap.xml", get(sitemap::sitemap));
     let pages = text_routes(pages);
 
     let limiter = Arc::new(RateLimiter::new(csp_report::now_ms()));
@@ -109,15 +110,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
 /// handlers set `Content-Language` themselves where they need it.
 fn text_routes(pages: Routes<'_>) -> Routes<'_> {
     let mut pages = pages
-        .add(
-            "llms",
-            "/llms.txt",
-            // One board with /rankings: the page and /llms.txt share it.
-            get(|state: State<AppState>| {
-                let rankings = state.pages.rankings.clone();
-                llms::index(state, rankings)
-            }),
-        )
+        .add("llms", "/llms.txt", get(llms::index))
         .add("llms-full", "/llms-full.txt", get(llms_full::full))
         .add("feed", "/feed.xml", get(feeds::new_memes))
         .add(

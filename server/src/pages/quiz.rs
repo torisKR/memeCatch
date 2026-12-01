@@ -146,6 +146,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         title: TITLE.to_owned(),
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/quiz".to_owned()),
+        // An interactive tool, not a document (02-plan §5).
+        robots: Some("noindex, follow"),
         image: Some(ShareImage::site_default(site)),
         script: Some("quiz"),
         ..Head::default()
@@ -330,8 +332,10 @@ fn templates() -> Markup {
         template data-quiz-template="loading" {
             section aria-busy="true" class="mt-6" aria-label="문제 출제 중" {
                 div class=(CARD) {
-                    p role="status" class="font-semibold" { "사전에서 문제를 뽑고 있어요…" }
-                    p class="mt-1 text-sm text-muted" { "매번 다른 10문항이 출제됩니다." }
+                    // `ui/quiz.js` writes the status while it loads: the
+                    // server's HTML carries no loading words (02-plan §6.9).
+                    p role="status" class="font-semibold" data-slot="status" {}
+                    p class="mt-1 text-sm text-muted" data-slot="note" {}
                 }
             }
         }

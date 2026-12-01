@@ -1,7 +1,9 @@
 //! Port of `lib/publication-export.ts`: the Korean discovery corpus the feeds
 //! and the llms exports list. Approved and limited memes are the candidates,
 //! read a thousand at a time as the anonymous visitor (`createStaticClient`);
-//! the approved ones that pass `isIndexableMeme` are exported.
+//! the approved ones that pass the publication rule (02 §4.2,
+//! `pages::content_depth::is_publishable`) and are no merge alias are
+//! exported, as the directory and the sitemap list them.
 //!
 //! The SQL is what `lib/db/execute.ts` compiles for these queries, and it is
 //! sent unprepared, as node-pg sends it, so Postgres plans it the same way.
@@ -15,8 +17,8 @@ use serde::Deserialize;
 use serde::de::{DeserializeOwned, IgnoredAny};
 use serde_json::Value;
 
-use super::content_depth::{self, ContentRef, DepthInput, SourceRef};
 use crate::db::{Db, DbIdentity, IdentityOptions};
+use crate::pages::content_depth::{self, ContentRow, DepthInput, SourceRow};
 
 const PAGE_SIZE: i32 = 1_000;
 const MAX_CANDIDATES: i32 = 50_000;
@@ -29,7 +31,7 @@ macro_rules! depth_embeds {
     () => {
         concat!(
             r#"(SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2."source_url", r2."hidden_from_public" FROM public."meme_sources" r2 WHERE r2."meme_id" = r1."id" AND TRUE) e) AS "meme_sources", "#,
-            r#"(SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."availability", r3."moderation_status" FROM public."meme_contents" r3 WHERE r3."meme_id" = r1."id" AND TRUE) e) AS "meme_contents", "#,
+            r#"(SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."availability", r3."moderation_status", r3."platform", r3."type", r3."content_id", r3."url" FROM public."meme_contents" r3 WHERE r3."meme_id" = r1."id" AND TRUE) e) AS "meme_contents", "#,
             r#"(SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r4."tag_id" FROM public."meme_tags_map" r4 WHERE r4."meme_id" = r1."id" AND TRUE) e) AS "meme_tags_map""#
         )
     };
@@ -86,20 +88,21 @@ pub struct ExportRow {
     pub aliases: Vec<Option<String>>,
     pub safety_level: String,
     moderation_status: String,
-    meme_sources: Vec<SourceRef>,
-    meme_contents: Vec<ContentRef>,
+    meme_sources: Vec<SourceRow>,
+    meme_contents: Vec<ContentRow>,
     meme_tags_map: Vec<IgnoredAny>,
 }
 
 impl ExportRow {
     fn is_exported(&self) -> bool {
         self.moderation_status == "approved"
-            && content_depth::is_indexable(&DepthInput {
+            && !content_depth::is_listing_alias(&self.short_id)
+            && content_depth::is_publishable(&DepthInput {
                 description: &self.description,
                 origin: &self.origin,
                 usage_note: self.usage_note.as_deref(),
                 caution: self.caution.as_deref(),
-                usage_examples: self.usage_examples.as_ref(),
+                usage_examples: self.usage_examples.as_ref().unwrap_or(&Value::Null),
                 sources: &self.meme_sources,
                 contents: &self.meme_contents,
                 tag_count: self.meme_tags_map.len(),
@@ -209,10 +212,10 @@ mod tests {
     fn export_statements_are_the_ones_the_typescript_planner_compiles() {
         // The statement lib/db/execute.ts sent for the /llms-full.txt query
         // (captured with pg's query logged), with the three columns that
-        // route does not select added and `::text` on the outer row.
+        // route does not select, the publication video fields, and `::text` on the outer row.
         assert_eq!(
             PrimaryOrder::TrendScore.sql(),
-            r#"WITH __q AS (SELECT r1."id", r1."short_id", r1."slug", r1."title", r1."summary", r1."category", r1."origin_year", r1."published_at", r1."updated_at", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", r1."aliases", r1."safety_level", r1."moderation_status", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2."source_url", r2."hidden_from_public" FROM public."meme_sources" r2 WHERE r2."meme_id" = r1."id" AND TRUE) e) AS "meme_sources", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."availability", r3."moderation_status" FROM public."meme_contents" r3 WHERE r3."meme_id" = r1."id" AND TRUE) e) AS "meme_contents", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r4."tag_id" FROM public."meme_tags_map" r4 WHERE r4."meme_id" = r1."id" AND TRUE) e) AS "meme_tags_map" FROM public."memes" r1 WHERE r1."moderation_status"::text = ANY($1::text[]) ORDER BY r1."trend_score" DESC, r1."id" DESC LIMIT $2::int OFFSET $3::int) SELECT row_to_json(__q)::text FROM __q"#
+            r#"WITH __q AS (SELECT r1."id", r1."short_id", r1."slug", r1."title", r1."summary", r1."category", r1."origin_year", r1."published_at", r1."updated_at", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", r1."aliases", r1."safety_level", r1."moderation_status", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2."source_url", r2."hidden_from_public" FROM public."meme_sources" r2 WHERE r2."meme_id" = r1."id" AND TRUE) e) AS "meme_sources", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."availability", r3."moderation_status", r3."platform", r3."type", r3."content_id", r3."url" FROM public."meme_contents" r3 WHERE r3."meme_id" = r1."id" AND TRUE) e) AS "meme_contents", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r4."tag_id" FROM public."meme_tags_map" r4 WHERE r4."meme_id" = r1."id" AND TRUE) e) AS "meme_tags_map" FROM public."memes" r1 WHERE r1."moderation_status"::text = ANY($1::text[]) ORDER BY r1."trend_score" DESC, r1."id" DESC LIMIT $2::int OFFSET $3::int) SELECT row_to_json(__q)::text FROM __q"#
         );
         assert!(
             PrimaryOrder::PublishedAt

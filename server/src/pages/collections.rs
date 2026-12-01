@@ -1,12 +1,11 @@
-//! `GET /collections` (`app/(default)/collections/page.tsx`), the themed
-//! lists grouped, and `GET /collections/{slug}`
-//! (`app/(default)/collections/[slug]/page.tsx`), one list: up to 48
-//! indexable memes as cards, linked to each other for the meme page's
-//! previous and next. The lists are lib/collections.ts, exported to
-//! `i18n/collections.json` by `scripts/build-i18n.mjs`.
+//! `GET /collections`: the category hubs (`hubs.rs`), the timeline and the
+//! editorial lists that meet the rule of 02-plan §5. `GET
+//! /collections/{slug}`: a hub, a list, or a permanent redirect for the
+//! lists the renewal folded into other pages (02-plan §5.2).
 //!
-//! An unknown slug is the not-found document; a list that cannot be read,
-//! the error document.
+//! A list stays only while it has an editorial introduction of 400
+//! characters and eight public memes; until then it is `noindex`, linked
+//! from nowhere and left out of the sitemap.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
@@ -14,39 +13,49 @@ use std::time::Duration;
 use axum::extract::{Path, Request, State};
 use axum::http::StatusCode;
 use axum::response::Response;
-use maud::{Markup, html};
+use maud::html;
 use serde::Deserialize;
 
-use super::cache::Freshness;
-use super::cache::Keyed;
+use super::cache::{Freshness, Keyed};
 use super::document::{self, Head, ShareImage};
+use super::kit::{self, Icon};
 use super::meme_card::{self, CardMeme};
-use super::{html_cached, json_ld, path_and_query};
+use super::{html_cached, hubs, json_ld, path_and_query};
 use crate::AppState;
 use crate::db::Db;
 
 const COLLECTIONS_JSON: &str = include_str!("../../i18n/collections.json");
-const INDEX_TITLE: &str = "테마별 밈 모음";
-const INDEX_DESCRIPTION: &str = "최신 밈부터 시대별·주제별 한국 밈까지, 목적에 맞게 편집한 밈캐치 모음을 살펴보세요. 모음마다 소개글이 있고, 뜻·유래·사용 신호를 정리한 밈 문서로 바로 이어져요. 유행어·짤·챌린지별로도 골라 볼 수 있어요.";
-/// `Cache-Control` of the index, prerendered at build time.
-const INDEX_CACHE: &str = "s-maxage=31536000";
+const INDEX_TITLE: &str = "밈 분류 — 유행어·챌린지·밈송·짤";
+const WORKS_TITLE: &str = "작품에서 나온 밈";
+const INDEX_DESCRIPTION: &str = "유행어·줄임말, 챌린지, 밈송, 짤·장면 네 분류와 연도별 연표로 밈캐치의 공개 밈을 찾아보세요. 분류마다 편집 소개와 출처, 연대별 목록이 있습니다.";
+/// The `Cache-Control` of the index.
+const INDEX_CACHE: &str = "s-maxage=3600, stale-while-revalidate=31532400";
 /// The `Cache-Control` of a list: a day at the CDN.
 const LIST_CACHE: &str = "s-maxage=86400, stale-while-revalidate=31449600";
 /// `LIMIT`: the indexable memes a list links.
 const LIMIT: usize = 48;
+/// A list stays with an introduction this long and this many memes.
+const MIN_INTRO_CHARS: usize = 400;
+const MIN_MEMES: usize = 8;
 // A list is read again after five minutes, or at once after a catalogue
 // edit (`pages::expire_catalog`).
 pub const LIST_TTL: Duration = Duration::from_secs(300);
-// Twelve lists of 48 cards, a few hundred bytes each.
-pub const LIST_MAX_BYTES: usize = 2 * 1024 * 1024;
+// Four hubs of up to 400 lines and three lists of 48 cards.
+pub const LIST_MAX_BYTES: usize = 4 * 1024 * 1024;
+/// The lists folded into other pages, and where they went (02-plan §5.2).
+const MOVED: [(&str, &str); 6] = [
+    ("latest", "/weekly"),
+    ("classic", "/timeline#y1990s"),
+    ("2000s", "/timeline#y2000s"),
+    ("2010s", "/timeline#y2010s"),
+    ("2020s", "/timeline#y2020s"),
+    ("phrase", "/slang"),
+];
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", tag = "kind")]
 enum Filter {
-    Decade { from: i32, to: i32 },
-    Category { category: String },
     Beginner,
-    Latest,
     Keywords { terms: Vec<String> },
 }
 
@@ -62,40 +71,33 @@ struct Collection {
     explore_query: String,
 }
 
-#[derive(Deserialize)]
-struct Group {
-    key: String,
-    eyebrow: String,
-    title: String,
-    description: String,
-    slugs: Vec<String>,
+impl Collection {
+    /// Whether the introduction is long enough for the list to stay.
+    fn introduced(&self) -> bool {
+        hubs::prose_chars(&self.intro) >= MIN_INTRO_CHARS
+    }
 }
 
 #[derive(Deserialize)]
 struct Catalog {
     collections: Vec<Collection>,
-    groups: Vec<Group>,
 }
 
 static CATALOG: LazyLock<Catalog> =
     LazyLock::new(|| serde_json::from_str(COLLECTIONS_JSON).expect("i18n/collections.json parses"));
 
-/// The slugs of `COLLECTIONS`, in its order (the sitemap lists them).
+/// The slugs under `/collections/` the sitemap lists: the hubs there and
+/// the lists that may stay.
 pub(crate) fn slugs() -> impl Iterator<Item = &'static str> {
-    CATALOG
+    let hubs = hubs::all()
+        .iter()
+        .filter_map(|hub| hub.path.strip_prefix("/collections/"));
+    let lists = CATALOG
         .collections
         .iter()
-        .map(|collection| collection.slug.as_str())
-}
-
-/// The first `count` collections of `COLLECTIONS`: slug and title
-/// (the themes of /search).
-pub fn first(count: usize) -> impl Iterator<Item = (&'static str, &'static str)> {
-    CATALOG
-        .collections
-        .iter()
-        .take(count)
-        .map(|collection| (collection.slug.as_str(), collection.title.as_str()))
+        .filter(|collection| collection.introduced())
+        .map(|collection| collection.slug.as_str());
+    hubs.chain(lists)
 }
 
 fn find(slug: &str) -> Option<&'static Collection> {
@@ -105,12 +107,14 @@ fn find(slug: &str) -> Option<&'static Collection> {
         .find(|collection| collection.slug == slug)
 }
 
-/// The title of the collection `slug`, for the meme page's context nav.
+/// The title of the collection or hub `slug`, for the meme page's context nav.
 pub fn collection_title(slug: &str) -> Option<&'static str> {
-    find(slug).map(|collection| collection.title.as_str())
+    find(slug)
+        .map(|collection| collection.title.as_str())
+        .or_else(|| hubs::find(slug).map(|hub| hub.title.as_str()))
 }
 
-/// The lists by slug, cached.
+/// The lists and hubs by slug, cached.
 pub type Lists = Keyed<&'static str, Arc<Vec<CardMeme>>>;
 
 pub fn lists(freshness: &Freshness) -> Lists {
@@ -129,6 +133,7 @@ pub fn lists(freshness: &Freshness) -> Lists {
 
 pub async fn index(State(state): State<AppState>, request: Request) -> Response {
     let site = &state.pages.site;
+    let works = super::works::has_public_hub(&state).await;
     let head = Head {
         title: INDEX_TITLE.to_owned(),
         description: Some(INDEX_DESCRIPTION.to_owned()),
@@ -136,36 +141,64 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
         image: Some(ShareImage::site_default(site)),
         ..Head::default()
     };
-    let ordered: Vec<&Collection> = CATALOG
-        .groups
+    let lists: Vec<&Collection> = CATALOG
+        .collections
         .iter()
-        .flat_map(|group| group.slugs.iter().filter_map(|slug| find(slug)))
+        .filter(|collection| collection.introduced())
         .collect();
-    let items: Vec<(String, String)> = ordered
+    let mut items: Vec<(String, String)> = hubs::all()
         .iter()
-        .map(|collection| {
-            (
-                collection.title.clone(),
-                format!("/collections/{}", collection.slug),
-            )
-        })
+        .map(|hub| (hub.title.clone(), hub.path.clone()))
         .collect();
+    items.push(("한국 밈 연표".to_owned(), "/timeline".to_owned()));
+    if works {
+        items.push((WORKS_TITLE.to_owned(), super::works::INDEX_PATH.to_owned()));
+    }
+    items.extend(lists.iter().map(|collection| {
+        (
+            collection.title.clone(),
+            format!("/collections/{}", collection.slug),
+        )
+    }));
     let main = html! {
-        main class="mx-auto max-w-site px-4 pb-16 pt-8" data-ads=[site.ads_client()] {
+        main class="mx-auto max-w-3xl px-4 pb-16 pt-8" {
             (json_ld::collection_page(site, INDEX_TITLE, Some(INDEX_DESCRIPTION), "/collections", items.len(), 0, &items))
             nav aria-label="브레드크럼" class="text-sm text-muted" {
-                a class="hover:text-foreground" href="/" { "밈캐치" }
-                " "
-                span aria-hidden="true" { "›" }
-                " 밈 모음"
+                a class="hover:text-foreground" href="/" { "홈" }
+                " " span aria-hidden="true" { "›" } " 분류"
             }
-            header class="mt-6 max-w-3xl" {
-                h1 class="page-title" { "흩어진 밈을," br; "맥락별로 모았습니다." }
-                p class="page-lede" { "최신 유행을 따라가거나 한 시대의 분위기를 되짚고 싶을 때, 전체 목록을 헤매지 않고 목적에 맞는 모음에서 시작하세요." }
-            }
-            div class="mt-12 space-y-14" {
-                @for (index, group) in CATALOG.groups.iter().enumerate() {
-                    (group_section(index, group))
+            h1 class="page-title mt-3" { (kit::lead(Icon::Compass, "분류로 찾기")) }
+            p class="page-lede" { "밈을 쓰임새에 따라 네 갈래로 나눴습니다. 분류마다 무엇을 모았는지와 근거가 된 출처를 먼저 적고, 공개한 밈을 처음 나온 연대별로 실었습니다." }
+            ul class="mt-8 divide-y divide-border border-y border-border" {
+                @for hub in hubs::all() {
+                    li {
+                        a href=(hub.path) class="group flex min-h-20 flex-col justify-center gap-1 py-4" {
+                            span class="text-lg font-bold group-hover:text-accent-text" { (hub.title) }
+                            span class="text-sm leading-6 text-muted" { (hub.description) }
+                        }
+                    }
+                }
+                li {
+                    a href="/timeline" class="group flex min-h-20 flex-col justify-center gap-1 py-4" {
+                        span class="text-lg font-bold group-hover:text-accent-text" { "한국 밈 연표" }
+                        span class="text-sm leading-6 text-muted" { "1990년대 PC통신부터 2020년대 숏폼까지, 연대 소개와 해마다 공개한 밈을 한 줄씩 정리했습니다." }
+                    }
+                }
+                @if works {
+                    li {
+                        a href=(super::works::INDEX_PATH) class="group flex min-h-20 flex-col justify-center gap-1 py-4" {
+                            span class="text-lg font-bold group-hover:text-accent-text" { (WORKS_TITLE) }
+                            span class="text-sm leading-6 text-muted" { "영화·드라마·예능마다 작품 정보와 거기서 나온 밈을 모았습니다." }
+                        }
+                    }
+                }
+                @for collection in &lists {
+                    li {
+                        a href=(format!("/collections/{}", collection.slug)) class="group flex min-h-20 flex-col justify-center gap-1 py-4" {
+                            span class="text-lg font-bold group-hover:text-accent-text" { (collection.title) }
+                            span class="text-sm leading-6 text-muted" { (collection.description) }
+                        }
+                    }
                 }
             }
         }
@@ -174,53 +207,12 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
     html_cached(StatusCode::OK, INDEX_CACHE, document)
 }
 
-fn group_section(index: usize, group: &Group) -> Markup {
-    let id = format!("collection-group-{}", group.key);
-    html! {
-        section aria-labelledby=(id) {
-            div class="grid gap-3 border-b border-border pb-4 sm:grid-cols-[8rem_1fr] sm:items-end" {
-                p class="stat-mono text-xs font-semibold tracking-[0.14em] text-(--signal-cyan)" { "0" (index + 1) " / " (group.eyebrow) }
-                div class="flex flex-wrap items-end justify-between gap-2" {
-                    h2 id=(id) class="text-2xl font-extrabold" { (group.title) }
-                    p class="text-sm text-muted" { (group.description) }
-                }
-            }
-            ul {
-                @for collection in group.slugs.iter().filter_map(|slug| find(slug)) {
-                    li class="border-b border-border" {
-                        a class="hover-glow-flame group grid min-h-28 gap-3 rounded-xl py-5 transition-colors hover:text-accent sm:grid-cols-[8rem_1fr_auto] sm:items-center" href=(format!("/collections/{}", collection.slug)) {
-                            span class="font-mono text-xs uppercase tracking-[0.12em] text-muted" { (collection.slug) }
-                            span {
-                                span class="block text-lg font-extrabold text-foreground transition-colors group-hover:text-accent" { (collection.title) }
-                                span class="mt-1 block max-w-2xl text-sm leading-relaxed text-muted" { (collection.description) }
-                            }
-                            span aria-hidden="true" class="hidden text-xl sm:block" { "↗" }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
 /// The `where` and `order by` of `loadMemes` for a filter, and the values
-/// it binds. Built from constants and the numbers of the catalog only.
+/// it binds. Built from constants and the terms of the catalog only.
 fn query(filter: &Filter) -> (String, &'static str, Vec<String>) {
     let mut binds = Vec::new();
-    let (condition, order) = match filter {
-        Filter::Decade { from, to } => (
-            format!("m.origin_year >= {from} and m.origin_year <= {to}"),
-            "m.trend_score desc",
-        ),
-        Filter::Category { category } => {
-            binds.push(category.clone());
-            ("m.category::text = $1".to_owned(), "m.trend_score desc")
-        }
-        Filter::Beginner => (
-            "m.difficulty::text = 'beginner'".to_owned(),
-            "m.trend_score desc",
-        ),
-        Filter::Latest => ("true".to_owned(), "m.published_at desc nulls last"),
+    let condition = match filter {
+        Filter::Beginner => "m.difficulty::text = 'beginner'".to_owned(),
         Filter::Keywords { terms } => {
             let mut any = Vec::new();
             for term in terms {
@@ -230,12 +222,12 @@ fn query(filter: &Filter) -> (String, &'static str, Vec<String>) {
                     ["title", "summary", "origin"].map(|column| format!("m.{column} ilike ${n}")),
                 );
             }
-            (format!("({})", any.join(" or ")), "m.trend_score desc")
+            format!("({})", any.join(" or "))
         }
     };
     (
-        format!("m.moderation_status in ('approved', 'limited') and {condition}"),
-        order,
+        format!("m.moderation_status = 'approved' and {condition}"),
+        "m.trend_score desc",
         binds,
     )
 }
@@ -264,6 +256,12 @@ pub async fn list(
     Path(slug): Path<String>,
     request: Request,
 ) -> Response {
+    if let Some((_, location)) = MOVED.iter().find(|(moved, _)| *moved == slug) {
+        return super::moved(location);
+    }
+    if let Some(hub) = hubs::find(&slug).filter(|hub| hub.path == format!("/collections/{slug}")) {
+        return hubs::page(&state, hub, path_and_query(&request)).await;
+    }
     let Some(collection) = find(&slug) else {
         return super::not_found::response(&state.pages.site, super::path_and_query(&request));
     };
@@ -283,10 +281,12 @@ pub async fn list(
     };
     let site = &state.pages.site;
     let path = format!("/collections/{}", collection.slug);
+    let stays = collection.introduced() && cards.len() >= MIN_MEMES;
     let head = Head {
         title: collection.title.clone(),
         description: Some(collection.description.clone()),
         canonical: Some(path.clone()),
+        robots: (!stays).then_some("noindex, follow"),
         image: Some(ShareImage::site_default(site)),
         ..Head::default()
     };
@@ -296,14 +296,14 @@ pub async fn list(
         .map(|card| (card.title.clone(), card.path()))
         .collect();
     let main = html! {
-        main class="mx-auto max-w-site px-4 pb-14 pt-8" data-ads=[site.ads_client()] {
-            (json_ld::collection_page(site, &collection.title, Some(&collection.description), &path, cards.len(), 0, &items))
+        main class="mx-auto max-w-site px-4 pb-14 pt-8" {
+            @if stays {
+                (json_ld::collection_page(site, &collection.title, Some(&collection.description), &path, cards.len(), 0, &items))
+            }
             nav aria-label="브레드크럼" class="text-sm text-muted" {
-                a class="hover:text-foreground" href="/" { "밈캐치" }
-                " "
-                span aria-hidden="true" { "›" }
-                " "
-                a class="hover:text-foreground" href="/collections" { "밈 모음" }
+                a class="hover:text-foreground" href="/" { "홈" }
+                " " span aria-hidden="true" { "›" } " "
+                a class="hover:text-foreground" href="/collections" { "분류" }
             }
             h1 class="mt-2 text-3xl font-extrabold tracking-tight" { (collection.title) }
             p class="mt-3 max-w-2xl text-base leading-relaxed text-muted" { (collection.intro) }
@@ -311,26 +311,13 @@ pub async fn list(
                 (meme_card::grid("mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6", cards.iter().enumerate().map(|(index, card)| {
                     meme_card::card(card, Some(&context_href(collection, &cards, index)))
                 })))
-                div class="mt-8 flex flex-wrap gap-3" {
-                    a class="inline-flex min-h-11 items-center rounded-full bg-accent-strong px-6 text-base font-bold text-white transition-[filter] hover:brightness-95 active:scale-[0.97]" href=(explore_href(collection)) {
-                        "전체 탐색에서 더 보기 "
-                        span aria-hidden="true" class="ml-1" { "→" }
-                    }
-                    a class="inline-flex min-h-11 items-center rounded-full border border-border px-6 text-base font-semibold" href="/memes" { "밈 전체 목록(가나다순)" }
+                div class="mt-8" {
+                    (kit::chip_link(Icon::Compass, &explore_href(collection), "탐색에서 더 보기"))
                 }
             }
-            section aria-labelledby="other-collections" class="mt-12" {
-                div class="flex items-center justify-between gap-3" {
-                    h2 id="other-collections" class="text-lg font-bold" { "다른 모음도 보기" }
-                    a class="text-sm font-semibold text-muted hover:text-accent" href="/collections" { "전체 모음 →" }
-                }
-                ul class="mt-3 flex flex-wrap gap-2" {
-                    @for other in CATALOG.collections.iter().filter(|other| other.slug != collection.slug) {
-                        li {
-                            a class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-accent" href=(format!("/collections/{}", other.slug)) { (other.title) }
-                        }
-                    }
-                }
+            section aria-labelledby="other-hubs" class="mt-12" {
+                h2 id="other-hubs" class="text-lg font-bold" { (kit::lead(Icon::Compass, "분류로 찾기")) }
+                div class="mt-3" { (super::weekly::hub_links()) }
             }
         }
     };
@@ -367,13 +354,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn every_group_names_lists_that_exist() {
-        for group in &CATALOG.groups {
-            for slug in &group.slugs {
-                assert!(find(slug).is_some(), "{slug}");
-            }
+    fn moved_lists_and_hubs_do_not_overlap_the_remaining_lists() {
+        for (slug, _) in MOVED {
+            assert!(find(slug).is_none(), "{slug}");
+            assert!(hubs::find(slug).is_none_or(|hub| hub.path == "/slang"));
         }
-        assert_eq!(CATALOG.collections.len(), 12);
+        assert_eq!(
+            slugs().collect::<Vec<_>>(),
+            ["challenge", "song", "image"],
+            "lists without a 400-character introduction are not in the sitemap"
+        );
     }
 
     #[test]
@@ -381,8 +371,6 @@ mod tests {
         let (condition, _, binds) = query(&find("game").unwrap().filter);
         assert_eq!(binds.len(), 8);
         assert!(condition.contains("m.title ilike $8 or m.summary ilike $8 or m.origin ilike $8"));
-        let (_, order, binds) = query(&find("latest").unwrap().filter);
-        assert!(binds.is_empty());
-        assert_eq!(order, "m.published_at desc nulls last");
+        assert!(condition.starts_with("m.moderation_status = 'approved' and "));
     }
 }

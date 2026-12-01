@@ -46,15 +46,23 @@ export function editorComponents({ post, element }) {
     if (buttons.length === 0) return;
     const confirms = {};
     let pending = false;
-    const showError = (text) => {
+    const showNotice = (text, warning = false) => {
       root.querySelector(":scope > [data-admin-error]")?.remove();
       if (text === null) return;
-      const alert = element("p", "rounded-lg bg-safety-red-bg p-3 text-base text-safety-red", text);
+      const alert = element("p", warning
+        ? "rounded-lg p-3 text-base bg-safety-yellow-bg text-safety-yellow"
+        : "rounded-lg bg-safety-red-bg p-3 text-base text-safety-red", text);
+      if (warning) {
+        const icon = element("span", "mr-1.5", "▲");
+        icon.setAttribute("aria-hidden", "true");
+        alert.prepend(icon);
+      }
       alert.dataset.adminError = "";
       alert.setAttribute("role", "alert");
       const anchor = root.querySelector("#house-original-rights-evidence") ?? attest?.closest("label") ?? buttons[0].parentElement;
       anchor.before(alert);
     };
+    restore("meme-status", (_, text) => showNotice(text, true));
     const sync = () => {
       for (const button of buttons) {
         const to = button.dataset.adminTo;
@@ -81,10 +89,10 @@ export function editorComponents({ post, element }) {
       sync();
     };
     const run = async (to) => {
-      showError(null);
+      showNotice(null);
       const publishing = to === "approved" || to === "limited";
       if (house && publishing && !attest?.checked) {
-        showError("자체 제작 권리 확인에 동의해 주세요.");
+        showNotice("자체 제작 권리 확인에 동의해 주세요.");
         return;
       }
       pending = true;
@@ -94,9 +102,11 @@ export function editorComponents({ post, element }) {
       if (!result.ok) {
         pending = false;
         sync();
-        showError(result.error);
+        showNotice(result.error);
         return;
       }
+      const warning = result.data?.warning;
+      if (typeof warning === "string" && warning) keep("meme-status", true, warning);
       location.reload();
     };
     for (const button of buttons) {

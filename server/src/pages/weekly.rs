@@ -1,233 +1,188 @@
-//! `GET /weekly` (`app/(default)/weekly/page.tsx`): this week in Korea
-//! (Monday to Sunday, KST): the ten hottest indexable memes, the ones
-//! published this week, and how they split by category (lib/weekly.ts,
-//! components/weekly-digest.tsx). A rail of fewer than three cards is not
-//! shown; a failed read is an empty rail, as in `getWeeklyDigest`.
+//! 「이번 주 밈」 (02-plan §6.3): hand-edited weekly issues kept in the
+//! repository (`data/editorial/weekly/{yyyy}-w{ww}.json`, read at build
+//! time), each listing the public memes that spread that week with a short
+//! note on why and its sources.
+//!
+//! `GET /weekly` is the series: what it is, the latest issue and the past
+//! ones. `GET /weekly/{slug}` is one issue. Nothing is filled in
+//! automatically: an item whose meme is not public is left out.
 
-use axum::extract::{Request, State};
+use std::{cmp::Reverse, sync::LazyLock};
+
+use axum::extract::{Path, Request, State};
 use axum::http::StatusCode;
 use axum::response::Response;
 use maud::{Markup, html};
-use time::format_description::well_known::Rfc3339;
-use time::{Date, Duration, OffsetDateTime, Time, UtcOffset};
+use serde::{Deserialize, Deserializer, de};
+use time::Date;
 
-use super::document::{self, Head, ShareImage};
-use super::meme_card::{self, CardMeme, MIN_LISTING};
-use super::{html_cached, json_ld, labels, path_and_query};
+use super::ads::{self, Placement};
+use super::document::{self, Head, ShareImage, Site};
+use super::kit::{self, Icon};
+use super::labels::SafetyLevel;
+use super::meme_card::{self, CardMeme};
+use super::{dates, editor, html_cached, json_ld, path_and_query};
 use crate::AppState;
 use crate::db::Db;
 
-const TITLE: &str = "이번 주 밈 결산 — 급상승·신규 총정리";
-const DESCRIPTION: &str =
-    "이번 주 한국에서 급상승한 밈, 새로 등록된 밈, 카테고리 분포를 한 번에 모아봤어요.";
+#[derive(Debug, Deserialize)]
+pub struct Issue {
+    pub slug: String,
+    pub number: u32,
+    pub title: String,
+    #[serde(deserialize_with = "issue_date")]
+    pub published: Date,
+    #[serde(default, deserialize_with = "optional_issue_date")]
+    pub modified: Option<Date>,
+    pub intro: String,
+    pub items: Vec<Item>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct Item {
+    pub short_id: String,
+    pub why_now: String,
+    pub sources: Vec<String>,
+}
+
+fn parse_issue_date(text: &str) -> Option<Date> {
+    if text.len() != 10 {
+        return None;
+    }
+    dates::parse(text).map(|date| date.date())
+}
+
+fn issue_date<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Date, D::Error> {
+    let text = String::deserialize(deserializer)?;
+    parse_issue_date(&text).ok_or_else(|| de::Error::custom("expected YYYY-MM-DD"))
+}
+
+fn optional_issue_date<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<Option<Date>, D::Error> {
+    Option::<String>::deserialize(deserializer)?
+        .map(|text| parse_issue_date(&text).ok_or_else(|| de::Error::custom("expected YYYY-MM-DD")))
+        .transpose()
+}
+
+/// All repository issues, newest first by issue number.
+pub fn issues() -> &'static [Issue] {
+    const FILES: &[&str] = include!(concat!(env!("OUT_DIR"), "/weekly_issues.rs"));
+    static ISSUES: LazyLock<Vec<Issue>> = LazyLock::new(|| {
+        let mut issues: Vec<Issue> = FILES
+            .iter()
+            .map(|file| serde_json::from_str(file).expect("valid weekly issue JSON"))
+            .collect();
+        issues.sort_by_key(|issue| Reverse(issue.number));
+        issues
+    });
+    &ISSUES
+}
+
+pub fn issues_for(short_id: &str) -> Vec<&'static Issue> {
+    issues()
+        .iter()
+        .filter(|issue| issue.items.iter().any(|item| item.short_id == short_id))
+        .collect()
+}
+
+impl Issue {
+    pub fn path(&self) -> String {
+        format!("/weekly/{}", self.slug)
+    }
+
+    /// The heading: the title and the issue's number.
+    pub fn heading(&self) -> String {
+        format!("{} (제{}호)", self.title, self.number)
+    }
+
+    fn date_text(date: Date) -> String {
+        date.to_string()
+    }
+}
+
+/// `2026년 12월 1일`.
+pub fn korean_day(date: Date) -> String {
+    dates::korean_date(date.midnight().assume_offset(time::UtcOffset::UTC))
+}
+
+/// The series as the pages say it, in one paragraph.
+pub const ABOUT: &str = "매주 한 번, 그 주에 실제로 많이 쓰인 밈을 3~5개 골라 왜 지금 퍼졌는지 정리합니다. 자동으로 모은 순위가 아니라, 편집자가 기사와 공식 게시물 같은 원문을 직접 열어 확인한 사실만 씁니다. 항목마다 원문 링크를 달고, 밈 문서에는 원본 장면과 뜻·유래·쓰임을 따로 정리해 두었습니다.";
 /// The page's `Cache-Control`: an hour at the CDN.
 const CACHE: &str = "s-maxage=3600, stale-while-revalidate=31532400";
-const KST: UtcOffset = match UtcOffset::from_hms(9, 0, 0) {
-    Ok(offset) => offset,
-    Err(_) => panic!("a valid offset"),
-};
+const SCAN: usize = 20;
+/// The ad slots of an issue: after the second item, and after the fourth
+/// when there are four or more.
+const AD_AFTER: [usize; 2] = [2, 4];
 
-/// `WeekRange`.
-struct Week {
-    start: OffsetDateTime,
-    end: OffsetDateTime,
-    year: i32,
-    month: u8,
-    week_of_month: u8,
-}
-
-/// `getCurrentWeekRangeKST`.
-fn week_of(now: OffsetDateTime) -> Week {
-    let today = now.to_offset(KST);
-    let days_since_monday = i64::from(today.weekday().number_days_from_monday());
-    let monday = today.date() - Duration::days(days_since_monday);
-    let start = monday.with_time(Time::MIDNIGHT).assume_offset(KST);
-    let end = start + Duration::days(7) - Duration::milliseconds(1);
-    let first =
-        Date::from_calendar_date(today.year(), today.month(), 1).expect("the first of a month");
-    let monday_offset = first.weekday().number_days_from_monday();
-    Week {
-        start,
-        end,
-        year: today.year(),
-        month: u8::from(today.month()),
-        week_of_month: (today.day() + monday_offset).div_ceil(7),
-    }
-}
-
-/// `Date.prototype.toISOString`, which the query compares with.
-fn iso(at: OffsetDateTime) -> String {
-    let utc = at.to_offset(UtcOffset::UTC);
-    let text = utc.format(&Rfc3339).expect("a formattable time");
-    // Rfc3339 drops zero milliseconds and writes `Z`; JavaScript always has three.
-    let (seconds, _) = text.split_at(19);
-    format!("{seconds}.{:03}Z", utc.millisecond())
-}
-
-async fn trending(db: &Db) -> Vec<CardMeme> {
-    meme_card::indexable(
-        db,
-        "m.moderation_status = 'approved'",
-        "m.trend_score desc",
-        meme_card::scan_limit(10),
-        10,
-        Vec::new(),
-    )
-    .await
-    .inspect_err(|error| tracing::warn!(%error, "weekly trending failed"))
-    .unwrap_or_default()
-}
-
-async fn fresh(db: &Db, week: &Week) -> Vec<CardMeme> {
-    meme_card::indexable(
-        db,
-        "m.moderation_status in ('approved', 'limited') and m.published_at >= $1::timestamptz and m.published_at <= $2::timestamptz",
-        "m.published_at desc",
-        meme_card::scan_limit(24),
-        24,
-        vec![iso(week.start), iso(week.end)],
-    )
-    .await
-    .inspect_err(|error| tracing::warn!(%error, "weekly fresh failed"))
-    .unwrap_or_default()
-}
-
-/// `buildCategoryBreakdown`: the categories of both rails without
-/// duplicates, most first; a tie keeps the order they first appear in.
-fn breakdown(trending: &[CardMeme], fresh: &[CardMeme]) -> Vec<(String, usize, u32)> {
-    let mut seen = Vec::new();
-    let mut pool: Vec<&CardMeme> = Vec::new();
-    for meme in trending.iter().chain(fresh) {
-        if let Some(index) = seen.iter().position(|id| *id == meme.id) {
-            pool[index] = meme;
-        } else {
-            seen.push(meme.id.clone());
-            pool.push(meme);
-        }
-    }
-    let mut counts: Vec<(String, usize)> = Vec::new();
-    for meme in &pool {
-        match counts
-            .iter_mut()
-            .find(|(category, _)| *category == meme.category)
-        {
-            Some((_, count)) => *count += 1,
-            None => counts.push((meme.category.clone(), 1)),
-        }
-    }
-    let total = pool.len() as f64;
-    let mut out: Vec<(String, usize, u32)> = counts
-        .into_iter()
-        .map(|(category, count)| {
-            let percentage = (count as f64 / total * 100.0).round() as u32;
-            (category, count, percentage)
-        })
-        .collect();
-    out.sort_by_key(|entry| std::cmp::Reverse(entry.1));
-    out
-}
-
-pub async fn page(State(state): State<AppState>, request: Request) -> Response {
-    let week = week_of(OffsetDateTime::now_utc());
-    let (trending, fresh) = tokio::join!(trending(&state.db), fresh(&state.db, &week));
-    let site = &state.pages.site;
-    let head = Head {
-        title: TITLE.to_owned(),
-        description: Some(DESCRIPTION.to_owned()),
-        canonical: Some("/weekly".to_owned()),
-        image: Some(ShareImage::site_default(site)),
-        ..Head::default()
-    };
-    let heading = format!(
-        "{}년 {}월 {}주차 밈 결산",
-        week.year, week.month, week.week_of_month
-    );
-    let schema: &[CardMeme] = if trending.len() >= MIN_LISTING {
-        &trending
-    } else if fresh.len() >= MIN_LISTING {
-        &fresh
-    } else {
-        &[]
-    };
-    let items: Vec<(String, String)> = schema
+/// The issue's items whose meme is public and not red-signalled, in the
+/// issue's order, with the meme's card. `None` when the read failed.
+pub async fn public_items<'a>(db: &Db, issue: &'a Issue) -> Option<Vec<(&'a Item, CardMeme)>> {
+    let ids: Vec<&str> = issue
+        .items
         .iter()
-        .take(10)
-        .map(|m| (m.title.clone(), m.path()))
+        .map(|item| item.short_id.as_str())
         .collect();
-    let main = html! {
-        main class="mx-auto max-w-site px-4 pb-14 pt-8" data-ads=[site.ads_client()] {
-            @if !schema.is_empty() {
-                (json_ld::collection_page(site, &heading, Some(DESCRIPTION), "/weekly", schema.len(), 0, &items))
-            }
-            nav aria-label="브레드크럼" class="text-sm text-muted" {
-                a class="hover:text-foreground" href="/" { "밈캐치" }
-                " "
-                span aria-hidden="true" { "›" }
-                " 주간 결산"
-            }
-            div class="mt-3 flex flex-wrap items-center gap-2.5" {
-                h1 class="page-title" { (heading) }
-            }
-            p class="page-lede" { "이번 주 밈캐치에서 급상승한 밈과 새로 등록된 밈을 자동으로 모았어요. 지금 이 순간에도 급상승 순위가 계속 바뀌고 있어서, 매시 새로 집계돼요. 지나간 유행을 놓쳤다면 여기서 한 번에 따라잡아 보세요." }
-            (digest(&trending, &fresh))
-            div class="mt-10 flex flex-wrap gap-3" {
-                a class="inline-flex min-h-11 items-center rounded-full bg-accent-strong px-6 text-base font-bold text-white transition-[filter] hover:brightness-95 active:scale-[0.97]" href="/rankings" {
-                    "전체 랭킹 보기 "
-                    span aria-hidden="true" class="ml-1" { "→" }
-                }
-                a class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-6 text-base font-semibold text-muted transition-colors hover:border-accent hover:text-accent" href="/explore" { "전체 탐색하기" }
-            }
-        }
-    };
-    let document = document::page(site, &head, path_and_query(&request), main);
-    html_cached(StatusCode::OK, CACHE, document)
+    let memes = meme_card::indexable(
+        db,
+        "m.moderation_status = 'approved' and m.short_id = any(string_to_array($1, ','))",
+        "m.published_at desc",
+        SCAN,
+        SCAN,
+        vec![ids.join(",")],
+    )
+    .await
+    .inspect_err(|error| tracing::warn!(%error, issue = issue.slug, "weekly items not read"))
+    .ok()?;
+    Some(pair(issue, memes))
 }
 
-fn rail(cards: &[CardMeme], class: &str) -> Markup {
-    html! {
-        // `TrackedBlock`: ui/page.js reports the link followed.
-        div class="mt-4" data-track="weekly_click" {
-            (meme_card::grid(class, cards.iter().map(|card| meme_card::card(card, None))))
+fn pair(issue: &Issue, memes: Vec<CardMeme>) -> Vec<(&Item, CardMeme)> {
+    issue
+        .items
+        .iter()
+        .filter_map(|item| {
+            let meme = memes.iter().find(|meme| meme.short_id == item.short_id)?;
+            (meme.safety_level != Some(SafetyLevel::Red)).then(|| (item, meme.clone()))
+        })
+        .collect()
+}
+
+/// The host of a source, as its label: `www.newsis.com` → `newsis.com`.
+fn source_label(url: &str) -> String {
+    let host = url
+        .split_once("://")
+        .map_or(url, |(_, rest)| rest)
+        .split(['/', '?', '#'])
+        .next()
+        .unwrap_or_default();
+    host.strip_prefix("www.").unwrap_or(host).to_owned()
+}
+
+/// Every source of the shown items once, numbered in order of first use.
+fn numbered_sources<'a>(items: &[(&'a Item, CardMeme)]) -> Vec<&'a str> {
+    let mut sources: Vec<&str> = Vec::new();
+    for (item, _) in items {
+        for source in &item.sources {
+            if !sources.contains(&source.as_str()) {
+                sources.push(source);
+            }
         }
     }
+    sources
 }
 
-/// `WeeklyDigest`, every section shown at once.
-fn digest(trending: &[CardMeme], fresh: &[CardMeme]) -> Markup {
-    let show_trending = trending.len() >= MIN_LISTING;
-    let show_fresh = fresh.len() >= MIN_LISTING;
-    let categories = breakdown(trending, fresh);
+fn breadcrumb(trail: &[(&str, Option<&str>)]) -> Markup {
     html! {
-        @if show_trending || show_fresh {
-            div class="mt-8 flex flex-col gap-10" {
-                @if show_trending {
-                    section {
-                        h2 id="weekly-trending" class="text-2xl font-extrabold tracking-tight" { "지금 가장 뜨거운 밈" }
-                        p class="mt-1 text-sm text-muted" { "최근 72시간 화제성 상위 " (trending.len()) "건 — 이번 주 결산과 함께 확인해요." }
-                        (rail(trending, "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"))
-                    }
-                }
-                @if show_fresh {
-                    section {
-                        h2 id="weekly-fresh" class="text-2xl font-extrabold tracking-tight" { "새로 등록된 밈" }
-                        p class="mt-1 text-sm text-muted" { "이번 주에 새로 등록된 밈 " (fresh.len()) "건이에요." }
-                        (rail(fresh, "grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6"))
-                    }
-                }
-                @if !categories.is_empty() {
-                    section {
-                        h2 id="weekly-categories" class="text-2xl font-extrabold tracking-tight" { "카테고리 하이라이트" }
-                        p class="mt-1 text-sm text-muted" { "이번 주 급상승·신규 밈을 카테고리별로 모아봤어요." }
-                        ul class="mt-4 flex flex-col gap-2.5" {
-                            @for (category, count, percentage) in &categories {
-                                li class="flex items-center gap-3" {
-                                    @if let Some(tag) = labels::category_tag(category, "shrink-0") { (tag) }
-                                    div class="instrument-grid h-2.5 min-w-0 flex-1 overflow-hidden rounded-full" style="background-color:var(--surface-2)" role="img" aria-label=(format!("{category} 비중 {percentage}%")) {
-                                        div class="h-full rounded-full" style=(format!("width:{}%;background:linear-gradient(90deg, var(--flame-400), var(--flame-600))", (*percentage).max(4))) {}
-                                    }
-                                    span class="w-16 shrink-0 text-right text-sm font-semibold tabular-nums text-muted" { (count) "건 · " (percentage) "%" }
-                                }
-                            }
+        nav aria-label="브레드크럼" class="text-sm text-muted" {
+            ol class="flex flex-wrap items-center gap-1" {
+                @for (index, (label, href)) in trail.iter().enumerate() {
+                    @if index > 0 { li aria-hidden="true" { "›" } }
+                    li {
+                        @if let Some(href) = href {
+                            a class="hover:text-foreground" href=(href) { (label) }
+                        } @else {
+                            span aria-current="page" { (label) }
                         }
                     }
                 }
@@ -236,26 +191,377 @@ fn digest(trending: &[CardMeme], fresh: &[CardMeme]) -> Markup {
     }
 }
 
+fn item_block(index: usize, item: &Item, meme: &CardMeme, sources: &[&str]) -> Markup {
+    let path = meme.path();
+    html! {
+        article id=(format!("item-{}", index + 1)) class="border-t border-border py-6" {
+            div class="flex items-baseline gap-3" {
+                span aria-hidden="true" class="text-2xl font-extrabold tabular-nums text-accent-text" { (format!("{:02}", index + 1)) }
+                h2 class="text-xl font-bold tracking-tight" {
+                    a href=(path) class="hover:text-accent-text" { (meme.title) }
+                }
+            }
+            dl class="mt-3 flex flex-wrap items-center gap-2" {
+                @if let Some(level) = meme.safety_level {
+                    div { dt class="sr-only" { "사용 신호" } dd { (meme_card::safety_badge(level)) } }
+                }
+                @if let Some(year) = meme.origin_year {
+                    (kit::fact(Icon::Calendar, "처음 나온 해", &format!("{year}년")))
+                }
+            }
+            p class="mt-3 text-base leading-7 text-foreground [word-break:keep-all]" {
+                (item.why_now)
+                @for source in &item.sources {
+                    @if let Some(number) = sources.iter().position(|known| known == source) {
+                        " "
+                        a href=(format!("#source-{}", number + 1)) class="text-sm font-semibold text-accent-text" aria-label=(format!("출처 {}", number + 1)) {
+                            "[" (number + 1) "]"
+                        }
+                    }
+                }
+            }
+            div class="mt-4" { (kit::chip_link(Icon::BookOpen, &path, "밈 문서 보기")) }
+        }
+    }
+}
+
+fn issue_body(site: &Site, issue: &Issue, items: &[(&Item, CardMeme)]) -> Markup {
+    let sources = numbered_sources(items);
+    let published = Issue::date_text(issue.published);
+    let modified = issue.modified.map(Issue::date_text);
+    let (older, newer) = neighbours(issue);
+    html! {
+        (breadcrumb(&[("홈", Some("/")), ("이번 주 밈", Some("/weekly")), (&format!("제{}호", issue.number), None)]))
+        h1 class="page-title mt-3" { (issue.heading()) }
+        div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1" {
+            (editor::byline(Some(&published), modified.as_deref()))
+            span class="text-sm text-muted" { (items.len()) "개" }
+        }
+        p class="page-lede" { (issue.intro) }
+        div class="mt-6" {
+            @for (index, (item, meme)) in items.iter().enumerate() {
+                (item_block(index, item, meme, &sources))
+                // After the second and the fourth item: the item's number names
+                // the slot (`ads::Placement::WeeklyAfterItem`).
+                @if AD_AFTER.contains(&(index + 1)) {
+                    (ads::slot(site, Placement::WeeklyAfterItem(u8::try_from(index + 1).unwrap_or(u8::MAX)), true))
+                }
+            }
+        }
+        @if !sources.is_empty() {
+            section aria-labelledby="weekly-sources" class="mt-4 border-t border-border pt-6" {
+                h2 id="weekly-sources" class="text-lg font-bold" { (kit::lead(Icon::Link, "출처")) }
+                ol class="mt-3 flex flex-col gap-2 text-sm" {
+                    @for (index, source) in sources.iter().enumerate() {
+                        li id=(format!("source-{}", index + 1)) class="flex gap-2" {
+                            span class="tabular-nums text-muted" { "[" (index + 1) "]" }
+                            a href=(source) rel="noopener" class="break-all text-accent-text underline underline-offset-2" { (source_label(source)) " ↗" }
+                        }
+                    }
+                }
+            }
+        }
+        @if older.is_some() || newer.is_some() {
+            nav aria-label="다른 호" class="mt-8 flex flex-wrap justify-between gap-3" {
+                @if let Some(older) = older {
+                    a href=(older.path()) rel="prev" class="inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-semibold hover:border-accent" { "‹ 지난 호: 제" (older.number) "호" }
+                }
+                @if let Some(newer) = newer {
+                    a href=(newer.path()) rel="next" class="ml-auto inline-flex min-h-11 items-center rounded-full border border-border px-4 text-sm font-semibold hover:border-accent" { "다음 호: 제" (newer.number) "호 ›" }
+                }
+            }
+        }
+    }
+}
+
+/// The issues before and after `issue`, by number.
+fn neighbours(issue: &Issue) -> (Option<&'static Issue>, Option<&'static Issue>) {
+    let find = |number: u32| issues().iter().find(|other| other.number == number);
+    (
+        issue.number.checked_sub(1).and_then(find),
+        issue.number.checked_add(1).and_then(find),
+    )
+}
+
+/// The way into the category hubs (`labels::category_hub`).
+pub fn hub_links() -> Markup {
+    html! {
+        div class="flex flex-wrap gap-2" {
+            (kit::chip_link(Icon::Quote, "/slang", "유행어·줄임말"))
+            (kit::chip_link(Icon::Activity, "/collections/challenge", "챌린지"))
+            (kit::chip_link(Icon::Play, "/collections/song", "밈송"))
+            (kit::chip_link(Icon::Film, "/collections/image", "짤·장면"))
+            (kit::chip_link(Icon::History, "/timeline", "연도별"))
+        }
+    }
+}
+
+pub async fn issue_page(
+    State(state): State<AppState>,
+    Path(slug): Path<String>,
+    request: Request,
+) -> Response {
+    let Some(issue) = issues().iter().find(|issue| issue.slug == slug) else {
+        return crate::fallback::not_found(&state, &request);
+    };
+    let site = &state.pages.site;
+    let items = public_items(&state.db, issue).await.unwrap_or_default();
+    let path = issue.path();
+    let head = Head {
+        title: issue.heading(),
+        description: Some(issue.intro.clone()),
+        canonical: Some(path.clone()),
+        image: Some(ShareImage::site_default(site)),
+        article: true,
+        ads: Some(ads::Page::WeeklyIssue),
+        ..Head::default()
+    };
+    let published = Issue::date_text(issue.published);
+    let modified = issue.modified.map(Issue::date_text);
+    let list: Vec<(String, String)> = items
+        .iter()
+        .map(|(_, meme)| (meme.title.clone(), meme.path()))
+        .collect();
+    let main = html! {
+        main class="mx-auto max-w-3xl px-4 pb-14 pt-8" {
+            (json_ld::collection_page(site, &issue.heading(), Some(&issue.intro), &path, list.len(), 0, &list))
+            (json_ld::article(site, &path, &issue.heading(), Some(&published), modified.as_deref()))
+            (issue_body(site, issue, &items))
+        }
+    };
+    html_cached(
+        StatusCode::OK,
+        CACHE,
+        document::page(site, &head, path_and_query(&request), main),
+    )
+}
+
+pub async fn page(State(state): State<AppState>, request: Request) -> Response {
+    let site = &state.pages.site;
+    let all = issues();
+    let latest = match all.first() {
+        Some(issue) => public_items(&state.db, issue)
+            .await
+            .map(|items| (issue, items)),
+        None => None,
+    };
+    let head = Head {
+        title: "이번 주 밈 — 매주 편집자가 고른 밈".to_owned(),
+        description: Some("매주 많이 쓰인 밈 3~5개를 골라 왜 지금 퍼졌는지 정리합니다. 편집자가 확인한 기사와 공식 게시물을 연결하고, 각 해설에서 원본 장면과 뜻·유래·쓰임을 살펴봅니다.".to_owned()),
+        canonical: Some("/weekly".to_owned()),
+        image: Some(ShareImage::site_default(site)),
+        ..Head::default()
+    };
+    let list: Vec<(String, String)> = all
+        .iter()
+        .map(|issue| (issue.heading(), issue.path()))
+        .collect();
+    let main = html! {
+        main class="mx-auto max-w-3xl px-4 pb-14 pt-8" {
+            @if !list.is_empty() {
+                (json_ld::collection_page(site, "이번 주 밈", Some(ABOUT), "/weekly", list.len(), 0, &list))
+            }
+            (breadcrumb(&[("홈", Some("/")), ("이번 주 밈", None)]))
+            h1 class="page-title mt-3" { (kit::lead(Icon::Newspaper, "이번 주 밈")) }
+            p class="page-lede" { (ABOUT) }
+            @if let Some((issue, items)) = &latest {
+                section aria-labelledby="weekly-latest" class="mt-8 rounded-2xl border border-border bg-surface p-5 sm:p-6" {
+                    p class="text-sm font-semibold text-muted" {
+                        "최신 호 · 제" (issue.number) "호 · " time datetime=(Issue::date_text(issue.published)) { (korean_day(issue.published)) }
+                    }
+                    h2 id="weekly-latest" class="mt-1 text-xl font-bold" {
+                        a href=(issue.path()) class="hover:text-accent-text" { (issue.title) }
+                    }
+                    p class="mt-2 text-base leading-7 [word-break:keep-all]" { (issue.intro) }
+                    @if !items.is_empty() {
+                        ol class="mt-4 flex flex-col gap-1.5" {
+                            @for (index, (_, meme)) in items.iter().enumerate() {
+                                li class="flex gap-2" {
+                                    span aria-hidden="true" class="w-6 shrink-0 font-bold tabular-nums text-accent-text" { (format!("{:02}", index + 1)) }
+                                    a href=(format!("{}#item-{}", issue.path(), index + 1)) class="font-semibold hover:text-accent-text" { (meme.title) }
+                                }
+                            }
+                        }
+                    }
+                    div class="mt-5" { (kit::chip_link(Icon::Newspaper, &issue.path(), "이번 호 전체 읽기")) }
+                }
+            }
+            @if all.len() > 1 {
+                section aria-labelledby="weekly-archive" class="mt-10" {
+                    h2 id="weekly-archive" class="text-lg font-bold" { (kit::lead(Icon::History, "지난 호")) }
+                    ul class="mt-3 flex flex-col divide-y divide-border" {
+                        @for issue in &all[1..] {
+                            li class="flex flex-wrap items-baseline justify-between gap-2 py-3" {
+                                a href=(issue.path()) class="font-semibold hover:text-accent-text" { (issue.heading()) }
+                                time class="text-sm text-muted" datetime=(Issue::date_text(issue.published)) { (korean_day(issue.published)) }
+                            }
+                        }
+                    }
+                }
+            }
+            section aria-labelledby="weekly-hubs" class="mt-10" {
+                h2 id="weekly-hubs" class="text-lg font-bold" { (kit::lead(Icon::Compass, "분류로 찾기")) }
+                div class="mt-3" { (hub_links()) }
+            }
+        }
+    };
+    html_cached(
+        StatusCode::OK,
+        CACHE,
+        document::page(site, &head, path_and_query(&request), main),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn at(text: &str) -> OffsetDateTime {
-        OffsetDateTime::parse(text, &Rfc3339).unwrap()
+    fn card(short_id: &str, level: Option<SafetyLevel>) -> CardMeme {
+        CardMeme {
+            id: short_id.to_owned(),
+            category: "phrase".to_owned(),
+            short_id: short_id.to_owned(),
+            slug: short_id.to_owned(),
+            title: short_id.to_owned(),
+            summary: String::new(),
+            safety_level: level,
+            origin_year: Some(2026),
+            trend_score: None,
+            contents: Vec::new(),
+        }
+    }
+
+    fn issue(ids: &[&str]) -> Issue {
+        Issue {
+            slug: "2026-w49".to_owned(),
+            number: 1,
+            title: "이번 주 밈".to_owned(),
+            published: Date::from_calendar_date(2026, time::Month::December, 1).unwrap(),
+            modified: None,
+            intro: "소개".to_owned(),
+            items: ids
+                .iter()
+                .map(|id| Item {
+                    short_id: (*id).to_owned(),
+                    why_now: "해설".to_owned(),
+                    sources: vec![
+                        format!("https://www.example.com/{id}"),
+                        "https://news.example/a".to_owned(),
+                    ],
+                })
+                .collect(),
+        }
     }
 
     #[test]
-    fn the_week_runs_monday_to_sunday_in_korea() {
-        // Tuesday 2026-11-24 in Korea is still Monday evening in UTC.
-        let week = week_of(at("2026-11-23T20:00:00Z"));
-        assert_eq!(iso(week.start), "2026-11-22T15:00:00.000Z");
-        assert_eq!(iso(week.end), "2026-11-29T14:59:59.999Z");
-        assert_eq!((week.year, week.month, week.week_of_month), (2026, 11, 5));
-        // Sunday night in Korea belongs to the week that started six days before.
-        let week = week_of(at("2026-11-29T14:00:00Z"));
-        assert_eq!(iso(week.start), "2026-11-22T15:00:00.000Z");
-        // 2026-03-01 is a Sunday: the 1st is in the first week, the 2nd in the second.
-        assert_eq!(week_of(at("2026-03-01T03:00:00Z")).week_of_month, 1);
-        assert_eq!(week_of(at("2026-03-02T03:00:00Z")).week_of_month, 2);
+    fn only_public_items_that_are_not_red_are_shown_in_the_issue_order() {
+        let issue = issue(&["a", "b", "c", "d"]);
+        let memes = vec![
+            card("c", Some(SafetyLevel::Green)),
+            card("a", None),
+            card("d", Some(SafetyLevel::Red)),
+        ];
+        let shown: Vec<&str> = pair(&issue, memes)
+            .iter()
+            .map(|(item, _)| item.short_id.as_str())
+            .collect();
+        assert_eq!(shown, ["a", "c"]);
+    }
+
+    #[test]
+    fn sources_are_numbered_once_and_labelled_by_host() {
+        let issue = issue(&["a", "b"]);
+        let items = pair(&issue, vec![card("a", None), card("b", None)]);
+        assert_eq!(
+            numbered_sources(&items),
+            [
+                "https://www.example.com/a",
+                "https://news.example/a",
+                "https://www.example.com/b"
+            ]
+        );
+        assert_eq!(
+            source_label("https://www.newsis.com/view/1?x=2"),
+            "newsis.com"
+        );
+    }
+
+    #[test]
+    fn ads_follow_the_second_and_fourth_items() {
+        let site = Site {
+            url: "https://memes.example".to_owned(),
+            ga_id: None,
+            adsense_client: Some(ads::CLIENT_ID.to_owned()),
+            ads_loader: true,
+            ads_slots: true,
+            adsense_slot_inarticle: Some("111".to_owned()),
+            adsense_slot_display: Some("222".to_owned()),
+            css_href: String::new(),
+            js_href: String::new(),
+            page_js: Vec::new(),
+            page_css: Vec::new(),
+            works_public: Default::default(),
+        };
+        for count in 1..=5 {
+            let ids: Vec<String> = (0..count).map(|n| n.to_string()).collect();
+            let refs: Vec<&str> = ids.iter().map(String::as_str).collect();
+            let issue = issue(&refs);
+            let items = pair(&issue, ids.iter().map(|id| card(id, None)).collect());
+            let html = issue_body(&site, &issue, &items).into_string();
+            assert_eq!(html.matches("<article").count(), count);
+            assert!(!html.contains("자동으로 모았"));
+            // A slot follows the second and the fourth item, named by that item.
+            let slots: Vec<&str> = html
+                .split(r#"data-ad-placement=""#)
+                .skip(1)
+                .map(|rest| rest.split('"').next().unwrap_or_default())
+                .collect();
+            let expected: &[&str] = match count {
+                1 => &[],
+                2 | 3 => &["weekly-after-item-2"],
+                _ => &["weekly-after-item-2", "weekly-after-item-4"],
+            };
+            assert_eq!(slots, expected, "{count} items");
+            if count >= 2 {
+                let second = html.match_indices("</article>").nth(1).unwrap().0;
+                assert!(
+                    html[second..].starts_with("</article>")
+                        && html[second..].contains("weekly-after-item-2")
+                );
+                assert!(html.find("weekly-after-item-2").unwrap() > second);
+            }
+        }
+    }
+
+    #[test]
+    fn every_repository_issue_follows_the_editing_rules() {
+        let mut numbers = Vec::new();
+        for issue in issues() {
+            assert!(
+                issue.slug.len() == 8 && issue.slug.as_bytes()[4..6] == *b"-w",
+                "{} is yyyy-www",
+                issue.slug
+            );
+            assert!((3..=5).contains(&issue.items.len()), "{}", issue.slug);
+            assert!(!issue.intro.trim().is_empty());
+            for item in &issue.items {
+                let chars = item.why_now.chars().count();
+                assert!(
+                    (150..=300).contains(&chars),
+                    "{} why_now is {chars}",
+                    item.short_id
+                );
+                assert!(!item.sources.is_empty(), "{} has a source", item.short_id);
+                assert!(item.sources.iter().all(|url| url.starts_with("https://")));
+            }
+            assert!(
+                issue
+                    .modified
+                    .is_none_or(|modified| modified >= issue.published)
+            );
+            numbers.push(issue.number);
+        }
+        let expected: Vec<u32> = (1..=u32::try_from(numbers.len()).unwrap()).rev().collect();
+        assert_eq!(numbers, expected, "issues are numbered 1.. without gaps");
     }
 }

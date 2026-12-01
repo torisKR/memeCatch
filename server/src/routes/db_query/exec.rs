@@ -107,6 +107,14 @@ async fn execute_rpc(
     plan: &Json,
     identity: &DbIdentity,
 ) -> Result<Outcome, PlanError> {
+    // The administrator actions wrap these RPCs with their review or
+    // publication checks in the same transaction.
+    if matches!(
+        as_str(get(Some(plan), "fn")?),
+        Some("update_meme_with_safety_review" | "review_mpe_candidate")
+    ) {
+        return Ok(Outcome::Failed(publication_refused()));
+    }
     let matches = meta::functions(state, Some(or_empty(get(Some(plan), "fn")?))).await?;
     let Some(function) = choose_function(plan, &matches) else {
         return Ok(Outcome::Failed(Failure {
@@ -154,7 +162,30 @@ async fn execute_write(
     plan: &Json,
     identity: &DbIdentity,
 ) -> Result<Outcome, PlanError> {
-    let built = mutation_sql(meta, plan)?;
+    let mut built = mutation_sql(meta, plan)?;
+    if as_str(get(Some(plan), "table")?) == Some("memes")
+        && as_str(get(Some(plan), "op")?) != Some("delete")
+    {
+        let returning = truthy(get(Some(plan), "returning")?);
+        if !returning {
+            built.sql.push_str(" RETURNING id");
+        }
+        match run::meme_write(state, identity, &built.sql, &built.params).await {
+            Ok(rows) => {
+                crate::pages::expire_public(state);
+                return Ok(shape_rows(
+                    plan,
+                    if returning { rows } else { Vec::new() },
+                    None,
+                    false,
+                ));
+            }
+            Err(PlanError::Database { message, .. }) if message == "publication_gate_failed" => {
+                return Ok(Outcome::Failed(publication_refused()));
+            }
+            Err(error) => return Err(error),
+        }
+    }
     // Without RETURNING there are no rows, and a WITH wrapper would be
     // rejected.
     let rows = if truthy(get(Some(plan), "returning")?) {
@@ -164,6 +195,14 @@ async fn execute_write(
         Vec::new()
     };
     Ok(shape_rows(plan, rows, None, false))
+}
+
+fn publication_refused() -> Failure {
+    Failure {
+        message: "publication_gate_failed".to_owned(),
+        code: None,
+        status: 400,
+    }
 }
 
 /// The rows of `sql`, each parsed as node-pg's JSON parser does.

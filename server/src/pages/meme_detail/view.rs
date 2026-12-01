@@ -1,24 +1,25 @@
-//! The body of the Korean meme page: `app/(default)/memes/[key]/page.tsx` from
-//! the top of `<main>` through the origin section.
-//!
-//! Not rendered here, in page order: the reaction bar, the export button,
-//! related videos, related memes, the same-category and same-year links, the
-//! sources panel (trust note, contribution form), the sign-in invite, the
-//! market passport, the evidence list, the safety rationale, the lifecycle
-//! guide and the comments. `docs/axum-migration/UI-PLAN.md` lists them.
+//! The body of the Korean meme page (02 §6.2): one column of 768px, in this
+//! order — breadcrumb, answer card, original scene, other scenes, meaning,
+//! slot D1, origin, usage, caution, context signals, market passport,
+//! sources, editorial block, slot D2 — then the related memes at the site's
+//! width. A block without data is not drawn.
 
 use maud::{Markup, html};
 
 use super::sources::{HOUSE_ORIGINAL_LABEL, origin_year_label};
 use super::{MemeDocument, UsageExample};
-use super::{export, signal_trace};
-use crate::pages::content_depth::ContentDepth;
+use super::{appendix, dictionary_citation, export, sections};
 use crate::pages::i18n::Locale;
 use crate::pages::kit::{self, Icon};
-use crate::pages::labels::{self, Lifecycle, SafetyLevel};
+use crate::pages::labels::{self, SafetyLevel};
+use crate::pages::works;
 
 const SAVED_CLASS: &str = "border-accent bg-accent-soft text-accent shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_22%,transparent),0_8px_32px_-8px_color-mix(in_srgb,var(--flame-500)_42%,transparent)]";
 const UNSAVED_CLASS: &str = "border-border bg-surface text-foreground";
+const HEADING: &str = "text-lg font-bold [word-break:keep-all]";
+const BODY: &str = "mt-1.5 whitespace-pre-line text-base leading-relaxed [word-break:keep-all]";
+/// Characters of the origin compared with the start of the meaning.
+const ORIGIN_PREFIX_CHARS: usize = 25;
 
 /// `components/share-button.tsx`: `edition` is an edition's site name and
 /// "copied" status, which `ui/page.js` uses instead of the Korean ones.
@@ -59,107 +60,137 @@ pub struct DetailView<'a> {
     pub meme: &'a MemeDocument,
     /// `memePathFrom(short_id, slug)`.
     pub path: &'a str,
-    pub depth: &'a ContentDepth,
-    /// The left rail's media (`mod.rs` `deliver`).
-    pub media_slot: Markup,
-    pub related_videos: Markup,
     pub usage_examples: &'a [UsageExample],
     /// JSON-LD blocks, in page order.
     pub json_ld: Markup,
-    /// The AdSense client, when this document may carry ads
-    /// (`isAdsenseContentEligible`) and auto ads are switched on. Nothing is
-    /// rendered for it: the loader is added in the browser, on the live host
-    /// only (`ui/page.js`).
-    pub ads_client: Option<&'a str>,
-    /// The sections after the origin (`sections.rs`).
-    pub right_rail: Markup,
-    /// `ReactionBar`, while the community is on (`community.rs`).
-    pub reaction_bar: Option<Markup>,
     /// `ContextNav`, from the request's query.
     pub context_nav: Markup,
+    /// The original scene (`mod.rs` `deliver`).
+    pub scene: Markup,
+    pub other_scenes: Markup,
+    /// Slots D1 (after the meaning) and D2 (before the related memes).
+    pub slots: (Markup, Markup),
+    pub blocks: sections::Blocks,
+}
+
+/// The text with spaces and punctuation left out: what two texts are
+/// compared by.
+fn letters(text: &str) -> String {
+    text.chars().filter(|c| c.is_alphanumeric()).collect()
+}
+
+/// The origin only repeats the meaning: all of it is in the meaning, or both
+/// start with the same 25 characters (spaces and punctuation aside).
+pub fn origin_repeats_meaning(origin: &str, description: &str) -> bool {
+    let origin = letters(origin);
+    let description = letters(description);
+    if origin.is_empty() {
+        return false;
+    }
+    description.contains(&origin)
+        || (origin.chars().count() >= ORIGIN_PREFIX_CHARS
+            && origin
+                .chars()
+                .take(ORIGIN_PREFIX_CHARS)
+                .eq(description.chars().take(ORIGIN_PREFIX_CHARS)))
 }
 
 pub fn main(view: &DetailView<'_>) -> Markup {
     let meme = view.meme;
-    let usage_note = meme.usage_note.as_deref().filter(|note| !note.is_empty());
-    let caution = meme.caution.as_deref().filter(|text| !text.is_empty());
+    let usage_note = meme
+        .usage_note
+        .as_deref()
+        .filter(|note| !note.trim().is_empty());
+    let caution = meme
+        .caution
+        .as_deref()
+        .filter(|text| !text.trim().is_empty());
+    let origin = (!meme.origin.trim().is_empty()
+        && !origin_repeats_meaning(&meme.origin, &meme.description))
+    .then_some(meme.origin.as_str());
     html! {
-        main class="mx-auto max-w-site space-y-6 px-4 py-5 pb-14" data-meme-id=(meme.id) data-ads=[view.ads_client] {
+        main class="mx-auto max-w-site px-4 py-5 pb-14" data-meme-id=(meme.id) {
             (view.json_ld)
-            (view.context_nav)
-            @if meme.moderation_status == "limited" {
-                p role="status" class="flex min-h-11 items-center gap-2 rounded-xl bg-safety-yellow-bg px-4 py-2.5 text-base font-semibold text-safety-yellow" {
-                    span aria-hidden="true" { "▲" }
-                    "출처 확인 중 · 정보가 바뀔 수 있어요."
+            article class="mx-auto max-w-3xl space-y-6" {
+                (breadcrumb(meme))
+                (view.context_nav)
+                (answer_card(meme, view.path, view.blocks.work.as_ref().map(|(work, _)| *work)))
+                (view.scene)
+                (view.other_scenes)
+                @if let Some((work, hub)) = &view.blocks.work {
+                    (works::work_block(work, hub.as_deref()))
                 }
+                @if !meme.description.is_empty() {
+                    section aria-labelledby="meme-meaning" data-detail-order="meaning" {
+                        h2 id="meme-meaning" class=(HEADING) { (kit::lead(Icon::BookOpen, "뜻")) }
+                        p data-korean-body class=(BODY) { (meme.description) }
+                    }
+                }
+                (view.slots.0)
+                @if origin.is_some() || meme.is_house_original() {
+                    section aria-labelledby="meme-origin" data-detail-order="origin" {
+                        h2 id="meme-origin" class=(HEADING) {
+                            (kit::lead(Icon::History, if meme.is_house_original() { "어떻게 만들었나요?" } else { "유래" }))
+                        }
+                        @if meme.is_house_original() {
+                            p class="mt-1.5 text-sm font-semibold text-foreground" { (HOUSE_ORIGINAL_LABEL) }
+                        }
+                        @if let Some(origin) = origin {
+                            p data-korean-body class=(BODY) { (origin) }
+                        }
+                    }
+                }
+                @if usage_note.is_some() || !view.usage_examples.is_empty() {
+                    section aria-labelledby="meme-usage" data-detail-order="usage" class="space-y-3" {
+                        h2 id="meme-usage" class=(HEADING) { (kit::lead(Icon::MessageCircle, "이렇게 써요")) }
+                        @if let Some(note) = usage_note {
+                            p data-korean-body class=(BODY) { (note) }
+                        }
+                        (usage_examples(view.usage_examples))
+                    }
+                }
+                @if let Some(caution) = caution {
+                    section aria-labelledby="meme-caution" data-detail-order="caution" {
+                        h2 id="meme-caution" class=(HEADING) { (kit::lead(Icon::TriangleAlert, "쓰면 안 되는 상황")) }
+                        p data-korean-body class=(BODY) { (caution) }
+                    }
+                }
+                (appendix::context_signals(meme))
+                (dictionary_citation::section(&meme.short_id))
+                (view.blocks.passport)
+                (view.blocks.sources)
+                (view.blocks.editorial)
+                (view.slots.1)
             }
-            div class="space-y-3" {
-                (answer_card(meme, usage_note))
-                div class="flex justify-end" {
-                    (share_button(view.path, &meme.title, "공유", None))
+            div class="mt-10" { (view.blocks.related) }
+        }
+    }
+}
+
+/// Home › the category's hub › this meme. A category without a hub has
+/// no middle step.
+fn breadcrumb(meme: &MemeDocument) -> Markup {
+    const LINK: &str = "inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-foreground hover:underline";
+    html! {
+        nav aria-label="이동 경로" class="text-sm text-muted" {
+            ol class="flex flex-wrap items-center gap-x-1.5" {
+                li { a href="/" class=(LINK) { "홈" } }
+                @if let Some((label, path)) = labels::category_hub(&meme.category) {
+                    li aria-hidden="true" { (kit::icon(Icon::ChevronRight, "size-3.5")) }
+                    li { a href=(path) class=(LINK) { (label) } }
                 }
-            }
-            div class="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-8" {
-                // The media stays beside the text while it is read; without
-                // this the column is empty below the first screen.
-                div class="space-y-4 lg:sticky lg:top-20" {
-                    (view.media_slot)
-                    @if let Some(bar) = &view.reaction_bar {
-                        (bar)
-                    }
-                    (export::button(&meme.short_id, Locale::korean()))
-                    (view.related_videos)
-                }
-                div class="mt-6 min-w-0 space-y-5 lg:mt-0" {
-                    (doc_status_note(meme, view.depth))
-                    @if !meme.description.is_empty() {
-                        section aria-labelledby="meme-meaning" data-detail-order="meaning" {
-                            h2 id="meme-meaning" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::BookOpen, "뜻")) }
-                            p data-korean-body class="mt-1.5 whitespace-pre-line text-base leading-relaxed [word-break:keep-all]" { (meme.description) }
-                        }
-                    }
-                    @if usage_note.is_some() || !view.usage_examples.is_empty() {
-                        section aria-labelledby=(if usage_note.is_some() { "meme-usage" } else { "usage-examples-title" }) data-detail-order="usage" class="space-y-4" {
-                            @if let Some(note) = usage_note {
-                                div {
-                                    h2 id="meme-usage" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::MessageCircle, "이렇게 써요")) }
-                                    p data-korean-body class="mt-1.5 whitespace-pre-line text-base leading-relaxed [word-break:keep-all]" { (note) }
-                                }
-                            }
-                            (usage_examples(view.usage_examples, usage_note.is_none()))
-                        }
-                    }
-                    @if let Some(caution) = caution {
-                        section aria-labelledby="meme-caution" data-detail-order="caution" {
-                            h2 id="meme-caution" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::TriangleAlert, "쓰면 안 되는 상황")) }
-                            p data-korean-body class="mt-1.5 whitespace-pre-line text-base leading-relaxed [word-break:keep-all]" { (caution) }
-                        }
-                    }
-                    @if !meme.origin.is_empty() || meme.is_house_original() {
-                        section aria-labelledby="meme-origin" data-detail-order="origin" {
-                            h2 id="meme-origin" class="text-lg font-bold [word-break:keep-all]" {
-                                (kit::lead(Icon::History, if meme.is_house_original() { "어떻게 만들었나요?" } else { "유래" }))
-                            }
-                            @if meme.is_house_original() {
-                                p class="mt-1.5 text-sm font-semibold text-foreground" { (HOUSE_ORIGINAL_LABEL) }
-                            }
-                            @if !meme.origin.is_empty() {
-                                p data-korean-body class="mt-1.5 whitespace-pre-line text-base leading-relaxed [word-break:keep-all]" { (meme.origin) }
-                            }
-                        }
-                    }
-                    (view.right_rail)
-                }
+                li aria-hidden="true" { (kit::icon(Icon::ChevronRight, "size-3.5")) }
+                li class="min-w-0 truncate text-foreground" aria-current="page" { (meme.title) }
             }
         }
     }
 }
 
-/// `components/answer-card.tsx`. The entrance and the glow are CSS
-/// animations (`ui/site.css`).
-fn answer_card(meme: &MemeDocument, usage_note: Option<&str>) -> Markup {
+/// `components/answer-card.tsx`: name, one-line meaning, kind and year,
+/// the signal and what can be done with it. The entrance and
+/// the glow are CSS animations (`ui/site.css`).
+fn answer_card(meme: &MemeDocument, path: &str, work: Option<&works::Work>) -> Markup {
     let safety = SafetyLevel::parse(&meme.safety_level);
-    let lifecycle = Lifecycle::parse(&meme.lifecycle_status);
     html! {
         section aria-label="정답 카드" class="answer-card-in rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-8" {
             div class="flex items-start justify-between gap-3" {
@@ -167,20 +198,22 @@ fn answer_card(meme: &MemeDocument, usage_note: Option<&str>) -> Markup {
                 (copy_button(&format!("{}: {}", meme.title, meme.summary), "밈 명칭 및 요약 복사", CopyStyle::Pill))
             }
             p id="meme-summary" data-korean-lead class="mt-1.5 text-lg leading-relaxed text-foreground [word-break:keep-all]" { (meme.summary) }
+            (alias_line("별칭", &meme.aliases))
             // What kind of meme and from when, at a glance.
             @let category = labels::category_tag(&meme.category, "");
             @let year = origin_year_label(meme.origin_year, &meme.year_precision);
-            @if category.is_some() || year.is_some() {
+            @if category.is_some() || year.is_some() || work.is_some() {
                 dl class="mt-3 flex flex-wrap items-center gap-2" {
                     @if let Some(tag) = category {
                         div { dt class="sr-only" { "분류" } dd { (tag) } }
                     }
                     @if let Some(year) = year { (kit::fact(Icon::Calendar, "처음 나온 해", &year)) }
+                    @if let Some(work) = work { (kit::fact(Icon::Film, "작품", &work.title)) }
                 }
             }
             @if meme.doc_class == "event" {
                 p class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-safety-gray-bg px-3 py-1 text-sm font-semibold text-safety-gray" {
-                    span aria-hidden="true" class="leading-none" { "◌" }
+                    (kit::icon(Icon::Newspaper, "size-4"))
                     "밈이 아니라 인터넷 문화 사건 기록이에요"
                 }
             }
@@ -196,24 +229,21 @@ fn answer_card(meme: &MemeDocument, usage_note: Option<&str>) -> Markup {
                     }
                 }
             }
-            @if let Some(note) = usage_note {
-                p class="mt-3 flex items-start gap-2 text-sm leading-relaxed text-muted" {
-                    (kit::icon(Icon::MessageCircle, "mt-0.5 size-4 text-accent-text"))
-                    span class="line-clamp-2" { span class="sr-only" { "사용 예: " } (note) }
-                }
+            div class="mt-5 flex flex-wrap items-start gap-2 border-t border-border pt-4" {
+                div class="min-w-[10rem] flex-1" { (save_button(&meme.id, Locale::korean())) }
+                (share_button(path, &meme.title, "공유", None))
+                (export::button(&meme.short_id, Locale::korean()))
             }
-            div class="mt-4" {
-                (save_button(&meme.id, Locale::korean()))
-            }
-            div class="mt-5 flex items-center gap-4 border-t border-border pt-4" {
-                p class="flex shrink-0 items-center gap-1.5 text-sm text-muted" {
-                    (kit::icon(Icon::Activity, "size-4"))
-                    span class="sr-only" { "유행 단계 " }
-                    strong class="font-bold text-foreground" { (lifecycle.label()) }
-                }
-                div class="min-w-0 flex-1" {
-                    (signal_trace::large(lifecycle))
-                }
+        }
+    }
+}
+
+pub(super) fn alias_line(label: &str, aliases: &[String]) -> Markup {
+    html! {
+        @if !aliases.is_empty() {
+            dl class="mt-2 flex gap-2 text-sm text-muted" data-meme-aliases {
+                dt class="font-semibold" { (label) }
+                dd { (aliases.join(" · ")) }
             }
         }
     }
@@ -230,10 +260,10 @@ enum CopyStyle {
 /// `data-copy` to the clipboard.
 fn copy_button(text: &str, aria_label: &str, style: CopyStyle) -> Markup {
     const BASE: &str = "inline-flex items-center justify-center font-medium transition-all active:scale-95 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
-    const MINI: &str = "h-7 px-2 text-xs rounded-md border border-border/80 bg-surface text-muted hover:text-foreground hover:border-accent/50";
+    const MINI: &str = "min-h-11 min-w-11 px-2 text-xs rounded-md border border-border/80 bg-surface text-muted hover:text-foreground hover:border-accent/50";
     let class = match style {
         CopyStyle::Pill => format!(
-            "{BASE} min-h-[36px] px-3 py-1.5 text-xs rounded-full border border-border bg-surface text-foreground shadow-xs hover:border-accent/50 hover:bg-accent/5 shrink-0 mt-0.5"
+            "{BASE} min-h-11 px-3 py-1.5 text-xs rounded-full border border-border bg-surface text-foreground shadow-xs hover:border-accent/50 hover:bg-accent/5 shrink-0 mt-0.5"
         ),
         CopyStyle::Mini => format!("{BASE} {MINI} shrink-0"),
         // Fainter until its speech bubble is hovered.
@@ -272,48 +302,35 @@ pub(in crate::pages) fn analytics_controls_fixture(site: &crate::pages::document
     )
 }
 
-/// `components/usage-examples.tsx`. `heading` is true when the section has no
-/// usage note above the examples.
-fn usage_examples(examples: &[UsageExample], heading: bool) -> Markup {
-    if examples.is_empty() {
-        return html! {};
-    }
-    let cards = html! {
-        div class="space-y-4" {
-            @for example in examples {
-                div class="rounded-xl border border-border/80 bg-surface-2/60 p-4 transition-all hover:border-border sm:p-5" {
-                    div class="flex items-center justify-between gap-2 pb-3 border-b border-border/50" {
-                        span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs font-semibold text-foreground" {
-                            span class="size-1.5 rounded-full bg-accent" {}
+/// `components/usage-examples.tsx`: each example's situation, then its
+/// sentence (or the conversation it was said in) with a copy button.
+fn usage_examples(examples: &[UsageExample]) -> Markup {
+    html! {
+        @if !examples.is_empty() {
+            ul class="space-y-3" {
+                @for example in examples {
+                    li class="rounded-xl border border-border/80 bg-surface-2/60 p-4 sm:p-5" {
+                        span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-foreground" {
+                            span aria-hidden="true" class="size-1.5 rounded-full bg-accent" {}
+                            span class="sr-only" { "상황: " }
                             (example.situation)
                         }
-                        span class="text-xs text-muted" { "메신저 시뮬레이션" }
-                    }
-                    div class="mt-3.5 space-y-3" {
-                        @if example.dialogue.is_empty() {
-                            div class="flex flex-col items-start" {
-                                span class="mb-1 text-xs font-semibold text-muted px-1" { "추천 활용 예시" }
-                                div class="group relative flex w-full items-center justify-between gap-3 rounded-2xl rounded-tl-xs border border-border bg-surface p-3.5 text-sm sm:text-base leading-relaxed text-foreground shadow-xs" {
-                                    div class="flex items-start gap-2.5" {
-                                        svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square-quote mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" {
-                                            path d="M14 14a2 2 0 0 0 2-2V8h-2" {}
-                                            path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" {}
-                                            path d="M8 14a2 2 0 0 0 2-2V8H8" {}
-                                        }
-                                        p class="break-words font-medium" { (example.text) }
-                                    }
+                        div class="mt-3 space-y-3" {
+                            @if example.dialogue.is_empty() {
+                                div class="group flex w-full items-center justify-between gap-3 rounded-2xl rounded-tl-xs border border-border bg-surface p-3.5 text-sm leading-relaxed text-foreground shadow-xs sm:text-base" {
+                                    p class="break-words font-medium" { (example.text) }
                                     (copy_button(&example.text, "예문 복사", CopyStyle::Mini))
                                 }
-                            }
-                        } @else {
-                            @for line in &example.dialogue {
-                                @let is_user = line.speaker == "나" || line.speaker.contains("사용자");
-                                div class=(if is_user { "flex flex-col items-end" } else { "flex flex-col items-start" }) {
-                                    span class="mb-1 text-xs font-semibold text-muted px-1" { (line.speaker) }
-                                    div class=(format!("group relative flex items-center gap-2 max-w-[88%] sm:max-w-[78%] rounded-2xl px-4 py-2.5 text-sm sm:text-base leading-relaxed shadow-xs {}", if is_user { "rounded-tr-xs bg-accent/15 border border-accent/40 text-foreground font-medium" } else { "rounded-tl-xs bg-surface border border-border text-foreground" })) {
-                                        p class="flex-1 break-words" { (line.line) }
-                                        @if is_user {
-                                            (copy_button(&line.line, "밈 답변 복사", CopyStyle::MiniInBubble))
+                            } @else {
+                                @for line in &example.dialogue {
+                                    @let is_user = line.speaker == "나" || line.speaker.contains("사용자");
+                                    div class=(if is_user { "flex flex-col items-end" } else { "flex flex-col items-start" }) {
+                                        span class="mb-1 px-1 text-xs font-semibold text-muted" { (line.speaker) }
+                                        div class=(format!("group relative flex max-w-[88%] items-center gap-2 rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-xs sm:max-w-[78%] sm:text-base {}", if is_user { "rounded-tr-xs border border-accent/40 bg-accent/15 font-medium text-foreground" } else { "rounded-tl-xs border border-border bg-surface text-foreground" })) {
+                                            p class="flex-1 break-words" { (line.line) }
+                                            @if is_user {
+                                                (copy_button(&line.line, "밈 답변 복사", CopyStyle::MiniInBubble))
+                                            }
                                         }
                                     }
                                 }
@@ -322,74 +339,34 @@ fn usage_examples(examples: &[UsageExample], heading: bool) -> Markup {
                     }
                 }
             }
-        }
-    };
-    const WRAPPER: &str =
-        "rounded-2xl border border-border bg-surface p-5 sm:p-6 space-y-4 shadow-xs";
-    html! {
-        @if heading {
-            section aria-labelledby="usage-examples-title" class=(WRAPPER) {
-                div class="flex items-center justify-between" {
-                    div {
-                        div class="flex items-center gap-2" {
-                            span class="flex size-7 items-center justify-center rounded-lg bg-accent/10 text-accent" {
-                                svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-messages-square size-4" aria-hidden="true" {
-                                    path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" {}
-                                    path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" {}
-                                }
-                            }
-                            h2 id="usage-examples-title" class="text-lg font-bold text-foreground sm:text-xl [word-break:keep-all]" { (kit::lead(Icon::MessageCircle, "이렇게 써요")) }
-                        }
-                        p class="mt-1 text-xs text-muted sm:text-sm" { "메신저와 일상 대화에서 어색하지 않게 사용하는 모범 용례입니다." }
-                    }
-                }
-                (cards)
-            }
-        } @else {
-            div class=(WRAPPER) { (cards) }
         }
     }
 }
 
-/// `components/doc-status-note.tsx`: only on a document the depth check calls thin.
-fn doc_status_note(meme: &MemeDocument, depth: &ContentDepth) -> Markup {
-    if !depth.is_thin() {
-        return html! {};
-    }
-    let missing: Vec<&str> = [
-        (depth.origin_chars == 0, "유래"),
-        (depth.usage_example_count == 0, "사용 예문"),
-        (depth.source_count == 0, "출처"),
-    ]
-    .into_iter()
-    .filter_map(|(absent, name)| absent.then_some(name))
-    .collect();
-    let anchor = if depth.usage_example_count == 0 {
-        "#contribute-example"
-    } else {
-        "#contribute-source"
-    };
-    html! {
-        aside aria-labelledby="doc-status-title" class="rounded-2xl border border-border bg-surface-2 p-5" {
-            h2 id="doc-status-title" class="flex items-center gap-2 text-base font-bold" {
-                span aria-hidden="true" { "✎" }
-                " 아직 정리 중인 문서예요"
-            }
-            p class="mt-2 text-base leading-relaxed" {
-                @if missing.is_empty() {
-                    "이 문서는 아직 내용을 보강하는 중이에요."
-                } @else {
-                    strong class="font-semibold" { (missing.join("·")) }
-                    " 확인이 끝나지 않아 이 문서는 지금까지 확인된 내용만 담고 있어요."
-                }
-                " 추측으로 채우지 않고, 근거를 확인한 만큼만 단계적으로 공개해요."
-            }
-            p class="mt-2 text-sm text-muted" {
-                "「" (meme.title) "」, 실제로 써 보셨다면 알려 주세요. 검수를 거쳐 이 문서에 반영해요."
-            }
-            div data-track="correction_report_started" data-track-from="doc_status" data-track-short-id=(meme.short_id) {
-                a href=(anchor) class="mt-3 inline-flex min-h-11 items-center rounded-xl bg-surface px-4 py-2.5 text-base font-semibold underline underline-offset-2 transition-colors hover:text-foreground" { "아는 내용 보태기" }
-            }
-        }
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_origin_that_only_repeats_the_meaning_is_left_out() {
+        let meaning = "회의가 길어질 때 쓰는 말. 2021년 커뮤니티에서 퍼졌다.";
+        assert!(origin_repeats_meaning(
+            "2021년 커뮤니티에서 퍼졌다",
+            meaning
+        ));
+        assert!(origin_repeats_meaning(
+            " 회의가 길어질 때, 쓰는 말! ",
+            meaning
+        ));
+        let long = "가나다라마바사아자차카타파하가나다라마바사아자차카타파하";
+        assert!(origin_repeats_meaning(
+            &format!("{long} 그 뒤 방송에서 다시 쓰였다."),
+            &format!("{long} 지금도 쓴다.")
+        ));
+        assert!(!origin_repeats_meaning(
+            "2019년 예능 프로그램의 한 장면에서 시작됐다.",
+            meaning
+        ));
+        assert!(!origin_repeats_meaning("", meaning));
     }
 }

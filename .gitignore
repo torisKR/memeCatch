@@ -75,3 +75,6 @@ data/memes/collected/.work/
 
 # Rust build output of the Axum server
 /server/target/
+
+# KMDb raw downloads and read-only matching snapshots
+/data/external/kmdb/

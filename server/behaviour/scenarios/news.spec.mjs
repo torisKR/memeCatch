@@ -1,42 +1,15 @@
-// Batch B2, /news (components/news-page-content.tsx) on seeds/b2b-seed.sql:
-// the 20s and 40s have vote highlights, the 30s too few for a listing.
-import { expect, open, recordGaEvents, test } from "../lib.mjs";
-
-const group = (page, age) => page.locator(`section#age-${age}`);
+// /news, closed by the renewal (03-tasks L3, AC-L3-05): the generation news
+// page is gone and its address moves once, permanently, to 「이번 주 밈」.
+import { expect, open, test } from "../lib.mjs";
 
 test.describe("the generation news", () => {
-  test("the age links jump to their section", async ({ page }) => {
-    await open(page, "/news");
-    await page.getByRole("navigation", { name: "연령대 바로가기" }).getByRole("link", { name: "40대" }).click();
-    await expect(page).toHaveURL(/\/news#age-40s$/);
-    await expect(group(page, "40s").getByRole("heading", { level: 2 })).toBeInViewport();
-    await page.goBack();
-    await expect(page).toHaveURL(/\/news$/);
-  });
+  test("its address moves once to the weekly series", async ({ page, request }) => {
+    const moved = await request.get("/news", { maxRedirects: 0 });
+    expect(moved.status()).toBe(301);
+    expect(new URL(moved.headers().location, moved.url()).pathname).toBe("/weekly");
 
-  test("the highlights show their votes, the 30s none, and a card followed is reported", async ({ page }) => {
-    await recordGaEvents(page);
     await open(page, "/news");
-    await expect(group(page, "20s").getByText(/^인지·사용 \d+표$/)).toHaveText(["인지·사용 5표", "인지·사용 4표", "인지·사용 3표"]);
-    await expect(group(page, "40s").getByText(/^인지·사용 \d+표$/)).toHaveText(["인지·사용 3표", "인지·사용 3표", "인지·사용 2표"]);
-    await expect(group(page, "30s").getByText(/표$/)).toHaveCount(0);
-    await expect(group(page, "30s").getByRole("heading", { name: "30대가 알아요·써요 한 밈" })).toHaveCount(0);
-
-    const card = group(page, "20s").locator("a[data-meme-card]").first();
-    const href = await card.getAttribute("href");
-    await card.click();
-    await expect(page).toHaveURL(new RegExp(`${href}$`));
-    const events = await page.evaluate(() => JSON.parse(sessionStorage.getItem("ga-events") || "[]"));
-    expect(events.filter(([name]) => name === "generation_news_click")).toEqual([["generation_news_click", { to: href }]]);
-  });
-
-  test("each brief links its source in a new tab", async ({ page }) => {
-    await open(page, "/news");
-    const sources = page.locator("article a[target=_blank]");
-    await expect(sources).toHaveCount(9);
-    for (const link of await sources.all()) {
-      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
-      await expect(link).toHaveAttribute("href", /^https:\/\//);
-    }
+    await expect(page).toHaveURL(/\/weekly$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("이번 주 밈");
   });
 });

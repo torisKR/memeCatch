@@ -255,6 +255,9 @@ async fn read(db: &Db, now_ms: i64) -> Rankings {
 
 /// The board, when it was read and in which generation of the page caches
 /// (`pages::cache::Freshness`). The page and `/llms.txt` share one.
+/// Whether the rankings are shown at all.
+const SHOWN: bool = false;
+
 pub struct RankingsVisibility {
     slot: Mutex<Option<(i64, u64, Rankings)>>,
     freshness: Freshness,
@@ -284,9 +287,10 @@ impl RankingsVisibility {
         rankings
     }
 
-    /// `koreanRankingsVisible()`.
+    /// `koreanRankingsVisible()`, switched off (renewal plan 2026-12 §5.2):
+    /// `/rankings` is noindex and nothing links it, `llms.txt` included.
     pub async fn visible(&self, db: &Db, now_ms: i64) -> bool {
-        self.rankings(db, now_ms).await.renders_list()
+        SHOWN && self.rankings(db, now_ms).await.renders_list()
     }
 
     fn lock(&self) -> std::sync::MutexGuard<'_, Option<(i64, u64, Rankings)>> {

@@ -17,7 +17,7 @@ test.describe("the search page", () => {
     await box(page).fill("밈");
     await expect(page).toHaveURL(/\/search\?q=%EB%B0%88$/);
     await expect(summary(page)).toHaveText("‘밈’ 검색 결과 20개예요.");
-    await expect(page.getByRole("heading", { name: "테마로 시작해 볼까요?" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "분류로 찾기" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "상황·의미로 찾기" })).toBeDisabled();
 
     await box(page).fill("zzzqqq");
@@ -29,7 +29,7 @@ test.describe("the search page", () => {
 
     await box(page).fill("");
     await expect(page).toHaveURL(/\/search$/);
-    await expect(page.getByRole("heading", { name: "테마로 시작해 볼까요?" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "분류로 찾기" })).toBeVisible();
     expect(await page.evaluate(() => window.stillHere)).toBe(true);
   });
 

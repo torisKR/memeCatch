@@ -114,10 +114,9 @@ async fn the_quiz_card_and_its_404() {
 }
 
 /// The share cards with a database that cannot be read: the Korean card
-/// falls back to the curated card or the default card, the translated one
-/// to the default card with `no-store`.
+/// serves the site default when no reviewed photo is available, as do translations.
 #[tokio::test]
-async fn a_share_card_without_its_database_falls_back_as_the_typescript_does() {
+async fn a_share_card_without_a_reviewed_photo_serves_the_site_default() {
     let app = app(&[]).await;
     let curated = request(
         app,
@@ -128,7 +127,7 @@ async fn a_share_card_without_its_database_falls_back_as_the_typescript_does() {
     .await;
     assert_eq!(curated.status, StatusCode::OK);
     assert_eq!(curated.header("content-type"), Some("image/png"));
-    // A curated card shows no photo: `x-share-photo: 0` is `no-store`.
+    // A missing photo can be temporary, so this route's fallback is not cached.
     assert_eq!(curated.header("cache-control"), Some("no-store"));
     assert_eq!(curated.header("content-language"), Some("ko"));
     let unknown = request(app, "GET", "/memes/zzzzzzzz/opengraph-image-k2cx9c", None).await;
@@ -136,7 +135,7 @@ async fn a_share_card_without_its_database_falls_back_as_the_typescript_does() {
         unknown.header("cache-control"),
         Some("public, max-age=0, must-revalidate")
     );
-    assert_ne!(unknown.body, curated.body);
+    assert_eq!(unknown.body, curated.body);
     let translated = request(app, "GET", "/zh-tw/memes/r10og01/opengraph-image", None).await;
     assert_eq!(translated.status, StatusCode::OK);
     assert_eq!(translated.header("cache-control"), Some("no-store"));

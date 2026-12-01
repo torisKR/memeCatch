@@ -1,0 +1,1966 @@
+{
+  "snapshot": {
+    "database": {
+      "kind": "snapshot",
+      "timezone": "Etc/UTC",
+      "read_only": "on",
+      "captured_at": "2026-12-01T05:03:53.530512+00:00"
+    },
+    "repository_base_sha": "71027fb045db9ce12aac480f9058a8c5d5749b26",
+    "sitemap_url": "https://catchmeme.com/sitemap.xml",
+    "sitemap_xml_sha256": "9e0dedd53a2352ba5eb4a21d021b37106fa68472eec3b1d9d7404bd149bd4fb9",
+    "sitemap_locations": 859,
+    "sitemap_meme_locations": 812,
+    "sitemap_locations_unmatched_to_db": [],
+    "http_probe_count": 85,
+    "http_probe_status_counts": {
+      "200": 85
+    },
+    "http_release_shas": {},
+    "direct_detail_probes_removed_placeholder_matches": 0,
+    "main_ad_marker_present": 0,
+    "html_adsense_loader_present": 0,
+    "ad_meta_values": {
+      "ca-pub-3004906966180197": 85
+    },
+    "legacy_localized_home_link_rechecks": [
+      {
+        "p": "/en/memes/nmd2022k-ne-mwo-dwae",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/en/memes/mng2022k-mal-noon-gwang",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/en/memes/jkm2022k-jung-kkuk-ma",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/en/memes/oyj2021k-ohiryeo-joha",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/ja/memes/nmd2022k-ne-mwo-dwae",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/ja/memes/mng2022k-mal-noon-gwang",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/ja/memes/jkm2022k-jung-kkuk-ma",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/ja/memes/oyj2021k-ohiryeo-joha",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/zh/memes/nmd2022k-ne-mwo-dwae",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/zh/memes/mng2022k-mal-noon-gwang",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/zh/memes/jkm2022k-jung-kkuk-ma",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/zh/memes/oyj2021k-ohiryeo-joha",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/zh-tw/memes/nmd2022k-ne-mwo-dwae",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/zh-tw/memes/mng2022k-mal-noon-gwang",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/zh-tw/memes/jkm2022k-jung-kkuk-ma",
+        "status": 404,
+        "stillLinked": true
+      },
+      {
+        "p": "/zh-tw/memes/oyj2021k-ohiryeo-joha",
+        "status": 404,
+        "stillLinked": true
+      }
+    ],
+    "hub_probes": {
+      "/": {
+        "status": 200,
+        "canonical": "https://catchmeme.com",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/memes": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/memes",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/slang": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/slang",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/meme-cards": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/meme-cards",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/rankings": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/rankings",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/weekly": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/weekly",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/news": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/news",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/community": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/community",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/timeline": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/timeline",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/collections": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/collections",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/guides": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/guides",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/about": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/about",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/editorial": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/editorial",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/contact": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/contact",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/privacy": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/privacy",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/terms": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/terms",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ko",
+        "adMarker": false
+      },
+      "/en": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/en",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "en",
+        "adMarker": false
+      },
+      "/ja": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/ja",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "ja",
+        "adMarker": false
+      },
+      "/zh": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/zh",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "zh-Hans",
+        "adMarker": false
+      },
+      "/zh-tw": {
+        "status": 200,
+        "canonical": "https://catchmeme.com/zh-tw",
+        "release": null,
+        "adsScript": false,
+        "ga": true,
+        "noindex": false,
+        "lang": "zh-Hant",
+        "adMarker": false
+      }
+    }
+  },
+  "scope_notes": {
+    "csv_grain": "One row per Korean public base meme and one per route-eligible current reviewed localized edition; same id across locales is intentional.",
+    "status": "Base meme moderation_status. Translation rows additionally meet current reviewed RLS and route conditions.",
+    "prose": "UTF-16 measures from pages/content_depth.rs. Localized measurements substitute localized text and shared media/sources/tags; the public translation route uses original depth.",
+    "sitemap": "Exact normalized path match against a public sitemap snapshot; Google Search Console index status is unknown.",
+    "live_video": "Approved/live rows with type video or embed in meme_contents, excluding unverified Instagram /p/ embeds from the boolean. External playback and rights verification were not rerun.",
+    "representative_card": "Direct Korean HTML hero observation when probed, otherwise DB representative card-art asset proxy; foreign pages render a video slot without this Korean hero image.",
+    "date_modified": "m.updated_at or t.updated_at in UTC, the value source for dateModified. Noindex detail can omit the JSON-LD property; HTML observations stored independently.",
+    "duplicate_groups": "Heuristic connected components within each language. Shared video-only groups measured independently; overlap is not proof of duplication.",
+    "actions": "Suggested editorial workflow, not actual visibility changes. Keep and enrich apply to sitemap candidates, noindex to other public rows unless a confirmed merge or editorial unpublish applies."
+  },
+  "dataset_rows": 3886,
+  "base_meme_rows": 3721,
+  "localized_edition_rows": 165,
+  "status_by_locale": {
+    "ko": {
+      "approved": 3717,
+      "limited": 4
+    },
+    "en": {
+      "approved": 56
+    },
+    "ja": {
+      "approved": 35
+    },
+    "zh": {
+      "approved": 34
+    },
+    "zh-tw": {
+      "approved": 40
+    }
+  },
+  "all_pages": {
+    "rows": 3886,
+    "status_counts": {
+      "approved": 3882,
+      "limited": 4
+    },
+    "indexable_depth_count": 782,
+    "sitemap_included": 812,
+    "approved_live_video_or_embed_at_least_1": 2481,
+    "no_live_video_by_origin_kind": {
+      "catalog": 1402,
+      "house_original": 3
+    },
+    "no_live_video_count": 1405,
+    "no_live_video_pct": 36.16,
+    "representative_phrase_card": 1117,
+    "db_representative_card_asset": 1118,
+    "card_html_probes": {
+      "true": 57,
+      "false": 8
+    },
+    "phrase_card_pct": 28.74,
+    "public_sources_0": 1101,
+    "public_sources_0_or_1": 2507,
+    "media_unverified_instagram_only": 0,
+    "description_lt_150": 2395,
+    "origin_lt_60_excluding_wikimedia_boilerplate": 3067,
+    "wikimedia_boilerplate_origins": 1,
+    "origin_repeats_description_prefix_25": 11,
+    "has_content_review_timestamp": 352,
+    "safety_level": {
+      "gray": 131,
+      "green": 3402,
+      "red": 71,
+      "yellow": 282
+    },
+    "date_modified": {
+      "top_10_utc": [
+        {
+          "date": "2026-07-15",
+          "count": 2117,
+          "pct": 54.48
+        },
+        {
+          "date": "2026-07-21",
+          "count": 755,
+          "pct": 19.43
+        },
+        {
+          "date": "2026-11-20",
+          "count": 341,
+          "pct": 8.78
+        },
+        {
+          "date": "2026-07-16",
+          "count": 335,
+          "pct": 8.62
+        },
+        {
+          "date": "2026-08-04",
+          "count": 125,
+          "pct": 3.22
+        },
+        {
+          "date": "2026-11-25",
+          "count": 81,
+          "pct": 2.08
+        },
+        {
+          "date": "2026-11-12",
+          "count": 33,
+          "pct": 0.85
+        },
+        {
+          "date": "2026-10-26",
+          "count": 29,
+          "pct": 0.75
+        },
+        {
+          "date": "2026-11-30",
+          "count": 23,
+          "pct": 0.59
+        },
+        {
+          "date": "2026-11-16",
+          "count": 14,
+          "pct": 0.36
+        }
+      ],
+      "top_4_pct": 91.3,
+      "top_4_count": 3548,
+      "all_dates_utc": {
+        "2026-07-15": 2117,
+        "2026-07-16": 335,
+        "2026-07-17": 1,
+        "2026-07-20": 2,
+        "2026-07-21": 755,
+        "2026-07-27": 7,
+        "2026-08-03": 1,
+        "2026-08-04": 125,
+        "2026-08-13": 3,
+        "2026-10-06": 3,
+        "2026-10-26": 29,
+        "2026-10-30": 1,
+        "2026-11-11": 6,
+        "2026-11-12": 33,
+        "2026-11-16": 14,
+        "2026-11-17": 6,
+        "2026-11-20": 341,
+        "2026-11-25": 81,
+        "2026-11-26": 3,
+        "2026-11-30": 23
+      },
+      "modified_before_published": 137
+    },
+    "prose": {
+      "n": 3886,
+      "nearest_rank_percentiles": {
+        "p0": 29,
+        "p10": 120,
+        "p25": 144,
+        "p50": 176,
+        "p75": 226,
+        "p90": 615,
+        "p100": 1150
+      },
+      "buckets": {
+        "0-99": 132,
+        "100-249": 2915,
+        "250-399": 294,
+        "400-599": 147,
+        "600-999": 391,
+        "1000+": 7
+      }
+    }
+  },
+  "originals": {
+    "rows": 3721,
+    "status_counts": {
+      "approved": 3717,
+      "limited": 4
+    },
+    "indexable_depth_count": 648,
+    "sitemap_included": 647,
+    "approved_live_video_or_embed_at_least_1": 2325,
+    "no_live_video_by_origin_kind": {
+      "catalog": 1393,
+      "house_original": 3
+    },
+    "no_live_video_count": 1396,
+    "no_live_video_pct": 37.52,
+    "representative_phrase_card": 1117,
+    "db_representative_card_asset": 1118,
+    "card_html_probes": {
+      "true": 57,
+      "false": 6
+    },
+    "phrase_card_pct": 30.02,
+    "public_sources_0": 1100,
+    "public_sources_0_or_1": 2467,
+    "media_unverified_instagram_only": 0,
+    "description_lt_150": 2320,
+    "origin_lt_60_excluding_wikimedia_boilerplate": 3031,
+    "wikimedia_boilerplate_origins": 1,
+    "origin_repeats_description_prefix_25": 7,
+    "has_content_review_timestamp": 352,
+    "safety_level": {
+      "gray": 130,
+      "green": 3253,
+      "red": 71,
+      "yellow": 267
+    },
+    "date_modified": {
+      "top_10_utc": [
+        {
+          "date": "2026-07-15",
+          "count": 2117,
+          "pct": 56.89
+        },
+        {
+          "date": "2026-07-21",
+          "count": 755,
+          "pct": 20.29
+        },
+        {
+          "date": "2026-11-20",
+          "count": 341,
+          "pct": 9.16
+        },
+        {
+          "date": "2026-07-16",
+          "count": 335,
+          "pct": 9.0
+        },
+        {
+          "date": "2026-11-25",
+          "count": 81,
+          "pct": 2.18
+        },
+        {
+          "date": "2026-11-30",
+          "count": 23,
+          "pct": 0.62
+        },
+        {
+          "date": "2026-11-16",
+          "count": 14,
+          "pct": 0.38
+        },
+        {
+          "date": "2026-10-26",
+          "count": 13,
+          "pct": 0.35
+        },
+        {
+          "date": "2026-11-12",
+          "count": 9,
+          "pct": 0.24
+        },
+        {
+          "date": "2026-07-27",
+          "count": 7,
+          "pct": 0.19
+        }
+      ],
+      "top_4_pct": 95.35,
+      "top_4_count": 3548,
+      "all_dates_utc": {
+        "2026-07-15": 2117,
+        "2026-07-16": 335,
+        "2026-07-17": 1,
+        "2026-07-20": 2,
+        "2026-07-21": 755,
+        "2026-07-27": 7,
+        "2026-08-03": 1,
+        "2026-08-13": 3,
+        "2026-10-06": 3,
+        "2026-10-26": 13,
+        "2026-10-30": 1,
+        "2026-11-11": 6,
+        "2026-11-12": 9,
+        "2026-11-16": 14,
+        "2026-11-17": 6,
+        "2026-11-20": 341,
+        "2026-11-25": 81,
+        "2026-11-26": 3,
+        "2026-11-30": 23
+      },
+      "modified_before_published": 137
+    },
+    "prose": {
+      "n": 3721,
+      "nearest_rank_percentiles": {
+        "p0": 29,
+        "p10": 120,
+        "p25": 142,
+        "p50": 173,
+        "p75": 214,
+        "p90": 559,
+        "p100": 1061
+      },
+      "buckets": {
+        "0-99": 132,
+        "100-249": 2886,
+        "250-399": 213,
+        "400-599": 129,
+        "600-999": 360,
+        "1000+": 1
+      }
+    }
+  },
+  "indexed_originals": {
+    "rows": 647,
+    "status_counts": {
+      "approved": 644,
+      "limited": 3
+    },
+    "indexable_depth_count": 647,
+    "sitemap_included": 647,
+    "approved_live_video_or_embed_at_least_1": 581,
+    "no_live_video_by_origin_kind": {
+      "catalog": 66
+    },
+    "no_live_video_count": 66,
+    "no_live_video_pct": 10.2,
+    "representative_phrase_card": 57,
+    "db_representative_card_asset": 58,
+    "card_html_probes": {
+      "true": 57,
+      "false": 6
+    },
+    "phrase_card_pct": 8.81,
+    "public_sources_0": 1,
+    "public_sources_0_or_1": 35,
+    "media_unverified_instagram_only": 0,
+    "description_lt_150": 105,
+    "origin_lt_60_excluding_wikimedia_boilerplate": 115,
+    "wikimedia_boilerplate_origins": 0,
+    "origin_repeats_description_prefix_25": 6,
+    "has_content_review_timestamp": 351,
+    "safety_level": {
+      "gray": 7,
+      "green": 587,
+      "red": 8,
+      "yellow": 45
+    },
+    "date_modified": {
+      "top_10_utc": [
+        {
+          "date": "2026-11-20",
+          "count": 340,
+          "pct": 52.55
+        },
+        {
+          "date": "2026-07-15",
+          "count": 160,
+          "pct": 24.73
+        },
+        {
+          "date": "2026-11-25",
+          "count": 81,
+          "pct": 12.52
+        },
+        {
+          "date": "2026-11-30",
+          "count": 22,
+          "pct": 3.4
+        },
+        {
+          "date": "2026-11-12",
+          "count": 9,
+          "pct": 1.39
+        },
+        {
+          "date": "2026-07-16",
+          "count": 9,
+          "pct": 1.39
+        },
+        {
+          "date": "2026-11-11",
+          "count": 6,
+          "pct": 0.93
+        },
+        {
+          "date": "2026-11-17",
+          "count": 6,
+          "pct": 0.93
+        },
+        {
+          "date": "2026-11-16",
+          "count": 3,
+          "pct": 0.46
+        },
+        {
+          "date": "2026-08-13",
+          "count": 3,
+          "pct": 0.46
+        }
+      ],
+      "top_4_pct": 93.2,
+      "top_4_count": 603,
+      "all_dates_utc": {
+        "2026-07-15": 160,
+        "2026-07-16": 9,
+        "2026-07-20": 1,
+        "2026-07-21": 1,
+        "2026-08-03": 1,
+        "2026-08-13": 3,
+        "2026-10-26": 1,
+        "2026-10-30": 1,
+        "2026-11-11": 6,
+        "2026-11-12": 9,
+        "2026-11-16": 3,
+        "2026-11-17": 6,
+        "2026-11-20": 340,
+        "2026-11-25": 81,
+        "2026-11-26": 3,
+        "2026-11-30": 22
+      },
+      "modified_before_published": 117
+    },
+    "prose": {
+      "n": 647,
+      "nearest_rank_percentiles": {
+        "p0": 250,
+        "p10": 310,
+        "p25": 399,
+        "p50": 646,
+        "p75": 761,
+        "p90": 834,
+        "p100": 1061
+      },
+      "buckets": {
+        "0-99": 0,
+        "100-249": 0,
+        "250-399": 162,
+        "400-599": 125,
+        "600-999": 359,
+        "1000+": 1
+      }
+    }
+  },
+  "localized_editions": {
+    "rows": 165,
+    "status_counts": {
+      "approved": 165
+    },
+    "indexable_depth_count": 134,
+    "sitemap_included": 165,
+    "approved_live_video_or_embed_at_least_1": 156,
+    "no_live_video_by_origin_kind": {
+      "catalog": 9
+    },
+    "no_live_video_count": 9,
+    "no_live_video_pct": 5.45,
+    "representative_phrase_card": 0,
+    "db_representative_card_asset": 0,
+    "card_html_probes": {
+      "false": 2
+    },
+    "phrase_card_pct": 0.0,
+    "public_sources_0": 1,
+    "public_sources_0_or_1": 40,
+    "media_unverified_instagram_only": 0,
+    "description_lt_150": 75,
+    "origin_lt_60_excluding_wikimedia_boilerplate": 36,
+    "wikimedia_boilerplate_origins": 0,
+    "origin_repeats_description_prefix_25": 4,
+    "has_content_review_timestamp": 0,
+    "safety_level": {
+      "gray": 1,
+      "green": 149,
+      "yellow": 15
+    },
+    "date_modified": {
+      "top_10_utc": [
+        {
+          "date": "2026-08-04",
+          "count": 125,
+          "pct": 75.76
+        },
+        {
+          "date": "2026-11-12",
+          "count": 24,
+          "pct": 14.55
+        },
+        {
+          "date": "2026-10-26",
+          "count": 16,
+          "pct": 9.7
+        }
+      ],
+      "top_4_pct": 100.0,
+      "top_4_count": 165,
+      "all_dates_utc": {
+        "2026-08-04": 125,
+        "2026-10-26": 16,
+        "2026-11-12": 24
+      },
+      "modified_before_published": 0
+    },
+    "prose": {
+      "n": 165,
+      "nearest_rank_percentiles": {
+        "p0": 146,
+        "p10": 214,
+        "p25": 264,
+        "p50": 316,
+        "p75": 471,
+        "p90": 880,
+        "p100": 1150
+      },
+      "buckets": {
+        "0-99": 0,
+        "100-249": 29,
+        "250-399": 81,
+        "400-599": 18,
+        "600-999": 31,
+        "1000+": 6
+      }
+    }
+  },
+  "indexed_localized_editions": {
+    "rows": 165,
+    "status_counts": {
+      "approved": 165
+    },
+    "indexable_depth_count": 134,
+    "sitemap_included": 165,
+    "approved_live_video_or_embed_at_least_1": 156,
+    "no_live_video_by_origin_kind": {
+      "catalog": 9
+    },
+    "no_live_video_count": 9,
+    "no_live_video_pct": 5.45,
+    "representative_phrase_card": 0,
+    "db_representative_card_asset": 0,
+    "card_html_probes": {
+      "false": 2
+    },
+    "phrase_card_pct": 0.0,
+    "public_sources_0": 1,
+    "public_sources_0_or_1": 40,
+    "media_unverified_instagram_only": 0,
+    "description_lt_150": 75,
+    "origin_lt_60_excluding_wikimedia_boilerplate": 36,
+    "wikimedia_boilerplate_origins": 0,
+    "origin_repeats_description_prefix_25": 4,
+    "has_content_review_timestamp": 0,
+    "safety_level": {
+      "gray": 1,
+      "green": 149,
+      "yellow": 15
+    },
+    "date_modified": {
+      "top_10_utc": [
+        {
+          "date": "2026-08-04",
+          "count": 125,
+          "pct": 75.76
+        },
+        {
+          "date": "2026-11-12",
+          "count": 24,
+          "pct": 14.55
+        },
+        {
+          "date": "2026-10-26",
+          "count": 16,
+          "pct": 9.7
+        }
+      ],
+      "top_4_pct": 100.0,
+      "top_4_count": 165,
+      "all_dates_utc": {
+        "2026-08-04": 125,
+        "2026-10-26": 16,
+        "2026-11-12": 24
+      },
+      "modified_before_published": 0
+    },
+    "prose": {
+      "n": 165,
+      "nearest_rank_percentiles": {
+        "p0": 146,
+        "p10": 214,
+        "p25": 264,
+        "p50": 316,
+        "p75": 471,
+        "p90": 880,
+        "p100": 1150
+      },
+      "buckets": {
+        "0-99": 0,
+        "100-249": 29,
+        "250-399": 81,
+        "400-599": 18,
+        "600-999": 31,
+        "1000+": 6
+      }
+    }
+  },
+  "by_locale": {
+    "ko": {
+      "rows": 3721,
+      "status_counts": {
+        "approved": 3717,
+        "limited": 4
+      },
+      "indexable_depth_count": 648,
+      "sitemap_included": 647,
+      "approved_live_video_or_embed_at_least_1": 2325,
+      "no_live_video_by_origin_kind": {
+        "catalog": 1393,
+        "house_original": 3
+      },
+      "no_live_video_count": 1396,
+      "no_live_video_pct": 37.52,
+      "representative_phrase_card": 1117,
+      "db_representative_card_asset": 1118,
+      "card_html_probes": {
+        "true": 57,
+        "false": 6
+      },
+      "phrase_card_pct": 30.02,
+      "public_sources_0": 1100,
+      "public_sources_0_or_1": 2467,
+      "media_unverified_instagram_only": 0,
+      "description_lt_150": 2320,
+      "origin_lt_60_excluding_wikimedia_boilerplate": 3031,
+      "wikimedia_boilerplate_origins": 1,
+      "origin_repeats_description_prefix_25": 7,
+      "has_content_review_timestamp": 352,
+      "safety_level": {
+        "gray": 130,
+        "green": 3253,
+        "red": 71,
+        "yellow": 267
+      },
+      "date_modified": {
+        "top_10_utc": [
+          {
+            "date": "2026-07-15",
+            "count": 2117,
+            "pct": 56.89
+          },
+          {
+            "date": "2026-07-21",
+            "count": 755,
+            "pct": 20.29
+          },
+          {
+            "date": "2026-11-20",
+            "count": 341,
+            "pct": 9.16
+          },
+          {
+            "date": "2026-07-16",
+            "count": 335,
+            "pct": 9.0
+          },
+          {
+            "date": "2026-11-25",
+            "count": 81,
+            "pct": 2.18
+          },
+          {
+            "date": "2026-11-30",
+            "count": 23,
+            "pct": 0.62
+          },
+          {
+            "date": "2026-11-16",
+            "count": 14,
+            "pct": 0.38
+          },
+          {
+            "date": "2026-10-26",
+            "count": 13,
+            "pct": 0.35
+          },
+          {
+            "date": "2026-11-12",
+            "count": 9,
+            "pct": 0.24
+          },
+          {
+            "date": "2026-07-27",
+            "count": 7,
+            "pct": 0.19
+          }
+        ],
+        "top_4_pct": 95.35,
+        "top_4_count": 3548,
+        "all_dates_utc": {
+          "2026-07-15": 2117,
+          "2026-07-16": 335,
+          "2026-07-17": 1,
+          "2026-07-20": 2,
+          "2026-07-21": 755,
+          "2026-07-27": 7,
+          "2026-08-03": 1,
+          "2026-08-13": 3,
+          "2026-10-06": 3,
+          "2026-10-26": 13,
+          "2026-10-30": 1,
+          "2026-11-11": 6,
+          "2026-11-12": 9,
+          "2026-11-16": 14,
+          "2026-11-17": 6,
+          "2026-11-20": 341,
+          "2026-11-25": 81,
+          "2026-11-26": 3,
+          "2026-11-30": 23
+        },
+        "modified_before_published": 137
+      },
+      "prose": {
+        "n": 3721,
+        "nearest_rank_percentiles": {
+          "p0": 29,
+          "p10": 120,
+          "p25": 142,
+          "p50": 173,
+          "p75": 214,
+          "p90": 559,
+          "p100": 1061
+        },
+        "buckets": {
+          "0-99": 132,
+          "100-249": 2886,
+          "250-399": 213,
+          "400-599": 129,
+          "600-999": 360,
+          "1000+": 1
+        }
+      }
+    },
+    "en": {
+      "rows": 56,
+      "status_counts": {
+        "approved": 56
+      },
+      "indexable_depth_count": 55,
+      "sitemap_included": 56,
+      "approved_live_video_or_embed_at_least_1": 47,
+      "no_live_video_by_origin_kind": {
+        "catalog": 9
+      },
+      "no_live_video_count": 9,
+      "no_live_video_pct": 16.07,
+      "representative_phrase_card": 0,
+      "db_representative_card_asset": 0,
+      "card_html_probes": {},
+      "phrase_card_pct": 0.0,
+      "public_sources_0": 1,
+      "public_sources_0_or_1": 16,
+      "media_unverified_instagram_only": 0,
+      "description_lt_150": 2,
+      "origin_lt_60_excluding_wikimedia_boilerplate": 6,
+      "wikimedia_boilerplate_origins": 0,
+      "origin_repeats_description_prefix_25": 3,
+      "has_content_review_timestamp": 0,
+      "safety_level": {
+        "green": 44,
+        "yellow": 12
+      },
+      "date_modified": {
+        "top_10_utc": [
+          {
+            "date": "2026-08-04",
+            "count": 38,
+            "pct": 67.86
+          },
+          {
+            "date": "2026-10-26",
+            "count": 16,
+            "pct": 28.57
+          },
+          {
+            "date": "2026-11-12",
+            "count": 2,
+            "pct": 3.57
+          }
+        ],
+        "top_4_pct": 100.0,
+        "top_4_count": 56,
+        "all_dates_utc": {
+          "2026-08-04": 38,
+          "2026-10-26": 16,
+          "2026-11-12": 2
+        },
+        "modified_before_published": 0
+      },
+      "prose": {
+        "n": 56,
+        "nearest_rank_percentiles": {
+          "p0": 242,
+          "p10": 382,
+          "p25": 461,
+          "p50": 702,
+          "p75": 893,
+          "p90": 1004,
+          "p100": 1150
+        },
+        "buckets": {
+          "0-99": 0,
+          "100-249": 1,
+          "250-399": 7,
+          "400-599": 11,
+          "600-999": 31,
+          "1000+": 6
+        }
+      }
+    },
+    "ja": {
+      "rows": 35,
+      "status_counts": {
+        "approved": 35
+      },
+      "indexable_depth_count": 34,
+      "sitemap_included": 35,
+      "approved_live_video_or_embed_at_least_1": 35,
+      "no_live_video_by_origin_kind": {},
+      "no_live_video_count": 0,
+      "no_live_video_pct": 0.0,
+      "representative_phrase_card": 0,
+      "db_representative_card_asset": 0,
+      "card_html_probes": {
+        "false": 1
+      },
+      "phrase_card_pct": 0.0,
+      "public_sources_0": 0,
+      "public_sources_0_or_1": 10,
+      "media_unverified_instagram_only": 0,
+      "description_lt_150": 15,
+      "origin_lt_60_excluding_wikimedia_boilerplate": 10,
+      "wikimedia_boilerplate_origins": 0,
+      "origin_repeats_description_prefix_25": 0,
+      "has_content_review_timestamp": 0,
+      "safety_level": {
+        "green": 35
+      },
+      "date_modified": {
+        "top_10_utc": [
+          {
+            "date": "2026-08-04",
+            "count": 34,
+            "pct": 97.14
+          },
+          {
+            "date": "2026-11-12",
+            "count": 1,
+            "pct": 2.86
+          }
+        ],
+        "top_4_pct": 100.0,
+        "top_4_count": 35,
+        "all_dates_utc": {
+          "2026-08-04": 34,
+          "2026-11-12": 1
+        },
+        "modified_before_published": 0
+      },
+      "prose": {
+        "n": 35,
+        "nearest_rank_percentiles": {
+          "p0": 233,
+          "p10": 255,
+          "p25": 264,
+          "p50": 311,
+          "p75": 356,
+          "p90": 408,
+          "p100": 429
+        },
+        "buckets": {
+          "0-99": 0,
+          "100-249": 1,
+          "250-399": 27,
+          "400-599": 7,
+          "600-999": 0,
+          "1000+": 0
+        }
+      }
+    },
+    "zh": {
+      "rows": 34,
+      "status_counts": {
+        "approved": 34
+      },
+      "indexable_depth_count": 22,
+      "sitemap_included": 34,
+      "approved_live_video_or_embed_at_least_1": 34,
+      "no_live_video_by_origin_kind": {},
+      "no_live_video_count": 0,
+      "no_live_video_pct": 0.0,
+      "representative_phrase_card": 0,
+      "db_representative_card_asset": 0,
+      "card_html_probes": {
+        "false": 1
+      },
+      "phrase_card_pct": 0.0,
+      "public_sources_0": 0,
+      "public_sources_0_or_1": 4,
+      "media_unverified_instagram_only": 0,
+      "description_lt_150": 27,
+      "origin_lt_60_excluding_wikimedia_boilerplate": 9,
+      "wikimedia_boilerplate_origins": 0,
+      "origin_repeats_description_prefix_25": 1,
+      "has_content_review_timestamp": 0,
+      "safety_level": {
+        "gray": 1,
+        "green": 33
+      },
+      "date_modified": {
+        "top_10_utc": [
+          {
+            "date": "2026-08-04",
+            "count": 22,
+            "pct": 64.71
+          },
+          {
+            "date": "2026-11-12",
+            "count": 12,
+            "pct": 35.29
+          }
+        ],
+        "top_4_pct": 100.0,
+        "top_4_count": 34,
+        "all_dates_utc": {
+          "2026-08-04": 22,
+          "2026-11-12": 12
+        },
+        "modified_before_published": 0
+      },
+      "prose": {
+        "n": 34,
+        "nearest_rank_percentiles": {
+          "p0": 146,
+          "p10": 204,
+          "p25": 228,
+          "p50": 273,
+          "p75": 307,
+          "p90": 326,
+          "p100": 369
+        },
+        "buckets": {
+          "0-99": 0,
+          "100-249": 11,
+          "250-399": 23,
+          "400-599": 0,
+          "600-999": 0,
+          "1000+": 0
+        }
+      }
+    },
+    "zh-tw": {
+      "rows": 40,
+      "status_counts": {
+        "approved": 40
+      },
+      "indexable_depth_count": 23,
+      "sitemap_included": 40,
+      "approved_live_video_or_embed_at_least_1": 40,
+      "no_live_video_by_origin_kind": {},
+      "no_live_video_count": 0,
+      "no_live_video_pct": 0.0,
+      "representative_phrase_card": 0,
+      "db_representative_card_asset": 0,
+      "card_html_probes": {},
+      "phrase_card_pct": 0.0,
+      "public_sources_0": 0,
+      "public_sources_0_or_1": 10,
+      "media_unverified_instagram_only": 0,
+      "description_lt_150": 31,
+      "origin_lt_60_excluding_wikimedia_boilerplate": 11,
+      "wikimedia_boilerplate_origins": 0,
+      "origin_repeats_description_prefix_25": 0,
+      "has_content_review_timestamp": 0,
+      "safety_level": {
+        "green": 37,
+        "yellow": 3
+      },
+      "date_modified": {
+        "top_10_utc": [
+          {
+            "date": "2026-08-04",
+            "count": 31,
+            "pct": 77.5
+          },
+          {
+            "date": "2026-11-12",
+            "count": 9,
+            "pct": 22.5
+          }
+        ],
+        "top_4_pct": 100.0,
+        "top_4_count": 40,
+        "all_dates_utc": {
+          "2026-08-04": 31,
+          "2026-11-12": 9
+        },
+        "modified_before_published": 0
+      },
+      "prose": {
+        "n": 40,
+        "nearest_rank_percentiles": {
+          "p0": 147,
+          "p10": 193,
+          "p25": 214,
+          "p50": 266,
+          "p75": 294,
+          "p90": 316,
+          "p100": 349
+        },
+        "buckets": {
+          "0-99": 0,
+          "100-249": 16,
+          "250-399": 24,
+          "400-599": 0,
+          "600-999": 0,
+          "1000+": 0
+        }
+      }
+    }
+  },
+  "indexed_by_locale": {
+    "ko": {
+      "rows": 647,
+      "status_counts": {
+        "approved": 644,
+        "limited": 3
+      },
+      "indexable_depth_count": 647,
+      "sitemap_included": 647,
+      "approved_live_video_or_embed_at_least_1": 581,
+      "no_live_video_by_origin_kind": {
+        "catalog": 66
+      },
+      "no_live_video_count": 66,
+      "no_live_video_pct": 10.2,
+      "representative_phrase_card": 57,
+      "db_representative_card_asset": 58,
+      "card_html_probes": {
+        "true": 57,
+        "false": 6
+      },
+      "phrase_card_pct": 8.81,
+      "public_sources_0": 1,
+      "public_sources_0_or_1": 35,
+      "media_unverified_instagram_only": 0,
+      "description_lt_150": 105,
+      "origin_lt_60_excluding_wikimedia_boilerplate": 115,
+      "wikimedia_boilerplate_origins": 0,
+      "origin_repeats_description_prefix_25": 6,
+      "has_content_review_timestamp": 351,
+      "safety_level": {
+        "gray": 7,
+        "green": 587,
+        "red": 8,
+        "yellow": 45
+      },
+      "date_modified": {
+        "top_10_utc": [
+          {
+            "date": "2026-11-20",
+            "count": 340,
+            "pct": 52.55
+          },
+          {
+            "date": "2026-07-15",
+            "count": 160,
+            "pct": 24.73
+          },
+          {
+            "date": "2026-11-25",
+            "count": 81,
+            "pct": 12.52
+          },
+          {
+            "date": "2026-11-30",
+            "count": 22,
+            "pct": 3.4
+          },
+          {
+            "date": "2026-11-12",
+            "count": 9,
+            "pct": 1.39
+          },
+          {
+            "date": "2026-07-16",
+            "count": 9,
+            "pct": 1.39
+          },
+          {
+            "date": "2026-11-11",
+            "count": 6,
+            "pct": 0.93
+          },
+          {
+            "date": "2026-11-17",
+            "count": 6,
+            "pct": 0.93
+          },
+          {
+            "date": "2026-11-16",
+            "count": 3,
+            "pct": 0.46
+          },
+          {
+            "date": "2026-08-13",
+            "count": 3,
+            "pct": 0.46
+          }
+        ],
+        "top_4_pct": 93.2,
+        "top_4_count": 603,
+        "all_dates_utc": {
+          "2026-07-15": 160,
+          "2026-07-16": 9,
+          "2026-07-20": 1,
+          "2026-07-21": 1,
+          "2026-08-03": 1,
+          "2026-08-13": 3,
+          "2026-10-26": 1,
+          "2026-10-30": 1,
+          "2026-11-11": 6,
+          "2026-11-12": 9,
+          "2026-11-16": 3,
+          "2026-11-17": 6,
+          "2026-11-20": 340,
+          "2026-11-25": 81,
+          "2026-11-26": 3,
+          "2026-11-30": 22
+        },
+        "modified_before_published": 117
+      },
+      "prose": {
+        "n": 647,
+        "nearest_rank_percentiles": {
+          "p0": 250,
+          "p10": 310,
+          "p25": 399,
+          "p50": 646,
+          "p75": 761,
+          "p90": 834,
+          "p100": 1061
+        },
+        "buckets": {
+          "0-99": 0,
+          "100-249": 0,
+          "250-399": 162,
+          "400-599": 125,
+          "600-999": 359,
+          "1000+": 1
+        }
+      }
+    },
+    "en": {
+      "rows": 56,
+      "status_counts": {
+        "approved": 56
+      },
+      "indexable_depth_count": 55,
+      "sitemap_included": 56,
+      "approved_live_video_or_embed_at_least_1": 47,
+      "no_live_video_by_origin_kind": {
+        "catalog": 9
+      },
+      "no_live_video_count": 9,
+      "no_live_video_pct": 16.07,
+      "representative_phrase_card": 0,
+      "db_representative_card_asset": 0,
+      "card_html_probes": {},
+      "phrase_card_pct": 0.0,
+      "public_sources_0": 1,
+      "public_sources_0_or_1": 16,
+      "media_unverified_instagram_only": 0,
+      "description_lt_150": 2,
+      "origin_lt_60_excluding_wikimedia_boilerplate": 6,
+      "wikimedia_boilerplate_origins": 0,
+      "origin_repeats_description_prefix_25": 3,
+      "has_content_review_timestamp": 0,
+      "safety_level": {
+        "green": 44,
+        "yellow": 12
+      },
+      "date_modified": {
+        "top_10_utc": [
+          {
+            "date": "2026-08-04",
+            "count": 38,
+            "pct": 67.86
+          },
+          {
+            "date": "2026-10-26",
+            "count": 16,
+            "pct": 28.57
+          },
+          {
+            "date": "2026-11-12",
+            "count": 2,
+            "pct": 3.57
+          }
+        ],
+        "top_4_pct": 100.0,
+        "top_4_count": 56,
+        "all_dates_utc": {
+          "2026-08-04": 38,
+          "2026-10-26": 16,
+          "2026-11-12": 2
+        },
+        "modified_before_published": 0
+      },
+      "prose": {
+        "n": 56,
+        "nearest_rank_percentiles": {
+          "p0": 242,
+          "p10": 382,
+          "p25": 461,
+          "p50": 702,
+          "p75": 893,
+          "p90": 1004,
+          "p100": 1150
+        },
+        "buckets": {
+          "0-99": 0,
+          "100-249": 1,
+          "250-399": 7,
+          "400-599": 11,
+          "600-999": 31,
+          "1000+": 6
+        }
+      }
+    },
+    "ja": {
+      "rows": 35,
+      "status_counts": {
+        "approved": 35
+      },
+      "indexable_depth_count": 34,
+      "sitemap_included": 35,
+      "approved_live_video_or_embed_at_least_1": 35,
+      "no_live_video_by_origin_kind": {},
+      "no_live_video_count": 0,
+      "no_live_video_pct": 0.0,
+      "representative_phrase_card": 0,
+      "db_representative_card_asset": 0,
+      "card_html_probes": {
+        "false": 1
+      },
+      "phrase_card_pct": 0.0,
+      "public_sources_0": 0,
+      "public_sources_0_or_1": 10,
+      "media_unverified_instagram_only": 0,
+      "description_lt_150": 15,
+      "origin_lt_60_excluding_wikimedia_boilerplate": 10,
+      "wikimedia_boilerplate_origins": 0,
+      "origin_repeats_description_prefix_25": 0,
+      "has_content_review_timestamp": 0,
+      "safety_level": {
+        "green": 35
+      },
+      "date_modified": {
+        "top_10_utc": [
+          {
+            "date": "2026-08-04",
+            "count": 34,
+            "pct": 97.14
+          },
+          {
+            "date": "2026-11-12",
+            "count": 1,
+            "pct": 2.86
+          }
+        ],
+        "top_4_pct": 100.0,
+        "top_4_count": 35,
+        "all_dates_utc": {
+          "2026-08-04": 34,
+          "2026-11-12": 1
+        },
+        "modified_before_published": 0
+      },
+      "prose": {
+        "n": 35,
+        "nearest_rank_percentiles": {
+          "p0": 233,
+          "p10": 255,
+          "p25": 264,
+          "p50": 311,
+          "p75": 356,
+          "p90": 408,
+          "p100": 429
+        },
+        "buckets": {
+          "0-99": 0,
+          "100-249": 1,
+          "250-399": 27,
+          "400-599": 7,
+          "600-999": 0,
+          "1000+": 0
+        }
+      }
+    },
+    "zh": {
+      "rows": 34,
+      "status_counts": {
+        "approved": 34
+      },
+      "indexable_depth_count": 22,
+      "sitemap_included": 34,
+      "approved_live_video_or_embed_at_least_1": 34,
+      "no_live_video_by_origin_kind": {},
+      "no_live_video_count": 0,
+      "no_live_video_pct": 0.0,
+      "representative_phrase_card": 0,
+      "db_representative_card_asset": 0,
+      "card_html_probes": {
+        "false": 1
+      },
+      "phrase_card_pct": 0.0,
+      "public_sources_0": 0,
+      "public_sources_0_or_1": 4,
+      "media_unverified_instagram_only": 0,
+      "description_lt_150": 27,
+      "origin_lt_60_excluding_wikimedia_boilerplate": 9,
+      "wikimedia_boilerplate_origins": 0,
+      "origin_repeats_description_prefix_25": 1,
+      "has_content_review_timestamp": 0,
+      "safety_level": {
+        "gray": 1,
+        "green": 33
+      },
+      "date_modified": {
+        "top_10_utc": [
+          {
+            "date": "2026-08-04",
+            "count": 22,
+            "pct": 64.71
+          },
+          {
+            "date": "2026-11-12",
+            "count": 12,
+            "pct": 35.29
+          }
+        ],
+        "top_4_pct": 100.0,
+        "top_4_count": 34,
+        "all_dates_utc": {
+          "2026-08-04": 22,
+          "2026-11-12": 12
+        },
+        "modified_before_published": 0
+      },
+      "prose": {
+        "n": 34,
+        "nearest_rank_percentiles": {
+          "p0": 146,
+          "p10": 204,
+          "p25": 228,
+          "p50": 273,
+          "p75": 307,
+          "p90": 326,
+          "p100": 369
+        },
+        "buckets": {
+          "0-99": 0,
+          "100-249": 11,
+          "250-399": 23,
+          "400-599": 0,
+          "600-999": 0,
+          "1000+": 0
+        }
+      }
+    },
+    "zh-tw": {
+      "rows": 40,
+      "status_counts": {
+        "approved": 40
+      },
+      "indexable_depth_count": 23,
+      "sitemap_included": 40,
+      "approved_live_video_or_embed_at_least_1": 40,
+      "no_live_video_by_origin_kind": {},
+      "no_live_video_count": 0,
+      "no_live_video_pct": 0.0,
+      "representative_phrase_card": 0,
+      "db_representative_card_asset": 0,
+      "card_html_probes": {},
+      "phrase_card_pct": 0.0,
+      "public_sources_0": 0,
+      "public_sources_0_or_1": 10,
+      "media_unverified_instagram_only": 0,
+      "description_lt_150": 31,
+      "origin_lt_60_excluding_wikimedia_boilerplate": 11,
+      "wikimedia_boilerplate_origins": 0,
+      "origin_repeats_description_prefix_25": 0,
+      "has_content_review_timestamp": 0,
+      "safety_level": {
+        "green": 37,
+        "yellow": 3
+      },
+      "date_modified": {
+        "top_10_utc": [
+          {
+            "date": "2026-08-04",
+            "count": 31,
+            "pct": 77.5
+          },
+          {
+            "date": "2026-11-12",
+            "count": 9,
+            "pct": 22.5
+          }
+        ],
+        "top_4_pct": 100.0,
+        "top_4_count": 40,
+        "all_dates_utc": {
+          "2026-08-04": 31,
+          "2026-11-12": 9
+        },
+        "modified_before_published": 0
+      },
+      "prose": {
+        "n": 40,
+        "nearest_rank_percentiles": {
+          "p0": 147,
+          "p10": 193,
+          "p25": 214,
+          "p50": 266,
+          "p75": 294,
+          "p90": 316,
+          "p100": 349
+        },
+        "buckets": {
+          "0-99": 0,
+          "100-249": 16,
+          "250-399": 24,
+          "400-599": 0,
+          "600-999": 0,
+          "1000+": 0
+        }
+      }
+    }
+  },
+  "localization_status": [
+    {
+      "count": 139,
+      "locale": "en",
+      "status": "machine",
+      "current_reviewed_count": 0
+    },
+    {
+      "count": 122,
+      "locale": "en",
+      "status": "reviewed",
+      "current_reviewed_count": 122
+    },
+    {
+      "count": 58,
+      "locale": "en",
+      "status": "stale",
+      "current_reviewed_count": 0
+    },
+    {
+      "count": 139,
+      "locale": "ja",
+      "status": "machine",
+      "current_reviewed_count": 0
+    },
+    {
+      "count": 109,
+      "locale": "ja",
+      "status": "reviewed",
+      "current_reviewed_count": 109
+    },
+    {
+      "count": 62,
+      "locale": "ja",
+      "status": "stale",
+      "current_reviewed_count": 0
+    },
+    {
+      "count": 139,
+      "locale": "zh",
+      "status": "machine",
+      "current_reviewed_count": 0
+    },
+    {
+      "count": 91,
+      "locale": "zh",
+      "status": "reviewed",
+      "current_reviewed_count": 91
+    },
+    {
+      "count": 59,
+      "locale": "zh",
+      "status": "stale",
+      "current_reviewed_count": 0
+    },
+    {
+      "count": 139,
+      "locale": "zh-tw",
+      "status": "machine",
+      "current_reviewed_count": 0
+    },
+    {
+      "count": 101,
+      "locale": "zh-tw",
+      "status": "reviewed",
+      "current_reviewed_count": 101
+    },
+    {
+      "count": 69,
+      "locale": "zh-tw",
+      "status": "stale",
+      "current_reviewed_count": 0
+    }
+  ],
+  "duplicate_candidates": {
+    "groups": 289,
+    "group_members": 667,
+    "groups_with_at_least_two_indexed_editions": 49,
+    "groups_with_at_least_two_indexed_originals": 49,
+    "indexed_rows_in_candidate_groups": 201,
+    "largest_group": 5,
+    "edge_signal_counts": {
+      "alias_overlap": 332,
+      "existing_redirect": 2,
+      "shared_live_video_id": 108,
+      "title_exact": 17,
+      "title_fuzzy": 137
+    },
+    "shared_video_identity_groups": 160,
+    "short_ids_in_shared_video_groups": 320,
+    "largest_shared_video_group": 5,
+    "shared_video_only_pairs_are_not_merge_evidence": true,
+    "manual_same_subject_merge_candidates": 10
+  },
+  "recommendations": {
+    "keep": 343,
+    "enrich": 459,
+    "merge": 12,
+    "noindex": 3072,
+    "unpublish": 0
+  },
+  "recommendation_targets": {
+    "merge:3gu4bjs6": 1,
+    "merge:6uye4vfu": 1,
+    "merge:7jwfbdck": 1,
+    "merge:7xrfcr9u": 1,
+    "merge:872yt2wg": 1,
+    "merge:8uz2ty6a": 1,
+    "merge:au7za8te": 1,
+    "merge:dghtnqqj": 1,
+    "merge:gnact78h": 2,
+    "merge:hfm8tfmd": 1,
+    "merge:xhz2hekj": 1
+  },
+  "hubs": {
+    "rankings": {
+      "visible_today_ranked_links": 20,
+      "weekly_tab_visible": false,
+      "comeback_tab_visible": true,
+      "html_distinct_meme_links_in_main": 31,
+      "ranked_items_in_html_resolved": 40,
+      "comeback_ranked_items_in_html_resolved": 20,
+      "comeback_db_depth_candidates": 519,
+      "positive_approved_depth_candidates": 645,
+      "view_events": [
+        {
+          "events": 242,
+          "window_hours": 24,
+          "distinct_memes": 185,
+          "distinct_session_hashes": 119
+        },
+        {
+          "events": 447,
+          "window_hours": 72,
+          "distinct_memes": 266,
+          "distinct_session_hashes": 270
+        },
+        {
+          "events": 657,
+          "window_hours": 168,
+          "distinct_memes": 340,
+          "distinct_session_hashes": 454
+        }
+      ]
+    },
+    "weekly": {
+      "displayed_title": "2026년 11월 6주차 밈 결산",
+      "visible_trending": 10,
+      "visible_new": 0,
+      "visible_categories": 4,
+      "http_recheck": {
+        "p": "/weekly",
+        "status": 200,
+        "head": "2026년 12월 1주차 밈 결산",
+        "weeklyTrend": 10,
+        "weeklyFresh": 22,
+        "weeklyCat": 6,
+        "rankComeback": 0,
+        "cache": "s-maxage=3600, stale-while-revalidate=31532400",
+        "age": null
+      },
+      "html_distinct_meme_links_in_main": 32,
+      "active_week_start_kst": "2026-11-30T00:00:00+09:00",
+      "active_week_db_public_candidates": 22,
+      "active_week_db_depth_candidates": 22
+    },
+    "news": {
+      "static_briefs": 9,
+      "visible_static_briefs": 9,
+      "briefs_by_audience": {
+        "20s": 3,
+        "30s": 3,
+        "40s": 3
+      },
+      "brief_verification_dates": {
+        "2026-11-02": 9
+      },
+      "dynamic_vote_stats": [],
+      "dynamic_vote_stats_rows": 0,
+      "dynamic_votes": 0
+    },
+    "community": {
+      "visible_total_posts": 23,
+      "visible_author_count": 4,
+      "visible_operator_label_posts": 13,
+      "zero_interaction_posts": 22,
+      "likes": 1,
+      "comments": 0,
+      "author_frequency": [
+        {
+          "likes": 0,
+          "authors": 1,
+          "comments": 0,
+          "posts_per_author": 13,
+          "zero_interaction_posts": 13,
+          "displayed_operator_label": true
+        },
+        {
+          "likes": 1,
+          "authors": 1,
+          "comments": 0,
+          "posts_per_author": 4,
+          "zero_interaction_posts": 3,
+          "displayed_operator_label": false
+        },
+        {
+          "likes": 0,
+          "authors": 2,
+          "comments": 0,
+          "posts_per_author": 3,
+          "zero_interaction_posts": 6,
+          "displayed_operator_label": false
+        }
+      ],
+      "hub_dom_preview_items": 15
+    }
+  }
+}

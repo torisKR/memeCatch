@@ -19,7 +19,6 @@ pub struct Detail {
     pub usage: String,
     pub caution: String,
     pub sources: String,
-    pub source_fallback: String,
     pub updated: String,
     /// With `{year}`.
     pub born: String,
@@ -29,16 +28,17 @@ pub struct Detail {
     pub share: String,
     pub share_copied_status: String,
     pub context: String,
-    pub context_unverified: String,
     pub contexts: HashMap<String, String>,
     pub safety: HashMap<String, String>,
+    /// The name of namu.wiki in this language: a source label is never Korean.
+    pub namu_wiki: String,
+    pub published: String,
 }
 
 /// `RELATED_COPY` of components/related-memes.tsx.
 #[derive(Deserialize)]
 pub struct Related {
     pub title: String,
-    pub description: String,
 }
 
 /// `PLAYER_COPY` of components/meme-embed.tsx.
@@ -58,6 +58,12 @@ pub struct Player {
     /// `" on"` in English (after "View"), a suffix of the name in the others.
     pub open_provider: String,
     pub error: String,
+    /// The original scene block (02 §6.2): its heading, its play button and
+    /// the link to the video on YouTube; then the heading of the other scenes.
+    pub scene: String,
+    pub play_scene: String,
+    pub open_original: String,
+    pub other_scenes: String,
 }
 
 impl Player {
@@ -83,7 +89,6 @@ pub struct Passport {
     pub origin_role: String,
     pub variant_title: String,
     pub variant_description: String,
-    pub no_variants: String,
     pub usage: String,
     pub caution: String,
     pub market_names: HashMap<String, String>,
@@ -139,5 +144,9 @@ mod tests {
         assert_eq!(player("en").open(true, "TikTok"), "View on TikTok");
         assert_eq!(player("ja").open(false, "TikTok"), "TikTokで見る");
         assert_eq!(player("ko").open(false, "TikTok"), "TikTok에서 보기");
+        for code in ["en", "ja", "zh", "zh-tw"] {
+            assert!(!detail(code).namu_wiki.contains("나무위키"), "{code}");
+            assert!(!player(code).scene.is_empty());
+        }
     }
 }

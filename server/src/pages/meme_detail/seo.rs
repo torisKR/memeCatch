@@ -23,22 +23,25 @@ fn chars(text: &str) -> usize {
     text.chars().count()
 }
 
-/// `memeSeoTitle("ko", title)`: the longest pattern whose full title, brand
-/// included, stays within about 60 characters.
-/// `memeSeoTitle("ko", title, { houseOriginal })`: a house original's
-/// title speaks of how it was made, not where it came from.
+/// The search title (02 §6.2): `{제목} 뜻과 유래 — 원본 장면·쓰는 법`, or the
+/// longest shorter pattern whose full title, brand included, stays within
+/// about 60 characters. A house original's title speaks of how it was made,
+/// not where it came from, and it has no original scene.
 pub fn title(title: &str, house_original: bool) -> String {
     let clean = js::trim(title);
-    let about = if house_original {
-        "제작 배경"
+    let patterns = if house_original {
+        [
+            format!("{clean} 뜻과 제작 배경 — 쓰는 법"),
+            format!("{clean} 뜻과 제작 배경"),
+            format!("{clean} 뜻"),
+        ]
     } else {
-        "유래"
+        [
+            format!("{clean} 뜻과 유래 — 원본 장면·쓰는 법"),
+            format!("{clean} 뜻과 유래"),
+            format!("{clean} 뜻"),
+        ]
     };
-    let patterns = [
-        format!("{clean} 뜻·{about}, 지금 써도 될까?"),
-        format!("{clean} 뜻·{about}"),
-        format!("{clean} 뜻"),
-    ];
     let fits = |candidate: &String| chars(candidate) + chars(BRAND_SUFFIX) <= TITLE_TARGET_CHARS;
     let [long, medium, short] = patterns;
     if fits(&long) {
@@ -54,6 +57,7 @@ pub fn title(title: &str, house_original: bool) -> String {
 pub struct DescriptionInput<'a> {
     pub title: &'a str,
     pub summary: &'a str,
+    pub meaning: &'a str,
     pub origin_year: Option<i32>,
     pub year_precision: &'a str,
     pub safety_level: &'a str,
@@ -62,6 +66,25 @@ pub struct DescriptionInput<'a> {
     pub has_origin: bool,
     pub has_caution: bool,
     pub house_original: bool,
+}
+
+pub fn first_paragraph(meaning: &str) -> String {
+    let paragraph = meaning
+        .trim()
+        .lines()
+        .take_while(|line| !line.trim().is_empty());
+    js::collapse_spaces(&paragraph.collect::<Vec<_>>().join(" "))
+}
+
+fn first_sentence(paragraph: &str) -> &str {
+    let mut chars = paragraph.char_indices().peekable();
+    while let Some((offset, c)) = chars.next() {
+        let followed_by_space = chars.peek().is_none_or(|(_, next)| next.is_whitespace());
+        if matches!(c, '!' | '?' | '。' | '！' | '？') || c == '.' && followed_by_space {
+            return &paragraph[..offset + c.len_utf8()];
+        }
+    }
+    paragraph
 }
 
 /// `sentence(text, terminal)`: one line, closed with `terminal` unless it
@@ -91,7 +114,7 @@ fn truncate(text: &str, max: usize) -> String {
     format!("{kept}…")
 }
 
-/// `memeSeoDescription("ko", input)`: the summary first, then the year, the
+/// The first sentence of the meaning, then the year, the
 /// safety signal and what the page covers. A sentence that does not fit is
 /// dropped; neutral site sentences pad a short result.
 pub fn description(input: &DescriptionInput<'_>) -> String {
@@ -133,13 +156,28 @@ pub fn description(input: &DescriptionInput<'_>) -> String {
         rest.push(format!("{}까지 정리했어요.", covered.join("·")));
     }
 
-    let summary = js::trim(input.summary);
-    let text = if summary.is_empty() {
-        String::new()
+    let paragraph = first_paragraph(input.meaning);
+    let meaning = if paragraph.is_empty() {
+        input.summary
     } else {
-        format!("{} 뜻: {}", input.title, sentence(summary, '.'))
+        first_sentence(&paragraph)
     };
-    assemble(text, &rest, &FILLERS, " ")
+    let lead = |value: &str| {
+        if js::trim(value).is_empty() {
+            return String::new();
+        }
+        format!("{} 뜻: {}", js::trim(input.title), sentence(value, '.'))
+    };
+    let description = assemble(lead(meaning), &rest, &FILLERS, " ");
+    if chars(&description) < 80 && !paragraph.is_empty() {
+        return assemble(
+            lead(&js::collapse_spaces(input.meaning)),
+            &rest,
+            &FILLERS,
+            " ",
+        );
+    }
+    description
 }
 
 /// The lead, then each sentence of `rest` that still fits, then the
@@ -210,6 +248,7 @@ pub fn edition_title(code: &str, title: &str) -> String {
 pub struct EditionDescription<'a> {
     pub title: &'a str,
     pub summary: &'a str,
+    pub meaning: &'a str,
     pub origin_year: Option<i32>,
     pub safety_level: &'a str,
     pub usage_example_count: usize,
@@ -218,6 +257,24 @@ pub struct EditionDescription<'a> {
 
 /// `memeSeoDescription(locale, input)` for an edition (`localizedParts`).
 pub fn edition_description(code: &str, input: &EditionDescription<'_>) -> String {
+    let paragraph = first_paragraph(input.meaning);
+    let summary = if paragraph.is_empty() {
+        js::trim(input.summary)
+    } else {
+        first_sentence(&paragraph)
+    };
+    let description = edition_description_for_lead(code, input, summary);
+    if chars(&description) < 80 && !paragraph.is_empty() {
+        return edition_description_for_lead(code, input, &js::collapse_spaces(input.meaning));
+    }
+    description
+}
+
+fn edition_description_for_lead(
+    code: &str,
+    input: &EditionDescription<'_>,
+    summary: &str,
+) -> String {
     // `year ? …`: no sentence for a missing year or the year 0.
     let year = input.origin_year.filter(|year| *year != 0);
     let n = input.usage_example_count;
@@ -229,7 +286,6 @@ pub fn edition_description(code: &str, input: &EditionDescription<'_>) -> String
             SafetyLevel::Red => labels[3],
         })
     };
-    let summary = js::trim(input.summary);
     let lead = |text: String| {
         if summary.is_empty() {
             String::new()
@@ -349,6 +405,7 @@ mod tests {
         DescriptionInput {
             title,
             summary,
+            meaning: "",
             origin_year: Some(2022),
             year_precision: "unknown",
             safety_level: "green",
@@ -364,7 +421,7 @@ mod tests {
         // Both strings are those of the seeded meme pgrich01.
         assert_eq!(
             title(" 패리티 리치 ", false),
-            "패리티 리치 뜻·유래, 지금 써도 될까?"
+            "패리티 리치 뜻과 유래 — 원본 장면·쓰는 법"
         );
         assert_eq!(
             description(&input(
@@ -389,6 +446,7 @@ mod tests {
         let input = EditionDescription {
             title: "Edition art1",
             summary: "Edition summary of pgb2art1",
+            meaning: "",
             origin_year: Some(2026),
             safety_level: "green",
             usage_example_count: 1,
@@ -411,15 +469,39 @@ mod tests {
     }
 
     #[test]
+    fn description_leads_with_the_visible_meaning_and_respects_its_length_budget() {
+        let input = DescriptionInput {
+            meaning: "  버전 1.5를 언급하며 예전 상황을 떠올릴 때 쓰는 표현이에요. 같은 문단의 두 번째 문장입니다.\r\n \r\n다음 문단입니다.",
+            ..input("밈", "별도의 한 줄 요약")
+        };
+        let output = description(&input);
+        assert!(
+            output.starts_with("밈 뜻: 버전 1.5를 언급하며 예전 상황을 떠올릴 때 쓰는 표현이에요.")
+        );
+        assert!(!output.contains("두 번째 문장"));
+        assert!((80..=160).contains(&chars(&output)));
+        assert_eq!(
+            first_paragraph(input.meaning),
+            "버전 1.5를 언급하며 예전 상황을 떠올릴 때 쓰는 표현이에요. 같은 문단의 두 번째 문장입니다."
+        );
+    }
+
+    #[test]
     fn a_long_title_falls_back_to_a_shorter_pattern() {
-        let long = "가".repeat(45);
-        assert_eq!(title(&long, false), format!("{long} 뜻·유래"));
-        let longer = "가".repeat(52);
+        // 19 characters of pattern and 6 of brand leave 35 for the name.
+        let fits = "가".repeat(35);
+        assert_eq!(
+            title(&fits, false),
+            format!("{fits} 뜻과 유래 — 원본 장면·쓰는 법")
+        );
+        let long = "가".repeat(36);
+        assert_eq!(title(&long, false), format!("{long} 뜻과 유래"));
+        let longer = "가".repeat(50);
         assert_eq!(title(&longer, false), format!("{longer} 뜻"));
         // Nothing fits: the shortest pattern is still used.
         let longest = "가".repeat(80);
         assert_eq!(title(&longest, false), format!("{longest} 뜻"));
-        assert_eq!(title("자작", true), "자작 뜻·제작 배경, 지금 써도 될까?");
+        assert_eq!(title("자작", true), "자작 뜻과 제작 배경 — 쓰는 법");
     }
 
     #[test]

@@ -10,6 +10,19 @@ const HOUSE = "00000000-0000-4000-8b71-000000000405";
 const reset = () => databaseSql(`set session_replication_role = replica;\n${TRANSLATION_STATE}`);
 const status = (id) => databaseSql(`select moderation_status from memes where id = '${id}'`);
 const main = (page) => page.getByRole("main");
+// What the publication guard asks of HIDDEN, and taking it away again.
+const PUBLISHABLE = `set session_replication_role = replica;
+  update memes set description = repeat('게시 조건을 채우는 설명 문장입니다. ', 20),
+                   origin = repeat('유래를 밝히는 문장입니다. ', 6) where id = '${HIDDEN}';
+  insert into meme_sources (meme_id, platform, source_url, title) values
+    ('${HIDDEN}', 'web', 'https://example.org/b7/hidden/1', '출처 하나'),
+    ('${HIDDEN}', 'web', 'https://example.org/b7/hidden/2', '출처 둘');
+  insert into meme_contents (meme_id, type, platform, content_id, url, availability, moderation_status)
+  values ('${HIDDEN}', 'video', 'YouTube', 'b7hidden001', 'https://www.youtube.com/watch?v=b7hidden001', 'unchecked', 'approved');`;
+const UNPUBLISHABLE = `set session_replication_role = replica;
+  update memes set description = '넷째 밈의 설명이에요.', origin = '넷째 밈의 유래예요.' where id = '${HIDDEN}';
+  delete from meme_sources where meme_id = '${HIDDEN}' and source_url like 'https://example.org/b7/hidden/%';
+  delete from meme_contents where meme_id = '${HIDDEN}' and content_id = 'b7hidden001';`;
 
 test.describe("admin meme editor", () => {
   test.beforeEach(reset);
@@ -31,14 +44,26 @@ test.describe("admin meme editor", () => {
     await expect(main(page).getByRole("button", { name: "확인하고 게시" })).toBeVisible();
     await main(page).getByRole("button", { name: "취소" }).click();
     await expect(main(page).getByRole("button", { name: "확인하고 게시" })).toHaveCount(0);
+    // The publication guard (02-plan §4.2): without a video, two sources and
+    // enough prose the meme stays where it is, and the editor says why.
     await main(page).getByRole("button", { name: "게시 승인" }).click();
     await main(page).getByRole("button", { name: "확인하고 게시" }).click();
-    await expect(main(page).getByRole("button", { name: "노출 중단 (제한 공개)" })).toBeVisible();
-    expect(status(HIDDEN)).toBe("approved");
-    await main(page).getByRole("button", { name: "노출 중단 (제한 공개)" }).click();
-    await main(page).getByRole("button", { name: "제한 공개로 전환" }).last().click();
-    await expect(main(page).getByRole("button", { name: "게시 승인" })).toBeVisible();
-    expect(status(HIDDEN)).toBe("limited");
+    await expect(main(page).getByRole("alert").first()).toContainText("공개 조건 미달");
+    expect(status(HIDDEN)).toBe("rights_checking");
+    databaseSql(PUBLISHABLE);
+    try {
+      await open(page, `/admin/memes/${HIDDEN}`);
+      await main(page).getByRole("button", { name: "게시 승인" }).click();
+      await main(page).getByRole("button", { name: "확인하고 게시" }).click();
+      await expect(main(page).getByRole("button", { name: "노출 중단 (제한 공개)" })).toBeVisible();
+      expect(status(HIDDEN)).toBe("approved");
+      await main(page).getByRole("button", { name: "노출 중단 (제한 공개)" }).click();
+      await main(page).getByRole("button", { name: "제한 공개로 전환" }).last().click();
+      await expect(main(page).getByRole("button", { name: "게시 승인" })).toBeVisible();
+      expect(status(HIDDEN)).toBe("limited");
+    } finally {
+      databaseSql(UNPUBLISHABLE);
+    }
   });
 
   test("a house original is published only with the attestation", async ({ page, signIn }) => {

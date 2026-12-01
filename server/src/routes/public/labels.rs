@@ -2,6 +2,8 @@
 //! text routes print: category and safety wording, the locales that have
 //! translated content, and the path of a meme page.
 
+use unicode_normalization::UnicodeNormalization;
+
 use super::js;
 
 /// `CONTACT_EMAIL` in lib/site.ts.
@@ -43,7 +45,10 @@ pub fn category_label(category: &str) -> Option<&'static str> {
 
 /// `memePathFrom` in lib/labels.ts.
 pub fn meme_path(short_id: &str, slug: &str) -> String {
-    format!("/memes/{short_id}-{}", js::encode_uri_component(slug))
+    format!(
+        "/memes/{short_id}-{}",
+        js::encode_uri_component(&slug.nfc().collect::<String>())
+    )
 }
 
 /// `SITE_URL` in lib/site.ts for a raw `NEXT_PUBLIC_SITE_URL` (or its

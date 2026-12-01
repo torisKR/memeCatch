@@ -231,11 +231,15 @@ pub async fn review(State(state): State<AppState>, request: Request) -> Response
             &actor,
             Box::new(move |tx| {
                 Box::pin(async move {
-                    sqlx::query(
+                    // Serialise source additions and record the review in the same transaction.
+                    sqlx::query("select id from public.memes where id = $1::uuid for update")
+                        .bind(&values.0).fetch_one(&mut *tx).await?;
+                    let inserted = sqlx::query(
                         r#"INSERT INTO "public"."meme_sources" ("meme_id", "platform", "source_url", "title", "creator_name", "copyright_status", "source_role", "rights_basis")
-                           VALUES ($1::uuid, $2, $3, $4, $5, CASE WHEN $6 THEN 'unknown' ELSE 'embeddable' END::public.copyright_status, $7, $8)"#,
+                           SELECT $1::uuid, $2, $3, $4, $5, CASE WHEN $6 THEN 'unknown' ELSE 'embeddable' END::public.copyright_status, $7, $8
+                           WHERE NOT EXISTS (SELECT 1 FROM public.meme_sources WHERE meme_id = $1::uuid AND source_url = $3)"#,
                     )
-                    .bind(values.0)
+                    .bind(&values.0)
                     .bind(values.1)
                     .bind(values.2)
                     .bind(values.3)
@@ -243,9 +247,13 @@ pub async fn review(State(state): State<AppState>, request: Request) -> Response
                     .bind(values.5)
                     .bind(values.6)
                     .bind(values.7)
-                    .execute(tx)
-                    .await
-                    .map(|_| ())
+                    .execute(&mut *tx)
+                    .await?;
+                    if inserted.rows_affected() != 0 {
+                        sqlx::query("update public.memes set content_reviewed_at = now() where id = $1::uuid")
+                            .bind(values.0).execute(tx).await?;
+                    }
+                    Ok(())
                 })
             }),
         )

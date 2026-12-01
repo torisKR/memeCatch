@@ -20,12 +20,18 @@ use serde::Deserialize;
 use serde::de::IgnoredAny;
 use serde_json::Value;
 
-use super::content_depth::{self, ContentRef, DepthInput, SourceRef};
+use super::content_depth::SourceRef;
 use super::publication_export::{PUBLIC_STATUSES, depth_embeds, parse_rows};
 use super::{js, js_date};
 use crate::db::{Db, DbIdentity, IdentityOptions};
+use crate::pages::content_depth::{self, ContentRow, DepthInput, LocalizedText, SourceRow};
 use crate::pages::labels::SafetyLevel;
 use crate::pages::meme_card::CardMeme;
+
+pub(crate) const EXPLORE_ITEMS: usize = 24;
+pub(crate) fn explore_is_indexable(eligible: usize) -> bool {
+    eligible >= EXPLORE_ITEMS
+}
 
 const DISCOVERY_PAGE: i32 = 1_000;
 const DISCOVERY_MAX_ROWS: i32 = 50_000;
@@ -39,10 +45,67 @@ const FEATURED_SQL: &str = r#"WITH __q AS (SELECT r1."meme_id", r1."locale", r1.
 
 /// The page of `loadCachedDiscoveryIds` in lib/index-gate.server.ts.
 const DISCOVERY_SQL: &str = concat!(
-    r#"WITH __q AS (SELECT r1."id", r1."category", r1."origin_year", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", "#,
+    r#"WITH __q AS (SELECT r1."id", r1."short_id", r1."category", r1."origin_year", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", "#,
     depth_embeds!(),
     r#" FROM public."memes" r1 WHERE r1."moderation_status"::text = ANY($1::text[]) ORDER BY r1."id" ASC LIMIT $2::int OFFSET $3::int) SELECT row_to_json(__q)::text FROM __q"#
 );
+
+#[derive(Deserialize)]
+pub(crate) struct Translation {
+    pub(crate) locale: String,
+    status: String,
+    localized_slug: Option<String>,
+    source_updated_at: String,
+    pub(crate) updated_at: String,
+    title: String,
+    summary: String,
+    description: String,
+    origin: String,
+    usage_note: Option<String>,
+    caution: Option<String>,
+    usage_examples: Value,
+}
+
+impl Translation {
+    /// `publishedLocalizedSlug`.
+    pub(crate) fn slug<'a>(&'a self, korean: &'a str) -> &'a str {
+        let trimmed = self
+            .localized_slug
+            .as_deref()
+            .map(js::trim)
+            .unwrap_or_default();
+        if trimmed.is_empty() { korean } else { trimmed }
+    }
+
+    pub(crate) fn prose_chars(&self) -> usize {
+        content_depth::localized_prose_chars(&LocalizedText {
+            description: &self.description,
+            origin: &self.origin,
+            usage_note: self.usage_note.as_deref(),
+            caution: self.caution.as_deref(),
+            usage_examples: &self.usage_examples,
+        })
+    }
+
+    /// `isIndexableLocalizedMeme` for a meme already in the discovery index.
+    pub(crate) fn is_indexable(&self, meme_updated_ms: i64) -> bool {
+        translation_is_indexable(
+            &self.status,
+            &self.source_updated_at,
+            Some(meme_updated_ms),
+            &[&self.title, &self.summary, &self.description, &self.origin],
+            self.prose_chars(),
+        )
+    }
+}
+
+pub(crate) const TRANSLATION_COLUMNS: &str = "
+    (select coalesce(json_agg(json_build_object('locale', t.locale,
+        'status', t.status, 'localized_slug', t.localized_slug,
+        'source_updated_at', t.source_updated_at, 'updated_at', t.updated_at,
+        'title', t.title, 'summary', t.summary, 'description', t.description, 'origin', t.origin,
+        'usage_note', t.usage_note, 'caution', t.caution, 'usage_examples', t.usage_examples
+    )), '[]'::json)::text from public.meme_translations t where t.meme_id = m.id) as translations";
 
 #[derive(Deserialize)]
 struct MarketProfile {
@@ -69,8 +132,8 @@ struct SourceMeme {
     safety_level: Option<String>,
     origin_year: Option<i32>,
     trend_score: Option<f64>,
-    meme_sources: Vec<SourceRef>,
-    meme_contents: Vec<ContentRef>,
+    meme_sources: Vec<SourceRow>,
+    meme_contents: Vec<ContentRow>,
     meme_tags_map: Vec<IgnoredAny>,
     meme_market_profiles: Vec<MarketProfile>,
 }
@@ -82,7 +145,7 @@ impl SourceMeme {
             origin: &self.origin,
             usage_note: self.usage_note.as_deref(),
             caution: self.caution.as_deref(),
-            usage_examples: self.usage_examples.as_ref(),
+            usage_examples: self.usage_examples.as_ref().unwrap_or(&Value::Null),
             sources: &self.meme_sources,
             contents: &self.meme_contents,
             tag_count: self.meme_tags_map.len(),
@@ -115,6 +178,7 @@ struct TranslationRow {
     origin: String,
     usage_note: Option<String>,
     caution: Option<String>,
+    usage_examples: Option<Value>,
     source_updated_at: String,
     updated_at: String,
     memes: SourceMeme,
@@ -141,10 +205,17 @@ pub struct LocalizedMeme {
     pub card: CardMeme,
 }
 
-/// `isSameStoredRevision`: the same instant at JavaScript's millisecond
-/// precision.
-fn is_same_revision(left: &str, right: &str) -> bool {
-    js_date::parse_ms(left).is_some_and(|ms| js_date::parse_ms(right) == Some(ms))
+fn translation_is_indexable(
+    status: &str,
+    source_revision: &str,
+    current_revision: Option<i64>,
+    required: &[&String],
+    prose_chars: usize,
+) -> bool {
+    status == "reviewed"
+        && current_revision.is_some_and(|ms| js_date::parse_ms(source_revision) == Some(ms))
+        && required.iter().all(|text| !js::trim(text).is_empty())
+        && prose_chars >= content_depth::MIN_PROSE_CHARS_INDEX
 }
 
 impl TranslationRow {
@@ -173,10 +244,20 @@ impl TranslationRow {
         } else {
             &[&self.title, &self.summary, &self.description, &self.origin]
         };
-        let indexable = self.status == "reviewed"
-            && is_same_revision(&self.source_updated_at, &meme.updated_at)
-            && required.iter().all(|text| !js::trim(text).is_empty())
-            && content_depth::is_indexable(&meme.depth());
+        let indexable = translation_is_indexable(
+            &self.status,
+            &self.source_updated_at,
+            js_date::parse_ms(&meme.updated_at),
+            required,
+            content_depth::localized_prose_chars(&LocalizedText {
+                description: &self.description,
+                origin: &self.origin,
+                usage_note: self.usage_note.as_deref(),
+                caution: self.caution.as_deref(),
+                usage_examples: self.usage_examples.as_ref().unwrap_or(&Value::Null),
+            }),
+        ) && !content_depth::is_listing_alias(&meme.short_id)
+            && content_depth::is_publishable(&meme.depth());
         if !(overlays && indexable) {
             return None;
         }
@@ -215,7 +296,17 @@ impl TranslationRow {
                 contents: Vec::new(),
             },
             original_title: self.memes.title,
-            sources: self.memes.meme_sources,
+            sources: self
+                .memes
+                .meme_sources
+                .into_iter()
+                .map(|source| SourceRef {
+                    source_url: source.source_url,
+                    hidden_from_public: source.hidden_from_public,
+                    title: source.title,
+                    platform: source.platform,
+                })
+                .collect(),
             translation_updated_at: self.updated_at,
         })
     }
@@ -246,25 +337,27 @@ async fn load_translations(
 #[derive(Deserialize)]
 struct DiscoveryRow {
     id: String,
+    short_id: String,
     description: String,
     origin: String,
     usage_note: Option<String>,
     caution: Option<String>,
     usage_examples: Option<Value>,
-    meme_sources: Vec<SourceRef>,
-    meme_contents: Vec<ContentRef>,
+    meme_sources: Vec<SourceRow>,
+    meme_contents: Vec<ContentRow>,
     meme_tags_map: Vec<IgnoredAny>,
 }
 
 impl DiscoveryRow {
-    fn is_indexable(&self) -> bool {
+    fn is_publishable(&self) -> bool {
         !self.id.is_empty()
-            && content_depth::is_indexable(&DepthInput {
+            && !content_depth::is_listing_alias(&self.short_id)
+            && content_depth::is_publishable(&DepthInput {
                 description: &self.description,
                 origin: &self.origin,
                 usage_note: self.usage_note.as_deref(),
                 caution: self.caution.as_deref(),
-                usage_examples: self.usage_examples.as_ref(),
+                usage_examples: self.usage_examples.as_ref().unwrap_or(&Value::Null),
                 sources: &self.meme_sources,
                 contents: &self.meme_contents,
                 tag_count: self.meme_tags_map.len(),
@@ -296,7 +389,7 @@ pub(crate) async fn load_discovery_ids(db: &Db) -> Result<HashSet<String>, sqlx:
         let page_len = page.len();
         ids.extend(
             page.into_iter()
-                .filter(DiscoveryRow::is_indexable)
+                .filter(DiscoveryRow::is_publishable)
                 .map(|row| row.id),
         );
         if page_len < DISCOVERY_PAGE as usize {
@@ -310,53 +403,65 @@ pub(crate) async fn load_discovery_ids(db: &Db) -> Result<HashSet<String>, sqlx:
 /// `getLocalizedExploreMemes(locale, sort)`: the explore list's candidates
 /// in the order the planner compiles (the trend order lands on the embedded
 /// row, so the rows come by `meme_id`, or by `updated_at` first for
-/// `?sort=recent`), of which the first 24 that pass. `Err` is the
+/// `?sort=recent`), returning one page of eligible entries plus a lookahead. `Err` is the
 /// "unavailable" status.
 pub(crate) async fn explored(
     db: &Db,
     locale: &'static str,
     recent: bool,
+    page: usize,
 ) -> Result<Vec<LocalizedMeme>, sqlx::Error> {
-    const CANDIDATES: i32 = 1_200;
-    const RESULTS: usize = 24;
+    const CANDIDATES: i32 = 400;
     let order = if recent {
         r#"ORDER BY r1."updated_at" DESC NULLS LAST, r1."meme_id" DESC "#
     } else {
         r#"ORDER BY r1."meme_id" DESC "#
     };
-    let sql = FEATURED_SQL.replacen("LIMIT $5::int)", &format!("{order}LIMIT $5::int)"), 1);
-    let rows: Vec<String> = db
-        .with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
-            Box::pin(async move {
-                let statuses = PUBLIC_STATUSES.map(str::to_owned).to_vec();
-                sqlx::query_scalar(sqlx::AssertSqlSafe(sql))
+    let sql = FEATURED_SQL.replacen(
+        "LIMIT $5::int)",
+        &format!("{order}LIMIT $5::int OFFSET $6::int)"),
+        1,
+    );
+    db.with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
+        Box::pin(async move {
+            let statuses = PUBLIC_STATUSES.map(str::to_owned).to_vec();
+            let mut listed = Vec::new();
+            let mut offset = 0;
+            let mut skip = page.saturating_sub(1).saturating_mul(EXPLORE_ITEMS);
+            loop {
+                let rows: Vec<String> = sqlx::query_scalar(sqlx::AssertSqlSafe(sql.as_str()))
                     .persistent(false)
-                    .bind(statuses.clone())
+                    .bind(&statuses)
                     .bind(locale)
                     .bind("reviewed")
-                    .bind(statuses)
+                    .bind(&statuses)
                     .bind(CANDIDATES)
-                    .fetch_all(tx)
-                    .await
-            })
+                    .bind(offset)
+                    .fetch_all(&mut *tx)
+                    .await?;
+                for row in &rows {
+                    let parsed: TranslationRow = serde_json::from_str(row)
+                        .map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
+                    if let Some(mut meme) = parsed.into_overlaid(locale) {
+                        if skip > 0 {
+                            skip -= 1;
+                            continue;
+                        }
+                        with_card_contents(&mut meme, row);
+                        listed.push(meme);
+                        if listed.len() > EXPLORE_ITEMS {
+                            return Ok(listed);
+                        }
+                    }
+                }
+                if rows.len() < CANDIDATES as usize {
+                    return Ok(listed);
+                }
+                offset += CANDIDATES;
+            }
         })
-        .await?;
-    let mut listed: Vec<LocalizedMeme> = Vec::new();
-    for row in rows {
-        let parsed: TranslationRow =
-            serde_json::from_str(&row).map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
-        let Some(mut meme) = parsed.into_overlaid(locale) else {
-            continue;
-        };
-        with_card_contents(&mut meme, &row);
-        if !listed.iter().any(|seen| seen.card.id == meme.card.id) {
-            listed.push(meme);
-        }
-        if listed.len() == RESULTS {
-            break;
-        }
-    }
-    Ok(listed)
+    })
+    .await
 }
 
 /// The card reads `meme_contents` whole, the depth test only a part.
@@ -371,6 +476,7 @@ pub(crate) async fn featured(
     db: &Db,
     locale: &'static str,
     limit: usize,
+    recommendations: bool,
 ) -> Result<Vec<LocalizedMeme>, sqlx::Error> {
     // `Math.min(Math.max(safeLimit * 8, 96), 1_200)`.
     let candidate_limit = (limit * 8).clamp(96, 1_200);
@@ -386,7 +492,9 @@ pub(crate) async fn featured(
     for row in rows {
         let parsed: TranslationRow =
             serde_json::from_str(&row).map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
-        if !discovery.contains(&parsed.memes.id) {
+        if !discovery.contains(&parsed.memes.id)
+            || (recommendations && parsed.memes.safety_level.as_deref() == Some("red"))
+        {
             continue;
         }
         if let Some(mut meme) = parsed.into_listed(locale) {
@@ -472,10 +580,12 @@ pub(crate) async fn search(
 /// limit of at most 400. A failed read is an empty list, as in the
 /// TypeScript.
 pub async fn featured_memes(db: &Db, locale: &'static str, limit: usize) -> Vec<LocalizedMeme> {
-    featured(db, locale, limit).await.unwrap_or_else(|error| {
-        tracing::warn!(%error, locale, "localized featured memes not read");
-        Vec::new()
-    })
+    featured(db, locale, limit, false)
+        .await
+        .unwrap_or_else(|error| {
+            tracing::warn!(%error, locale, "localized featured memes not read");
+            Vec::new()
+        })
 }
 
 #[cfg(test)]
@@ -487,7 +597,7 @@ mod tests {
         let mut row = json!({
             "meme_id": "m1", "locale": "en", "status": "reviewed",
             "localized_slug": " en-slug ", "title": "Title", "summary": "Summary",
-            "description": "Meaning", "origin": "Origin", "usage_note": null, "caution": null,
+            "description": "Meaning".repeat(40), "origin": "Origin", "usage_note": null, "caution": null,
             "source_updated_at": "2026-03-04T05:06:07.654321+00:00",
             "updated_at": "2026-05-03T04:05:06.789012+00:00",
             "memes": {
@@ -495,7 +605,14 @@ mod tests {
                 "description": "가".repeat(400), "origin": "나".repeat(60),
                 "usage_note": null, "caution": null, "usage_examples": null,
                 "updated_at": "2026-03-04T05:06:07.654999+00:00",
-                "meme_sources": [], "meme_contents": [], "meme_tags_map": [],
+                "meme_sources": [
+                    {"source_url": "https://example.org/a"},
+                    {"source_url": "https://example.com/b"},
+                ],
+                "meme_contents": [
+                    {"platform": "YouTube", "type": "video", "availability": "live", "moderation_status": "approved", "content_id": "abcdefghijk"},
+                ],
+                "meme_tags_map": [],
                 "meme_market_profiles": [
                     { "market_code": "US", "role": "adopted", "review_state": "reviewed" },
                     { "market_code": " kr ", "role": "origin", "review_state": "reviewed" },

@@ -601,7 +601,10 @@ const { track } = lib.analytics;
             index = 0;
             selected = null;
             answers = [];
-            show(template("loading"));
+            const loading = template("loading");
+            loading.querySelector('[data-slot="status"]').textContent = "사전에서 문제를 뽑고 있어요…";
+            loading.querySelector('[data-slot="note"]').textContent = "매번 다른 10문항이 출제됩니다.";
+            show(loading);
             track("quiz_start", set ? { mode: nextMode, challenge: 1 } : { mode: nextMode });
             const query = new URLSearchParams({ mode: nextMode });
             if (set)

@@ -6,17 +6,19 @@
 //! JavaScript's, as in the TypeScript: one character of difference moves a
 //! document across the 250-character line.
 
-use std::collections::HashSet;
+use std::{collections::HashSet, sync::LazyLock};
+
+use std::borrow::Cow;
 
 use serde::Deserialize;
 use serde_json::Value;
 use url::Url;
 
-use crate::routes::public::js;
+use crate::routes::public::{js, meme_delivery::is_youtube_id};
 
 // CONTENT_DEPTH_THRESHOLDS.
 const MIN_PROSE_CHARS: usize = 250;
-const MIN_PROSE_CHARS_INDEX: usize = 250;
+pub(crate) const MIN_PROSE_CHARS_INDEX: usize = 250;
 const MIN_SCORE: u32 = 5;
 const DESCRIPTION_RICH: usize = 400;
 const DESCRIPTION_SOLID: usize = 250;
@@ -42,15 +44,20 @@ pub struct SourceRow {
     pub captured_at: Option<String>,
 }
 
-/// A row of `meme_contents`, with the two columns that decide whether the
-/// page shows it.
+/// A row of `meme_contents` with the fields used by the depth and publication rules.
 #[derive(Clone, Debug, Default, Deserialize)]
 pub struct ContentRow {
     pub availability: Option<String>,
     pub moderation_status: Option<String>,
+    pub platform: Option<String>,
+    #[serde(rename = "type")]
+    pub kind: Option<String>,
+    pub content_id: Option<String>,
+    pub url: Option<String>,
 }
 
-/// `ContentDepthInput`.
+/// `ContentDepthInput`. External dictionary quotations are read separately
+/// by the detail page and contribute neither prose nor source credit here.
 pub struct DepthInput<'a> {
     pub description: &'a str,
     pub origin: &'a str,
@@ -60,6 +67,14 @@ pub struct DepthInput<'a> {
     pub sources: &'a [SourceRow],
     pub contents: &'a [ContentRow],
     pub tag_count: usize,
+}
+
+pub struct LocalizedText<'a> {
+    pub description: &'a str,
+    pub origin: &'a str,
+    pub usage_note: Option<&'a str>,
+    pub caution: Option<&'a str>,
+    pub usage_examples: &'a Value,
 }
 
 /// `ContentDepth` with the signals the pages use.
@@ -193,8 +208,13 @@ pub fn public_source_url(value: Option<&str>) -> Option<String> {
 
 /// `sourceDocumentKey`: two links to one document, apart from the anchor,
 /// are one source.
-pub fn source_document_key(url: &str) -> &str {
-    url.split('#').next().unwrap_or(url)
+pub fn source_document_key(url: &str) -> Cow<'_, str> {
+    super::video_audit::url_id(url)
+        .and_then(|id| super::video_audit::video_key(&id))
+        .map_or_else(
+            || Cow::Borrowed(url.split('#').next().unwrap_or(url)),
+            Cow::Owned,
+        )
 }
 
 /// `isContextSourceUrl`: a wiki explains the context; it is not the original.
@@ -212,7 +232,13 @@ fn distinct_source_count(sources: &[SourceRow]) -> usize {
         .iter()
         .filter(|source| is_public_display_source(source))
         .filter_map(|source| source.source_url.as_deref())
-        .map(|url| js::trim(url).to_lowercase())
+        .map(|url| {
+            let url = js::trim(url);
+            match source_document_key(url) {
+                Cow::Owned(youtube) => youtube,
+                Cow::Borrowed(_) => url.to_lowercase(),
+            }
+        })
         .filter(|url| !url.is_empty())
         .collect::<HashSet<_>>()
         .len()
@@ -224,6 +250,112 @@ fn is_renderable_content(content: &ContentRow) -> bool {
         content.availability.as_deref(),
         Some("dead" | "region_blocked")
     ) && content.moderation_status.as_deref() == Some("approved")
+}
+
+/// At least one approved, available YouTube video or embed.
+pub fn has_verified_video(contents: &[ContentRow]) -> bool {
+    has_verified_video_with(contents, &super::video_audit::AUDIT)
+}
+
+pub(crate) fn has_verified_video_with(
+    contents: &[ContentRow],
+    audit: &super::video_audit::Audit,
+) -> bool {
+    contents.iter().any(|content| {
+        verified_youtube_id_with(
+            content.moderation_status.as_deref(),
+            content.availability.as_deref(),
+            content.kind.as_deref(),
+            content.platform.as_deref(),
+            content.content_id.as_deref(),
+            content.url.as_deref(),
+            audit,
+        )
+        .is_some()
+    })
+}
+
+/// The same player identifier drives the publication gate and the detail facade.
+pub(crate) fn verified_youtube_id(
+    status: Option<&str>,
+    availability: Option<&str>,
+    kind: Option<&str>,
+    platform: Option<&str>,
+    content_id: Option<&str>,
+    url: Option<&str>,
+) -> Option<String> {
+    verified_youtube_id_with(
+        status,
+        availability,
+        kind,
+        platform,
+        content_id,
+        url,
+        &super::video_audit::AUDIT,
+    )
+}
+
+pub(crate) fn verified_youtube_id_with(
+    status: Option<&str>,
+    availability: Option<&str>,
+    kind: Option<&str>,
+    platform: Option<&str>,
+    content_id: Option<&str>,
+    url: Option<&str>,
+    audit: &super::video_audit::Audit,
+) -> Option<String> {
+    if status != Some("approved")
+        || !matches!(availability, Some("live" | "unchecked"))
+        || !matches!(kind, Some("video" | "embed"))
+        || !platform.is_some_and(|platform| {
+            ["youtube", "youtube shorts", "youtube_shorts"]
+                .iter()
+                .any(|name| platform.eq_ignore_ascii_case(name))
+        })
+    {
+        return None;
+    }
+    let id = content_id.map(js::trim).filter(|id| is_youtube_id(id));
+    let id = match url.map(js::trim).filter(|url| !url.is_empty()) {
+        Some(url) => {
+            super::video_audit::url_id(url).filter(|parsed| id.is_none_or(|id| parsed == id))
+        }
+        None => id.map(str::to_owned),
+    }?;
+    (!audit.excludes(&id)).then_some(id)
+}
+
+/// Two distinct public documents, including at least one non-wiki source.
+pub fn has_two_sources(sources: &[SourceRow]) -> bool {
+    let mut documents = HashSet::new();
+    let mut has_non_wiki = false;
+    for url in sources
+        .iter()
+        .filter(|source| is_public_display_source(source))
+        .filter_map(|source| public_source_url(source.source_url.as_deref()))
+    {
+        has_non_wiki |= !is_context_source_url(&url);
+        documents.insert(source_document_key(&url).into_owned());
+        if has_non_wiki && documents.len() >= 2 {
+            return true;
+        }
+    }
+    false
+}
+
+pub fn is_publishable(input: &DepthInput<'_>) -> bool {
+    has_verified_video(input.contents)
+        && has_two_sources(input.sources)
+        && content_depth(input).is_indexable()
+}
+
+/// Length of translated prose in UTF-16 code units, including complete examples.
+pub fn localized_prose_chars(text: &LocalizedText<'_>) -> usize {
+    text_length(text.description)
+        + text_length(text.origin)
+        + text.usage_note.map_or(0, text_length)
+        + text.caution.map_or(0, text_length)
+        + usage_examples(text.usage_examples).1
 }
 
 /// `contentDepth`.
@@ -280,36 +412,92 @@ m.description, m.origin, m.usage_note, m.caution, m.usage_examples::text as usag
         'hidden_from_public', s.hidden_from_public)), '[]'::json)::text \
    from public.meme_sources s where s.meme_id = m.id) as sources, \
 (select coalesce(json_agg(json_build_object('availability', c.availability, \
-        'moderation_status', c.moderation_status)), '[]'::json)::text \
+        'moderation_status', c.moderation_status, 'platform', c.platform, 'type', c.type, \
+        'content_id', c.content_id, 'url', c.url)), '[]'::json)::text \
    from public.meme_contents c where c.meme_id = m.id) as contents, \
 (select count(*) from public.meme_tags_map t where t.meme_id = m.id) as tag_count";
 
-/// `contentDepth` of a row that has `DEPTH_COLUMNS`.
+/// Owned depth fields from a row selected with `DEPTH_COLUMNS`.
+pub(crate) struct RowDepthInput {
+    description: Option<String>,
+    origin: Option<String>,
+    usage_note: Option<String>,
+    caution: Option<String>,
+    usage_examples: Value,
+    sources: Vec<SourceRow>,
+    contents: Vec<ContentRow>,
+    tag_count: usize,
+}
+
+impl RowDepthInput {
+    pub(crate) fn read(row: &sqlx::postgres::PgRow) -> Result<Self, sqlx::Error> {
+        use sqlx::Row;
+        let decode = |error: serde_json::Error| sqlx::Error::Decode(Box::new(error));
+        let examples: Option<String> = row.try_get("usage_examples")?;
+        Ok(Self {
+            sources: serde_json::from_str(row.try_get("sources")?).map_err(decode)?,
+            contents: serde_json::from_str(row.try_get("contents")?).map_err(decode)?,
+            usage_examples: examples
+                .and_then(|text| serde_json::from_str(&text).ok())
+                .unwrap_or(Value::Null),
+            tag_count: usize::try_from(row.try_get::<i64, _>("tag_count")?).unwrap_or_default(),
+            description: row.try_get("description")?,
+            origin: row.try_get("origin")?,
+            usage_note: row.try_get("usage_note")?,
+            caution: row.try_get("caution")?,
+        })
+    }
+
+    pub(crate) fn input(&self) -> DepthInput<'_> {
+        DepthInput {
+            description: self.description.as_deref().unwrap_or_default(),
+            origin: self.origin.as_deref().unwrap_or_default(),
+            usage_note: self.usage_note.as_deref(),
+            caution: self.caution.as_deref(),
+            usage_examples: &self.usage_examples,
+            sources: &self.sources,
+            contents: &self.contents,
+            tag_count: self.tag_count,
+        }
+    }
+}
+
 pub fn row_depth(row: &sqlx::postgres::PgRow) -> Result<ContentDepth, sqlx::Error> {
-    use sqlx::Row;
-    let decode = |error: serde_json::Error| sqlx::Error::Decode(Box::new(error));
-    let sources: Vec<SourceRow> = serde_json::from_str(row.try_get("sources")?).map_err(decode)?;
-    let contents: Vec<ContentRow> =
-        serde_json::from_str(row.try_get("contents")?).map_err(decode)?;
-    let usage_examples: Option<String> = row.try_get("usage_examples")?;
-    let usage_examples = usage_examples
-        .and_then(|text| serde_json::from_str(&text).ok())
-        .unwrap_or(Value::Null);
-    let tag_count: i64 = row.try_get("tag_count")?;
-    let description: Option<String> = row.try_get("description")?;
-    let origin: Option<String> = row.try_get("origin")?;
-    let usage_note: Option<String> = row.try_get("usage_note")?;
-    let caution: Option<String> = row.try_get("caution")?;
-    Ok(content_depth(&DepthInput {
-        description: description.as_deref().unwrap_or_default(),
-        origin: origin.as_deref().unwrap_or_default(),
-        usage_note: usage_note.as_deref(),
-        caution: caution.as_deref(),
-        usage_examples: &usage_examples,
-        sources: &sources,
-        contents: &contents,
-        tag_count: usize::try_from(tag_count).unwrap_or_default(),
-    }))
+    Ok(content_depth(&RowDepthInput::read(row)?.input()))
+}
+
+pub(crate) fn row_is_publishable(row: &sqlx::postgres::PgRow) -> Result<bool, sqlx::Error> {
+    Ok(is_publishable(&RowDepthInput::read(row)?.input()))
+}
+
+#[derive(Deserialize)]
+struct Merge {
+    loser: String,
+    winner: String,
+}
+
+static MERGES: LazyLock<Vec<Merge>> = LazyLock::new(|| {
+    #[derive(Deserialize)]
+    struct Decisions {
+        merges: Vec<Merge>,
+    }
+
+    let decisions: Decisions = serde_json::from_str(include_str!(
+        "../../../data/editorial/2026-12-renewal/merge.json"
+    ))
+    .expect("valid renewal merge decisions");
+    decisions.merges
+});
+
+pub(crate) fn merge_winner(short_id: &str) -> Option<&'static str> {
+    MERGES
+        .iter()
+        .find(|merge| merge.loser == short_id)
+        .map(|merge| merge.winner.as_str())
+}
+
+pub(crate) fn is_listing_alias(short_id: &str) -> bool {
+    merge_winner(short_id).is_some() || super::meme_detail::is_canonical_alias(short_id)
 }
 
 #[cfg(test)]
@@ -448,5 +636,78 @@ mod tests {
         assert!(is_context_source_url("https://ko.wikipedia.org/wiki/x"));
         assert!(!is_context_source_url("https://wikipedia.org.example.com/"));
         assert!(!is_context_source_url("nope"));
+    }
+
+    #[test]
+    fn verified_video_uses_platform_kind_availability_and_moderation() {
+        for (platform, kind, availability, moderation, expected) in [
+            ("YouTube", "video", "live", "approved", true),
+            ("YouTube Shorts", "embed", "live", "approved", true),
+            ("youtube_shorts", "embed", "unchecked", "approved", true),
+            ("youtube", "embed", "dead", "approved", false),
+            ("youtube", "embed", "region_blocked", "approved", false),
+            ("youtube", "image", "live", "approved", false),
+            ("tiktok", "video", "live", "approved", false),
+            ("youtube", "video", "live", "pending", false),
+        ] {
+            let content: ContentRow = serde_json::from_value(json!({
+                "platform": platform, "type": kind, "availability": availability,
+                "moderation_status": moderation, "content_id": "abcdefghijk",
+            }))
+            .unwrap();
+            assert_eq!(
+                has_verified_video(&[content]),
+                expected,
+                "{platform}/{kind}/{availability}/{moderation}"
+            );
+        }
+        assert!(!has_verified_video(&[ContentRow::default()]));
+    }
+
+    #[test]
+    fn publication_sources_need_two_public_documents_with_one_outside_wikis() {
+        let original = source("https://www.youtube.com/watch?v=example#first");
+        let wiki = source("https://namu.wiki/w/example");
+        assert!(has_two_sources(&[wiki.clone(), original.clone()]));
+        assert!(!has_two_sources(&[
+            wiki,
+            source("https://ko.wikipedia.org/wiki/example"),
+        ]));
+        assert!(!has_two_sources(&[
+            original.clone(),
+            source("https://www.youtube.com/watch?v=example#second"),
+        ]));
+        assert!(!has_two_sources(&[
+            original,
+            source("https://localhost/source"),
+            SourceRow {
+                hidden_from_public: Some(true),
+                ..source("https://example.org/hidden")
+            },
+        ]));
+    }
+
+    #[test]
+    fn localized_prose_counts_trimmed_utf16_and_complete_examples() {
+        let description = format!(" {} ", "가".repeat(239));
+        let examples = json!([
+            {"situation": " 회의 ", "text": " 예시😄 "},
+            {"situation": " ", "text": "ignored"},
+        ]);
+        let text = LocalizedText {
+            description: &description,
+            origin: " 沿革 ",
+            usage_note: Some(" 例 "),
+            caution: Some(" 注意 "),
+            usage_examples: &examples,
+        };
+        assert_eq!(localized_prose_chars(&text), 250);
+        assert_eq!(
+            localized_prose_chars(&LocalizedText {
+                usage_note: None,
+                ..text
+            }),
+            249
+        );
     }
 }

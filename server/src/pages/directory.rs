@@ -9,6 +9,7 @@
 //! not-found document, and a catalog that cannot be read the error document.
 
 use std::collections::HashSet;
+use std::sync::atomic::Ordering;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
@@ -18,9 +19,9 @@ use axum::response::Response;
 use maud::{Markup, html};
 use sqlx::{AssertSqlSafe, Row};
 
-use super::content_depth::{DEPTH_COLUMNS, row_depth};
+use super::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
 use super::document::{self, Head, ShareImage, Site};
-use super::{Pages, directory_order, json_ld, labels, meme_detail, path_and_query};
+use super::{Pages, directory_order, json_ld, labels, path_and_query, works};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::routes::public::labels::meme_path;
@@ -59,7 +60,7 @@ pub struct Item {
 
 /// The directory, and the ids of `loadDiscoveryIndex`
 /// (lib/index-gate.server.ts): every public meme that passes the index
-/// test, aliases included. Both come from one read of the same rows.
+/// publication gate and have a canonical detail route. Both come from one read of the same rows.
 pub struct Catalog {
     items: Vec<Item>,
     pub indexable_ids: HashSet<String>,
@@ -78,12 +79,18 @@ pub type Directory = Arc<Catalog>;
 /// The directory, from the cache or the database. `None` when the catalog
 /// cannot be read: an outage is not an empty list.
 pub async fn load(pages: &Pages, db: &Db) -> Option<Directory> {
-    pages
+    let catalog = pages
         .directory
         .get_or_load(|| read(db))
         .await
         .inspect_err(|error| tracing::warn!(%error, "meme directory failed"))
-        .ok()
+        .ok()?;
+    // The frame links `/works` while a work hub is public.
+    pages
+        .site
+        .works_public
+        .store(works::any_public_hub(&catalog), Ordering::Relaxed);
+    Some(catalog)
 }
 
 async fn read(db: &Db) -> Result<Directory, sqlx::Error> {
@@ -102,15 +109,10 @@ async fn read(db: &Db) -> Result<Directory, sqlx::Error> {
     for row in rows {
         let id: String = row.try_get("id")?;
         let short_id: String = row.try_get("short_id")?;
-        // `isDirectoryMeme`: in the discovery index and not thin, which is
-        // the same test twice.
-        if !row_depth(&row)?.is_indexable() {
+        if is_listing_alias(&short_id) || !row_is_publishable(&row)? {
             continue;
         }
         indexable_ids.insert(id.clone());
-        if meme_detail::is_canonical_alias(&short_id) {
-            continue;
-        }
         let slug: String = row.try_get("slug")?;
         let title: Option<String> = row.try_get("title")?;
         let summary: Option<String> = row.try_get("summary")?;
@@ -187,10 +189,14 @@ fn description(page: usize, total: usize, items: &[Item]) -> String {
     } else {
         String::new()
     };
-    format!(
-        "밈캐치가 뜻·유래·사용 맥락을 정리한 밈 문서 {}개를 가나다순으로 모았어요.{range} 각 문서에서 지금 써도 되는지와 출처도 확인할 수 있어요.{page_note}",
+    let base = format!(
+        "밈캐치가 뜻·유래·사용 맥락을 정리한 밈 문서 {}개를 가나다순으로 모았어요.{page_note} 각 문서에서 지금 써도 되는지와 출처도 확인할 수 있어요.",
         super::about::grouped(total)
-    )
+    );
+    if base.chars().count() + range.chars().count() <= 160 {
+        return format!("{base}{range}");
+    }
+    base
 }
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {

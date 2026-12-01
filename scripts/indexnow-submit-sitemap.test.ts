@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { parseArgs, run } from "./indexnow-submit-sitemap.mjs";
-import { INDEXNOW_ENDPOINT, INDEXNOW_KEY, INDEXNOW_KEY_LOCATION } from "@/lib/indexnow";
+import { INDEXNOW_ENDPOINT, indexNowKeyLocation } from "@/lib/indexnow";
+
+const INDEXNOW_KEY = "test-key-01";
+const INDEXNOW_KEY_LOCATION = indexNowKeyLocation(INDEXNOW_KEY);
 
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -37,7 +40,7 @@ describe("indexnow-submit-sitemap", () => {
   it("checks the key file, then submits only apex URLs with --apply", async () => {
     const fetchImpl = fakeFetch();
     const log = vi.fn();
-    await run(["--apply"], { fetchImpl: fetchImpl as unknown as typeof fetch, log });
+    await run(["--apply"], { fetchImpl: fetchImpl as unknown as typeof fetch, log, configuredKey: INDEXNOW_KEY });
     const post = fetchImpl.mock.calls.find(([url]) => url === INDEXNOW_ENDPOINT) as unknown as [string, RequestInit];
     expect(JSON.parse(String(post[1].body)).urlList).toEqual([
       "https://catchmeme.com/",
@@ -48,7 +51,7 @@ describe("indexnow-submit-sitemap", () => {
 
   it("refuses to submit before the key file is live", async () => {
     const fetchImpl = fakeFetch("wrong");
-    await expect(run(["--apply"], { fetchImpl: fetchImpl as unknown as typeof fetch, log: vi.fn() })).rejects.toThrow(/key file/);
+    await expect(run(["--apply"], { fetchImpl: fetchImpl as unknown as typeof fetch, log: vi.fn(), configuredKey: INDEXNOW_KEY })).rejects.toThrow(/key file/);
     expect(fetchImpl.mock.calls.map(([url]) => url)).not.toContain(INDEXNOW_ENDPOINT);
   });
 });

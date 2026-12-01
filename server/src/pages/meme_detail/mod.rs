@@ -4,31 +4,35 @@
 //!
 //! In this order:
 //!
-//! 1. no public row for the short id: the editorial article when the key is
+//! 1. the short id is a merged loser (`merge.rs`, 02 §4.4): 301 to the
+//!    winner's canonical path, with the query string kept, before the
+//!    loser's row is read;
+//! 2. no public row for the short id: the editorial article when the key is
 //!    one of the eight editorial memes (`curated.rs`), else 404 with the "no
 //!    such meme" document;
-//! 2. the key is not the canonical one (a bare short id, a stale slug,
+//! 3. the key is not the canonical one (a bare short id, a stale slug,
 //!    lowercase percent-encoding, an alias): 308 to the canonical path, with
 //!    the query string kept;
-//! 3. otherwise the document, with `noindex` when it fails the index gate.
+//! 4. otherwise the document (02 §6.2), with `noindex` unless it passes the
+//!    publication rule (`is_publishable`, 02 §4.1).
 //!
 //! A failed database read is the error document (`pages::error`).
 
 mod appendix;
-mod community;
 mod context_nav;
 mod curated;
+mod dictionary_citation;
 pub mod edition;
 mod edition_copy;
 mod edition_view;
 mod embed;
 mod export;
 mod house;
+pub mod merge;
 mod passport;
 mod related;
 mod sections;
-mod seo;
-pub mod signal_trace;
+pub(super) mod seo;
 mod sources;
 mod translations;
 mod view;
@@ -46,15 +50,15 @@ use serde::Deserialize;
 use serde_json::Value;
 use sqlx::Row;
 use time::OffsetDateTime;
-use unicode_normalization::UnicodeNormalization;
 
+use super::ads::{self, Placement};
 use super::content_depth::{
     ContentDepth, ContentRow, DepthInput, SourceRow, content_depth, is_context_source_url,
-    is_public_display_source, public_source_url,
+    is_public_display_source, is_publishable, public_source_url,
 };
 use super::document::{self, Head, ShareImage};
 use super::json_ld::{self, MemeTerm};
-use super::{html as html_response, labels, not_found};
+use super::{dates, html as html_response, labels, not_found};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::headers::AnsweredBeforeRouting;
@@ -71,19 +75,22 @@ const MAX_USAGE_EXAMPLES: usize = 3;
 const MAX_SITUATION_LENGTH: usize = 120;
 const MAX_EXAMPLE_TEXT_LENGTH: usize = 500;
 pub(super) const NOINDEX_FOLLOW: &str = "noindex, follow";
+/// Slot D1 needs a meaning of at least this many characters (02 §9.2).
+const AD_MEANING_MIN_CHARS: usize = 150;
+/// Slot D2 needs this much prose of the document's own (02 §9.2).
+const AD_LONG_PROSE_MIN_CHARS: usize = 600;
 
 // One row with its relations as JSON text: sqlx is built without its `json`
 // feature. Timestamps are written as Postgres writes them into JSON, the
 // text the structured data carries.
 const MEME_BY_SHORT_ID: &str = "\
 select m.id::text as id, m.short_id, m.slug, m.title, m.summary, m.description, m.origin, \
-       m.usage_note, m.caution, m.usage_examples::text as usage_examples, \
+       m.aliases, m.usage_note, m.caution, m.usage_examples::text as usage_examples, \
        m.category::text as category, m.origin_year, m.year_precision, \
-       m.safety_level::text as safety_level, m.lifecycle_status::text as lifecycle_status, \
+       m.safety_level::text as safety_level, \
        m.moderation_status::text as moderation_status, m.doc_class, m.origin_kind, \
        to_json(m.published_at) #>> '{}' as published_at, \
        to_json(m.updated_at) #>> '{}' as updated_at, \
-       floor(extract(epoch from m.updated_at) * 1000)::bigint as updated_ms, \
        m.sentiment::text as sentiment, m.usage_context::text as usage_context, \
        to_json(m.safety_reviewed_at) #>> '{}' as safety_reviewed_at, \
        to_json(m.content_reviewed_at) #>> '{}' as content_reviewed_at, \
@@ -109,6 +116,7 @@ pub struct MemeDocument {
     pub short_id: String,
     pub slug: String,
     pub title: String,
+    pub aliases: Vec<String>,
     pub summary: String,
     pub description: String,
     pub origin: String,
@@ -119,14 +127,13 @@ pub struct MemeDocument {
     pub origin_year: Option<i32>,
     pub year_precision: String,
     pub safety_level: String,
-    pub lifecycle_status: String,
     pub moderation_status: String,
     pub doc_class: String,
     pub origin_kind: String,
     pub published_at: Option<String>,
+    /// The revision a translation must have been written from. No date the
+    /// document shows comes from it (02 §4.8).
     pub updated_at: Option<String>,
-    /// `updated_at` in milliseconds since the epoch: the `?v` of the share card.
-    pub updated_ms: i64,
     pub sources: Vec<SourceRow>,
     pub contents: Vec<ContentRow>,
     /// The same rows as the media slot reads them.
@@ -160,8 +167,8 @@ impl MemeDocument {
         meme_path(&self.short_id, &self.slug)
     }
 
-    pub fn depth(&self) -> ContentDepth {
-        content_depth(&DepthInput {
+    fn depth_input(&self) -> DepthInput<'_> {
+        DepthInput {
             description: &self.description,
             origin: &self.origin,
             usage_note: self.usage_note.as_deref(),
@@ -170,7 +177,46 @@ impl MemeDocument {
             sources: &self.sources,
             contents: &self.contents,
             tag_count: self.tag_count,
-        })
+        }
+    }
+
+    pub fn depth(&self) -> ContentDepth {
+        content_depth(&self.depth_input())
+    }
+
+    /// 02 §4.1: a verified video, two independent sources and the index
+    /// test. Only such a document is indexed, carries the structured data
+    /// of a finished entry, and opens with its video.
+    pub fn publishable(&self) -> bool {
+        is_publishable(&self.depth_input())
+    }
+
+    /// The content review date (02 §4.8): `content_reviewed_at`, unless it
+    /// does not parse or is earlier than the first publication. It is
+    /// `dateModified` and the "내용 검토" of the page; `updated_at` is never
+    /// shown.
+    pub fn reviewed_at(&self) -> Option<&str> {
+        let reviewed = self.content_reviewed_at.as_deref()?;
+        let time = dates::parse(reviewed)?;
+        let published = self.published_at.as_deref().and_then(dates::parse);
+        published
+            .is_none_or(|first| time >= first)
+            .then_some(reviewed)
+    }
+
+    /// Whether slots D1 and D2 may be filled (02 §4.7, §9.2): the old
+    /// AdSense test, the publication rule, a signal that is not red and a
+    /// meaning of 150 characters; D2 also needs 600 characters of prose.
+    fn ad_eligibility(&self, depth: &ContentDepth, publishable: bool) -> (bool, bool) {
+        let meaning = js::utf16_len(js::trim(&self.description));
+        let eligible = self.may_carry_ads(depth)
+            && publishable
+            && self.safety_level != "red"
+            && meaning >= AD_MEANING_MIN_CHARS;
+        (
+            eligible,
+            eligible && depth.prose_chars >= AD_LONG_PROSE_MIN_CHARS,
+        )
     }
 
     /// `isHouseOriginal(origin_kind)`: made by 밈캐치 itself.
@@ -225,10 +271,10 @@ fn short_id_from_param(key: &str) -> String {
 /// canonical path, unless `key` already is its last segment, encoded or
 /// decoded. The stored slug is normalized (NFC) before it is encoded.
 fn canonical_redirect_path(key: &str, short_id: &str, slug: &str) -> Option<String> {
-    let slug: String = slug.nfc().collect();
-    let encoded_key = format!("{short_id}-{}", js::encode_uri_component(&slug));
-    let decoded_key = format!("{short_id}-{slug}");
-    (key != encoded_key && key != decoded_key).then(|| format!("/memes/{encoded_key}"))
+    let path = meme_path(short_id, slug);
+    let encoded_key = path.trim_start_matches("/memes/");
+    (key != encoded_key && decode_uri_component(encoded_key).as_deref() != Some(key))
+        .then_some(path)
 }
 
 /// `parseUsageExamples` in lib/usage-examples.ts.
@@ -306,6 +352,24 @@ fn json_rows<T: for<'de> Deserialize<'de>>(text: &str) -> Result<Vec<T>, sqlx::E
     serde_json::from_str(text).map_err(|error| sqlx::Error::Decode(Box::new(error)))
 }
 
+// Public RLS hides a demoted row. Only check existence under service role;
+// the details of a private row must never enter the response.
+async fn catalog_contains(db: &Db, short_id: String) -> sqlx::Result<bool> {
+    db.with_identity(
+        &DbIdentity::service_role(),
+        IdentityOptions::default(),
+        |tx| {
+            Box::pin(async move {
+                sqlx::query_scalar("select exists (select 1 from public.memes where short_id = $1)")
+                    .bind(short_id)
+                    .fetch_one(tx)
+                    .await
+            })
+        },
+    )
+    .await
+}
+
 async fn load(db: &Db, short_id: String) -> Result<Option<MemeDocument>, sqlx::Error> {
     // As the anonymous visitor (`createStaticClient`): row-level security
     // decides which sources and contents a reader may see.
@@ -324,11 +388,13 @@ async fn load(db: &Db, short_id: String) -> Result<Option<MemeDocument>, sqlx::E
     };
     let usage_examples: Option<String> = row.try_get("usage_examples")?;
     let tag_count: i64 = row.try_get("tag_count")?;
+    let title: String = row.try_get("title")?;
     Ok(Some(MemeDocument {
         id: row.try_get("id")?,
         short_id: row.try_get("short_id")?,
         slug: row.try_get("slug")?,
-        title: row.try_get("title")?,
+        aliases: display_aliases(&title, row.try_get("aliases")?),
+        title,
         summary: row.try_get("summary")?,
         description: row.try_get("description")?,
         origin: row.try_get("origin")?,
@@ -341,13 +407,11 @@ async fn load(db: &Db, short_id: String) -> Result<Option<MemeDocument>, sqlx::E
         origin_year: row.try_get("origin_year")?,
         year_precision: row.try_get("year_precision")?,
         safety_level: row.try_get("safety_level")?,
-        lifecycle_status: row.try_get("lifecycle_status")?,
         moderation_status: row.try_get("moderation_status")?,
         doc_class: row.try_get("doc_class")?,
         origin_kind: row.try_get("origin_kind")?,
         published_at: row.try_get("published_at")?,
         updated_at: row.try_get("updated_at")?,
-        updated_ms: row.try_get("updated_ms")?,
         sources: json_rows(row.try_get("sources")?)?,
         contents: json_rows(row.try_get("contents")?)?,
         media: json_rows(row.try_get("contents")?)?,
@@ -365,6 +429,16 @@ async fn load(db: &Db, short_id: String) -> Result<Option<MemeDocument>, sqlx::E
     }))
 }
 
+fn display_aliases(title: &str, aliases: Vec<Option<String>>) -> Vec<String> {
+    let mut seen = std::collections::HashSet::new();
+    aliases
+        .into_iter()
+        .flatten()
+        .map(|alias| js::collapse_spaces(js::trim(&alias)))
+        .filter(|alias| !alias.is_empty() && alias != title && seen.insert(alias.clone()))
+        .collect()
+}
+
 /// The 308 `proxy.ts` sends: a relative `Location` with the query kept, the
 /// same target in `Refresh`, and the target as the body.
 pub(crate) fn permanent_redirect(path: &str, query: Option<&str>) -> Response {
@@ -373,6 +447,20 @@ pub(crate) fn permanent_redirect(path: &str, query: Option<&str>) -> Response {
 
 /// The same for a page whose `Content-Language` is `language`.
 fn permanent_redirect_in(path: &str, query: Option<&str>, language: &'static str) -> Response {
+    redirect_in(StatusCode::PERMANENT_REDIRECT, path, query, language)
+}
+
+/// The 301 a merged loser gets (02 §5.2): the same shape as the 308.
+fn moved_permanently_in(path: &str, query: Option<&str>, language: &'static str) -> Response {
+    redirect_in(StatusCode::MOVED_PERMANENTLY, path, query, language)
+}
+
+fn redirect_in(
+    status: StatusCode,
+    path: &str,
+    query: Option<&str>,
+    language: &'static str,
+) -> Response {
     let target = match query {
         Some(query) => format!("{path}?{query}"),
         None => path.to_owned(),
@@ -388,7 +476,7 @@ fn permanent_redirect_in(path: &str, query: Option<&str>, language: &'static str
     // Built by hand: a `String` body would add a `Content-Type`, and this
     // redirect sends none.
     let mut response = Response::new(Body::from(target));
-    *response.status_mut() = StatusCode::PERMANENT_REDIRECT;
+    *response.status_mut() = status;
     let headers = response.headers_mut();
     headers.insert(LOCATION, location);
     headers.insert(HeaderName::from_static("refresh"), refresh);
@@ -398,6 +486,12 @@ fn permanent_redirect_in(path: &str, query: Option<&str>, language: &'static str
 }
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
+    page_with(state, request, merge::merges()).await
+}
+
+/// The document, with `merges` as the merge list (the repository's, or a
+/// test's fixture).
+pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges) -> Response {
     // The key as it was sent: the canonical check compares its encoding.
     let request_path = request.uri().path().to_owned();
     let query = request.uri().query().map(str::to_owned);
@@ -405,6 +499,18 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let key = request_path.strip_prefix("/memes/").unwrap_or_default();
 
     let requested_short_id = short_id_from_param(key);
+    // A merged loser goes to its winner before its own row is read; a
+    // winner that is not public leaves the request to the steps below.
+    if let Some(winner) = merges.winner(&requested_short_id) {
+        match load(&state.db, winner.to_owned()).await {
+            Ok(Some(winner)) if winner.publishable() => {
+                return moved_permanently_in(&winner.path(), query.as_deref(), "ko");
+            }
+            Ok(_) => {}
+            Err(error) => tracing::warn!(%error, "merge winner read failed"),
+        }
+        return not_found::response(&state.pages.site, &target);
+    }
     let target_short_id = CANONICAL_ALIASES
         .iter()
         .find(|(alias, _)| *alias == requested_short_id)
@@ -415,7 +521,20 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         // editorial memes itself (an alias of one is not), which has its
         // own article at any key.
         Ok(None) => {
-            return match curated::find(&requested_short_id) {
+            let curated = match curated::find(&requested_short_id) {
+                Some(candidate) => {
+                    match catalog_contains(&state.db, target_short_id.to_owned()).await {
+                        Ok(false) => Some(candidate),
+                        Ok(true) => None,
+                        Err(error) => {
+                            tracing::warn!(%error, "curated fallback existence check failed");
+                            return crate::pages::error::response(&state.pages.site, &target);
+                        }
+                    }
+                }
+                None => None,
+            };
+            return match curated {
                 Some(curated) => {
                     let site = &state.pages.site;
                     html_response(
@@ -443,49 +562,46 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         meme.sources.clear();
         meme.media_unavailable = true;
     }
+    let publishable = meme.publishable();
     // `getReviewedMemeMediaSources`: without it no source is shown at all.
     let ledger = explore_previews::reviewed_media_sources(&state.db, &meme.id).await;
-    let media = deliver(&meme, ledger.as_deref(), site_host(&state.pages.site.url));
-    // `getReactionCounts` is one more read of the page's `Promise.all`.
-    let (right_rail, reaction_bar) = tokio::join!(
-        sections::right_rail(
-            &state,
-            &meme,
-            &media.public_sources,
-            &media.source_links,
-            &request_path,
-        ),
+    let media = deliver(
+        &meme,
+        ledger.as_deref(),
+        site_host(&state.pages.site.url),
+        publishable,
+    );
+    let original = translations::Original {
+        id: &meme.id,
+        short_id: &meme.short_id,
+        slug: &meme.slug,
+        updated_at: meme.updated_at.as_deref(),
+        indexable: meme.depth().is_indexable(),
+        publishable,
+    };
+    let (blocks, versions) = tokio::join!(
+        sections::blocks(&state, &meme, &media.public_sources, meme.reviewed_at()),
         async {
-            if state.config.community_enabled {
-                let counts = community::reaction_counts(&state.db, &meme.id).await;
-                Some(community::reaction_bar(&meme.id, &counts))
+            if meme.has_reviewed_translation {
+                translations::versions(&state.db, &original).await
             } else {
-                None
+                Vec::new()
             }
         },
     );
-    let versions = if meme.has_reviewed_translation {
-        translations::versions(
-            &state.db,
-            &translations::Original {
-                id: &meme.id,
-                short_id: &meme.short_id,
-                slug: &meme.slug,
-                updated_at: meme.updated_at.as_deref(),
-                indexable: meme.depth().is_indexable(),
-            },
-        )
-        .await
-    } else {
-        Vec::new()
-    };
+    // Only translations that pass the edition gate (02 §4.6) are linked.
+    let versions: Vec<translations::Version> = versions
+        .into_iter()
+        .filter(|version| version.indexed)
+        .collect();
     render(
         &state,
         &meme,
         &target,
-        &media,
+        media,
         &versions,
-        (right_rail, reaction_bar),
+        blocks,
+        publishable,
     )
 }
 
@@ -493,12 +609,11 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
 struct Media {
     /// `delivery.publicSources`.
     public_sources: Vec<SourceRow>,
-    /// `delivery.sourceLinks`: the content links first, then the sources.
-    source_links: Vec<SourceRow>,
-    /// The left rail's media: the "could not load" line and the slot.
-    slot: maud::Markup,
-    /// The related videos section.
-    related: maud::Markup,
+    /// The original scene, or for a document that is not public the media
+    /// slot it had (the "could not load" line, a picture, a player).
+    scene: maud::Markup,
+    /// The other scenes.
+    other_scenes: maud::Markup,
     /// `representativeImageUrl`: the share card's photo and when it was stored.
     photo: Option<(String, Option<String>)>,
 }
@@ -552,8 +667,10 @@ fn delivery_links(
                 ..SourceRow::default()
             });
         sources::source_links(
-            contents
-                .chain(meme.sources.iter().cloned())
+            meme.sources
+                .iter()
+                .cloned()
+                .chain(contents)
                 .chain(link_only),
             &delivery.unavailable,
         )
@@ -563,17 +680,51 @@ fn delivery_links(
     (public_sources, source_links)
 }
 
+/// `publishable` is `meme.publishable()`: such a document opens with its
+/// verified YouTube video (02 §6.2) and never with a picture — not even the
+/// phrase card a document that is not public may still show.
 fn deliver(
     meme: &MemeDocument,
     ledger: Option<&[crate::routes::public::meme_delivery::ReviewedMediaSource]>,
     site_host: String,
+    publishable: bool,
 ) -> Media {
     let delivery = resolve_delivery(meme, ledger);
     let lookup_ok = ledger.is_some();
     let (public_sources, source_links) = delivery_links(meme, &delivery, lookup_ok);
     let representative = delivery.representative.map(|index| &meme.media[index]);
-    let fallback = preferred_source_url(&source_links);
+    let embeddable: Vec<&embed::MediaContent> = delivery
+        .embeddable
+        .iter()
+        .map(|index| &meme.media[*index])
+        .collect();
     let house = meme.is_house_original();
+    if publishable && !house {
+        // Without an embeddable video (a ledger that refuses it) there is
+        // no scene rather than a stand-in.
+        let video = embed::scene_video(&embeddable, representative);
+        return Media {
+            photo: embed::share_photo(video, delivery.embedding_allowed, lookup_ok, &site_host),
+            scene: video.map_or_else(maud::Markup::default, |video| {
+                embed::scene(&embed::Scene {
+                    content: video,
+                    title: &meme.title,
+                    short_id: &meme.short_id,
+                    channel: embed::channel(video, &public_sources),
+                    locale: "ko",
+                })
+            }),
+            other_scenes: video.map_or_else(maud::Markup::default, |video| {
+                embed::related_videos(
+                    &embed::other_scenes(&embeddable, video),
+                    &meme.title,
+                    &meme.short_id,
+                )
+            }),
+            public_sources,
+        };
+    }
+    let fallback = preferred_source_url(&source_links);
     let shown = house || (!meme.media_unavailable && !delivery.ambiguous);
     let slot = maud::html! {
         @if meme.media_unavailable {
@@ -594,20 +745,12 @@ fn deliver(
                         category: Some(&meme.category),
                         origin_year: meme.origin_year,
                         locale: "ko",
+                        short_id: Some(&meme.short_id),
                     }))
                 }
             }
         }
     };
-    let embeddable: Vec<&embed::MediaContent> = delivery
-        .embeddable
-        .iter()
-        .map(|index| &meme.media[*index])
-        .collect();
-    let related = embed::related_videos(
-        &embed::select_related(&embeddable, representative),
-        &meme.title,
-    );
     Media {
         photo: embed::share_photo(
             representative,
@@ -615,18 +758,24 @@ fn deliver(
             lookup_ok,
             &site_host,
         ),
+        other_scenes: embed::related_videos(
+            &embed::select_related(&embeddable, representative),
+            &meme.title,
+            &meme.short_id,
+        ),
         public_sources,
-        source_links,
-        slot,
-        related,
+        scene: slot,
     }
 }
 
-/// `shareCacheVersion({ timestamps: [updated_at, photo.updatedAt], imageUrl })`:
-/// the newer clock in milliseconds, mixed with the first six bytes of the
-/// photo URL's SHA-256.
-fn share_version(updated_ms: i64, photo: Option<&(String, Option<String>)>) -> u64 {
-    share_version_of(&[Some(updated_ms)], photo)
+/// The share card's `?v`: its first publication and content review (02
+/// §4.8), never `updated_at`, mixed with the photo.
+fn share_version(meme: &MemeDocument, photo: Option<&(String, Option<String>)>) -> u64 {
+    let ms = |value: Option<&str>| value.and_then(crate::routes::public::js_date::parse_ms);
+    share_version_of(
+        &[ms(meme.published_at.as_deref()), ms(meme.reviewed_at())],
+        photo,
+    )
 }
 
 /// `shareCacheVersion({ timestamps: [...times, photo.updatedAt], imageUrl })`.
@@ -656,28 +805,30 @@ fn query_pairs_of(target: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-/// `target` is the request's path and query, as received.
-/// `public_sources` is `delivery.publicSources`, which for a document without
-/// media is also `delivery.sourceLinks`.
+/// `target` is the request's path and query, as received; `versions` the
+/// translations that pass the edition gate; `publishable` the publication
+/// rule (02 §4.1), which alone decides indexing here.
 fn render(
     state: &AppState,
     meme: &MemeDocument,
     target: &str,
-    media: &Media,
+    media: Media,
     versions: &[translations::Version],
-    (right_rail, reaction_bar): (maud::Markup, Option<maud::Markup>),
+    blocks: sections::Blocks,
+    publishable: bool,
 ) -> Response {
     let site = &state.pages.site;
     let path = meme.path();
     let depth = meme.depth();
-    // `detailIndexableFromDiscovery`, on the row read for this request.
-    let indexable = depth.is_indexable();
+    let indexable = publishable;
+    let (after_meaning, before_related) = meme.ad_eligibility(&depth, publishable);
 
     let head = Head {
         title: seo::title(&meme.title, meme.is_house_original()),
         description: Some(seo::description(&seo::DescriptionInput {
             title: &meme.title,
             summary: &meme.summary,
+            meaning: &meme.description,
             origin_year: meme.origin_year,
             year_precision: &meme.year_precision,
             safety_level: &meme.safety_level,
@@ -690,71 +841,67 @@ fn render(
             house_original: meme.is_house_original(),
         })),
         robots: (!indexable).then_some(NOINDEX_FOLLOW),
-        // Korean, the current translations in the order they were read,
-        // and `x-default`: the English document when there is one.
+        // Korean, the translations that pass the edition gate in the order
+        // they were read, and `x-default`: the Korean original (02 §8.4).
         languages: std::iter::once(("ko".to_owned(), path.clone()))
             .chain(
                 versions
                     .iter()
                     .map(|version| (version.hreflang.to_owned(), version.path.clone())),
             )
-            .chain([(
-                "x-default".to_owned(),
-                versions
-                    .iter()
-                    .find(|version| version.hreflang == "en")
-                    .map_or_else(|| path.clone(), |version| version.path.clone()),
-            )])
+            .chain([("x-default".to_owned(), path.clone())])
             .collect(),
         og_alternates: versions.iter().map(|version| version.open_graph).collect(),
         image: Some(ShareImage {
             url: site.absolute(&format!(
                 "{path}/{SHARE_CARD_SUFFIX}?v={}",
-                share_version(meme.updated_ms, media.photo.as_ref())
+                share_version(meme, media.photo.as_ref())
             )),
             mime: None,
             alt: meme.title.clone(),
         }),
         canonical: Some(path.clone()),
+        // The loader comes with the first slot's eligibility (02 §9, L4 table).
+        ads: after_meaning.then_some(ads::Page::Detail),
         ..Head::default()
     };
 
     let term = MemeTerm {
         name: &meme.title,
+        aliases: &meme.aliases,
         summary: &meme.summary,
         description: &meme.description,
         path: &path,
         category: &meme.category,
         published_at: meme.published_at.as_deref(),
-        updated_at: meme.updated_at.as_deref(),
+        // The content review date, not `updated_at` (02 §4.8).
+        updated_at: meme.reviewed_at(),
         sources: &media.public_sources,
         edition: None,
     };
     let json_ld = html! {
-        // A thin document is noindex; it does not present itself as a
+        // A document that is not public does not present itself as a
         // finished dictionary entry in structured data either.
         @if indexable {
             (json_ld::meme_web_page(site, &term, OffsetDateTime::now_utc()))
             (json_ld::meme_defined_term(site, &term))
         }
-        @if let Some(breadcrumb) = json_ld::meme_breadcrumb(site, &term) {
-            (breadcrumb)
-        }
+        (json_ld::meme_breadcrumb(site, &term))
     };
     let usage_examples = parse_usage_examples(&meme.usage_examples);
     let main = view::main(&view::DetailView {
         meme,
         path: &path,
-        depth: &depth,
-        media_slot: media.slot.clone(),
-        related_videos: media.related.clone(),
         usage_examples: &usage_examples,
         json_ld,
-        // `AdsenseScript`: switched on, and the client is the site's own.
-        ads_client: site.ads_client().filter(|_| meme.may_carry_ads(&depth)),
-        right_rail,
-        reaction_bar,
         context_nav: context_nav::nav(&query_pairs_of(target)),
+        scene: media.scene,
+        other_scenes: media.other_scenes,
+        slots: (
+            ads::slot(site, Placement::DetailAfterMeaning, after_meaning),
+            ads::slot(site, Placement::DetailBeforeRelated, before_related),
+        ),
+        blocks,
     });
     html_response(StatusCode::OK, document::page(site, &head, target, main))
 }
@@ -763,6 +910,7 @@ fn render(
 mod tests {
     use super::*;
     use serde_json::json;
+    use unicode_normalization::UnicodeNormalization;
 
     #[test]
     fn short_id_is_what_precedes_the_first_dash_of_the_decoded_key() {
@@ -860,10 +1008,101 @@ mod tests {
             Some("2026-10-05T01:00:00+00:00".to_owned()),
         );
         assert_eq!(
-            share_version(1_791_244_800_000, Some(&photo)),
+            share_version_of(&[Some(1_791_244_800_000)], Some(&photo)),
             262_826_428_015_429
         );
-        assert_eq!(share_version(1_791_244_800_000, None), 1_791_244_800_000);
+        assert_eq!(
+            share_version_of(&[Some(1_791_244_800_000), None], None),
+            1_791_244_800_000
+        );
+    }
+
+    fn document() -> MemeDocument {
+        MemeDocument {
+            id: "00000000-0000-4000-8000-000000000001".to_owned(),
+            short_id: "pt000001".to_owned(),
+            slug: "x".to_owned(),
+            title: "밈".to_owned(),
+            aliases: Vec::new(),
+            summary: "한 줄 뜻".to_owned(),
+            description: "가".repeat(400),
+            origin: String::new(),
+            usage_note: None,
+            caution: None,
+            usage_examples: Value::Null,
+            category: "phrase".to_owned(),
+            origin_year: None,
+            year_precision: "year".to_owned(),
+            safety_level: "green".to_owned(),
+            moderation_status: "approved".to_owned(),
+            doc_class: "meme".to_owned(),
+            origin_kind: "catalog".to_owned(),
+            published_at: Some("2026-07-10T00:00:00+00:00".to_owned()),
+            updated_at: Some("2026-11-30T00:00:00+00:00".to_owned()),
+            sources: vec![SourceRow {
+                source_url: Some("https://news.example.org/a".to_owned()),
+                ..SourceRow::default()
+            }],
+            contents: Vec::new(),
+            media: Vec::new(),
+            media_unavailable: false,
+            tag_count: 0,
+            has_reviewed_translation: false,
+            sentiment: "neutral".to_owned(),
+            usage_context: Value::Null,
+            safety_reviewed_at: None,
+            content_reviewed_at: None,
+            tags: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn the_review_date_is_shown_only_from_the_first_publication_on() {
+        let reviewed = |value: Option<&str>| MemeDocument {
+            content_reviewed_at: value.map(str::to_owned),
+            ..document()
+        };
+        assert_eq!(
+            reviewed(Some("2026-11-25T16:00:00+00:00")).reviewed_at(),
+            Some("2026-11-25T16:00:00+00:00")
+        );
+        assert_eq!(reviewed(None).reviewed_at(), None);
+        assert_eq!(
+            reviewed(Some("2026-07-09T00:00:00+00:00")).reviewed_at(),
+            None
+        );
+        assert_eq!(reviewed(Some("not a date")).reviewed_at(), None);
+        // `updated_at` never stands in for it.
+        assert_eq!(
+            document().updated_at.is_some(),
+            document().reviewed_at().is_none()
+        );
+    }
+
+    #[test]
+    fn slots_follow_the_signal_the_meaning_and_the_prose() {
+        let depth = |prose_chars| ContentDepth {
+            score: 9,
+            prose_chars,
+            origin_chars: 0,
+            usage_example_count: 0,
+            source_count: 1,
+        };
+        let meme = document();
+        assert_eq!(meme.ad_eligibility(&depth(600), true), (true, true));
+        assert_eq!(meme.ad_eligibility(&depth(599), true), (true, false));
+        assert_eq!(meme.ad_eligibility(&depth(600), false), (false, false));
+        let red = MemeDocument {
+            safety_level: "red".to_owned(),
+            ..document()
+        };
+        assert_eq!(red.ad_eligibility(&depth(900), true), (false, false));
+        let short = |chars| MemeDocument {
+            description: "가".repeat(chars),
+            ..document()
+        };
+        assert_eq!(short(149).ad_eligibility(&depth(900), true), (false, false));
+        assert_eq!(short(150).ad_eligibility(&depth(900), true), (true, true));
     }
 
     #[test]

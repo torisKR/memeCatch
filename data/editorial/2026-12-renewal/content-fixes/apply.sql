@@ -1,9 +1,9 @@
--- T10 공개 예정 밈 본문·분류 수정 (109건, 밈 102개). 근거: docs/adsense/renewal-2026-12/qa/content-fixes.csv
+-- T10 공개 예정 밈 본문·분류 수정 (110건, 밈 102개). 근거: docs/adsense/renewal-2026-12/qa/content-fixes.csv
 -- 운영 적용 전: backup.sql 출력을 파일로 남긴다. 적용은 한 트랜잭션, 한 행이라도 기대와 다르면 전체 취소.
--- 바꾸는 열: memes.summary/description/caution/category, content_reviewed_at = 적용 시각(now()).
+-- 바꾸는 열: memes.summary/description/caution/category/aliases, content_reviewed_at = 적용 시각(now()).
 -- 트리거 부수 효과(의도된 동작): 텍스트를 바꾼 밈의 meme_translations는 'stale'이 되고(번역 공개 페이지에서 빠짐),
 --   caution을 바꾼 밈은 safety_reviewed_at = now(), meme_public_change_events 'editorial_update' 행과 임베딩 무효화가 생긴다.
---   분류(category)만 바꾼 밈은 번역에 영향이 없다.
+--   aliases 변경도 번역을 stale로 만든다. 분류(category)만 바꾼 밈은 번역에 영향이 없다.
 
 \set ON_ERROR_STOP on
 begin;
@@ -677,9 +677,9 @@ do $fx$ declare n int; begin
   if n <> 1 then raise exception 'content fix wyu84dvf: expected 1 row, got %', n; end if;
 end $fx$;
 do $fx$ declare n int; begin
-  update public.memes m set summary = $fix$1975년 출시된 농심라면의 광고 카피로 전국적 인기를 끈 말$fix$, content_reviewed_at = now()
+  update public.memes m set summary = $fix$1975년 출시된 농심라면의 광고 카피로 전국적 인기를 끈 말$fix$, aliases = $fix${}$fix$::text[], content_reviewed_at = now()
    where m.short_id = 'xawqwxax' and m.origin_kind is distinct from 'house_original'
-     and m.summary = $fix$1970년대 원조 광고를 2005년 서경석 이윤석 콤비로 리메이크한 농심라면 카피$fix$;
+     and m.summary = $fix$1970년대 원조 광고를 2005년 서경석 이윤석 콤비로 리메이크한 농심라면 카피$fix$ and m.aliases = $fix${"서경석 이윤석 육개장"}$fix$::text[];
   get diagnostics n = row_count;
   if n <> 1 then raise exception 'content fix xawqwxax: expected 1 row, got %', n; end if;
 end $fx$;

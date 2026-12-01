@@ -664,9 +664,9 @@ do $rb$ declare n int; begin
   if n <> 1 then raise exception 'rollback wyu84dvf: expected 1 row, got %', n; end if;
 end $rb$;
 do $rb$ declare n int; begin
-  update public.memes m set summary = $fix$1970년대 원조 광고를 2005년 서경석 이윤석 콤비로 리메이크한 농심라면 카피$fix$
+  update public.memes m set summary = $fix$1970년대 원조 광고를 2005년 서경석 이윤석 콤비로 리메이크한 농심라면 카피$fix$, aliases = $fix${"서경석 이윤석 육개장"}$fix$::text[]
    where m.short_id = 'xawqwxax' and m.origin_kind is distinct from 'house_original'
-     and m.summary = $fix$1975년 출시된 농심라면의 광고 카피로 전국적 인기를 끈 말$fix$;
+     and m.summary = $fix$1975년 출시된 농심라면의 광고 카피로 전국적 인기를 끈 말$fix$ and m.aliases = $fix${}$fix$::text[];
   get diagnostics n = row_count;
   if n <> 1 then raise exception 'rollback xawqwxax: expected 1 row, got %', n; end if;
 end $rb$;

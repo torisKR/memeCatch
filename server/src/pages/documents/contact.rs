@@ -9,8 +9,9 @@ use maud::{Markup, html};
 use super::{korean_share, respond};
 use crate::AppState;
 
+pub const REVISED_ON: &str = "2026-12-01";
 const TITLE: &str = "문의";
-const DESCRIPTION: &str = "밈캐치 문의 이메일입니다. 콘텐츠 정정, 저작권, 제휴 문의를 받으며 보통 24~48시간 안에 답변드립니다.";
+const DESCRIPTION: &str = "밈캐치 문의 이메일입니다. 콘텐츠 정정, 저작권, 제휴 문의를 받으며 정정 제보에는 영업일 3일 안에 회신합니다.";
 
 /// The contact page.
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
@@ -27,17 +28,18 @@ fn main() -> Markup {
                 p class="mt-6 text-base leading-relaxed" {
                     a href="mailto:toris@toris.kr" class="text-accent-text underline underline-offset-2" { "toris@toris.kr" }
                 }
-                p class="mt-4 text-base leading-relaxed" { "보통 24~48시간 안에 답변드려요." }
+                p class="mt-4 text-base leading-relaxed" { "정정 제보에는 영업일 3일 안에 회신합니다." }
+                p class="mt-3 text-sm text-muted" { (super::revision_date(REVISED_ON)) }
                 section class="mt-10" {
                     h2 class="text-xl font-bold" { "문의 종류별로 보내 주실 내용" }
                     dl class="mt-4 space-y-5 text-base leading-relaxed" {
-                        div {
-                            dt class="font-bold" { "뜻·유래가 틀렸을 때" }
-                            dd class="mt-1 text-muted" { "밈 문서 주소와 틀린 부분, 그리고 근거가 되는 링크를 함께 보내 주세요. 출처나 실제 쓰인 예문은 각 밈 문서의 「이 문서에 출처·예문 보태기」로 바로 보내셔도 됩니다. 운영자가 출처를 확인한 뒤 고치고, 고친 날짜를 문서에 남깁니다." }
+                        div id="correction" class="scroll-mt-24" {
+                            dt class="font-bold" { "정정 제보" }
+                            dd class="mt-1 text-muted" { "메일 제목에 ‘정정 제보’를 적고, 밈 문서 주소와 고칠 부분, 근거가 되는 링크를 보내 주세요. 고친 내용은 편집 원칙의 정정 기록에 남깁니다." }
                         }
-                        div {
+                        div id="rights" class="scroll-mt-24" {
                             dt class="font-bold" { "저작권·초상권 삭제 요청" }
-                            dd class="mt-1 text-muted" { "밈캐치는 영상과 이미지를 저장하지 않고 원래 플랫폼의 링크와 임베드만 보여 줍니다. 권리자이시거나 본인이 나온 영상이라면 해당 문서 주소와 내릴 링크를 알려 주세요. 확인되면 링크와 임베드를 내리고 결과를 답장으로 알려 드립니다." }
+                            dd class="mt-1 text-muted" { "해당 문서 주소, 내릴 링크나 소재의 작품명, 권리 근거를 알려 주세요. 확인 후 해당 링크·임베드나 제작용 소재를 내리고 결과를 이메일로 알려 드립니다." }
                         }
                         div {
                             dt class="font-bold" { "개인정보" }

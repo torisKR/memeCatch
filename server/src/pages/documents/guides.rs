@@ -1,19 +1,29 @@
 //! `GET /guides` and `GET /guides/{slug}` (`app/(default)/guides/`): five
-//! long articles. Their text is `lib/guides.ts` itself, exported to
-//! `i18n/guides.json` by `scripts/build-i18n.mjs`; only the markup is here.
+//! articles with editorial additions and links checked against the public catalog.
 //! An unknown slug is the not-found document.
 
 use std::sync::LazyLock;
 
 use axum::extract::{Path, Request, State};
+use axum::http::StatusCode;
 use axum::response::Response;
 use maud::{Markup, html};
 use serde::Deserialize;
 
-use super::{korean_share, respond};
+use super::{korean_share, respond, revision_date};
 use crate::AppState;
+use crate::pages::{
+    ads::{self, Page, Placement},
+    directory::{self, Item},
+    document::{self, Head, Site},
+    editor, json_ld,
+};
+use crate::routes::public::labels::meme_path;
 
 const GUIDES_JSON: &str = include_str!("../../../i18n/guides.json");
+const REVISED_ON: &str = "2026-12-01";
+pub const LIST_REVISED_ON: &str = REVISED_ON;
+const AD_SECTION_CHARS: usize = 1_000;
 const LIST_TITLE: &str = "가이드";
 const LIST_DESCRIPTION: &str = "밈을 쓰기 전에 알아 두면 좋은 것들 — 사용 신호 읽는 법, 단톡방 점검, 한국 밈의 시대 변화, 출처 확인, 숏폼 챌린지의 권리 문제를 정리한 밈캐치 가이드입니다. 실제 밈 문서와 함께 읽어 보세요.";
 const LINK: &str = "text-accent-text underline underline-offset-2";
@@ -55,19 +65,80 @@ pub(crate) fn slugs() -> impl Iterator<Item = &'static str> {
     GUIDES.iter().map(|guide| guide.slug.as_str())
 }
 
-static GUIDES: LazyLock<Vec<Guide>> =
-    LazyLock::new(|| serde_json::from_str(GUIDES_JSON).expect("i18n/guides.json parses"));
+pub(super) fn revised_on(slug: &str) -> Option<&'static str> {
+    GUIDES
+        .iter()
+        .find(|guide| guide.slug == slug)
+        .map(Guide::revised_on)
+}
 
-/// `formatDate` of the page: `2026-11-20` is `2026년 11월 20일`.
-fn format_date(iso: &str) -> String {
-    let parts: Vec<u32> = iso
-        .split('-')
-        .map(|part| part.parse().unwrap_or(0))
-        .collect();
-    match parts.as_slice() {
-        [year, month, day] => format!("{year}년 {month}월 {day}일"),
-        _ => iso.to_owned(),
+impl Guide {
+    fn revised_on(&self) -> &str {
+        match self.slug.as_str() {
+            "usage-signals"
+            | "before-sending-at-work"
+            | "korean-meme-eras"
+            | "checking-meme-sources"
+            | "short-form-challenge-rights" => REVISED_ON,
+            _ => &self.updated,
+        }
     }
+}
+
+static GUIDES: LazyLock<Vec<Guide>> = LazyLock::new(|| {
+    let mut guides: Vec<Guide> =
+        serde_json::from_str(GUIDES_JSON).expect("i18n/guides.json parses");
+    for guide in &mut guides {
+        apply_edits(guide);
+    }
+    guides
+});
+
+fn apply_edits(guide: &mut Guide) {
+    for paragraph in guide
+        .sections
+        .iter_mut()
+        .flat_map(|section| &mut section.paragraphs)
+    {
+        let replacement = if paragraph.contains("게이지는 사이트 안의 조회 추이로 계산")
+        {
+            "급상승·유행 중·식는 중·추억은 편집자가 확인한 최근 용례와 다시 쓰이는 맥락을 요약한 유행 단계입니다. 사용 안전 신호와 함께 읽으면 지금 대화에 어울릴지 판단하는 데 도움이 됩니다."
+        } else if paragraph.contains("판단 근거도 용례의 맥락보다 조회 추이") {
+            "‘이미 늦음’은 유행이 지나 지금 쓰면 어색하게 들리는 경우에 붙습니다. 편집자는 최근 용례와 쓰이는 맥락을 함께 살핍니다."
+        } else if paragraph.contains("‘이 판정의 근거’") {
+            "친한 친구 사이에서 통하는 표현도 직장에서는 다르게 들릴 수 있습니다. 상세 문서에는 판정이 다른 상황의 신호를 표시합니다. 같은 표현이라도 상대와 대화의 목적을 함께 살펴보세요."
+        } else if paragraph.contains("‘출처 확인 중’ 표시") {
+            "밈캐치는 공식 장면과 독립된 출처 두 곳 이상을 확인한 문서만 공개합니다. 원본을 알고 있거나 출처 오류를 발견했다면 문의 페이지의 정정 제보로 알려 주세요."
+        } else {
+            continue;
+        };
+        *paragraph = replacement.to_owned();
+    }
+
+    let tips: &[(&str, &str)] = match guide.slug.as_str() {
+        "checking-meme-sources" => &[
+            (
+                "큐레이션할 때 원작자와 출처 남기기",
+                "밈을 카드뉴스나 모음 글에 소개할 때는 확인한 최초 게시물과 원작자 계정을 본문에 연결하세요. 원작자가 재업로드를 금지했는지 살피고, 영리 이용을 허용하는 라이선스가 있는지 확인하세요. 허용 범위가 불분명하면 사용 전에 권리자에게 문의하세요.",
+            ),
+            (
+                "AI로 합성한 발언인지 확인하기",
+                "유명인이 말하는 짧은 영상은 공식 채널에서 같은 발언이 나오는 전체 장면을 찾고, 발언 날짜와 장소를 원문을 인용한 보도와 대조하세요. 영상 설명의 합성 표시나 워터마크도 살펴보세요. 출처를 확인할 수 없는 장면은 실제 발언으로 공유하지 않습니다. 풍자나 패러디를 공유할 때는 원본으로 오해하지 않도록 표시하세요.",
+            ),
+        ],
+        "short-form-challenge-rights" => &[(
+            "홍보 계정과 공개 촬영에서 확인할 점",
+            "계정 유형과 게시 목적에 맞는 플랫폼의 정식 라이선스 음원을 고르세요. 상업용 음원도 광고 게시나 다른 플랫폼으로 옮길 때 적용 범위가 달라질 수 있으므로 각 플랫폼의 안내를 확인하세요. 동의를 받기 어려운 행인이 식별된다면 그 장면을 자르거나 얼굴을 가린 뒤 올리세요.",
+        )],
+        _ => &[],
+    };
+    guide
+        .sections
+        .extend(tips.iter().map(|(heading, paragraph)| Section {
+            heading: (*heading).to_owned(),
+            paragraphs: vec![(*paragraph).to_owned()],
+            links: None,
+        }));
 }
 
 /// The list of guides.
@@ -80,10 +151,11 @@ pub async fn list(State(state): State<AppState>, request: Request) -> Response {
         false,
     );
     let main = html! {
-        main class="mx-auto max-w-site px-4 pb-16 pt-10" data-ads=[state.pages.site.ads_client()] {
+        main class="mx-auto max-w-site px-4 pb-16 pt-10" {
             div class="max-w-3xl" {
                 h1 class="page-title" { "밈캐치 가이드" }
-                p class="page-lede" { "사전을 만들며 정리한 기준과 경험을 긴 글로 풀었습니다. 밈의 뜻을 안 다음, 실제로 쓰기 전에 읽어 두면 좋은 글들입니다." }
+                p class="page-lede" { "밈의 원본 출처를 확인하고, 대화에서 표현을 쓰기 전에 점검하는 방법을 정리했습니다." }
+                p class="mt-2 text-sm text-muted" { (revision_date(LIST_REVISED_ON)) }
                 ul class="mt-10 space-y-6" {
                     @for guide in GUIDES.iter() {
                         li {
@@ -113,40 +185,74 @@ pub async fn article(
         );
     };
     let path = format!("/guides/{}", guide.slug);
-    let head = korean_share(
-        &state.pages.site,
-        &guide.title,
-        &guide.description,
-        &path,
-        false,
-    );
-    let main = article_main(guide, state.pages.site.ads_client());
-    respond(&state, &request, head, main)
+    let site = &state.pages.site;
+    let head = Head {
+        article: true,
+        ads: Some(Page::Guide),
+        ..korean_share(site, &guide.title, &guide.description, &path, false)
+    };
+    let has_meme_links = guide
+        .sections
+        .iter()
+        .flat_map(|section| section.links.iter().flatten())
+        .any(|link| link.href.starts_with("/memes/"));
+    let catalog = if has_meme_links {
+        directory::load(&state.pages, &state.db).await
+    } else {
+        None
+    };
+    let public_memes = catalog
+        .as_deref()
+        .map(|catalog| &catalog[..])
+        .unwrap_or(&[]);
+    let main = article_main(site, guide, &path, public_memes);
+    let document = document::page(site, &head, crate::pages::path_and_query(&request), main);
+    // Choices depend on the current public catalog and the active ad flags.
+    crate::pages::html(StatusCode::OK, document)
 }
 
-fn article_main(guide: &Guide, ads_client: Option<&str>) -> Markup {
+fn article_main(site: &Site, guide: &Guide, path: &str, public_memes: &[Item]) -> Markup {
+    let mut chars = guide.intro.chars().count();
+    let mut placements = 0;
     html! {
-        main class="mx-auto max-w-site px-4 pb-16 pt-10" data-ads=[ads_client] {
+        main class="mx-auto max-w-site px-4 pb-16 pt-10" {
             article class="max-w-3xl" {
                 p class="text-sm" {
                     a class=(LINK) href="/guides" { "가이드" }
                 }
                 h1 class="page-title mt-2" { (guide.title) }
-                p class="mt-2 text-sm text-muted" {
-                    "최종 수정: "
-                    time datetime=(guide.updated) { (format_date(&guide.updated)) }
+                div class="mt-2" {
+                    (editor::byline(Some(&guide.updated), Some(guide.revised_on())))
                 }
+                (json_ld::article(site, path, &guide.title, Some(&guide.updated), Some(guide.revised_on())))
                 p class="page-lede" { (guide.intro) }
                 @for section in &guide.sections {
+                    @let placement = {
+                        let placement = if placements < 3 && chars >= AD_SECTION_CHARS {
+                            placements += 1;
+                            chars = 0;
+                            Some(Placement::GuideSection(placements))
+                        } else {
+                            None
+                        };
+                        chars += section.paragraphs.iter().map(|p| p.chars().count()).sum::<usize>();
+                        placement
+                    };
+                    @if let Some(placement) = placement {
+                        (ads::slot(site, placement, true))
+                    }
                     section class="mt-12" {
                         h2 class="text-xl font-bold" { (section.heading) }
                         @for paragraph in &section.paragraphs {
                             p class="mt-3 text-base leading-relaxed" { (paragraph) }
                         }
-                        @if let Some(links) = &section.links {
+                        @let links: Vec<_> = section.links.iter().flatten()
+                            .filter_map(|link| guide_link(&link.href, public_memes).map(|href| (href, &link.label)))
+                            .collect();
+                        @if !links.is_empty() {
                             ul class="mt-4 list-disc space-y-1.5 pl-5 text-base" {
-                                @for link in links {
-                                    li { a class=(LINK) href=(link.href) { (link.label) } }
+                                @for (href, label) in links {
+                                    li { a class=(LINK) href=(href) { (label) } }
                                 }
                             }
                         }
@@ -178,15 +284,50 @@ fn article_main(guide: &Guide, ads_client: Option<&str>) -> Markup {
     }
 }
 
+fn guide_link<'a>(href: &'a str, public_memes: &[Item]) -> Option<&'a str> {
+    if href.starts_with("/memes/") {
+        return public_memes
+            .iter()
+            .any(|item| meme_path(&item.short_id, &item.slug) == href)
+            .then_some(href);
+    }
+    Some(match href {
+        "/collections/2000s" => "/timeline#y2000s",
+        "/collections/2010s" => "/timeline#y2010s",
+        "/collections/2020s" => "/timeline#y2020s",
+        _ => href,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn the_five_guides_load_and_dates_read_as_the_page_writes_them() {
+    fn guides_only_emit_meme_links_with_a_public_catalog_match() {
         assert_eq!(GUIDES.len(), 5);
         assert!(GUIDES.iter().all(|guide| !guide.sections.is_empty()));
-        assert_eq!(format_date("2026-11-20"), "2026년 11월 20일");
-        assert_eq!(format_date("2026-01-05"), "2026년 1월 5일");
+        let public = [Item {
+            id: "fixture".to_owned(),
+            short_id: "shortid".to_owned(),
+            slug: "a".to_owned(),
+            title: "공개 밈".to_owned(),
+            summary: String::new(),
+            category: "phrase".to_owned(),
+            origin_year: None,
+        }];
+        assert_eq!(guide_link("/memes/shortid-a", &[]), None);
+        assert_eq!(guide_link("/memes/another-a", &public), None);
+        assert_eq!(
+            guide_link("/memes/shortid-a", &public),
+            Some("/memes/shortid-a")
+        );
+        assert_eq!(
+            guide_link("/collections/2000s", &public),
+            Some("/timeline#y2000s")
+        );
+        assert_eq!(revised_on("usage-signals"), Some(REVISED_ON));
+        assert_eq!(revised_on("korean-meme-eras"), Some(REVISED_ON));
+        assert_eq!(revised_on("missing"), None);
     }
 }

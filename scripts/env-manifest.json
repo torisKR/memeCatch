@@ -4,7 +4,7 @@
   "ACME_EMAIL": "Email Caddy sends to the ACME account.",
   "ADS_LOADER": "Set to on to enable the AdSense loader on eligible pages. Defaults to off.",
   "ADS_SLOTS": "Set to on to enable eligible manual AdSense placements. Defaults to off.",
-  "ADSENSE_AUTO_ADS_ENABLED": "기본 false: 검증용 메타태그만 유지하고 Auto Ads 런타임을 시작하지 않음. 승인·동의 설정·페이지 제외를 운영자가 확인한 뒤에만 true로 변경. SPA에서는 스크립트 제거만으로 이전에 실행된 자동 광고가 종료되지 않음.",
+  "ADSENSE_AUTO_ADS_ENABLED": "Deprecated deployment variable. The server uses ADS_LOADER and ADS_SLOTS.",
   "ADSENSE_SLOT_DISPLAY": "Optional AdSense responsive display ad unit ID.",
   "ADSENSE_SLOT_INARTICLE": "Optional AdSense in-article ad unit ID.",
   "ALLOWED_ORIGINS": "Browser origins allowed to call the ChatGPT integration.",

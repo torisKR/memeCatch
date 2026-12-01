@@ -75,7 +75,7 @@ async fn tagged_ids(db: &Db, current: &Current<'_>) -> Result<Vec<String>, sqlx:
         .collect()
 }
 
-/// The listed rows of `ids`, in no order.
+/// The listed rows of `ids` (Postgres refuses a constant `order by`).
 async fn rows_of(db: &Db, ids: &[String]) -> Result<Vec<CardMeme>, sqlx::Error> {
     if ids.is_empty() {
         return Ok(Vec::new());
@@ -83,7 +83,7 @@ async fn rows_of(db: &Db, ids: &[String]) -> Result<Vec<CardMeme>, sqlx::Error> 
     meme_card::indexable(
         db,
         &format!("m.id = any(string_to_array($1, ',')::uuid[]) and {PUBLIC}"),
-        "true",
+        "m.trend_score desc, m.id",
         ids.len(),
         ids.len(),
         vec![id_list(ids)],

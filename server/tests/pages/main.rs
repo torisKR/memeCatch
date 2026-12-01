@@ -321,7 +321,11 @@ async fn meme_db_document_is_indexed_only_when_it_passes_the_publication_rule() 
         r#"<meta property="og:image" content="{canonical}/opengraph-image-k2cx9c?v="#
     )));
     assert!(!public.body.contains("v=1770721933456"));
-    assert!(public.body.contains(r#"<h1 class="meme-detail-title-title"#));
+    assert!(
+        public
+            .body
+            .contains(r#"<h1 class="meme-detail-title-title"#)
+    );
 
     for page in [&no_video, &thin] {
         assert_eq!(page.status, StatusCode::OK);

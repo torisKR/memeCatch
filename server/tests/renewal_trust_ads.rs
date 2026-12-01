@@ -161,10 +161,10 @@ async fn about_and_editorial_have_no_stale_claims() {
 
 #[tokio::test]
 async fn search_views_are_noindex_and_privacy_table_can_receive_focus() {
-    let app = spawn_app(config(UNUSED_DATABASE_URL, &[])).await;
+    let app = spawn_app(config(&database_url(), &[])).await;
     for path in ["/search", "/search?q=example", "/en/search?q=example"] {
         let response = get(app, path).await;
-        assert_eq!(response.status, StatusCode::OK);
+        assert_eq!(response.status, StatusCode::OK, "{path}");
         assert!(
             response
                 .body

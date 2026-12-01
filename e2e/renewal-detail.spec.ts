@@ -81,7 +81,8 @@ for (const width of [390, 1280]) {
 
     test("the original scene is a still until it is played", async ({ page }) => {
       await page.route("https://i.ytimg.com/vi/**", (route) => route.fulfill({
-        path: "public/images/meme-chat/mascot-idle.png",
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="black"/></svg>',
       }));
       await page.goto(DETAILS[0], { waitUntil: "domcontentloaded" });
       const scene = page.locator('section[aria-labelledby="meme-scene"]');

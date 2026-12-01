@@ -561,6 +561,118 @@
           "why": "1998년 Mnet 무대"
         }
       ]
+    },
+    {
+      "meme_slug": "삼시세끼-차줌마",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=mz-XGrPkf0k",
+          "platform": "youtube",
+          "external_id": "mz-XGrPkf0k",
+          "title": "[#삼시세끼어촌편] 한 입 먹자마자 폭발적인 반응🔥 만재도 자연산 홍합을 넣은 차승원 표 홍합 짬뽕🍜",
+          "channel_name": "디글 :Diggle",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "tvN(디글) 삼시세끼 어촌편 만재도 차승원 요리 장면"
+        }
+      ]
+    },
+    {
+      "meme_slug": "검정고무신-애니메이션",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=AYns7emScHk",
+          "platform": "youtube",
+          "external_id": "AYns7emScHk",
+          "title": "첫 눈에 반해 이미 손주까지 본 땡구에게 봄은 올까요? [검정고무신] KBS 001215 방송",
+          "channel_name": "KBS동물티비 : 애니멀포유 animal4u",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 공식 채널의 2000-12-15 방송 회차(땡구의 봄)"
+        }
+      ]
+    },
+    {
+      "meme_slug": "사랑의-불시착-일본-유행어-대상",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=3lHU039wRZc",
+          "platform": "youtube",
+          "external_id": "3lHU039wRZc",
+          "title": "[하이라이트] “걱정마시오, 모든 게 좋아질 거요” 현빈X손예진표 로맨스 12/14(토) 첫방송 | 사랑의불시착 Crash Landing on You EP.0",
+          "channel_name": "tvN DRAMA",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "tvN DRAMA 공식 드라마 하이라이트"
+        }
+      ]
+    },
+    {
+      "meme_slug": "3!4!",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=6KmeldG_uFM",
+          "platform": "youtube",
+          "external_id": "6KmeldG_uFM",
+          "title": "Roo'Ra - Three!Four!, 룰라 - 3!4!, MBC Top Music 19960629",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1996년 6월 29일 MBC 인기가요베스트50 무대"
+        }
+      ]
+    },
+    {
+      "meme_slug": "삼사(3!-4!)-구호",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=6KmeldG_uFM",
+          "platform": "youtube",
+          "external_id": "6KmeldG_uFM",
+          "title": "Roo'Ra - Three!Four!, 룰라 - 3!4!, MBC Top Music 19960629",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "1996년 6월 29일 MBC 무대(도입부 3! 4! 외침)"
+        }
+      ]
+    },
+    {
+      "meme_slug": "파이어-누들-챌린지-(불닭볶음면-챌린지)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=JWZmdWP67DA",
+          "platform": "youtube",
+          "external_id": "JWZmdWP67DA",
+          "title": "런던의 불닭볶음면 도전!!  //  FIRE NOODLE CHALLENGE!!",
+          "channel_name": "영국남자 Korean Englishman",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "영국남자 2014년 원조 불닭볶음면 도전 영상"
+        }
+      ]
+    },
+    {
+      "meme_slug": "STAYC-ASAP-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=NsY-9MCOIAQ",
+          "platform": "youtube",
+          "external_id": "NsY-9MCOIAQ",
+          "title": "STAYC(스테이씨) 'ASAP' MV",
+          "channel_name": "STAYC",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "STAYC 공식 MV"
+        }
+      ]
     }
   ]
 }

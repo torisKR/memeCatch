@@ -8,8 +8,8 @@ begin;
 -- psql 변수는 $..$ 블록 안에서 치환되지 않으므로 트랜잭션 설정값으로 넘긴다.
 select set_config('t10.inserted', :'inserted', true) as inserted_ids \gset
 do $rb$ declare ids uuid[] := string_to_array(current_setting('t10.inserted'), ',')::uuid[]; n int; begin
-  if coalesce(array_length(ids, 1), 0) not between 1 and 35 then
-    raise exception 'rollback: expected 1..35 ids, got %', coalesce(array_length(ids, 1), 0);
+  if coalesce(array_length(ids, 1), 0) not between 1 and 42 then
+    raise exception 'rollback: expected 1..42 ids, got %', coalesce(array_length(ids, 1), 0);
   end if;
   if exists (select 1 from public.meme_contents c join public.memes m on m.id = c.meme_id
               where c.id = any(ids) and m.origin_kind = 'house_original') then
@@ -51,7 +51,14 @@ do $rb$ declare ids uuid[] := string_to_array(current_setting('t10.inserted'), '
     ($alt$wsb3xunv$alt$, $alt$4CecAFOAARU$alt$),
     ($alt$wwvqat4n$alt$, $alt$KyJ8uQNTBBM$alt$),
     ($alt$xawqwxax$alt$, $alt$KpJBkeTyvp8$alt$),
-    ($alt$xb9jpwd7$alt$, $alt$Vu_kdZNcltM$alt$)) p(short_id, content_id)
+    ($alt$xb9jpwd7$alt$, $alt$Vu_kdZNcltM$alt$),
+    ($alt$5k9bbh4q$alt$, $alt$mz-XGrPkf0k$alt$),
+    ($alt$5pzu8tzp$alt$, $alt$AYns7emScHk$alt$),
+    ($alt$a2wbfcev$alt$, $alt$3lHU039wRZc$alt$),
+    ($alt$c9msnu5q$alt$, $alt$6KmeldG_uFM$alt$),
+    ($alt$tet9nfv7$alt$, $alt$6KmeldG_uFM$alt$),
+    ($alt$cg9uvyv5$alt$, $alt$JWZmdWP67DA$alt$),
+    ($alt$fnk7kztn$alt$, $alt$NsY-9MCOIAQ$alt$)) p(short_id, content_id)
    where c.id = any(ids) and m.id = c.meme_id and m.short_id = p.short_id and c.content_id = p.content_id;
   get diagnostics n = row_count;
   if n <> array_length(ids, 1) then

@@ -1,4 +1,4 @@
--- T10 대안 영상 적용: 영상 감사 뒤 영상이 남지 않는 밈 35개에 원본 장면 공식 HD 영상을 하나씩 붙인다.
+-- T10 대안 영상 적용: 영상 감사 뒤 영상이 남지 않는 밈 42개에 원본 장면 공식 HD 영상을 하나씩 붙인다.
 -- 근거: docs/adsense/renewal-2026-12/qa/video-alternatives.csv(채택=Y). 적용 직전 check.md의 재검사를 먼저 통과해야 한다.
 -- 순서: B1 배치를 만들기 전에 적용한다(이미 비공개된 밈은 영상만 붙고 다시 공개되지 않는다 — NOTICE로 알린다).
 -- 실행: psql -v ON_ERROR_STOP=1 -f apply.sql > alt-inserted.csv
@@ -43,7 +43,14 @@ insert into t10_alt_values values
   ($alt$wsb3xunv$alt$, $alt$4CecAFOAARU$alt$, $alt$MBCkpop · 공식 클립$alt$),
   ($alt$wwvqat4n$alt$, $alt$KyJ8uQNTBBM$alt$, $alt$tvN Joy · 공식 클립$alt$),
   ($alt$xawqwxax$alt$, $alt$KpJBkeTyvp8$alt$, $alt$농심 nongshim · 원본$alt$),
-  ($alt$xb9jpwd7$alt$, $alt$Vu_kdZNcltM$alt$, $alt$Mnet TV · 공식 클립$alt$);
+  ($alt$xb9jpwd7$alt$, $alt$Vu_kdZNcltM$alt$, $alt$Mnet TV · 공식 클립$alt$),
+  ($alt$5k9bbh4q$alt$, $alt$mz-XGrPkf0k$alt$, $alt$디글 :Diggle · 공식 클립$alt$),
+  ($alt$5pzu8tzp$alt$, $alt$AYns7emScHk$alt$, $alt$KBS동물티비 : 애니멀포유 animal4u · 공식 클립$alt$),
+  ($alt$a2wbfcev$alt$, $alt$3lHU039wRZc$alt$, $alt$tvN DRAMA · 공식 클립$alt$),
+  ($alt$c9msnu5q$alt$, $alt$6KmeldG_uFM$alt$, $alt$MBCkpop · 공식 클립$alt$),
+  ($alt$tet9nfv7$alt$, $alt$6KmeldG_uFM$alt$, $alt$MBCkpop · 공식 클립$alt$),
+  ($alt$cg9uvyv5$alt$, $alt$JWZmdWP67DA$alt$, $alt$영국남자 Korean Englishman · 원본$alt$),
+  ($alt$fnk7kztn$alt$, $alt$NsY-9MCOIAQ$alt$, $alt$STAYC · 원본$alt$);
 create temp table t10_alt_inserted (id uuid, short_id text, content_id text) on commit preserve rows;
 do $pre$ declare r record; begin
   for r in select v.short_id, m.moderation_status from t10_alt_values v join public.memes m on m.short_id = v.short_id
@@ -67,10 +74,10 @@ select ins.id, e.short_id, ins.content_id from ins join t10_alt_expected e on e.
 do $post$ declare n int; expected int; begin
   select count(*) into n from t10_alt_inserted;
   select count(*) into expected from t10_alt_expected;
-  if n <> expected or n > 35 then
-    raise exception 'video alternatives: inserted % rows, expected % (max 35)', n, expected;
+  if n <> expected or n > 42 then
+    raise exception 'video alternatives: inserted % rows, expected % (max 42)', n, expected;
   end if;
-  raise notice 'video alternatives: inserted % of 35', n;
+  raise notice 'video alternatives: inserted % of 42', n;
 end $post$;
 commit;
 \copy (select id, short_id, content_id from t10_alt_inserted order by short_id) to stdout with (format csv, header)

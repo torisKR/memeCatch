@@ -719,6 +719,15 @@ do $rb$ declare n int; begin
   get diagnostics n = row_count;
   if n <> 1 then raise exception 'rollback zsfh8dr5: expected 1 row, got %', n; end if;
 end $rb$;
+do $rbs$ declare n int; begin
+  delete from public.meme_sources s using public.memes m
+   where m.id = s.meme_id and m.short_id = '988c3sj5' and m.origin_kind is distinct from 'house_original'
+     and s.source_url = $fix$https://www.tenasia.co.kr/article/2021011053614$fix$ and s.title = $fix$'놀면 뭐하니' 조병규X김소연, 반전 예능감…최고 시청률 16.5%$fix$ and s.creator_name = $fix$텐아시아$fix$
+     and s.captured_at = $fix$2026-12-01T09:00:00+09:00$fix$::timestamptz;
+  get diagnostics n = row_count;
+  if n > 1 then raise exception 'rollback source 988c3sj5: deleted % rows', n; end if;
+  if n = 0 then raise notice 'rollback source 988c3sj5: nothing to delete (apply skipped it)'; end if;
+end $rbs$;
 
 -- 2단계: 검토 시각 복원(위 값은 2026-12-01 조회값. backup 출력과 다르면 그 값으로 바꾼 뒤 실행).
 do $rbt$ declare n int; begin

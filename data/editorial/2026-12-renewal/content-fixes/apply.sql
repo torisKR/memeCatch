@@ -1,6 +1,7 @@
 -- T10 공개 예정 밈 본문·분류 수정 (110건, 밈 102개). 근거: docs/adsense/renewal-2026-12/qa/content-fixes.csv
 -- 운영 적용 전: backup.sql 출력을 파일로 남긴다. 적용은 한 트랜잭션, 한 행이라도 기대와 다르면 전체 취소.
 -- 바꾸는 열: memes.summary/description/caution/category/aliases, content_reviewed_at = 적용 시각(now()).
+-- 추가하는 행: meme_sources 1행(988c3sj5 텐아시아). 같은 URL이 이미 있거나 house_original이면 건너뛴다.
 -- 트리거 부수 효과(의도된 동작): 텍스트를 바꾼 밈의 meme_translations는 'stale'이 되고(번역 공개 페이지에서 빠짐),
 --   caution을 바꾼 밈은 safety_reviewed_at = now(), meme_public_change_events 'editorial_update' 행과 임베딩 무효화가 생긴다.
 --   aliases 변경도 번역을 stale로 만든다. 분류(category)만 바꾼 밈은 번역에 영향이 없다.
@@ -732,6 +733,21 @@ do $fx$ declare n int; begin
   get diagnostics n = row_count;
   if n <> 1 then raise exception 'content fix zsfh8dr5: expected 1 row, got %', n; end if;
 end $fx$;
+do $src$ declare expected int; n int; begin
+  select count(*) into expected from public.memes m
+   where m.short_id = '988c3sj5' and m.origin_kind is distinct from 'house_original'
+     and not exists (select 1 from public.meme_sources s where s.meme_id = m.id
+                      and lower(btrim(s.source_url)) = lower($fix$https://www.tenasia.co.kr/article/2021011053614$fix$));
+  insert into public.meme_sources (meme_id, platform, source_url, title, creator_name, captured_at)
+  select m.id, $fix$Web$fix$, $fix$https://www.tenasia.co.kr/article/2021011053614$fix$, $fix$'놀면 뭐하니' 조병규X김소연, 반전 예능감…최고 시청률 16.5%$fix$, $fix$텐아시아$fix$, $fix$2026-12-01T09:00:00+09:00$fix$::timestamptz
+    from public.memes m
+   where m.short_id = '988c3sj5' and m.origin_kind is distinct from 'house_original'
+     and not exists (select 1 from public.meme_sources s where s.meme_id = m.id
+                      and lower(btrim(s.source_url)) = lower($fix$https://www.tenasia.co.kr/article/2021011053614$fix$));
+  get diagnostics n = row_count;
+  if n <> expected then raise exception 'source 988c3sj5: inserted %, expected %', n, expected; end if;
+  if n = 0 then raise notice 'source 988c3sj5: same URL already listed or house_original, skipped'; end if;
+end $src$;
 
 do $post$ declare n int; begin
   select count(*) into n from public.memes m where m.short_id = any(array['28v42j4m','3pr36rva','45ynxkxh','46n84j7c','47exgvcf','4hnjsdex','4szgv4km','4yfbvu95','56hnkxyk','5bpsy9uw','5k9bbh4q','5ppgrnbr','5r3f7r8a','5svrjr3j','62ebmavz','6dqfb248','6umhkq5y','73cx569f','7amph4z9','7fpmdazd','7kqc35wv','7szbuhgt','7uxr7cvb','8bd7enj4','8kz4upjt','92rv6nfp','988c3sj5','9sqg76n8','b6xambed','bsy3dfz3','by5gkxee','c4sv7vdd','cdrxb4xa','cgxer23u','ckzrrca9','cpujgv78','d4wb5ew8','d7wm5kkj','db3bd33n','df42f2ya','dgd3vzd9','dqq2mw57','dxknx6eh','ef2cynar','ehwqcvex','f2jjy62y','f6qbwugh','f8ttp9w6','fjhcw2w7','fjr242pe','fu9du7qr','fxryahdn','g9jsxkfb','gh6sac5f','gv8wc8uv','h49br6xs','hnvnf5z5','hs7653kg','jd9t24mf','jsmncrum','k2e4g7ur','kr99nar8','kvn6xxfn','kypyp4vj','mar9fhpz','mfm9qqd7','mt6pqan8','mx2p9d97','n2jxctj2','n5s5eq5p','ncrbuvqt','ntryvds9','pre96psn','ptpx5kfx','q246gvj2','q48qmbqv','qpdjqu4q','qwme37gx','qz6c5pkw','r57ffqg6','rgazmqqx','rhdc5ybw','rp65ru4r','txhw84yg','u5w3wz3t','umbkdcjs','utxgy8un','v3qdygpf','vcq49fua','vtu3rkyg','wjdwmwxp','wtcrevxq','wwvqat4n','wyu84dvf','xawqwxax','xpad2ccw','xy7w7jnk','yeyam8cm','yrxra5fe','yv2fk2un','zp58qm98','zsfh8dr5']) and m.content_reviewed_at = now();

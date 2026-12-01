@@ -1,0 +1,227 @@
+{
+  "batch_id": "new-wave1-batch-6",
+  "checked_at": "2026-11-30T17:22:53.000Z",
+  "memes": [
+    {
+      "slug": "링딩동",
+      "title": "링딩동",
+      "aliases": [
+        "샤이니 링딩동",
+        "Ring Ding Dong",
+        "링딩동 수능 금지곡"
+      ],
+      "summary": "샤이니가 2009년에 발표한 곡으로, 후렴이 머릿속에서 떠나지 않아 해마다 수능 철이면 '수능 금지곡'의 원조로 소환된다.",
+      "description": "샤이니가 2009년 발매한 '링딩동(Ring Ding Dong)'은 짧은 가사와 반복되는 후렴구 때문에 한 번 들으면 머릿속에서 떠나지 않는 곡이다. 부산일보는 2015년 수능 때 온라인 사이트 조사에서 '링딩동'이 수능 금지곡 1위로 뽑혔고 SS501 'U R Man'이 2위였다고 전했다. 텐아시아에 따르면 '링딩동'이라는 단어가 후렴구를 한 번 부르는 데 열두 번 나오고, 옥타브를 오가는 멜로디가 자꾸 되뇌게 만든다. 2025년에는 안무가 카니가 '매끈매끈하다' 챌린지를 하며 링딩동의 원곡자인 샤이니 키와 함께 영상을 찍었고, 일간스포츠는 이 영상이 X에서 조회수 160만 회를 넘었다고 전했다. 2026년 톱스타뉴스는 올해의 수능 금지곡 후보를 소개하면서 링딩동과 U R Man의 계보를 잇는다고 표현했다.",
+      "origin": "2009년 샤이니가 발표한 '링딩동'이 수능 철마다 '수능 금지곡'의 대표로 불리며 밈이 됐다.",
+      "category": "song",
+      "media_type": "video",
+      "origin_year": 2009,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "수능을 앞둔 시기에 이 노래를 듣지 말라거나 머릿속에서 안 떠난다는 농담으로 쓴다.",
+      "caution": "수능 금지곡은 공식적인 금지 대상이 아니라 노래의 중독성을 표현하는 대중문화 용어다. 수험생을 겁주는 말투로 쓰지 않는 편이 좋다.",
+      "usage_examples": [
+        {
+          "situation": "수능을 앞둔 시기 언론과 온라인 커뮤니티",
+          "text": "시험 전 이 노래 절대 듣지 마세요!"
+        },
+        {
+          "situation": "2025년 키와 카니의 챌린지 영상에 달린 반응",
+          "text": "'링딩동'의 키와 '매끈매끈'의 카니라니, 수능을 망치러 온 사람들이다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "하지원-홈런",
+      "title": "하지원 홈런",
+      "aliases": [
+        "하지원 홈런 무대",
+        "하지원 음중 홈런"
+      ],
+      "summary": "2003년 하지원의 가수 데뷔곡 '홈런'이 유튜브 웹예능에서 거듭 소환되다 2026년 5월 음악방송 무대 재현으로 이어진 에피소드다.",
+      "description": "'홈런'은 2003년 발매된 하지원의 가수 데뷔 앨범 타이틀곡으로 싸이가 참여했고 영화 '역전에 산다' OST로 쓰였다. 일간스포츠에 따르면 이 곡은 2026년 3월 하지원이 강남의 유튜브 채널 '동네친구 강나미'에 출연했을 때 강남이 \"아내 이상화가 노래방에 갈 때마다 '홈런'을 부른다\"고 말하면서 다시 불려 나왔다. 4월 30일 공개된 웹예능 '26학번 지원이요'에서는 기안84와 강남이 \"언젠가는 '홈런' 무대를 다시 해야 한다\"고 도발했고, 하지원은 영상 조회수가 120만 회를 넘으면 재현하겠다고 공약했다. 영상이 빠르게 120만 조회수를 돌파해 하지원은 5월 30일 MBC '쇼! 음악중심'에서 23년 만에 이 곡의 무대를 선보였다. OSEN에 따르면 이 무대는 사전녹화로 준비됐다.",
+      "origin": "2026년 3월 강남이 유튜브에서 '홈런'을 언급한 것을 시작으로, 웹예능의 조회수 공약이 5월 30일 MBC '쇼! 음악중심' 무대 재현으로 이어졌다.",
+      "category": "song",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "옛 노래나 흑역사를 친한 사이에서 '언제 한 번 다시 해 보라'며 장난스레 소환하고, 조회수나 호응을 조건으로 내거는 공약 형식으로 쓴다.",
+      "caution": "하지원 본인이 공약으로 선택해 재현한 무대라는 맥락을 벗어나 조롱하는 투로 쓰지 않는 편이 좋다.",
+      "usage_examples": [
+        {
+          "situation": "웹예능 '26학번 지원이요'에서 기안84와 강남이 도발하는 장면",
+          "text": "언젠가는 '홈런' 무대를 다시 해야 한다."
+        },
+        {
+          "situation": "노래방에 갈 때마다",
+          "text": "강남의 아내 이상화가 '홈런'을 부른다고 강남이 밝혔다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "링딩동",
+      "url": "https://mobile.busan.com/view/busan/view.php?code=20151112000091",
+      "title": "샤이니 '링딩동' 수능 전 절대 듣지 마세요!",
+      "publisher": "부산일보"
+    },
+    {
+      "meme_slug": "링딩동",
+      "url": "https://www.tenasia.co.kr/article/2025111291944",
+      "title": "'링딩동→매끈매끈하다' 수능 앞두고 들으면 큰일…수능 금지곡 시대별로 모아 보니 [TEN피플]",
+      "publisher": "텐아시아"
+    },
+    {
+      "meme_slug": "링딩동",
+      "url": "https://isplus.com/article/view/isp202511110092",
+      "title": "“매끈매끈하다, 울퉁불퉁한”… 카니가 만든 제2의 ‘수능 금지곡’ [줌인]",
+      "publisher": "일간스포츠"
+    },
+    {
+      "meme_slug": "링딩동",
+      "url": "https://www.topstarnews.net/news/articleView.html?idxno=16276953",
+      "title": "A2O LITE 'NEON'·아일릿 'It's Me', 수능 금지곡 새 얼굴…'링딩동·암욜맨' 계보 잇나",
+      "publisher": "톱스타뉴스"
+    },
+    {
+      "meme_slug": "하지원-홈런",
+      "url": "https://isplus.com/article/view/isp202605260052",
+      "title": "[공식] 하지원, 120만 뷰 공약 지킨다… 23년만 음악방송 출연",
+      "publisher": "일간스포츠"
+    },
+    {
+      "meme_slug": "하지원-홈런",
+      "url": "https://www.hankyung.com/article/2026053082577",
+      "title": "\"23년 전 모습 그대로네\"…하지원 깜짝 등장에 술렁",
+      "publisher": "한국경제"
+    },
+    {
+      "meme_slug": "하지원-홈런",
+      "url": "https://www.osen.co.kr/article/G1112811785",
+      "title": "[단독] '음중' PD \"하지원 측 먼저 출연 연락와...'네?' 처음엔 안 믿겼다\" (직격인터뷰)",
+      "publisher": "OSEN"
+    }
+  ],
+  "translations": [
+    {
+      "meme_slug": "링딩동",
+      "locale": "en",
+      "localized_slug": "ring-ding-dong-shinee-exam-banned-song",
+      "title": "\"Ring Ding Dong\" (링딩동)",
+      "summary": "SHINee's 2009 song, whose hook sticks in the head, is recalled every college-entrance-exam season as the original 'exam-banned song'.",
+      "description": "SHINee's 'Ring Ding Dong', released in 2009, has short lyrics and a repeated chorus that stays in your head once you hear it. Busan Ilbo reported that in an online-site survey around the 2015 exam, 'Ring Ding Dong' was voted the No. 1 'exam-banned song', with SS501's 'U R Man' in second place. According to TenAsia, the words 'Ring Ding Dong' appear twelve times in a single run of the chorus, and the melody, which jumps across octaves, makes people keep humming it. In 2025, choreographer Kani filmed a video with SHINee's Key, the original singer of 'Ring Ding Dong', during his 'smooth, smooth' (매끈매끈하다) challenge, and Ilgan Sports reported that the video passed 1.6 million views on X. In 2026, Top Star News introduced that year's exam-banned song candidates as heirs to the lineage of 'Ring Ding Dong' and 'U R Man'.",
+      "origin": "SHINee's 2009 song 'Ring Ding Dong' became a meme as the representative 'exam-banned song' every college-entrance-exam season.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "링딩동",
+      "locale": "ja",
+      "localized_slug": "ring-ding-dong-shinee-exam-banned-song",
+      "title": "「リンディンドン」(링딩동)",
+      "summary": "SHINeeが2009年に発表した曲。サビが頭から離れず、大学入試の時期になるたびに「受験禁止曲」の元祖として呼び出される。",
+      "description": "SHINeeが2009年に発売した「Ring Ding Dong(링딩동)」は、短い歌詞と繰り返されるサビのせいで、一度聴くと頭から離れない曲だ。釜山日報は、2015年の大学修学能力試験(수능)の時期にあるオンラインサイトが行った調査で「Ring Ding Dong」が「受験禁止曲」1位になり、SS501の「U R Man」が2位だったと伝えた。テンアジアによると、サビを一度歌う間に「リンディンドン」という言葉が12回出てきて、オクターブを行き来するメロディーが繰り返し口ずさみたくなる。2025年には振付師のカニが「매끈매끈하다」チャレンジの際、「Ring Ding Dong」の原曲歌手であるSHINeeのキーと一緒に動画を撮り、日刊スポーツはこの動画がXで160万回再生を超えたと伝えた。2026年にはトップスターニュースが、その年の受験禁止曲の候補を「Ring Ding Dong」と「U R Man」の系譜を継ぐものとして紹介した。",
+      "origin": "2009年にSHINeeが発表した「Ring Ding Dong」が、大学入試のたびに「受験禁止曲」の代表として呼ばれてミームになった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "링딩동",
+      "locale": "zh",
+      "localized_slug": "ring-ding-dong-shinee-exam-banned-song",
+      "title": "《Ring Ding Dong》(링딩동)",
+      "summary": "SHINee 2009年发行的歌曲,副歌洗脑,每到高考(韩国修能)季就会被当作“考前禁听曲”的鼻祖重新提起。",
+      "description": "SHINee 2009年发行的《Ring Ding Dong》歌词短、副歌反复,听过一次就很难从脑海中消失。釜山日报报道称,在2015年修能前后某网站的调查中,《Ring Ding Dong》被评为“考前禁听曲”第一名,SS501的《U R Man》位列第二。据TenAsia介绍,唱一遍副歌,“Ring Ding Dong”这个词会出现十二次,在八度之间起伏的旋律让人忍不住反复哼唱。2025年,编舞师Kani在“매끈매끈하다”挑战中与《Ring Ding Dong》的原唱SHINee成员Key一起拍摄了视频,日刊体育报道称该视频在X上的播放量超过160万次。2026年,Top Star News在介绍当年的考前禁听曲候选时,称其延续了《Ring Ding Dong》和《U R Man》的谱系。",
+      "origin": "SHINee 2009年的歌曲《Ring Ding Dong》每逢修能季就被当作代表性的“考前禁听曲”,由此成为梗。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "링딩동",
+      "locale": "zh-tw",
+      "localized_slug": "ring-ding-dong-shinee-exam-banned-song",
+      "title": "〈Ring Ding Dong〉(링딩동)",
+      "summary": "SHINee 2009年發行的歌曲,副歌洗腦,每到大學學測(韓國修能)季就會被當作「考前禁聽曲」的始祖重新提起。",
+      "description": "SHINee 2009年發行的〈Ring Ding Dong〉歌詞短、副歌反覆,聽過一次就很難從腦海中消失。釜山日報報導指出,在2015年修能前後某網站的調查中,〈Ring Ding Dong〉被評為「考前禁聽曲」第一名,SS501的〈U R Man〉排名第二。根據TenAsia的介紹,唱一遍副歌,「Ring Ding Dong」這個詞會出現十二次,在八度之間起伏的旋律讓人忍不住反覆哼唱。2025年,編舞師Kani在「매끈매끈하다」挑戰中與〈Ring Ding Dong〉的原唱SHINee成員Key一起拍攝了影片,日刊體育報導稱該影片在X上的觀看次數超過160萬次。2026年,Top Star News在介紹當年的考前禁聽曲候選時,稱其延續了〈Ring Ding Dong〉和〈U R Man〉的譜系。",
+      "origin": "SHINee 2009年的歌曲〈Ring Ding Dong〉每逢修能季就被當作代表性的「考前禁聽曲」,因此成為梗。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "하지원-홈런",
+      "locale": "en",
+      "localized_slug": "ha-jiwon-home-run-comeback-stage",
+      "title": "Ha Ji-won \"Home Run\" (하지원 홈런)",
+      "summary": "Ha Ji-won's 2003 debut single 'Home Run' was brought up again and again on YouTube web shows, leading to a recreated stage on a music show in May 2026.",
+      "description": "'Home Run' was the title track of Ha Ji-won's 2003 debut album as a singer. Psy took part in it, and it was used as an OST of the film 'Yeokjeone Sanda'. According to Ilgan Sports, the song came back in March 2026 when Ha appeared on Kang Nam's YouTube channel 'Dongne Chingu Kang Nami' and Kang Nam said that his wife Lee Sang-hwa sings 'Home Run' every time she goes to karaoke. In the web show '26 Hakbeon Jiwon-iyo', released on 30 April, Kian84 and Kang Nam teased her that she should do the 'Home Run' stage again someday, and Ha pledged to recreate it if the video passed 1.2 million views. The video passed 1.2 million views very quickly, so on 30 May Ha performed the song on MBC's 'Show! Music Core', her first music-show stage in 23 years. OSEN reported that the stage was prepared as a pre-recording.",
+      "origin": "It started when Kang Nam mentioned 'Home Run' on YouTube in March 2026, and a view-count pledge on a web show led to a recreated stage on MBC's 'Show! Music Core' on 30 May.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "하지원-홈런",
+      "locale": "ja",
+      "localized_slug": "ha-jiwon-home-run-comeback-stage",
+      "title": "ハ・ジウォン「ホームラン」(하지원 홈런)",
+      "summary": "2003年のハ・ジウォンの歌手デビュー曲「ホームラン」がYouTubeのウェブバラエティで繰り返し取り上げられ、2026年5月に音楽番組でステージが再現された。",
+      "description": "「ホームラン(홈런)」は2003年に発売されたハ・ジウォンの歌手デビューアルバムのタイトル曲で、サイ(PSY)が参加し、映画『逆転に生きる』のOSTとして使われた。日刊スポーツによると、この曲は2026年3月にハ・ジウォンがカンナムのYouTubeチャンネル『近所の友達カンナミ』に出演した際、カンナムが「妻のイ・サンファがカラオケに行くたびに『ホームラン』を歌う」と話したことで再び話題に上った。4月30日公開のウェブバラエティ『26学番ジウォニヨ』では、キアン84とカンナムが「いつかは『ホームラン』のステージをもう一度やるべきだ」とあおり、ハ・ジウォンは動画の再生数が120万回を超えたら再現すると公約した。動画は短期間で120万回再生を超え、ハ・ジウォンは5月30日、MBC『ショー!音楽中心』で23年ぶりに音楽番組のステージに立った。OSENは、このステージは事前収録で準備されたと伝えた。",
+      "origin": "2026年3月にカンナムがYouTubeで「ホームラン」に触れたことをきっかけに、ウェブバラエティの再生数公約が5月30日のMBC『ショー!音楽中心』でのステージ再現につながった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "하지원-홈런",
+      "locale": "zh",
+      "localized_slug": "ha-jiwon-home-run-comeback-stage",
+      "title": "河智苑《Home Run》(하지원 홈런)",
+      "summary": "河智苑2003年的歌手出道曲《Home Run》在YouTube网络综艺中被反复提起,并在2026年5月于音乐节目中重现舞台。",
+      "description": "《Home Run》(홈런)是河智苑2003年发行的歌手出道专辑主打曲,由Psy参与,并作为电影《역전에 산다》的OST使用。据日刊体育报道,2026年3月河智苑做客姜南的YouTube频道《동네친구 강나미》时,姜南说“妻子李相花每次去KTV都会唱《Home Run》”,这首歌因此再次被提起。4月30日上线的网络综艺《26学番智苑》中,Kian84和姜南怂恿说“总有一天要再演一次《Home Run》的舞台”,河智苑承诺如果视频播放量超过120万次就重现。视频很快突破120万播放,河智苑于5月30日在MBC《Show! Music Core》上时隔23年再次登上音乐节目舞台。OSEN报道称,该舞台是提前录制的。",
+      "origin": "2026年3月姜南在YouTube上提到《Home Run》,网络综艺的播放量承诺促成了5月30日MBC《Show! Music Core》的舞台重现。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "하지원-홈런",
+      "locale": "zh-tw",
+      "localized_slug": "ha-jiwon-home-run-comeback-stage",
+      "title": "河智苑〈Home Run〉(하지원 홈런)",
+      "summary": "河智苑2003年的歌手出道曲〈Home Run〉在YouTube網路綜藝中被反覆提起,並在2026年5月於音樂節目中重現舞台。",
+      "description": "〈Home Run〉(홈런)是河智苑2003年發行的歌手出道專輯主打歌,由Psy參與,並作為電影《역전에 산다》的OST使用。根據日刊體育報導,2026年3月河智苑做客姜南的YouTube頻道《동네친구 강나미》時,姜南說「妻子李相花每次去KTV都會唱〈Home Run〉」,這首歌因此再度被提起。4月30日上線的網路綜藝《26學番智苑》中,Kian84和姜南慫恿說「總有一天要再演一次〈Home Run〉的舞台」,河智苑承諾如果影片觀看次數超過120萬次就重現。影片很快突破120萬觀看,河智苑於5月30日在MBC《Show! Music Core》上睽違23年再度登上音樂節目舞台。OSEN報導稱,該舞台是事先錄製的。",
+      "origin": "2026年3月姜南在YouTube上提到〈Home Run〉,網路綜藝的觀看次數承諾促成了5月30日MBC《Show! Music Core》的舞台重現。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

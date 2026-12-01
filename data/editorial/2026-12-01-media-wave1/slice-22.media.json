@@ -1,0 +1,417 @@
+{
+  "slice": 22,
+  "checked_at": "2026-11-30T17:40:43.816Z",
+  "results": [
+    {
+      "meme_slug": "OME(원맨이펙트)",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "가정용-OO",
+      "decision": "none",
+      "note": "[이미지] X 게시물의 사진 비유 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "OO부심",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "OO했던-그날-밈",
+      "decision": "none",
+      "note": "[미확인] HYBE LABELS 공식 ETA MV(https://www.youtube.com/watch?v=jOTfBlKSQYY)가 있으나 밈이 쓰는 가사 구조를 설명·기사로 확인하지 못했다."
+    },
+    {
+      "meme_slug": "OO핑-짓기",
+      "decision": "none",
+      "note": "[미확인] '캐치! 티니핑' 공식 영상에서 작명 방식이 나오는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "OO-소개시켜줘야쥬-밈",
+      "decision": "none",
+      "note": "[미확인] SNS 콘텐츠가 원본이라 유튜브 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "OO-알려주겠다-밈",
+      "decision": "none",
+      "note": "[미확인] SNS 문구 밈이라 유튜브 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "OO이가-MT-가면-보게-될-오빠들",
+      "decision": "none",
+      "note": "[미확인] 인스타그램 릴스 포맷이라 유튜브 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "영원히-고통받는-OOO",
+      "decision": "none",
+      "note": "[이미지] 합성 이미지 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "저는 래퍼 OOO입니다",
+      "decision": "none",
+      "note": "[미확인] Mnet TV 공식 쇼미더머니 클립은 많으나 2012년 정형화된 자기소개 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "최강 OOO 응원 구호",
+      "decision": "none",
+      "note": "[미확인] KBO 구단 공식 응원 영상에서 구호 형식을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "OO는 OO했다",
+      "decision": "none",
+      "note": "[유행어] 팬덤 문장 템플릿이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "OTL",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "기생충 램동(Ram-don)",
+      "decision": "none",
+      "note": "[미확인] 영화 공식 채널(CJ ENM Movie)에서 램동 자막 장면 클립을 찾지 못했고 개인 해설 영상(https://www.youtube.com/watch?v=aINHgD-rUOI)뿐이다."
+    },
+    {
+      "meme_slug": "SKT T1 왕조",
+      "decision": "none",
+      "note": "[미확인] LoL Esports 공식 영상에서 왕조 시기를 대표하는 단일 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "한경-SM-전속계약-소송",
+      "decision": "none",
+      "note": "[미확인] 2009년 소송 관련 방송사 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "나는-SOLO-16기-\"가방-놔요\"",
+      "decision": "none",
+      "note": "[미확인] 나는 SOLO 공식 채널에서 16기 영숙의 해당 장면을 특정하지 못했고 검색 결과는 후속 해설 영상뿐이다."
+    },
+    {
+      "meme_slug": "T성애자 F성애자",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "피식쇼(The Psick Show)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Hzr8hJAZYUI",
+          "platform": "youtube",
+          "external_id": "Hzr8hJAZYUI",
+          "title": "[한글자막] 빠니보틀, 곽튜브에게 키스할 때 올바른 손의 위치를 묻다",
+          "channel_name": "피식대학Psick Univ",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "피식대학 본인 채널의 2023-12-24 업로드 〈피식쇼〉 빠니보틀·곽튜브 편(46:36). 설명에 #피식쇼가 붙어 있으며 영상 전체(0:00~)가 토크쇼 에피소드다. 코너가 시작된 2021년보다 늦은 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "T식 위로 vs F식 위로",
+      "decision": "none",
+      "note": "[이미지] 카드뉴스 이미지 포맷이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "고맙다-XX야",
+      "decision": "none",
+      "note": "[미확인] 침착맨 본인 채널에서 해당 패러디 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "Y이브",
+      "decision": "none",
+      "note": "[미확인] 넥슨·OGN 공식 카트라이더 리그 영상에서 2014년 해당 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "요노(YONO)",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "ㄱㅈㄱㅇㅇ",
+      "decision": "none",
+      "note": "[미확인] 강지 방송 채팅 필터링 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "ㅎㄷㄷ",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "미니홈피 BGM",
+      "decision": "none",
+      "note": "[유행어] 서비스 문화를 가리키는 말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "뷁",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "고멤",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "곰신",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "냥이",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "랜포",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "먹토",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "묘연",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "뭐꼬",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "뭐여",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "반수",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "빡겜",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "스밍",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "시참",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "열외",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오메",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "을질",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "익절",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "짬밥",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "찐팬",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "코시",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "트수",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "팬싸",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "필승",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "화력",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "곱버스",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "근손실",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "꾹꾹이",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "눈바디",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "드가자",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "머시마",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "메린이",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "물렸다",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "물타기",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "박스피",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "벌크업",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "복부인",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "사기캐",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "싸지방",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "야근각",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오빠야",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "우다다",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "입덕각",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "지게꾼",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "지잡대",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "직인다",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "탄단지",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "팀바팀",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "팬아트",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "포방부",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "학실히",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "핵인정",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "행님아",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "감자바위",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "군대리아",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·방언·은어라 유래 영상이 없다."
+    }
+  ]
+}

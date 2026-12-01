@@ -1,0 +1,1018 @@
+{
+ "slice": 20,
+ "memes": [
+  {
+   "slug": "드르륵-칵",
+   "short_id": "grypv5sn",
+   "title": "드르륵 칵",
+   "aliases": [],
+   "summary": "편의점 의자가 바닥에 끌리는 소리에서 유래해 편의점을 가리키는 신조어",
+   "origin": "2025년 언론이 소개한 편의점 문화 신조어",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "햄부기-밈",
+   "short_id": "qunyp3q8",
+   "title": "햄부기 밈",
+   "aliases": [
+    "햄북 밈",
+    "계몽주의 강력한 의지"
+   ],
+   "summary": "중세 기사 톤으로 우울을 이겨내자는 진지 연기 밈",
+   "origin": "2025년 2월 X 유저가 올린 짤에서 시작",
+   "category": "comment",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "광안리-대첩",
+   "short_id": "ry623jhw",
+   "title": "광안리 대첩",
+   "aliases": [
+    "광안리 10만 대첩"
+   ],
+   "summary": "2004년 광안리 해수욕장에 10만 인파가 몰린 스타크래프트 결승전",
+   "origin": "2004년 7월 부산 광안리해수욕장 SKY 프로리그 결승전",
+   "category": "phrase",
+   "origin_year": 2004,
+   "sources": []
+  },
+  {
+   "slug": "기계에-졌다",
+   "short_id": "4kw2x4xc",
+   "title": "기계에 졌다",
+   "aliases": [
+    "기계졌다",
+    "ㄱㄱㅇㅈㄷ"
+   ],
+   "summary": "방송 사고가 유독 잦은 아이네를 가리키는 밈",
+   "origin": "아이네 방송 기기 오류",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "돈나무-언니",
+   "short_id": "mgy3ztub",
+   "title": "돈나무 언니",
+   "aliases": [
+    "돈나무 언니",
+    "캐시우드",
+    "캐시우드 별명"
+   ],
+   "summary": "미국 투자자 캐시 우드를 친근하게 부르는 국내 투자자들의 별명",
+   "origin": "2020~2021년 캐시 우드의 ARK Invest 펀드가 테슬라 등 기술주 투자로 큰 수익을 내며 국내 서학개미들 사이에서 붙은 별명이다.",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "조용한-퇴사",
+   "short_id": "xm8qdjm2",
+   "title": "조용한 퇴사",
+   "aliases": [
+    "조용한 사직",
+    "quiet quitting"
+   ],
+   "summary": "회사 일을 최소한만 하며 심리적으로 거리 두는 태도",
+   "origin": "2022년 미국 SNS에서 시작된 quiet quitting이 2023년 한국 직장 문화 트렌드어로 확산",
+   "category": "phrase",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "코로나-블루",
+   "short_id": "fwzh89ma",
+   "title": "코로나 블루",
+   "aliases": [
+    "코로나 우울",
+    "코로나블루",
+    "팬데믹 블루"
+   ],
+   "summary": "코로나19 장기화로 생긴 무기력함과 우울감을 뜻하는 신조어",
+   "origin": "코로나19(Corona)와 우울감을 뜻하는 blue를 합성한 신조어로, 2020년 팬데믹 장기화와 함께 언론과 온라인에서 확산됐다.",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "갈테야-갈테야",
+   "short_id": "zzwh4kan",
+   "title": "갈테야 갈테야",
+   "aliases": [
+    "나는나는 갈테야"
+   ],
+   "summary": "2007년 네이버 지식인 질문 속 대사가 2025년 SNS에서 응용 가능한 밈으로 재유행한 사례.",
+   "origin": "2007년 네이버 지식인 게시물이 2025년 SNS에서 재유행",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "대발이-아버지",
+   "short_id": "wubqkwet",
+   "title": "대발이 아버지",
+   "aliases": [
+    "사랑이 뭐길래 이순재"
+   ],
+   "summary": "드라마 '사랑이 뭐길래'에서 이순재가 맡은 가부장적 아버지 캐릭터의 별칭",
+   "origin": "MBC 주말연속극 '사랑이 뭐길래', 이순재 분(1991~1992)",
+   "category": "phrase",
+   "origin_year": 1991,
+   "sources": []
+  },
+  {
+   "slug": "배그전-굽는다",
+   "short_id": "s7fvc3sj",
+   "title": "배그전 굽는다",
+   "aliases": [
+    "X준하 XX전"
+   ],
+   "summary": "배틀그라운드를 고집스럽게 반복하는 스트리머를 놀리는 표현",
+   "origin": "스트리머 룩삼의 배틀그라운드 방송 반복 패턴",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "봄바람-왱왱왱",
+   "short_id": "ua4vgf5y",
+   "title": "봄바람 왱왱왱",
+   "aliases": [],
+   "summary": "봄바람을 의성어로 표현한 문구가 여러 브랜드 홍보 문구로 응용된 밈.",
+   "origin": "2025년 4월 SNS에서 유행한 봄바람 의성어 표현",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "사무실-지박령",
+   "short_id": "3hww5rq3",
+   "title": "사무실 지박령",
+   "aliases": [
+    "오피스 지박령"
+   ],
+   "summary": "퇴근하지 못하고 계속 사무실에 남아있는 직장인을 이르는 말",
+   "origin": "2017년 직장인 신조어 관련 언론 보도에서 소개되며 확산",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "스맨파-줄행랑",
+   "short_id": "84ch92d8",
+   "title": "스맨파 줄행랑",
+   "aliases": [
+    "필독 줄행랑"
+   ],
+   "summary": "스트릿 맨 파이터 크루 필독이 만든 도망치는 안무 콘셉트 유행어",
+   "origin": "Mnet '스트릿 맨 파이터'(2022년 방영) 크루 필독의 무대",
+   "category": "comment",
+   "origin_year": 2022,
+   "sources": []
+  },
+  {
+   "slug": "쩜쩜쩜-살인마",
+   "short_id": "e8hugy9m",
+   "title": "쩜쩜쩜 살인마",
+   "aliases": [
+    "점점점 살인마"
+   ],
+   "summary": "궁금해도 묻지 않고 혼자 끙끙대는 신입사원을 이르는 말",
+   "origin": "'물음표 살인마'와 짝을 이루는 신조어로 직장인 커뮤니티에서 확산",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "강형욱-탭댄스좌",
+   "short_id": "9g6zrtdq",
+   "title": "강형욱 탭댄스좌",
+   "aliases": [
+    "탭댄스좌"
+   ],
+   "summary": "실제로 춘 적 없는 탭댄스를 강형욱이 췄다는 식으로 퍼진 드립성 밈",
+   "origin": "디시인사이드 댓글, 2018년 초",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "그러를-그러세요",
+   "short_id": "42q4kvhq",
+   "title": "그러를 그러세요",
+   "aliases": [
+    "그러를그러세요"
+   ],
+   "summary": "상대 뜻대로 하라며 은근히 선 긋는 반응 밈",
+   "origin": "2025년 SNS 커뮤니티에서 자연발생",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "에이씨-기분이다",
+   "short_id": "tr7sn9a8",
+   "title": "에이씨 기분이다",
+   "aliases": [],
+   "summary": "2024년 SNS에서 짧고 강한 감탄 표현으로 유행한 문구",
+   "origin": "2024년 SNS 유행어 모음에서 확산된 감탄 표현",
+   "category": "phrase",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "이마트-국민가격",
+   "short_id": "wf522a77",
+   "title": "이마트 국민가격",
+   "aliases": [
+    "이마트 국민가격 선언"
+   ],
+   "summary": "초저가 상시 할인을 선언하며 소비자를 사로잡은 이마트의 국민가격 캠페인",
+   "origin": "2019년 이마트 국민가격 마케팅 캠페인",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "세뱃돈-인플레이션",
+   "short_id": "q37n9vv8",
+   "title": "세뱃돈 인플레이션",
+   "aliases": [
+    "세뱃돈 물가"
+   ],
+   "summary": "설날마다 세뱃돈 액수 기준이 오른다는 화제성 논의",
+   "origin": "설 명절마다 반복되는 SNS 화제",
+   "category": "comment",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "현주엽-다이어트-성공",
+   "short_id": "vmjxc753",
+   "title": "현주엽 다이어트 성공",
+   "aliases": [
+    "37kg 감량"
+   ],
+   "summary": "은퇴 후 폭식으로 찐 살을 다시 뺀 전 농구선수 현주엽의 예능 다이어트 서사",
+   "origin": "은퇴 후 방송 출연을 통해 공개된 현주엽의 체중 변화",
+   "category": "comment",
+   "origin_year": 2026,
+   "sources": []
+  },
+  {
+   "slug": "이멤버-리멤버-포에버",
+   "short_id": "aujrt7c3",
+   "title": "이멤버 리멤버 포에버",
+   "aliases": [],
+   "summary": "1박2일 시즌3 김준호가 만든 팀워크 구호",
+   "origin": "KBS 1박2일 시즌3 김준호 발언",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "건축물-리뷰-밈",
+   "short_id": "y3gkzypu",
+   "title": "건축물 리뷰 밈",
+   "aliases": [],
+   "summary": "세계적 건축물에 황당한 리뷰를 다는 번역 밈",
+   "origin": "2026년 해외 리뷰 번역 콘텐츠에서 시작",
+   "category": "comment",
+   "origin_year": 2026,
+   "sources": []
+  },
+  {
+   "slug": "킥플립-계훈-버블",
+   "short_id": "ubbe9xyu",
+   "title": "킥플립 계훈 버블",
+   "aliases": [
+    "계훈 버블"
+   ],
+   "summary": "보이그룹 킥플립 멤버 계훈이 팬 커뮤니티 앱에 올리는 독특한 말투의 메시지가 화제가 된 밈.",
+   "origin": "2025년 킥플립 멤버 계훈의 팬 소통 앱 메시지",
+   "category": "comment",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "여자가-봐도-설렌다",
+   "short_id": "g3by4gdf",
+   "title": "여자가 봐도 설렌다",
+   "aliases": [
+    "레디 설렌다 밈"
+   ],
+   "summary": "스우파2 댄서 레디의 섹시美에 붙은 극찬성 감탄 밈",
+   "origin": "Mnet '스트릿 우먼 파이터2' 방송분, 2023년",
+   "category": "comment",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "은지원-천재-아니면-바보",
+   "short_id": "bgvrfgc8",
+   "title": "은지원 천재 아니면 바보",
+   "aliases": [
+    "천재 아니면 바보",
+    "신서유기 은지원"
+   ],
+   "summary": "신서유기서 이승기가 은지원에 남긴 평가가 캐릭터로 굳어짐",
+   "origin": "2015년 tvN <신서유기> 방영",
+   "category": "comment",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "케이팝-데몬-헌터스-세상을-구했다-밈",
+   "short_id": "pcncy97e",
+   "title": "케이팝 데몬 헌터스 세상을 구했다 밈",
+   "aliases": [
+    "헌트릭스 밈",
+    "사자보이즈 밈"
+   ],
+   "summary": "케데헌처럼 케이팝 가수가 세상을 구했다는 드립 밈",
+   "origin": "2025년 6월 넷플릭스 '케이팝 데몬 헌터스' 공개 이후 확산",
+   "category": "comment",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "우리가-돈이-없지-가오가-없냐",
+   "short_id": "qejxp2pd",
+   "title": "우리가 돈이 없지 가오가 없냐",
+   "aliases": [
+    "가오가 없냐"
+   ],
+   "summary": "영화 베테랑에서 형사 서도철이 후배들에게 자존심을 지키자며 던지는 명대사",
+   "origin": "영화 <베테랑>(2015)",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "종근당-속청-나-소화-다-됐어요",
+   "short_id": "4wupfjkv",
+   "title": "종근당 속청 나 소화 다 됐어요",
+   "aliases": [
+    "김국진 속청"
+   ],
+   "summary": "개그맨 김국진이 소화제 속청 광고에서 능청스럽게 남긴 소화 완료 대사",
+   "origin": "1996년경 종근당 속청 TV광고, 김국진 출연",
+   "category": "phrase",
+   "origin_year": 1996,
+   "sources": []
+  },
+  {
+   "slug": "가문의-영광---가문의-영광을-위하여!",
+   "short_id": "r7gv8gwb",
+   "title": "가문의 영광 - 가문의 영광을 위하여!",
+   "aliases": [],
+   "summary": "영화 가문의 영광, 조폭 가족의 단체 구호",
+   "origin": "영화 '가문의 영광'(2002)",
+   "category": "phrase",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "박명수-\"음~스멜\"/\"출바알\"",
+   "short_id": "6gfw8xv9",
+   "title": "박명수 \"음~스멜\"/\"출바알\"",
+   "aliases": [
+    "음스멜",
+    "출바알"
+   ],
+   "summary": "무한도전에서 박명수가 밀었던 2008년 유행어",
+   "origin": "MBC 무한도전, 박명수",
+   "category": "phrase",
+   "origin_year": 2008,
+   "sources": []
+  },
+  {
+   "slug": "디셈버-(이대호)",
+   "short_id": "uhpez8vp",
+   "title": "디셈버 (이대호)",
+   "aliases": [
+    "December",
+    "DH"
+   ],
+   "summary": "미국 진출 후 붙은 이대호의 중의적 별명",
+   "origin": "2016년 시애틀 매리너스 진출 시기 미국 언론이 명명",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "형저메-(최희섭)",
+   "short_id": "85stvb3b",
+   "title": "형저메 (최희섭)",
+   "aliases": [
+    "형 저 메이저리거예요",
+    "형저메"
+   ],
+   "summary": "'형 저 메이저 리거예요'라는 말에서 나온 최희섭의 별명",
+   "origin": "최희섭이 선배에게 한 발언에서 유래한 야구 갤러리발 별명",
+   "category": "comment",
+   "origin_year": 2004,
+   "sources": []
+  },
+  {
+   "slug": "여사친/남사친",
+   "short_id": "bahg7942",
+   "title": "여사친/남사친",
+   "aliases": [
+    "여자 사람 친구",
+    "남자 사람 친구"
+   ],
+   "summary": "이성이지만 애인이 아닌 순수한 친구 사이를 강조하는 말",
+   "origin": "웹툰 등에서 파생돼 온라인 커뮤니티로 확산된 신조어",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "직진남/직진녀",
+   "short_id": "v7vkmzmq",
+   "title": "직진남/직진녀",
+   "aliases": [
+    "직진남",
+    "직진녀"
+   ],
+   "summary": "밀당 없이 곧장 마음을 표현하며 다가가는 사람",
+   "origin": "연애 예능·온라인 커뮤니티에서 파생된 신조어",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "품절남/품절녀",
+   "short_id": "8kyhxeff",
+   "title": "품절남/품절녀",
+   "aliases": [
+    "품절남",
+    "품절녀"
+   ],
+   "summary": "이미 결혼했거나 임자 있는 사람을 물건에 빗댄 말",
+   "origin": "상품 품절에 빗댄 온라인 신조어",
+   "category": "phrase",
+   "origin_year": 2011,
+   "sources": []
+  },
+  {
+   "slug": "영크크·늙크크",
+   "short_id": "swd3qg7n",
+   "title": "영크크·늙크크",
+   "aliases": [
+    "영크크",
+    "늙크크"
+   ],
+   "summary": "코르티스 노래 제목에서 파생된 젊음·나이듦 대비 신조어",
+   "origin": "2026년 2월 코르티스 곡 선공개 후 K팝 팬덤에서 확산",
+   "category": "phrase",
+   "origin_year": 2026,
+   "sources": []
+  },
+  {
+   "slug": "유교걸·유교보이",
+   "short_id": "hf7tyuat",
+   "title": "유교걸·유교보이",
+   "aliases": [
+    "유교걸",
+    "유교보이"
+   ],
+   "summary": "예의범절·서열을 중시하는 사람을 가리키는 신조어",
+   "origin": "트위터 (2018)",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "추구미·도달가능미",
+   "short_id": "t6zmvpbk",
+   "title": "추구미·도달가능미",
+   "aliases": [
+    "도달가능미",
+    "손민수 역전"
+   ],
+   "summary": "이상적으로 닮고 싶은 이미지(추구미)와 현실적으로 가능한 이미지(도달가능미)를 구분하는 신조어",
+   "origin": "SNS에서 확산된 자기 이상형·현실 비교 짤",
+   "category": "phrase",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "유재석·강호동 조합",
+   "short_id": "tk9ujnt8",
+   "title": "유재석·강호동 조합",
+   "aliases": [],
+   "summary": "X맨을 이끈 전설적인 진행 콤비 조합을 가리키는 표현",
+   "origin": "SBS X맨을 찾아라 (2003)",
+   "category": "comment",
+   "origin_year": 2003,
+   "sources": []
+  },
+  {
+   "slug": "얼굴 천재",
+   "short_id": "uwpytq5a",
+   "title": "얼굴 천재",
+   "aliases": [],
+   "summary": "타고난 뛰어난 외모를 가진 사람에게 붙이는 별명",
+   "origin": "K-pop 팬덤 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "쵸비 학생",
+   "short_id": "d6ft2kvm",
+   "title": "쵸비 학생",
+   "aliases": [],
+   "summary": "앳된 외모와 과묵한 성격의 미드라이너 쵸비를 부르는 애칭",
+   "origin": "LCK 팬덤 (2019~)",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "카톡 감옥",
+   "short_id": "kjuzsu89",
+   "title": "카톡 감옥",
+   "aliases": [],
+   "summary": "단체 카톡방을 못 나가게 반복 초대해 가두는 사이버 괴롭힘",
+   "origin": "카카오톡 기반 학교폭력 유형 보도",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "트럭 시위",
+   "short_id": "nsf5c2gn",
+   "title": "트럭 시위",
+   "aliases": [
+    "트럭시위"
+   ],
+   "summary": "넥슨 확률형 아이템 논란으로 촉발된 사옥 앞 트럭 시위",
+   "origin": "메이플스토리 확률형 아이템(큐브) 논란",
+   "category": "comment",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "결승 자판기",
+   "short_id": "y3mzdfk9",
+   "title": "결승 자판기",
+   "aliases": [
+    "결승자판기"
+   ],
+   "summary": "결승에 자주 오르는 SKT/T1을 빗댄 별명",
+   "origin": "SKT T1/T1 결승 진출 기록, LCK 팬덤",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "기욤 패트리",
+   "short_id": "e8vnp992",
+   "title": "기욤 패트리",
+   "aliases": [],
+   "summary": "최초의 외국인 스타크래프트 프로게이머",
+   "origin": "스타크래프트 스타리그/팬덤 (2000년대 초)",
+   "category": "phrase",
+   "origin_year": 2000,
+   "sources": []
+  },
+  {
+   "slug": "나는 키라다",
+   "short_id": "bdfbuxz2",
+   "title": "나는 키라다",
+   "aliases": [],
+   "summary": "장난스러운 자백·폭로에 쓰이는 데스노트 라이토의 대사",
+   "origin": "만화/애니메이션 데스노트, 국내 정발 (2004)",
+   "category": "phrase",
+   "origin_year": 2004,
+   "sources": []
+  },
+  {
+   "slug": "무대 찢었다",
+   "short_id": "ee5d32rs",
+   "title": "무대 찢었다",
+   "aliases": [
+    "무대 찢었어",
+    "찢었다"
+   ],
+   "summary": "압도적으로 잘한 무대를 극찬할 때 쓰는 표현",
+   "origin": "K-pop 팬덤 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "진짜 사나이",
+   "short_id": "w35yyb8f",
+   "title": "진짜 사나이",
+   "aliases": [],
+   "summary": "연예인들의 군 생활 체험을 다룬 MBC 리얼리티 예능",
+   "origin": "MBC 예능 '진짜 사나이' (2013)",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "국룰 음식조합",
+   "short_id": "jyquvgg7",
+   "title": "국룰 음식조합",
+   "aliases": [
+    "국민룰"
+   ],
+   "summary": "치맥처럼 누구나 인정하는 정석 음식 조합을 이르는 말",
+   "origin": "온라인 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "밴쯔 우걱우걱",
+   "short_id": "bvasfbe3",
+   "title": "밴쯔 우걱우걱",
+   "aliases": [],
+   "summary": "국내 초창기 먹방 유튜버의 시원한 대식 스타일",
+   "origin": "유튜브 밴쯔 채널",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "저는 조선사람입니다 (미스터 션샤인)",
+   "short_id": "6v2ckgk8",
+   "title": "저는 조선사람입니다 (미스터 션샤인)",
+   "aliases": [],
+   "summary": "광복절마다 재조명되는 미스터 션샤인 정체성 인용",
+   "origin": "tvN 미스터 션샤인 (2018)",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "양궁 선발전이 올림픽보다 어렵다",
+   "short_id": "6sbshy4e",
+   "title": "양궁 선발전이 올림픽보다 어렵다",
+   "aliases": [
+    "양궁 국내 선발전 지옥"
+   ],
+   "summary": "국내 대표 선발전이 실제 올림픽보다 치열하다는 유행어",
+   "origin": "언론·커뮤니티를 통해 반복 회자된 표현",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "나의 해방일지 \"추앙\" 밈",
+   "short_id": "6sfedxw3",
+   "title": "나의 해방일지 \"추앙\" 밈",
+   "aliases": [
+    "추앙해요"
+   ],
+   "summary": "드라마 속 \"추앙해요\" 대사가 확산된 유행어 밈",
+   "origin": "JTBC 나의 해방일지 (2022)",
+   "category": "phrase",
+   "origin_year": 2022,
+   "sources": []
+  },
+  {
+   "slug": "안산 심박수 밈",
+   "short_id": "aqu9f5p6",
+   "title": "안산 심박수 밈",
+   "aliases": [],
+   "summary": "결승 상황서도 낮았던 안산의 심박수가 화제된 일화",
+   "origin": "2020 도쿄올림픽 양궁 중계·보도 (2021)",
+   "category": "comment",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "괴물 수비수 김민재",
+   "short_id": "khu44sxn",
+   "title": "괴물 수비수 김민재",
+   "aliases": [
+    "몬스터 김민재"
+   ],
+   "summary": "나폴리 이적 후 붙은 김민재의 수비력 별명",
+   "origin": "이탈리아 세리에A 현지 언론",
+   "category": "phrase",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "나는 조선의 국모다",
+   "short_id": "bpexabwz",
+   "title": "나는 조선의 국모다",
+   "aliases": [],
+   "summary": "명성황후의 기개를 드러낸 사극 명대사",
+   "origin": "KBS2 명성황후 (2001~2002)",
+   "category": "phrase",
+   "origin_year": 2001,
+   "sources": []
+  },
+  {
+   "slug": "손은 눈보다 빠르다",
+   "short_id": "66jmct89",
+   "title": "손은 눈보다 빠르다",
+   "aliases": [
+    "손은 눈보다 빠르니까"
+   ],
+   "summary": "화투판 손기술의 빠름을 압축한 영화 '타짜' 명대사",
+   "origin": "영화 '타짜' (2006)",
+   "category": "phrase",
+   "origin_year": 2006,
+   "sources": []
+  },
+  {
+   "slug": "우리 사이에 그런 게 어딨어",
+   "short_id": "fvpd5sy7",
+   "title": "우리 사이에 그런 게 어딨어",
+   "aliases": [],
+   "summary": "펭수의 수평적 관계 강조 명언",
+   "origin": "EBS 자이언트 펭TV (2019)",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "노포 이용주(용주르이용주)",
+   "short_id": "7p4mgtfn",
+   "title": "노포 이용주(용주르이용주)",
+   "aliases": [
+    "용주르이용주"
+   ],
+   "summary": "이용주가 유영우 등과 벌이는 먹방·습격 브이로그 콘텐츠",
+   "origin": "피식대학 유튜브",
+   "category": "phrase",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "그냥 하는 거지",
+   "short_id": "q93gqprr",
+   "title": "그냥 하는 거지",
+   "aliases": [],
+   "summary": "참는 게 아니라 그냥 한다는 펭수 명언",
+   "origin": "EBS 자이언트 펭TV (2020)",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "부먹 찍먹 논쟁",
+   "short_id": "3w2jh5xq",
+   "title": "부먹 찍먹 논쟁",
+   "aliases": [
+    "부먹vs찍먹"
+   ],
+   "summary": "탕수육 소스를 부먹할지 찍먹할지에 대한 취향 논쟁",
+   "origin": "온라인 커뮤니티 취향 논쟁",
+   "category": "phrase",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "판다 굿즈 오픈런",
+   "short_id": "8syv69pq",
+   "title": "판다 굿즈 오픈런",
+   "aliases": [
+    "판다런"
+   ],
+   "summary": "판다 굿즈 매장 앞에 줄이 길게 늘어선 오픈런 현상",
+   "origin": "에버랜드 판다월드 굿즈샵",
+   "category": "comment",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "지금 우리 통화할래(토할래)",
+   "short_id": "upag6mp2",
+   "title": "지금 우리 통화할래(토할래)",
+   "aliases": [
+    "지금 우리 토할래"
+   ],
+   "summary": "연인 통화 녹음을 패러디한 피식대학의 초기 인기 콘텐츠",
+   "origin": "피식대학 유튜브",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "오지 않는 당신을 기다리며(오당기)",
+   "short_id": "ytgwwkmz",
+   "title": "오지 않는 당신을 기다리며(오당기)",
+   "aliases": [
+    "오당기"
+   ],
+   "summary": "배달 음식을 기다리며 진솔한 이야기를 나누는 감성 브이로그",
+   "origin": "빠더너스 유튜브",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "문자 건당 요금 시대",
+   "short_id": "vw2tpmyc",
+   "title": "문자 건당 요금 시대",
+   "aliases": [
+    "문자 100원 시대",
+    "문자 건당 요금 시대"
+   ],
+   "summary": "문자 한 통도 아껴 쓰던 SMS 건당 요금 시절",
+   "origin": "2000년대 SMS 요금제 문화",
+   "category": "phrase",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "우린 답을 찾을 것이다, 늘 그랬듯이",
+   "short_id": "tdw7ugj6",
+   "title": "우린 답을 찾을 것이다, 늘 그랬듯이",
+   "aliases": [],
+   "summary": "영화 인터스텔라 속 희망을 담은 대표 대사",
+   "origin": "영화 인터스텔라 (2014)",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "내가 왕이 될 상인가",
+   "short_id": "3t5pbb7n",
+   "title": "내가 왕이 될 상인가",
+   "aliases": [],
+   "summary": "자신의 운명적 가능성을 되묻는 영화 '관상' 명대사",
+   "origin": "영화 '관상' (2013)",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "로니 앤 스티브",
+   "short_id": "sznnnt73",
+   "title": "로니 앤 스티브",
+   "aliases": [],
+   "summary": "헬스 브이로그를 빙자한 사기꾼 외국계 트레이너 콩트",
+   "origin": "피식대학 유튜브",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "아이 엠 아이언맨",
+   "short_id": "53z93qng",
+   "title": "아이 엠 아이언맨",
+   "aliases": [],
+   "summary": "마블 영화 속 토니 스타크의 희생 선언 대사",
+   "origin": "마블 영화 어벤져스: 엔드게임 (2019)",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "사심 좀 채우겠습니다 (태양의 후예)",
+   "short_id": "fjtvfy9k",
+   "title": "사심 좀 채우겠습니다 (태양의 후예)",
+   "aliases": [],
+   "summary": "태양의 후예 유시진의 저돌적 고백 대사 밈",
+   "origin": "KBS2 태양의 후예 (2016)",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "빨간 약, 파란 약",
+   "short_id": "3ujuwydy",
+   "title": "빨간 약, 파란 약",
+   "aliases": [
+    "빨간약 파란약"
+   ],
+   "summary": "영화 매트릭스 속 진실과 안주의 선택을 상징하는 장면",
+   "origin": "영화 매트릭스 (1999)",
+   "category": "phrase",
+   "origin_year": 1999,
+   "sources": []
+  },
+  {
+   "slug": "광클 (수강신청 전쟁)",
+   "short_id": "66ma8xa3",
+   "title": "광클 (수강신청 전쟁)",
+   "aliases": [
+    "수강신청 전쟁",
+    "클릭전쟁",
+    "수강신청 새벽 대기"
+   ],
+   "summary": "강의를 잡기 위해 정신없이 클릭하는 행위",
+   "origin": "대학교 온라인 수강신청 시스템 문화 (2000년대)",
+   "category": "phrase",
+   "origin_year": 2005,
+   "sources": []
+  },
+  {
+   "slug": "기린 (이광수)",
+   "short_id": "uh6pwgk4",
+   "title": "기린 (이광수)",
+   "aliases": [
+    "기린 광수"
+   ],
+   "summary": "큰 키와 얼굴형 때문에 붙은 이광수의 예능 별명",
+   "origin": "SBS 런닝맨 (2010년대)",
+   "category": "phrase",
+   "origin_year": 2011,
+   "sources": []
+  },
+  {
+   "slug": "뭐해!",
+   "short_id": "d94d6v5m",
+   "title": "뭐해!",
+   "aliases": [],
+   "summary": "상대가 사기 카드로 역전을 노릴 때 외치는 하스스톤 유행어",
+   "origin": "하스스톤 커뮤니티, 요그사론 등 무작위 효과 카드 등장 반응",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "영미! 영미!",
+   "short_id": "csaa4r6z",
+   "title": "영미! 영미!",
+   "aliases": [
+    "영미영미"
+   ],
+   "summary": "2018 평창 올림픽 컬링 응원 구호",
+   "origin": "2018 평창 동계올림픽 여자 컬링 경기 중계",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "반티(체육대회)",
+   "short_id": "8xc5f4n9",
+   "title": "반티(체육대회)",
+   "aliases": [
+    "반 단체티"
+   ],
+   "summary": "학교 체육대회 등에서 반별로 맞춰 입는 단체 티셔츠 문화",
+   "origin": "학교 체육대회 문화",
+   "category": "phrase",
+   "origin_year": 2005,
+   "sources": []
+  },
+  {
+   "slug": "겁나(전라도-강조부사-밈)",
+   "short_id": "tn6tsjws",
+   "title": "겁나(전라도 강조부사 밈)",
+   "aliases": [
+    "겁나게"
+   ],
+   "summary": "'매우'라는 뜻의 전라도식 강조부사, 사투리 밈의 대표 단어",
+   "origin": "전라도 지역 구어의 온라인 재조명",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "실검(실시간-검색어)",
+   "short_id": "qw6c9fbu",
+   "title": "실검(실시간 검색어)",
+   "aliases": [
+    "실시간 검색어 1위",
+    "실검 등극"
+   ],
+   "summary": "포털 실시간 검색어 순위에 오르는 것, 화제성의 척도",
+   "origin": "포털 실시간 검색어 서비스에서 파생된 신조어",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "그려(충청도-사투리-여유-밈)",
+   "short_id": "kjpg5x45",
+   "title": "그려(충청도 사투리 여유 밈)",
+   "aliases": [
+    "충청도 느긋함"
+   ],
+   "summary": "'그래'라는 뜻의 충청도 대답, 느긋한 화법의 상징으로 밈화",
+   "origin": "충청도 방언 특유의 느린 화법을 패러디한 콘텐츠에서 확산",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "아따(전라도-감탄사-밈)",
+   "short_id": "5zbhdb94",
+   "title": "아따(전라도 감탄사 밈)",
+   "aliases": [
+    "아따 참말로"
+   ],
+   "summary": "놀람·못마땅함을 나타내는 감탄사, 전라도 사투리 상징으로 인식",
+   "origin": "전라도 지역 구어 관습이 온라인 유머 콘텐츠로 재조명",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  }
+ ]
+}

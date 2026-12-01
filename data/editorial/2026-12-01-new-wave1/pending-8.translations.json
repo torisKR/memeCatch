@@ -1,0 +1,323 @@
+{
+  "batch_id": "new-wave1-pending-8-translations-2026-12-01",
+  "checked_at": "2026-11-30T17:26:33.937Z",
+  "memes": [],
+  "catalog": {
+    "memes": [
+      {
+        "slug": "붐팔라-인트로-챌린지",
+        "title": "붐팔라 인트로 챌린지"
+      },
+      {
+        "slug": "최예나-캐치캐치-챌린지",
+        "title": "최예나 캐치캐치 챌린지"
+      },
+      {
+        "slug": "하지하지마-챌린지",
+        "title": "하지하지마 챌린지"
+      },
+      {
+        "slug": "두-유어-댄스-챌린지",
+        "title": "두 유어 댄스 챌린지"
+      },
+      {
+        "slug": "훌리건-챌린지",
+        "title": "훌리건 챌린지"
+      },
+      {
+        "slug": "코르티스-redred-챌린지",
+        "title": "코르티스 REDRED 챌린지"
+      }
+    ]
+  },
+  "translations": [
+    {
+      "meme_slug": "붐팔라-인트로-챌린지",
+      "locale": "en",
+      "localized_slug": "boompala-intro-challenge",
+      "title": "BOOMPALA Intro Challenge (붐팔라 인트로 챌린지)",
+      "summary": "A May 2026 short-form challenge imitating the opening of LE SSERAFIM's 'BOOMPALA', where one member quietly grooves among meditating bandmates.",
+      "description": "'BOOMPALA', the title track of LE SSERAFIM's second full album 'PUREFLOW' pt.1, released on 22 May 2026, is a phrase that works like a positive incantation, making you see everything in a good light. The song samples the Latin pop hit 'Macarena' and includes an easy move of crossing both arms. The performance opens with the members meditating, and in the middle of them one member slightly opens their eyes and dances alone to an inner rhythm. Ilgan Sports singled out this intro as the kill point and reported that challenges imitating the meditation part were already thriving among global fans on social media. Sports Kyunghyang noted that the intro acting and the varied facial expressions at a music-show stage caught the eye.",
+      "origin": "From the meditation intro of the performance for 'BOOMPALA', the title track of LE SSERAFIM's second full album 'PUREFLOW' pt.1, released on 22 May 2026.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "붐팔라-인트로-챌린지",
+      "locale": "ja",
+      "localized_slug": "boompala-intro-challenge",
+      "title": "「BOOMPALA」イントロチャレンジ(붐팔라 인트로 챌린지)",
+      "summary": "LE SSERAFIM(ル セラフィム)『BOOMPALA』のイントロで、瞑想するメンバーの中の一人がこっそりリズムに乗る場面をまねする2026年5月のショート動画チャレンジ。",
+      "description": "LE SSERAFIM(ル セラフィム)が2026年5月22日にリリースした正規2集『PUREFLOW』pt.1のタイトル曲『BOOMPALA』(붐팔라)は、すべてを良い方向に考えさせるポジティブな呪文のような言葉だ。曲はラテンポップの「マカレナ」をサンプリングしており、両腕を交差させる簡単な振りも入っている。パフォーマンスはメンバーが瞑想するイントロで始まり、その中で一人が目を少し開けて、内なるリズムに合わせて一人で踊る。イルガンスポーツはこのイントロをキルポイントに挙げ、SNSで瞑想パートをまねるチャレンジがグローバルなファンの間ですでに盛んだと伝えた。スポーツ京郷は、音楽番組のステージでイントロの演技や多彩な表情が目を引いたと紹介した。",
+      "origin": "2026年5月22日にリリースされたLE SSERAFIM(ル セラフィム)の正規2集『PUREFLOW』pt.1のタイトル曲『BOOMPALA』のパフォーマンス、瞑想のイントロから生まれた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "붐팔라-인트로-챌린지",
+      "locale": "zh",
+      "localized_slug": "boompala-intro-challenge",
+      "title": "《BOOMPALA》开场挑战(붐팔라 인트로 챌린지)",
+      "summary": "2026 年 5 月流行的短视频挑战，模仿 LE SSERAFIM《BOOMPALA》开场中，在冥想的成员之间有一人偷偷跟着节奏律动的场面。",
+      "description": "LE SSERAFIM 于 2026 年 5 月 22 日发行的第二张正规专辑《PUREFLOW》pt.1 的主打歌《BOOMPALA》（붐팔라），是一句像正能量咒语一样、让人把一切都往好处想的话。歌曲采样了拉丁流行名曲《Macarena》，还加入了双臂交叉的简单动作。表演以成员们冥想的开场开始，其中一人微微睁开眼睛，随着内心的节奏独自起舞。日刊体育（Ilgan Sports）把这段开场列为最大看点，并报道说，在社交媒体上模仿冥想部分的挑战已经在全球粉丝之间盛行。Sports Kyunghyang 则介绍说，在音乐节目舞台上，开场的表演和丰富的表情引人注目。",
+      "origin": "源自 2026 年 5 月 22 日发行的 LE SSERAFIM 第二张正规专辑《PUREFLOW》pt.1 主打歌《BOOMPALA》表演中的冥想开场。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "붐팔라-인트로-챌린지",
+      "locale": "zh-tw",
+      "localized_slug": "boompala-intro-challenge",
+      "title": "《BOOMPALA》開場挑戰(붐팔라 인트로 챌린지)",
+      "summary": "2026 年 5 月流行的短影音挑戰，模仿 LE SSERAFIM《BOOMPALA》開場中，在冥想的成員之間有一人偷偷跟著節奏律動的場面。",
+      "description": "LE SSERAFIM 於 2026 年 5 月 22 日發行的第二張正規專輯《PUREFLOW》pt.1 的主打歌《BOOMPALA》（붐팔라），是一句像正能量咒語一樣、讓人把一切都往好處想的話。歌曲取樣了拉丁流行名曲《Macarena》，還加入了雙臂交叉的簡單動作。表演以成員們冥想的開場開始，其中一人微微睜開眼睛，隨著內心的節奏獨自起舞。日刊體育（Ilgan Sports）把這段開場列為最大看點，並報導說，在社群媒體上模仿冥想部分的挑戰已經在全球粉絲之間盛行。Sports Kyunghyang 則介紹說，在音樂節目舞台上，開場的表演和豐富的表情引人注目。",
+      "origin": "源自 2026 年 5 月 22 日發行的 LE SSERAFIM 第二張正規專輯《PUREFLOW》pt.1 主打歌《BOOMPALA》表演中的冥想開場。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "최예나-캐치캐치-챌린지",
+      "locale": "en",
+      "localized_slug": "choi-yena-catch-catch-challenge",
+      "title": "Choi Ye-na 'Catch Catch' Challenge (최예나 캐치캐치 챌린지)",
+      "summary": "A challenge from March 2026 imitating the point dance of Choi Ye-na's 'Catch Catch', which spread further as male stars including Lee Joon took it on.",
+      "description": "'Catch Catch', the title track of Choi Ye-na's fifth mini album 'LOVE CATCHER', released on 11 March 2026, spread as a challenge thanks to its retro sound, addictive chorus and an easy-to-follow point dance. The Fact reported that in July, four months after release, the song was still going strong, as the only song by a solo female singer released this year to reach the top five on the music charts, and that views of related 'Catch Catch' challenge videos on China's Douyin had passed 1.09 billion. The same outlet's Chuseok feature said that about a month after release more than 100,000 challenge videos had been uploaded to YouTube Shorts, and that the version Lee Joon showed on 'Workman' became popular under the name 'Owner Deprivation Challenge' (주인 박탈 챌린지). WOODZ, Kim Jong-min, ZEROBASEONE's Zhang Hao and ENHYPEN's Jungwon also took on the challenge.",
+      "origin": "The challenge began with the point dance of 'Catch Catch', the title track of Choi Ye-na's fifth mini album 'LOVE CATCHER', released on 11 March 2026.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "최예나-캐치캐치-챌린지",
+      "locale": "ja",
+      "localized_slug": "choi-yena-catch-catch-challenge",
+      "title": "チェ・イェナ『Catch Catch』チャレンジ(최예나 캐치캐치 챌린지)",
+      "summary": "チェ・イェナ『Catch Catch』のポイント振付をまねする2026年3月からのチャレンジで、イ・ジュンら男性スターの挑戦でさらに広まった。",
+      "description": "チェ・イェナが2026年3月11日にリリースしたミニ5集『LOVE CATCHER』のタイトル曲『Catch Catch』は、レトロなサウンド、中毒性のあるサビ、簡単にまねできるポイント振付で、チャレンジが広まった。ザ・ファクトは、リリースから4か月目の7月も人気が続いており、今年リリースされたソロ女性歌手の曲では唯一音源チャートのトップ5に入り、中国のDouyin(抖音)の『Catch Catch』チャレンジ関連の再生数が10.9億回を超えたと伝えた。同媒体の秋夕(チュソク)特集は、リリースから約1か月でYouTubeショートにチャレンジ動画が10万本以上投稿され、イ・ジュンが『ワークマン』で披露したバージョンは「주인 박탈 챌린지」(オーナー剥奪チャレンジ)と呼ばれて人気を集めたと伝えた。WOODZ、キム・ジョンミン、ZEROBASEONEのジャンハオ、ENHYPENのジョンウォンらもこのチャレンジに挑戦した。",
+      "origin": "2026年3月11日にリリースされたチェ・イェナのミニ5集『LOVE CATCHER』のタイトル曲『Catch Catch』のポイント振付からチャレンジが始まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "최예나-캐치캐치-챌린지",
+      "locale": "zh",
+      "localized_slug": "choi-yena-catch-catch-challenge",
+      "title": "崔叡娜《Catch Catch》挑战(최예나 캐치캐치 챌린지)",
+      "summary": "模仿崔叡娜《Catch Catch》重点舞蹈动作、自 2026 年 3 月起流行的挑战，在李俊等男明星的参与下传播得更广。",
+      "description": "崔叡娜 2026 年 3 月 11 日发行的第五张迷你专辑《LOVE CATCHER》的主打歌《Catch Catch》，凭借复古的音色、令人上瘾的副歌和容易模仿的重点舞蹈动作，掀起了挑战热潮。The Fact 报道称，发行四个月后的 7 月，这首歌依然热度不减，是今年发行的女歌手单曲中唯一进入音源榜前五的，中国抖音上与《Catch Catch》挑战相关的播放量已超过 10.9 亿次。该媒体的秋夕特辑称，发行约一个月后，YouTube Shorts 上已有超过 10 万条挑战视频，李俊在《Workman》中展示的版本被称为“剥夺主人挑战”（주인 박탈 챌린지）而大受欢迎。WOODZ、金钟民、ZEROBASEONE 的张昊、ENHYPEN 的梁祯元等人也参与了这个挑战。",
+      "origin": "源自 2026 年 3 月 11 日发行的崔叡娜第五张迷你专辑《LOVE CATCHER》主打歌《Catch Catch》的重点舞蹈动作。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "최예나-캐치캐치-챌린지",
+      "locale": "zh-tw",
+      "localized_slug": "choi-yena-catch-catch-challenge",
+      "title": "崔叡娜《Catch Catch》挑戰(최예나 캐치캐치 챌린지)",
+      "summary": "模仿崔叡娜《Catch Catch》重點舞蹈動作、自 2026 年 3 月起流行的挑戰，在李準等男明星的參與下傳播得更廣。",
+      "description": "崔叡娜 2026 年 3 月 11 日發行的第五張迷你專輯《LOVE CATCHER》的主打歌《Catch Catch》，憑藉復古的音色、令人上癮的副歌和容易模仿的重點舞蹈動作，掀起了挑戰熱潮。The Fact 報導稱，發行四個月後的 7 月，這首歌依然熱度不減，是今年發行的女歌手單曲中唯一進入音源榜前五的，中國抖音上與《Catch Catch》挑戰相關的播放量已超過 10.9 億次。該媒體的秋夕特輯稱，發行約一個月後，YouTube Shorts 上已有超過 10 萬支挑戰影片，李準在《Workman》中展示的版本被稱為「剝奪主人挑戰」（주인 박탈 챌린지）而大受歡迎。WOODZ、金鍾旻、ZEROBASEONE 的張昊、ENHYPEN 的梁禎元等人也參與了這個挑戰。",
+      "origin": "源自 2026 年 3 月 11 日發行的崔叡娜第五張迷你專輯《LOVE CATCHER》主打歌《Catch Catch》的重點舞蹈動作。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "locale": "en",
+      "localized_slug": "hajihajima-stop-stop-it-challenge",
+      "title": "Hajihajima (Stop Stop It) Challenge (하지하지마 챌린지)",
+      "summary": "A comeback challenge in which junior idols such as KickFlip danced to GOT7's 2014 'Hajihajima' again in 2026.",
+      "description": "'Hajihajima (Stop stop it)', which GOT7 released in 2014, drew attention again in 2026 through a challenge by junior idols. Dailian reported that KickFlip's cover of GOT7's 'A' at their first fan concert in January 2026 was the trigger for the challenge to spread, after which junior idols pulled out 'Hajihajima' and danced to it again. A video of KickFlip's Gyehun and Donghwa dancing to 'Hajihajima' with GOT7's JB was also released. In an interview JB said that a comeback like this really seems to be down to luck and mentioned filming the challenge with KickFlip, and Sports Chosun reported that JB laughed while blaming the suspender outfit from 12 years ago.",
+      "origin": "GOT7's 'Hajihajima' from 2014 spread again in short-form videos in 2026, triggered by junior group KickFlip's cover of GOT7 and the challenge that followed.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "locale": "ja",
+      "localized_slug": "hajihajima-stop-stop-it-challenge",
+      "title": "「ハジハジマ(Stop stop it)」チャレンジ(하지하지마 챌린지)",
+      "summary": "2014年のGOT7『ハジハジマ』を2026年にKickFlipなど後輩アイドルが再び踊って広まった、リバイバルチャレンジ。",
+      "description": "GOT7が2014年に出した『ハジハジマ(Stop stop it)』が、2026年に後輩アイドルのチャレンジで再び注目された。デイリアンは、2026年1月にKickFlipが初のファンコンサートで披露したGOT7『A』のカバーをきっかけにチャレンジが広がり、その後、後輩アイドルたちが『ハジハジマ』まで改めて踊ったと伝えた。KickFlipのGyehunとDonghwaがGOT7のJBと一緒に『ハジハジマ』を踊る映像も公開された。JBはインタビューで、こうした再ブレイクは本当に運だと思うと語り、KickFlipとチャレンジを撮ったことに触れ、12年前のサスペンダーの衣装のせいにして笑ったとスポーツ朝鮮が伝えた。",
+      "origin": "2014年のGOT7『ハジハジマ』が、2026年に後輩グループKickFlipのGOT7カバーとチャレンジをきっかけにショート動画で再び広まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "locale": "zh",
+      "localized_slug": "hajihajima-stop-stop-it-challenge",
+      "title": "《Hajihajima》挑战(하지하지마 챌린지)",
+      "summary": "2014 年 GOT7 的《Hajihajima（Stop stop it）》在 2026 年被 KickFlip 等后辈偶像重新跳起而再度流行的回潮挑战。",
+      "description": "GOT7 在 2014 年推出的《Hajihajima（Stop stop it）》，在 2026 年因后辈偶像的挑战再次受到关注。Dailian 报道称，2026 年 1 月 KickFlip 在首场粉丝演唱会上表演的 GOT7《A》翻跳成为契机，挑战开始扩散，随后后辈偶像们又重新跳起了《Hajihajima》。KickFlip 的 Gyehun 和 Donghwa 与 GOT7 的 JB 一起跳《Hajihajima》的视频也已公开。JB 在采访中表示，这样的回潮真的要靠运气，并提到和 KickFlip 一起拍摄挑战的事，还笑着把原因归到 12 年前的背带装上。Sports Chosun 对此作了报道。",
+      "origin": "2014 年 GOT7 的《Hajihajima》，在 2026 年以后辈组合 KickFlip 翻跳 GOT7 歌曲和随后的挑战为契机，在短视频中再度流传。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "locale": "zh-tw",
+      "localized_slug": "hajihajima-stop-stop-it-challenge",
+      "title": "《Hajihajima》挑戰(하지하지마 챌린지)",
+      "summary": "2014 年 GOT7 的《Hajihajima（Stop stop it）》在 2026 年被 KickFlip 等後輩偶像重新跳起而再度流行的回潮挑戰。",
+      "description": "GOT7 在 2014 年推出的《Hajihajima（Stop stop it）》，在 2026 年因後輩偶像的挑戰再次受到關注。Dailian 報導稱，2026 年 1 月 KickFlip 在首場粉絲演唱會上表演的 GOT7《A》翻跳成為契機，挑戰開始擴散，隨後後輩偶像們又重新跳起了《Hajihajima》。KickFlip 的 Gyehun 和 Donghwa 與 GOT7 的 JB 一起跳《Hajihajima》的影片也已公開。JB 在訪問中表示，這樣的回潮真的要靠運氣，並提到和 KickFlip 一起拍攝挑戰的事，還笑著把原因歸到 12 年前的吊帶裝上。Sports Chosun 對此作了報導。",
+      "origin": "2014 年 GOT7 的《Hajihajima》，在 2026 年以後輩團體 KickFlip 翻跳 GOT7 歌曲和隨後的挑戰為契機，在短影音中再度流傳。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "두-유어-댄스-챌린지",
+      "locale": "en",
+      "localized_slug": "do-your-dance-riize-challenge",
+      "title": "Do Your Dance Challenge (두 유어 댄스 챌린지)",
+      "summary": "A short-form challenge from June 2026 imitating the pointing choreography of RIIZE's 'Do your dance' and its 'Head, hips, shoulders, toes' section.",
+      "description": "RIIZE's 'Do your dance', the title track of their second mini album released on 15 June 2026, spread in short-form video through easy hand moves and pointing choreography matched to the lyric 'Do your dance like a pro'. Donga Ilbo (News1) and Topstar News reported that as of 4 July related TikTok content had passed 100 million cumulative views and content using the track on YouTube Shorts had passed 3,000 items. Versions appeared such as an OOTD version in which people check their outfits to the lyric 'Head, hips, shoulders, toes' and a World Cup-season version in which people trap a football, and TVXQ's Max Changmin, EXO's Chanyeol and Kai, NCT WISH, Park Myung-soo, Jung Jun-ha and Yang Se-chan also took part in the challenge.",
+      "origin": "The challenge began with the point choreography of 'Do your dance', the title track of RIIZE's second mini album, released on 15 June 2026.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "두-유어-댄스-챌린지",
+      "locale": "ja",
+      "localized_slug": "do-your-dance-riize-challenge",
+      "title": "「Do your dance」チャレンジ(두 유어 댄스 챌린지)",
+      "summary": "RIIZE(ライズ)『Do your dance』のポイント振付と「Head, hips, shoulders, toes」のパートをまねする、2026年6月からのショート動画チャレンジ。",
+      "description": "RIIZE(ライズ)が2026年6月15日にリリースしたミニ2集のタイトル曲『Do your dance』は、「Do your dance like a pro」の歌詞に合わせた簡単な手の動きとポイント振付で、ショート動画で広まった。東亜日報(ニュース1)とトップスターニュースは、7月4日時点でTikTokの関連コンテンツの累計再生数が1億回を超え、YouTubeショートでもこの音源を使ったコンテンツが3,000件を超えたと伝えた。「Head, hips, shoulders, toes」の歌詞に合わせてアウトフィットを確認するOOTDバージョンや、ワールドカップのシーズンにサッカーボールをトラップするバージョンが登場し、東方神起のMAX チャンミン、EXOのチャニョルとカイ、NCT WISH、パク・ミョンス、チョン・ジュンハ、ヤン・セチャンらもチャレンジに参加した。",
+      "origin": "2026年6月15日にリリースされたRIIZE(ライズ)のミニ2集のタイトル曲『Do your dance』のポイント振付からチャレンジが始まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "두-유어-댄스-챌린지",
+      "locale": "zh",
+      "localized_slug": "do-your-dance-riize-challenge",
+      "title": "《Do your dance》挑战(두 유어 댄스 챌린지)",
+      "summary": "模仿 RIIZE《Do your dance》的指点舞蹈动作和“Head, hips, shoulders, toes”段落、自 2026 年 6 月起流行的短视频挑战。",
+      "description": "RIIZE 于 2026 年 6 月 15 日发行的第二张迷你专辑的主打歌《Do your dance》，凭借配合“Do your dance like a pro”歌词的简单手部动作和指点舞蹈动作，在短视频中流传开来。东亚日报（News1）和 Topstar News 报道称，截至 7 月 4 日，TikTok 上的相关内容累计播放量已超过 1 亿次，YouTube Shorts 上使用这首歌曲的内容也超过 3,000 条。随后出现了配合“Head, hips, shoulders, toes”歌词展示穿搭的 OOTD 版本，以及在世界杯期间颠足球的版本，东方神起的最强昌珉、EXO 的灿烈和 Kai、NCT WISH、朴明洙、郑俊河、梁世灿等人也参与了这个挑战。",
+      "origin": "源自 2026 年 6 月 15 日发行的 RIIZE 第二张迷你专辑主打歌《Do your dance》的重点舞蹈动作。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "두-유어-댄스-챌린지",
+      "locale": "zh-tw",
+      "localized_slug": "do-your-dance-riize-challenge",
+      "title": "《Do your dance》挑戰(두 유어 댄스 챌린지)",
+      "summary": "模仿 RIIZE《Do your dance》的指點舞蹈動作和「Head, hips, shoulders, toes」段落、自 2026 年 6 月起流行的短影音挑戰。",
+      "description": "RIIZE 於 2026 年 6 月 15 日發行的第二張迷你專輯的主打歌《Do your dance》，憑藉配合「Do your dance like a pro」歌詞的簡單手部動作和指點舞蹈動作，在短影音中流傳開來。東亞日報（News1）和 Topstar News 報導稱，截至 7 月 4 日，TikTok 上的相關內容累計播放量已超過 1 億次，YouTube Shorts 上使用這首歌曲的內容也超過 3,000 則。隨後出現了配合「Head, hips, shoulders, toes」歌詞展示穿搭的 OOTD 版本，以及在世界盃期間顛足球的版本，東方神起的最強昌珉、EXO 的燦烈和 Kai、NCT WISH、朴明洙、鄭俊河、梁世燦等人也參與了這個挑戰。",
+      "origin": "源自 2026 年 6 月 15 日發行的 RIIZE 第二張迷你專輯主打歌《Do your dance》的重點舞蹈動作。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "훌리건-챌린지",
+      "locale": "en",
+      "localized_slug": "hooligan-bts-challenge",
+      "title": "Hooligan Challenge (훌리건 챌린지)",
+      "summary": "A short-form challenge from April 2026 that grew out of fan-made choreography to BTS's 'Hooligan' and a late-night motorbike video by Jung Kook.",
+      "description": "A challenge built on 'Hooligan', a track from BTS's new album 'ARIRANG'. On 22 April 2026 Jung Kook posted a video of riding a motorbike through downtown Seoul late at night to 'Hooligan' on Jung Kook's personal Instagram and TikTok, with the caption 'I wanted to try it'; according to Star News it passed 76 million views within 24 hours and 84 million by the evening of the 23rd. Real bikers were inspired and shared their own motorbike versions of 'Hooligan'. Yonhap News Agency reported that RM said on a Weverse Live that choreography made by a fan had spun off into a new challenge and spread further.",
+      "origin": "In April 2026 the challenge spread through fan-made choreography to 'Hooligan', a track from BTS's 'ARIRANG', and Jung Kook's motorbike video.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "훌리건-챌린지",
+      "locale": "ja",
+      "localized_slug": "hooligan-bts-challenge",
+      "title": "「Hooligan」チャレンジ(훌리건 챌린지)",
+      "summary": "BTS『Hooligan』に合わせたファン制作の振付チャレンジと、ジョングクの深夜バイク映像から広まった2026年4月のショート動画チャレンジ。",
+      "description": "BTSの新アルバム『ARIRANG』収録曲『Hooligan』を使ったチャレンジだ。2026年4月22日、ジョングクが個人のインスタグラムとTikTokに「やってみたかった」という文とともに、『Hooligan』に合わせて深夜のソウル都心をバイクで走る映像を投稿し、スターニュースによると24時間で7600万回、23日夜には8400万回を超えた。実際のバイカーたちも刺激を受け、それぞれの『Hooligan』バイクバージョンを共有して広まった。聯合ニュースは、RMがWeverseライブで、ファンが作った振付が新しいチャレンジに派生してさらに広まったと語ったと伝えた。",
+      "origin": "2026年4月、BTS『ARIRANG』収録曲『Hooligan』を使ったファン制作の振付とジョングクのバイク映像でチャレンジが広まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "훌리건-챌린지",
+      "locale": "zh",
+      "localized_slug": "hooligan-bts-challenge",
+      "title": "《Hooligan》挑战(훌리건 챌린지)",
+      "summary": "由 BTS《Hooligan》的粉丝自制舞蹈和田柾国深夜骑摩托车的视频带动、2026 年 4 月流行的短视频挑战。",
+      "description": "这是使用 BTS 新专辑《ARIRANG》收录曲《Hooligan》的挑战。2026 年 4 月 22 日，田柾国在个人 Instagram 和 TikTok 上配着“想试试看”的文字，发布了随《Hooligan》在深夜的首尔市中心骑摩托车的视频，据 Star News 报道，该视频 24 小时内播放量达到 7600 万次，23 日晚间超过 8400 万次。真正的骑手们也受到启发，纷纷分享自己的《Hooligan》摩托车版本，挑战由此传开。韩联社报道称，RM 在 Weverse 直播中表示，粉丝制作的舞蹈衍生成了新的挑战，传播得更广。",
+      "origin": "2026 年 4 月，使用 BTS《ARIRANG》收录曲《Hooligan》的粉丝自制舞蹈和田柾国的摩托车视频，让这个挑战传开。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "훌리건-챌린지",
+      "locale": "zh-tw",
+      "localized_slug": "hooligan-bts-challenge",
+      "title": "《Hooligan》挑戰(훌리건 챌린지)",
+      "summary": "由 BTS《Hooligan》的粉絲自製舞蹈和田柾國深夜騎機車的影片帶動、2026 年 4 月流行的短影音挑戰。",
+      "description": "這是使用 BTS 新專輯《ARIRANG》收錄曲《Hooligan》的挑戰。2026 年 4 月 22 日，田柾國在個人 Instagram 和 TikTok 上配著「想試試看」的文字，發布了隨《Hooligan》在深夜的首爾市中心騎機車的影片，據 Star News 報導，該影片 24 小時內播放量達到 7600 萬次，23 日晚間超過 8400 萬次。真正的騎士們也受到啟發，紛紛分享自己的《Hooligan》機車版本，挑戰由此傳開。韓聯社報導稱，RM 在 Weverse 直播中表示，粉絲製作的舞蹈衍生成了新的挑戰，傳播得更廣。",
+      "origin": "2026 年 4 月，使用 BTS《ARIRANG》收錄曲《Hooligan》的粉絲自製舞蹈和田柾國的機車影片，讓這個挑戰傳開。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "locale": "en",
+      "localized_slug": "cortis-redred-challenge",
+      "title": "CORTIS REDRED Challenge (코르티스 REDRED 챌린지)",
+      "summary": "A challenge from April 2026 in which you shake both hands beside your ears and cross your arms in an X to the 'pallanggwi pallanggwi' lyric of CORTIS's 'REDRED'.",
+      "description": "CORTIS uploaded the concept performance film for 'REDRED' to the HYBE LABELS YouTube channel on 21 April 2026, and its choreography follows the lyrics literally. According to Sports Kyunghyang, when singing the lyrics 'that's red-red' and 'pallanggwi pallanggwi' (팔랑귀 팔랑귀), you shake both hands around your ears and draw an X with both arms. Yonhap News Agency reported that the challenge made a stir and that the song even reached No. 1 on the Melon Top 100, unusual for a boy group's song. Money Today Broadcasting pointed out that lyrics like 'pallanggwi pallanggwi' and 'dogani sarigi' (도가니 사리기) were consumed as memes, and The Fact's Chuseok feature also introduced a scene of ITZY's Ryujin performing 'REDRED' at a fan meeting.",
+      "origin": "The challenge began with the 'pallanggwi' choreography of 'REDRED', the title track of CORTIS's second mini album, in April 2026.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "locale": "ja",
+      "localized_slug": "cortis-redred-challenge",
+      "title": "CORTIS「REDRED」チャレンジ(코르티스 REDRED 챌린지)",
+      "summary": "CORTIS『REDRED』の「팔랑귀 팔랑귀」の歌詞に合わせて、両手を耳の横で振り、両腕でXを描く2026年4月からのチャレンジ。",
+      "description": "CORTISが2026年4月21日にHYBE LABELSのYouTubeに公開した『REDRED』のコンセプチュアル・パフォーマンス・フィルムには、歌詞をそのまま動きにした振付が収められている。スポーツ京郷によると、「that's red-red」と「팔랑귀 팔랑귀」の歌詞に合わせて、両手を耳のあたりで振り、両腕でXを描く。聯合ニュースは、このチャレンジが反響を呼び、ボーイズグループの曲としては異例のMelon TOP100で1位に上がったと伝えた。マネートゥデイ放送は「팔랑귀 팔랑귀」や「도가니 사리기」のような歌詞がミームとして消費されたと指摘し、ザ・ファクトの秋夕特集では、ITZYのリュジンがファンミーティングで『REDRED』を披露した場面も紹介された。",
+      "origin": "2026年4月、CORTISのミニ2集のタイトル曲『REDRED』の「팔랑귀」振付からチャレンジが始まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "locale": "zh",
+      "localized_slug": "cortis-redred-challenge",
+      "title": "CORTIS《REDRED》挑战(코르티스 REDRED 챌린지)",
+      "summary": "配合 CORTIS《REDRED》的“팔랑귀 팔랑귀”歌词，双手在耳边挥动并用双臂比出 X 的 2026 年 4 月起的挑战。",
+      "description": "CORTIS 于 2026 年 4 月 21 日在 HYBE LABELS 的 YouTube 频道上传了《REDRED》的概念表演影片，其中的舞蹈动作直接对应歌词。据 Sports Kyunghyang 报道，唱到“that's red-red”和“팔랑귀 팔랑귀”这两句歌词时，要双手在耳边挥动，并用双臂比出 X。韩联社报道称，这个挑战引起了反响，这首歌甚至登上了 Melon Top 100 第 1 名，这对男团歌曲来说并不多见。Money Today Broadcasting 指出，“팔랑귀 팔랑귀”“도가니 사리기”等歌词被当作梗来使用，The Fact 的秋夕特辑也介绍了 ITZY 的留真在粉丝见面会上表演《REDRED》的场面。",
+      "origin": "2026 年 4 月，挑战源自 CORTIS 第二张迷你专辑主打歌《REDRED》的“팔랑귀”舞蹈动作。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "locale": "zh-tw",
+      "localized_slug": "cortis-redred-challenge",
+      "title": "CORTIS《REDRED》挑戰(코르티스 REDRED 챌린지)",
+      "summary": "配合 CORTIS《REDRED》的「팔랑귀 팔랑귀」歌詞，雙手在耳邊揮動並用雙臂比出 X 的 2026 年 4 月起的挑戰。",
+      "description": "CORTIS 於 2026 年 4 月 21 日在 HYBE LABELS 的 YouTube 頻道上傳了《REDRED》的概念表演影片，其中的舞蹈動作直接對應歌詞。據 Sports Kyunghyang 報導，唱到「that's red-red」和「팔랑귀 팔랑귀」這兩句歌詞時，要雙手在耳邊揮動，並用雙臂比出 X。韓聯社報導稱，這個挑戰引起了迴響，這首歌甚至登上了 Melon Top 100 第 1 名，這對男團歌曲來說並不多見。Money Today Broadcasting 指出，「팔랑귀 팔랑귀」「도가니 사리기」等歌詞被當作梗來使用，The Fact 的秋夕特輯也介紹了 ITZY 的留真在粉絲見面會上表演《REDRED》的場面。",
+      "origin": "2026 年 4 月，挑戰源自 CORTIS 第二張迷你專輯主打歌《REDRED》的「팔랑귀」舞蹈動作。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

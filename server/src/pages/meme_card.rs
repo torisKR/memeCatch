@@ -389,6 +389,18 @@ pub fn safety_badge_labelled(level: SafetyLevel, label: &str) -> Markup {
 }
 
 /// `memeCardArtAlt(title, locale)` for the home editions.
+/// A phrase card shows the phrase itself: its alt says so, for a reader and
+/// for an image search that leads to the meaning.
+fn phrase_art_alt(title: &str, locale: &str) -> String {
+    match locale {
+        "ko" => format!("{title} 뜻 — 유행어 카드"),
+        "ja" => format!("{title}の意味 — 流行語カード"),
+        "zh" => format!("{title}的意思 — 流行语卡片"),
+        "zh-tw" => format!("{title}的意思 — 流行語卡片"),
+        _ => format!("{title} meaning — slang card"),
+    }
+}
+
 fn art_alt(title: &str, locale: &str) -> String {
     match locale {
         "ko" => format!("{title} 상징 일러스트"),
@@ -571,23 +583,46 @@ pub(crate) struct Face<'a> {
     pub year: Option<i32>,
 }
 
-/// `MemeCardFace`: the frame without the link around it.
+/// The words a phrase card uses for its kind, its question and its way in.
+fn phrase_copy(locale: &str) -> (&'static str, &'static str, &'static str) {
+    match locale {
+        "ko" => ("유행어", "무슨 뜻일까요?", "뜻 보기"),
+        "ja" => ("流行語", "どういう意味？", "意味を見る"),
+        "zh" => ("流行语", "什么意思？", "看释义"),
+        "zh-tw" => ("流行語", "什麼意思？", "看釋義"),
+        _ => ("Slang", "What does it mean?", "See the meaning"),
+    }
+}
+
+/// `MemeCardFace`: the frame without the link around it. A card whose art is
+/// a phrase card (the phrase set as a picture, DESIGN.md §21) says it is a
+/// phrase, asks what it means and keeps the meaning for a hover or a tap.
 fn frame(face: &Face<'_>, art: &Art, size: TitleSize, priority: bool, locale: &str) -> Markup {
     let is_poster = matches!(art, Art::Poster);
+    let phrase = matches!(art, Art::Owned(_)).then(|| phrase_copy(locale));
     html! {
-        div data-safety=[face.safety.map(SafetyLevel::token)] class="meme-card-frame relative aspect-[4/3] overflow-hidden rounded-[16px] bg-[#141414] text-[#f7f4ee]" {
+        div data-safety=[face.safety.map(SafetyLevel::token)] data-phrase-card=[phrase.map(|_| "")] class="meme-card-frame relative aspect-[4/3] overflow-hidden rounded-[16px] bg-[#141414] text-[#f7f4ee]" {
             div class="meme-card-art" {
                 (art_image(face, art, size, priority, locale))
                 @if matches!(art, Art::Video(_, Some(_))) { (play_mark()) }
             }
             div aria-hidden="true" data-meme-card-scrim="" class="meme-card-scrim" {}
             div aria-hidden="true" class="meme-card-light" {}
+            @if let Some((kind, _, _)) = phrase {
+                span class="meme-card-kind" { (kit::icon(Icon::MessageCircle, "size-3.5")) (kind) }
+            }
             div class={"meme-card-face " @if is_poster { "meme-card-fallback " } "absolute inset-0"} {
                 @if is_poster { (bubble()) }
                 div class="meme-card-copy" {
                     p title=(face.title) data-meme-card-title="" data-title-size=(size.name()) class="meme-card-title" { (face.title) }
+                    @if let Some((_, question, _)) = phrase {
+                        p aria-hidden="true" class="meme-card-tease" { (question) }
+                    }
                     @if !js::trim(face.summary).is_empty() {
                         p title=(face.summary) data-meme-card-summary="" class="meme-card-summary" { (face.summary) }
+                    }
+                    @if let Some((_, _, way_in)) = phrase {
+                        span aria-hidden="true" class="meme-card-cta" { (way_in) (kit::icon(Icon::ChevronRight, "size-4")) }
                     }
                     div class="meme-card-badges" {
                         @if let Some(level) = face.safety {
@@ -631,7 +666,7 @@ fn art_image(face: &Face<'_>, art: &Art, size: TitleSize, priority: bool, locale
                 img src=(src) alt="" loading=(loading) fetchpriority=[fetch_priority] decoding="async" referrerpolicy="no-referrer" data-meme-card-art="video" data-youtube-id=[hover.as_ref().map(|h| h.id.as_str())] data-youtube-short=[hover.as_ref().filter(|h| h.short).map(|_| "")] class=(ART_CLASS);
             }
             Art::Owned(path) => {
-                img src=(format!("{path}?w={ART_WIDTH}")) srcset=(ART_WIDTHS.map(|w| format!("{path}?w={w} {w}w")).join(", ")) sizes=(size.image_sizes()) width=(ART_WIDTH) height=(ART_HEIGHT) alt=(art_alt(face.title, locale)) loading=(loading) fetchpriority=[fetch_priority] decoding="async" draggable="false" data-meme-card-art="image" class=(ART_CLASS);
+                img src=(format!("{path}?w={ART_WIDTH}")) srcset=(ART_WIDTHS.map(|w| format!("{path}?w={w} {w}w")).join(", ")) sizes=(size.image_sizes()) width=(ART_WIDTH) height=(ART_HEIGHT) alt=(phrase_art_alt(face.title, locale)) loading=(loading) fetchpriority=[fetch_priority] decoding="async" draggable="false" data-meme-card-art="image" class=(ART_CLASS);
             }
             Art::Editorial(path) => {
                 img src=(path) alt=(art_alt(face.title, locale)) loading=(loading) fetchpriority=[fetch_priority] decoding="async" draggable="false" data-meme-card-art="image" class=(ART_CLASS);

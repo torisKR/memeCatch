@@ -1,0 +1,651 @@
+{
+ "batch": "phrase-art-5",
+ "memes": [
+  {
+   "slug": "미친-존재감",
+   "short_id": "5wb3hkzd",
+   "title": "미친 존재감",
+   "aliases": [
+    "미존"
+   ],
+   "summary": "분량이 적어도 외모나 행동만으로 강하게 눈에 띄는 사람을 가리키는 말로, 2010년 최고 인기 신조어로 꼽혔다",
+   "usage_note": "분량이나 비중에 비해 유독 눈에 띄는 사람이나 대상을 칭찬할 때 쓴다.",
+   "caution": "'미친'이라는 단어가 들어가 윗사람이나 격식 있는 자리에서는 무례하게 들릴 수 있다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "얍얍-가엾어",
+   "short_id": "8xhm38b4",
+   "title": "얍얍 가엾어",
+   "aliases": [],
+   "summary": "버튜버 달콤레나가 상대를 놀릴 때 쓰는 유행어",
+   "usage_note": "장난스럽게 상대를 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "입덕-부정기",
+   "short_id": "4xsq5qjy",
+   "title": "입덕 부정기",
+   "aliases": [],
+   "summary": "좋아하게 됐다는 사실을 스스로 부정하는 덕질 초반 시기",
+   "usage_note": "덕질에 빠져들면서도 인정하지 않으려는 시기를 가리킬 때 쓴다",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "젠지-스테어",
+   "short_id": "97ndn7nz",
+   "title": "젠지 스테어",
+   "aliases": [
+    "Gen Z stare",
+    "젠지스테어"
+   ],
+   "summary": "질문을 받고도 대답 없이 무표정하게 상대를 빤히 바라보는 Z세대 특유의 반응을 가리키는 말",
+   "usage_note": "말문이 막혀 멍하니 쳐다보게 되는 순간을 스스로 웃기게 표현할 때 쓴다.",
+   "caution": "특정 세대를 통째로 무례하다고 몰아가는 말로 쓰면 세대 비하가 된다. 직장에서 후배를 지적하는 표현으로 쓰지 않는다.",
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "잔탁-쓰리지마",
+   "short_id": "e8pmfqga",
+   "title": "잔탁 쓰리지마",
+   "aliases": [
+    "임원희 잔탁"
+   ],
+   "summary": "배우 임원희가 4년 만에 복귀해 찍은 위장약 잔탁의 코믹한 광고 카피",
+   "usage_note": "속쓰림 등 신체 통증을 호소할 때 인용되는 말장난 카피",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "샬럿-포스코어-내놔",
+   "short_id": "37uej5ww",
+   "title": "샬럿 포스코어 내놔",
+   "aliases": [
+    "야!!! 김쁠뿡!!! 캐리해 줄게!!!"
+   ],
+   "summary": "억지를 부리는 상황을 캐릭터 대사로 패러디한 밈",
+   "usage_note": "말도 안 되는 억지 요구를 흉내낼 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이걸-진에어가-진에어",
+   "short_id": "yzyqckrs",
+   "title": "이걸 진에어가 진에어",
+   "aliases": [],
+   "summary": "진에어의 반복된 역전패를 언어유희로 놀리는 유행어",
+   "usage_note": "이길 것 같던 상황이 뒤집혀 역전패했을 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "술은-마셨지만-음주운전은-하지-않았다",
+   "short_id": "yrnftxbf",
+   "title": "술은 마셨지만 음주운전은 하지 않았다",
+   "aliases": [
+    "술은 마셨지만 음주운전은 안 했다"
+   ],
+   "summary": "2005년 한 가수의 음주 뺑소니 해명이 '~는 했지만 ~는 아니다' 식 궤변을 비꼬는 패러디 틀로 굳은 말",
+   "usage_note": "말이 안 되는 변명이나 '했지만 안 했다'는 식의 궤변을 비꼴 때 패러디 틀로 쓴다.",
+   "caution": "실제 음주운전 사건에서 나온 말이라 음주운전을 가볍게 만드는 농담으로 쓰지 않는다. 당사자 개인을 조롱하기보다 궤변 구조를 꼬집는 데 그친다.",
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "키움-히어로즈-돈이-없어요",
+   "short_id": "4k5pbne4",
+   "title": "키움 히어로즈 돈이 없어요",
+   "aliases": [
+    "키움 자금난 밈"
+   ],
+   "summary": "모기업 없이 자체 수익으로 운영하는 키움 히어로즈의 재정난을 자조하는 팬 밈",
+   "usage_note": "키움 구단의 재정 상황이나 FA 협상 소극성을 자조할 때 쓰는 팬 밈.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "위버-사랑은-바평",
+   "short_id": "u25jym9x",
+   "title": "위버 사랑은 바평",
+   "aliases": [
+    "바평"
+   ],
+   "summary": "바티스트가 라이프위버를 몰래 챙겨주는 상호작용에서 나온 겐지 갤러리 밈",
+   "usage_note": "특정 영웅 조합 사이의 훈훈한 케미를 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "라면-드시지-마세요-꾸준글",
+   "short_id": "q45r4ph5",
+   "title": "라면 드시지 마세요 꾸준글",
+   "aliases": [],
+   "summary": "2018년 봄부터 유행한 디시인사이드의 식이요법 꾸준글",
+   "usage_note": "건강 잔소리성 꾸준글의 대표 사례로 언급된다",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "삐삐-숫자-코드",
+   "short_id": "e3xzt2jh",
+   "title": "삐삐 숫자 코드",
+   "aliases": [
+    "8282",
+    "1004"
+   ],
+   "summary": "삐삐(무선호출기) 숫자 조합으로 메시지를 전하던 1990년대 문화",
+   "usage_note": "90년대 통신 문화 회고 소재로 그대로 언급",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "혈중-마라-농도",
+   "short_id": "qdgsktsx",
+   "title": "혈중 마라 농도",
+   "aliases": [],
+   "summary": "혈중 알코올 농도를 패러디한 마라 요리 갈망 표현",
+   "usage_note": "마라 음식이 당기는 상태를 재치 있게 표현할 때 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "당신-말이-옳습니다",
+   "short_id": "y9ywpt62",
+   "title": "당신 말이 옳습니다",
+   "aliases": [
+    "반박시 내말이 맞음",
+    "니말맞"
+   ],
+   "summary": "논쟁을 피하며 상대를 무안하게 만드는 '구루' 짤 밈",
+   "usage_note": "소모적인 논쟁을 끝내고 싶을 때 유머러스하게 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "잊어-달라-하였느냐",
+   "short_id": "26d9s8cn",
+   "title": "잊어 달라 하였느냐",
+   "aliases": [
+    "잊으라 하였으나 너를 잊지 못하였다",
+    "해품달 잊어달라 하였느냐",
+    "해를 품은 달 명대사 잊어 달라"
+   ],
+   "summary": "드라마 '해를 품은 달'에서 어린 훤이 연우에게 한 사극체 고백 대사로, 2012년 '해품달' 첫사랑 열풍을 상징하는 명대사",
+   "usage_note": "잊지 못한 무언가를 과장된 사극 말투로 표현할 때 쓴다.",
+   "caution": "특별한 위험은 없다. 드라마 대사를 따라 하는 추억형 밈이다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이환-훈남-김치땅콩-리액션",
+   "short_id": "zr8fjsgg",
+   "title": "이환 훈남 김치땅콩 리액션",
+   "aliases": [
+    "김치 땅콩",
+    "시봉방"
+   ],
+   "summary": "욕설 대신 '김치', '땅콩' 같은 단어로 필터링해 리액션하던 페북스타 이환의 유행어",
+   "usage_note": "순화된 욕설 대체 표현으로 가볍게 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "느그-서장-남천동-살제",
+   "short_id": "77r6cm4k",
+   "title": "느그 서장 남천동 살제",
+   "aliases": [
+    "느그 서장",
+    "내가 느그 서장이랑 밥도 묵고",
+    "범죄와의 전쟁 느그 서장"
+   ],
+   "summary": "영화 '범죄와의 전쟁'에서 최익현이 경찰서장과의 친분을 과시하며 외친 대사로, 허세 섞인 인맥 자랑을 비꼬는 밈",
+   "usage_note": "아는 사람을 앞세워 허세를 부리는 상황을 농담으로 받아칠 때 쓴다.",
+   "caution": "원작 장면에는 욕설이 섞여 있으므로 대사를 길게 인용할 때는 욕설 부분을 빼고 쓰는 편이 좋다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우리-게임-한번-해볼까",
+   "short_id": "epf6433m",
+   "title": "우리 게임 한번 해볼까",
+   "aliases": [
+    "핸드폰 다 올려봐"
+   ],
+   "summary": "영화 완벽한 타인에서 등장하는 휴대폰 공개 게임 설정이 밈으로 회자되는 사례",
+   "usage_note": "서로의 비밀을 캐묻는 상황을 농담으로 제안할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아무-말-대잔치",
+   "short_id": "s7nfrmce",
+   "title": "아무 말 대잔치",
+   "aliases": [],
+   "summary": "맥락 없이 아무 말이나 늘어놓는 모습",
+   "usage_note": "맥락 없이 이런저런 말을 늘어놓는 상황을 가리킬 때 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그건-니-생각이고",
+   "short_id": "ca47qw8m",
+   "title": "그건 니 생각이고",
+   "aliases": [
+    "그건 네 생각이고",
+    "그건~ 니 생각이고"
+   ],
+   "summary": "개그맨 박영진이 2009년 개그콘서트에서 유행시킨 말로, 상대 주장을 단칼에 잘라 반박할 때 쓴다",
+   "usage_note": "친구의 자화자찬이나 근거 없는 주장을 장난스럽게 받아칠 때 쓴다.",
+   "caution": "상대 말을 무시하는 뉘앙스가 있어 윗사람이나 진지한 논쟁에서는 무례하게 들릴 수 있다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "본좌-~좌-밈",
+   "short_id": "v579hwsv",
+   "title": "본좌 ~좌 밈",
+   "aliases": [
+    "홍탁좌",
+    "○○좌"
+   ],
+   "summary": "스타크래프트 은어 '본좌'에서 파생된 '~좌' 존칭 접미사 유행",
+   "usage_note": "특정 분야에서 독보적인 사람/캐릭터를 치켜세울 때 접미사로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "인싸/아싸",
+   "short_id": "98gsma8g",
+   "title": "인싸/아싸",
+   "aliases": [
+    "인사이더",
+    "아웃사이더",
+    "핵인싸"
+   ],
+   "summary": "무리와 잘 어울리는 사람과 겉도는 사람을 뜻함",
+   "usage_note": "친목 관계를 가볍게 표현할 때 사용",
+   "caution": "아싸를 대상으로 놀리는 용도로 쓰면 상처가 될 수 있음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아으~",
+   "short_id": "jg2rcqrn",
+   "title": "아으~",
+   "aliases": [],
+   "summary": "답답한 상황에 감스트가 내는 감탄사",
+   "usage_note": "답답한 상황에 대한 반응으로 널리 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "눈팅·강퇴·즐겜",
+   "short_id": "brp5rv98",
+   "title": "눈팅·강퇴·즐겜",
+   "aliases": [
+    "눈팅",
+    "강퇴",
+    "즐겜"
+   ],
+   "summary": "PC통신·초기 인터넷 채팅에서 유래한 대표적 은어들",
+   "usage_note": "채팅방에서 지켜보기만 하거나 강제로 내보낼 때 그대로 쓸 수 있다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그-잡채",
+   "short_id": "3fcy28dt",
+   "title": "그 잡채",
+   "aliases": [
+    "그잡채"
+   ],
+   "summary": "'그 자체'를 발음이 비슷한 '그 잡채'로 바꿔 부르는 말장난 밈",
+   "usage_note": "어떤 것을 극찬하거나 강조하고 싶을 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "참-쉽죠잉",
+   "short_id": "xuj96bbu",
+   "title": "참 쉽죠잉",
+   "aliases": [
+    "참 쉽죠~잉",
+    "박지선 참 쉽죠잉"
+   ],
+   "summary": "개그우먼 박지선이 개그콘서트 '봉숭아학당'에서 유행시킨 말로, 어려운 일을 쉬운 척 마무리할 때 쓴다",
+   "usage_note": "설명이나 작업을 끝낸 뒤 '별것 아니다'라는 듯 능청스럽게 마무리할 때 쓴다.",
+   "caution": "고(故) 박지선의 유행어이므로 고인을 조롱하거나 희화화하는 맥락으로 쓰지 않는다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아-오셨군요",
+   "short_id": "3twjp3d6",
+   "title": "아 오셨군요",
+   "aliases": [],
+   "summary": "우왁굳이 방송을 켜거나 자리로 복귀할 때 쓰이는 인사 밈",
+   "usage_note": "방송 재개 인사말로 활용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "제-점수는요",
+   "short_id": "pc3kyccf",
+   "title": "제 점수는요",
+   "aliases": [
+    "제 점수는요~",
+    "이승철 제 점수는요"
+   ],
+   "summary": "슈퍼스타K 심사위원들이 점수 발표 직전에 하던 말로, 무엇이든 평가하며 뜸 들일 때 쓰는 패러디 멘트",
+   "usage_note": "음식, 옷차림, 발표 등 무엇이든 평가하기 직전에 뜸 들이며 쓴다.",
+   "caution": "농담 섞인 평가 멘트라 상대가 평가받는 것을 불편해하는 상황에서는 쓰지 않는 게 좋다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "널-좋아하는-마음이-커졌어-막-공룡만-해",
+   "short_id": "w5aw2r2f",
+   "title": "널 좋아하는 마음이 커졌어 막 공룡만 해",
+   "aliases": [
+    "공룡만 해 밈",
+    "공룡만큼 좋아해"
+   ],
+   "summary": "좋아하는 마음의 크기를 공룡에 비유하는 밈",
+   "usage_note": "좋아하는 사람이나 대상에 대한 애정을 귀엽게 과장할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "내-주방에서-여자는-너-하나면-충분하다",
+   "short_id": "5katqgt7",
+   "title": "내 주방에서 여자는 너 하나면 충분하다",
+   "aliases": [],
+   "summary": "드라마 파스타에서 셰프 최현욱이 던지는 로맨틱한 대사가 명대사로 회자되는 사례",
+   "usage_note": "로맨틱한 고백 대사를 패러디할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "넌-쓰레기!",
+   "short_id": "jbzurk6q",
+   "title": "넌 쓰레기!",
+   "aliases": [],
+   "summary": "더블리프트가 남긴 트윗 발언에서 유래한 챔피언 놀림 표현",
+   "usage_note": "게임 중 부진한 챔피언을 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "돈-내놔라-먹튀야",
+   "short_id": "sm7rc2y7",
+   "title": "돈 내놔라 먹튀야",
+   "aliases": [],
+   "summary": "류중일 감독의 농담이 삼성 라이온즈 갤러리에서 유행어가 된 2015년 밈",
+   "usage_note": "고액 연봉 선수의 부진을 놀릴 때 쓰던 삼성 팬 밈.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나-혼자-산다-시작",
+   "short_id": "m7eaa6k7",
+   "title": "나 혼자 산다 시작",
+   "aliases": [
+    "나혼산",
+    "남자가 혼자 살 때"
+   ],
+   "summary": "1인 가구 트렌드를 다룬 예능의 시작",
+   "usage_note": "1인 가구 생활을 이야기할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아~-늙기-싫다",
+   "short_id": "xf5bsnzc",
+   "title": "아~ 늙기 싫다",
+   "aliases": [],
+   "summary": "나이 많은 스트리머의 미숙한 조작을 놀리는 밈",
+   "usage_note": "조작 미숙을 놀릴 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "~에-계속-남고-싶지-않아?",
+   "short_id": "2m69d8j6",
+   "title": "~에 계속 남고 싶지 않아?",
+   "aliases": [
+    "이름만 의사면 뭐해"
+   ],
+   "summary": "드라마 하얀거탑에서 장준혁이 반복해서 사용하는 협박성 명대사가 유행어가 된 사례",
+   "usage_note": "은근히 압박하거나 회유하는 상황을 패러디할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "015B-객원보컬-시스템",
+   "short_id": "4m7a98z2",
+   "title": "015B 객원보컬 시스템",
+   "aliases": [
+    "015B"
+   ],
+   "summary": "고정 보컬 없이 매곡 다른 객원보컬을 기용한 1990년대 밴드의 독특한 운영 방식",
+   "usage_note": "1990년대 독특한 음악 운영 방식의 사례로 언급할 수 있다",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "1도-모르겠다",
+   "short_id": "66c96552",
+   "title": "1도 모르겠다",
+   "aliases": [
+    "1도 없다",
+    "하나도 모르겠다"
+   ],
+   "summary": "헨리가 만든 발음 실수가 전국구 유행어가 된 사례",
+   "usage_note": "전혀 모르겠다는 뜻을 강조할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "10데스=1민교",
+   "short_id": "a2rgzxdh",
+   "title": "10데스=1민교",
+   "aliases": [],
+   "summary": "많은 데스를 기록하는 김민교를 놀리는 환산 단위 밈",
+   "usage_note": "많은 실수를 유쾌하게 환산해 놀릴 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "강철부대2-종진이네-꽃밭",
+   "short_id": "ak3a6y69",
+   "title": "강철부대2 종진이네 꽃밭",
+   "aliases": [],
+   "summary": "예능 강철부대2에서 초면에 플러팅을 시전한 출연자가 만든 밈",
+   "usage_note": "예능 속 의도치 않은 플러팅 장면을 이야기할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "고2병",
+   "short_id": "vm8c6egp",
+   "title": "고2병",
+   "aliases": [
+    "고등학교 2학년병"
+   ],
+   "summary": "중2병의 변형어로 고등학교 2학년 시기의 허세와 자의식 과잉을 이르는 말",
+   "usage_note": "고등학생의 허세를 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "중2병",
+   "short_id": "76ba3d9q",
+   "title": "중2병",
+   "aliases": [
+    "중2병 허세"
+   ],
+   "summary": "허세 가득한 자기도취를 이르는 말로 한국에서 변형되어 정착한 신조어",
+   "usage_note": "허세 부리는 언행을 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "야-4885-너지",
+   "short_id": "4jaxsyce",
+   "title": "야 4885 너지",
+   "aliases": [],
+   "summary": "드라마 추적자에서 형사가 범인을 지목하는 대사가 밈으로 회자된 사례",
+   "usage_note": "범인이나 잘못을 저지른 사람을 딱 짚어 지목할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "do-배런(do-baron)",
+   "short_id": "82fkyzzk",
+   "title": "do 배런(do baron)",
+   "aliases": [
+    "do baron"
+   ],
+   "summary": "전체 채팅으로 지른 오더가 유행어가 된 e스포츠 유래 밈",
+   "usage_note": "과감한 오더나 결정을 표현할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "GG(지지치다)",
+   "short_id": "z9s6cxs9",
+   "title": "GG(지지치다)",
+   "aliases": [
+    "지지",
+    "굿게임"
+   ],
+   "summary": "게임에서 패배를 인정할 때 치는 인사말",
+   "usage_note": "승부가 끝났음을 인정할 때 지금도 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "GM대우-젠트라X-나는-오늘-좀-달려야겠다",
+   "short_id": "8epdcqp4",
+   "title": "GM대우 젠트라X 나는 오늘 좀 달려야겠다",
+   "aliases": [
+    "이용우 젠트라X"
+   ],
+   "summary": "해치백 출시를 기념해 나는 오늘 좀 달려야겠다는 다짐을 내세운 자동차 광고",
+   "usage_note": "오늘은 신나게 달려보자는 다짐을 표현할 때 인용된다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "JMT(존맛탱)",
+   "short_id": "n838tdsm",
+   "title": "JMT(존맛탱)",
+   "aliases": [
+    "존맛탱",
+    "존맛"
+   ],
+   "summary": "'엄청 맛있다'를 뜻하는 2018년 대표 먹방 신조어",
+   "usage_note": "맛있는 음식 콘텐츠에서 가볍게 사용",
+   "caution": "격식 있는 자리나 어린 학생 대상 글에는 순화 표현 권장",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "N포세대",
+   "short_id": "4hun3wdj",
+   "title": "N포세대",
+   "aliases": [
+    "삼포세대",
+    "오포세대",
+    "칠포세대",
+    "구포세대"
+   ],
+   "summary": "연애·결혼 등 여러 가지를 포기한 청년 세대를 뜻함",
+   "usage_note": "청년 세대의 어려움을 이야기할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "N행시-밈",
+   "short_id": "k5j3bsuq",
+   "title": "N행시 밈",
+   "aliases": [],
+   "summary": "치지직 쇼츠·커뮤니티에서 소비되는 삼행시류 언어유희 밈",
+   "usage_note": "즉석 언어유희 콘텐츠로 활용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "키리토-사기캐-밈-(SAO)",
+   "short_id": "zcakg253",
+   "title": "키리토 사기캐 밈 (SAO)",
+   "aliases": [
+    "SAO 키리토 사기캐",
+    "주인공 버프"
+   ],
+   "summary": "소드 아트 온라인 주인공 키리토의 과도한 주인공 버프를 놀리는 밈",
+   "usage_note": "지나치게 편애받는 주인공 서사를 비꼴 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "짝(SBS)-몇-호",
+   "short_id": "8p24w5zm",
+   "title": "짝(SBS) 몇 호",
+   "aliases": [
+    "애정촌",
+    "남자1호",
+    "여자1호",
+    "짝 애정촌"
+   ],
+   "summary": "SBS 짝에서 실명 대신 번호로 부르던 방식이 유행어가 됨",
+   "usage_note": "연애/소개팅 상황을 가볍게 패러디할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

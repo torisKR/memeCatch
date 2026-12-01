@@ -1,0 +1,1036 @@
+{
+ "slice": 15,
+ "memes": [
+  {
+   "slug": "다꾸",
+   "short_id": "htynsmjx",
+   "title": "다꾸",
+   "aliases": [
+    "다이어리 꾸미기"
+   ],
+   "summary": "다이어리를 스티커·마스킹테이프로 꾸미는 취미를 이르는 말",
+   "origin": "다이어리 꾸미기 취미 문화가 SNS에서 확산되며 생긴 줄임말",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "도티",
+   "short_id": "4b6kwp2c",
+   "title": "도티",
+   "aliases": [],
+   "summary": "마인크래프트 게임 콘텐츠로 유명한 대표 키즈 유튜버",
+   "origin": "유튜브 채널 도티",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "떡밥",
+   "short_id": "kgk8gvbs",
+   "title": "떡밥",
+   "aliases": [
+    "떡밥 던지다",
+    "떡밥 물다"
+   ],
+   "summary": "화제나 논쟁을 불러일으키는 소재·정보를 가리키는 말",
+   "origin": "낚시 용어 '떡밥'을 비유한 온라인 신조어",
+   "category": "phrase",
+   "origin_year": 2011,
+   "sources": []
+  },
+  {
+   "slug": "롱디",
+   "short_id": "jhjrcz3p",
+   "title": "롱디",
+   "aliases": [
+    "장거리 연애"
+   ],
+   "summary": "장거리 연애를 줄여 이르는 신조어",
+   "origin": "인터넷 신조어 (2010년대 초)",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "마피",
+   "short_id": "3ceupxuw",
+   "title": "마피",
+   "aliases": [
+    "마이너스피"
+   ],
+   "summary": "분양권을 분양가보다 싸게 파는 마이너스 프리미엄",
+   "origin": "부동산 업계 용어",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "막콘",
+   "short_id": "raqggsfc",
+   "title": "막콘",
+   "aliases": [
+    "마지막 콘서트"
+   ],
+   "summary": "투어나 활동의 마지막 콘서트 회차를 가리키는 팬덤 용어",
+   "origin": "2010년대 콘서트 투어 문화",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "만렙",
+   "short_id": "bw2a88sc",
+   "title": "만렙",
+   "aliases": [
+    "만렙",
+    "만렙 찍다"
+   ],
+   "summary": "게임 캐릭터의 최고 레벨을 뜻하다가 '최고 수준'을 뜻하게 된 신조어",
+   "origin": "온라인 게임 레벨 시스템 용어에서 파생",
+   "category": "phrase",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "머글",
+   "short_id": "ayhghzd7",
+   "title": "머글",
+   "aliases": [
+    "일반인"
+   ],
+   "summary": "특정 팬덤에 속하지 않은 일반 대중을 가리키는 말",
+   "origin": "해리포터 시리즈 용어의 팬덤 차용",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "무나",
+   "short_id": "t9qumpwq",
+   "title": "무나",
+   "aliases": [
+    "무료 나눔"
+   ],
+   "summary": "이벤트에서 얻은 여분의 포토카드·굿즈를 조건 없이 나눠주는 팬 문화",
+   "origin": "2010년대 팬덤 포토카드 교환 문화",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "박서",
+   "short_id": "u99ujqam",
+   "title": "박서",
+   "aliases": [
+    "복서"
+   ],
+   "summary": "임요환의 게임 아이디에서 비롯된 애칭",
+   "origin": "임요환 게임 아이디 'BoxeR' (1999~2000년대 초)",
+   "category": "phrase",
+   "origin_year": 2000,
+   "sources": []
+  },
+  {
+   "slug": "발암",
+   "short_id": "25sztha9",
+   "title": "발암",
+   "aliases": [
+    "발암 캐릭터"
+   ],
+   "summary": "짜증나고 스트레스 받는 상황을 과장해서 표현하는 인터넷 드립",
+   "origin": "인터넷 커뮤니티 과장 표현 문화",
+   "category": "comment",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "방폭",
+   "short_id": "f9hqcx9f",
+   "title": "방폭",
+   "aliases": [],
+   "summary": "한 사람만 남기고 모두 나가버리는 단톡방 따돌림",
+   "origin": "카카오톡 기반 학교폭력 유형 보도",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "베프",
+   "short_id": "gz22p3d3",
+   "title": "베프",
+   "aliases": [
+    "베스트 프렌드"
+   ],
+   "summary": "영어 'best friend'를 줄인, 가장 친한 친구를 뜻하는 말",
+   "origin": "영어 축약형 온라인 신조어",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "볼매",
+   "short_id": "2wmxrenp",
+   "title": "볼매",
+   "aliases": [
+    "볼매",
+    "볼수록 매력"
+   ],
+   "summary": "'볼수록 매력있다'를 줄인 말, 처음엔 별로였지만 갈수록 좋아짐",
+   "origin": "온라인 커뮤니티와 연예 기사에서 인물 평가 표현으로 확산",
+   "category": "phrase",
+   "origin_year": 2011,
+   "sources": []
+  },
+  {
+   "slug": "빚투",
+   "short_id": "j56bqxrv",
+   "title": "빚투",
+   "aliases": [],
+   "summary": "빚을 내서라도 투자하는 2021년 재테크 세태를 가리키는 말",
+   "origin": "언론·재테크 커뮤니티 (2021)",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "성덕",
+   "short_id": "rskmhvf3",
+   "title": "성덕",
+   "aliases": [
+    "성덕",
+    "성공한 덕후"
+   ],
+   "summary": "'성공한 덕후'의 줄임말, 덕질 대상과 만나거나 성공한 팬을 뜻함",
+   "origin": "덕후 문화 관련 팬덤 신조어에서 파생",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "신병",
+   "short_id": "46x82hmt",
+   "title": "신병",
+   "aliases": [],
+   "summary": "군대 내 부조리를 사실적으로 그린 웹툰 및 드라마 시리즈",
+   "origin": "웹툰 '신병' 원작, 실사 드라마화",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "썩소",
+   "short_id": "2durvxke",
+   "title": "썩소",
+   "aliases": [
+    "썩은 미소"
+   ],
+   "summary": "어이없거나 억지로 짓는 냉소적인 미소",
+   "origin": "온라인 커뮤니티·방송 자막 신조어",
+   "category": "phrase",
+   "origin_year": 2011,
+   "sources": []
+  },
+  {
+   "slug": "쓰읍",
+   "short_id": "v6gfht9f",
+   "title": "쓰읍",
+   "aliases": [
+    "쓰읍스택",
+    "ㅆㅇ"
+   ],
+   "summary": "우왁굳이 언짢을 때 내는 소리에서 나온 불편함 표현 밈",
+   "origin": "우왁굳 방송 리액션",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "씹덕",
+   "short_id": "zyd2tr3h",
+   "title": "씹덕",
+   "aliases": [
+    "씹덕후"
+   ],
+   "summary": "오타쿠·덕후를 강조해 부르는 인터넷 은어",
+   "origin": "디시인사이드·커뮤니티 은어에서 확산",
+   "category": "comment",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "아미",
+   "short_id": "6fap8u5u",
+   "title": "아미",
+   "aliases": [
+    "ARMY"
+   ],
+   "summary": "방탄소년단(BTS) 공식 팬덤을 가리키는 이름",
+   "origin": "BTS 공식 팬덤명 (2013)",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "아아",
+   "short_id": "ajghexj3",
+   "title": "아아",
+   "aliases": [
+    "아이스아메리카노"
+   ],
+   "summary": "아이스 아메리카노를 줄여 부르는 카페 주문 은어",
+   "origin": "카페 주문 문화/온라인 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "영끌",
+   "short_id": "pfgf2adf",
+   "title": "영끌",
+   "aliases": [
+    "영끌",
+    "영혼까지 끌어모아",
+    "영혼까지 끌어모으다",
+    "영혼까지끌어모아"
+   ],
+   "summary": "영혼까지 끌어모아 대출받아 집을 사는 행위를 뜻하는 신조어",
+   "origin": "2017년 이후 부동산 대출 규제 강화 국면에서 등장한 표현이 2020년 집값 급등과 맞물려 널리 쓰이게 됐다.",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "올출",
+   "short_id": "ug6uzpwb",
+   "title": "올출",
+   "aliases": [
+    "올 스케줄 출근"
+   ],
+   "summary": "아이돌의 모든 공개 일정을 빠짐없이 챙겨 참석하는 팬 활동",
+   "origin": "2010년대 온라인 팬덤 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "올콘",
+   "short_id": "jtwjt493",
+   "title": "올콘",
+   "aliases": [
+    "올 콘서트"
+   ],
+   "summary": "한 투어의 모든 콘서트 회차를 빠짐없이 참석하는 팬을 가리키는 말",
+   "origin": "2010년대 콘서트 투어 문화",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "올킬",
+   "short_id": "vmhqpg24",
+   "title": "올킬",
+   "aliases": [],
+   "summary": "e스포츠 팀 대항전에서 한 선수가 상대 전원을 이기는 것을 뜻하는 용어",
+   "origin": "스타크래프트 프로리그",
+   "category": "phrase",
+   "origin_year": 2008,
+   "sources": []
+  },
+  {
+   "slug": "일코",
+   "short_id": "d2tvwm8e",
+   "title": "일코",
+   "aliases": [
+    "일반인 코스프레"
+   ],
+   "summary": "덕질을 숨기고 평범한 사람인 척하는 것",
+   "origin": "팬덤 문화에서 파생된 축약형 신조어",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "임장",
+   "short_id": "gv7srqm7",
+   "title": "임장",
+   "aliases": [
+    "임장 크루"
+   ],
+   "summary": "매수 전 현장을 직접 방문해 답사하는 부동산 활동",
+   "origin": "부동산 업계 용어, 온라인 커뮤니티에서 대중화(2018년경)",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "잉여",
+   "short_id": "97mfey3h",
+   "title": "잉여",
+   "aliases": [
+    "잉여인간",
+    "잉여짓"
+   ],
+   "summary": "할 일 없이 시간 보내는 사람을 뜻하는 자조적 신조어",
+   "origin": "디시인사이드·온라인 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2008,
+   "sources": []
+  },
+  {
+   "slug": "조공",
+   "short_id": "hhpkqet5",
+   "title": "조공",
+   "aliases": [
+    "팬 선물 조공"
+   ],
+   "summary": "팬들이 아이돌에게 값비싼 선물이나 서포트 물품을 보내는 문화",
+   "origin": "2000년대 이후 아이돌 팬덤 선물 문화",
+   "category": "phrase",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "좌좀",
+   "short_id": "hhvvxbj3",
+   "title": "좌좀",
+   "aliases": [
+    "좌파 좀비"
+   ],
+   "summary": "일베저장소에서 진보 성향 인사를 조롱할 때 쓰는 멸칭",
+   "origin": "2011년경 일베저장소",
+   "category": "phrase",
+   "origin_year": 2011,
+   "sources": []
+  },
+  {
+   "slug": "직캠",
+   "short_id": "5gqtb9wq",
+   "title": "직캠",
+   "aliases": [
+    "직촬"
+   ],
+   "summary": "팬이 콘서트·음방에서 특정 멤버만 촬영한 개인 직촬 영상",
+   "origin": "아이돌 팬덤 콘서트·음악방송 촬영 문화 (2000년대 후반~)",
+   "category": "phrase",
+   "origin_year": 2008,
+   "sources": []
+  },
+  {
+   "slug": "집콘",
+   "short_id": "eq46cd4z",
+   "title": "집콘",
+   "aliases": [
+    "온라인 콘서트"
+   ],
+   "summary": "현장에 가지 않고 집에서 온라인 스트리밍으로 콘서트를 즐기는 관람 방식",
+   "origin": "2020년 전후 코로나19 시기 온라인 콘서트 확산",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "짬바",
+   "short_id": "v64qdvgf",
+   "title": "짬바",
+   "aliases": [
+    "짬에서 나오는 바이브"
+   ],
+   "summary": "오랜 연차·경험에서 나오는 여유와 관록",
+   "origin": "군대 은어에서 유래, 온라인 커뮤니티·유튜브를 통해 확산",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "찐친",
+   "short_id": "avqs9n6n",
+   "title": "찐친",
+   "aliases": [],
+   "summary": "진짜 친한 친구를 가리키는 줄임말",
+   "origin": "청소년 구어체",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "쵝오",
+   "short_id": "e7eqt6t4",
+   "title": "쵝오",
+   "aliases": [
+    "최고"
+   ],
+   "summary": "'최고'를 귀엽게 줄이거나 오타 낸 표현",
+   "origin": "2005년 전후 국내 인터넷 채팅·게시판 문화에서 등장",
+   "category": "phrase",
+   "origin_year": 2005,
+   "sources": []
+  },
+  {
+   "slug": "취뽀",
+   "short_id": "khcbgv3b",
+   "title": "취뽀",
+   "aliases": [
+    "취업뽀개기"
+   ],
+   "summary": "'취업 뽀개기'의 줄임말로 취업 성공을 이르는 말",
+   "origin": "취업 정보 커뮤니티 '취업뽀개기'에서 파생된 줄임말",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "취집",
+   "short_id": "xdxy2j48",
+   "title": "취집",
+   "aliases": [],
+   "summary": "취업 대신 결혼을 택한다는 뜻의 합성 신조어",
+   "origin": "온라인 커뮤니티 (2010년대)",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "침하",
+   "short_id": "s4tfx9nf",
+   "title": "침하",
+   "aliases": [
+    "쏘하",
+    "ㅊㅎ"
+   ],
+   "summary": "'이름+하이'를 줄인 침착맨식 인사 밈",
+   "origin": "침착맨 방송 인사 문화",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "칼답",
+   "short_id": "4yrdqn7n",
+   "title": "칼답",
+   "aliases": [
+    "칼같은 답장"
+   ],
+   "summary": "메시지를 받자마자 바로바로 답장하는 것",
+   "origin": "스마트폰 메신저 문화에서 파생된 신조어",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "칼퇴",
+   "short_id": "tb7jxmzd",
+   "title": "칼퇴",
+   "aliases": [
+    "칼퇴근"
+   ],
+   "summary": "정시가 되자마자 칼같이 퇴근하는 것",
+   "origin": "직장 문화 관련 온라인 신조어",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "케미",
+   "short_id": "6yht4hsy",
+   "title": "케미",
+   "aliases": [
+    "케미스트리",
+    "케미 폭발"
+   ],
+   "summary": "두 사람 사이의 잘 어울리는 조합, 궁합",
+   "origin": "영어 chemistry에서 파생된 방송·온라인 신조어",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "쿡방",
+   "short_id": "ktcpm7e4",
+   "title": "쿡방",
+   "aliases": [],
+   "summary": "셰프·요리 예능이 인기를 끌며 생긴 방송 장르 신조어",
+   "origin": "방송가 신조어 (2015)",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "텅장",
+   "short_id": "t7hrdeb2",
+   "title": "텅장",
+   "aliases": [
+    "텅 빈 통장",
+    "텅장인증"
+   ],
+   "summary": "월급 받자마자 텅 비어버리는 통장을 자조적으로 이르는 말",
+   "origin": "온라인 커뮤니티에서 월급명세서·잔고 인증 문화와 함께 자연 발생한 신조어",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "트친",
+   "short_id": "muncp9b5",
+   "title": "트친",
+   "aliases": [],
+   "summary": "트위터에서 친하게 지내는 사이를 뜻하는 줄임말",
+   "origin": "트위터 이용자 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "팩폭",
+   "short_id": "rzhzss42",
+   "title": "팩폭",
+   "aliases": [
+    "팩트폭행"
+   ],
+   "summary": "팩트로 상대를 아프게 지적한다는 뜻의 신조어",
+   "origin": "온라인 커뮤니티 (2015년경)",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "펭하",
+   "short_id": "8d2n5bsn",
+   "title": "펭하",
+   "aliases": [
+    "펭하이"
+   ],
+   "summary": "펭수식 반말 인사말 밈",
+   "origin": "EBS 자이언트 펭TV (2019)",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "포도",
+   "short_id": "c8gkdmcs",
+   "title": "포도",
+   "aliases": [
+    "포도를 팔다"
+   ],
+   "summary": "에펨코리아에서 '거짓말'을 뜻하는 은어",
+   "origin": "에펨코리아 게시글 사기 사건에서 유래",
+   "category": "comment",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "필력",
+   "short_id": "b6ze2mbz",
+   "title": "필력",
+   "aliases": [
+    "필력 갑"
+   ],
+   "summary": "글솜씨, 특히 재미있고 설득력 있게 쓰는 능력을 뜻함",
+   "origin": "디시인사이드·온라인 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2005,
+   "sources": []
+  },
+  {
+   "slug": "허팝",
+   "short_id": "p3wcjq2e",
+   "title": "허팝",
+   "aliases": [],
+   "summary": "기발한 실험·챌린지 콘텐츠로 유명한 대표 키즈 유튜버",
+   "origin": "유튜브 채널 허팝",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "휴거",
+   "short_id": "4fr73y3m",
+   "title": "휴거",
+   "aliases": [
+    "월거지",
+    "전거지",
+    "빌거지",
+    "임거"
+   ],
+   "summary": "임대아파트 거주 아동을 비하하는 차별적 은어",
+   "origin": "초등학생 사이 은어, 언론 보도(2018~2019년)",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "휴덕",
+   "short_id": "n9hg4de4",
+   "title": "휴덕",
+   "aliases": [
+    "휴덕기"
+   ],
+   "summary": "완전히 탈덕하지 않고 잠시 덕질을 쉬는 상태를 뜻하는 말",
+   "origin": "2010년대 온라인 팬덤 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "가면비",
+   "short_id": "ra75u8v7",
+   "title": "가면비",
+   "aliases": [
+    "가격 대비 얼굴"
+   ],
+   "summary": "비싸도 직원의 얼굴·태도 덕분에 가격이 아깝지 않게 느껴지는 상황을 가리키는 신조어",
+   "origin": "2025년 SNS 신조어 트렌드",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "갑통알",
+   "short_id": "zbmkzfkr",
+   "title": "갑통알",
+   "aliases": [
+    "갑자기 통장을 보니 알바"
+   ],
+   "summary": "통장 잔고를 보고 알바를 결심하게 되는 상황",
+   "origin": "청년층 사이에서 경제적 자조 표현으로 등장",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "갓기업",
+   "short_id": "v74xt6r8",
+   "title": "갓기업",
+   "aliases": [
+    "4.0+ 기업"
+   ],
+   "summary": "직장인 앱 블라인드에서 평점 4.0 이상 만족스러운 회사를 가리키는 표현",
+   "origin": "직장인 커뮤니티 앱 블라인드의 회사 평점 등급",
+   "category": "comment",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "갓비션",
+   "short_id": "w99kskaj",
+   "title": "갓비션",
+   "aliases": [
+    "GOD 앰비션"
+   ],
+   "summary": "정글러로 전향한 앰비션 강찬용의 안정적 캐리력에 붙은 별명",
+   "origin": "삼성 갤럭시 (2016~2017)",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "갓생템",
+   "short_id": "mqtv6782",
+   "title": "갓생템",
+   "aliases": [
+    "갓생 아이템"
+   ],
+   "summary": "갓생을 실천하는 데 도움 되는 제품이나 아이템",
+   "origin": "2023년 갓생 마케팅 트렌드 확산과 함께 제품 마케팅 용어로 등장",
+   "category": "phrase",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "갓지원",
+   "short_id": "btds2ham",
+   "title": "갓지원",
+   "aliases": [
+    "은지원 갓지원",
+    "만능 은지원"
+   ],
+   "summary": "신서유기·1박2일에서 못 하는 게 없다는 뜻으로 붙은 은지원의 별명",
+   "origin": "tvN 신서유기 (2015~) 및 1박2일",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "관태기",
+   "short_id": "2ht7skt8",
+   "title": "관태기",
+   "aliases": [],
+   "summary": "인간관계에 지쳐 권태를 느끼는 심리를 뜻하는 신조어",
+   "origin": "2016년경 언론·SNS",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "궁예질",
+   "short_id": "8zq74vyg",
+   "title": "궁예질",
+   "aliases": [
+    "궁예 관심법"
+   ],
+   "summary": "근거 없이 넘겨짚어 상대 속마음을 단정짓는 행위",
+   "origin": "KBS 드라마 태조 왕건 궁예 캐릭터(2000)",
+   "category": "comment",
+   "origin_year": 2000,
+   "sources": []
+  },
+  {
+   "slug": "그로치",
+   "short_id": "4andm7cd",
+   "title": "그로치",
+   "aliases": [
+    "그렇지",
+    "ㄱㄹㅊ"
+   ],
+   "summary": "우왁굳이 상황이 잘 풀릴 때 외치는 '그렇지'의 발음 변형",
+   "origin": "우왁굳 게임 방송 감탄사",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "글쿠나",
+   "short_id": "47vdwv36",
+   "title": "글쿠나",
+   "aliases": [
+    "그렇구나 줄임"
+   ],
+   "summary": "'그렇구나'를 줄인 1990년대 채팅체 표현",
+   "origin": "1990년대 후반 채팅체 문화",
+   "category": "phrase",
+   "origin_year": 1995,
+   "sources": []
+  },
+  {
+   "slug": "금사빠",
+   "short_id": "7y5nwq96",
+   "title": "금사빠",
+   "aliases": [
+    "금방 사랑에 빠지는 사람"
+   ],
+   "summary": "금방 사랑에 빠지는 사람을 이르는 줄임말",
+   "origin": "인터넷 줄임말 신조어 (2010년경)",
+   "category": "phrase",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "까이스",
+   "short_id": "8wqr6fau",
+   "title": "까이스",
+   "aliases": [
+    "까비나이스",
+    "ㄲㅇㅅ"
+   ],
+   "summary": "로스트아크 방송 중 발음이 꼬여 생긴 한동숙 유행어",
+   "origin": "한동숙 로스트아크 산악회 방송",
+   "category": "phrase",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "꽃청춘",
+   "short_id": "rg6sxnbw",
+   "title": "꽃청춘",
+   "aliases": [
+    "꽃보다 청춘"
+   ],
+   "summary": "tvN 예능 꽃보다 청춘을 줄여 부르는 애칭",
+   "origin": "tvN 꽃보다 청춘 (2014~)",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "꿀오프",
+   "short_id": "7jqgk6qh",
+   "title": "꿀오프",
+   "aliases": [
+    "헬오프"
+   ],
+   "summary": "만족스러운 팬 이벤트 경험을 '꿀', 힘들었던 경험을 '헬'로 표현하는 말",
+   "origin": "2010년대 팬사인회·팬미팅 후기 문화",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "나심비",
+   "short_id": "99zvzr2p",
+   "title": "나심비",
+   "aliases": [
+    "나심비"
+   ],
+   "summary": "가격보다 나의 심리적 만족을 우선하는 소비 성향을 뜻하는 신조어",
+   "origin": "가성비·가심비 신조어의 연장선에서 등장한 소비 트렌드 용어",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "낫닝겐",
+   "short_id": "ar899vbp",
+   "title": "낫닝겐",
+   "aliases": [],
+   "summary": "사람이 아닐 정도로 뛰어나다는 뜻의 감탄 표현",
+   "origin": "게임·e스포츠 커뮤니티 (2013년경)",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "내또출",
+   "short_id": "58mrjn4s",
+   "title": "내또출",
+   "aliases": [
+    "내일또출근"
+   ],
+   "summary": "'내일 또 출근'의 줄임말, 월요병을 표현하는 직장인 신조어",
+   "origin": "주말 뒤 월요일 출근을 앞둔 직장인들의 SNS 푸념에서 확산",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "넌씨눈",
+   "short_id": "5f28edme",
+   "title": "넌씨눈",
+   "aliases": [],
+   "summary": "눈치 없는 사람을 비꼬는 인터넷 은어",
+   "origin": "온라인 커뮤니티 은어 (2013년경)",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "네가지",
+   "short_id": "tzma4pac",
+   "title": "네가지",
+   "aliases": [
+    "그래 나 인기없는 남자야"
+   ],
+   "summary": "콤플렉스를 당당히 인정하는 스탠드업 코미디 코너",
+   "origin": "2012년 KBS 개그콘서트 코너, 김준현 등 출연진 대사",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "느그네",
+   "short_id": "akth846v",
+   "title": "느그네",
+   "aliases": [
+    "느그네님",
+    "ㄴㄱㄴ"
+   ],
+   "summary": "배틀그라운드 합방에서 접속이 늦어 생긴 아이네 별명",
+   "origin": "이세계아이돌 오디션 방송",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "다모임",
+   "short_id": "eqtsy7xk",
+   "title": "다모임",
+   "aliases": [],
+   "summary": "동창 찾기용 커뮤니티 사이트, 아이러브스쿨의 경쟁 서비스",
+   "origin": "다모임 커뮤니티 서비스",
+   "category": "phrase",
+   "origin_year": 2000,
+   "sources": []
+  },
+  {
+   "slug": "답정너",
+   "short_id": "qaw9y4u8",
+   "title": "답정너",
+   "aliases": [
+    "답은 정해져 있고 너는 대답만 하면 돼",
+    "답은 정해져있고 너는 대답만 하면 돼",
+    "답정너"
+   ],
+   "summary": "질문자가 원하는 답을 정해놓고 강요하는 화법",
+   "origin": "2014년경 임시대피소 유머판에 올라온 글 제목 '답은 정해져 있고 너는 말하기만 하면 돼'가 축약되며 퍼짐",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "덕계못",
+   "short_id": "y2bydhh2",
+   "title": "덕계못",
+   "aliases": [
+    "덕후와 계는 만나면 망한다"
+   ],
+   "summary": "좋아하는 대상을 실제로 만나기 어렵다는 뜻의 팬덤 자조적 표현",
+   "origin": "2010년대 온라인 팬덤 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "돈복사",
+   "short_id": "xz5pdu2d",
+   "title": "돈복사",
+   "aliases": [
+    "돈파쇄"
+   ],
+   "summary": "시세 급등으로 손쉽게 돈을 불렸다는 뜻의 과시·자조성 표현",
+   "origin": "온라인 코인 커뮤니티(해외 밈 \"money printer go brrr\" 변형)",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "돌직구",
+   "short_id": "xpszn2rq",
+   "title": "돌직구",
+   "aliases": [
+    "돌직구 발언"
+   ],
+   "summary": "돌려 말하지 않고 대놓고 하는 직설적인 말",
+   "origin": "야구 용어 '직구'에 빗댄 방송 자막 신조어",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "돔황차",
+   "short_id": "ftageak2",
+   "title": "돔황차",
+   "aliases": [
+    "도망쳐"
+   ],
+   "summary": "'도망쳐'를 강조한 표기, 하락장에서 빨리 팔고 빠지라는 경고",
+   "origin": "코인 하락장 경고 표현으로 온라인 커뮤니티식 강조 표기법을 따 등장",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "동숙좌",
+   "short_id": "hfe8g5hd",
+   "title": "동숙좌",
+   "aliases": [],
+   "summary": "스트리머 한동숙을 실력자로 높여 부르는 팬덤 존칭",
+   "origin": "트위치·치지직 스트리밍 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "딩펫족",
+   "short_id": "3ub3xdfb",
+   "title": "딩펫족",
+   "aliases": [
+    "딩크+펫"
+   ],
+   "summary": "자녀 대신 반려동물을 키우는 부부를 이르는 신조어",
+   "origin": "저출산 시대 신조어, 언론 보도",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  }
+ ]
+}

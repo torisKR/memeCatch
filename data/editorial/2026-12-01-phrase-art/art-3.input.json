@@ -1,0 +1,664 @@
+{
+ "batch": "phrase-art-3",
+ "memes": [
+  {
+   "slug": "전업자녀",
+   "short_id": "uxr68d8h",
+   "title": "전업자녀",
+   "aliases": [
+    "전업자녀 브이로그",
+    "엘리트 전업자녀"
+   ],
+   "summary": "취업 대신 부모 집에서 살림을 도맡는 자녀를 '직업'처럼 부르는 말로, 2026년 브이로그와 함께 밈처럼 퍼졌다",
+   "usage_note": "취업 준비 중인 자신의 처지를 가볍게 소개할 때 자조적으로 쓴다.",
+   "caution": "취업난이라는 현실 문제를 담고 있어, 남의 처지를 놀리거나 비꼬는 데 쓰면 상처가 될 수 있다.",
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "좋댓구알",
+   "short_id": "dwk6pxht",
+   "title": "좋댓구알",
+   "aliases": [
+    "좋아요 댓글 구독 알림설정"
+   ],
+   "summary": "좋아요·댓글·구독·알림설정을 줄인 유튜브 용어",
+   "usage_note": "유튜브 콘텐츠에 대한 지지를 요청·표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "주며든다",
+   "short_id": "cdmkxujg",
+   "title": "주며든다",
+   "aliases": [],
+   "summary": "이세계아이돌 멤버 주르르에게 서서히 빠져든다는 팬 표현",
+   "usage_note": "팬덤 내 애정 표현으로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "취향저격",
+   "short_id": "s2yfpw4e",
+   "title": "취향저격",
+   "aliases": [
+    "취저"
+   ],
+   "summary": "자기 취향에 정확히 들어맞는 것을 가리키는 말",
+   "usage_note": "자신의 취향에 딱 맞는 것을 발견했을 때 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "택진이형",
+   "short_id": "ypg44479",
+   "title": "택진이형",
+   "aliases": [
+    "택진이 형",
+    "김택진 택진이형"
+   ],
+   "summary": "엔씨소프트 창업자 김택진 대표를 게이머와 야구팬이 친근하게 부르는 별명",
+   "usage_note": "김택진 대표나 엔씨소프트·NC 다이노스 소식을 친근하게 이야기할 때 쓴다.",
+   "caution": "실존 인물의 별명이므로 과금·확률 논란과 엮어 인신공격하는 식으로 쓰지 않는다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "폐관수련",
+   "short_id": "2j4v54dq",
+   "title": "폐관수련",
+   "aliases": [
+    "폐관수련 클리셰"
+   ],
+   "summary": "동굴 등에 틀어박혀 짧게는 몇 달, 길게는 몇 년씩 수련하는 무협 클리셰",
+   "usage_note": "짧은 기간에 급성장하는 상황을 무협식으로 비유할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "포토타임",
+   "short_id": "nwr6b8kk",
+   "title": "포토타임",
+   "aliases": [
+    "팬사인회 촬영 시간"
+   ],
+   "summary": "팬사인회 등에서 아이돌과 사진·영상 촬영이 허용되는 특정 시간대",
+   "usage_note": "팬사인회 촬영 허용 시간을 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "허무개그",
+   "short_id": "vfq5mqa3",
+   "title": "허무개그",
+   "aliases": [],
+   "summary": "맥없이 끝나는 반전 없는 개그 유형",
+   "usage_note": "허탈한 유머 형식을 설명할 때 인용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "헬게이트",
+   "short_id": "9ryu5kje",
+   "title": "헬게이트",
+   "aliases": [],
+   "summary": "모든 것이 혼란스러운 지옥 같은 상황",
+   "usage_note": "감당하기 힘들 만큼 혼란스러운 상황을 가리킬 때 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "후방주의",
+   "short_id": "h4nbfkh2",
+   "title": "후방주의",
+   "aliases": [
+    "후방 주의"
+   ],
+   "summary": "게시글 하단에 민망하거나 자극적인 이미지가 있음을 미리 알리는 경고 문구",
+   "usage_note": "민망하거나 자극적인 이미지 첨부 글에 미리 경고할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "드래곤라자",
+   "short_id": "g328g5qn",
+   "title": "드래곤라자",
+   "aliases": [
+    "이영도 드래곤라자"
+   ],
+   "summary": "1998년 하이텔 연재를 시작한 한국형 판타지 소설의 대표작",
+   "usage_note": "한국 판타지 소설사의 대표작으로 언급할 수 있다",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "뚜루따뚜루",
+   "short_id": "tbj2quru",
+   "title": "뚜루따뚜루",
+   "aliases": [],
+   "summary": "릴파 방송 시간여행 콘텐츠에서 쓰이는 주문 밈",
+   "usage_note": "아쉬운 상황을 되돌리고 싶을 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "빠져봅시다",
+   "short_id": "ftx8z7bz",
+   "title": "빠져봅시다",
+   "aliases": [
+    "자~ 빠져봅시다",
+    "안어벙",
+    "마데 인"
+   ],
+   "summary": "'개그콘서트' 깜빡 홈쇼핑의 어벙한 쇼호스트 안어벙(안상태)이 유행시킨 2000년대 중반 국민 유행어",
+   "usage_note": "어떤 일이나 콘텐츠에 다 같이 몰입해 보자고 장난스럽게 권할 때 쓴다.",
+   "caution": "특별한 위험은 없는 개그 유행어다. 다만 2000년대 방송을 모르는 세대에게는 맥락 설명이 필요할 수 있다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "빼빼로데이",
+   "short_id": "qqsd26e4",
+   "title": "빼빼로데이",
+   "aliases": [
+    "11월 11일 빼빼로"
+   ],
+   "summary": "매년 11월 11일 빼빼로 과자를 나눠 먹는 한국 특유의 기념일",
+   "usage_note": "상술 논란과 함께 언급되기도 하는 기념일로 소개",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스크롤압박",
+   "short_id": "b9wncg25",
+   "title": "스크롤압박",
+   "aliases": [
+    "스크롤 압박"
+   ],
+   "summary": "글이나 이미지가 매우 길어 읽는 데 부담을 준다는 뜻의 경고 표현",
+   "usage_note": "긴 글이나 이미지 게시물 제목에 미리 안내할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "알잘딱깔센",
+   "short_id": "rvrpe25e",
+   "title": "알잘딱깔센",
+   "aliases": [
+    "ㅇㅈㄷㄲㅅ",
+    "알잘딱",
+    "알잘딱깔센"
+   ],
+   "summary": "'알아서 잘 딱 깔끔하고 센스있게'의 줄임말",
+   "usage_note": "센스 있게 일처리를 잘했을 때 칭찬으로 사용",
+   "caution": "윗사람에게 지시하듯 쓰면 무례할 수 있다. 중요한 일은 줄임말 대신 구체적으로 부탁하자.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "얼짱쭈꾸미",
+   "short_id": "jcq5ajtk",
+   "title": "얼짱쭈꾸미",
+   "aliases": [
+    "얼쭈",
+    "으악 내눈"
+   ],
+   "summary": "쭈꾸미 요리 브랜드 광고 영상이 스트리머 반응 덕에 화제가 된 밈",
+   "usage_note": "과장된 광고 리액션을 패러디할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "엔믹스하다",
+   "short_id": "32u4kg8y",
+   "title": "엔믹스하다",
+   "aliases": [
+    "엔믹스했다",
+    "엔믹스해버렸다"
+   ],
+   "summary": "곡 안에서 장르를 확 바꾸는 걸그룹 엔믹스의 음악처럼, 대화·분위기·태도가 갑자기 정반대로 바뀌는 상황을 뜻하는 동사형 밈",
+   "usage_note": "분위기나 태도가 갑자기 바뀐 상황을 재치 있게 표현할 때 쓴다.",
+   "caution": "엔믹스나 멤버를 조롱하는 말이 아니라 장르 전환이 많은 음악 스타일에서 나온 표현이다. 그룹을 깎아내리는 맥락으로는 쓰지 않는 편이 좋다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "절대태보해",
+   "short_id": "nynz89vd",
+   "title": "절대태보해",
+   "aliases": [
+    "태보의 저주"
+   ],
+   "summary": "조혜련 태보 밈이 매드무비로 발전해 방송인들까지 따라한 참여형 밈",
+   "usage_note": "무언가를 절박하게 강조할 때 글자 사이를 띄어 쓰는 형식으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "킹리적갓심",
+   "short_id": "5pm9qb7k",
+   "title": "킹리적갓심",
+   "aliases": [
+    "킹리적 갓심"
+   ],
+   "summary": "king+갓 접두어로 강조한 '합리적 의심'을 비꼬는 신조어",
+   "usage_note": "누가 봐도 의심스러운 정황을 가볍게 지적할 때 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "팡팡교육대",
+   "short_id": "xh3jm288",
+   "title": "팡팡교육대",
+   "aliases": [
+    "아옳이 참교육"
+   ],
+   "summary": "인지도 있는 스트리머가 소규모 플랫폼에서 초심을 되찾는 경험을 가리키는 밈",
+   "usage_note": "초심을 잃은 사람에게 장난스럽게 초심을 찾으라고 권할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "화이트데이",
+   "short_id": "q69qfucb",
+   "title": "화이트데이",
+   "aliases": [
+    "3월 14일 사탕데이"
+   ],
+   "summary": "발렌타인데이에 대한 답례로 사탕을 주는 일본에서 유래한 기념일",
+   "usage_note": "상술 논란과 함께 언급되는 연례 기념일로 소개",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "데스크테리어",
+   "short_id": "zr4mssr8",
+   "title": "데스크테리어",
+   "aliases": [
+    "Deskterior",
+    "책상꾸미기"
+   ],
+   "summary": "회사 책상을 자신의 취향대로 꾸미는 문화",
+   "usage_note": "책상 인증샷 올릴 때, 사무실 소품 추천할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "런치플레이션",
+   "short_id": "2zwct7yt",
+   "title": "런치플레이션",
+   "aliases": [
+    "점심값 인플레이션",
+    "런치인플레이션"
+   ],
+   "summary": "물가 상승으로 직장인 점심값 부담이 커진 현상",
+   "usage_note": "물가·점심값 얘기할 때, 직장인끼리 공감대 형성용으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "네카라쿠배당토",
+   "short_id": "uccphh6u",
+   "title": "네카라쿠배당토",
+   "aliases": [
+    "네카라쿠배",
+    "네카라쿠배당토직야"
+   ],
+   "summary": "네이버·카카오·라인·쿠팡·배민·당근·토스 등 인기 IT기업 통칭",
+   "usage_note": "취업, 이직 얘기할 때 목표 기업군을 가리킬 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "노스트라다무스-종말론-소동",
+   "short_id": "dakyq4v7",
+   "title": "노스트라다무스 종말론 소동",
+   "aliases": [
+    "1999년 종말론",
+    "지구멸망설"
+   ],
+   "summary": "1999년 지구가 멸망한다던 예언 소동",
+   "usage_note": "세기말 해프닝을 회상할 때 인용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "코리안숏헤어(코숏)",
+   "short_id": "grmf6baf",
+   "title": "코리안숏헤어(코숏)",
+   "aliases": [
+    "코숏",
+    "도메스틱 숏헤어"
+   ],
+   "summary": "한국 토종 단모종 고양이를 이르는 비공식 애칭 '코숏'의 인기",
+   "usage_note": "한국 토종 고양이 소개할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "카시오페아(동방신기-팬덤)",
+   "short_id": "mtf74h4u",
+   "title": "카시오페아(동방신기 팬덤)",
+   "aliases": [
+    "카시오페아"
+   ],
+   "summary": "2003년 데뷔한 동방신기의 대규모 공식 팬덤",
+   "usage_note": "2000년대 아이돌 팬덤 문화 설명 시 언급",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "혼저옵서예(제주-인사말-오해-밈)",
+   "short_id": "wsemtcjt",
+   "title": "혼저옵서예(제주 인사말 오해 밈)",
+   "aliases": [
+    "혼자옵서예 오해"
+   ],
+   "summary": "'어서 오세요'라는 뜻인데 '혼자 오세요'로 자주 오해받는 제주어 밈",
+   "usage_note": "제주어를 소개하거나 여행 콘텐츠에서 재미있게 언급하는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "프로합방러-노돌리",
+   "short_id": "x2gwwqy9",
+   "title": "프로합방러 노돌리",
+   "aliases": [
+    "무릎노돌리"
+   ],
+   "summary": "스트리머 룩삼의 무릎이 다른 스트리머 노돌리의 대머리와 닮았다는 데서 나온 밈",
+   "usage_note": "닮은꼴 소재로 장난치는 놀이 사례로 언급",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "울부짖어라-지옥참마도",
+   "short_id": "thxzdyxj",
+   "title": "울부짖어라 지옥참마도",
+   "aliases": [
+    "울어라 지옥참마도"
+   ],
+   "summary": "신규 클래스 광고 카피가 밈으로 흥행한 검은사막 모바일 사례",
+   "usage_note": "과장된 자기소개나 각오를 패러디할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "롬곡옾눞(야민정음)",
+   "short_id": "d7akxsgy",
+   "title": "롬곡옾눞(야민정음)",
+   "aliases": [
+    "폭풍눈물",
+    "댕댕이체"
+   ],
+   "summary": "한글 자모를 비슷한 모양으로 바꿔 쓰는 놀이 문화",
+   "usage_note": "글자 모양 말장난으로 웃음을 줄 때",
+   "caution": "기원이 극우 성향 커뮤니티라는 점은 알아둘 것",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "카스테라(하스-켜라)",
+   "short_id": "nh9p9dcg",
+   "title": "카스테라(하스 켜라)",
+   "aliases": [
+    "하스 켜라 카스테라"
+   ],
+   "summary": "특정 게임을 켜라고 조르는 트위치 시청자 문화를 담은 은어",
+   "usage_note": "특정 콘텐츠를 해달라고 조를 때 쓰는 은어로 언급",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "약오름의-신",
+   "short_id": "4td7rmkq",
+   "title": "약오름의 신",
+   "aliases": [],
+   "summary": "역전을 노릴 때 상대를 약올리는 룩삼의 이미지에서 나온 별명",
+   "usage_note": "역전을 노리며 여유를 부리는 상황을 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "리얼이야-리얼",
+   "short_id": "xnrgzxej",
+   "title": "리얼이야 리얼",
+   "aliases": [
+    "MC몽 리얼"
+   ],
+   "summary": "1박2일에서 MC몽이 놀라움을 과장되게 표현하던 유행어 대사",
+   "usage_note": "과장된 놀람을 표현하는 패러디 대사로",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "박용택의-저주",
+   "short_id": "w7sxju55",
+   "title": "박용택의 저주",
+   "aliases": [
+    "박용택 역저주"
+   ],
+   "summary": "해설위원 박용택의 예측이 항상 반대로 실현된다는 야구 커뮤니티 밈",
+   "usage_note": "박용택의 해설이나 예측을 인용하며 반대 결과를 기대할 때 쓴다.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "시민권을-땄다",
+   "short_id": "69ka4w43",
+   "title": "시민권을 땄다",
+   "aliases": [],
+   "summary": "최상위 레이드 보스를 혼자 힘으로 잡은 유저를 축하하는 로스트아크 표현",
+   "usage_note": "어려운 콘텐츠를 혼자 힘으로 돌파했을 때 축하 표현으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "체인소맨-결말",
+   "short_id": "tn7kw6h7",
+   "title": "체인소맨 결말",
+   "aliases": [
+    "체인소맨 완결",
+    "고마워, 체인소맨"
+   ],
+   "summary": "'체인소맨' 결말에 대한 호불호·해석 논쟁 밈",
+   "usage_note": "결말 감상·논쟁 맥락에서 쓴다.",
+   "caution": "미독자에게는 대형 스포일러이므로 말머리를 달아 경고한다.",
+   "category": "comment",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "권모술수-권민우",
+   "short_id": "ae4w3npz",
+   "title": "권모술수 권민우",
+   "aliases": [
+    "권모술수",
+    "권모술수 권민우 변호사"
+   ],
+   "summary": "드라마 ‘이상한 변호사 우영우’에서 자기 이익을 위해 술수를 부리는 권민우 변호사에게 붙은 별명이 유행어가 된 것",
+   "usage_note": "친구가 꾀를 부려 자기 몫을 챙길 때 드라마 캐릭터에 빗대 장난스럽게 쓴다.",
+   "caution": "직장에서 실제 동료를 겨냥해 쓰면 뒷담화나 비난으로 들릴 수 있으니 친한 사이에서 농담으로만 쓴다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "옥상으로-따라와",
+   "short_id": "ktaycx57",
+   "title": "옥상으로 따라와",
+   "aliases": [
+    "옥상으로 올라와",
+    "니가 그렇게 싸움을 잘해?"
+   ],
+   "summary": "영화 '말죽거리 잔혹사'(2004) 권상우의 결투 신청 장면, 실제 대사는 '옥상으로 올라와'인 명대사 밈",
+   "usage_note": "친한 사이에서 '잠깐 얘기 좀 하자'를 과장된 결투 신청처럼 장난스럽게 말할 때 쓴다.",
+   "caution": "원 장면이 학교 폭력과 싸움을 다루므로, 실제 갈등 상황이나 위협으로 들릴 수 있는 자리에서는 쓰지 않는다.",
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "카카오톡-업데이트",
+   "short_id": "7b36umxp",
+   "title": "카카오톡 업데이트",
+   "aliases": [
+    "카톡 업데이트",
+    "카카오톡 개편"
+   ],
+   "summary": "카카오톡 대규모 개편에 대한 반발·풍자 밈",
+   "usage_note": "개편 불만·되돌리기 팁 공유 맥락에서 쓴다.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "실리안을-격려해주기",
+   "short_id": "dh2jhzp5",
+   "title": "실리안을 격려해주기",
+   "aliases": [
+    "/격려 힘내세요"
+   ],
+   "summary": "채팅 명령어 버그로 탄생한 로스트아크 대표 밈",
+   "usage_note": "사소한 일에 진심으로 정성을 쏟는 상황을 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "길라임씨-열렬한-팬이거든요",
+   "short_id": "ad5w4ukw",
+   "title": "길라임씨 열렬한 팬이거든요",
+   "aliases": [
+    "길라임씨"
+   ],
+   "summary": "드라마 시크릿가든에서 재벌 김주원이 스턴트우먼 길라임을 향해 반복해서 부르는 대사",
+   "usage_note": "누군가의 이름 대신 다른 애칭이나 배역명으로 부를 때 패러디",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "신서유기-구글이-움직여도-못-지운다",
+   "short_id": "x7564wu2",
+   "title": "신서유기 '구글이 움직여도 못 지운다'",
+   "aliases": [
+    "구글이 움직여도 안 지워진다",
+    "이수근 악플"
+   ],
+   "summary": "강호동이 이수근의 악플 양을 두고 한 농담이 유행어가 된 2015년 신서유기 명장면",
+   "usage_note": "누군가를 놀리는 애정 어린 농담으로 인용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "삼시세끼-어촌편-참치캔-밑장깔이",
+   "short_id": "cj3nexp6",
+   "title": "삼시세끼 어촌편 참치캔 밑장깔이",
+   "aliases": [
+    "차줌마 참치캔 시치미"
+   ],
+   "summary": "차승원이 김치찌개에 참치캔을 몰래 넣고 시치미를 뗀 삼시세끼 명장면",
+   "usage_note": "\"정성이지요\" 대사가 뻔뻔한 눙치기 밈으로 인용됨",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "엽기적인-그녀(원작-연재소설)",
+   "short_id": "htr6mwzn",
+   "title": "엽기적인 그녀(원작 연재소설)",
+   "aliases": [
+    "엽기적인 그녀 원작"
+   ],
+   "summary": "훗날 영화화된 PC통신·인터넷 연재소설",
+   "usage_note": "인터넷 연재소설 붐 사례로 인용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "싸이월드-감성-다이어리",
+   "short_id": "fb2yk8cb",
+   "title": "싸이월드 감성 다이어리",
+   "aliases": [
+    "싸이 감성",
+    "싸이 갬성"
+   ],
+   "summary": "미니홈피에 감성적인 문구를 올리던 2000년대 트렌드",
+   "usage_note": "2000년대 감성 문구 유행을 회고할 때 언급",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "미안하다-이거-보여주려고-어그로끌었다",
+   "short_id": "y9cz4q5p",
+   "title": "미안하다 이거 보여주려고 어그로끌었다",
+   "aliases": [
+    "어그로끌었다"
+   ],
+   "summary": "허무하거나 별거 아닌 반전을 보여줄 때 미리 양해를 구하는 형식으로 쓰이는 게시글 문구 밈",
+   "usage_note": "허무한 반전이나 별거 아닌 결말을 미리 예고할 때 쓰기 좋다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "에도가와-코난-저승사자-밈",
+   "short_id": "kufqszrf",
+   "title": "에도가와 코난 저승사자 밈",
+   "aliases": [
+    "코난 저승사자",
+    "워킹 데스노트"
+   ],
+   "summary": "가는 곳마다 살인사건이 터지는 명탐정 코난 주인공에게 붙은 불길한 별명 밈",
+   "usage_note": "우연히 사고나 사건이 자주 겹치는 사람을 놀릴 때 인용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "패밀리가-떴다-그러면-안되지",
+   "short_id": "s24vjmvh",
+   "title": "패밀리가 떴다 그러면 안되지",
+   "aliases": [
+    "그러면 안되지이"
+   ],
+   "summary": "김수로가 유행시킨 2008년 예능 유행어",
+   "usage_note": "장난스럽게 상대를 나무랄 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

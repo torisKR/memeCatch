@@ -12,6 +12,7 @@ use axum::response::Response;
 use maud::{Markup, html};
 
 use super::document::{self, Head, ShareImage};
+use super::kit::{self, Icon};
 use super::meme_card::{self, CardMeme};
 use super::{html_cached, json_ld, path_and_query};
 use crate::AppState;
@@ -88,6 +89,28 @@ async fn phrases(db: &Db, condition: String, order: &str) -> Vec<CardMeme> {
         .unwrap_or_default()
 }
 
+/// How many phrase cards the card rail shows.
+const CARD_RAIL: usize = 12;
+
+/// Phrases whose card shows the phrase itself (DESIGN.md §21): the rail at
+/// the top of the dictionary, the way in from a picture to a meaning.
+async fn carded(db: &Db) -> Vec<CardMeme> {
+    let condition = "m.category in ('phrase', 'comment') and m.moderation_status in ('approved', 'limited') \
+        and exists (select 1 from public.meme_contents c where c.meme_id = m.id \
+        and c.type = 'image' and c.platform = 'MemeCatch' and c.moderation_status = 'approved')";
+    meme_card::indexable(
+        db,
+        condition,
+        "m.trend_score desc, m.id desc",
+        SCAN,
+        CARD_RAIL,
+        Vec::new(),
+    )
+    .await
+    .inspect_err(|error| tracing::warn!(%error, "slang card rail read failed"))
+    .unwrap_or_default()
+}
+
 /// `pickShowcase`: a short title among the first five, or the first.
 fn showcase(era: &Era) -> Option<&str> {
     era.terms
@@ -108,7 +131,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         )
     });
     let [now, tens, noughts, nineties] = reads;
-    let (now, tens, noughts, nineties, mut risky) = tokio::join!(
+    let (now, tens, noughts, nineties, mut risky, cards) = tokio::join!(
         now,
         tens,
         noughts,
@@ -118,6 +141,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
             "m.safety_level in ('red', 'yellow')".to_owned(),
             "m.trend_score desc, m.id desc"
         ),
+        carded(db),
     );
     // Red first; within a level the trend order stays (a stable sort).
     risky.sort_by_key(|term| term.safety_level != Some(super::labels::SafetyLevel::Red));
@@ -195,6 +219,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                     ", 지금은 " b class="font-bold text-foreground" { "“" (now_term) "”" }
                 }
             }
+            @if !cards.is_empty() { (card_rail(&cards)) }
             @if has_terms {
                 (dictionary(&panels))
             } @else {
@@ -207,6 +232,27 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     };
     let document = document::page(site, &head, path_and_query(&request), main);
     html_cached(StatusCode::OK, CACHE, document)
+}
+
+/// The phrase cards: each shows the phrase, asks what it means and leads to
+/// the document (the card itself carries the "유행어" chip and "뜻 보기").
+fn card_rail(cards: &[CardMeme]) -> Markup {
+    html! {
+        // A region, not a `section`: the era panels are the page's sections.
+        div role="region" aria-labelledby="slang-cards-title" class="mt-8" {
+            div class="flex flex-wrap items-baseline justify-between gap-2" {
+                h2 id="slang-cards-title" class="flex items-center gap-2 text-xl font-bold tracking-tight" {
+                    (kit::icon(Icon::MessageCircle, "size-5 text-accent-text"))
+                    "카드로 보는 유행어"
+                }
+                p class="text-sm text-muted" { "카드를 눌러 뜻과 쓰임을 확인해 보세요." }
+            }
+            (meme_card::grid(
+                "meme-rail mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4",
+                cards.iter().map(|meme| meme_card::card(meme, None)),
+            ))
+        }
+    }
 }
 
 /// `SlangDictionary` with the first panel shown.

@@ -34,7 +34,6 @@ struct Week {
     year: i32,
     month: u8,
     week_of_month: u8,
-    is_ongoing: bool,
 }
 
 /// `getCurrentWeekRangeKST`.
@@ -53,7 +52,6 @@ fn week_of(now: OffsetDateTime) -> Week {
         year: today.year(),
         month: u8::from(today.month()),
         week_of_month: (today.day() + monday_offset).div_ceil(7),
-        is_ongoing: now < end,
     }
 }
 
@@ -169,9 +167,6 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
             }
             div class="mt-3 flex flex-wrap items-center gap-2.5" {
                 h1 class="page-title" { (heading) }
-                @if week.is_ongoing {
-                    span class="inline-flex h-fit items-center rounded-full bg-accent-soft px-2.5 py-1 text-sm font-semibold text-accent" title="이번 주가 아직 끝나지 않아 데이터가 계속 갱신돼요" { "집계 중" }
-                }
             }
             p class="page-lede" { "이번 주 밈캐치에서 급상승한 밈과 새로 등록된 밈을 자동으로 모았어요. 지금 이 순간에도 급상승 순위가 계속 바뀌고 있어서, 매시 새로 집계돼요. 지나간 유행을 놓쳤다면 여기서 한 번에 따라잡아 보세요." }
             (digest(&trending, &fresh))
@@ -256,7 +251,6 @@ mod tests {
         assert_eq!(iso(week.start), "2026-11-22T15:00:00.000Z");
         assert_eq!(iso(week.end), "2026-11-29T14:59:59.999Z");
         assert_eq!((week.year, week.month, week.week_of_month), (2026, 11, 5));
-        assert!(week.is_ongoing);
         // Sunday night in Korea belongs to the week that started six days before.
         let week = week_of(at("2026-11-29T14:00:00Z"));
         assert_eq!(iso(week.start), "2026-11-22T15:00:00.000Z");

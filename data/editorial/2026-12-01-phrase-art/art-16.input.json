@@ -1,0 +1,654 @@
+{
+ "batch": "phrase-art-16",
+ "memes": [
+  {
+   "slug": "심심이 (심심이체)",
+   "short_id": "hjv4rwth",
+   "title": "심심이 (심심이체)",
+   "aliases": [
+    "심심이체"
+   ],
+   "summary": "국내 원조 챗봇 '심심이'의 엉뚱한 대화 방식에서 나온 드립체",
+   "usage_note": "맥락 없는 엉뚱한 답변을 가볍게 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "개통령(강형욱)",
+   "short_id": "2hnancn3",
+   "title": "개통령(강형욱)",
+   "aliases": [],
+   "summary": "반려견 훈련사 강형욱을 부르는 별명",
+   "usage_note": "특정 인물을 향한 별명, 대체로 무난하나 최근 논란도 있어 맥락 참고",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무쇠팔(최동원)",
+   "short_id": "uj7v82zw",
+   "title": "무쇠팔(최동원)",
+   "aliases": [],
+   "summary": "롯데 자이언츠 전설 투수 최동원의 강철 어깨를 뜻하는 별명",
+   "usage_note": "롯데 자이언츠 역사 이야기할 때 자연스럽게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "참말로(전라도-부사-밈)",
+   "short_id": "7xnv5r6y",
+   "title": "참말로(전라도 부사 밈)",
+   "aliases": [
+    "참말로 거시기하네"
+   ],
+   "summary": "'정말로'라는 뜻의 부사, 전라도 사투리 감성을 대표하는 유행어",
+   "usage_note": "사투리 소개·패러디 콘텐츠에서 흔히 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "고구마(전개)",
+   "short_id": "c4sy2wb5",
+   "title": "고구마(전개)",
+   "aliases": [
+    "고구마 전개"
+   ],
+   "summary": "답답하게 막힌 이야기 전개를 뜻하는 '사이다'의 반대말",
+   "usage_note": "답답한 전개를 평가할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "땡땡이(수업)",
+   "short_id": "hbq2t5n3",
+   "title": "땡땡이(수업)",
+   "aliases": [
+    "수업 땡땡이"
+   ],
+   "summary": "수업이나 일과를 몰래 빠지는 것을 이르는 오래된 학생 은어",
+   "usage_note": "학창시절 추억담을 나눌 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "사이다(전개)",
+   "short_id": "eteayxjk",
+   "title": "사이다(전개)",
+   "aliases": [
+    "사이다 전개"
+   ],
+   "summary": "답답함 없이 시원하게 풀리는 이야기 전개를 뜻하는 표현",
+   "usage_note": "드라마·예능 전개를 평가할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "손민수(하다)",
+   "short_id": "7ju9t4re",
+   "title": "손민수(하다)",
+   "aliases": [
+    "손민수템",
+    "손민수각"
+   ],
+   "summary": "남의 스타일이나 소지품을 그대로 따라 하는 행동을 이르는 말",
+   "usage_note": "'이거 완전 손민수각'처럼 동경의 대상을 따라 사고 싶을 때 사용",
+   "caution": "원래 웹툰에서는 부정적 의미였음을 알아두면 좋음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "추어탕(강지)",
+   "short_id": "ztj4tvdr",
+   "title": "추어탕(강지)",
+   "aliases": [
+    "구독조오타",
+    "ㅊㅇㅌ"
+   ],
+   "summary": "구독 알림 리액션이 추어탕으로 들려서 생긴 강지 밈",
+   "usage_note": "구독이나 후원이 들어왔을 때 축하 채팅으로 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "정구지(부추-사투리-밈)",
+   "short_id": "sbgexk59",
+   "title": "정구지(부추 사투리 밈)",
+   "aliases": [
+    "부추=정구지"
+   ],
+   "summary": "부추의 경상도·충청도 사투리, 지역별 명칭 비교 밈의 단골 소재",
+   "usage_note": "지역별 사투리 비교 콘텐츠의 대표 예시 단어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "전집중, ○○의 호흡",
+   "short_id": "a5d6r6r4",
+   "title": "전집중, ○○의 호흡",
+   "aliases": [
+    "전집중 호흡"
+   ],
+   "summary": "평범한 상황에 과몰입하는 것을 표현하는 귀멸의 칼날 패러디 포맷",
+   "usage_note": "\"전집중, OO의 호흡\"처럼 빈칸을 바꿔 상황을 과장해 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "드르륵-칵",
+   "short_id": "grypv5sn",
+   "title": "드르륵 칵",
+   "aliases": [],
+   "summary": "편의점 의자가 바닥에 끌리는 소리에서 유래해 편의점을 가리키는 신조어",
+   "usage_note": "편의점 문화 콘텐츠 소개 시 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "햄부기-밈",
+   "short_id": "qunyp3q8",
+   "title": "햄부기 밈",
+   "aliases": [
+    "햄북 밈",
+    "계몽주의 강력한 의지"
+   ],
+   "summary": "중세 기사 톤으로 우울을 이겨내자는 진지 연기 밈",
+   "usage_note": "진지한 톤으로 우스꽝스러운 메시지를 전할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "광안리-대첩",
+   "short_id": "ry623jhw",
+   "title": "광안리 대첩",
+   "aliases": [
+    "광안리 10만 대첩"
+   ],
+   "summary": "2004년 광안리 해수욕장에 10만 인파가 몰린 스타크래프트 결승전",
+   "usage_note": "한국 e스포츠 전성기 상징 사건으로 그대로 언급",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "기계에-졌다",
+   "short_id": "4kw2x4xc",
+   "title": "기계에 졌다",
+   "aliases": [
+    "기계졌다",
+    "ㄱㄱㅇㅈㄷ"
+   ],
+   "summary": "방송 사고가 유독 잦은 아이네를 가리키는 밈",
+   "usage_note": "기기 오류로 방송 사고가 났을 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "돈나무-언니",
+   "short_id": "mgy3ztub",
+   "title": "돈나무 언니",
+   "aliases": [
+    "돈나무 언니",
+    "캐시우드",
+    "캐시우드 별명"
+   ],
+   "summary": "미국 투자자 캐시 우드를 친근하게 부르는 국내 투자자들의 별명",
+   "usage_note": "해외 주식 투자 관련 대화에서 캐시 우드를 친근하게 지칭할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "조용한-퇴사",
+   "short_id": "xm8qdjm2",
+   "title": "조용한 퇴사",
+   "aliases": [
+    "조용한 사직",
+    "quiet quitting"
+   ],
+   "summary": "회사 일을 최소한만 하며 심리적으로 거리 두는 태도",
+   "usage_note": "회사에서 최소한만 일하겠다는 태도를 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "코로나-블루",
+   "short_id": "fwzh89ma",
+   "title": "코로나 블루",
+   "aliases": [
+    "코로나 우울",
+    "코로나블루",
+    "팬데믹 블루"
+   ],
+   "summary": "코로나19 장기화로 생긴 무기력함과 우울감을 뜻하는 신조어",
+   "usage_note": "팬데믹으로 인한 심리적 어려움을 표현할 때",
+   "caution": "실제 우울감이 심할 경우 전문 상담이 필요함을 함께 안내하는 것이 좋음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "갈테야-갈테야",
+   "short_id": "zzwh4kan",
+   "title": "갈테야 갈테야",
+   "aliases": [
+    "나는나는 갈테야"
+   ],
+   "summary": "2007년 네이버 지식인 질문 속 대사가 2025년 SNS에서 응용 가능한 밈으로 재유행한 사례.",
+   "usage_note": "어딘가로 향한다는 말을 귀엽게 전하고 싶을 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "대발이-아버지",
+   "short_id": "wubqkwet",
+   "title": "대발이 아버지",
+   "aliases": [
+    "사랑이 뭐길래 이순재"
+   ],
+   "summary": "드라마 '사랑이 뭐길래'에서 이순재가 맡은 가부장적 아버지 캐릭터의 별칭",
+   "usage_note": "완고한 가부장 캐릭터를 유머러스하게 지칭할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "배그전-굽는다",
+   "short_id": "s7fvc3sj",
+   "title": "배그전 굽는다",
+   "aliases": [
+    "X준하 XX전"
+   ],
+   "summary": "배틀그라운드를 고집스럽게 반복하는 스트리머를 놀리는 표현",
+   "usage_note": "같은 패턴을 고집스럽게 반복하는 사람을 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "봄바람-왱왱왱",
+   "short_id": "ua4vgf5y",
+   "title": "봄바람 왱왱왱",
+   "aliases": [],
+   "summary": "봄바람을 의성어로 표현한 문구가 여러 브랜드 홍보 문구로 응용된 밈.",
+   "usage_note": "계절 변화나 신상품 소식을 발랄하게 알릴 때 응용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "사무실-지박령",
+   "short_id": "3hww5rq3",
+   "title": "사무실 지박령",
+   "aliases": [
+    "오피스 지박령"
+   ],
+   "summary": "퇴근하지 못하고 계속 사무실에 남아있는 직장인을 이르는 말",
+   "usage_note": "야근이 잦아 퇴근 못하는 상황을 자조할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스맨파-줄행랑",
+   "short_id": "84ch92d8",
+   "title": "스맨파 줄행랑",
+   "aliases": [
+    "필독 줄행랑"
+   ],
+   "summary": "스트릿 맨 파이터 크루 필독이 만든 도망치는 안무 콘셉트 유행어",
+   "usage_note": "누군가를 보고 도망치듯 피하는 상황을 재밌게 표현할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "쩜쩜쩜-살인마",
+   "short_id": "e8hugy9m",
+   "title": "쩜쩜쩜 살인마",
+   "aliases": [
+    "점점점 살인마"
+   ],
+   "summary": "궁금해도 묻지 않고 혼자 끙끙대는 신입사원을 이르는 말",
+   "usage_note": "묻지 않고 혼자 고민하는 신입의 모습을 이야기할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "강형욱-탭댄스좌",
+   "short_id": "9g6zrtdq",
+   "title": "강형욱 탭댄스좌",
+   "aliases": [
+    "탭댄스좌"
+   ],
+   "summary": "실제로 춘 적 없는 탭댄스를 강형욱이 췄다는 식으로 퍼진 드립성 밈",
+   "usage_note": "사실무근인 과장 드립의 예시로 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그러를-그러세요",
+   "short_id": "42q4kvhq",
+   "title": "그러를 그러세요",
+   "aliases": [
+    "그러를그러세요"
+   ],
+   "summary": "상대 뜻대로 하라며 은근히 선 긋는 반응 밈",
+   "usage_note": "무심한 듯 쿨하게 넘길 때",
+   "caution": "비꼬는 것처럼 들릴 수 있음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "에이씨-기분이다",
+   "short_id": "tr7sn9a8",
+   "title": "에이씨 기분이다",
+   "aliases": [],
+   "summary": "2024년 SNS에서 짧고 강한 감탄 표현으로 유행한 문구",
+   "usage_note": "기분 좋은 상황을 과장되게 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이마트-국민가격",
+   "short_id": "wf522a77",
+   "title": "이마트 국민가격",
+   "aliases": [
+    "이마트 국민가격 선언"
+   ],
+   "summary": "초저가 상시 할인을 선언하며 소비자를 사로잡은 이마트의 국민가격 캠페인",
+   "usage_note": "파격적으로 싼 가격을 강조할 때 국민가격 이라는 표현을 인용한다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "세뱃돈-인플레이션",
+   "short_id": "q37n9vv8",
+   "title": "세뱃돈 인플레이션",
+   "aliases": [
+    "세뱃돈 물가"
+   ],
+   "summary": "설날마다 세뱃돈 액수 기준이 오른다는 화제성 논의",
+   "usage_note": "설 명절 준비 관련 공감 소재로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "현주엽-다이어트-성공",
+   "short_id": "vmjxc753",
+   "title": "현주엽 다이어트 성공",
+   "aliases": [
+    "37kg 감량"
+   ],
+   "summary": "은퇴 후 폭식으로 찐 살을 다시 뺀 전 농구선수 현주엽의 예능 다이어트 서사",
+   "usage_note": "은퇴 선수의 체중 변화와 예능 활동을 이야기할 때 인용된다.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이멤버-리멤버-포에버",
+   "short_id": "aujrt7c3",
+   "title": "이멤버 리멤버 포에버",
+   "aliases": [],
+   "summary": "1박2일 시즌3 김준호가 만든 팀워크 구호",
+   "usage_note": "팀워크나 의리를 강조할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "건축물-리뷰-밈",
+   "short_id": "y3gkzypu",
+   "title": "건축물 리뷰 밈",
+   "aliases": [],
+   "summary": "세계적 건축물에 황당한 리뷰를 다는 번역 밈",
+   "usage_note": "진지한 대상을 유머러스하게 낮춰 평가할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "블로그-제목-밈",
+   "short_id": "nnguxwwk",
+   "title": "블로그 제목 밈",
+   "aliases": [],
+   "summary": "감성적인 문장을 보면 '이달의 블로그 제목'이라 반응하는 밈",
+   "usage_note": "과하게 감성적인 문장을 놀릴 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "킥플립-계훈-버블",
+   "short_id": "ubbe9xyu",
+   "title": "킥플립 계훈 버블",
+   "aliases": [
+    "계훈 버블"
+   ],
+   "summary": "보이그룹 킥플립 멤버 계훈이 팬 커뮤니티 앱에 올리는 독특한 말투의 메시지가 화제가 된 밈.",
+   "usage_note": "아이돌 팬덤 내에서 애정 어린 놀림으로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "여자가-봐도-설렌다",
+   "short_id": "g3by4gdf",
+   "title": "여자가 봐도 설렌다",
+   "aliases": [
+    "레디 설렌다 밈"
+   ],
+   "summary": "스우파2 댄서 레디의 섹시美에 붙은 극찬성 감탄 밈",
+   "usage_note": "동성에게도 반할 만큼 매력적인 사람이나 퍼포먼스를 칭찬할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "은지원-천재-아니면-바보",
+   "short_id": "bgvrfgc8",
+   "title": "은지원 천재 아니면 바보",
+   "aliases": [
+    "천재 아니면 바보",
+    "신서유기 은지원"
+   ],
+   "summary": "신서유기서 이승기가 은지원에 남긴 평가가 캐릭터로 굳어짐",
+   "usage_note": "예측 불가능하고 엉뚱한 행동을 한 사람을 놀릴 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "케이팝-데몬-헌터스-세상을-구했다-밈",
+   "short_id": "pcncy97e",
+   "title": "케이팝 데몬 헌터스 세상을 구했다 밈",
+   "aliases": [
+    "헌트릭스 밈",
+    "사자보이즈 밈"
+   ],
+   "summary": "케데헌처럼 케이팝 가수가 세상을 구했다는 드립 밈",
+   "usage_note": "케이팝 가수의 위업을 과장해서 칭찬할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우리가-돈이-없지-가오가-없냐",
+   "short_id": "qejxp2pd",
+   "title": "우리가 돈이 없지 가오가 없냐",
+   "aliases": [
+    "가오가 없냐"
+   ],
+   "summary": "영화 베테랑에서 형사 서도철이 후배들에게 자존심을 지키자며 던지는 명대사",
+   "usage_note": "돈은 없어도 자존심은 지키자는 상황에 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "종근당-속청-나-소화-다-됐어요",
+   "short_id": "4wupfjkv",
+   "title": "종근당 속청 나 소화 다 됐어요",
+   "aliases": [
+    "김국진 속청"
+   ],
+   "summary": "개그맨 김국진이 소화제 속청 광고에서 능청스럽게 남긴 소화 완료 대사",
+   "usage_note": "식사를 마쳤음을 능청스럽게 알릴 때 인용되는 대사",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "가문의-영광---가문의-영광을-위하여!",
+   "short_id": "r7gv8gwb",
+   "title": "가문의 영광 - 가문의 영광을 위하여!",
+   "aliases": [],
+   "summary": "영화 가문의 영광, 조폭 가족의 단체 구호",
+   "usage_note": "가족·팀 단위로 파이팅을 외칠 때 패러디",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "디셈버-(이대호)",
+   "short_id": "uhpez8vp",
+   "title": "디셈버 (이대호)",
+   "aliases": [
+    "December",
+    "DH"
+   ],
+   "summary": "미국 진출 후 붙은 이대호의 중의적 별명",
+   "usage_note": "이대호를 애칭으로 부를 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "형저메-(최희섭)",
+   "short_id": "85stvb3b",
+   "title": "형저메 (최희섭)",
+   "aliases": [
+    "형 저 메이저리거예요",
+    "형저메"
+   ],
+   "summary": "'형 저 메이저 리거예요'라는 말에서 나온 최희섭의 별명",
+   "usage_note": "야구 원로팬들끼리 옛 추억을 이야기할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "여사친/남사친",
+   "short_id": "bahg7942",
+   "title": "여사친/남사친",
+   "aliases": [
+    "여자 사람 친구",
+    "남자 사람 친구"
+   ],
+   "summary": "이성이지만 애인이 아닌 순수한 친구 사이를 강조하는 말",
+   "usage_note": "이성 친구와의 순수한 관계를 설명할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "직진남/직진녀",
+   "short_id": "v7vkmzmq",
+   "title": "직진남/직진녀",
+   "aliases": [
+    "직진남",
+    "직진녀"
+   ],
+   "summary": "밀당 없이 곧장 마음을 표현하며 다가가는 사람",
+   "usage_note": "솔직하고 적극적인 구애 스타일을 묘사할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "품절남/품절녀",
+   "short_id": "8kyhxeff",
+   "title": "품절남/품절녀",
+   "aliases": [
+    "품절남",
+    "품절녀"
+   ],
+   "summary": "이미 결혼했거나 임자 있는 사람을 물건에 빗댄 말",
+   "usage_note": "이미 임자가 있는 사람을 가볍게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "영크크·늙크크",
+   "short_id": "swd3qg7n",
+   "title": "영크크·늙크크",
+   "aliases": [
+    "영크크",
+    "늙크크"
+   ],
+   "summary": "코르티스 노래 제목에서 파생된 젊음·나이듦 대비 신조어",
+   "usage_note": "세대나 나이 차이를 유머러스하게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "유교걸·유교보이",
+   "short_id": "hf7tyuat",
+   "title": "유교걸·유교보이",
+   "aliases": [
+    "유교걸",
+    "유교보이"
+   ],
+   "summary": "예의범절·서열을 중시하는 사람을 가리키는 신조어",
+   "usage_note": "칭찬 반, 놀림 반의 뉘앙스로 캐주얼하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "추구미·도달가능미",
+   "short_id": "t6zmvpbk",
+   "title": "추구미·도달가능미",
+   "aliases": [
+    "도달가능미",
+    "손민수 역전"
+   ],
+   "summary": "이상적으로 닮고 싶은 이미지(추구미)와 현실적으로 가능한 이미지(도달가능미)를 구분하는 신조어",
+   "usage_note": "이상과 현실을 유머러스하게 대비할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "유재석·강호동 조합",
+   "short_id": "tk9ujnt8",
+   "title": "유재석·강호동 조합",
+   "aliases": [],
+   "summary": "X맨을 이끈 전설적인 진행 콤비 조합을 가리키는 표현",
+   "usage_note": "좋은 진행 콤비를 칭찬할 때 비유로 활용 가능",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  }
+ ]
+}

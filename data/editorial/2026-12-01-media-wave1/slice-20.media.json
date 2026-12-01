@@ -1,0 +1,450 @@
+{
+  "slice": 20,
+  "checked_at": "2026-11-30T17:42:41.000Z",
+  "results": [
+    {
+      "meme_slug": "드르륵-칵",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "햄부기-밈",
+      "decision": "none",
+      "note": "[이미지] 짤·화면 문구·만화·애니메이션에서 나온 말로 유래가 된 한국 공식 영상이 아니다."
+    },
+    {
+      "meme_slug": "광안리-대첩",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "기계에-졌다",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "돈나무-언니",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "조용한-퇴사",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "코로나-블루",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "갈테야-갈테야",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "대발이-아버지",
+      "decision": "none",
+      "note": "[미확인] MBC 사랑이 뭐길래 공식 클립은 있으나(예: https://www.youtube.com/watch?v=g6Snbydbmus 13회, 27분) 회차가 길고 대표 장면 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "배그전-굽는다",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "봄바람-왱왱왱",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "사무실-지박령",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "스맨파-줄행랑",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "쩜쩜쩜-살인마",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "강형욱-탭댄스좌",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "그러를-그러세요",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "에이씨-기분이다",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "이마트-국민가격",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "세뱃돈-인플레이션",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "현주엽-다이어트-성공",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "이멤버-리멤버-포에버",
+      "decision": "none",
+      "note": "[미확인] KBS Entertain의 1박2일 시즌3 클립(https://www.youtube.com/watch?v=4aVM6BTbico, 2016-12-11)은 임베드가 막혀 있다(oEmbed 401)."
+    },
+    {
+      "meme_slug": "건축물-리뷰-밈",
+      "decision": "none",
+      "note": "[이미지] 짤·화면 문구·만화·애니메이션에서 나온 말로 유래가 된 한국 공식 영상이 아니다."
+    },
+    {
+      "meme_slug": "킥플립-계훈-버블",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "여자가-봐도-설렌다",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "은지원-천재-아니면-바보",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "케이팝-데몬-헌터스-세상을-구했다-밈",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "우리가-돈이-없지-가오가-없냐",
+      "decision": "none",
+      "note": "[미확인] CJ ENM Movie 공식 베테랑 예고편(https://www.youtube.com/watch?v=hcKp68DtBb0)뿐이고 이 대사가 들어 있는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "종근당-속청-나-소화-다-됐어요",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "가문의-영광---가문의-영광을-위하여!",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "박명수-\"음~스멜\"/\"출바알\"",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "디셈버-(이대호)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "형저메-(최희섭)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "여사친/남사친",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "직진남/직진녀",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "품절남/품절녀",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "영크크·늙크크",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "유교걸·유교보이",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "추구미·도달가능미",
+      "decision": "none",
+      "note": "[이미지] 짤·화면 문구·만화·애니메이션에서 나온 말로 유래가 된 한국 공식 영상이 아니다."
+    },
+    {
+      "meme_slug": "유재석·강호동 조합",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "얼굴 천재",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "쵸비 학생",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "카톡 감옥",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "트럭 시위",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "결승 자판기",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "기욤 패트리",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "나는 키라다",
+      "decision": "none",
+      "note": "[이미지] 짤·화면 문구·만화·애니메이션에서 나온 말로 유래가 된 한국 공식 영상이 아니다."
+    },
+    {
+      "meme_slug": "무대 찢었다",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "진짜 사나이",
+      "decision": "none",
+      "note": "[미확인] MBC 예능 프로그램 자체이나 공식 HD 클립과 시기를 확인하지 못했다."
+    },
+    {
+      "meme_slug": "국룰 음식조합",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "밴쯔 우걱우걱",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "저는 조선사람입니다 (미스터 션샤인)",
+      "decision": "none",
+      "note": "[미확인] tvN DRAMA 미스터 션샤인 공식 클립은 많으나 이 대사가 나오는 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "양궁 선발전이 올림픽보다 어렵다",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "나의 해방일지 \"추앙\" 밈",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Qosfj2uv0Cs",
+          "platform": "youtube",
+          "external_id": "Qosfj2uv0Cs",
+          "title": "[추앙 엔딩] 난 한 번은 채워지고 싶어.. 그러니깐 날 추앙해요.. 나의 해방일지(myliberationnotes) 2회 | JTBC 220410 방송",
+          "channel_name": "JTBC Drama",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "JTBC Drama 공식 채널이 2022-04-10 올린 '나의 해방일지' 2회 '추앙 엔딩' 클립(1분 55초). 제목과 설명이 '날 추앙해요' 대사를 밝히며 입력의 2022년 시기와 일치한다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "안산 심박수 밈",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "괴물 수비수 김민재",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "나는 조선의 국모다",
+      "decision": "none",
+      "note": "[미확인] KBS Drama Classic의 명성황후 몰아보기(https://www.youtube.com/watch?v=oey_Mr1nho8, 2020-10-18, 14분 59초)는 편집본이고 이 대사가 나오는 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "손은 눈보다 빠르다",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "우리 사이에 그런 게 어딨어",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "노포 이용주(용주르이용주)",
+      "decision": "none",
+      "note": "[미확인] 피식대학 공식 노포이용주 영상은 있으나(예: https://www.youtube.com/watch?v=Jqp1gQTxlVY, 22분) 22~36분 길이라 밈 장면 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "그냥 하는 거지",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "부먹 찍먹 논쟁",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "판다 굿즈 오픈런",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "지금 우리 통화할래(토할래)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=EPzcIGXunqY",
+          "platform": "youtube",
+          "external_id": "EPzcIGXunqY",
+          "title": "술 먹은 다음날 끼부리는 남녀의 전화통화 | 지금 우리 통화할래? EP01",
+          "channel_name": "피식대학Psick Univ",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "피식대학 공식 채널의 '지금 우리 통화할래?' EP01(8분 38초). 업로드일이 2022-02-22라 입력의 2020년과 다르며 2020년 최초 업로드는 찾지 못해 남은 가장 이른 공식 업로드로 넣었다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "오지 않는 당신을 기다리며(오당기)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=xagDOjzgOU4",
+          "platform": "youtube",
+          "external_id": "xagDOjzgOU4",
+          "title": "[오당기] 유병재와 함께 오지 않는 옛날 통닭을 기다리며 (신해철, 싸이월드 클럽, 노래 추천 받았을 때, 눈물 버튼, 달빛요정 역전만루홈런, 이문세, 생맥주)",
+          "channel_name": "빠더너스 BDNS",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "빠더너스 BDNS 공식 채널의 '오당기' 유병재 편(2021-11-07, 21분 10초). 영상 전체가 이 포맷이며 설명 목차 0:43에 '병재와 오지 않는 당신을 기다리며'가 나온다. 2020년 첫 편은 찾지 못했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "문자 건당 요금 시대",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "우린 답을 찾을 것이다, 늘 그랬듯이",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "내가 왕이 될 상인가",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "로니 앤 스티브",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Uo6UYCIiUJk",
+          "platform": "youtube",
+          "external_id": "Uo6UYCIiUJk",
+          "title": "[로니앤스티브] 헬스장 다시 등록했습니다",
+          "channel_name": "피식대학Psick Univ",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "피식대학 공식 채널의 '로니앤스티브' 헬스장 PT 상담 콩트(2021-07-30, 10분 2초). 영상 전체가 이 콩트이며 시리즈 가장 이른 업로드로 확인했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "아이 엠 아이언맨",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "사심 좀 채우겠습니다 (태양의 후예)",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "빨간 약, 파란 약",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "광클 (수강신청 전쟁)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "기린 (이광수)",
+      "decision": "none",
+      "note": "[미확인] SBS 런닝맨 공식 클립은 이전 조각에서 모두 SD로 확인했다(예: https://www.youtube.com/watch?v=7fbg5JoNvlI)."
+    },
+    {
+      "meme_slug": "뭐해!",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "영미! 영미!",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "반티(체육대회)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "겁나(전라도-강조부사-밈)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "실검(실시간-검색어)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "그려(충청도-사투리-여유-밈)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "아따(전라도-감탄사-밈)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    }
+  ]
+}

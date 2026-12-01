@@ -1,0 +1,634 @@
+{
+ "batch": "phrase-art-19",
+ "memes": [
+  {
+   "slug": "파워 J 파워 P",
+   "short_id": "4644w6zv",
+   "title": "파워 J 파워 P",
+   "aliases": [
+    "파워제이",
+    "파워피"
+   ],
+   "summary": "극단적으로 계획적이거나 즉흥적인 성향을 이르는 말",
+   "usage_note": "성향을 가볍게 놀리는 애정 어린 표현으로 무난히 쓰인다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "KTF SHOW - 쇼를 하라",
+   "short_id": "4yp78kzy",
+   "title": "KTF SHOW - 쇼를 하라",
+   "aliases": [
+    "쇼를 하라",
+    "KTF 쇼"
+   ],
+   "summary": "2007년 KTF가 3세대 브랜드 SHOW를 알린 \"쇼를 하라\" 광고 구호",
+   "usage_note": "옛 통신사 광고 회상용으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "LG-디오스-냉장고-문-열어줘유",
+   "short_id": "9juzmmzp",
+   "title": "LG 디오스 냉장고 문 열어줘유",
+   "aliases": [
+    "백종원 디오스 냉장고"
+   ],
+   "summary": "백종원의 충청도 사투리 말 한마디에 냉장고 문이 스르륵 열리는 LG 광고",
+   "usage_note": "구수한 사투리로 문을 열어달라 부탁할 때 패러디되는 대사",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아이돌 프로필 MBTI 필수화",
+   "short_id": "hfxtee7s",
+   "title": "아이돌 프로필 MBTI 필수화",
+   "aliases": [
+    "아이돌 MBTI 프로필"
+   ],
+   "summary": "케이팝 아이돌 소개 프로필에 MBTI가 기본 항목이 된 현상",
+   "usage_note": "팬 커뮤니티에서 흔히 쓰이는 화제.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "MBTI 감별사",
+   "short_id": "c29jurjg",
+   "title": "MBTI 감별사",
+   "aliases": [
+    "MBTI 관상"
+   ],
+   "summary": "말투나 행동만 보고 상대의 MBTI를 맞히는 놀이 문화",
+   "usage_note": "가볍게 즐기는 놀이 표현으로 대부분의 자리에서 무난하다.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "MBTI 궁합론",
+   "short_id": "2xp2nyxz",
+   "title": "MBTI 궁합론",
+   "aliases": [
+    "MBTI 연애 궁합"
+   ],
+   "summary": "특정 유형끼리 잘 맞는다는 연애 궁합표가 유행한 현상",
+   "usage_note": "가벼운 농담용이며 과몰입하면 비과학적이라는 지적을 받기도 함.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "MBTI 소개팅 필수 질문",
+   "short_id": "8jauvxaq",
+   "title": "MBTI 소개팅 필수 질문",
+   "aliases": [],
+   "summary": "소개팅에서 상대의 MBTI부터 묻는 것이 관례가 된 문화",
+   "usage_note": "일상 대화 소재로 무난하다.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "국민 MC",
+   "short_id": "5uqzjpf4",
+   "title": "국민 MC",
+   "aliases": [],
+   "summary": "유재석을 가리키는 대표 애칭, 최정상 국민 MC",
+   "usage_note": "유재석을 높여 부르는 무난한 표현, 별다른 주의 불필요",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "마동석 유니버스 (MCU)",
+   "short_id": "w62spxuk",
+   "title": "마동석 유니버스 (MCU)",
+   "aliases": [
+    "마동석 시네마틱 유니버스",
+    "MCU"
+   ],
+   "summary": "마동석 액션영화들이 하나의 세계관처럼 이어진다는 별칭",
+   "usage_note": "영화 팬 커뮤니티에서 농담으로 사용, 실제 마블 MCU와 혼동되지 않도록 맥락 필요",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "알쓸O잡 제목 공식",
+   "short_id": "e2z8tr7g",
+   "title": "알쓸O잡 제목 공식",
+   "aliases": [
+    "알쓸신잡 시리즈",
+    "알쓸OO잡"
+   ],
+   "summary": "알쓸신잡에서 파생된 '알아두면 쓸데없는 신비한 O잡' 제목 공식",
+   "usage_note": "잡다한 지식을 다루는 콘텐츠 제목을 패러디할 때 이 형식을 빌려 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "OME(원맨이펙트)",
+   "short_id": "wtkmgj5b",
+   "title": "OME(원맨이펙트)",
+   "aliases": [
+    "오엠이"
+   ],
+   "summary": "너무 충격적이라 기억을 지우고 싶다는 뜻의 스타판 용어",
+   "usage_note": "어이없는 경기력을 보고 감탄할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "가정용-OO",
+   "short_id": "kzz5wh52",
+   "title": "가정용 OO",
+   "aliases": [
+    "가정집 물개"
+   ],
+   "summary": "반려동물의 특징을 야생동물에 빗대 '가정용 OO'이라 표현하는 밈",
+   "usage_note": "반려동물 콘텐츠에 재치있게 활용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "알쓸OO잡 접두어",
+   "short_id": "e89b74jh",
+   "title": "알쓸OO잡 접두어",
+   "aliases": [
+    "알쓸신잡 시리즈"
+   ],
+   "summary": "알쓸신잡에서 파생된 '알아두면 쓸데없는 신비한 OO사전' 제목 공식",
+   "usage_note": "잡다한 지식을 다루는 콘텐츠 제목을 패러디할 때 이 형식을 빌려 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "OO부심",
+   "short_id": "zd5u38z3",
+   "title": "OO부심",
+   "aliases": [],
+   "summary": "별것 아닌 일에도 자부심을 부린다는 접미사형 신조어",
+   "usage_note": "접미사 형태라 다양한 단어에 붙여 응용할 수 있는 무난한 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "OO했던-그날-밈",
+   "short_id": "9znqaxxv",
+   "title": "OO했던 그날 밈",
+   "aliases": [
+    "그 날 밈"
+   ],
+   "summary": "뉴진스 'ETA' 가사 구조를 활용해 한 가지 주제로 연결된 여러 순간을 나열하는 밈.",
+   "usage_note": "연결된 여러 순간을 나열하는 스토리텔링 포맷으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "OO핑-짓기",
+   "short_id": "w3drw95a",
+   "title": "OO핑 짓기",
+   "aliases": [
+    "티니핑 이름 짓기",
+    "부끄핑",
+    "차나핑"
+   ],
+   "summary": "'캐치! 티니핑' 캐릭터명을 본떠 상황에 맞는 새로운 '핑'을 만드는 밈",
+   "usage_note": "상황에 맞는 신조어를 재치있게 만들 때 활용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "OO-소개시켜줘야쥬-밈",
+   "short_id": "r8mu97fy",
+   "title": "OO 소개시켜줘야쥬 밈",
+   "aliases": [],
+   "summary": "특유의 말투로 소개팅을 조르는 언니 컨셉 밈",
+   "usage_note": "친근한 말투로 소개팅을 조르는 상황극에",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "OO-알려주겠다-밈",
+   "short_id": "h8m2ykkj",
+   "title": "OO 알려주겠다 밈",
+   "aliases": [
+    "알려주겠다 밈"
+   ],
+   "summary": "정보를 알려주겠다며 예상 밖 내용으로 반전을 주는 밈",
+   "usage_note": "자기 상황을 재치 있게 소개할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "OO이가-MT-가면-보게-될-오빠들",
+   "short_id": "hj7chm7z",
+   "title": "OO이가 MT 가면 보게 될 오빠들",
+   "aliases": [
+    "MT 가면 보게 될 오빠들"
+   ],
+   "summary": "MT에서 마주칠 느끼한 오빠들을 나열하는 유머 영상 포맷",
+   "usage_note": "오글거리지만 유쾌한 인물 소개·홍보 영상에 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "영원히-고통받는-OOO",
+   "short_id": "uyv548xk",
+   "title": "영원히 고통받는 OOO",
+   "aliases": [
+    "고통받는"
+   ],
+   "summary": "특정 인물이 계속 곤란을 겪는 상황을 가리키는 게임 밈",
+   "usage_note": "반복되는 불운을 유머러스하게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "저는 래퍼 OOO입니다",
+   "short_id": "yq38asjm",
+   "title": "저는 래퍼 OOO입니다",
+   "aliases": [],
+   "summary": "쇼미더머니 참가자들의 정형화된 자기소개 멘트에서 나온 밈",
+   "usage_note": "자기소개를 유머러스하게 패러디할 때 쓰는 가벼운 밈이다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "최강 OOO 응원 구호",
+   "short_id": "cp3x8fq8",
+   "title": "최강 OOO 응원 구호",
+   "aliases": [],
+   "summary": "각 구단 이름 앞에 '최강'을 붙이는 응원 구호 형식",
+   "usage_note": "어느 구단에나 적용되는 무난한 응원 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "OO는 OO했다",
+   "short_id": "gdx9jp5s",
+   "title": "OO는 OO했다",
+   "aliases": [
+    "이영호는 이영호했다",
+    "페이커는 페이커했다"
+   ],
+   "summary": "선수가 평소 실력·성향대로 결과를 냈다는 뜻의 문장 템플릿",
+   "usage_note": "문맥에 따라 칭찬도 비꼼도 될 수 있어 어투 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "OTL",
+   "short_id": "w2jqx68u",
+   "title": "OTL",
+   "aliases": [
+    "orz"
+   ],
+   "summary": "무릎 꿇고 좌절한 사람 모양을 형상화한 문자 이모티콘",
+   "usage_note": "좌절·자책의 감정을 가볍게 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "기생충 램동(Ram-don)",
+   "short_id": "mmywwygx",
+   "title": "기생충 램동(Ram-don)",
+   "aliases": [
+    "Ram-don",
+    "짜파구리"
+   ],
+   "summary": "짜파구리의 영어 자막 번역명 '램동'",
+   "usage_note": "해외 팬 사이에서 통용되는 이름이며 국내 원래 명칭은 '짜파구리'",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "S.E.S-해체",
+   "short_id": "cwqhbfbb",
+   "title": "S.E.S 해체",
+   "aliases": [
+    "에스이에스 활동중단"
+   ],
+   "summary": "1세대 걸그룹 S.E.S의 활동 중단과 공식 해체 발표",
+   "usage_note": "1세대 걸그룹 팬덤, 2000년대 초 가요계 세대교체를 이야기할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "SKT T1 왕조",
+   "short_id": "9hj32z8u",
+   "title": "SKT T1 왕조",
+   "aliases": [
+    "T1 왕조"
+   ],
+   "summary": "2013~2017년 SKT T1의 압도적 국제대회 지배를 가리키는 표현",
+   "usage_note": "압도적인 팀 전성기를 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나는-SOLO-16기-\"가방-놔요\"",
+   "short_id": "e9mga4q9",
+   "title": "나는 SOLO 16기 \"가방 놔요\"",
+   "aliases": [
+    "가방 놔요",
+    "영숙 어록"
+   ],
+   "summary": "나는 SOLO 16기 영숙의 직설적인 대사에서 나온 밈",
+   "usage_note": "상대에게 단호하고 직설적으로 요구할 때 장난스럽게 인용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "T성애자 F성애자",
+   "short_id": "5m7qxnn6",
+   "title": "T성애자 F성애자",
+   "aliases": [],
+   "summary": "T유형 또는 F유형 이성을 유독 선호한다는 뜻의 신조어",
+   "usage_note": "가벼운 농담으로 친구 사이에 무난히 쓰이나 '성애자' 어감 탓에 직장에서는 주의.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "T식 위로 vs F식 위로",
+   "short_id": "duk7yt85",
+   "title": "T식 위로 vs F식 위로",
+   "aliases": [
+    "T의 위로법",
+    "F의 위로법"
+   ],
+   "summary": "고민 상담 시 T와 F유형의 정반대 반응을 비교하는 밈 포맷",
+   "usage_note": "직장에서도 가벼운 농담으로 무난히 쓰이는 편.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "고맙다-XX야",
+   "short_id": "xb7sfze5",
+   "title": "고맙다 XX야",
+   "aliases": [
+    "고맙다",
+    "ㄱㅁㄷㅇ"
+   ],
+   "summary": "웹툰 참교육 패러디에서 나온 침착맨식 감사 인사 밈",
+   "usage_note": "반어적으로 고마움을 표할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "Y이브",
+   "short_id": "sp2k953p",
+   "title": "Y이브",
+   "aliases": [],
+   "summary": "본인이 설치한 짧은 물에 본인이 맞아버린 유영혁의 실수",
+   "usage_note": "스스로 놓은 함정에 자신이 걸렸을 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "요노(YONO)",
+   "short_id": "kr6dnhrf",
+   "title": "요노(YONO)",
+   "aliases": [],
+   "summary": "You Only Need One, 무지출·미니멀 소비를 뜻하는 소비 트렌드어",
+   "usage_note": "절약을 강조하고 싶을 때 사용, 과소비 자랑과 대조해서 씀",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "ㄱㅈㄱㅇㅇ",
+   "short_id": "97y8c39s",
+   "title": "ㄱㅈㄱㅇㅇ",
+   "aliases": [
+    "강지기여어",
+    "ㄱㅈㄱㅇㅇ"
+   ],
+   "summary": "열성 팬 채팅이 필터링돼 초성으로 남은 강지 밈",
+   "usage_note": "강지가 노래할 때 애정 표현으로 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "ㅎㄷㄷ",
+   "short_id": "6vabjjj9",
+   "title": "ㅎㄷㄷ",
+   "aliases": [
+    "ㅎㄷㄷ",
+    "후덜덜"
+   ],
+   "summary": "'후덜덜'을 초성으로 줄인 표현, 놀라움이나 감탄을 뜻함",
+   "usage_note": "놀랍거나 대단한 것을 보고 감탄할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "미니홈피 BGM",
+   "short_id": "ge8m99cd",
+   "title": "미니홈피 BGM",
+   "aliases": [
+    "미니홈피 배경음악"
+   ],
+   "summary": "미니홈피에 깔아두던 배경음악 문화",
+   "usage_note": "추억담 맥락에서 사용.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "뷁",
+   "short_id": "42zuzc5k",
+   "title": "뷁",
+   "aliases": [],
+   "summary": "황당하거나 어이없는 감정을 나타내는 무의미 한글 감탄사",
+   "usage_note": "황당함을 표현하는 옛 인터넷 감탄사, 요즘 쓰면 복고 느낌",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "고멤",
+   "short_id": "ea4d8vk7",
+   "title": "고멤",
+   "aliases": [
+    "고정멤버"
+   ],
+   "summary": "우왁굳 방송의 '고정 멤버'를 뜻하는 팬덤 줄임말",
+   "usage_note": "팬덤 외부인에게는 부연설명이 필요한 커뮤니티 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "곰신",
+   "short_id": "m6ke24us",
+   "title": "곰신",
+   "aliases": [],
+   "summary": "군 복무 중인 남자친구를 기다리는 여자친구를 뜻하는 신조어",
+   "usage_note": "애틋한 기다림을 뜻하는 표현으로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "냥이",
+   "short_id": "9jgz9gfy",
+   "title": "냥이",
+   "aliases": [],
+   "summary": "고양이를 부르는 대표적인 인터넷 애칭",
+   "usage_note": "고양이를 부르는 애교 섞인 표현, 어디서나 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "랜포",
+   "short_id": "takbtz7w",
+   "title": "랜포",
+   "aliases": [
+    "랜덤포카"
+   ],
+   "summary": "무작위로 들어있는 랜덤 포토카드를 줄인 말",
+   "usage_note": "앨범 소비·굿즈 교환 맥락에서 자연스럽게 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "묘연",
+   "short_id": "yshyhwgd",
+   "title": "묘연",
+   "aliases": [
+    "견연"
+   ],
+   "summary": "고양이와의 특별한 인연을 뜻하는 말",
+   "usage_note": "입양 스토리 소개 등에 감성적으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "뭐꼬",
+   "short_id": "a6ukf24n",
+   "title": "뭐꼬",
+   "aliases": [],
+   "summary": "'뭐지·뭐야'를 뜻하는 경상도 사투리 의문 표현",
+   "usage_note": "당황·황당함을 가볍게 표현할 때 무난하게 쓸 수 있다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "뭐여",
+   "short_id": "mkz5h8en",
+   "title": "뭐여",
+   "aliases": [],
+   "summary": "놀람·의문을 나타내는 충청도 사투리 감탄사",
+   "usage_note": "느긋한 뉘앙스를 살려 장난스럽게 쓰기 좋다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "반수",
+   "short_id": "kcer9phh",
+   "title": "반수",
+   "aliases": [],
+   "summary": "대학 재학 중 수능을 다시 준비하는 것을 뜻하는 입시 용어",
+   "usage_note": "본인 상황 설명용으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "빡겜",
+   "short_id": "n8nuvmca",
+   "title": "빡겜",
+   "aliases": [
+    "즐겜"
+   ],
+   "summary": "장난 없이 진지하게 임하는 게임 플레이",
+   "usage_note": "어디서든 무난하게 쓸 수 있는 표현이다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스밍",
+   "short_id": "nj8c8uv7",
+   "title": "스밍",
+   "aliases": [
+    "스트밍"
+   ],
+   "summary": "음원 순위를 위해 팬덤이 벌이는 스트리밍 총공을 줄인 말",
+   "usage_note": "컴백·발매 시기 팬덤 활동을 설명할 때 자연스럽게 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "시참",
+   "short_id": "7qe2hmvy",
+   "title": "시참",
+   "aliases": [
+    "시청자 참여 방송"
+   ],
+   "summary": "시청자가 함께 참여하는 방송 형식('시청자 참여')",
+   "usage_note": "방송 플랫폼별로 신청 방식이 달라 맥락 설명이 필요할 수 있음",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "열외",
+   "short_id": "s68r8urd",
+   "title": "열외",
+   "aliases": [],
+   "summary": "훈련이나 단체 활동에서 제외되는 것을 뜻하는 군대 용어",
+   "usage_note": "단체 활동에서 빠지고 싶을 때 가볍게 쓰는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "오메",
+   "short_id": "4juzcxzv",
+   "title": "오메",
+   "aliases": [],
+   "summary": "놀람·감탄을 나타내는 전라도 사투리 감탄사",
+   "usage_note": "가볍게 놀라움을 표현할 때 무난하게 쓸 수 있다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

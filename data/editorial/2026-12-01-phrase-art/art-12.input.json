@@ -1,0 +1,643 @@
+{
+ "batch": "phrase-art-12",
+ "memes": [
+  {
+   "slug": "투더문",
+   "short_id": "vpnbbn8k",
+   "title": "투더문",
+   "aliases": [
+    "to the moon"
+   ],
+   "summary": "코인 가격이 달까지 치솟을 만큼 오르길 바라는 응원 표현",
+   "usage_note": "코인·주식이 급등하길 바랄 때 응원하는 뜻으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "트친소",
+   "short_id": "xaujp5kx",
+   "title": "트친소",
+   "aliases": [
+    "트위터 친구 소개"
+   ],
+   "summary": "같은 팬덤 트위터 이용자끼리 서로를 소개하고 팔로우하는 문화",
+   "usage_note": "같은 팬덤 내 온라인 친목 문화를 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "혼카페",
+   "short_id": "pra7y5px",
+   "title": "혼카페",
+   "aliases": [
+    "혼자 카페 가기"
+   ],
+   "summary": "카페에 혼자 가서 시간을 보내는 것을 가리키는 말",
+   "usage_note": "혼자만의 시간을 즐기는 문화를 이야기할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "홈트족",
+   "short_id": "hqdfd5xg",
+   "title": "홈트족",
+   "aliases": [
+    "홈트"
+   ],
+   "summary": "헬스장 대신 집에서 운동하는 사람들을 가리키는 신조어",
+   "usage_note": "무난한 일상 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "후크송",
+   "short_id": "tcjm9s26",
+   "title": "후크송",
+   "aliases": [],
+   "summary": "중독성 있는 후렴구가 반복되는 곡 스타일을 가리키는 말",
+   "usage_note": "무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "흑기사",
+   "short_id": "58vq54p9",
+   "title": "흑기사",
+   "aliases": [
+    "흑장미"
+   ],
+   "summary": "술자리에서 벌주를 대신 마셔주는 사람을 뜻하는 유행어",
+   "usage_note": "술자리 문화 표현, 음주 강요로 이어지지 않게 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "힙지로",
+   "short_id": "e7ejxndj",
+   "title": "힙지로",
+   "aliases": [
+    "힙+을지로"
+   ],
+   "summary": "을지로 노포 골목이 힙한 핫플레이스로 떠오른 현상을 이르는 말",
+   "usage_note": "을지로 노포 데이트나 여행 코스를 소개할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "가차없죠",
+   "short_id": "mju686tr",
+   "title": "가차없죠",
+   "aliases": [
+    "가차없죠 낄낄"
+   ],
+   "summary": "'링트럴 방출사건'에서 나온 롤갤 명대사",
+   "usage_note": "누군가를 단호하게 손절할 때 장난스럽게",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "강지시간",
+   "short_id": "7a58j43j",
+   "title": "강지시간",
+   "aliases": [
+    "강지타임",
+    "ㄱㅈㅅㄱ"
+   ],
+   "summary": "짧게 잔다던 강지가 실제론 훨씬 오래 자서 생긴 시간 개념 밈",
+   "usage_note": "누군가 말한 시간이 믿기지 않을 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "국민청원",
+   "short_id": "xpbx6uka",
+   "title": "국민청원",
+   "aliases": [],
+   "summary": "청와대 국민청원 게시판이 만든 참여·풍자 문화",
+   "usage_note": "온라인 여론 결집·청원 유행을 가리킬 때 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "국민타자",
+   "short_id": "8t6tm4ns",
+   "title": "국민타자",
+   "aliases": [],
+   "summary": "이승엽을 가리키는 국가대표급 타자 별명",
+   "usage_note": "긍정적 별명으로 어디서나 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "꽈당효리",
+   "short_id": "hd8nt68y",
+   "title": "꽈당효리",
+   "aliases": [
+    "이효리 꽈당효리"
+   ],
+   "summary": "예능에서 자주 넘어지는 이효리에게 붙은 별명",
+   "usage_note": "허당끼 있는 사람 애정 있게 부를 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "낮도밤세",
+   "short_id": "jvxmrw57",
+   "title": "낮도밤세",
+   "aliases": [],
+   "summary": "킬미힐미의 인격 설정을 압축한 신조어",
+   "usage_note": "상황에 따라 다른 모습을 보이는 사람을 가리킬 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "네이트온",
+   "short_id": "s493d7q4",
+   "title": "네이트온",
+   "aliases": [],
+   "summary": "싸이월드와 연동됐던 국민 메신저",
+   "usage_note": "무난한 추억 소재.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "노란딱지",
+   "short_id": "srgn53vw",
+   "title": "노란딱지",
+   "aliases": [
+    "옐로 딱지"
+   ],
+   "summary": "유튜브 수익 제한 표시를 가리키는 크리에이터 은어",
+   "usage_note": "유튜브 알고리즘·수익 이야기할 때 쓰는 업계 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "달달하다",
+   "short_id": "dncd89rr",
+   "title": "달달하다",
+   "aliases": [
+    "달달함"
+   ],
+   "summary": "커맨더지코의 말버릇에서 나온 감탄 표현",
+   "usage_note": "뭔가 흡족하고 만족스러운 상황을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "대도서관",
+   "short_id": "x77fbww6",
+   "title": "대도서관",
+   "aliases": [
+    "갓대도"
+   ],
+   "summary": "한국 1인 방송 초창기를 대표하는 게임 유튜버",
+   "usage_note": "1인 미디어 초기 역사를 이야기할 때 자주 언급되는 상징적 인물",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "덕밍아웃",
+   "short_id": "9gmfjh99",
+   "title": "덕밍아웃",
+   "aliases": [
+    "덕후 커밍아웃"
+   ],
+   "summary": "숨기고 있던 자신의 덕질 사실을 주변에 밝히는 것을 뜻하는 말",
+   "usage_note": "숨겼던 덕질 사실을 공개하는 상황을 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "덕통사고",
+   "short_id": "xc5jdafz",
+   "title": "덕통사고",
+   "aliases": [
+    "덕질 교통사고"
+   ],
+   "summary": "교통사고처럼 우연하고 갑작스럽게 팬이 되는 상황을 뜻하는 신조어",
+   "usage_note": "예상치 못하게 갑자기 팬이 된 상황을 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "도찐개찐",
+   "short_id": "y7wqdddr",
+   "title": "도찐개찐",
+   "aliases": [],
+   "summary": "킬미힐미가 만든 '그게 그거'라는 뜻의 신조어",
+   "usage_note": "결국 같은 것이라는 뜻으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "돈맥경화",
+   "short_id": "263pa4p6",
+   "title": "돈맥경화",
+   "aliases": [
+    "돈 동맥경화"
+   ],
+   "summary": "돈이 잘 돌지 않고 막혀버린 상태를 동맥경화에 빗댄 말",
+   "usage_note": "돈이 돌지 않아 답답한 재정 상태를 자조할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "돌밥돌밥",
+   "short_id": "xyswdc2q",
+   "title": "돌밥돌밥",
+   "aliases": [
+    "돌밥돌밥",
+    "돌아서면밥"
+   ],
+   "summary": "돌아서면 밥, 돌아서면 밥 해야 하는 코로나 집콕 살림살이",
+   "usage_note": "집안일이 끊이지 않는 상황을 하소연할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "동학개미",
+   "short_id": "skdzg8hh",
+   "title": "동학개미",
+   "aliases": [
+    "동학개미운동"
+   ],
+   "summary": "2020년 국내 주식에 몰린 개인 투자자 열풍을 이르는 말",
+   "usage_note": "국내 주식에 투자하는 개인 투자자를 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "등가교환",
+   "short_id": "vzpwxy7t",
+   "title": "등가교환",
+   "aliases": [],
+   "summary": "대가 없는 이득은 없다는 뜻으로 쓰이는 강철의 연금술사 원칙",
+   "usage_note": "\"세상에 공짜는 없다\"는 뜻으로 진지하거나 유머러스하게 모두 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "랜선생님",
+   "short_id": "4purnhbm",
+   "title": "랜선생님",
+   "aliases": [
+    "랜선 선생님"
+   ],
+   "summary": "온라인에서 만났지만 깊은 인사이트를 준 사람을 가리키는 신조어",
+   "usage_note": "온라인에서 인생 조언을 얻은 경험을 표현할 때 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "로또청약",
+   "short_id": "u2adw8ge",
+   "title": "로또청약",
+   "aliases": [],
+   "summary": "시세보다 크게 저렴해 당첨 시 큰 시세차익을 얻는 청약",
+   "usage_note": "청약 관련 뉴스·대화에서 흔히 쓰이는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "리셀테크",
+   "short_id": "aa2bd3w4",
+   "title": "리셀테크",
+   "aliases": [
+    "리셀 재테크"
+   ],
+   "summary": "한정판 제품을 되팔아 차익을 남기는 재테크를 이르는 말",
+   "usage_note": "한정판을 되팔아 용돈벌이하는 문화를 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "만반잘부",
+   "short_id": "pjg2amsh",
+   "title": "만반잘부",
+   "aliases": [
+    "만나서 반가워 잘 부탁해"
+   ],
+   "summary": "'만나서 반가워 잘 부탁해'를 줄인 인사 초성어",
+   "usage_note": "가볍게 첫인사를 건넬 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "모디슈머",
+   "short_id": "az6cbjsj",
+   "title": "모디슈머",
+   "aliases": [
+    "Modisumer"
+   ],
+   "summary": "기존 제품을 자기만의 방식으로 변형해 사용하는 소비자를 뜻하는 신조어",
+   "usage_note": "레시피·제품 응용 콘텐츠에서 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무선커플",
+   "short_id": "wvqx539q",
+   "title": "무선커플",
+   "aliases": [
+    "최무성 커플"
+   ],
+   "summary": "응팔 속 최택 아빠와 선우 엄마의 중년 로맨스 커플명",
+   "usage_note": "중년 로맨스나 뒤늦은 사랑을 이야기할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "민수롭다",
+   "short_id": "pf94jvyw",
+   "title": "민수롭다",
+   "aliases": [],
+   "summary": "대배우 흉내를 내는 배우 유튜브 채널 풍자 콩트",
+   "usage_note": "자의식 과잉인 유명인 유튜브를 놀릴 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "번달번줌",
+   "short_id": "pp3tzbgm",
+   "title": "번달번줌",
+   "aliases": [
+    "번달번줌"
+   ],
+   "summary": "'번호 달라면 번호 줌'을 줄인 소개팅·헌팅 급식체 표현",
+   "usage_note": "호감 가는 상대와의 연락처 교환 상황을 가볍게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "벼락거지",
+   "short_id": "n9eyxe62",
+   "title": "벼락거지",
+   "aliases": [
+    "벼락 거지",
+    "벼락거지"
+   ],
+   "summary": "집값 폭등으로 상대적 자산 격차가 커져 갑자기 거지가 된 기분을 뜻하는 신조어",
+   "usage_note": "자산 격차에 대한 상대적 박탈감을 자조적으로 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "병건하다",
+   "short_id": "9zn8gk77",
+   "title": "병건하다",
+   "aliases": [
+    "침착하다",
+    "ㅂㄱㅎ"
+   ],
+   "summary": "침착맨의 본명을 활용해 '침착하다'는 뜻으로 쓰는 말장난",
+   "usage_note": "침착한 상태를 장난스럽게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "보복소비",
+   "short_id": "nxnnfaqx",
+   "title": "보복소비",
+   "aliases": [
+    "revenge spending"
+   ],
+   "summary": "억눌렸던 소비 욕구가 외부 상황 호전 후 한꺼번에 분출되는 현상",
+   "usage_note": "팬데믹 이후 소비 패턴 변화 설명에 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "복세편살",
+   "short_id": "fms9q3qa",
+   "title": "복세편살",
+   "aliases": [
+    "복잡한 세상 편하게 살자"
+   ],
+   "summary": "'복잡한 세상 편하게 살자'를 줄인 처세 신조어",
+   "usage_note": "스트레스 상황에서 마음을 편하게 먹자고 할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "붉은악마",
+   "short_id": "wws4djrb",
+   "title": "붉은악마",
+   "aliases": [
+    "Be the Reds"
+   ],
+   "summary": "대한민국 축구 국가대표 서포터즈이자 응원 문화의 상징",
+   "usage_note": "스포츠 응원 맥락에서 자유롭게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "뽀시래기",
+   "short_id": "9mszsvsa",
+   "title": "뽀시래기",
+   "aliases": [
+    "부스러기"
+   ],
+   "summary": "작고 귀여운 존재를 다정하게 부르는 사투리 유래 신조어",
+   "usage_note": "신입사원, 아기, 어린 동물을 귀엽게 부를 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "서학개미",
+   "short_id": "bm5a9y4y",
+   "title": "서학개미",
+   "aliases": [
+    "서학개미",
+    "서학개미운동"
+   ],
+   "summary": "미국 등 해외 주식에 투자하는 국내 개인 투자자를 뜻하는 신조어",
+   "usage_note": "해외주식 투자자임을 소개하거나 관련 대화에서 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "선팔맞팔",
+   "short_id": "684j8364",
+   "title": "선팔맞팔",
+   "aliases": [
+    "선팔",
+    "맞팔"
+   ],
+   "summary": "먼저 팔로우하면 맞팔해준다는 인스타그램 계정 늘리기 문화",
+   "usage_note": "형식적 팔로우 관계를 가리킬 때 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "숨멎멤버",
+   "short_id": "w7dbsvam",
+   "title": "숨멎멤버",
+   "aliases": [
+    "숨멎 비주얼"
+   ],
+   "summary": "숨이 멎을 만큼 놀라운 비주얼을 가진 멤버를 가리키는 팬덤 표현",
+   "usage_note": "비주얼이 뛰어난 멤버를 소개할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "슈카월드",
+   "short_id": "k38wudyh",
+   "title": "슈카월드",
+   "aliases": [
+    "슈카"
+   ],
+   "summary": "경제·시사를 입담으로 풀어내는 인기 유튜브 채널",
+   "usage_note": "경제 유튜브를 이야기할 때 대표적으로 언급되는 채널",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "신토불이",
+   "short_id": "ybsmbq96",
+   "title": "신토불이",
+   "aliases": [
+    "농협 신토불이"
+   ],
+   "summary": "우리 농산물 애용 캠페인 구호, 90년대 초 국민 슬로건",
+   "usage_note": "국산품, 우리 것을 강조할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "실물영접",
+   "short_id": "gmy57hcg",
+   "title": "실물영접",
+   "aliases": [
+    "실물 영접했다"
+   ],
+   "summary": "사진·영상으로만 보던 아이돌을 실제로 눈앞에서 보는 경험을 뜻하는 팬덤 표현",
+   "usage_note": "아이돌을 실제로 처음 본 감격을 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "싫존주의",
+   "short_id": "52uwbnkw",
+   "title": "싫존주의",
+   "aliases": [
+    "싫음도 존중"
+   ],
+   "summary": "싫어하는 것도 개인 취향으로 존중하자는 신조어",
+   "usage_note": "본인의 호불호를 당당히 밝힐 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "십만전자",
+   "short_id": "rxqmmjqk",
+   "title": "십만전자",
+   "aliases": [
+    "십만전자",
+    "10만전자",
+    "삼성전자 십만전자"
+   ],
+   "summary": "삼성전자 주가가 10만 원에 도달하길 바라는 개미들의 염원 섞인 별명",
+   "usage_note": "삼성전자 주가 이야기할 때 무난하게 사용 가능한 자조 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "썰렁개그",
+   "short_id": "e4gugufp",
+   "title": "썰렁개그",
+   "aliases": [
+    "썰렁유머"
+   ],
+   "summary": "재미없어서 오히려 분위기가 썰렁해지는 개그",
+   "usage_note": "일부러 재미없는 드립을 던질 때 자기소개용으로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "안경선배",
+   "short_id": "ggmpk3we",
+   "title": "안경선배",
+   "aliases": [],
+   "summary": "평창 컬링 김은정 선수의 애칭",
+   "usage_note": "김은정 선수를 애정 있게 지칭할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "안구정화",
+   "short_id": "rrsdg4zs",
+   "title": "안구정화",
+   "aliases": [
+    "눈호강"
+   ],
+   "summary": "아름다운 사진이나 사람을 보고 눈이 맑아지는 기분",
+   "usage_note": "아름다운 사진이나 풍경에 대한 감상평으로",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "어덕행덕",
+   "short_id": "fq3f55yu",
+   "title": "어덕행덕",
+   "aliases": [
+    "어차피 덕질할 거 행복하게 덕질하자"
+   ],
+   "summary": "덕질에 대한 죄책감 대신 즐겁게 즐기자는 뜻의 팬덤 신조어",
+   "usage_note": "덕질을 긍정적으로 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

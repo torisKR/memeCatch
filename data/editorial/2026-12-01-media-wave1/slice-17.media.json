@@ -1,0 +1,428 @@
+{
+  "slice": 17,
+  "checked_at": "2026-11-30T17:39:02.000Z",
+  "results": [
+    {
+      "meme_slug": "혼카페",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "홈트족",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "후크송",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "흑기사",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "힙지로",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "가차없죠",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "강지시간",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "개근거지",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "결혼지옥",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=5DdAYFuwawo",
+          "platform": "youtube",
+          "external_id": "5DdAYFuwawo",
+          "title": "[오은영 리포트 - 결혼 지옥 선공개] 때와 장소를 가리지 않는 남편의 아내를 향한 무시 발언들, MBC 220919 방송",
+          "channel_name": "MBClife",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 공식 채널 MBClife가 2022-09-19 올린 '오은영 리포트 - 결혼 지옥' 선공개 클립(2분 29초). 설명과 제목에 방송일 220919가 있고 프로그램 첫 방송 시기와 입력의 2022년이 일치한다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "국민청원",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "국민타자",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "꽈당효리",
+      "decision": "none",
+      "note": "[미확인] SBS 패밀리가 떴다 공식 채널 클립은 있으나(빽능) 이효리가 넘어지는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "낮도밤세",
+      "decision": "none",
+      "note": "[미확인] MBC 공식 킬미힐미 클립(예: https://www.youtube.com/watch?v=rv7v3aKTeDE)은 있으나 이 신조어가 나오는 장면이 아니다."
+    },
+    {
+      "meme_slug": "네이트온",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "노란딱지",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "달달하다",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "대도서관",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "대략난감",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "덕밍아웃",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "덕통사고",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "도찐개찐",
+      "decision": "none",
+      "note": "[미확인] MBC 공식 킬미힐미 클립은 있으나 이 신조어가 나오는 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "돈맥경화",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "돌밥돌밥",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "동학개미",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "등가교환",
+      "decision": "none",
+      "note": "[이미지] 만화·애니메이션(강철의 연금술사) 원칙에서 온 말로 유래가 된 한국 공식 영상이 아니다."
+    },
+    {
+      "meme_slug": "랜선생님",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "로또청약",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "리셀테크",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "마계인천",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "만반잘부",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "모디슈머",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "무선커플",
+      "decision": "none",
+      "note": "[미확인] tvN 응답하라 1988 공식 클립은 있으나 해당 커플 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "미치게따",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "민수롭다",
+      "decision": "none",
+      "note": "[미확인] 피식대학 공식 채널 민수롭다 영상은 있으나(예: https://www.youtube.com/watch?v=Zg8Cvcqiyl0 2025-11-29, 19분 3초) 2024년 첫 회가 아니고 이 말이 나오는 장면도 자막으로 확인하지 못했다."
+    },
+    {
+      "meme_slug": "번달번줌",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "벼락거지",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "병건하다",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "보복소비",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "복세편살",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "붉은악마",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "뽀시래기",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "사당오락",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "서학개미",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "선팔맞팔",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "숨멎멤버",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "슈카월드",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "시커먼스",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "신토불이",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "실물영접",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "싫존주의",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "십만전자",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "썰렁개그",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "안경선배",
+      "decision": "none",
+      "note": "[미확인] SBS 뉴스 컬링 준결승 하이라이트(https://www.youtube.com/watch?v=9LkGvRNS3WE, 2018-02-23)는 maxresdefault가 404(SD)이고 별명이 나오는지도 확인하지 못했다."
+    },
+    {
+      "meme_slug": "안구정화",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "어덕행덕",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "열정페이",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "예지앞사",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "오빠부대",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "오저치고",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "와비사비",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "왁타버스",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "우주최강",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "월급루팡",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "유리멘탈",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "임이최마",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "저속노화",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "짠물야구",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "쫌쫌따리",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "찬또배기",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=csabYiVXeq0",
+          "platform": "youtube",
+          "external_id": "csabYiVXeq0",
+          "title": "[다시보는 미스터트롯] (풀버전) 찬또배기 탄생의 순간! 트롯 외길 인생 이찬원의 역대급 흥겨운 무대 '진또배기' #TV조선조이 (TV CHOSUN 200109 방송)",
+          "channel_name": "TVCHOSUN JOY",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "TV조선 계열 공식 채널 TVCHOSUN JOY의 '내일은 미스터트롯' 이찬원 '진또배기' 풀버전(4분 10초, 방송일 2020-01-09). 제목이 '찬또배기 탄생의 순간'이라고 밝히며 입력의 2020년 시기와 일치한다. 별명이 불린 대목은 자막·설명으로 확인하지 못했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "체리슈머",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "추카추카",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "카톡왔숑",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "카피킬러",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "탱크주의",
+      "decision": "none",
+      "note": "[미확인] 대우자동차·대우전자 CF는 개인 재업로드뿐이고 제작사 공식 채널 업로드를 찾지 못했다(예: https://www.youtube.com/watch?v=EzSTKAkePcw)."
+    },
+    {
+      "meme_slug": "티키타카",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "팬픽이반",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "폭풍공감",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "폭풍트윗",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "프리터족",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "하룰라라",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    }
+  ]
+}

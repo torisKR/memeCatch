@@ -1,0 +1,217 @@
+{
+  "batch_id": "new-wave1-batch-3-2026-12-01",
+  "checked_at": "2026-11-30T17:23:24.366Z",
+  "memes": [
+    {
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "difficulty": "beginner",
+      "sentiment": "wholesome",
+      "origin_kind": "catalog",
+      "doc_class": "meme",
+      "slug": "람보르길리",
+      "title": "람보르길리",
+      "aliases": [
+        "김길리 람보르길리"
+      ],
+      "summary": "쇼트트랙 김길리의 폭발적인 질주에 람보르기니를 붙여 부른 2026년 밀라노 올림픽 별명",
+      "description": "람보르기니와 김길리를 합친, 쇼트트랙 국가대표 김길리 선수의 별명이다. 김길리는 2026 밀라노·코르티나담페초 동계올림픽에서 여자 3000m 계주 최종 주자로 나서 대표팀에 대회 쇼트트랙 첫 금메달을 안겼고, 2월 21일 여자 1500m 결선에서는 최민정을 제치고 금메달을 땄다. 1000m 동메달까지 더해 첫 올림픽에서 금 2개와 동메달 1개를 얻어 한국 선수 가운데 유일한 2관왕이 됐다. 폭발적인 스피드와 시원한 질주 때문에 이탈리아 슈퍼카 브랜드에서 따온 이 별명이 강렬하게 와닿았다는 평가가 나왔다. 별명은 경기장 밖에서도 쓰였다. 2월 24일 귀국일에 공식 딜러사 람보르기니 서울이 김길리를 위해 특별 의전 차량 '우루스'를 마련했다고 SBS Biz와 세계일보가 보도했고, 김길리는 귀국 현장에서 \"람보르길리라는 별명이 이런 인연으로 이어졌다. 빨리 타보고 싶다\"고 말했다(스포츠경향).",
+      "origin": "2026년 2월 밀라노·코르티나담페초 동계올림픽 쇼트트랙에서 김길리 선수의 질주를 람보르기니에 빗대 부른 별명이다. 기사들은 람보르기니와 김길리를 합친 말이라고 풀이하며, 누가 처음 불렀는지는 확인된 출처가 없다.",
+      "usage_note": "김길리 선수를 가리키는 별명이다. 보도에서는 폭발적인 스피드와 시원한 질주를 칭찬할 때 쓰였고, 브랜드가 선수를 환영하는 문구에도 쓰였다.",
+      "caution": "선수 개인의 별명이어서 다른 사람에게 붙여 쓰는 용례는 확인하지 못했다. 선수의 외모나 사생활을 놀리는 말로 쓰지 않는다.",
+      "usage_examples": [
+        {
+          "situation": "귀국 현장에서 람보르기니 의전 차량 이야기가 나왔을 때(김길리 선수의 실제 발언)",
+          "text": "람보르길리라는 별명이 이런 인연으로 이어졌다. 빨리 타보고 싶다."
+        },
+        {
+          "situation": "브랜드가 선수를 환영한 사실을 전한 기사 제목",
+          "text": "람보르기니, '람보르길리' 모시러 인천공항 등장"
+        }
+      ]
+    },
+    {
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "difficulty": "beginner",
+      "sentiment": "wholesome",
+      "origin_kind": "catalog",
+      "doc_class": "meme",
+      "slug": "슈퍼문-문보경",
+      "title": "슈퍼문 (문보경)",
+      "aliases": [
+        "슈퍼 문",
+        "문보경 슈퍼문"
+      ],
+      "summary": "2026 WBC 조별리그에서 11타점을 몰아친 LG 문보경에게 붙은 별명",
+      "description": "LG 트윈스 문보경 선수가 2026 월드베이스볼클래식(WBC)에서 얻은 별명이다. 문보경은 3월 5일 체코전에서 만루 홈런을 포함해 2안타 5타점으로 11-4 승리를 이끌었고, 9일 호주전에서도 홈런 포함 3안타 4타점을 올리는 등 조별리그 4경기에서 타점 11개를 쓸어 담았다. 그 덕에 한국은 2009년 이후 17년 만에 1라운드를 통과했다. MLB 공식 유튜브는 3월 9일 이 활약을 'SUPERMOON'이라는 제목의 영상으로 소개했고, OSEN은 WBC 공식 SNS가 달 위에 태극기를 세우는 문보경의 합성 이미지를 올리며 11타점이 대회 역사 공동 3위 기록이라고 적었다고 전했다. 문보경은 16일 귀국한 뒤 취재진에게 새 별명 '슈퍼 문'이 마음에 든다고 말했다(OSEN, 뉴스1).",
+      "origin": "2026년 3월 WBC 조별리그(일본 도쿄돔)에서 문보경 선수가 타점을 몰아친 직후 붙은 별명이다. 누가 처음 불렀는지는 확인된 출처가 없고, MLB 공식 유튜브 영상 제목과 WBC 공식 SNS 이미지가 모두 달을 소재로 했다.",
+      "usage_note": "문보경 선수의 활약을 말할 때 쓰인 별명이다. 보도에서는 11타점 같은 압도적인 타격을 가리키는 맥락에서 나왔다.",
+      "caution": "선수 개인의 별명이다. 활약과 무관하게 선수를 놀리는 말로 쓰거나 다른 선수에게 옮겨 붙이는 용례는 확인하지 못했다.",
+      "usage_examples": [
+        {
+          "situation": "귀국 후 새 별명에 대한 질문을 받았을 때(문보경 선수의 실제 발언)",
+          "text": "'슈퍼 문'이라는 별명이 생겼다. 마음에 든다. 새로운 별명이 생겨 좋다."
+        },
+        {
+          "situation": "WBC 공식 SNS가 활약을 소개한 게시물(OSEN 보도)",
+          "text": "달 위에 태극기를 세우는 문보경 합성 이미지 — 세상 밖의 수준(압도적인 활약)!"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "람보르길리",
+      "url": "https://biz.sbs.co.kr/amp/article/20000293266",
+      "title": "'람보르길리' 김길리, 3억 람보르기니 타고 금의환향",
+      "publisher": "SBS Biz"
+    },
+    {
+      "meme_slug": "람보르길리",
+      "url": "https://www.segye.com/newsView/20260225500237",
+      "title": "람보르기니, ‘람보르길리’ 모시러 인천공항 등장",
+      "publisher": "세계일보"
+    },
+    {
+      "meme_slug": "람보르길리",
+      "url": "https://sports.khan.co.kr/article/202602241824003",
+      "title": "“연예인 된 기분” 밀라노 영웅들의 화려한 귀국길, 가족·팬·슈퍼카가 기다린 현장",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "url": "https://osen.co.kr/article/G1112761501",
+      "title": "\"새 별명 마음에 든다\" 슈퍼문 문보경, \"기회 되면 ML 도전해보고 싶다\" [일문일답]",
+      "publisher": "OSEN"
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "url": "https://www.news1.kr/sports/baseball/6101878",
+      "title": "문보경 \"새로운 별명 '슈퍼 문' 마음에 들어…더 성장해야\"[WBC]",
+      "publisher": "뉴스1"
+    }
+  ],
+  "translations": [
+    {
+      "meme_slug": "람보르길리",
+      "locale": "en",
+      "localized_slug": "lamborgilly-kim-gilli",
+      "title": "\"Lamborgilly\" (람보르길리)",
+      "summary": "A nickname for short-track skater Kim Gil-li that pairs Lamborghini with her name, born from her explosive racing at the 2026 Milan Olympics.",
+      "description": "The word combines \"Lamborghini\" and the name of short-track national team skater Kim Gil-li. At the 2026 Milan-Cortina Winter Olympics she skated the anchor leg of the women's 3000m relay and won the team's first short-track gold of the Games, and on 21 February she beat Choi Min-jeong in the women's 1500m final to take gold. Adding a bronze in the 1000m, she left her first Olympics with two golds and one bronze, the only Korean athlete to win two golds at the Games. Reports said her explosive speed and sweeping racing line made a nickname borrowed from the Italian supercar brand leave a strong impression. The nickname was also used off the ice. On 24 February, the day she returned home, Lamborghini Seoul, the official dealer, prepared a special ceremonial Urus for her, SBS Biz and Segye Ilbo reported, and Kim told Sports Kyunghyang at the airport, \"The nickname Lamborgilly led to this connection. I can't wait to ride in it.\"",
+      "origin": "A nickname that likens Kim Gil-li's racing at the short-track events of the 2026 Milan-Cortina Winter Olympics in February 2026 to a Lamborghini. Articles explain it as \"Lamborghini + Kim Gil-li\"; no confirmed source says who first used it.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "람보르길리",
+      "locale": "ja",
+      "localized_slug": "lamborgilly-kim-gilli",
+      "title": "「ランボルギリ」(람보르길리)",
+      "summary": "ショートトラックのキム・ギルリ選手の名前にランボルギーニを掛け合わせた、2026年ミラノ五輪での爆発的な滑りから生まれたニックネーム。",
+      "description": "ランボルギーニとショートトラック代表キム・ギルリ選手の名前を合わせた言葉。2026年ミラノ・コルティナダンペッツォ冬季五輪の女子3000mリレーで最終走者を務めてチームに大会初のショートトラック金メダルをもたらし、2月21日の女子1500m決勝ではチェ・ミンジョンを抑えて金メダルを獲得した。1000mの銅メダルも加え、初の五輪で金2個と銅1個を手にし、韓国選手で唯一の2冠となった。爆発的なスピードと爽快な滑りから、イタリアのスーパーカーブランドにちなんだこの呼び名が強い印象を残したと評された。呼び名はリンクの外でも使われた。帰国した2月24日、公式ディーラーのランボルギーニ・ソウルが特別送迎車の「ウルス」を用意したとSBS Bizと世界日報が報じ、キム・ギルリは帰国の場で「ランボルギリというニックネームがこんな縁につながった。早く乗ってみたい」と話した(スポーツ京郷)。",
+      "origin": "2026年2月のミラノ・コルティナダンペッツォ冬季五輪ショートトラックで、キム・ギルリ選手の滑りをランボルギーニに例えて呼んだニックネーム。記事は「ランボルギーニ+キム・ギルリ」と説明しており、誰が最初に使ったかを確認できる出典はない。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "람보르길리",
+      "locale": "zh",
+      "localized_slug": "lamborgilly-kim-gilli",
+      "title": "“Lamborgilly”(람보르길리)",
+      "summary": "短道速滑选手金吉利的绰号，把兰博基尼与她的名字合在一起，源于她在2026年米兰冬奥会上的爆发式滑行。",
+      "description": "这个词由“兰博基尼”和短道速滑国家队选手金吉利（Kim Gil-li）的名字合成。在2026年米兰-科尔蒂纳丹佩佐冬奥会上，她担任女子3000米接力的最后一棒，为代表队拿下本届短道速滑首枚金牌；2月21日的女子1500米决赛中，她超过崔敏静夺得金牌。再加上1000米铜牌，她在首次参加的奥运会上拿到2金1铜，是本届韩国选手中唯一的双冠王。报道称，她爆发式的速度和畅快的滑行，让这个取自意大利超跑品牌的绰号给人留下深刻印象。这个绰号在赛场之外也被使用。2月24日回国当天，官方经销商兰博基尼首尔为她准备了特别接送车辆“Urus”，SBS Biz和世界日报作了报道；金吉利在回国现场对体育京乡说：“Lamborgilly这个绰号促成了这段缘分，真想快点坐上去。”",
+      "origin": "2026年2月米兰-科尔蒂纳丹佩佐冬奥会短道速滑赛场上，人们把金吉利的滑行比作兰博基尼而起的绰号。报道解释为“兰博基尼+金吉利”，没有可确认的来源说明最先是谁这样称呼的。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "람보르길리",
+      "locale": "zh-tw",
+      "localized_slug": "lamborgilly-kim-gilli",
+      "title": "「Lamborgilly」(람보르길리)",
+      "summary": "短道速滑選手金吉利的綽號，將藍寶堅尼與她的名字合在一起，源於她在2026年米蘭冬奧上的爆發式滑行。",
+      "description": "這個詞由「藍寶堅尼」和短道速滑國家隊選手金吉利（Kim Gil-li）的名字合成。在2026年米蘭-科爾蒂納丹佩佐冬奧上，她擔任女子3000公尺接力的最後一棒，為代表隊拿下本屆短道速滑首面金牌；2月21日的女子1500公尺決賽中，她超越崔旼靜奪得金牌。再加上1000公尺銅牌，她在首次參加的奧運拿下2金1銅，是本屆韓國選手中唯一的雙冠王。報導指出，她爆發式的速度與暢快的滑行，讓這個取自義大利超跑品牌的綽號令人印象深刻。這個綽號在賽場之外也被使用。2月24日回國當天，官方經銷商藍寶堅尼首爾為她準備了特別接送車輛「Urus」，SBS Biz與世界日報作了報導；金吉利在回國現場對體育京鄉說：「Lamborgilly這個綽號促成了這段緣分，真想趕快坐上去。」",
+      "origin": "2026年2月米蘭-科爾蒂納丹佩佐冬奧短道速滑賽場上，人們把金吉利的滑行比作藍寶堅尼而起的綽號。報導解釋為「藍寶堅尼＋金吉利」，沒有可確認的來源說明最先是誰這樣稱呼的。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "locale": "en",
+      "localized_slug": "supermoon-moon-bo-gyeong",
+      "title": "\"Super Moon\" (슈퍼문, Moon Bo-gyeong)",
+      "summary": "A nickname for LG Twins' Moon Bo-gyeong, who drove in 11 runs in the group stage of the 2026 World Baseball Classic.",
+      "description": "This is the nickname LG Twins' Moon Bo-gyeong earned at the 2026 World Baseball Classic (WBC). On 5 March against the Czech Republic he hit a grand slam in a two-hit, five-RBI game that led Korea to an 11-4 win, and on 9 March against Australia he added three hits including a home run for four RBIs. In four group games he drove in 11 runs, and Korea advanced past the first round for the first time in 17 years, since 2009. The MLB's official YouTube channel introduced his performance on 9 March in a video titled \"SUPERMOON\", and OSEN reported that the WBC's official social media account posted a composite image of him planting the Korean flag on the moon and wrote that his 11 RBIs were the joint third-most in tournament history. After returning home on 16 March, Moon told reporters he liked his new nickname \"Super Moon\" (OSEN, News1).",
+      "origin": "A nickname that appeared right after Moon Bo-gyeong piled up RBIs in the WBC group stage (Tokyo Dome) in March 2026. No confirmed source says who first used it; the MLB's YouTube video title and the WBC's social media image both used the moon as their theme.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "locale": "ja",
+      "localized_slug": "supermoon-moon-bo-gyeong",
+      "title": "「スーパームーン」(슈퍼문、ムン・ボギョン)",
+      "summary": "2026年WBCの1次ラウンドで11打点を挙げたLGツインズのムン・ボギョンに付いたニックネーム。",
+      "description": "LGツインズのムン・ボギョン選手が2026年ワールド・ベースボール・クラシック(WBC)で得たニックネーム。3月5日のチェコ戦では満塁本塁打を含む2安打5打点で韓国を11-4の勝利に導き、9日のオーストラリア戦でも本塁打を含む3安打4打点を挙げた。1次ラウンド4試合で11打点を稼ぎ、韓国は2009年以来17年ぶりに1次ラウンドを突破した。MLB公式YouTubeは3月9日にこの活躍を「SUPERMOON」というタイトルの動画で紹介し、OSENはWBC公式SNSが月の上に太極旗を立てるムン・ボギョンの合成画像を投稿し、彼の11打点が大会史上3位タイの記録だと書いたと伝えた。ムン・ボギョンは3月16日の帰国後、記者団に新しいニックネーム「スーパームーン」が気に入ったと話した(OSEN、ニュース1)。",
+      "origin": "2026年3月のWBC1次ラウンド(東京ドーム)でムン・ボギョン選手が打点を重ねた直後に付いたニックネーム。誰が最初に使ったかを確認できる出典はなく、MLB公式YouTubeの動画タイトルもWBC公式SNSの画像も月をモチーフにしていた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "locale": "zh",
+      "localized_slug": "supermoon-moon-bo-gyeong",
+      "title": "“Super Moon”(슈퍼문，文保景)",
+      "summary": "LG双子队文保景在2026年世界棒球经典赛小组赛打下11分打点后获得的绰号。",
+      "description": "这是LG双子队的文保景在2026年世界棒球经典赛（WBC）上得到的绰号。3月5日对捷克，他打出包含满贯全垒打的2安打5打点，带领韩国以11比4获胜；9日对澳大利亚，他又以包含全垒打的3安打拿下4打点。四场小组赛他共打下11分打点，韩国也自2009年以来时隔17年晋级首轮之后。MLB官方YouTube在3月9日以“SUPERMOON”为标题的视频介绍了他的表现；OSEN报道称，WBC官方社交账号发布了他在月球上插太极旗的合成图片，并写道他的11分打点是大赛历史上并列第三的纪录。3月16日回国后，文保景对记者说他喜欢这个新绰号“Super Moon”（OSEN、News1）。",
+      "origin": "2026年3月，文保景在WBC小组赛（东京巨蛋）接连打下打点之后出现的绰号。没有可确认的来源说明最先是谁这样称呼的；MLB官方YouTube的视频标题和WBC官方社交账号的图片都以月亮为主题。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "locale": "zh-tw",
+      "localized_slug": "supermoon-moon-bo-gyeong",
+      "title": "「Super Moon」(슈퍼문，文保景)",
+      "summary": "LG雙子隊文保景在2026年世界棒球經典賽分組賽打下11分打點後獲得的綽號。",
+      "description": "這是LG雙子隊的文保景在2026年世界棒球經典賽（WBC）上得到的綽號。3月5日對捷克，他打出包含滿貫全壘打的2安打5打點，帶領韓國以11比4獲勝；9日對澳洲，他又以包含全壘打的3安打拿下4打點。四場分組賽他共打下11分打點，韓國也自2009年以來睽違17年晉級首輪之後。MLB官方YouTube在3月9日以「SUPERMOON」為標題的影片介紹了他的表現；OSEN報導指出，WBC官方社群帳號發布了他在月球上插太極旗的合成圖片，並寫道他的11分打點是大賽歷史上並列第三的紀錄。3月16日回國後，文保景對記者說他喜歡這個新綽號「Super Moon」（OSEN、News1）。",
+      "origin": "2026年3月，文保景在WBC分組賽（東京巨蛋）接連打下打點之後出現的綽號。沒有可確認的來源說明最先是誰這樣稱呼的；MLB官方YouTube的影片標題與WBC官方社群帳號的圖片都以月亮為主題。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

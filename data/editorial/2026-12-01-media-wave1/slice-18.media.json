@@ -1,0 +1,483 @@
+{
+  "slice": 18,
+  "checked_at": "2026-11-30T17:39:05.151Z",
+  "results": [
+    {
+      "meme_slug": "핵실화냐",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "황금막내",
+      "decision": "none",
+      "note": "[유행어] 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "극락퀴즈쇼",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=0jst7TT_cb8",
+          "platform": "youtube",
+          "external_id": "0jst7TT_cb8",
+          "title": "언에듀케이티드 키드, 당신은 반드시 극락에 간다",
+          "channel_name": "피식대학Psick Univ",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "피식대학 본인 채널의 2024-09-14 업로드(14:38). 설명이 #극락퀴즈쇼 코너임을 밝히며 영상 전체(0:00~)가 극락퀴즈쇼 에피소드다. 입력 연도 2023보다 늦은 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "뉴스파이팅",
+      "decision": "none",
+      "note": "[미확인] 피식대학 공식 채널에서 뉴스파이팅 코너 영상을 특정하지 못했다. 후보는 앵커 성대모사 영상(https://www.youtube.com/watch?v=aOBuAEBQltY)뿐이다."
+    },
+    {
+      "meme_slug": "두유노클럽",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=jiDmDl2aKAs",
+          "platform": "youtube",
+          "external_id": "jiDmDl2aKAs",
+          "title": "[두유노클럽] 두 유 노 K-담배예절? (w. 폴 블랑코)",
+          "channel_name": "피식대학Psick Univ",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "피식대학 본인 채널의 2023-09-29 업로드 '[두유노클럽]'(9:26). 설명이 #DOYOUKNOWCLUB 코너 영상임을 밝힌다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "마늘소녀들",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=d9qkayKSXf0",
+          "platform": "youtube",
+          "external_id": "d9qkayKSXf0",
+          "title": "“메달 따고 청소기 광고 찍을래요” 컬링 마늘 소녀들의 매운맛",
+          "channel_name": "중앙일보",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "중앙일보 공식 채널의 2018-02-19 평창올림픽 보도 클립(2:33). 제목·설명이 '컬링 마늘 소녀들'과 #마늘소녀를 직접 쓰며 스웨덴전 승리를 다룬다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "비거노믹스",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "삼겹살데이",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "세구라이드",
+      "decision": "none",
+      "note": "[미확인] 왁물원 커뮤니티 드립이며 방송 영상에서 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "셰프테이너",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "손세이셔널",
+      "decision": "none",
+      "note": "[미확인] 공식 영상에서 별명이 나오는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "스타자판기",
+      "decision": "none",
+      "note": "[미확인] KBS 공식 영상에서 2000년대 초 코너 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "스토브리그",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "앵커브리핑",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=RExRlRTmyto",
+          "platform": "youtube",
+          "external_id": "RExRlRTmyto",
+          "title": "[손석희의 앵커브리핑] '바람은 언제나 당신의 등 뒤에서 불고…'",
+          "channel_name": "JTBC News",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "JTBC News 공식 채널의 2019-12-31 〈뉴스룸〉 앵커브리핑(3:23). 설명이 947회째이자 손석희 앵커의 마지막 앵커브리핑이라고 밝힌다. 코너가 시작된 2014년이 아니라 마지막 회차의 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "오글거리다",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "위드코로나",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "정시파이터",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "징쁘아까오",
+      "decision": "none",
+      "note": "[미확인] 징버거 개인 방송 영상에서 해당 에피소드를 특정하지 못했다."
+    },
+    {
+      "meme_slug": "찌질의역사",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "칼바람나락",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "트위터리안",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "패패승승승",
+      "decision": "none",
+      "note": "[미확인] 2023 월드 챔피언십 T1 경기의 LCK·LoL Esports 공식 영상에서 해당 경기를 특정하지 못했다."
+    },
+    {
+      "meme_slug": "폭룡적이다",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "헬시플레저",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "환장하겠네",
+      "decision": "none",
+      "note": "[미확인] KBS 공식 영상에서 2001년 코너 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "후메잌디스",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "다니엘공화국",
+      "decision": "none",
+      "note": "[미확인] Mnet 공식 영상에서 팬덤 호칭이 나오는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "무비무비무비",
+      "decision": "none",
+      "note": "[미확인] MBC 공식 무한도전 영상에서 구호 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "시고르자브종",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "여신강림했다",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "김갑생할머니김",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=4g9EC3ULa-0",
+          "platform": "youtube",
+          "external_id": "4g9EC3ULa-0",
+          "title": "김갑생할머니김 이호창 본부장 공장 시찰, 드디어 출시!",
+          "channel_name": "피식대학Psick Univ",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "피식대학 본인 채널의 2021-05-21 업로드 '김갑생할머니김 이호창 본부장 공장 시찰, 드디어 출시!'(10:30). 설명이 김갑생할머니김 광고 영상임을 밝히며 영상 전체(0:00~)가 브랜드 콩트다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "도레미파솔라시도",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "할아버지께서는-말씀하셨지",
+      "decision": "none",
+      "note": "[미확인] tvN D ENT 공식 영상에서 해당 대사 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "블루아카이브 '선생님' 밈",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "전국노래자랑 '땡' 밈",
+      "decision": "none",
+      "note": "[미확인] KBS 공식 영상에서 징 소리 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "오로라공주급 (오로라공주)",
+      "decision": "none",
+      "note": "[미확인] MBC 공식 영상에서 급전개 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "결혼정보회사-등급표",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "순풍산부인과---책임을-져야지,-그러엄~",
+      "decision": "none",
+      "note": "[미확인] SBS 옛날 예능 채널 회차 영상은 있으나 해당 대사 회차를 특정하지 못했다."
+    },
+    {
+      "meme_slug": "감기몸살엔 판피린",
+      "decision": "none",
+      "note": "[미확인] 동아제약 공식 채널에는 최근 광고뿐이고 1990년대 광고의 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "카카오톡발 문자메시지 시대 종언",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "리바운드를 지배하는 자가 경기를 지배한다",
+      "decision": "none",
+      "note": "[미확인] 슬램덩크 공식 영상에서 해당 대사 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "우마무스메 캐릭터 말버릇 밈",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "알고리즘의 선택을 받아 왔습니다",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "맵밸런스가-어딨습니까",
+      "decision": "none",
+      "note": "[미확인] OGN 공식 영상에서 엄재경 해설 발언 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "온라인개학-서버다운-밈",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "아이오아이-해체-마지막-무대-눈물",
+      "decision": "none",
+      "note": "[미확인] 2017년 고별 콘서트의 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "부산엑스포-\"이정재-강점기-해방의-날\"",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "드랍십의 신",
+      "decision": "none",
+      "note": "[미확인] OGN 공식 임요환 경기 영상은 있으나 별칭이 나오는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "식스세븐 밈",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "싸이월드 부활",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "와이파이 셔틀",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "자이언트 스텝",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "카페베네 몰락",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "타이거즈 왕조",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "패밀리가 떴다",
+      "decision": "none",
+      "note": "[미확인] SBS 공식 영상에서 대표 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "이디야는 어디야",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "피겨여왕 김연아",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=2DEDNW5Jq4Q",
+          "platform": "youtube",
+          "external_id": "2DEDNW5Jq4Q",
+          "title": "\"김연아! 피겨 여왕의 시대가 열립니다!\" 2010 밴쿠버 동계올림픽 김연아 금메달 연기 (풀영상) / SBS / 다시 보는 동계올림픽",
+          "channel_name": "SBS 뉴스",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 뉴스 공식 채널의 2018-03-03 업로드 '김연아 금메달 연기 (풀영상)'(19:46). 설명이 2010 밴쿠버 올림픽 쇼트·프리스케이팅 연기라고 밝히며 영상 전체(0:00~)가 두 연기다. 구체적 시각은 확인하지 못했다. 올림픽 공식 채널의 같은 연기 영상은 SD라 쓰지 않았다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "기프티콘 주고받기 문화",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "한국지리 일타강사 문쌤",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Lb1UMS-n-rY",
+          "platform": "youtube",
+          "external_id": "Lb1UMS-n-rY",
+          "title": "[ENG][문쌤] 수업 중 에어드랍 테러 그만해! 내가 돼지라는 소리야?",
+          "channel_name": "빠더너스 BDNS",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "빠더너스 BDNS 본인 채널의 2019-11-11 업로드 '[문쌤]' 콩트(1:51). 제목이 문쌤 수업 콩트임을 밝히며 밈이 시작된 2019년 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "음성변조 목소리 개그",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "페이커는 티어가 다르다",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "늦었다고 생각할 때가 진짜 늦은 때다",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "스즈메의 문단속 '다녀오세요' 인사 밈",
+      "decision": "none",
+      "note": "[미확인] 영화 공식 클립에서 해당 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "이모티콘 작가 도전 붐",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "고마해라 마이 무따 아이가",
+      "decision": "none",
+      "note": "[미확인] 영화 공식 클립을 찾지 못했고 개인 업로드뿐이다."
+    },
+    {
+      "meme_slug": "신에게는 아직 열두 척의 배가 있습니다",
+      "decision": "none",
+      "note": "[미확인] 디글 클래식 후보(https://www.youtube.com/watch?v=MPsi4JedoaQ, 20:31)는 설명이 다른 영화를 소개하고 대사 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "차칸남자 (김종국)",
+      "decision": "none",
+      "note": "[미확인] SBS 런닝맨 공식 영상에서 해당 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "허벌나게(전라도-강조부사-밈)",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "뭐라카노(경상도-사투리-밈)",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "소년가장(롤갤)",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "몬스터볼, 가랏!",
+      "decision": "none",
+      "note": "[미확인] 국내 더빙판 공식 영상에서 해당 구호 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "망고주스-밈",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "고무짜기-영상",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "특이하네-희한하네",
+      "decision": "none",
+      "note": "[미확인] 랄랄 공식 영상에서 해당 감탄사 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "쌀택이형-나-영거같아",
+      "decision": "none",
+      "note": "[미확인] 왁물원 도네이션 드립이며 방송 영상에서 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "리비리비~",
+      "decision": "none",
+      "note": "[미확인] KBS 공식 영상에서 2001년 코너 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "간헐적 단식",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "국보급 투수",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "나영석 매직",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "나영석 사단",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·댓글·정책 표현이라 유래 영상이 없다."
+    }
+  ]
+}

@@ -1,0 +1,667 @@
+{
+ "batch": "phrase-art-4",
+ "memes": [
+  {
+   "slug": "취소해라-방금-그-말",
+   "short_id": "5b9r5csk",
+   "title": "취소해라 방금 그 말",
+   "aliases": [
+    "에이스 취소해라",
+    "취소해 방금 그 말"
+   ],
+   "summary": "원피스 에이스가 죽기 직전 외친 대사가 훗날 조롱성 밈으로 재평가된 사례",
+   "usage_note": "황당한 만용이나 뒤늦은 후회를 비꼴 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "눈부시지-않나?-나한테서-나오는-아우라!",
+   "short_id": "z7bqyrg9",
+   "title": "눈부시지 않나? 나한테서 나오는 아우라!",
+   "aliases": [
+    "천상천하유아독존"
+   ],
+   "summary": "드라마 김비서가 왜 그럴까에서 나르시시스트 재벌 이영준의 자기애 대사가 밈이 된 사례",
+   "usage_note": "극도의 자기애나 자화자찬을 패러디할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "국진이빵·여보세요",
+   "short_id": "qghgmq5u",
+   "title": "국진이빵·여보세요",
+   "aliases": [
+    "국진이빵",
+    "김국진 여보세요"
+   ],
+   "summary": "개그맨 김국진의 유행어와 그의 얼굴을 새긴 빵 상품",
+   "usage_note": "순박하고 어눌한 캐릭터를 흉내낼 때 쓸 수 있다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "계모임(스트리머-크루)",
+   "short_id": "cesjuhwq",
+   "title": "계모임(스트리머 크루)",
+   "aliases": [],
+   "summary": "친목 위주로 뭉쳤다 해체된 스트리머 크루",
+   "usage_note": "스트리머 친목 크루 문화 사례로 언급됨",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "겜잘알-유라",
+   "short_id": "7a8h7xvh",
+   "title": "겜잘알 유라",
+   "aliases": [],
+   "summary": "게임 커뮤니티 밈을 훤히 꿰고 있는 클로저스 GM을 부르는 애칭",
+   "usage_note": "게임사 운영진이 유저 문화를 잘 이해할 때 칭찬으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "드라군-놀이",
+   "short_id": "2ejtya6p",
+   "title": "드라군 놀이",
+   "aliases": [],
+   "summary": "김성모의 만화 스타크래프트에서 유래한 세 명이 한 글자씩 나눠 외치는 놀이",
+   "usage_note": "우연히 세 사람이 한마디씩 나눠 말하는 상황을 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "마루는-강쥐",
+   "short_id": "xfb3ntdr",
+   "title": "마루는 강쥐",
+   "aliases": [
+    "마루는강쥐"
+   ],
+   "summary": "입양된 강아지가 사람으로 변하며 벌어지는 2020년대 대표 개그 웹툰",
+   "usage_note": "반려동물이 사람이 되는 설정의 힐링 웹툰 사례로 언급",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "박명수-어록",
+   "short_id": "eb4vgkdn",
+   "title": "박명수 어록",
+   "aliases": [
+    "명언 제조기",
+    "일찍 일어나는 새가 피곤하다"
+   ],
+   "summary": "기존 격언을 뒤집은 박명수식 반전 명언 모음",
+   "usage_note": "교훈적인 말을 유쾌하게 비틀 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아디나-다요",
+   "short_id": "26gtxmfp",
+   "title": "아디나 다요",
+   "aliases": [
+    "~다요"
+   ],
+   "summary": "깐족거리는 말투로 유명해진 이터널 리턴 캐릭터의 어미",
+   "usage_note": "얄밉게 깐족거리는 말투를 흉내낼 때 어미에 붙여 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "안두인-하향",
+   "short_id": "mdjmx5ng",
+   "title": "안두인 하향",
+   "aliases": [],
+   "summary": "사제 영웅 안두인의 대사가 밉살스럽다는 이유로 나온 하향 요구 드립",
+   "usage_note": "캐릭터의 태도가 얄미울 때 농담으로 하향을 요구할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "애니팡-하트",
+   "short_id": "9ryyw3kv",
+   "title": "애니팡 하트",
+   "aliases": [
+    "하트 셔틀",
+    "애니팡 하트 셔틀"
+   ],
+   "summary": "2012년 카카오톡 게임 애니팡의 '하트'를 주고받거나 조르던 전 국민적 유행",
+   "usage_note": "2012년 카카오톡 게임 열풍을 떠올리거나, 무언가를 끈질기게 조르는 상황을 추억 섞어 표현할 때 쓴다.",
+   "caution": "'하트 셔틀'은 당시 청소년 사이 강요 행위를 가리키던 말이므로, 실제 괴롭힘을 가볍게 다루는 맥락에서는 쓰지 않는다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "테란의-황제",
+   "short_id": "mf8qtmz3",
+   "title": "테란의 황제",
+   "aliases": [
+    "황제 임요환"
+   ],
+   "summary": "프로게이머 임요환에게 붙은 전설적 별명",
+   "usage_note": "e스포츠 역사 이야기할 때 그대로 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "공기반-소리반",
+   "short_id": "e9zf42th",
+   "title": "공기반 소리반",
+   "aliases": [
+    "공기 반 소리 반",
+    "박진영 공기반 소리반"
+   ],
+   "summary": "박진영이 'K팝스타' 심사평으로 말한 \"노래할 땐 공기 반 소리 반\"이 패러디되며 퍼진 밈",
+   "usage_note": "노래방이나 노래 영상을 두고 심사위원 흉내를 낼 때 쓴다.",
+   "caution": "특별한 위험은 없다. 실존 인물의 말투를 흉내 내는 밈이므로 조롱조로 쓰지 않으면 무난하다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "귀여니-신드롬",
+   "short_id": "4yfes3nd",
+   "title": "귀여니 신드롬",
+   "aliases": [
+    "귀여니체",
+    "귀여니 소설"
+   ],
+   "summary": "이모티콘과 파격적 말투로 쓴 인터넷 소설 '그놈은 멋있었다'가 10대를 휩쓴 2003년 무렵의 현상",
+   "usage_note": "이모티콘을 섞은 과장된 문장이나 2000년대 인터넷 소설 감성을 추억하거나 흉내 낼 때 쓴다.",
+   "caution": "특별한 위험은 없다. 다만 작가 개인을 조롱하는 쪽보다 그 시절 문체와 유행을 추억하는 맥락으로 쓴다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그뤠잇-스튜핏",
+   "short_id": "ut9gxhmx",
+   "title": "그뤠잇 스튜핏",
+   "aliases": [
+    "스튜핏",
+    "그뤠잇"
+   ],
+   "summary": "김생민이 가계부를 평가하며 외친 감탄사 유행어",
+   "usage_note": "소비를 칭찬하거나 지적할 때 유머러스하게",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아프면-환자지",
+   "short_id": "wg6trgyk",
+   "title": "아프면 환자지",
+   "aliases": [
+    "아프면 환자지 뭐가 청춘이야",
+    "아프니까 청춘이다 패러디"
+   ],
+   "summary": "'아프니까 청춘이다'라는 위로에 \"아프면 환자지\"로 받아친 SNL 코리아 유병재의 대사로, 청춘 위로 담론을 비꼬는 밈",
+   "usage_note": "고생을 '청춘이니까' 당연하다고 포장하는 말에 반박하거나 자조할 때 쓴다.",
+   "caution": "원래 대사에는 욕설이 붙어 있어 그대로 옮기지 않는다. 직장 상사 앞에서 쓰면 반항처럼 들릴 수 있다.",
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "플레기-다레기",
+   "short_id": "wgp8pkhu",
+   "title": "플레기 다레기",
+   "aliases": [],
+   "summary": "플래티넘과 다이아몬드 리그를 조롱하는 리그+쓰레기 합성어",
+   "usage_note": "특정 티어의 실력을 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "김헌곤-유니버스",
+   "short_id": "2hquq98p",
+   "title": "김헌곤 유니버스",
+   "aliases": [],
+   "summary": "2022년 삼성 라이온즈 김헌곤의 활약을 계기로 부진한 선수 이름에 '곤'을 붙이는 밈",
+   "usage_note": "선수의 부진을 이름 개그로 놀릴 때 쓰는 삼성 팬 밈.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "회사에-억울하게-갇혀있는-직장인들-퇴근시켜라",
+   "short_id": "x5ktuksv",
+   "title": "회사에 억울하게 갇혀있는 직장인들 퇴근시켜라",
+   "aliases": [
+    "직장인 퇴근시켜라 밈"
+   ],
+   "summary": "야근하는 직장인 처지를 정치 피켓 문구로 풍자한 재유행 밈",
+   "usage_note": "야근에 시달리는 직장인 상황에 공감하거나, 팬사인회에서 응원 피켓 문구로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "얼마나-성공하고-싶은지-감도-안-온다",
+   "short_id": "3hrcaf37",
+   "title": "얼마나 성공하고 싶은지 감도 안 온다",
+   "aliases": [
+    "얼마나 성공하고 싶은지 감도 안옴",
+    "이준 캐치캐치"
+   ],
+   "summary": "배우 이준의 야구장 '캐치캐치' 챌린지에 달린 댓글에서 퍼진, 과하게 전력투구하는 모습을 놀리듯 칭찬하는 말",
+   "usage_note": "누군가 사소한 일에도 전력을 다하는 모습을 보며 웃으며 칭찬할 때 쓴다.",
+   "caution": "상대의 노력을 비꼬는 말로 들릴 수 있어 친하지 않은 사이나 진지한 자리에서는 피한다.",
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "하울의-움직이는-성-한국-흥행",
+   "short_id": "nuxxzn5c",
+   "title": "하울의 움직이는 성 한국 흥행",
+   "aliases": [
+    "하울 흥행 기록"
+   ],
+   "summary": "2004년 한국에서 300만 관객을 넘기며 당대 최고 흥행 일본 애니메이션이 된 지브리 영화",
+   "usage_note": "지브리 작품의 국내 흥행 역사를 이야기할 때 언급",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "라이의-눈높이-교육",
+   "short_id": "syjyw6qn",
+   "title": "라이의 눈높이 교육",
+   "aliases": [
+    "눈높이 교육",
+    "노블레스 눈높이"
+   ],
+   "summary": "웹툰 노블레스 라이젤의 대사가 만든 '눈높이 교육' 놀림 밈",
+   "usage_note": "건방진 상대가 혼나는 상황에 댓글로 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "마침내-헤어질-결심",
+   "short_id": "qw2gbpu3",
+   "title": "마침내 (헤어질 결심)",
+   "aliases": [
+    "마침내",
+    "~할 결심",
+    "OO할 결심",
+    "헤어질 결심 밈",
+    "붕괴됐어요"
+   ],
+   "summary": "영화 ‘헤어질 결심’의 문어체 대사 ‘마침내’, ‘~할 결심’ 등을 일상 문장에 갖다 붙이는 패러디 말투",
+   "usage_note": "무언가를 드디어 해냈을 때 문장 끝에 ‘마침내’를 붙이거나, 다짐을 ‘~할 결심’으로 표현할 때 쓴다.",
+   "caution": "특별한 위험은 없지만, 영화를 모르는 사람에게는 어색한 문어체로 들릴 수 있다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "외력과-내력의-싸움",
+   "short_id": "md32b8qc",
+   "title": "외력과 내력의 싸움",
+   "aliases": [
+    "인생도 어떻게 보면 외력과 내력의 싸움이야"
+   ],
+   "summary": "드라마 나의 아저씨에서 이지안이 남긴 인생철학 대사가 공학 강의 인용구가 된 사례",
+   "usage_note": "힘든 상황을 버텨내는 마음가짐을 설명할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "시공의-폭풍은-정말-최고야",
+   "short_id": "w43bcuqt",
+   "title": "시공의 폭풍은 정말 최고야",
+   "aliases": [
+    "시공조아",
+    "레스토랑스"
+   ],
+   "summary": "아무 글이나 결말을 게임 '히어로즈 오브 더 스톰' 홍보로 끝내던 2010년대 중반 커뮤니티 밈",
+   "usage_note": "엉뚱한 이야기를 갑자기 다른 주제로 끌고 가는 글이나, 무언가를 과장되게 홍보하는 농담에 붙인다.",
+   "caution": "특정 게임을 반복해서 홍보하는 도배 놀이에서 나온 말이라, 같은 게시판에 반복해서 쓰면 도배로 받아들여질 수 있다.",
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "차범근-차두리-부자-국가대표",
+   "short_id": "8ha9ndxx",
+   "title": "차범근-차두리 부자 국가대표",
+   "aliases": [],
+   "summary": "아버지와 아들이 나란히 한국 축구 국가대표로 활약한 진기록",
+   "usage_note": "한국 축구의 대를 이은 국가대표 사례로 자주 소개된다.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "왕관을-쓰려는-자-그-무게를-견뎌라",
+   "short_id": "4h5yppbe",
+   "title": "왕관을 쓰려는 자, 그 무게를 견뎌라",
+   "aliases": [
+    "왕관을 쓰려는 자",
+    "왕관의 무게",
+    "상속자들 왕관"
+   ],
+   "summary": "드라마 '상속자들' 부제로 널리 회자된 말로, 높은 자리나 목표엔 그만한 책임이 따른다는 뜻으로 인용된다",
+   "usage_note": "무언가를 얻으려면 대가를 감수해야 한다는 말을 진지하게 혹은 과장되게 할 때 쓴다.",
+   "caution": "특별한 위험은 없다. 다만 상대를 훈계하는 투로 쓰면 거만하게 들릴 수 있다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "남자란-말이지-밈-(장송의-프리렌)",
+   "short_id": "tcy54vx8",
+   "title": "남자란 말이지 밈 (장송의 프리렌)",
+   "aliases": [
+    "남자란 말이지"
+   ],
+   "summary": "프리렌이 남자에게 줄 선물이라며 이상한 물건을 꺼내는 장면이 만능 합성 소재가 된 밈",
+   "usage_note": "엉뚱한 물건을 선물로 추천하는 상황에 합성 소재로 활용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "김대겸-초대-황제",
+   "short_id": "nfmrx2x9",
+   "title": "김대겸 초대 황제",
+   "aliases": [
+    "카트라이더 초대 황제"
+   ],
+   "summary": "문호준 이전 카트라이더 최초의 절대 강자에게 붙은 칭호",
+   "usage_note": "한 종목의 원조 최강자를 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "라이언-인형-패기",
+   "short_id": "e3ag7bgf",
+   "title": "라이언 인형 패기",
+   "aliases": [],
+   "summary": "게임이 안 풀릴 때 라이언 인형을 때리는 대도서관의 리액션 밈",
+   "usage_note": "게임 실패 후 격한 리액션을 가리킬 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "박찬숙-농구-여제",
+   "short_id": "x7s89um4",
+   "title": "박찬숙 농구 여제",
+   "aliases": [
+    "농구 여제 박찬숙"
+   ],
+   "summary": "1984 LA올림픽에서 한국 최초 구기종목 올림픽 은메달을 이끈 여자농구 레전드",
+   "usage_note": "한국 여자농구 역사상 최고 레전드를 소개할 때 쓰는 별명.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "블루록-너무-시시해서-죽을-것-같다-오역-밈",
+   "short_id": "5bzjmeze",
+   "title": "블루록 너무 시시해서 죽을 것 같다 오역 밈",
+   "aliases": [
+    "블루록 오역 밈"
+   ],
+   "summary": "일본어 관용구가 어색한 불법 번역으로 강렬한 허세 문장이 된 밈",
+   "usage_note": "과장된 허세 대사를 패러디할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "원피스-필름-레드-한국-흥행-부진",
+   "short_id": "2tquhpjh",
+   "title": "원피스 필름 레드 한국 흥행 부진",
+   "aliases": [
+    "원피스 극장판 흥행 징크스"
+   ],
+   "summary": "일본에서는 대박, 한국에서는 20만 관객에 그친 원피스 필름 레드의 명암 대비 밈",
+   "usage_note": "원작 인기와 극장판 흥행이 비례하지 않는 사례로 언급",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "샹크스-밈-(원피스)",
+   "short_id": "xgcpk3e9",
+   "title": "샹크스 밈 (원피스)",
+   "aliases": [
+    "샹크스 가위바위보",
+    "형이라고 부르는 밈"
+   ],
+   "summary": "원피스 필름 레드 홍보 방송에서 나온 가위바위보 영상이 만든 샹크스 놀림 밈",
+   "usage_note": "존재감이 옅어졌다가 갑자기 화제가 되는 캐릭터를 가리킬 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "먼치킨-(웹소설-클리셰)",
+   "short_id": "5jsn2dwr",
+   "title": "먼치킨 (웹소설 클리셰)",
+   "aliases": [
+    "먼치킨 클리셰"
+   ],
+   "summary": "세계관 밸런스를 파괴할 만큼 압도적으로 강한 주인공을 가리키는 웹소설 용어",
+   "usage_note": "압도적으로 강하거나 유리한 상황의 사람을 가리킬 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "오레오-(나루토-이타치-밈)",
+   "short_id": "x67yftm3",
+   "title": "오레오 (나루토 이타치 밈)",
+   "aliases": [
+    "오레오 필수요소",
+    "나루토스 오레오"
+   ],
+   "summary": "이타치의 진지한 명대사가 언어유희로 변형돼 과자 오레오 밈이 된 사례",
+   "usage_note": "진지한 대사를 실없이 비트는 개그용 밈",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "애정남-(애정한-것을-정해주는-남자)",
+   "short_id": "ngvj9sct",
+   "title": "애정남 (애정한 것을 정해주는 남자)",
+   "aliases": [
+    "애정男",
+    "애매한 것을 정해주는 남자"
+   ],
+   "summary": "애매한 일상 기준을 대신 정해주는 개콘 코너",
+   "usage_note": "애매한 결정을 대신 내려줄 때 농담으로 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "고산병-(한화-이글스)",
+   "short_id": "d8rbjk3h",
+   "title": "고산병 (한화 이글스)",
+   "aliases": [
+    "고산병 밈"
+   ],
+   "summary": "만년 하위권 한화가 갑자기 순위가 오르면 엄살을 떠는 반어법 밈",
+   "usage_note": "만년 하위권 팀이 일시적으로 순위가 오를 때 자조적으로 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "만찢남/만찢녀",
+   "short_id": "d4ahr9kr",
+   "title": "만찢남/만찢녀",
+   "aliases": [
+    "만찢",
+    "만화를 찢고 나온 남자"
+   ],
+   "summary": "만화 주인공처럼 뛰어난 외모를 칭찬하는 신조어",
+   "usage_note": "외모 칭찬 표현으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "세젤예/세젤귀",
+   "short_id": "meqjuc5a",
+   "title": "세젤예/세젤귀",
+   "aliases": [
+    "세상에서 제일 예뻐",
+    "세상에서 제일 귀여워"
+   ],
+   "summary": "'세상에서 제일 예쁘다/귀엽다'를 줄인 팬덤 표현",
+   "usage_note": "최애를 극찬할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "엄친아/엄친딸",
+   "short_id": "wqvt4wj4",
+   "title": "엄친아/엄친딸",
+   "aliases": [
+    "엄친아",
+    "엄친딸",
+    "엄더엄"
+   ],
+   "summary": "엄마 친구 아들딸처럼 모든 면에서 완벽한 사람을 가리키는 말",
+   "usage_note": "타인의 재능·조건을 가볍게 부러워하는 상황에서 농담으로 사용",
+   "caution": "과도하게 쓰면 비교·열등감을 조장하는 뉘앙스가 될 수 있음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "선배님?-듣기-참-좋네,-좀-천천히-오지",
+   "short_id": "ysmeypbg",
+   "title": "선배님? 듣기 참 좋네, 좀 천천히 오지",
+   "aliases": [],
+   "summary": "드라마 비밀의 숲에서 배우 유재명의 애드리브 대사가 명대사로 꼽힌 사례",
+   "usage_note": "은근한 뉘앙스로 상대를 떠보는 대사를 인용할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "만찢남·만찢녀",
+   "short_id": "rrkrfqvn",
+   "title": "만찢남·만찢녀",
+   "aliases": [
+    "만화를 찢고 나온 남자",
+    "만화를 찢고 나온 여자"
+   ],
+   "summary": "만화 주인공처럼 뛰어난 외모나 재능을 가진 사람을 가리키는 신조어",
+   "usage_note": "외모나 재능을 과장해서 칭찬할 때 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "차도남·차도녀",
+   "short_id": "zpqke8cg",
+   "title": "차도남·차도녀",
+   "aliases": [
+    "차가운 도시 남자",
+    "차가운 도시 여자"
+   ],
+   "summary": "웹툰작가 조석의 '생활의 발견' 한 컷 대사에서 시작된 '차가운 도시 남자/여자' 신조어",
+   "usage_note": "겉으론 차갑지만 속은 다정한 캐릭터를 묘사할 때 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "번개(번개모임)",
+   "short_id": "76ay9cg6",
+   "title": "번개(번개모임)",
+   "aliases": [
+    "번개팅",
+    "정모번개"
+   ],
+   "summary": "즉흥적으로 잡힌 온라인 동호회 오프라인 모임",
+   "usage_note": "즉흥 모임을 제안할 때 지금도 쓰이는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "총공(총공격)",
+   "short_id": "gm8ajadm",
+   "title": "총공(총공격)",
+   "aliases": [
+    "총공격"
+   ],
+   "summary": "팬덤이 조직적으로 벌이는 음원·투표 총력 지원 활동",
+   "usage_note": "팬덤 활동을 독려하거나 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우결(인터넷-방송)",
+   "short_id": "qau6auy3",
+   "title": "우결(인터넷 방송)",
+   "aliases": [
+    "우리 결혼했어요"
+   ],
+   "summary": "스트리머끼리 가상 연애 콘셉트로 방송하는 콘텐츠 문화",
+   "usage_note": "스트리머 커플 콘셉트 합방을 설명할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "단종-오빠",
+   "short_id": "8ccs2jws",
+   "title": "단종 오빠",
+   "aliases": [
+    "단종 나 안아",
+    "왕사남 밈",
+    "왕과 사는 남자 밈"
+   ],
+   "summary": "천만 영화 '왕과 사는 남자' 흥행 뒤 단종을 아이돌처럼 부르며 퍼진 2026년 SNS 밈",
+   "usage_note": "영화 감상이나 역사 이야기를 하며 단종에게 감정이입할 때 가볍게 쓴다.",
+   "caution": "비극적으로 생을 마친 실존 역사 인물을 소재로 하므로 죽음 자체를 희화화하지 않는다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "폐인-문화",
+   "short_id": "j5sbgbev",
+   "title": "폐인 문화",
+   "aliases": [
+    "다모폐인"
+   ],
+   "summary": "드라마·콘텐츠에 밤새워 몰입하는 이들을 가리킨 2003년 신조어",
+   "usage_note": "무언가에 깊이 몰입한 상태를 가리킬 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "호통-개그",
+   "short_id": "bhpsehh2",
+   "title": "호통 개그",
+   "aliases": [
+    "호통개그",
+    "박명수 호통"
+   ],
+   "summary": "박명수가 무한도전 등 버라이어티에서 선보인, 다짜고짜 버럭 소리치며 상대를 몰아붙이는 개그 스타일",
+   "usage_note": "괜히 큰소리치며 상대를 몰아붙이는 장난을 칠 때 그 말투를 가리켜 쓴다.",
+   "caution": "실제로 상대를 몰아붙이는 데 쓰면 무례하거나 위협적으로 느껴질 수 있다.",
+   "category": "comment",
+   "safety_level": "green"
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+{
+  "slice": 11,
+  "checked_at": "2026-11-30T17:34:56.887Z",
+  "results": [
+    {
+      "meme_slug": "애니팡-하트",
+      "decision": "none",
+      "note": "[유행어] 게임 속 하트를 주고받던 문화라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "테란의-황제",
+      "decision": "none",
+      "note": "[미확인] OGN 공식 채널 영상(https://www.youtube.com/watch?v=T473-pr45uU)은 제목상 화질 개선판이라 원본·업스케일 여부를 확인할 수 없어 조정자가 제외했다."
+    },
+    {
+      "meme_slug": "공기반-소리반",
+      "decision": "none",
+      "note": "[미확인] SBS Entertainment 공식 클립 후보(https://www.youtube.com/watch?v=gZC6izHC7_s, K팝스타 첫방송 0:18)는 설명에 해당 심사평이 없어 확인하지 못했다."
+    },
+    {
+      "meme_slug": "귀여니-신드롬",
+      "decision": "none",
+      "note": "[유행어] 소설 유행 현상이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "그뤠잇-스튜핏",
+      "decision": "none",
+      "note": "[미확인] KBS Entertain 공식 〈김생민의 영수증〉 클립(https://www.youtube.com/watch?v=oU2SnhL0fnU)은 있으나 oEmbed가 401이라 임베드할 수 없다."
+    },
+    {
+      "meme_slug": "만득이-시리즈",
+      "decision": "none",
+      "note": "[유행어] 구전 유머라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "아프면-환자지",
+      "decision": "none",
+      "note": "[미확인] tvN SNL 코리아 공식 클립을 찾지 못했고 개인 업로드뿐이다."
+    },
+    {
+      "meme_slug": "오나전-캐안습",
+      "decision": "none",
+      "note": "[유행어] 오타에서 나온 인터넷 말투라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "플레기-다레기",
+      "decision": "none",
+      "note": "[유행어] 커뮤니티 합성어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "김헌곤-유니버스",
+      "decision": "none",
+      "note": "[유행어] 커뮤니티 댓글 문화라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "온라인-탑골공원",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Po5fv-UlcCk",
+          "platform": "youtube",
+          "external_id": "Po5fv-UlcCk",
+          "title": "추억의 세기말 가수 소환…온라인 탑골공원 열풍 / 연합뉴스TV (YonhapnewsTV)",
+          "channel_name": "연합뉴스TV",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "연합뉴스TV 공식 채널의 2019-09-05 보도(1:38). 설명이 '온라인 탑골공원'을 1990년대 방송 콘텐츠를 일컫는 말로 소개하며 스트리밍 채팅 반응을 보여 준다. 밈이 시작된 2019년 8월 직후 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "애정남-애매합니다잉",
+      "decision": "none",
+      "note": "[미확인] KBS 공식 영상(https://www.youtube.com/watch?v=3oXPjJbq2jY, 2012)은 있으나 maxresdefault가 404인 SD다."
+    },
+    {
+      "meme_slug": "회사에-억울하게-갇혀있는-직장인들-퇴근시켜라",
+      "decision": "none",
+      "note": "[이미지] 피켓 문구 패러디 이미지라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "얼마나-성공하고-싶은지-감도-안-온다",
+      "decision": "none",
+      "note": "[유행어] 영상에 달린 댓글에서 나온 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "하울의-움직이는-성-한국-흥행",
+      "decision": "none",
+      "note": "[유행어] 흥행 기록을 가리키는 말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "라이의-눈높이-교육",
+      "decision": "none",
+      "note": "[이미지] 웹툰 컷이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "마침내-헤어질-결심",
+      "decision": "none",
+      "note": "[미확인] CJ ENM Movie 공식 영상(https://www.youtube.com/watch?v=kcZ3n95S7os 등)에서 '마침내' 대사 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "외력과-내력의-싸움",
+      "decision": "none",
+      "note": "[미확인] tvN DRAMA 공식 클립에서 해당 대사 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "시공의-폭풍은-정말-최고야",
+      "decision": "none",
+      "note": "[유행어] 커뮤니티 글 놀이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "차범근-차두리-부자-국가대표",
+      "decision": "none",
+      "note": "[미확인] 부자 국가대표 기록을 다룬 공식 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "왕관을-쓰려는-자-그-무게를-견뎌라",
+      "decision": "none",
+      "note": "[미확인] SBS 공식 클립에서 해당 대사 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "남자란-말이지-밈-(장송의-프리렌)",
+      "decision": "none",
+      "note": "[미확인] 애니메이션 12화의 공식 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "김대겸-초대-황제",
+      "decision": "none",
+      "note": "[미확인] OGN 공식 영상(https://www.youtube.com/watch?v=vGfO5ECPPHE)은 김대겸 해설 시절 영상이라 초대 우승 장면이 아니다."
+    },
+    {
+      "meme_slug": "라이언-인형-패기",
+      "decision": "none",
+      "note": "[미확인] 대도서관 본인 채널에서 해당 리액션 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "박찬숙-농구-여제",
+      "decision": "none",
+      "note": "[미확인] 1984 LA올림픽 경기의 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "블루록-너무-시시해서-죽을-것-같다-오역-밈",
+      "decision": "none",
+      "note": "[이미지] 불법 번역 만화 컷이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "원피스-필름-레드-한국-흥행-부진",
+      "decision": "none",
+      "note": "[유행어] 흥행 결과를 가리키는 말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "샹크스-밈-(원피스)",
+      "decision": "none",
+      "note": "[미확인] 원피스 필름 레드 홍보 방송의 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "먼치킨-(웹소설-클리셰)",
+      "decision": "none",
+      "note": "[유행어] 웹소설 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오레오-(나루토-이타치-밈)",
+      "decision": "none",
+      "note": "[이미지] 만화 컷 언어유희 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "애정남-(애정한-것을-정해주는-남자)",
+      "decision": "none",
+      "note": "[미확인] KBS 공식 영상(https://www.youtube.com/watch?v=3oXPjJbq2jY, 2012)은 있으나 maxresdefault가 404인 SD다."
+    },
+    {
+      "meme_slug": "고산병-(한화-이글스)",
+      "decision": "none",
+      "note": "[유행어] 커뮤니티 반어법이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "만찢남/만찢녀",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "세젤예/세젤귀",
+      "decision": "none",
+      "note": "[유행어] 팬덤 줄임말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "엄친아/엄친딸",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "선배님?-듣기-참-좋네,-좀-천천히-오지",
+      "decision": "none",
+      "note": "[미확인] tvN DRAMA 공식 클립에서 해당 대사 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "만찢남·만찢녀",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "일베로·민주화",
+      "decision": "none",
+      "note": "[유행어] 커뮤니티 은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "차도남·차도녀",
+      "decision": "none",
+      "note": "[유행어] 웹툰 컷에서 나온 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "엽기(엽기트렌드)",
+      "decision": "none",
+      "note": "[유행어] 유행어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "번개(번개모임)",
+      "decision": "none",
+      "note": "[유행어] PC통신 은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "총공(총공격)",
+      "decision": "none",
+      "note": "[유행어] 팬덤 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "우결(인터넷-방송)",
+      "decision": "none",
+      "note": "[유행어] 콘텐츠 문화를 가리키는 말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "단종-오빠",
+      "decision": "none",
+      "note": "[미확인] 쇼박스 공식 예고편(https://www.youtube.com/watch?v=9sxEZuJskvM)이 있으나 관객이 '단종 오빠'라 부른 장면이 나오는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "팜유-라인",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=AwuMcqgE5TA",
+          "platform": "youtube",
+          "external_id": "AwuMcqgE5TA",
+          "title": "[#나혼자산다] 날렵해진 팜유즈의 턱선✨ 대장 내시경 디톡스(?)로 10년 정도 회춘한 팜유즈🌴 | #전현무 #박나래 #이장우 #팜유즈 MBC230317방송",
+          "channel_name": "엠뚜루마뚜루 : MBC 공식 종합 채널",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 공식 종합 채널 엠뚜루마뚜루의 〈나 혼자 산다〉 2023-03-17 방송분(17:33). 제목에 '팜유즈', 출처 기사(OSEN)가 같은 날 방송을 '제1회 팜유 피지컬 심포지엄(건강검진)'편으로 소개한다. 영상 전체(0:00~)가 세 사람 출연분이며 정확한 구간은 확인하지 못했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "폐인-문화",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "호통-개그",
+      "decision": "none",
+      "note": "[미확인] MBC 아카이브 후보(https://www.youtube.com/watch?v=ZwoM3CC4MVs, 2006년 15:34)는 박명수·이경규 호통이 나오나 밈이 가리키는 2007년 장면인지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "미친-존재감",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "얍얍-가엾어",
+      "decision": "none",
+      "note": "[미확인] 달콤레나 방송 영상에서 해당 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "입덕-부정기",
+      "decision": "none",
+      "note": "[유행어] 팬덤 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "젠지-스테어",
+      "decision": "none",
+      "note": "[유행어] 틱톡에서 시작된 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "잔탁-쓰리지마",
+      "decision": "none",
+      "note": "[미확인] 잔탁 2014년 광고의 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "샬럿-포스코어-내놔",
+      "decision": "none",
+      "note": "[유행어] 게임 대사 패러디 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "이걸-진에어가-진에어",
+      "decision": "none",
+      "note": "[유행어] 언어유희 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "술은-마셨지만-음주운전은-하지-않았다",
+      "decision": "none",
+      "note": "[미확인] 2005년 기자회견의 공식 방송 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "키움-히어로즈-돈이-없어요",
+      "decision": "none",
+      "note": "[유행어] 팬 자조 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "위버-사랑은-바평",
+      "decision": "none",
+      "note": "[유행어] 게임 갤러리 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "라면-드시지-마세요-꾸준글",
+      "decision": "none",
+      "note": "[유행어] 커뮤니티 글 문화라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "삐삐-숫자-코드",
+      "decision": "none",
+      "note": "[유행어] 무선호출기 숫자 암호 문화라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "혈중-마라-농도",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "당신-말이-옳습니다",
+      "decision": "none",
+      "note": "[이미지] 잡지 사진 짤이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "잊어-달라-하였느냐",
+      "decision": "none",
+      "note": "[미확인] MBC 공식 클립에서 해당 대사 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "이환-훈남-김치땅콩-리액션",
+      "decision": "none",
+      "note": "[미확인] 페이스북 콘텐츠가 원본이라 유튜브 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "느그-서장-남천동-살제",
+      "decision": "none",
+      "note": "[미확인] 쇼박스 공식 클립(https://www.youtube.com/watch?v=61-mqnCpf90, 설명이 해당 경찰서 장면)은 있으나 oEmbed가 401이라 임베드할 수 없다."
+    },
+    {
+      "meme_slug": "우리-게임-한번-해볼까",
+      "decision": "none",
+      "note": "[미확인] 영화 공식 채널의 해당 장면 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "아무-말-대잔치",
+      "decision": "none",
+      "note": "[유행어] SNS 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "그건-니-생각이고",
+      "decision": "none",
+      "note": "[미확인] KBS COMEDY 공식 박영진 코너 영상은 있으나 해당 유행어가 나오는 회차를 특정하지 못했다."
+    },
+    {
+      "meme_slug": "멘붕-(멘탈붕괴)",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "본좌-~좌-밈",
+      "decision": "none",
+      "note": "[유행어] 접미사 유행이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "인싸/아싸",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "아으~",
+      "decision": "none",
+      "note": "[유행어] 감탄사라 유래 영상을 특정할 수 없다."
+    },
+    {
+      "meme_slug": "황빠·황까",
+      "decision": "none",
+      "note": "[유행어] 커뮤니티 은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "눈팅·강퇴·즐겜",
+      "decision": "none",
+      "note": "[유행어] PC통신 은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "그-잡채",
+      "decision": "none",
+      "note": "[유행어] 말장난 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "안-생겨요",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=EQ9cWy9GUCU",
+          "platform": "youtube",
+          "external_id": "EQ9cWy9GUCU",
+          "title": "[크큭티비] 안생겨요 : 하아 진짜 아닌데.. 저기요! 나와봐요~",
+          "channel_name": "KBS COMEDY: 크큭티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS COMEDY 크큭티비(KBS 공식)의 〈개그콘서트〉 '안 생겨요' 코너 모음(9:20). 설명이 출연자 유민상·송영길과 741~743회(2014-03~04 방영)를 밝히며, 코너가 시작된 2013년 9월 이후 방송이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "참-쉽죠잉",
+      "decision": "none",
+      "note": "[미확인] KBS COMEDY 공식 봉숭아학당 영상(https://www.youtube.com/watch?v=lJClbevbTCs 등)은 있으나 유행어가 나오는 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "아-오셨군요",
+      "decision": "none",
+      "note": "[유행어] 방송 인사 표현이라 유래 영상을 특정할 수 없다."
+    },
+    {
+      "meme_slug": "제-점수는요",
+      "decision": "none",
+      "note": "[미확인] Mnet 공식 슈퍼스타K2 영상에서 해당 멘트 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "널-좋아하는-마음이-커졌어-막-공룡만-해",
+      "decision": "none",
+      "note": "[유행어] 번역 문장 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "내-주방에서-여자는-너-하나면-충분하다",
+      "decision": "none",
+      "note": "[미확인] MBC 공식 파스타 클립에서 해당 대사 장면을 특정하지 못했다."
+    }
+  ]
+}

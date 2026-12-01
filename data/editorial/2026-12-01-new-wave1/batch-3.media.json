@@ -1,0 +1,38 @@
+{
+  "slice": "new-3",
+  "checked_at": "2026-11-30T17:11:37.229Z",
+  "results": [
+    {
+      "meme_slug": "람보르길리",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=EyV7Ygyrb1g",
+          "platform": "youtube",
+          "external_id": "EyV7Ygyrb1g",
+          "title": "\"새로운 여제\" \"람보르길리 맞네\" 김길리에 찬사 보낸 외신｜지금 올림픽",
+          "channel_name": "JTBC News",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "JTBC News 공식 채널의 2026-02-21 올림픽 보도 클립(1:01). 설명이 '람보르길리' 별명에 얽힌 이야기와 김길리·최민정 1500m 금·은을 다룬다고 밝힌다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=luKUcFX0LZk",
+          "platform": "youtube",
+          "external_id": "luKUcFX0LZk",
+          "title": "SUPERMOON 🌕 Bo Gyeong Moon makes World Baseball Classic HISTORY with 11 RBI during Pool Play! 🇰🇷",
+          "channel_name": "MLB",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "MLB 공식 유튜브가 2026-03-09 올린 'SUPERMOON' 제목의 문보경 WBC 조별리그 11타점 영상(3:37). 설명이 11타점 신기록을 다룬다."
+        }
+      ]
+    }
+  ]
+}

@@ -393,7 +393,7 @@ pub fn evidence(meme: &MemeDocument, sources: &[SourceRow], now: OffsetDateTime)
     html! {
         section aria-labelledby="source-evidence-title" class="rounded-2xl border border-border bg-surface p-5" {
             h2 id="source-evidence-title" class="text-lg font-bold" { (kit::lead(Icon::Link, "이 문서가 참고한 자료")) }
-            p class="mt-1 text-sm text-muted" { "이 문서에 연결된 참고 자료예요. 링크 수와 수집 기록은 독립적인 사실 검증이나 원본 확인을 뜻하지 않아요. 원문과 설명을 함께 비교해 주세요." }
+            p class="mt-1 text-sm text-muted" { "이 문서의 뜻과 유래를 정리하며 참고한 자료예요. 원문에서 직접 확인할 수 있어요." }
             ol class="mt-3 space-y-3" {
                 @for (index, (url, title, publisher, captured)) in cited.iter().enumerate() {
                     li class="instrument-grid flex gap-3 rounded-xl border border-border p-4" {

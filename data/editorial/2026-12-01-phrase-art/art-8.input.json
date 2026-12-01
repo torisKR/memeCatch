@@ -1,0 +1,646 @@
+{
+ "batch": "phrase-art-8",
+ "memes": [
+  {
+   "slug": "봉숭아학당-갤러리-정---웨이러-미닛!",
+   "short_id": "znf9nzz2",
+   "title": "봉숭아학당 갤러리 정 - 웨이러 미닛!",
+   "aliases": [],
+   "summary": "개그콘서트 갤러리 정 캐릭터의 콩글리시 유행어",
+   "usage_note": "어설픈 영어 발음 개그로 인용할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "개그콘서트-첫-방송",
+   "short_id": "jc7x94gc",
+   "title": "개그콘서트 첫 방송",
+   "aliases": [
+    "개콘 1회",
+    "봉숭아학당(개콘)"
+   ],
+   "summary": "1999년 시작한 공개 코미디쇼, 한국 개그의 새 시대",
+   "usage_note": "레트로 코미디 콘텐츠를 소개할 때 기준점으로 언급",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "메타버스 열풍",
+   "short_id": "t28vv4g9",
+   "title": "메타버스 열풍",
+   "aliases": [],
+   "summary": "가상융합공간 서비스가 갑자기 전 산업의 화두가 된 현상",
+   "usage_note": "실속 없이 이름만 붙이는 것을 비꼴 때도 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "포켓몬빵 열풍",
+   "short_id": "srv2rhrk",
+   "title": "포켓몬빵 열풍",
+   "aliases": [
+    "띠부씰 열풍"
+   ],
+   "summary": "스티커 수집 열풍을 재점화시킨 SPC삼립 포켓몬빵 재출시 대란",
+   "usage_note": "레트로 감성과 함께 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "최강야구 신드롬",
+   "short_id": "54peufky",
+   "title": "최강야구 신드롬",
+   "aliases": [],
+   "summary": "은퇴 선수들이 뭉친 JTBC 예능이 만든 야구 붐",
+   "usage_note": "야구 예능 이야기할 때 무난하게 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "페이커는 신이다",
+   "short_id": "wdesnppm",
+   "title": "페이커는 신이다",
+   "aliases": [
+    "갓페이커",
+    "페신"
+   ],
+   "summary": "페이커의 압도적 실력을 신격화하는 팬덤 찬사.",
+   "usage_note": "긍정적 찬사이지만 과도하게 남발하면 타 선수 팬과 마찰이 생길 수 있다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "다이어트 브이로그",
+   "short_id": "bzjdbnjv",
+   "title": "다이어트 브이로그",
+   "aliases": [
+    "다이어트 브이로그 챌린지"
+   ],
+   "summary": "다이어트 과정을 매일 기록해 올리는 유튜브 콘텐츠 장르",
+   "usage_note": "무난한 콘텐츠 장르명",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무한도전 자막개그",
+   "short_id": "baw75w9e",
+   "title": "무한도전 자막개그",
+   "aliases": [],
+   "summary": "무한도전이 대중화한 과장 자막 활용 코미디 연출",
+   "usage_note": "예능 편집 스타일을 가리키는 일반 명사처럼 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스타벅스 다이어리 대란",
+   "short_id": "xvca4f75",
+   "title": "스타벅스 다이어리 대란",
+   "aliases": [],
+   "summary": "연말 스타벅스 다이어리 사은품을 향한 오픈런 소동",
+   "usage_note": "연말 시즌마다 재소환되는 소비문화 밈, 무난하게 사용 가능",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "결혼작사 이혼작곡(결사곡) 막장 신드롬",
+   "short_id": "pkczgqf2",
+   "title": "결혼작사 이혼작곡(결사곡) 막장 신드롬",
+   "aliases": [
+    "결사곡"
+   ],
+   "summary": "파격 전개로 화제가 된 주말극에 붙은 애칭과 막장 밈",
+   "usage_note": "막장 드라마를 즐겁게 소비하는 맥락에서 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "너였으면 좋겠다 (도깨비)",
+   "short_id": "dg8j4ksa",
+   "title": "너였으면 좋겠다 (도깨비)",
+   "aliases": [
+    "도깨비 명대사"
+   ],
+   "summary": "tvN 드라마 도깨비의 로맨스 명대사형 감성 인용구",
+   "usage_note": "감성적인 고백·상태메시지 인용구로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "싸이월드 폐쇄·사진 유실 사태",
+   "short_id": "amxfd7yp",
+   "title": "싸이월드 폐쇄·사진 유실 사태",
+   "aliases": [
+    "싸이월드 먹통 사태"
+   ],
+   "summary": "서비스 중단 위기로 추억의 사진이 사라질 뻔한 사건",
+   "usage_note": "안타까움을 공유하는 맥락으로 무난히 사용 가능.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "메타버스-신드롬",
+   "short_id": "acg375e9",
+   "title": "메타버스 신드롬",
+   "aliases": [
+    "메타버스 열풍",
+    "제페토 신드롬"
+   ],
+   "summary": "가상세계 플랫폼 제페토 등이 촉발한 메타버스 붐",
+   "usage_note": "가상세계·아바타 관련 유행을 이야기할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "모여봐요-동물의숲-열풍",
+   "short_id": "gnmt5jcb",
+   "title": "모여봐요 동물의숲 열풍",
+   "aliases": [
+    "모동숲 열풍"
+   ],
+   "summary": "닌텐도 스위치 게임 '모동숲'이 코로나19 시기 국내에서 크게 유행한 현상",
+   "usage_note": "팬데믹 시기 게임 유행을 이야기할 때 언급",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "대나무숲-페이스북-페이지",
+   "short_id": "99pcya37",
+   "title": "대나무숲 페이스북 페이지",
+   "aliases": [
+    "OO대학교 대나무숲",
+    "대신 전해드립니다"
+   ],
+   "summary": "익명으로 사연을 대신 올려주는 대학가 페이스북 페이지 열풍",
+   "usage_note": "익명 커뮤니티나 제보 게시판 문화를 설명할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무한도전-식스맨-프로젝트",
+   "short_id": "qearrqg4",
+   "title": "무한도전 식스맨 프로젝트",
+   "aliases": [
+    "식스맨 광희"
+   ],
+   "summary": "무한도전 새 멤버를 뽑은 국민 참여형 오디션 특집",
+   "usage_note": "새 멤버 영입이나 오디션 상황을 비유할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "모여봐요-동물의-숲-신드롬",
+   "short_id": "bcay6ew6",
+   "title": "모여봐요 동물의 숲 신드롬",
+   "aliases": [
+    "동물의 숲 신드롬",
+    "동숲 열풍"
+   ],
+   "summary": "코로나 집콕 시기 닌텐도 스위치 게임 동물의 숲이 일으킨 품귀 대란",
+   "usage_note": "코로나 시기 유행했던 게임 열풍을 회고할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무한도전-\"무비-무비-무비\"",
+   "short_id": "asgmqcpt",
+   "title": "무한도전 \"무비 무비 무비\"",
+   "aliases": [
+    "무비무비무비",
+    "move it 유재석"
+   ],
+   "summary": "이동할 때마다 유재석이 외치던 무한도전 유행어",
+   "usage_note": "빨리 이동하자고 재촉할 때 장난스럽게 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "마라탕 열풍",
+   "short_id": "tw3f3svn",
+   "title": "마라탕 열풍",
+   "aliases": [],
+   "summary": "매운 중국식 탕 요리 마라탕이 한국 젊은 세대 사이 대유행한 현상",
+   "usage_note": "무난한 음식 트렌드 언급",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "수호랑 대란",
+   "short_id": "98wyygvp",
+   "title": "수호랑 대란",
+   "aliases": [
+    "수호랑 반다비 대란"
+   ],
+   "summary": "평창 올림픽 마스코트 인형 품귀 소동",
+   "usage_note": "굿즈 품귀 현상을 비유할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "알파고 쇼크",
+   "short_id": "2a8d4uk8",
+   "title": "알파고 쇼크",
+   "aliases": [
+    "알파고 사건",
+    "이세돌 알파고"
+   ],
+   "summary": "이세돌이 AI 알파고에 패배하며 사회 전반에 준 충격을 가리키는 표현",
+   "usage_note": "AI의 발전 속도를 비유할 때 널리 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "요아정 열풍",
+   "short_id": "hkycuhpz",
+   "title": "요아정 열풍",
+   "aliases": [
+    "요거트아이스크림의정석"
+   ],
+   "summary": "요거트 아이스크림 커스텀 프랜차이즈 유행",
+   "usage_note": "가격 논란까지 아는 사람에게는 아이러니한 뉘앙스로도 통함",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "조현우 신드롬",
+   "short_id": "dfrzmrgs",
+   "title": "조현우 신드롬",
+   "aliases": [],
+   "summary": "2018 월드컵 선방쇼로 화제가 된 골키퍼 조현우",
+   "usage_note": "축구 이야기에서 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "탕후루 신드롬",
+   "short_id": "kgsxt8sy",
+   "title": "탕후루 신드롬",
+   "aliases": [],
+   "summary": "과일에 설탕 코팅을 입힌 중국식 간식 탕후루의 전국적 유행",
+   "usage_note": "당 섭취 걱정과 함께 가볍게 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "포스트 페이커",
+   "short_id": "k57nmn59",
+   "title": "포스트 페이커",
+   "aliases": [],
+   "summary": "페이커의 뒤를 이을 차세대 미드라이너를 가리키는 수식어",
+   "usage_note": "신인 미드라이너 소개 시 관용구로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이수지 성대모사",
+   "short_id": "v3myvn4p",
+   "title": "이수지 성대모사",
+   "aliases": [
+    "이수지 레전드 성대모사"
+   ],
+   "summary": "쿠팡플레이 SNL 코리아 이수지의 완성도 높은 유명인 성대모사 코너",
+   "usage_note": "특정 유명인 성대모사 클립을 공유하며 감탄하는 맥락이라 대체로 무난함",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우왁굳 이세계아이돌",
+   "short_id": "6ynr42tx",
+   "title": "우왁굳 이세계아이돌",
+   "aliases": [
+    "이세돌"
+   ],
+   "summary": "스트리머 우왁굳이 기획한 버추얼 아이돌 그룹 신드롬",
+   "usage_note": "팬덤 내부 용어가 많아 잘 모르면 어려울 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "산리오 캐릭터즈 신드롬",
+   "short_id": "u9gr34n8",
+   "title": "산리오 캐릭터즈 신드롬",
+   "aliases": [
+    "산리오 덕질 열풍"
+   ],
+   "summary": "어른들 사이에서 번진 산리오 캐릭터 덕질 열풍",
+   "usage_note": "취향 존중 맥락에서 무난하게 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "트위치 망사용료 화질 저하 사태",
+   "short_id": "njtpgq33",
+   "title": "트위치 망사용료 화질 저하 사태",
+   "aliases": [
+    "트위치 화질 저하"
+   ],
+   "summary": "망사용료 부담으로 트위치가 국내 방송 화질을 낮춘 사건",
+   "usage_note": "망사용료 이슈가 얽혀 있어 정책 논쟁으로 번질 수 있으니 중립적으로 언급",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "렌고쿠 코쥬로 '기둥' 명대사",
+   "short_id": "man92tqb",
+   "title": "렌고쿠 코쥬로 '기둥' 명대사",
+   "aliases": [
+    "렌고쿠 유언"
+   ],
+   "summary": "귀멸의 칼날 무한열차 렌고쿠 유언 명대사 밈",
+   "usage_note": "스포일러성 내용이므로 언급 시 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "개발자 대체 밈",
+   "short_id": "9vu5xnj8",
+   "title": "개발자 대체 밈",
+   "aliases": [
+    "AI가 개발자 잘라먹는다",
+    "개발자 실업"
+   ],
+   "summary": "챗GPT·코파일럿 등장으로 개발자 직업이 위태롭다는 자조적 농담",
+   "usage_note": "개발자 커뮤니티의 자조적 농담, 실직 우려가 있는 사람에게는 조심스럽게 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "푸바오 중국 반환",
+   "short_id": "qvxecfrq",
+   "title": "푸바오 중국 반환",
+   "aliases": [
+    "푸바오 이별"
+   ],
+   "summary": "2024년 임대 계약에 따라 중국으로 돌아간 푸바오",
+   "usage_note": "이별을 아쉬워하는 감성 맥락에서 주로 쓰임. 임대계약 이행 사안이므로 외교·정치적 단정은 피할 것. 원제출의 yellow 라벨은 과도하여 green으로 교정.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "푸바오 이름 공모전",
+   "short_id": "27rjrzvu",
+   "title": "푸바오 이름 공모전",
+   "aliases": [
+    "푸바오 작명"
+   ],
+   "summary": "국민 공모로 아기 판다 이름을 정한 에버랜드 이벤트",
+   "usage_note": "이름의 뜻('행복을 주는 보물')을 설명할 때 인용됨. 원제출의 '큰 보물' 해석은 오류라 교정함.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스트릿 우먼 파이터 신드롬",
+   "short_id": "z6h3h4d6",
+   "title": "스트릿 우먼 파이터 신드롬",
+   "aliases": [
+    "스우파"
+   ],
+   "summary": "댄서들의 서바이벌로 전 세대에 댄서 붐을 일으킨 프로그램",
+   "usage_note": "방송 자체를 가리키는 고유명사로 무난하게 쓰임",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "드라마 킹덤 '갓' 패션 열풍",
+   "short_id": "6wkdhq9b",
+   "title": "드라마 킹덤 '갓' 패션 열풍",
+   "aliases": [],
+   "summary": "킹덤 방영 후 조선 전통 모자 '갓' 해외 화제",
+   "usage_note": "전통문화 소개 맥락으로 무난하게 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이세돌 (이세계아이돌)",
+   "short_id": "c9b5byja",
+   "title": "이세돌 (이세계아이돌)",
+   "aliases": [
+    "이세계아이돌"
+   ],
+   "summary": "우왁굳이 오디션으로 결성한 버튜버 아이돌 그룹 준말",
+   "usage_note": "그룹 고유명사 성격의 약칭, 실제 프로바둑기사 이세돌과 혼동 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "고양이-액체설",
+   "short_id": "bzzw7kg9",
+   "title": "고양이 액체설",
+   "aliases": [
+    "고양이는 액체다"
+   ],
+   "summary": "고양이가 그릇 모양에 맞춰 흘러들어가듯 몸을 맞추는 모습을 액체에 비유한 밈",
+   "usage_note": "고양이의 유연함을 설명할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "디지털-디톡스",
+   "short_id": "8x99jef4",
+   "title": "디지털 디톡스",
+   "aliases": [
+    "폰 멀리하기 챌린지"
+   ],
+   "summary": "스마트폰·SNS 사용을 의도적으로 줄이는 캠페인성 신조어",
+   "usage_note": "스마트폰 과의존 문제 해결책으로 언급",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "침착맨-누리다",
+   "short_id": "mbttxbt7",
+   "title": "침착맨 누리다",
+   "aliases": [],
+   "summary": "스트리머 침착맨이 게임 중 사용한 표현이 만능 동사로 확산된 밈",
+   "usage_note": "스트리머발 신조어 사례로 소개",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "허경환-유행어",
+   "short_id": "6yrfjkfp",
+   "title": "허경환 유행어",
+   "aliases": [
+    "이리 둘낍니까",
+    "자이자이 자슥아"
+   ],
+   "summary": "억지스러운 유행어를 계속 만들어내는 허경환식 개그 밈",
+   "usage_note": "억지스러운 드립을 즐길 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "침착맨-것이다체",
+   "short_id": "5jae329t",
+   "title": "침착맨 '것이다'체",
+   "aliases": [
+    "~것이다~",
+    "침착맨 말투"
+   ],
+   "summary": "침착맨 특유의 하이톤 '~것이다' 말투 유행",
+   "usage_note": "장난스럽게 단정 짓는 말투로 패러디할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "별그대-치맥-신드롬",
+   "short_id": "mhec6ee8",
+   "title": "별그대 치맥 신드롬",
+   "aliases": [
+    "천송이 치맥",
+    "치맥 신드롬"
+   ],
+   "summary": "'별에서 온 그대' 천송이의 치맥 사랑이 중국까지 강타한 신드롬",
+   "usage_note": "한류 확산·치맥 문화를 이야기할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "눈물의-여왕-명대사-밈",
+   "short_id": "vpngtm2h",
+   "title": "눈물의 여왕 명대사 밈",
+   "aliases": [
+    "눈물의여왕 짤",
+    "눈물의 여왕 대사모음"
+   ],
+   "summary": "tvN 드라마 '눈물의 여왕' 명대사 짧은 영상 편집·공유 유행",
+   "usage_note": "로맨틱한 상황을 표현할 때 인용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "돈쭈 사건",
+   "short_id": "bh5s592h",
+   "title": "돈쭈 사건",
+   "aliases": [
+    "돈쭈네 도시락"
+   ],
+   "summary": "BJ 철구가 어려운 도시락집 사장님을 도와 화제가 된 미담",
+   "usage_note": "선행·미담 사례를 언급할 때 인용하기 좋음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "히밥 대식가 먹방",
+   "short_id": "nj3ur2dx",
+   "title": "히밥 대식가 먹방",
+   "aliases": [],
+   "summary": "압도적 양과 속도로 유명한 대식가 먹방 스타일",
+   "usage_note": "실존 공인 지칭이므로 비하성 언급은 피할 것",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무사(개그콘서트)",
+   "short_id": "fefr4kas",
+   "title": "무사(개그콘서트)",
+   "aliases": [
+    "무사 코너"
+   ],
+   "summary": "어벙한 무사들의 활극을 그린 2000년대 초 개그콘서트 콩트",
+   "usage_note": "초기 개그콘서트 콩트 형식을 설명할 때 예시로 인용",
+   "caution": "없음",
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아마,-이랬을-것입니다",
+   "short_id": "geavr83u",
+   "title": "아마, 이랬을 것입니다",
+   "aliases": [
+    "심현섭 유행어"
+   ],
+   "summary": "심현섭이 개그콘서트에서 유행시킨 진지한 척 추측성 유행어",
+   "usage_note": "근거 없는 추측을 진지하게 말할 때 패러디로 인용",
+   "caution": "없음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우리-것은-소중한-것이여",
+   "short_id": "jwzzwfmh",
+   "title": "우리 것은 소중한 것이여",
+   "aliases": [
+    "박동진 명창 광고",
+    "제비몰러나간다"
+   ],
+   "summary": "판소리 명창 박동진의 90년대 초 한약 광고 유행어",
+   "usage_note": "전통과 국산의 가치를 강조할 때 인용",
+   "caution": "정확한 최초 방영 연도는 자료마다 다소 차이가 있음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "제 업무 범위 밖의 일입니다",
+   "short_id": "bub7t93n",
+   "title": "제 업무 범위 밖의 일입니다",
+   "aliases": [
+    "미스 김 명대사",
+    "계약 범위 밖의 일"
+   ],
+   "summary": "부당한 업무 지시를 거절하는 드라마 캐릭터의 명대사",
+   "usage_note": "부당한 업무 지시를 웃으며 거절하고 싶을 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "썰-풀다",
+   "short_id": "gg3zv7fu",
+   "title": "썰 풀다",
+   "aliases": [
+    "썰 푼다",
+    "개드립 썰"
+   ],
+   "summary": "자신이 겪거나 들은 이야기를 흥미롭게 풀어놓는 것",
+   "usage_note": "경험담이나 사연을 재미있게 풀어놓을 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

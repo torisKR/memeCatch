@@ -1,0 +1,651 @@
+{
+ "batch": "phrase-art-6",
+ "memes": [
+  {
+   "slug": "sns는-인생의-낭비",
+   "short_id": "jevskmyw",
+   "title": "SNS는 인생의 낭비",
+   "aliases": [
+    "트위터는 인생의 낭비",
+    "트인낭",
+    "SNS는 인생의 낭비다",
+    "퍼거슨 SNS 명언"
+   ],
+   "summary": "퍼거슨 감독의 트위터 발언이 국내에서 'SNS는 인생의 낭비'로 옮겨지며 SNS 설화마다 소환되는 명언 밈",
+   "usage_note": "누군가 SNS에 올린 글 때문에 곤란해졌을 때 반쯤 농담으로 쓴다.",
+   "caution": "원문은 '시간 낭비'에 가까워 퍼거슨이 이 문장 그대로 말한 것은 아니다. 논란 당사자를 공격하는 용도로만 쓰면 비아냥으로 받아들여질 수 있다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "The-Young-King(김도영)",
+   "short_id": "39syeqeg",
+   "title": "The Young King(김도영)",
+   "aliases": [
+    "더 영 킹"
+   ],
+   "summary": "외국인 투수 윌 크로우가 인스타그램에 남긴 댓글에서 시작된 김도영의 별명.",
+   "usage_note": "김도영의 활약을 응원할 때 사용하는 별명",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "TMI",
+   "short_id": "pqth6a5d",
+   "title": "TMI",
+   "aliases": [
+    "Too Much Information"
+   ],
+   "summary": "굳이 알고 싶지 않은 과한 정보를 뜻하는 줄임말",
+   "usage_note": "불필요하게 자세한 정보를 들었을 때 장난스럽게",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "TTL-임은경-스무살의-011",
+   "short_id": "ywh3wq2f",
+   "title": "TTL 임은경 '스무살의 011'",
+   "aliases": [
+    "TTL 소녀",
+    "스무살의 011"
+   ],
+   "summary": "1999년 SK텔레콤이 임은경을 앞세워 신비주의 마케팅을 펼친 브랜드",
+   "usage_note": "2000년대 초 신비주의 마케팅 사례로 언급할 수 있다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "V-LIVE-서비스-종료",
+   "short_id": "83wqz668",
+   "title": "V LIVE 서비스 종료",
+   "aliases": [
+    "브이앱 종료"
+   ],
+   "summary": "K팝 팬덤의 대표 소통 창구였던 V LIVE가 2022년 말 서비스를 종료한 사건",
+   "usage_note": "K팝 팬덤 플랫폼 세대교체 사례로 언급",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "핑클-vs-S.E.S.-라이벌-구도",
+   "short_id": "4zk6pwsu",
+   "title": "핑클 vs S.E.S. 라이벌 구도",
+   "aliases": [
+    "핑클 SES 라이벌"
+   ],
+   "summary": "1990년대 말 국내 걸그룹 최초의 라이벌 마케팅 사례",
+   "usage_note": "1세대 걸그룹 라이벌 마케팅의 원류로 언급할 수 있다",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "곤육몬-밈-(헌터x헌터)",
+   "short_id": "a8pzg9we",
+   "title": "곤육몬 밈 (헌터x헌터)",
+   "aliases": [
+    "곤육몬",
+    "강려크한 헌터×헌터"
+   ],
+   "summary": "헌터x헌터 팬 패러디 만화에서 시작된 곤 프릭스 과장 밈",
+   "usage_note": "캐릭터의 과장된 강함·태세전환을 놀릴 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "숨지-마라-XX",
+   "short_id": "x5pkcbf9",
+   "title": "숨지 마라 XX",
+   "aliases": [],
+   "summary": "비주류 캐릭터의 스킬을 과장하며 언플을 조롱하는 메이플 갤러리 밈",
+   "usage_note": "별로인 성능을 과장해서 치켜세우는 반어법으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "감성-XX",
+   "short_id": "sdnyb2rn",
+   "title": "감성 XX",
+   "aliases": [
+    "감성 센도"
+   ],
+   "summary": "나진 실드 서포터 비닐캣의 별명에서 나온 스킬 헛방 놀림 표현",
+   "usage_note": "쉬운 광역 스킬을 헛되이 썼을 때 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "XX유리",
+   "short_id": "9hnde48v",
+   "title": "XX유리",
+   "aliases": [
+    "1유리",
+    "하프유리"
+   ],
+   "summary": "KDA 0/8/0을 기록하면 붙는 서유리발 놀림 표현",
+   "usage_note": "극단적으로 부진한 KDA를 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "XX-되는-상상함",
+   "short_id": "wghgtk95",
+   "title": "XX 되는 상상함",
+   "aliases": [
+    "본인 방금 XX 되는 상상함"
+   ],
+   "summary": "현실을 부정하고 게임 캐릭터가 된 상상에 빠지는 자학 개그",
+   "usage_note": "현실 도피성 망상을 자학적으로 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무고한-XXX",
+   "short_id": "pazd24sg",
+   "title": "무고한 XXX",
+   "aliases": [],
+   "summary": "그레이브즈의 궁극기를 못 맞히는 상황을 놀리는 표현",
+   "usage_note": "쉬운 스킬을 못 맞히는 상황을 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "골든-XXX",
+   "short_id": "4d4b4vra",
+   "title": "골든 XXX",
+   "aliases": [
+    "골든 햄스터"
+   ],
+   "summary": "낚시성 햄스터 사진 글에서 시작된 '골든' 접두어 놀이",
+   "usage_note": "화려하거나 극적인 순간에 챔피언 이름 앞에 붙여 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "Y2K-밀레니엄버그-소동",
+   "short_id": "2c4grqvz",
+   "title": "Y2K 밀레니엄버그 소동",
+   "aliases": [
+    "Y2K",
+    "밀레니엄버그",
+    "2000년 문제"
+   ],
+   "summary": "2000년이 되면 컴퓨터가 오작동한다던 세기말 소동",
+   "usage_note": "세기말 해프닝을 회상할 때 인용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "Yo-DJ-뽕디스-파뤼",
+   "short_id": "r6dm73h2",
+   "title": "Yo DJ 뽕디스 파뤼",
+   "aliases": [
+    "뽕디스파뤼"
+   ],
+   "summary": "1박2일 은지원이 혹서기 캠프에서 무의식중에 외친 유행어",
+   "usage_note": "1박2일 레전드 장면을 이야기할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "큰거온다·대기대기(ㄷㄱㄷㄱ)",
+   "short_id": "tys6azw2",
+   "title": "큰거온다·대기대기(ㄷㄱㄷㄱ)",
+   "aliases": [
+    "ㄷㄱㄷㄱ"
+   ],
+   "summary": "거액 후원이나 재미있는 상황을 기대하는 아프리카TV 유행어",
+   "usage_note": "기대감을 표현하는 채팅으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "다시-갈게요(ㄷㅅㄱㄱㅇ)",
+   "short_id": "bapqfa98",
+   "title": "다시 갈게요(ㄷㅅㄱㄱㅇ)",
+   "aliases": [
+    "ㄷㅅㄱㄱㅇ"
+   ],
+   "summary": "게임이 풀리지 않을 때 반복하는 풍월량의 말버릇 밈",
+   "usage_note": "실패 후 재도전 의지 표현으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "ㅁ랄로-표현할-수가-없네요",
+   "short_id": "gptsjt7h",
+   "title": "ㅁ랄로 표현할 수가 없네요",
+   "aliases": [],
+   "summary": "랄로 방송에서 반복되는 도배성 언어유희 밈",
+   "usage_note": "감탄 표현의 말장난으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "ㅅㅌㅊ",
+   "short_id": "5fdetb89",
+   "title": "ㅅㅌㅊ",
+   "aliases": [
+    "상타치"
+   ],
+   "summary": "평균 이상을 뜻하는 초성체 등급 표현",
+   "usage_note": "외모나 상황을 가볍게 등급 매길 때 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "ㅇㄱㄹㅇ",
+   "short_id": "s9rsygfg",
+   "title": "ㅇㄱㄹㅇ",
+   "aliases": [
+    "이거레알",
+    "반박불가"
+   ],
+   "summary": "'이거 레알(진짜)'의 초성을 딴 강한 공감 표현",
+   "usage_note": "강하게 공감할 때 짧게 답할 용도로",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "오오심상치않은데?(ㅇㅇㅅㅅㅊㅇㅇㄷ)",
+   "short_id": "zjzs8whq",
+   "title": "오오심상치않은데?(ㅇㅇㅅㅅㅊㅇㅇㄷ)",
+   "aliases": [
+    "ㅇㅇㅅㅅㅊㅇㅇㄷ"
+   ],
+   "summary": "똘똘똘이의 주식 방송 열변에서 생긴 밈",
+   "usage_note": "어려운 상황에서 멘탈을 흔드는 효과음으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "초성체-ㅇㅋ-ㅊㅋ-ㄱㄱ",
+   "short_id": "k9qy4r8v",
+   "title": "초성체 ㅇㅋ ㅊㅋ ㄱㄱ",
+   "aliases": [
+    "초성체",
+    "ㅇㅋㅊㅋㄱㄱ"
+   ],
+   "summary": "2001년 유행어 순위에 오른 초성만으로 축약한 표현들",
+   "usage_note": "빠르게 동의·축하 등을 표현할 때 초성으로 쓸 수 있다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "팬하(ㅍㄴㅍㄴ)",
+   "short_id": "76gadw93",
+   "title": "팬하(ㅍㄴㅍㄴ)",
+   "aliases": [
+    "ㅍㄴㅍㄴ"
+   ],
+   "summary": "팬클럽 가입을 알리는 아프리카TV 인사 유행어",
+   "usage_note": "팬클럽 가입 인사로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "ㅍㅌㅊ",
+   "short_id": "duf6f8nx",
+   "title": "ㅍㅌㅊ",
+   "aliases": [
+    "평타치"
+   ],
+   "summary": "평균, 보통 수준을 뜻하는 초성체 등급 표현",
+   "usage_note": "무난하고 평균적인 수준임을 표현할 때 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "한-장-정도(ㅎㅈㅈㄷ)",
+   "short_id": "py6pjbvd",
+   "title": "한 장 정도(ㅎㅈㅈㄷ)",
+   "aliases": [
+    "ㅎㅈㅈㄷ"
+   ],
+   "summary": "따효니가 카드평가 방송에서 반복하던 유행어",
+   "usage_note": "애매한 선택을 정당화할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "폭풍드립",
+   "short_id": "hahzr25c",
+   "title": "폭풍드립",
+   "aliases": [
+    "드립 폭격"
+   ],
+   "summary": "짧은 시간 동안 재치있는 드립(농담)이 연속으로 쏟아지는 것",
+   "usage_note": "연이어 터지는 재치있는 농담을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "고구마-(신조어)",
+   "short_id": "yrn8ersr",
+   "title": "고구마 (신조어)",
+   "aliases": [
+    "고답이",
+    "고구마 전개"
+   ],
+   "summary": "속이 막힌 듯 답답한 상황이나 사람을 가리키며 '사이다'의 반대말로 쓰이는 신조어",
+   "usage_note": "답답한 전개나 상황을 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "웃찾사-\"그만해\"",
+   "short_id": "agksxemm",
+   "title": "웃찾사 \"그만해\"",
+   "aliases": [
+    "그만해 유행어",
+    "웃찾사 그만해"
+   ],
+   "summary": "닭살 커플을 놀리는 웃찾사 코너의 유행어",
+   "usage_note": "오글거리는 애정행각을 보고 장난스럽게 말릴 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "힘든-것도-나눠-가지자",
+   "short_id": "w84mdpdd",
+   "title": "힘든 것도 나눠 가지자",
+   "aliases": [
+    "나희도 명대사",
+    "스물다섯 스물하나 나눠가지자"
+   ],
+   "summary": "스물다섯 스물하나 나희도의 위로 명대사 밈",
+   "usage_note": "친구나 연인을 위로할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "쟁",
+   "short_id": "zgtzp2n9",
+   "title": "쟁",
+   "aliases": [
+    "리니지 쟁"
+   ],
+   "summary": "현거래와 대규모 전쟁 문화로 대표되는 리니지의 핵심 콘텐츠",
+   "usage_note": "치열한 경쟁이나 다툼 상황을 비유할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "즐",
+   "short_id": "cyapy83p",
+   "title": "즐",
+   "aliases": [
+    "KIN",
+    "즐~"
+   ],
+   "summary": "'즐거운 채팅·게임 되세요'의 인사말이 '꺼져, 관심 없어'라는 거절 표현으로 뒤집힌 2000년대 초 대표 인터넷 은어",
+   "usage_note": "옛 인터넷 감성을 흉내 내며 친한 사이에서 장난스럽게 거절할 때 쓴다.",
+   "caution": "원래 상대를 무시하고 대화를 끊는 공격적 표현이라, 진지한 대화나 덜 친한 사람에게 쓰면 무례하게 받아들여진다.",
+   "category": "comment",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "헐",
+   "short_id": "j3n8rcxe",
+   "title": "헐",
+   "aliases": [
+    "헐~"
+   ],
+   "summary": "놀랐을 때 내는 짧은 감탄사",
+   "usage_note": "놀랍거나 황당한 상황에 짧게 반응할 때 사용",
+   "caution": "윗사람의 말에 \"헐\"이라고 하면 무례하게 들릴 수 있다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "분좋카",
+   "short_id": "wezsd8he",
+   "title": "분좋카",
+   "aliases": [
+    "분조카",
+    "분위기 좋은 카페",
+    "분좋"
+   ],
+   "summary": "'분위기 좋은 카페'의 앞 글자를 딴 줄임말",
+   "usage_note": "카페나 장소를 추천하거나 검색할 때 지역명과 함께 해시태그로 쓴다.",
+   "caution": "최초 사용 시점은 출처마다 다르다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스세권",
+   "short_id": "sjc38ayk",
+   "title": "스세권",
+   "aliases": [],
+   "summary": "스타벅스 도보권을 부동산 프리미엄으로 빗댄 신조어",
+   "usage_note": "부동산·일상 대화 모두에서 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "완내스",
+   "short_id": "3s8e39ka",
+   "title": "완내스",
+   "aliases": [
+    "완전 내 스타일"
+   ],
+   "summary": "‘완전 내 스타일’의 줄임말로, 물건이나 음악, 공간이 내 취향에 딱 맞을 때 쓰는 감탄.",
+   "usage_note": "친구에게 옷이나 노래를 보여 주며 사적인 취향을 말할 때 자연스럽다. 호불호가 아니라 첫인상을 말하는 ‘느좋’과는 초점이 다르다.",
+   "caution": "사람을 두고 ‘안내스’라고 하면 대놓고 평가하는 말로 들릴 수 있다. 업무 피드백에서는 취향에 맞는 이유나 실제로 괜찮았던 부분을 적는 편이 정확하다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "일며들다",
+   "short_id": "n9atkq5b",
+   "title": "일며들다",
+   "aliases": [],
+   "summary": "일할 때의 생각이나 습관이 퇴근 뒤나 쉬는 날에도 일상에 스며드는 상황을 표현하는 말.",
+   "usage_note": "‘나도 일며들었나 봐’처럼 자기 습관을 조금 가볍게 돌아볼 때 쓴다. 일의 영향이 사생활에 묻어 나왔다는 뜻으로, 일이 좋다는 고백으로 읽을 필요는 없다.",
+   "caution": "함께 일하는 사람에게 시간 외 업무를 요구하거나 과로를 좋게 포장하는 말로 쓰지 않는다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "meme-2008-11736de92d9a",
+   "short_id": "v5acdvgw",
+   "title": "신상",
+   "aliases": [],
+   "summary": "MBC '우리 결혼했어요'에서 서인영이 '신상(신상품)'을 외치며 유행시킨 말.",
+   "usage_note": null,
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "meme-2008-4f5464c0f3eb",
+   "short_id": "q26mtzhq",
+   "title": "뒤질랜드",
+   "aliases": [],
+   "summary": "MBC 드라마 '뉴하트'에서 박철민이 쓴 대사. '뒤지다'를 나라 이름처럼 비튼 말장난으로 유행했다.",
+   "usage_note": null,
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "meme-2008-6172e5022706",
+   "short_id": "qy7mw7wa",
+   "title": "빠삐놈",
+   "aliases": [],
+   "summary": "빠삐코 CF 음악과 영화 '좋은 놈, 나쁜 놈, 이상한 놈' 테마곡을 섞은 합성 영상. 2008년 7월 중순 디시인사이드에 올라와 인기를 끌었다.",
+   "usage_note": null,
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "meme-2008-81cda30d8805",
+   "short_id": "6tuppz2g",
+   "title": "똥덩어리",
+   "aliases": [],
+   "summary": "MBC 드라마 '베토벤 바이러스'에서 강마에(김명민)가 첼로 단원(송옥숙)에게 한 독설 대사가 유행어가 됐다.",
+   "usage_note": null,
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "meme-2008-b77b0306fae7",
+   "short_id": "j825qwka",
+   "title": "호롤롤로",
+   "aliases": [],
+   "summary": "하루살이 피해 뉴스 인터뷰에서 한 할머니가 낸 독특한 소리가 따라 하기 어렵고 신기해 합성 소재로 쓰였다.",
+   "usage_note": null,
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "meme-2008-c8c24c7dd400",
+   "short_id": "5xav2xm9",
+   "title": "난~ A했고, B했을 뿐이고!",
+   "aliases": [],
+   "summary": "개그콘서트 '뜬금뉴스'에서 안상태가 쓴 말투. 억울함을 '~했을 뿐이고'로 늘어놓는 틀로 퍼졌다.",
+   "usage_note": null,
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "meme-2008-fbc61e6d0ae2",
+   "short_id": "kf9adjwa",
+   "title": "Would you please 닥.쳐.줄.래?",
+   "aliases": [],
+   "summary": "개그콘서트 '준교수의 은밀한 매력'에서 송준근이 쓴 유행어. '쌈 싸먹어', '릴랙스 컴다운 렛츠고'도 함께 유행했다.",
+   "usage_note": null,
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "○○가-되♡",
+   "short_id": "mu9jsrzq",
+   "title": "○○가 되♡",
+   "aliases": [
+    "가되하트",
+    "ㄱㄷㅎㅌ"
+   ],
+   "summary": "왁물원 글의 짤을 더빙하다 웃음이 터진 징버거 발 밈",
+   "usage_note": "이세계아이돌 팬덤 내 드립으로 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "꿀잼",
+   "short_id": "jgf6twya",
+   "title": "꿀잼",
+   "aliases": [
+    "꿀잼이다"
+   ],
+   "summary": "'꿀처럼 달콤하게 재밌다'는 뜻의 신조어",
+   "usage_note": "재밌는 콘텐츠를 칭찬할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "덕메",
+   "short_id": "pw9resdh",
+   "title": "덕메",
+   "aliases": [
+    "덕질 메이트"
+   ],
+   "summary": "같은 아이돌을 좋아하며 함께 덕질하는 친구를 가리키는 말",
+   "usage_note": "같은 팬덤 내 친구 관계를 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "입덕",
+   "short_id": "ptefbf7x",
+   "title": "입덕",
+   "aliases": [
+    "입덕",
+    "입덕각"
+   ],
+   "summary": "특정 대상에 푹 빠져 팬이 되는 과정을 뜻하는 팬덤 신조어",
+   "usage_note": "새로운 팬심이 생기기 시작한 순간을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "잡덕",
+   "short_id": "kmxbq8pk",
+   "title": "잡덕",
+   "aliases": [
+    "잡덕후"
+   ],
+   "summary": "한 그룹만이 아니라 여러 아이돌을 동시에 좋아하는 팬을 가리키는 말",
+   "usage_note": "여러 그룹을 동시에 좋아하는 팬을 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "취저",
+   "short_id": "dpk4st74",
+   "title": "취저",
+   "aliases": [
+    "취저",
+    "취향저격"
+   ],
+   "summary": "자신의 취향에 딱 들어맞는 것을 가리키는 '취향저격'의 줄임말",
+   "usage_note": "자신의 취향에 꼭 맞는 것을 발견했을 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "혼족",
+   "short_id": "z4fy3r57",
+   "title": "혼족",
+   "aliases": [
+    "혼자족",
+    "나홀로족"
+   ],
+   "summary": "혼밥·혼술 등 혼자 활동을 즐기는 사람들을 통칭하는 말",
+   "usage_note": "혼자만의 생활을 즐기는 라이프스타일을 설명할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

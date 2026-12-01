@@ -1,0 +1,494 @@
+{
+  "slice": 7,
+  "checked_at": "2026-11-30T17:30:04.202Z",
+  "results": [
+    {
+      "meme_slug": "푸바오 대나무 서리 짤",
+      "decision": "none",
+      "note": "[미확인] 에버랜드 공식 영상에서 서리 장면을 특정하지 못했다. 후보 에버랜드 공식 판다.zip 모음(https://www.youtube.com/watch?v=4_Zp8sCXRgk, 51분)은 모음본이다."
+    },
+    {
+      "meme_slug": "김희애 오열짤 (부부의 세계)",
+      "decision": "none",
+      "note": "[미확인] JTBC Drama 공식 클립 후보(https://www.youtube.com/watch?v=ri1yBVnblEA)는 있으나 짤이 된 오열 장면과 같은지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "푸바오 만세 자세",
+      "decision": "none",
+      "note": "[미확인] 에버랜드 공식 영상에서 만세 자세로 자는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "푸바오 첫눈 영상",
+      "decision": "none",
+      "note": "[미확인] 2021년 푸바오의 첫눈 공식 영상을 찾지 못했다. 에버랜드 공식 첫눈 영상(https://www.youtube.com/watch?v=D_6SDHtXFvU)은 2024년 쌍둥이 판다 편이라 시기가 다르다."
+    },
+    {
+      "meme_slug": "황대헌 쉬익 제스처",
+      "decision": "none",
+      "note": "[미확인] 기사에서 '쉬익' 제스처를 확인하지 못했다. 후보 MBC뉴스 2022-02-09 결승 진출 영상(https://www.youtube.com/watch?v=s1WxO895Kfw)이 있으나 장면 확인 불가."
+    },
+    {
+      "meme_slug": "공룡밈(현실도피-콘텐츠)",
+      "decision": "none",
+      "note": "[이미지] X 게시물 중심의 이미지·글 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "몰랐어-짤",
+      "decision": "none",
+      "note": "[이미지] 원피스 루피 표정 캡처 짤이라 유래 영상을 특정할 수 없다."
+    },
+    {
+      "meme_slug": "김냄비-고양이-밈",
+      "decision": "none",
+      "note": "[미확인] 원본이 X 영상이라 유튜브 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "만수르-리트윗-짤",
+      "decision": "none",
+      "note": "[이미지] 트위터 사진 리트윗 놀이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "무표정-강아지-운전-밈",
+      "decision": "none",
+      "note": "[미확인] SNS 영상이라 유튜브 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "추사랑-당근!",
+      "decision": "none",
+      "note": "[미확인] KBS 〈슈퍼맨이 돌아왔다〉 공식 클립에서 '당근' 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "백종원-안대-짤",
+      "decision": "none",
+      "note": "[미확인] 넷플릭스 코리아 공식 클립 후보(https://www.youtube.com/watch?v=kR7A2sFRXEk)에 안대 심사 장면이 있는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "곰표 밀맥주 신드롬",
+      "decision": "none",
+      "note": "[미확인] 대한제분·세븐브로이 공식 광고 영상을 찾지 못했고 검색 결과는 분쟁 보도뿐이다."
+    },
+    {
+      "meme_slug": "우먼 야엘링 앳 캣",
+      "decision": "none",
+      "note": "[이미지] 합성 사진 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "심영 짤방 (사망 플래그)",
+      "decision": "none",
+      "note": "[미확인] SBS 옛날 드라마 채널 클립 후보(https://www.youtube.com/watch?v=9H_SuFiC85k)는 있으나 사망 플래그 대사 장면인지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "AI-삿포로샷",
+      "decision": "none",
+      "note": "[이미지] AI 필터로 만든 사진 유행이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "차문남(BTS-진)",
+      "decision": "none",
+      "note": "[미확인] 2015 멜론뮤직어워드 레드카펫의 공식 영상을 찾지 못했고 팬 촬영본뿐이다."
+    },
+    {
+      "meme_slug": "치즈(Cheems)",
+      "decision": "none",
+      "note": "[이미지] 이미지 짤 포맷이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "MBTI 유형별 인포그래픽 짤방",
+      "decision": "none",
+      "note": "[이미지] 카드뉴스 이미지라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "NCT-127-마크-헤어지자고-짤",
+      "decision": "none",
+      "note": "[미확인] NCT 127 공식 채널에서 와플 장면 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "페이커 vs 류 제드 미러전",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=oEgr-deP3yg",
+          "platform": "youtube",
+          "external_id": "oEgr-deP3yg",
+          "title": "[H/L] LOL Champs Summer 2013_KT Bullets vs SKT T1_Match 5",
+          "channel_name": "OGN",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "OGN 공식 채널의 2013 롤챔스 서머 결승(2013-08-31) 5경기 하이라이트(8:50, 1080p). 게임메카가 5세트 탑·미드가 쉔·제드로 같았고 페이커가 같은 제드를 상대로 기죽지 않았다고 전한다. 1대1 장면의 정확한 시각은 확인하지 못했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "과잠",
+      "decision": "none",
+      "note": "[유행어] 대학가 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "볼꾸",
+      "decision": "none",
+      "note": "[유행어] 유행 문화 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "최준",
+      "decision": "none",
+      "note": "[미확인] 빠더너스 공식 채널에서 최준 캐릭터 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "투꾸",
+      "decision": "none",
+      "note": "[유행어] 유행 문화 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "곰뚜리",
+      "decision": "none",
+      "note": "[이미지] 개인 창작 캐릭터 이미지라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "구냥이",
+      "decision": "none",
+      "note": "[이미지] 개인 창작 캐릭터 이미지라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "노알라",
+      "decision": "none",
+      "note": "[이미지] 합성 조롱 이미지라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "눈멍이",
+      "decision": "none",
+      "note": "[이미지] 개인 창작 캐릭터 이미지라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "러바오",
+      "decision": "none",
+      "note": "[미확인] 에버랜드 공식 영상에서 '미남 판다'를 다룬 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "마미손",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=D3ZFtSoWtRc",
+          "platform": "youtube",
+          "external_id": "D3ZFtSoWtRc",
+          "title": "[Official MV] MOMMY SON (마미손) - 소년점프 (feat. 배기성)",
+          "channel_name": "Mommy Son",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "마미손 본인 채널의 2018-09-14 업로드 '소년점프(feat. 배기성)' 공식 MV(2:35). 쇼미더머니777 탈락 후 공개된 핑크 마스크 캐릭터의 곡이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "빵떡챤",
+      "decision": "none",
+      "note": "[이미지] VR챗 화면 캡처에서 나온 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "뽀통령",
+      "decision": "none",
+      "note": "[유행어] 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "저장각",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "쥬니햄",
+      "decision": "none",
+      "note": "[이미지] 개인 창작 캐릭터 이미지라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "출출이",
+      "decision": "none",
+      "note": "[이미지] 웹툰 캐릭터라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "감튀모임",
+      "decision": "none",
+      "note": "[유행어] 모임 문화 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "곰돌이컷",
+      "decision": "none",
+      "note": "[이미지] 미용 스타일 사진이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "띠용흥민",
+      "decision": "none",
+      "note": "[미확인] 2022 월드컵 우루과이전 중계 공식 클립에서 해당 표정 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "사망토끼",
+      "decision": "none",
+      "note": "[이미지] 웹만화 캐릭터라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "아이바오",
+      "decision": "none",
+      "note": "[미확인] 에버랜드 공식 영상에서 먹방 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "야외취침",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=ywU-E2n2loE",
+          "platform": "youtube",
+          "external_id": "ywU-E2n2loE",
+          "title": "[1박2일 시즌1 레전드 #5] 전스탭 야외취침이라는 사상 초유의 사건! 다시는 볼 수 없을 그 처절하고 웃픈 현장으로 고고고~ I KBS 090927 방송",
+          "channel_name": "KBS Entertain: 깔깔티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 깔깔티비(KBS 공식)의 〈1박2일〉 2009-09-27 방송분 하이라이트(27:37). 설명 챕터가 1:29 사건의 발단, 1:29~15:14 복불복, 15:14 취침 장면(전 스탭 야외취침)을 가리킨다. 입력 연도 2007보다 늦은 2009년 방송이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "핑거하트",
+      "decision": "none",
+      "note": "[유행어] 손동작 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "빙그레우스",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=NVJ5CSu2-eU",
+          "platform": "youtube",
+          "external_id": "NVJ5CSu2-eU",
+          "title": "빙그레우스의 왕실커피☕｜빙그레 X 아카페라 스페셜티",
+          "channel_name": "빙그레(Binggrae)",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "빙그레 공식 채널의 2023-05-25 업로드 '빙그레우스의 왕실커피' 광고(1:37). 설명이 빙그레우스 더 마시스의 광고 데뷔작이라고 밝힌다. 2020년 인스타그램에서 시작된 캐릭터를 공식 영상에 쓴 사례이며 원본 SNS 게시물은 아니다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "계란구름라면",
+      "decision": "none",
+      "note": "[미확인] 엔하이픈 희승의 SNS 게시물이 원본이라 유튜브 공식 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "서프라이즈드 피카츄",
+      "decision": "none",
+      "note": "[이미지] 애니메이션 캡처 짤이라 유래 영상을 특정할 수 없다."
+    },
+    {
+      "meme_slug": "마인크래프트-코어",
+      "decision": "none",
+      "note": "[유행어] 미학 트렌드 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "진로이즈백 두꺼비",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=_PXzjKd-dx4",
+          "platform": "youtube",
+          "external_id": "_PXzjKd-dx4",
+          "title": "진로 CF : 진로 이즈 백, 돌아온 진로 편(15\")",
+          "channel_name": "HITEJINRO",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "HITEJINRO 공식 채널의 2019-05-17 업로드 '진로 이즈 백, 돌아온 진로 편' CF(0:16). 설명에 '두꺼비' 해시태그가 있고 밈이 가리키는 2019년 재출시 광고다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "빙그레우스 더 마시스",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=NVJ5CSu2-eU",
+          "platform": "youtube",
+          "external_id": "NVJ5CSu2-eU",
+          "title": "빙그레우스의 왕실커피☕｜빙그레 X 아카페라 스페셜티",
+          "channel_name": "빙그레(Binggrae)",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "빙그레 공식 채널의 2023-05-25 업로드 '빙그레우스의 왕실커피' 광고(1:37). 설명이 '나 빙그레우스 더 마시스 짐'이라며 광고 데뷔작이라고 밝힌다. 2020년 SNS에서 시작된 캐릭터를 공식 영상에 쓴 사례다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "사고방식을-바꾸세요-밈",
+      "decision": "none",
+      "note": "[이미지] 비교 이미지 포맷이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "에인션트 에일리언즈 가이(역시 외계인이다 밈)",
+      "decision": "none",
+      "note": "[이미지] 방송 출연자 캡처 짤이라 유래 영상을 특정할 수 없다."
+    },
+    {
+      "meme_slug": "졸업앨범 콘셉트 사진",
+      "decision": "none",
+      "note": "[유행어] 사진 문화 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "여기어때 병맛 광고",
+      "decision": "none",
+      "note": "[미확인] 여기어때 공식 광고 후보(https://www.youtube.com/watch?v=P92gJB61UUU, 2022)는 있으나 입력의 병맛 CF 시리즈가 어느 광고인지 특정하지 못했다."
+    },
+    {
+      "meme_slug": "아기판다 첫 대중 공개",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Uhs7wN-8dmM",
+          "platform": "youtube",
+          "external_id": "Uhs7wN-8dmM",
+          "title": "'건강하게 커다오' 아기 판다 푸바오 첫 바깥나들이 / SBS",
+          "channel_name": "SBS 뉴스",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 뉴스 공식 채널의 2021-01-04 보도(1:19). 설명이 푸바오가 '오늘(4일) 생애 처음으로 바깥 나들이'에 나섰다고 밝히고, 같은 날 일반에 첫 공개된 사실은 TV조선 보도(Km1UNnvinUQ, SD)가 확인한다. 관람객 장면이 클립에 나오는지는 시청으로 확인하지 못했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "듀아아아-밈",
+      "decision": "none",
+      "note": "[유행어] 울음소리 흉내 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "어몽어스-잼민이",
+      "decision": "none",
+      "note": "[유행어] 게임 채팅 캡처에서 나온 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "발근우의-반전-(정근우-다이빙-캐치)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=nUR7W5NdZP8",
+          "platform": "youtube",
+          "external_id": "nUR7W5NdZP8",
+          "title": "[다시, 올림픽] 야구의 순간5, 올림픽 야구 최고의 슬라이딩…정근우의 다리로 슥~ 홈터치 다시 봐도 감탄 / JTBC News",
+          "channel_name": "JTBC News",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "JTBC News 공식 채널의 올림픽 다시보기 클립(4:02). 설명이 2008 베이징 올림픽 야구 준결승 7회말 대주자 정근우의 슬라이딩 홈터치 동점 장면이라고 밝힌다. 입력 제목의 '다이빙 캐치'가 아니라 요약이 가리키는 홈슬라이딩 장면이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "요아정 밈",
+      "decision": "none",
+      "note": "[유행어] 토핑 커스터마이징 드립이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "데프트 눈물",
+      "decision": "none",
+      "note": "[미확인] LCK 공식 우승 인터뷰 후보(https://www.youtube.com/watch?v=q0EJ2QZlibU)는 있으나 설명·기사로 눈물 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "이육대 우승",
+      "decision": "none",
+      "note": "[미확인] EBS 공식 이육대 영상을 찾지 못했고 검색 결과는 팬 촬영본뿐이다."
+    },
+    {
+      "meme_slug": "임시현 포커페이스",
+      "decision": "none",
+      "note": "[미확인] 방송사 공식 클립에서 해당 표정 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "편의점 아이스크림 계급표",
+      "decision": "none",
+      "note": "[이미지] 순위표 이미지 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "도민준 시간정지 (별에서 온 그대)",
+      "decision": "none",
+      "note": "[미확인] SBS 공식 클립은 많으나 시간정지 손짓 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "김예지 무심한 눈빛",
+      "decision": "none",
+      "note": "[미확인] KBS 올스 공식 영상 후보(https://www.youtube.com/watch?v=F8WwDg6AqiY, 15분)는 10m 공기권총 경기라 화제 표정이 이 장면인지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "편의점 도시락 계급표",
+      "decision": "none",
+      "note": "[이미지] 순위표 이미지 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "원피스 에이스 죽음 반응짤",
+      "decision": "none",
+      "note": "[미확인] 원피스 애니메이션 공식 채널의 해당 장면 영상을 찾지 못했고 개인 업로드뿐이다."
+    },
+    {
+      "meme_slug": "도미노 커플 미션",
+      "decision": "none",
+      "note": "[미확인] SBS 옛날 예능 채널에서 도미노 코너 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "김예지 선수 무표정 밈",
+      "decision": "none",
+      "note": "[미확인] 방송사 공식 클립에서 해당 표정 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "김명중 사장 (직급파괴 개그)",
+      "decision": "none",
+      "note": "[미확인] 자이언트 펭TV 공식 영상에서 2019년 이름을 부른 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "하이드 더 페인 해롤드",
+      "decision": "none",
+      "note": "[이미지] 스톡 사진 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "이명화(랄랄)",
+      "decision": "none",
+      "note": "[미확인] 랄랄 본인 채널 후보(https://www.youtube.com/watch?v=s2sdNXGSl3U)는 있으나 설명이 없고 제목만으로 확인하지 못했다."
+    },
+    {
+      "meme_slug": "구글맵-인증샷",
+      "decision": "none",
+      "note": "[유행어] 인증 방식 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "인생이-마음대로-안될-때",
+      "decision": "none",
+      "note": "[이미지] 인스타그램 이미지 포맷이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "원피스-몰랐어-밈",
+      "decision": "none",
+      "note": "[이미지] 애니메이션 캡처 짤이라 유래 영상을 특정할 수 없다."
+    },
+    {
+      "meme_slug": "세일러-슬리퍼-뜨기",
+      "decision": "none",
+      "note": "[유행어] 뜨개 유행 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "장시간-비행-옆자리-골라라-밈",
+      "decision": "none",
+      "note": "[이미지] 참여형 이미지 포맷이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "김정은-밈(계엄-풍자)",
+      "decision": "none",
+      "note": "[이미지] 합성 풍자 이미지라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "치킨은-살-안쪄요-살은-내가-쪄요",
+      "decision": "none",
+      "note": "[유행어] 광고 카피 문구라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "설현 시구",
+      "decision": "none",
+      "note": "[미확인] KBO·구단 공식 시구 영상을 찾지 못했고 개인 업로드뿐이다."
+    },
+    {
+      "meme_slug": "뉴스 앵커 웃참",
+      "decision": "none",
+      "note": "[미확인] 방송 장면의 모음 편집본만 있어 공식 단일 영상을 특정하지 못했다."
+    }
+  ]
+}

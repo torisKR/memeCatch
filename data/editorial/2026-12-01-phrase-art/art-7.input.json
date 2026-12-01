@@ -1,0 +1,634 @@
+{
+ "batch": "phrase-art-7",
+ "memes": [
+  {
+   "slug": "그저 빛",
+   "short_id": "csy6ezjx",
+   "title": "그저 빛",
+   "aliases": [
+    "그저 빛이다"
+   ],
+   "summary": "압도적으로 잘하는 플레이를 극찬하는 표현",
+   "usage_note": "순수한 칭찬 표현으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "문자 마침표 화남설",
+   "short_id": "7ssr3gvy",
+   "title": "문자 마침표 화남설",
+   "aliases": [],
+   "summary": "문장 끝 마침표가 화난 느낌을 준다는 메신저 속설",
+   "usage_note": "가벼운 공감 드립으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "냐냐냥",
+   "short_id": "pukxj2rj",
+   "title": "냐냐냥",
+   "aliases": [
+    "냐냐냥!!!"
+   ],
+   "summary": "다음 내용 궁금하면 댓글로 '냐냐냥'을 입력하라는 궁금증 유발 밈",
+   "usage_note": "SNS 게시물이나 영상 캡션에서 다음 내용을 궁금하게 만들 때",
+   "caution": "너무 남발하면 낚시성으로 비칠 수 있음",
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "분깨미",
+   "short_id": "4unq3c4s",
+   "title": "분깨미",
+   "aliases": [],
+   "summary": "'분위기 깨서 미안해'의 줄임말로, 흥을 깬 상황에 쓰는 신조어",
+   "usage_note": "가벼운 사과·농담 표현으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "빅블러",
+   "short_id": "qmga225k",
+   "title": "빅블러",
+   "aliases": [
+    "Big Blur"
+   ],
+   "summary": "산업 간 경계가 흐려지는 현상을 가리키는 2025년 트렌드 용어",
+   "usage_note": "산업·비즈니스 트렌드 설명 시 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아자스",
+   "short_id": "n5t97bye",
+   "title": "아자스",
+   "aliases": [
+    "ㅇㅈㅅ",
+    "아자스요"
+   ],
+   "summary": "일본어 '아리가토'의 줄임말, 가벼운 감사 표현 신조어",
+   "usage_note": "가볍고 캐주얼한 감사 인사로",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "취준생",
+   "short_id": "7tvs6g7m",
+   "title": "취준생",
+   "aliases": [
+    "취업준비생"
+   ],
+   "summary": "취업을 준비 중인 사람을 이르는 줄임말",
+   "usage_note": "취업 준비 중임을 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "퇴준생",
+   "short_id": "2nv8883q",
+   "title": "퇴준생",
+   "aliases": [],
+   "summary": "퇴사를 준비하는 직장인을 취준생에 빗댄 신조어",
+   "usage_note": "회사 동료 앞에서 직접적으로 쓰면 오해 소지 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "트잉여",
+   "short_id": "dy7ymj8w",
+   "title": "트잉여",
+   "aliases": [],
+   "summary": "트위터에 과하게 몰두하는 잉여 이용자를 뜻하는 말",
+   "usage_note": "자기 자신을 가리킬 때 주로 쓰이는 자조적 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "동공지진",
+   "short_id": "gqesh8ay",
+   "title": "동공지진",
+   "aliases": [
+    "동공 지진"
+   ],
+   "summary": "몹시 당황해 눈동자가 흔들리는 모습을 지진에 빗댄 말",
+   "usage_note": "몹시 당황한 표정을 재치있게 묘사할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "말차코어",
+   "short_id": "br85ac3j",
+   "title": "말차코어",
+   "aliases": [
+    "Matcha Core"
+   ],
+   "summary": "말차의 건강하고 감성적인 이미지를 트렌드로 소비하는 것을 가리키는 신조어",
+   "usage_note": "말차 관련 감성 소비 트렌드를 가리킬 때 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무민세대",
+   "short_id": "64manhhd",
+   "title": "무민세대",
+   "aliases": [
+    "No-Mean세대"
+   ],
+   "summary": "의미 없는 행동에서 즐거움을 찾는 젊은 세대를 이르는 말",
+   "usage_note": "무의미한 취미·행동을 긍정적으로 이야기할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "미코노미",
+   "short_id": "rjgmjfrq",
+   "title": "미코노미",
+   "aliases": [
+    "Me + Economy"
+   ],
+   "summary": "나 자신을 위한 소비를 아끼지 않는 경제 트렌드를 뜻하는 신조어",
+   "usage_note": "개인화 소비 트렌드 설명 시 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "안방수니",
+   "short_id": "9y7z5hmt",
+   "title": "안방수니",
+   "aliases": [
+    "안방 관람 팬"
+   ],
+   "summary": "행사장에 직접 가지 않고 집에서 방송·중계로 응원하는 팬을 가리키는 말",
+   "usage_note": "현장에 못 간 팬의 응원 방식을 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "종노플예",
+   "short_id": "k8haba5h",
+   "title": "종노플예",
+   "aliases": [],
+   "summary": "종이 빨대 대신 플라스틱 빨대를 선호하는 사람을 가리키는 신조어",
+   "usage_note": "친환경 정책에 대한 가벼운 불만 표현으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "폭풍흡입",
+   "short_id": "xb8856xc",
+   "title": "폭풍흡입",
+   "aliases": [
+    "폭풍흡입하다"
+   ],
+   "summary": "음식을 빠르고 게걸스럽게 먹어치우는 모습",
+   "usage_note": "음식을 빨리 맛있게 먹는 모습을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "감축하옵니다",
+   "short_id": "dtdnwyfk",
+   "title": "감축하옵니다",
+   "aliases": [
+    "허준 사극체"
+   ],
+   "summary": "드라마 '허준'에서 유행한 사극식 축하 인사말",
+   "usage_note": "축하 인사를 장난스럽게 건넬 때 사극체로 인용",
+   "caution": "없음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "동학개미운동",
+   "short_id": "way9eekh",
+   "title": "동학개미운동",
+   "aliases": [
+    "동학개미",
+    "서학개미"
+   ],
+   "summary": "코로나 폭락장에서 개인투자자들이 주식을 사들인 현상",
+   "usage_note": "개인 투자자들의 뚝심을 얘기할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "갑차기스러운데",
+   "short_id": "4ypx55yw",
+   "title": "갑차기스러운데",
+   "aliases": [
+    "갑작스러운데 오타밈",
+    "갑차기스러운데 고백 취소",
+    "갑차기스러운데 취소해도 돼"
+   ],
+   "summary": "'갑작스러운데'의 오타에서 시작된 만능 취소 표현",
+   "usage_note": "곤란한 상황에서 예의 있게 발을 뺄 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "뿌직뿌직방구뿡뿡띠",
+   "short_id": "vmzwayjk",
+   "title": "뿌직뿌직방구뿡뿡띠",
+   "aliases": [
+    "방구뿡뿡띠",
+    "ㅃㅈㅃㅈㅂㄱㅃㅃㄸ"
+   ],
+   "summary": "고세구 관련 방귀 의성어 밈, 우왁굳발 유행어에서 파생",
+   "usage_note": "장난스러운 의성어 드립으로 쓰인다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "함정카드 발동",
+   "short_id": "t4rsm4q7",
+   "title": "함정카드 발동",
+   "aliases": [],
+   "summary": "예상치 못한 반전·낚임 상황을 가리키는 유희왕 밈",
+   "usage_note": "반전 상황·낚임 상황을 가리킬 때 감탄사처럼 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "골든벨을 울려라",
+   "short_id": "bq8rjc7c",
+   "title": "골든벨을 울려라",
+   "aliases": [
+    "도전 골든벨"
+   ],
+   "summary": "마지막 문제를 맞혀 우승할 때 쓰는 도전 골든벨의 상징 대사",
+   "usage_note": "목표 달성 상황을 비유할 때 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "동결건조-밈",
+   "short_id": "w3zf2pgp",
+   "title": "동결건조 밈",
+   "aliases": [],
+   "summary": "소중한 것이 변하지 않길 바라는 마음을 표현하는 밈",
+   "usage_note": "소중한 것이 변하지 않길 바라는 마음을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "비주얼 깡패",
+   "short_id": "zhp9jrdp",
+   "title": "비주얼 깡패",
+   "aliases": [
+    "비주얼 담당"
+   ],
+   "summary": "그룹 내 압도적 외모를 가진 멤버를 칭하는 표현",
+   "usage_note": "칭찬 표현으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "화수분 야구",
+   "short_id": "km7p2ftx",
+   "title": "화수분 야구",
+   "aliases": [],
+   "summary": "선수를 끊임없이 키워내는 두산 베어스의 육성 시스템을 가리키는 말",
+   "usage_note": "긍정적 의미라 어디서나 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "도파민 디톡스",
+   "short_id": "eywvjz8r",
+   "title": "도파민 디톡스",
+   "aliases": [],
+   "summary": "스마트폰·SNS 자극을 끊고 뇌를 쉬게 하는 웰빙 트렌드",
+   "usage_note": "스마트폰 좀 그만 보라는 농담 섞인 권유로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "천재는 노력하는 자를 이길 수 없다",
+   "short_id": "7vkpau9r",
+   "title": "천재는 노력하는 자를 이길 수 없다",
+   "aliases": [
+    "노력하는 자는 즐기는 자를 이길 수 없다"
+   ],
+   "summary": "노력의 가치를 강조할 때 인용되는 나루토발 명언 밈",
+   "usage_note": "진지한 동기부여 문구로 그대로 쓰이거나, 출처 오해 자체를 놀리는 용도로도 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "정의의 이름으로 널 용서치 않겠다",
+   "short_id": "3gqyv6qs",
+   "title": "정의의 이름으로 널 용서치 않겠다",
+   "aliases": [],
+   "summary": "장난스러운 응징을 선언할 때 쓰는 세일러문의 상징적 대사",
+   "usage_note": "장난스러운 응징·경고 멘트로 사용, 실제 갈등 상황에서는 비꼼으로 들릴 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "손웅정 기본기 어록",
+   "short_id": "nm9nhnk3",
+   "title": "손웅정 기본기 어록",
+   "aliases": [],
+   "summary": "손흥민 부친 손웅정의 기본기 중심 훈련 철학 어록",
+   "usage_note": "동기부여 인용구로 자주 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "진실은 언제나 하나",
+   "short_id": "nqecjer8",
+   "title": "진실은 언제나 하나",
+   "aliases": [],
+   "summary": "확신에 찬 결론을 낼 때 쓰는 명탐정 코난의 대표 대사",
+   "usage_note": "사소한 일에 과몰입한 것처럼 진지하게 인용하는 반어적 사용이 일반적",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "야생마 (이천수)",
+   "short_id": "c5ysdndp",
+   "title": "야생마 (이천수)",
+   "aliases": [],
+   "summary": "2002 월드컵 당시 활약한 이천수 선수의 별명",
+   "usage_note": "축구 회고 맥락에서 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "규현법·라미란법",
+   "short_id": "dftfs2rk",
+   "title": "규현법·라미란법",
+   "aliases": [
+    "놀토 도레미마켓 규족법"
+   ],
+   "summary": "놀라운 토요일 도레미마켓 출연 규칙을 부르는 팬덤 용어 밈",
+   "usage_note": "프로그램 내 반복되는 규칙성 해프닝을 가리킬 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "직관 필패요정",
+   "short_id": "npp4e7ce",
+   "title": "직관 필패요정",
+   "aliases": [
+    "승리요정"
+   ],
+   "summary": "본인이 경기장에 가면 팀이 진다고 믿는 야구팬들의 징크스",
+   "usage_note": "가벼운 농담으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나는 호카게가 될 남자다",
+   "short_id": "yw5hrkrk",
+   "title": "나는 호카게가 될 남자다",
+   "aliases": [],
+   "summary": "큰 꿈을 당당히 선언할 때 쓰는 나루토의 대표 대사",
+   "usage_note": "원피스 루피 대사와 함께 \"나는 OO가 될 것이다\" 포맷으로 짝지어 쓰이기도 함",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나는 해적왕이 될 사나이다",
+   "short_id": "dhjdv3ce",
+   "title": "나는 해적왕이 될 사나이다",
+   "aliases": [],
+   "summary": "원대한 포부를 선언할 때 쓰는 원피스 루피의 대표 대사",
+   "usage_note": "\"나는 OO가 될 사람이다\" 포맷으로 자기 목표를 유머러스하게 선언할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "에타 (에브리타임)",
+   "short_id": "zcwv6zqs",
+   "title": "에타 (에브리타임)",
+   "aliases": [
+    "에브리타임"
+   ],
+   "summary": "대학생 필수 커뮤니티 앱 에브리타임의 줄임말",
+   "usage_note": "대학생끼리는 일상어처럼 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "옛날에-OO가-있었은",
+   "short_id": "958drqvs",
+   "title": "옛날에 OO가 있었은",
+   "aliases": [
+    "~슨 말투 밈"
+   ],
+   "summary": "단어 끝에 '~슨'을 붙이는 Z세대 말투에서 파생된 무심한 서술 밈",
+   "usage_note": "심드렁한 반전 개그를 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "OO가-되",
+   "short_id": "udfzcmkn",
+   "title": "OO가 되",
+   "aliases": [
+    "귀멸의 칼날 패러디 카톡"
+   ],
+   "summary": "초등학생이 만든 애니메이션 패러디 카카오톡 상황극에서 나온 문법 파괴 표현",
+   "usage_note": "변화나 전환을 유머러스하게 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "V가-아니면-달리지마",
+   "short_id": "2jvnegea",
+   "title": "V가 아니면 달리지마",
+   "aliases": [
+    "한국타이어 블랙버드V"
+   ],
+   "summary": "한국타이어 블랙버드V 광고에서 송윤아가 남긴 도발적인 타이어 슬로건",
+   "usage_note": "OOO 아니면 하지마 식의 강한 단정형 패러디에 쓰인다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "냥줍",
+   "short_id": "ppktqz85",
+   "title": "냥줍",
+   "aliases": [
+    "고양이 줍기"
+   ],
+   "summary": "길고양이를 우연히 만나 집으로 데려오는 것",
+   "usage_note": "길고양이를 데려와 키우게 된 사연을 소개할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "미생",
+   "short_id": "46tebepk",
+   "title": "미생",
+   "aliases": [
+    "미생 신드롬"
+   ],
+   "summary": "웹툰 미생에서 유래해 비정규직의 고단한 삶을 가리키게 된 표현",
+   "usage_note": "직장 관련 자리에서도 무난하게 쓸 수 있는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "줍줍",
+   "short_id": "v9pbf4w7",
+   "title": "줍줍",
+   "aliases": [
+    "줍줍 대란"
+   ],
+   "summary": "무순위 청약 물량을 저렴하게 얻는다는 뜻의 신조어",
+   "usage_note": "무순위 청약 관련 기사 제목에도 자주 쓰이는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "편맥",
+   "short_id": "abc2mr53",
+   "title": "편맥",
+   "aliases": [
+    "편의점 맥주"
+   ],
+   "summary": "편의점에서 산 맥주를 그 자리 또는 집에서 간단히 즐기는 것",
+   "usage_note": "편의점 맥주로 소소하게 한잔할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "냥테크",
+   "short_id": "d87fvxs2",
+   "title": "냥테크",
+   "aliases": [
+    "고양이 앱테크"
+   ],
+   "summary": "고양이 키우기 앱 기능으로 소소한 보상을 챙기는 재테크 신조어",
+   "usage_note": "소소한 재테크 트렌드 설명에 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "댓림픽",
+   "short_id": "n53xucs4",
+   "title": "댓림픽",
+   "aliases": [
+    "댓글 올림픽"
+   ],
+   "summary": "선착순 댓글 이벤트에 참여하는 경쟁을 올림픽에 빗댄 표현",
+   "usage_note": "선착순 이벤트 참여 경쟁을 유쾌하게 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "많관부",
+   "short_id": "9rwdkz5y",
+   "title": "많관부",
+   "aliases": [
+    "많은관심부탁드립니다"
+   ],
+   "summary": "'많은 관심 부탁드립니다'의 줄임말",
+   "usage_note": "자신의 콘텐츠나 활동을 홍보할 때 마무리 인사로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "알테쉬",
+   "short_id": "dr9zjpm6",
+   "title": "알테쉬",
+   "aliases": [
+    "알테쉬 신드롬"
+   ],
+   "summary": "알리·테무·쉬인 등 중국 초저가 이커머스 3사를 묶어 부르는 말",
+   "usage_note": "품질·안전 논란 언급 시 맥락 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "확찐자",
+   "short_id": "yegt5qzc",
+   "title": "확찐자",
+   "aliases": [
+    "코로나 확찐자",
+    "확찐",
+    "확찐자",
+    "확찐자짤"
+   ],
+   "summary": "코로나로 집콕하다 살이 확 찐 사람을 가리키는 신조어",
+   "usage_note": "자기 자신의 체중 변화를 유머러스하게 표현할 때",
+   "caution": "타인의 체형을 놀리는 용도로 쓰면 무례할 수 있음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "먹스타그램",
+   "short_id": "5wwrevrx",
+   "title": "먹스타그램",
+   "aliases": [
+    "먹방 인스타그램"
+   ],
+   "summary": "먹은 음식 사진을 인스타그램에 올리는 문화·해시태그",
+   "usage_note": "음식 사진을 SNS에 올릴 때 해시태그로",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이세계아이돌 신드롬",
+   "short_id": "5bjr3p6u",
+   "title": "이세계아이돌 신드롬",
+   "aliases": [
+    "ISEGYE IDOL",
+    "이세돌"
+   ],
+   "summary": "버추얼 스트리머 그룹이 실물 음원차트까지 정복한 사건",
+   "usage_note": "'이세돌'은 바둑기사와 혼동될 수 있으니 맥락 명시",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

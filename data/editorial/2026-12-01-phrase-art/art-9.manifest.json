@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-9",
+  "items": [
+    {
+      "slug": "걍-회사-가는-나",
+      "short_id": "f4bkjg9q",
+      "file": "images/f4bkjg9q.jpg",
+      "text": "걍 회사 가는 나",
+      "method": "imagegen_text",
+      "motif": "출근 가방",
+      "checked": true
+    },
+    {
+      "slug": "[속보]/[단독] 드립",
+      "short_id": "6q2zf7sf",
+      "file": "images/6q2zf7sf.jpg",
+      "text": "[속보]/[단독] 드립",
+      "method": "imagegen_text",
+      "motif": "신문 한 장",
+      "checked": true
+    },
+    {
+      "slug": "경고-(1회)-드립니다",
+      "short_id": "p4jcp6p7",
+      "file": "images/p4jcp6p7.jpg",
+      "text": "경고 (1회) 드립니다",
+      "method": "imagegen_text",
+      "motif": "느낌표 표지",
+      "checked": true
+    },
+    {
+      "slug": "1.23-정전사건",
+      "short_id": "mr4xgztp",
+      "file": "images/mr4xgztp.jpg",
+      "text": "1.23 정전사건",
+      "method": "imagegen_text",
+      "motif": "전원 스위치",
+      "checked": true
+    },
+    {
+      "slug": "할루시네이션 (AI 환각)",
+      "short_id": "4ghusg2f",
+      "file": "images/4ghusg2f.jpg",
+      "text": "할루시네이션 (AI 환각)",
+      "method": "imagegen_text",
+      "motif": "엉킨 실 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "저는 AI 언어모델이므로",
+      "short_id": "bdv9cwtc",
+      "file": "images/bdv9cwtc.jpg",
+      "text": "저는 AI 언어모델이므로",
+      "method": "imagegen_text",
+      "motif": "말풍선 속 가로선",
+      "checked": true
+    },
+    {
+      "slug": "이거 AI 아니냐 밈",
+      "short_id": "7j3nw6ws",
+      "file": "images/7j3nw6ws.jpg",
+      "text": "이거 AI 아니냐 밈",
+      "method": "imagegen_text",
+      "motif": "돋보기",
+      "checked": true
+    },
+    {
+      "slug": "문복희 ASMR 먹방",
+      "short_id": "5wkt35m5",
+      "file": "images/5wkt35m5.jpg",
+      "text": "문복희 ASMR 먹방",
+      "method": "imagegen_text",
+      "motif": "마이크",
+      "checked": true
+    },
+    {
+      "slug": "페이커 GOAT",
+      "short_id": "nhj7z98c",
+      "file": "images/nhj7z98c.jpg",
+      "text": "페이커 GOAT",
+      "method": "imagegen_text",
+      "motif": "별이 든 트로피",
+      "checked": true
+    },
+    {
+      "slug": "MBTI 검사 열풍",
+      "short_id": "s5xtuvvq",
+      "file": "images/s5xtuvvq.jpg",
+      "text": "MBTI 검사 열풍",
+      "method": "imagegen_text",
+      "motif": "체크리스트",
+      "checked": true
+    },
+    {
+      "slug": "PC방 신드롬",
+      "short_id": "gezpapa8",
+      "file": "images/gezpapa8.jpg",
+      "text": "PC방 신드롬",
+      "method": "imagegen_text",
+      "motif": "모니터",
+      "checked": true
+    },
+    {
+      "slug": "따효니",
+      "short_id": "vkb5ctmz",
+      "file": "images/vkb5ctmz.jpg",
+      "text": "따효니",
+      "method": "imagegen_text",
+      "motif": "방송용 헤드셋",
+      "checked": true
+    },
+    {
+      "slug": "치팅데이",
+      "short_id": "a44b87uc",
+      "file": "images/a44b87uc.jpg",
+      "text": "치팅데이",
+      "method": "imagegen_text",
+      "motif": "버거",
+      "checked": true
+    },
+    {
+      "slug": "공방",
+      "short_id": "jw7bjhpv",
+      "file": "images/jw7bjhpv.jpg",
+      "text": "공방",
+      "method": "imagegen_text",
+      "motif": "무대 조명",
+      "checked": true
+    },
+    {
+      "slug": "군싹",
+      "short_id": "f5vrkvyg",
+      "file": "images/f5vrkvyg.jpg",
+      "text": "군싹",
+      "method": "imagegen_text",
+      "motif": "김이 나는 접시",
+      "checked": true
+    },
+    {
+      "slug": "노잼",
+      "short_id": "wgbdv6e7",
+      "file": "images/wgbdv6e7.jpg",
+      "text": "노잼",
+      "method": "imagegen_text",
+      "motif": "모래시계",
+      "checked": true
+    },
+    {
+      "slug": "닉값",
+      "short_id": "p4gpj32j",
+      "file": "images/p4gpj32j.jpg",
+      "text": "닉값",
+      "method": "imagegen_text",
+      "motif": "명찰",
+      "checked": true
+    },
+    {
+      "slug": "다꾸",
+      "short_id": "htynsmjx",
+      "file": "images/htynsmjx.jpg",
+      "text": "다꾸",
+      "method": "imagegen_text",
+      "motif": "별 스티커가 붙은 수첩",
+      "checked": true
+    },
+    {
+      "slug": "떡밥",
+      "short_id": "kgk8gvbs",
+      "file": "images/kgk8gvbs.jpg",
+      "text": "떡밥",
+      "method": "imagegen_text",
+      "motif": "말풍선 두 개",
+      "checked": true
+    },
+    {
+      "slug": "롱디",
+      "short_id": "jhjrcz3p",
+      "file": "images/jhjrcz3p.jpg",
+      "text": "롱디",
+      "method": "imagegen_text",
+      "motif": "두 지점을 잇는 점선",
+      "checked": true
+    },
+    {
+      "slug": "마피",
+      "short_id": "3ceupxuw",
+      "file": "images/3ceupxuw.jpg",
+      "text": "마피",
+      "method": "imagegen_text",
+      "motif": "하향 화살표가 든 집",
+      "checked": true
+    },
+    {
+      "slug": "막콘",
+      "short_id": "raqggsfc",
+      "file": "images/raqggsfc.jpg",
+      "text": "막콘",
+      "method": "imagegen_text",
+      "motif": "마지막 공연 티켓",
+      "checked": true
+    },
+    {
+      "slug": "만렙",
+      "short_id": "bw2a88sc",
+      "file": "images/bw2a88sc.jpg",
+      "text": "만렙",
+      "method": "imagegen_text",
+      "motif": "메달",
+      "checked": true
+    },
+    {
+      "slug": "머글",
+      "short_id": "ayhghzd7",
+      "file": "images/ayhghzd7.jpg",
+      "text": "머글",
+      "method": "imagegen_text",
+      "motif": "무지 입장권",
+      "checked": true
+    },
+    {
+      "slug": "무나",
+      "short_id": "t9qumpwq",
+      "file": "images/t9qumpwq.jpg",
+      "text": "무나",
+      "method": "imagegen_text",
+      "motif": "선물 상자",
+      "checked": true
+    },
+    {
+      "slug": "박서",
+      "short_id": "u99ujqam",
+      "file": "images/u99ujqam.jpg",
+      "text": "박서",
+      "method": "imagegen_text",
+      "motif": "조이스틱",
+      "checked": true
+    },
+    {
+      "slug": "베프",
+      "short_id": "gz22p3d3",
+      "file": "images/gz22p3d3.jpg",
+      "text": "베프",
+      "method": "imagegen_text",
+      "motif": "겹친 고리",
+      "checked": true
+    },
+    {
+      "slug": "볼매",
+      "short_id": "2wmxrenp",
+      "file": "images/2wmxrenp.jpg",
+      "text": "볼매",
+      "method": "imagegen_text",
+      "motif": "반짝이는 별",
+      "checked": true
+    },
+    {
+      "slug": "빚투",
+      "short_id": "j56bqxrv",
+      "file": "images/j56bqxrv.jpg",
+      "text": "빚투",
+      "method": "imagegen_text",
+      "motif": "동전과 상승 화살표",
+      "checked": true
+    },
+    {
+      "slug": "성덕",
+      "short_id": "rskmhvf3",
+      "file": "images/rskmhvf3.jpg",
+      "text": "성덕",
+      "method": "imagegen_text",
+      "motif": "별 배지",
+      "checked": true
+    },
+    {
+      "slug": "신병",
+      "short_id": "46x82hmt",
+      "file": "images/46x82hmt.jpg",
+      "text": "신병",
+      "method": "imagegen_text",
+      "motif": "무지 군모",
+      "checked": true
+    },
+    {
+      "slug": "썩소",
+      "short_id": "2durvxke",
+      "file": "images/2durvxke.jpg",
+      "text": "썩소",
+      "method": "imagegen_text",
+      "motif": "기울어진 미소 곡선",
+      "checked": true
+    },
+    {
+      "slug": "쓰읍",
+      "short_id": "v6gfht9f",
+      "file": "images/v6gfht9f.jpg",
+      "text": "쓰읍",
+      "method": "imagegen_text",
+      "motif": "휘어진 숨결",
+      "checked": true
+    },
+    {
+      "slug": "아미",
+      "short_id": "6fap8u5u",
+      "file": "images/6fap8u5u.jpg",
+      "text": "아미",
+      "method": "imagegen_text",
+      "motif": "별이 달린 응원봉",
+      "checked": true
+    },
+    {
+      "slug": "아아",
+      "short_id": "ajghexj3",
+      "file": "images/ajghexj3.jpg",
+      "text": "아아",
+      "method": "imagegen_text",
+      "motif": "얼음이 든 컵",
+      "checked": true
+    },
+    {
+      "slug": "영끌",
+      "short_id": "pfgf2adf",
+      "file": "images/pfgf2adf.jpg",
+      "text": "영끌",
+      "method": "imagegen_text",
+      "motif": "집과 동전",
+      "checked": true
+    },
+    {
+      "slug": "올출",
+      "short_id": "ug6uzpwb",
+      "file": "images/ug6uzpwb.jpg",
+      "text": "올출",
+      "method": "imagegen_text",
+      "motif": "체크된 달력",
+      "checked": true
+    },
+    {
+      "slug": "올콘",
+      "short_id": "jtwjt493",
+      "file": "images/jtwjt493.jpg",
+      "text": "올콘",
+      "method": "imagegen_text",
+      "motif": "음표가 든 티켓",
+      "checked": true
+    },
+    {
+      "slug": "올킬",
+      "short_id": "vmhqpg24",
+      "file": "images/vmhqpg24.jpg",
+      "text": "올킬",
+      "method": "imagegen_text",
+      "motif": "체크표시가 든 배지",
+      "checked": true
+    },
+    {
+      "slug": "일코",
+      "short_id": "d2tvwm8e",
+      "file": "images/d2tvwm8e.jpg",
+      "text": "일코",
+      "method": "imagegen_text",
+      "motif": "별이 숨은 커튼",
+      "checked": true
+    },
+    {
+      "slug": "임장",
+      "short_id": "gv7srqm7",
+      "file": "images/gv7srqm7.jpg",
+      "text": "임장",
+      "method": "imagegen_text",
+      "motif": "집 모양 지도 핀",
+      "checked": true
+    },
+    {
+      "slug": "잉여",
+      "short_id": "97mfey3h",
+      "file": "images/97mfey3h.jpg",
+      "text": "잉여",
+      "method": "imagegen_text",
+      "motif": "모래시계",
+      "checked": true
+    },
+    {
+      "slug": "조공",
+      "short_id": "hhpkqet5",
+      "file": "images/hhpkqet5.jpg",
+      "text": "조공",
+      "method": "imagegen_text",
+      "motif": "리본이 묶인 선물",
+      "checked": true
+    },
+    {
+      "slug": "직캠",
+      "short_id": "5gqtb9wq",
+      "file": "images/5gqtb9wq.jpg",
+      "text": "직캠",
+      "method": "imagegen_text",
+      "motif": "카메라",
+      "checked": true
+    },
+    {
+      "slug": "집콘",
+      "short_id": "eq46cd4z",
+      "file": "images/eq46cd4z.jpg",
+      "text": "집콘",
+      "method": "imagegen_text",
+      "motif": "음표가 든 집",
+      "checked": true
+    },
+    {
+      "slug": "짬바",
+      "short_id": "v64qdvgf",
+      "file": "images/v64qdvgf.jpg",
+      "text": "짬바",
+      "method": "imagegen_text",
+      "motif": "별 세 개가 달린 배지",
+      "checked": true
+    },
+    {
+      "slug": "찐친",
+      "short_id": "avqs9n6n",
+      "file": "images/avqs9n6n.jpg",
+      "text": "찐친",
+      "method": "imagegen_text",
+      "motif": "맞닿은 하트",
+      "checked": true
+    },
+    {
+      "slug": "취뽀",
+      "short_id": "khcbgv3b",
+      "file": "images/khcbgv3b.jpg",
+      "text": "취뽀",
+      "method": "imagegen_text",
+      "motif": "체크 표시가 든 서류 가방",
+      "checked": true
+    },
+    {
+      "slug": "침하",
+      "short_id": "s4tfx9nf",
+      "file": "images/s4tfx9nf.jpg",
+      "text": "침하",
+      "method": "imagegen_text",
+      "motif": "손 인사",
+      "checked": true
+    },
+    {
+      "slug": "칼답",
+      "short_id": "4yrdqn7n",
+      "file": "images/4yrdqn7n.jpg",
+      "text": "칼답",
+      "method": "imagegen_text",
+      "motif": "빠른 말풍선",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

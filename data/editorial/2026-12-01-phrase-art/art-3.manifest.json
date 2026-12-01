@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-3",
+  "items": [
+    {
+      "slug": "전업자녀",
+      "short_id": "uxr68d8h",
+      "file": "images/uxr68d8h.jpg",
+      "text": "전업자녀",
+      "method": "imagegen_text",
+      "motif": "하트 모양 창이 있는 집",
+      "checked": true
+    },
+    {
+      "slug": "좋댓구알",
+      "short_id": "dwk6pxht",
+      "file": "images/dwk6pxht.jpg",
+      "text": "좋댓구알",
+      "method": "imagegen_overlay",
+      "motif": "알림 종",
+      "checked": true
+    },
+    {
+      "slug": "주며든다",
+      "short_id": "cdmkxujg",
+      "file": "images/cdmkxujg.jpg",
+      "text": "주며든다",
+      "method": "imagegen_text",
+      "motif": "하트를 둘러싼 물결",
+      "checked": true
+    },
+    {
+      "slug": "취향저격",
+      "short_id": "s2yfpw4e",
+      "file": "images/s2yfpw4e.jpg",
+      "text": "취향저격",
+      "method": "imagegen_text",
+      "motif": "가운데에 하트가 있는 표적",
+      "checked": true
+    },
+    {
+      "slug": "택진이형",
+      "short_id": "ypg44479",
+      "file": "images/ypg44479.jpg",
+      "text": "택진이형",
+      "method": "imagegen_text",
+      "motif": "야구공",
+      "checked": true
+    },
+    {
+      "slug": "폐관수련",
+      "short_id": "2j4v54dq",
+      "file": "images/2j4v54dq.jpg",
+      "text": "폐관수련",
+      "method": "imagegen_text",
+      "motif": "동굴 안쪽으로 향하는 오솔길",
+      "checked": true
+    },
+    {
+      "slug": "포토타임",
+      "short_id": "nwr6b8kk",
+      "file": "images/nwr6b8kk.jpg",
+      "text": "포토타임",
+      "method": "imagegen_text",
+      "motif": "카메라",
+      "checked": true
+    },
+    {
+      "slug": "허무개그",
+      "short_id": "vfq5mqa3",
+      "file": "images/vfq5mqa3.jpg",
+      "text": "허무개그",
+      "method": "imagegen_text",
+      "motif": "바람이 빠진 풍선",
+      "checked": true
+    },
+    {
+      "slug": "헬게이트",
+      "short_id": "9ryu5kje",
+      "file": "images/9ryu5kje.jpg",
+      "text": "헬게이트",
+      "method": "imagegen_text",
+      "motif": "구불구불한 문",
+      "checked": true
+    },
+    {
+      "slug": "후방주의",
+      "short_id": "h4nbfkh2",
+      "file": "images/h4nbfkh2.jpg",
+      "text": "후방주의",
+      "method": "imagegen_text",
+      "motif": "뒤쪽을 가리키는 주의 표지",
+      "checked": true
+    },
+    {
+      "slug": "드래곤라자",
+      "short_id": "g328g5qn",
+      "file": "images/g328g5qn.jpg",
+      "text": "드래곤라자",
+      "method": "imagegen_text",
+      "motif": "펼친 판타지 책",
+      "checked": true
+    },
+    {
+      "slug": "뚜루따뚜루",
+      "short_id": "tbj2quru",
+      "file": "images/tbj2quru.jpg",
+      "text": "뚜루따뚜루",
+      "method": "imagegen_text",
+      "motif": "되감기 화살표가 달린 시계",
+      "checked": true
+    },
+    {
+      "slug": "빠져봅시다",
+      "short_id": "ftx8z7bz",
+      "file": "images/ftx8z7bz.jpg",
+      "text": "빠져봅시다",
+      "method": "imagegen_text",
+      "motif": "안쪽으로 감기는 소용돌이",
+      "checked": true
+    },
+    {
+      "slug": "빼빼로데이",
+      "short_id": "qqsd26e4",
+      "file": "images/qqsd26e4.jpg",
+      "text": "빼빼로데이",
+      "method": "imagegen_text",
+      "motif": "리본으로 묶은 과자 막대",
+      "checked": true
+    },
+    {
+      "slug": "스크롤압박",
+      "short_id": "b9wncg25",
+      "file": "images/b9wncg25.jpg",
+      "text": "스크롤압박",
+      "method": "imagegen_text",
+      "motif": "길게 내려오는 종이",
+      "checked": true
+    },
+    {
+      "slug": "알잘딱깔센",
+      "short_id": "rvrpe25e",
+      "file": "images/rvrpe25e.jpg",
+      "text": "알잘딱깔센",
+      "method": "imagegen_text",
+      "motif": "확인 표시가 새겨진 서류판",
+      "checked": true
+    },
+    {
+      "slug": "얼짱쭈꾸미",
+      "short_id": "jcq5ajtk",
+      "file": "images/jcq5ajtk.jpg",
+      "text": "얼짱쭈꾸미",
+      "method": "imagegen_text",
+      "motif": "주꾸미 실루엣",
+      "checked": true
+    },
+    {
+      "slug": "엔믹스하다",
+      "short_id": "32u4kg8y",
+      "file": "images/32u4kg8y.jpg",
+      "text": "엔믹스하다",
+      "method": "imagegen_text",
+      "motif": "서로 다른 흐름을 잇는 음악 파형",
+      "checked": true
+    },
+    {
+      "slug": "절대태보해",
+      "short_id": "nynz89vd",
+      "file": "images/nynz89vd.jpg",
+      "text": "절대태보해",
+      "method": "imagegen_text",
+      "motif": "운동 리듬을 나타내는 파형",
+      "checked": true
+    },
+    {
+      "slug": "킹리적갓심",
+      "short_id": "5pm9qb7k",
+      "file": "images/5pm9qb7k.jpg",
+      "text": "킹리적갓심",
+      "method": "imagegen_text",
+      "motif": "작은 돋보기",
+      "checked": true
+    },
+    {
+      "slug": "팡팡교육대",
+      "short_id": "xh3jm288",
+      "file": "images/xh3jm288.jpg",
+      "text": "팡팡교육대",
+      "method": "imagegen_text",
+      "motif": "깃발 꽂힌 출발점",
+      "checked": true
+    },
+    {
+      "slug": "화이트데이",
+      "short_id": "q69qfucb",
+      "file": "images/q69qfucb.jpg",
+      "text": "화이트데이",
+      "method": "imagegen_text",
+      "motif": "리본 모양 포장 사탕",
+      "checked": true
+    },
+    {
+      "slug": "데스크테리어",
+      "short_id": "zr4mssr8",
+      "file": "images/zr4mssr8.jpg",
+      "text": "데스크테리어",
+      "method": "imagegen_text",
+      "motif": "화분이 놓인 책상",
+      "checked": true
+    },
+    {
+      "slug": "런치플레이션",
+      "short_id": "2zwct7yt",
+      "file": "images/2zwct7yt.jpg",
+      "text": "런치플레이션",
+      "method": "imagegen_text",
+      "motif": "동전이 놓인 점심 접시",
+      "checked": true
+    },
+    {
+      "slug": "네카라쿠배당토",
+      "short_id": "uccphh6u",
+      "file": "images/uccphh6u.jpg",
+      "text": "네카라쿠배당토",
+      "method": "imagegen_text",
+      "motif": "연결된 일곱 점",
+      "checked": true
+    },
+    {
+      "slug": "노스트라다무스-종말론-소동",
+      "short_id": "dakyq4v7",
+      "file": "images/dakyq4v7.jpg",
+      "text": "노스트라다무스 종말론 소동",
+      "method": "imagegen_text",
+      "motif": "달 위를 지나가는 작은 혜성",
+      "checked": true
+    },
+    {
+      "slug": "코리안숏헤어(코숏)",
+      "short_id": "grmf6baf",
+      "file": "images/grmf6baf.jpg",
+      "text": "코리안숏헤어(코숏)",
+      "method": "imagegen_text",
+      "motif": "고양이 발바닥",
+      "checked": true
+    },
+    {
+      "slug": "카시오페아(동방신기-팬덤)",
+      "short_id": "mtf74h4u",
+      "file": "images/mtf74h4u.jpg",
+      "text": "카시오페아(동방신기 팬덤)",
+      "method": "imagegen_text",
+      "motif": "다섯 점이 연결된 별자리",
+      "checked": true
+    },
+    {
+      "slug": "혼저옵서예(제주-인사말-오해-밈)",
+      "short_id": "wsemtcjt",
+      "file": "images/wsemtcjt.jpg",
+      "text": "혼저옵서예(제주 인사말 오해 밈)",
+      "method": "imagegen_text",
+      "motif": "나무가 있는 작은 섬",
+      "checked": true
+    },
+    {
+      "slug": "프로합방러-노돌리",
+      "short_id": "x2gwwqy9",
+      "file": "images/x2gwwqy9.jpg",
+      "text": "프로합방러 노돌리",
+      "method": "imagegen_text",
+      "motif": "서로 맞닿는 말풍선 두 개",
+      "checked": true
+    },
+    {
+      "slug": "울부짖어라-지옥참마도",
+      "short_id": "thxzdyxj",
+      "file": "images/thxzdyxj.jpg",
+      "text": "울부짖어라 지옥참마도",
+      "method": "imagegen_text",
+      "motif": "소리가 퍼지는 확성기",
+      "checked": true
+    },
+    {
+      "slug": "롬곡옾눞(야민정음)",
+      "short_id": "d7akxsgy",
+      "file": "images/d7akxsgy.jpg",
+      "text": "롬곡옾눞(야민정음)",
+      "method": "imagegen_text",
+      "motif": "회전 화살표와 글자 없는 카드 두 장",
+      "checked": true
+    },
+    {
+      "slug": "카스테라(하스-켜라)",
+      "short_id": "nh9p9dcg",
+      "file": "images/nh9p9dcg.jpg",
+      "text": "카스테라(하스 켜라)",
+      "method": "imagegen_text",
+      "motif": "한 조각의 카스텔라",
+      "checked": true
+    },
+    {
+      "slug": "약오름의-신",
+      "short_id": "4td7rmkq",
+      "file": "images/4td7rmkq.jpg",
+      "text": "약오름의 신",
+      "method": "imagegen_text",
+      "motif": "방향이 꺾이는 화살표",
+      "checked": true
+    },
+    {
+      "slug": "리얼이야-리얼",
+      "short_id": "xnrgzxej",
+      "file": "images/xnrgzxej.jpg",
+      "text": "리얼이야 리얼",
+      "method": "imagegen_text",
+      "motif": "두 겹의 반짝임",
+      "checked": true
+    },
+    {
+      "slug": "박용택의-저주",
+      "short_id": "w7sxju55",
+      "file": "images/w7sxju55.jpg",
+      "text": "박용택의 저주",
+      "method": "imagegen_text",
+      "motif": "반대로 도는 화살표가 있는 야구공",
+      "checked": true
+    },
+    {
+      "slug": "시민권을-땄다",
+      "short_id": "69ka4w43",
+      "file": "images/69ka4w43.jpg",
+      "text": "시민권을 땄다",
+      "method": "imagegen_text",
+      "motif": "별이 새겨진 증서",
+      "checked": true
+    },
+    {
+      "slug": "체인소맨-결말",
+      "short_id": "tn7kw6h7",
+      "file": "images/tn7kw6h7.jpg",
+      "text": "체인소맨 결말",
+      "method": "imagegen_text",
+      "motif": "덮인 책과 책갈피",
+      "checked": true
+    },
+    {
+      "slug": "권모술수-권민우",
+      "short_id": "ae4w3npz",
+      "file": "images/ae4w3npz.jpg",
+      "text": "권모술수 권민우",
+      "method": "imagegen_text",
+      "motif": "미로 모양 퍼즐",
+      "checked": true
+    },
+    {
+      "slug": "옥상으로-따라와",
+      "short_id": "ktaycx57",
+      "file": "images/ktaycx57.jpg",
+      "text": "옥상으로 따라와",
+      "method": "imagegen_text",
+      "motif": "옥상 출입구로 이어지는 계단",
+      "checked": true
+    },
+    {
+      "slug": "카카오톡-업데이트",
+      "short_id": "7b36umxp",
+      "file": "images/7b36umxp.jpg",
+      "text": "카카오톡 업데이트",
+      "method": "imagegen_text",
+      "motif": "둥근 갱신 화살표가 있는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "실리안을-격려해주기",
+      "short_id": "dh2jhzp5",
+      "file": "images/dh2jhzp5.jpg",
+      "text": "실리안을 격려해주기",
+      "method": "imagegen_text",
+      "motif": "별이 든 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "길라임씨-열렬한-팬이거든요",
+      "short_id": "ad5w4ukw",
+      "file": "images/ad5w4ukw.jpg",
+      "text": "길라임씨 열렬한 팬이거든요",
+      "method": "imagegen_text",
+      "motif": "하트가 들어간 표",
+      "checked": true
+    },
+    {
+      "slug": "신서유기-구글이-움직여도-못-지운다",
+      "short_id": "x7564wu2",
+      "file": "images/x7564wu2.jpg",
+      "text": "신서유기 '구글이 움직여도 못 지운다'",
+      "method": "imagegen_text",
+      "motif": "지우개",
+      "checked": true
+    },
+    {
+      "slug": "삼시세끼-어촌편-참치캔-밑장깔이",
+      "short_id": "cj3nexp6",
+      "file": "images/cj3nexp6.jpg",
+      "text": "삼시세끼 어촌편 참치캔 밑장깔이",
+      "method": "imagegen_text",
+      "motif": "무지 통조림",
+      "checked": true
+    },
+    {
+      "slug": "엽기적인-그녀(원작-연재소설)",
+      "short_id": "htr6mwzn",
+      "file": "images/htr6mwzn.jpg",
+      "text": "엽기적인 그녀(원작 연재소설)",
+      "method": "imagegen_text",
+      "motif": "모서리가 접힌 펼친 책",
+      "checked": true
+    },
+    {
+      "slug": "싸이월드-감성-다이어리",
+      "short_id": "fb2yk8cb",
+      "file": "images/fb2yk8cb.jpg",
+      "text": "싸이월드 감성 다이어리",
+      "method": "imagegen_text",
+      "motif": "하트 띠지가 달린 다이어리",
+      "checked": true
+    },
+    {
+      "slug": "미안하다-이거-보여주려고-어그로끌었다",
+      "short_id": "y9cz4q5p",
+      "file": "images/y9cz4q5p.jpg",
+      "text": "미안하다 이거 보여주려고 어그로끌었다",
+      "method": "imagegen_text",
+      "motif": "뚜껑이 열린 상자",
+      "checked": true
+    },
+    {
+      "slug": "에도가와-코난-저승사자-밈",
+      "short_id": "kufqszrf",
+      "file": "images/kufqszrf.jpg",
+      "text": "에도가와 코난 저승사자 밈",
+      "method": "imagegen_text",
+      "motif": "작은 돋보기",
+      "checked": true
+    },
+    {
+      "slug": "패밀리가-떴다-그러면-안되지",
+      "short_id": "s24vjmvh",
+      "file": "images/s24vjmvh.jpg",
+      "text": "패밀리가 떴다 그러면 안되지",
+      "method": "imagegen_text",
+      "motif": "다정한 주의를 나타내는 말풍선",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,645 @@
+{
+ "batch": "phrase-art-2",
+ "memes": [
+  {
+   "slug": "지름신",
+   "short_id": "4fuxkzs7",
+   "title": "지름신",
+   "aliases": [
+    "지름신 강림",
+    "질러버렸다"
+   ],
+   "summary": "충동구매를 하게 만드는 가상의 신, 2005년 확산된 쇼핑 신조어",
+   "usage_note": "충동구매한 상황을 재밌게 설명할 때 지금도 흔히 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "쯔유소",
+   "short_id": "pkqj9syn",
+   "title": "쯔유소",
+   "aliases": [
+    "쯔양 쯔유소"
+   ],
+   "summary": "먹방 전 음료를 준비하는 쯔양의 특징적 장면에서 나온 유행어",
+   "usage_note": "먹방 준비 루틴을 가리킬 때 인용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "책없쾌",
+   "short_id": "qkts8872",
+   "title": "책없쾌",
+   "aliases": [
+    "책임 없는 쾌락"
+   ],
+   "summary": "'책임 없는 쾌락'의 줄임말로, 책임이나 부담 없이 즐거움만 누리는 상황을 뜻하며 2026년 야구팬 사이에서 중립 관람의 의미로 크게 퍼진 말",
+   "usage_note": "부담 없이 즐기기만 하는 상황을 가볍게 표현할 때 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "초성체",
+   "short_id": "32v5hkm3",
+   "title": "초성체",
+   "aliases": [
+    "ㅇㅇ",
+    "ㄴㄴ",
+    "ㄱㅅ"
+   ],
+   "summary": "응, 노노, 감사처럼 첫 자음만 따서 쓰는 채팅 축약 표현",
+   "usage_note": "짧은 대답이나 반응을 표현할 때 지금도 널리 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "최애캐",
+   "short_id": "p3zdatak",
+   "title": "최애캐",
+   "aliases": [
+    "최애",
+    "최애 캐릭터"
+   ],
+   "summary": "가장 좋아하는 캐릭터를 가리키는 오타쿠 용어이자 아이돌 팬덤 신조어의 뿌리",
+   "usage_note": "가장 좋아하는 캐릭터나 인물을 지칭할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "취켓팅",
+   "short_id": "j3tqbc9u",
+   "title": "취켓팅",
+   "aliases": [
+    "취소표 티켓팅"
+   ],
+   "summary": "다른 사람이 취소한 표를 재빨리 잡아채는 티켓팅 기술을 가리키는 말",
+   "usage_note": "취소표를 잡는 티켓팅 상황을 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "츤데레",
+   "short_id": "nxxd8atv",
+   "title": "츤데레",
+   "aliases": [
+    "츤데레 캐릭터"
+   ],
+   "summary": "겉으로는 쌀쌀맞지만 속으로는 다정한 캐릭터 유형을 뜻하는 오덕 용어",
+   "usage_note": "겉과 속이 다른 사람의 성격을 표현할 때 흔히 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "치느님",
+   "short_id": "b8a56wbg",
+   "title": "치느님",
+   "aliases": [],
+   "summary": "'치킨'과 '하느님'을 합쳐 치킨을 극찬하는 말",
+   "usage_note": "치킨을 극찬할 때 애정을 담아 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "치트키",
+   "short_id": "5yx4nu7y",
+   "title": "치트키",
+   "aliases": [
+    "예능 치트키"
+   ],
+   "summary": "게임 속임수 명령어에서 나와 '상황을 단번에 유리하게 만드는 사람이나 물건'을 뜻하게 된 말",
+   "usage_note": "어떤 일을 쉽게 풀어 주는 비결이나, 등장만으로 분위기를 바꾸는 사람을 칭찬할 때 쓴다.",
+   "caution": "칭찬하는 뜻으로 주로 쓰여 특별한 위험은 없지만, 원래 '속임수'라는 뜻이라 공식 문서에는 어울리지 않는다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "테토남",
+   "short_id": "hevckwv6",
+   "title": "테토남",
+   "aliases": [],
+   "summary": "테스토스테론에 빗댄 성향 분류로, 리더십 있고 직설적이며 주도적인 남성을 가리키는 말",
+   "usage_note": "농담 삼아 상대의 성향을 유형으로 나눠 말할 때 쓴다.",
+   "caution": "성별로 성격을 단정하는 말이라 특정인에게 붙이면 무례하게 들릴 수 있다.",
+   "category": "phrase",
+   "safety_level": "yellow"
+  },
+  {
+   "slug": "통제칸",
+   "short_id": "pmhddx4h",
+   "title": "통제칸",
+   "aliases": [
+    "한동숙 통제칸"
+   ],
+   "summary": "야외 방송을 꺼리던 스트리머 한동숙에게 붙은 별명이 밈이 된 사례",
+   "usage_note": "낯을 가리거나 조심스러운 모습을 가볍게 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "퇴마록",
+   "short_id": "drxj4skw",
+   "title": "퇴마록",
+   "aliases": [
+    "이우혁 퇴마록"
+   ],
+   "summary": "1993년 하이텔에서 연재를 시작해 PC통신 소설 붐을 일으킨 작품",
+   "usage_note": "1990년대 PC통신 문학 붐의 대표 사례로 언급할 수 있다",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "폰은정",
+   "short_id": "jfbryjdc",
+   "title": "폰은정",
+   "aliases": [
+    "폰○○",
+    "○은정"
+   ],
+   "summary": "디시인사이드에서 어그로 글로 시작된 '가짜 이름 허언증' 밈",
+   "usage_note": "누군가 그럴듯한 거짓말을 지어냈을 때 놀리는 용도",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "하줌마",
+   "short_id": "u7f3vveb",
+   "title": "하줌마",
+   "aliases": [],
+   "summary": "클로저스 캐릭터 하피에게 붙은 애칭 겸 밈",
+   "usage_note": "캐릭터에 대한 친근한 애칭으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "한턱쏴",
+   "short_id": "3ugrmstp",
+   "title": "한턱쏴",
+   "aliases": [],
+   "summary": "배우 양동근이 유행시킨 2002년 인터넷 유행어",
+   "usage_note": "가벼운 농담조로 언제든 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "핵꿀잼",
+   "short_id": "8suv3fy4",
+   "title": "핵꿀잼",
+   "aliases": [],
+   "summary": "'핵'으로 강조한 매우 재미있다는 표현",
+   "usage_note": "매우 재미있었던 콘텐츠나 경험을 표현할 때 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "핵이득",
+   "short_id": "r2zsubzc",
+   "title": "핵이득",
+   "aliases": [
+    "핵+이득"
+   ],
+   "summary": "개이득보다 더 강조된 엄청난 이득",
+   "usage_note": "아주 큰 이득이나 행운을 강조할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "핵인싸",
+   "short_id": "m9n8uxh2",
+   "title": "핵인싸",
+   "aliases": [
+    "핵-접두사"
+   ],
+   "summary": "매우 강조하는 접두사 '핵'을 붙인 인싸의 강조형",
+   "usage_note": "모임을 주도하는 사교적인 사람을 강조해 부를 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "헬린이",
+   "short_id": "aepdjcrw",
+   "title": "헬린이",
+   "aliases": [
+    "헬스+어린이"
+   ],
+   "summary": "헬스를 시작한 지 얼마 안 된 초보자를 겸손하게 이르는 신조어",
+   "usage_note": "운동 초보자를 겸손하게 부를 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "혼코노",
+   "short_id": "m2vpvmfz",
+   "title": "혼코노",
+   "aliases": [
+    "혼자 코인노래방"
+   ],
+   "summary": "혼자 코인노래방에 가는 문화를 뜻함",
+   "usage_note": "혼자만의 시간을 즐기는 문화를 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "환생물",
+   "short_id": "vpv3ufrt",
+   "title": "환생물",
+   "aliases": [
+    "환생물 클리셰"
+   ],
+   "summary": "죽은 뒤 다른 사람으로 다시 태어나는 설정의 웹소설 장르",
+   "usage_note": "판에 박힌 환생 설정을 지적할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "회크닉",
+   "short_id": "pfzyjkpp",
+   "title": "회크닉",
+   "aliases": [
+    "회 피크닉"
+   ],
+   "summary": "'회'와 '피크닉'을 합친 말로, 수산시장에서 회를 포장해 한강공원 같은 야외에서 즐기는 나들이",
+   "usage_note": "나들이 계획이나 인증샷에 편하게 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "후덜덜",
+   "short_id": "ucy3fahb",
+   "title": "후덜덜",
+   "aliases": [
+    "ㅎㄷㄷ"
+   ],
+   "summary": "충격이나 놀라움으로 떨린다는 뜻의 초성 감탄 표현",
+   "usage_note": "놀랍거나 충격적인 소식에 감탄사로 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "흑역사",
+   "short_id": "sebuqw5g",
+   "title": "흑역사",
+   "aliases": [
+    "흑역사"
+   ],
+   "summary": "숨기고 싶은 부끄러운 과거를 가리키는 말",
+   "usage_note": "과거의 부끄러운 사진, 글, 행동을 언급할 때",
+   "caution": "남의 흑역사를 일부러 퍼뜨리면 상처가 될 수 있다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "힘숨찐",
+   "short_id": "yzxpfpuu",
+   "title": "힘숨찐",
+   "aliases": [
+    "힘을 숨기는 찐따"
+   ],
+   "summary": "엄청난 능력을 숨기고 평범하게 사는 서사를 뜻하는 웹툰발 신조어",
+   "usage_note": "실력을 숨기고 있다가 드러내는 상황을 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "간지폭풍",
+   "short_id": "nmfbw76r",
+   "title": "간지폭풍",
+   "aliases": [],
+   "summary": "2006년 온라인 만화로 퍼진 '간지나다'의 과장된 표현",
+   "usage_note": "무언가 매우 멋질 때 과장된 감탄 표현으로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "께롱께롱",
+   "short_id": "95vzubhd",
+   "title": "께롱께롱",
+   "aliases": [
+    "오늘은 좋은 날"
+   ],
+   "summary": "1990년대 초 MBC 코미디 '오늘은 좋은 날' 코너의 유행어",
+   "usage_note": "1990년대 초 코미디 말투를 회상하며 흉내낼 때 쓸 수 있다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "낄끼빠빠",
+   "short_id": "xg73q6se",
+   "title": "낄끼빠빠",
+   "aliases": [
+    "낄 때 끼고 빠질 때 빠져라"
+   ],
+   "summary": "눈치껏 낄 때 끼고 빠질 때 빠지라는 처세 신조어",
+   "usage_note": "눈치 없이 끼어드는 상황을 지적할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "내로남불",
+   "short_id": "mrkevd3k",
+   "title": "내로남불",
+   "aliases": [
+    "아시타비"
+   ],
+   "summary": "'내가 하면 로맨스, 남이 하면 불륜'의 줄임말",
+   "usage_note": "누군가의 이중잣대를 지적할 때 쓰며, 여야를 가리지 않는 일반적인 표현으로 쓰인다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "다주하다",
+   "short_id": "d82744ca",
+   "title": "다주하다",
+   "aliases": [
+    "다주했다"
+   ],
+   "summary": "지루하거나 늘어지는 상황에서 졸거나 눕는 것을 가리키는 트위치 은어",
+   "usage_note": "누군가 나른하게 늘어져 있을 때 상황 묘사로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "대프리카",
+   "short_id": "s43h2me2",
+   "title": "대프리카",
+   "aliases": [
+    "대구+아프리카"
+   ],
+   "summary": "폭염이 심한 대구를 아프리카에 빗댄 애정 섞인 지역 밈",
+   "usage_note": "대구 시민이 자기 지역 더위를 자랑스레 이야기할 때 흔히 쓰는 애정 어린 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "댓망진창",
+   "short_id": "qc6fuq2d",
+   "title": "댓망진창",
+   "aliases": [],
+   "summary": "'댓글'과 '엉망진창'을 합쳐 댓글창의 아수라장을 가리키는 말",
+   "usage_note": "댓글창이 본래 주제를 벗어나 싸움판이 됐을 때 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "떡지순례",
+   "short_id": "6ut5g2xw",
+   "title": "떡지순례",
+   "aliases": [],
+   "summary": "떡집과 성지순례를 합친 말로, 전국의 유명 떡집을 찾아다니는 미식 탐방을 뜻한다",
+   "usage_note": "떡집 투어 계획이나 떡집 방문 인증에 가볍게 쓴다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "모태솔로",
+   "short_id": "9eqrydx9",
+   "title": "모태솔로",
+   "aliases": [
+    "모솔",
+    "모쏠"
+   ],
+   "summary": "태어난 이후 한 번도 연애 경험이 없는 사람을 이르는 신조어",
+   "usage_note": "연애 경험 없는 상태를 가볍게 자조할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "미니홈피",
+   "short_id": "acy77h6t",
+   "title": "미니홈피",
+   "aliases": [
+    "미니홈"
+   ],
+   "summary": "싸이월드의 개인 홈페이지 서비스",
+   "usage_note": "SNS 원조 격 서비스로 회상할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "미닝아웃",
+   "short_id": "6s59xpb9",
+   "title": "미닝아웃",
+   "aliases": [
+    "Meaning Out"
+   ],
+   "summary": "소비를 통해 개인의 신념과 가치를 드러내는 MZ세대 소비 트렌드",
+   "usage_note": "친환경·공정무역 제품을 선택하거나 불매운동에 참여하는 소비를 가리킬 때 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "빼박캔트",
+   "short_id": "8yqx53ku",
+   "title": "빼박캔트",
+   "aliases": [
+    "빼도 박도 못한다"
+   ],
+   "summary": "명백해서 부정할 수 없는 사실을 뜻하는 신조어",
+   "usage_note": "명백한 사실을 강조할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "성지순례",
+   "short_id": "ce5h6eek",
+   "title": "성지순례",
+   "aliases": [
+    "성지"
+   ],
+   "summary": "나중에 유명해진 글을 뒤늦게 찾아가 인증하는 행위",
+   "usage_note": "지금도 유명 게시물 댓글에 '성지순례 왔습니다'로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "신화창조",
+   "short_id": "aenew46n",
+   "title": "신화창조",
+   "aliases": [
+    "신화 팬덤",
+    "투표깡패"
+   ],
+   "summary": "'투표깡패', '서버파괴자'라는 별명으로 불리는 신화의 공식 팬클럽",
+   "usage_note": "장수 팬덤의 충성도를 설명할 때 언급",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "야민정음",
+   "short_id": "hvhjy6fd",
+   "title": "야민정음",
+   "aliases": [
+    "댕댕이",
+    "띵작",
+    "커여워"
+   ],
+   "summary": "글자 모양이 비슷한 다른 글자로 바꿔쓰는 놀이",
+   "usage_note": "귀엽고 장난스러운 맥락에서 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "영혁나무",
+   "short_id": "743x43u8",
+   "title": "영혁나무",
+   "aliases": [],
+   "summary": "유영혁이 야자수에 부딪히고도 역전 우승을 거둔 명장면",
+   "usage_note": "역경을 딛고 극적으로 역전할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "오시카츠",
+   "short_id": "ewznbhj4",
+   "title": "오시카츠",
+   "aliases": [
+    "오시활동",
+    "최애 활동"
+   ],
+   "summary": "가장 좋아하는 대상을 응원하는 일본식 팬 활동 문화가 한국에 유입된 사례",
+   "usage_note": "덕질·팬 활동을 지칭할 때 오시카츠라는 표현으로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "오조오억",
+   "short_id": "q3dk67kg",
+   "title": "오조오억",
+   "aliases": [
+    "오조오억개"
+   ],
+   "summary": "헤아릴 수 없이 많은 양을 강조하는 팬심 표현",
+   "usage_note": "애정이나 팬심을 과장해서 표현할 때",
+   "caution": "여초 커뮤니티발 표현이라는 이유로 정치적 낙인이 붙기도 함",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "용준했다",
+   "short_id": "ry2ezqgs",
+   "title": "용준했다",
+   "aliases": [],
+   "summary": "장기전이 벌어지면 전용준 캐스터를 소환하는 팬들의 유행어",
+   "usage_note": "예상보다 경기가 길어질 때 농담조로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "웃긴대학",
+   "short_id": "cexwrct3",
+   "title": "웃긴대학",
+   "aliases": [
+    "웃대"
+   ],
+   "summary": "1998년 개설된 국내 대표 전통 유머 사이트",
+   "usage_note": "2000년대 초 온라인 유머 커뮤니티의 원조 격으로 언급할 수 있다",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "워케이션",
+   "short_id": "gkahe6tk",
+   "title": "워케이션",
+   "aliases": [
+    "Workation",
+    "일과 휴가"
+   ],
+   "summary": "휴가지에서 업무와 휴식을 병행하는 근무 형태",
+   "usage_note": "여행 겸 원격근무 계획 얘기할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이드기여",
+   "short_id": "mzd2bbv7",
+   "title": "이드기여",
+   "aliases": [
+    "이득이여"
+   ],
+   "summary": "BJ흔한의 부산 사투리 발음에서 나온 게임 실황 유행어",
+   "usage_note": "게임 중 이득을 본 상황을 사투리 억양으로 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이세계물",
+   "short_id": "wsg64cfg",
+   "title": "이세계물",
+   "aliases": [
+    "이세계 전이물"
+   ],
+   "summary": "현실과 다른 세계로 이동하거나 다시 태어나는 설정을 다루는 판타지 장르 용어",
+   "usage_note": "다른 세계로 이동하는 설정의 작품을 통칭할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "잠수타다",
+   "short_id": "sbjz5ggp",
+   "title": "잠수타다",
+   "aliases": [
+    "잠수",
+    "잠수탐"
+   ],
+   "summary": "온라인에서 연락 없이 조용히 사라지는 것",
+   "usage_note": "연락 두절 상태를 가볍게 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "장카설유",
+   "short_id": "kjm8jvxc",
+   "title": "장카설유",
+   "aliases": [],
+   "summary": "4세대 걸그룹 비주얼 멤버 네 명을 묶어 부르는 신조어",
+   "usage_note": "여러 그룹의 비주얼 멤버를 묶어 부르는 팬덤 용어로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

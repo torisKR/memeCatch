@@ -24,9 +24,9 @@ test.describe("an edition's rankings", () => {
     await open(page, "/ar/rankings");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("밈캐치 내 급상승");
-    await expect(page.getByRole("radio")).toHaveCount(3);
-    await page.locator('label[for="rank-tab-week"]').click();
-    await expect(page.locator("#rank-tab-week")).toBeChecked();
+    await expect(page.getByRole("radio")).toHaveCount(2);
+    await page.locator('label[for="rank-tab-again"]').click();
+    await expect(page.locator("#rank-tab-again")).toBeChecked();
   });
 });
 

@@ -1,0 +1,633 @@
+{
+ "batch": "phrase-art-17",
+ "memes": [
+  {
+   "slug": "얼굴 천재",
+   "short_id": "uwpytq5a",
+   "title": "얼굴 천재",
+   "aliases": [],
+   "summary": "타고난 뛰어난 외모를 가진 사람에게 붙이는 별명",
+   "usage_note": "칭찬 표현으로 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "쵸비 학생",
+   "short_id": "d6ft2kvm",
+   "title": "쵸비 학생",
+   "aliases": [],
+   "summary": "앳된 외모와 과묵한 성격의 미드라이너 쵸비를 부르는 애칭",
+   "usage_note": "애정 섞인 애칭, 실력 폄하 의도 아님",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "결승 자판기",
+   "short_id": "y3mzdfk9",
+   "title": "결승 자판기",
+   "aliases": [
+    "결승자판기"
+   ],
+   "summary": "결승에 자주 오르는 SKT/T1을 빗댄 별명",
+   "usage_note": "팀의 꾸준함을 칭찬하는 긍정적 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "기욤 패트리",
+   "short_id": "e8vnp992",
+   "title": "기욤 패트리",
+   "aliases": [],
+   "summary": "최초의 외국인 스타크래프트 프로게이머",
+   "usage_note": "e스포츠 역사를 얘기할 때 나오는 고유명사",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나는 키라다",
+   "short_id": "bdfbuxz2",
+   "title": "나는 키라다",
+   "aliases": [],
+   "summary": "장난스러운 자백·폭로에 쓰이는 데스노트 라이토의 대사",
+   "usage_note": "사소한 잘못을 과장되게 고백하는 유머로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무대 찢었다",
+   "short_id": "ee5d32rs",
+   "title": "무대 찢었다",
+   "aliases": [
+    "무대 찢었어",
+    "찢었다"
+   ],
+   "summary": "압도적으로 잘한 무대를 극찬할 때 쓰는 표현",
+   "usage_note": "칭찬 표현으로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "진짜 사나이",
+   "short_id": "w35yyb8f",
+   "title": "진짜 사나이",
+   "aliases": [],
+   "summary": "연예인들의 군 생활 체험을 다룬 MBC 리얼리티 예능",
+   "usage_note": "프로그램명을 인용해 군인 정신·씩씩함을 가리킬 때 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "국룰 음식조합",
+   "short_id": "jyquvgg7",
+   "title": "국룰 음식조합",
+   "aliases": [
+    "국민룰"
+   ],
+   "summary": "치맥처럼 누구나 인정하는 정석 음식 조합을 이르는 말",
+   "usage_note": "없음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "밴쯔 우걱우걱",
+   "short_id": "bvasfbe3",
+   "title": "밴쯔 우걱우걱",
+   "aliases": [],
+   "summary": "국내 초창기 먹방 유튜버의 시원한 대식 스타일",
+   "usage_note": "실존 공인 지칭이므로 비하성 언급은 피할 것",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "저는 조선사람입니다 (미스터 션샤인)",
+   "short_id": "6v2ckgk8",
+   "title": "저는 조선사람입니다 (미스터 션샤인)",
+   "aliases": [],
+   "summary": "광복절마다 재조명되는 미스터 션샤인 정체성 인용",
+   "usage_note": "광복절 등 기념일 맥락에서 진지하게 인용, 가볍게 쓰면 어색할 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "양궁 선발전이 올림픽보다 어렵다",
+   "short_id": "6sbshy4e",
+   "title": "양궁 선발전이 올림픽보다 어렵다",
+   "aliases": [
+    "양궁 국내 선발전 지옥"
+   ],
+   "summary": "국내 대표 선발전이 실제 올림픽보다 치열하다는 유행어",
+   "usage_note": "한국 양궁의 선수층 깊이를 감탄할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "안산 심박수 밈",
+   "short_id": "aqu9f5p6",
+   "title": "안산 심박수 밈",
+   "aliases": [],
+   "summary": "결승 상황서도 낮았던 안산의 심박수가 화제된 일화",
+   "usage_note": "평정심·강심장을 칭찬할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "괴물 수비수 김민재",
+   "short_id": "khu44sxn",
+   "title": "괴물 수비수 김민재",
+   "aliases": [
+    "몬스터 김민재"
+   ],
+   "summary": "나폴리 이적 후 붙은 김민재의 수비력 별명",
+   "usage_note": "칭찬 표현으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나는 조선의 국모다",
+   "short_id": "bpexabwz",
+   "title": "나는 조선의 국모다",
+   "aliases": [],
+   "summary": "명성황후의 기개를 드러낸 사극 명대사",
+   "usage_note": "자신의 지위나 정체성을 과장되게 주장하는 농담으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "손은 눈보다 빠르다",
+   "short_id": "66jmct89",
+   "title": "손은 눈보다 빠르다",
+   "aliases": [
+    "손은 눈보다 빠르니까"
+   ],
+   "summary": "화투판 손기술의 빠름을 압축한 영화 '타짜' 명대사",
+   "usage_note": "손재주·잔기술을 언급할 때 인용, 부정적 의미 없음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우리 사이에 그런 게 어딨어",
+   "short_id": "fvpd5sy7",
+   "title": "우리 사이에 그런 게 어딨어",
+   "aliases": [],
+   "summary": "펭수의 수평적 관계 강조 명언",
+   "usage_note": "수평적 조직문화를 이야기할 때 훈훈하게 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "노포 이용주(용주르이용주)",
+   "short_id": "7p4mgtfn",
+   "title": "노포 이용주(용주르이용주)",
+   "aliases": [
+    "용주르이용주"
+   ],
+   "summary": "이용주가 유영우 등과 벌이는 먹방·습격 브이로그 콘텐츠",
+   "usage_note": "인지도가 상대적으로 낮은 서브 콘텐츠",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그냥 하는 거지",
+   "short_id": "q93gqprr",
+   "title": "그냥 하는 거지",
+   "aliases": [],
+   "summary": "참는 게 아니라 그냥 한다는 펭수 명언",
+   "usage_note": "위로·응원 멘트로 SNS에 흔히 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "부먹 찍먹 논쟁",
+   "short_id": "3w2jh5xq",
+   "title": "부먹 찍먹 논쟁",
+   "aliases": [
+    "부먹vs찍먹"
+   ],
+   "summary": "탕수육 소스를 부먹할지 찍먹할지에 대한 취향 논쟁",
+   "usage_note": "없음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "판다 굿즈 오픈런",
+   "short_id": "8syv69pq",
+   "title": "판다 굿즈 오픈런",
+   "aliases": [
+    "판다런"
+   ],
+   "summary": "판다 굿즈 매장 앞에 줄이 길게 늘어선 오픈런 현상",
+   "usage_note": "오픈런·품절 현상을 가볍게 언급할 때 사용.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나는 아직 배가 고프다",
+   "short_id": "cssqxwmb",
+   "title": "나는 아직 배가 고프다",
+   "aliases": [
+    "나는 아직 배고프다",
+    "히딩크 명언"
+   ],
+   "summary": "히딩크 감독의 4강 신화 후 명언",
+   "usage_note": "성취 이후 겸손한 각오를 표현할 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우린 답을 찾을 것이다, 늘 그랬듯이",
+   "short_id": "tdw7ugj6",
+   "title": "우린 답을 찾을 것이다, 늘 그랬듯이",
+   "aliases": [],
+   "summary": "영화 인터스텔라 속 희망을 담은 대표 대사",
+   "usage_note": "위로·응원 멘트로 진지하게 쓰기 좋다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "내가 왕이 될 상인가",
+   "short_id": "3t5pbb7n",
+   "title": "내가 왕이 될 상인가",
+   "aliases": [],
+   "summary": "자신의 운명적 가능성을 되묻는 영화 '관상' 명대사",
+   "usage_note": "허황된 포부를 농담조로 말할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아이 엠 아이언맨",
+   "short_id": "53z93qng",
+   "title": "아이 엠 아이언맨",
+   "aliases": [],
+   "summary": "마블 영화 속 토니 스타크의 희생 선언 대사",
+   "usage_note": "자기 정체성·필살기를 과장되게 선언할 때 쓰기 좋다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "사심 좀 채우겠습니다 (태양의 후예)",
+   "short_id": "fjtvfy9k",
+   "title": "사심 좀 채우겠습니다 (태양의 후예)",
+   "aliases": [],
+   "summary": "태양의 후예 유시진의 저돌적 고백 대사 밈",
+   "usage_note": "장난스러운 고백·능글맞은 상황에 패러디용으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "빨간 약, 파란 약",
+   "short_id": "3ujuwydy",
+   "title": "빨간 약, 파란 약",
+   "aliases": [
+    "빨간약 파란약"
+   ],
+   "summary": "영화 매트릭스 속 진실과 안주의 선택을 상징하는 장면",
+   "usage_note": "진실 직면 여부를 비유할 때 쓰기 좋다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "광클 (수강신청 전쟁)",
+   "short_id": "66ma8xa3",
+   "title": "광클 (수강신청 전쟁)",
+   "aliases": [
+    "수강신청 전쟁",
+    "클릭전쟁",
+    "수강신청 새벽 대기"
+   ],
+   "summary": "강의를 잡기 위해 정신없이 클릭하는 행위",
+   "usage_note": "학기 초 스몰토크로 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "기린 (이광수)",
+   "short_id": "uh6pwgk4",
+   "title": "기린 (이광수)",
+   "aliases": [
+    "기린 광수"
+   ],
+   "summary": "큰 키와 얼굴형 때문에 붙은 이광수의 예능 별명",
+   "usage_note": "애정 어린 외모 별명, 본인도 수용하는 캐릭터라 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "뭐해!",
+   "short_id": "d94d6v5m",
+   "title": "뭐해!",
+   "aliases": [],
+   "summary": "상대가 사기 카드로 역전을 노릴 때 외치는 하스스톤 유행어",
+   "usage_note": "상대가 역전 가능성이 있는 변수를 꺼낼 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "영미! 영미!",
+   "short_id": "csaa4r6z",
+   "title": "영미! 영미!",
+   "aliases": [
+    "영미영미"
+   ],
+   "summary": "2018 평창 올림픽 컬링 응원 구호",
+   "usage_note": "누군가를 다급히 부르는 상황을 패러디할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "반티(체육대회)",
+   "short_id": "8xc5f4n9",
+   "title": "반티(체육대회)",
+   "aliases": [
+    "반 단체티"
+   ],
+   "summary": "학교 체육대회 등에서 반별로 맞춰 입는 단체 티셔츠 문화",
+   "usage_note": "학창시절 행사 추억을 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "겁나(전라도-강조부사-밈)",
+   "short_id": "tn6tsjws",
+   "title": "겁나(전라도 강조부사 밈)",
+   "aliases": [
+    "겁나게"
+   ],
+   "summary": "'매우'라는 뜻의 전라도식 강조부사, 사투리 밈의 대표 단어",
+   "usage_note": "강조 표현이 필요할 때 재미 삼아 쓰는 사투리 밈",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "실검(실시간-검색어)",
+   "short_id": "qw6c9fbu",
+   "title": "실검(실시간 검색어)",
+   "aliases": [
+    "실시간 검색어 1위",
+    "실검 등극"
+   ],
+   "summary": "포털 실시간 검색어 순위에 오르는 것, 화제성의 척도",
+   "usage_note": "갑자기 큰 화제가 된 이슈를 설명할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그려(충청도-사투리-여유-밈)",
+   "short_id": "kjpg5x45",
+   "title": "그려(충청도 사투리 여유 밈)",
+   "aliases": [
+    "충청도 느긋함"
+   ],
+   "summary": "'그래'라는 뜻의 충청도 대답, 느긋한 화법의 상징으로 밈화",
+   "usage_note": "충청도 특유의 여유로운 말투를 재미있게 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아따(전라도-감탄사-밈)",
+   "short_id": "5zbhdb94",
+   "title": "아따(전라도 감탄사 밈)",
+   "aliases": [
+    "아따 참말로"
+   ],
+   "summary": "놀람·못마땅함을 나타내는 감탄사, 전라도 사투리 상징으로 인식",
+   "usage_note": "전라도 사투리 흉내나 소개 콘텐츠에서 널리 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "타조(강지)",
+   "short_id": "2tmr6vd6",
+   "title": "타조(강지)",
+   "aliases": [
+    "죠타죠타",
+    "ㅌㅈ"
+   ],
+   "summary": "구독 선물 리액션이 '타조'처럼 들려 생긴 강지 밈",
+   "usage_note": "구독 선물 상황에서 장난으로 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "정보) 밈 포맷",
+   "short_id": "7xmhzmr4",
+   "title": "정보) 밈 포맷",
+   "aliases": [
+    "정보체"
+   ],
+   "summary": "'정보)'로 시작해 흥미로운 이야기를 풀어내는 트위터 게시물 형식",
+   "usage_note": "흥미 유발용 글쓰기 형식으로 과장된 내용일 수 있음에 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "떼창-문화",
+   "short_id": "6a7v6huy",
+   "title": "떼창 문화",
+   "aliases": [
+    "콘서트 싱어롱"
+   ],
+   "summary": "콘서트에서 관객이 가수와 함께 노래를 크게 따라 부르는 한국 특유의 응원 문화",
+   "usage_note": "한국 콘서트 특유의 관객 떼창 문화를 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "펭수-펭하",
+   "short_id": "xyupvzhr",
+   "title": "펭수 펭하",
+   "aliases": [
+    "펭하",
+    "펭수",
+    "자이언트펭TV"
+   ],
+   "summary": "EBS 펭귄 캐릭터 펭수의 인사말, '펭수 하이' 줄임말",
+   "usage_note": "밝고 친근하게 인사할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "국민-첫사랑",
+   "short_id": "8h86nup9",
+   "title": "국민 첫사랑",
+   "aliases": [
+    "국민첫사랑"
+   ],
+   "summary": "국민 대부분이 첫사랑처럼 좋아하는 스타를 이르는 수식어",
+   "usage_note": "풋풋하고 사랑스러운 이미지의 스타를 칭할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이거-실화냐",
+   "short_id": "vhcqmrp4",
+   "title": "이거 실화냐",
+   "aliases": [
+    "이거 실화냐",
+    "실화냐"
+   ],
+   "summary": "믿기지 않을 만큼 황당하거나 놀라운 상황에 쓰는 감탄 표현",
+   "usage_note": "믿기 힘든 실수담이나 황당한 뉴스에 반응할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이것-뭐에요",
+   "short_id": "m99959yu",
+   "title": "이것 뭐에요",
+   "aliases": [
+    "라이즈 쇼타로 댓글"
+   ],
+   "summary": "라이즈 쇼타로가 팬 게시물에 남긴 어색한 한국어 댓글이 밈이 된 사례",
+   "usage_note": "믿기지 않는 상황에 대한 반응으로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "형은-신이야",
+   "short_id": "bsdnpubx",
+   "title": "형은 신이야",
+   "aliases": [
+    "형신",
+    "ㅎㅇㅅㅇ"
+   ],
+   "summary": "우왁굳을 과장되게 찬양하는 팬덤식 드립",
+   "usage_note": "누군가를 과장되게 추켜세울 때 장난으로 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "갓텍-의아했어요",
+   "short_id": "7xag8e2b",
+   "title": "갓텍 의아했어요",
+   "aliases": [
+    "노답새끼들이 의아했어요"
+   ],
+   "summary": "'노답새끼들이 ~해서 의아했어요' 형식의 롤갤 유행어",
+   "usage_note": "황당한 상대 플레이를 비꼴 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그가-매수했습니다",
+   "short_id": "3fzxkhj5",
+   "title": "그가 매수했습니다",
+   "aliases": [
+    "그가 매도했습니다"
+   ],
+   "summary": "2020년 주식 열풍 속 개인 투자자들이 매매할 때마다 가격이 반대로 움직이는 상황을 자조하는 밈",
+   "usage_note": "내가 하면 꼭 반대로 흘러가는 상황을 자조할 때 쓰기 좋다",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "제가-닥터스트레인지가-아니라서-대답을-못-드리겠어요",
+   "short_id": "c7warymx",
+   "title": "제가 닥터스트레인지가 아니라서 대답을 못 드리겠어요",
+   "aliases": [
+    "닥터스트레인지 밈"
+   ],
+   "summary": "확답을 재치있게 회피할 때 쓰는 엑소 카이의 발언",
+   "usage_note": "확정되지 않은 미래 계획을 재치있게 얼버무릴 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "남편-퇴근시간은요-여자하기-나름이에요",
+   "short_id": "qkkyky5q",
+   "title": "남편 퇴근시간은요 여자하기 나름이에요",
+   "aliases": [
+    "최진실 남자는 여자하기 나름"
+   ],
+   "summary": "무명이던 최진실을 스타로 만든 삼성 톱스타 VTR의 전설적인 광고 카피",
+   "usage_note": "많이 알려진 남자는 여자하기 나름 은 정확한 원문이 아니라는 점을 밝히는 게 좋다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "직업-범죄조직화-밈",
+   "short_id": "2ky8b8pq",
+   "title": "직업 범죄조직화 밈",
+   "aliases": [
+    "직업 과장 묘사 밈"
+   ],
+   "summary": "평범한 직업을 마치 범죄 조직처럼 과장해서 설명하는 유머 포맷.",
+   "usage_note": "자신의 직업을 유머러스하게 소개할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "서울-다이너스티-뉴욕-엑셀시어-사냥",
+   "short_id": "2yz67ctn",
+   "title": "서울 다이너스티 뉴욕 엑셀시어 사냥",
+   "aliases": [
+    "서울이 사냥한다"
+   ],
+   "summary": "서울 다이너스티가 강팀만 골라 이긴다는 오버워치 리그 드립",
+   "usage_note": "오버워치 리그 서울팀의 강세를 이야기할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "명절-잔소리-빙고",
+   "short_id": "d7agazc2",
+   "title": "명절 잔소리 빙고",
+   "aliases": [
+    "잔소리 빙고"
+   ],
+   "summary": "명절마다 듣는 전형적인 잔소리를 빙고판 형식으로 정리해 공유하는 밈",
+   "usage_note": "명절 스트레스를 유머로 풀어낼 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  }
+ ]
+}

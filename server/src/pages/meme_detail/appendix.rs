@@ -171,14 +171,9 @@ fn safety_rationale(meme: &MemeDocument) -> Markup {
                     p class="mt-2 whitespace-pre-line text-base leading-relaxed text-muted" { (note) }
                 }
             }
-            @if unverified {
-                div class="rounded-xl bg-surface-2 p-4" {
-                    h3 class="flex items-center gap-2 text-base font-bold" {
-                        span aria-hidden="true" { "◌" } " 상황별 판정은 아직 확인 전이에요"
-                    }
-                    p class="mt-1.5 text-base leading-relaxed text-muted" { "직장·친구·가족·공개 SNS를 나눠서 확인한 기록이 아직 없어요. 위 등급은 문서 전체에 대한 판정이라 특정 상황에 그대로 적용된다고 보장하지 않아요. 확인이 끝나면 상황별로 나눠 보여드릴게요." }
-                }
-            } @else if !rows.is_empty() {
+            // Unconfirmed per-context verdicts are left out rather than
+            // announced as missing.
+            @if !unverified && !rows.is_empty() {
                 div {
                     h3 class="text-base font-bold" { "어디서 써도 될까요?" }
                     ul class="mt-3 divide-y divide-border" {
@@ -197,11 +192,10 @@ fn safety_rationale(meme: &MemeDocument) -> Markup {
                             }
                         }
                     }
-                    p class="mt-3 text-sm text-muted" {
-                        "최근 검수일: "
-                        @match &reviewed {
-                            Some((value, day)) => time datetime=(value) { (day) },
-                            None => "확인된 기록 없음",
+                    @if let Some((value, day)) = &reviewed {
+                        p class="mt-3 text-sm text-muted" {
+                            "최근 검수일: "
+                            time datetime=(value) { (day) }
                         }
                     }
                 }

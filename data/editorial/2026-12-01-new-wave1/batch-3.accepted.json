@@ -1,0 +1,167 @@
+{
+  "batch_id": "new-wave1-batch-3-2026-12-01-accepted",
+  "checked_at": "2026-11-30T17:11:36.912Z",
+  "memes": [
+    {
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "difficulty": "beginner",
+      "sentiment": "wholesome",
+      "origin_kind": "catalog",
+      "doc_class": "meme",
+      "slug": "람보르길리",
+      "title": "람보르길리",
+      "aliases": [
+        "김길리 람보르길리"
+      ],
+      "summary": "쇼트트랙 김길리의 폭발적인 질주에 람보르기니를 붙여 부른 2026년 밀라노 올림픽 별명",
+      "description": "람보르기니와 김길리를 합친, 쇼트트랙 국가대표 김길리 선수의 별명이다. 김길리는 2026 밀라노·코르티나담페초 동계올림픽에서 여자 3000m 계주 최종 주자로 나서 대표팀에 대회 쇼트트랙 첫 금메달을 안겼고, 2월 21일 여자 1500m 결선에서는 최민정을 제치고 금메달을 땄다. 1000m 동메달까지 더해 첫 올림픽에서 금 2개와 동메달 1개를 얻어 한국 선수 가운데 유일한 2관왕이 됐다. 폭발적인 스피드와 시원한 질주 때문에 이탈리아 슈퍼카 브랜드에서 따온 이 별명이 강렬하게 와닿았다는 평가가 나왔다. 별명은 경기장 밖에서도 쓰였다. 2월 24일 귀국일에 공식 딜러사 람보르기니 서울이 김길리를 위해 특별 의전 차량 '우루스'를 마련했다고 SBS Biz와 세계일보가 보도했고, 김길리는 귀국 현장에서 \"람보르길리라는 별명이 이런 인연으로 이어졌다. 빨리 타보고 싶다\"고 말했다(스포츠경향).",
+      "origin": "2026년 2월 밀라노·코르티나담페초 동계올림픽 쇼트트랙에서 김길리 선수의 질주를 람보르기니에 빗대 부른 별명이다. 기사들은 람보르기니와 김길리를 합친 말이라고 풀이하며, 누가 처음 불렀는지는 확인된 출처가 없다.",
+      "usage_note": "김길리 선수를 가리키는 별명이다. 보도에서는 폭발적인 스피드와 시원한 질주를 칭찬할 때 쓰였고, 브랜드가 선수를 환영하는 문구에도 쓰였다.",
+      "caution": "선수 개인의 별명이어서 다른 사람에게 붙여 쓰는 용례는 확인하지 못했다. 선수의 외모나 사생활을 놀리는 말로 쓰지 않는다.",
+      "usage_examples": [
+        {
+          "situation": "귀국 현장에서 람보르기니 의전 차량 이야기가 나왔을 때(김길리 선수의 실제 발언)",
+          "text": "람보르길리라는 별명이 이런 인연으로 이어졌다. 빨리 타보고 싶다."
+        },
+        {
+          "situation": "브랜드가 선수를 환영한 사실을 전한 기사 제목",
+          "text": "람보르기니, '람보르길리' 모시러 인천공항 등장"
+        }
+      ]
+    },
+    {
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "difficulty": "beginner",
+      "sentiment": "wholesome",
+      "origin_kind": "catalog",
+      "doc_class": "meme",
+      "slug": "슈퍼문-문보경",
+      "title": "슈퍼문 (문보경)",
+      "aliases": [
+        "슈퍼 문",
+        "문보경 슈퍼문"
+      ],
+      "summary": "2026 WBC 조별리그에서 11타점을 몰아친 LG 문보경에게 붙은 별명",
+      "description": "LG 트윈스 문보경 선수가 2026 월드베이스볼클래식(WBC)에서 얻은 별명이다. 문보경은 3월 5일 체코전에서 만루 홈런을 포함해 2안타 5타점으로 11-4 승리를 이끌었고, 9일 호주전에서도 홈런 포함 3안타 4타점을 올리는 등 조별리그 4경기에서 타점 11개를 쓸어 담았다. 그 덕에 한국은 2009년 이후 17년 만에 1라운드를 통과했다. MLB 공식 유튜브는 3월 9일 이 활약을 'SUPERMOON'이라는 제목의 영상으로 소개했고, OSEN은 WBC 공식 SNS가 달 위에 태극기를 세우는 문보경의 합성 이미지를 올리며 11타점이 대회 역사 공동 3위 기록이라고 적었다고 전했다. 문보경은 16일 귀국한 뒤 취재진에게 새 별명 '슈퍼 문'이 마음에 든다고 말했다(OSEN, 뉴스1).",
+      "origin": "2026년 3월 WBC 조별리그(일본 도쿄돔)에서 문보경 선수가 타점을 몰아친 직후 붙은 별명이다. 누가 처음 불렀는지는 확인된 출처가 없고, MLB 공식 유튜브 영상 제목과 WBC 공식 SNS 이미지가 모두 달을 소재로 했다.",
+      "usage_note": "문보경 선수의 활약을 말할 때 쓰인 별명이다. 보도에서는 11타점 같은 압도적인 타격을 가리키는 맥락에서 나왔다.",
+      "caution": "선수 개인의 별명이다. 활약과 무관하게 선수를 놀리는 말로 쓰거나 다른 선수에게 옮겨 붙이는 용례는 확인하지 못했다.",
+      "usage_examples": [
+        {
+          "situation": "귀국 후 새 별명에 대한 질문을 받았을 때(문보경 선수의 실제 발언)",
+          "text": "'슈퍼 문'이라는 별명이 생겼다. 마음에 든다. 새로운 별명이 생겨 좋다."
+        },
+        {
+          "situation": "WBC 공식 SNS가 활약을 소개한 게시물(OSEN 보도)",
+          "text": "달 위에 태극기를 세우는 문보경 합성 이미지 — 세상 밖의 수준(압도적인 활약)!"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "람보르길리",
+      "url": "https://biz.sbs.co.kr/amp/article/20000293266",
+      "title": "'람보르길리' 김길리, 3억 람보르기니 타고 금의환향",
+      "publisher": "SBS Biz"
+    },
+    {
+      "meme_slug": "람보르길리",
+      "url": "https://www.segye.com/newsView/20260225500237",
+      "title": "람보르기니, ‘람보르길리’ 모시러 인천공항 등장",
+      "publisher": "세계일보"
+    },
+    {
+      "meme_slug": "람보르길리",
+      "url": "https://sports.khan.co.kr/article/202602241824003",
+      "title": "“연예인 된 기분” 밀라노 영웅들의 화려한 귀국길, 가족·팬·슈퍼카가 기다린 현장",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "url": "https://osen.co.kr/article/G1112761501",
+      "title": "\"새 별명 마음에 든다\" 슈퍼문 문보경, \"기회 되면 ML 도전해보고 싶다\" [일문일답]",
+      "publisher": "OSEN"
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "url": "https://www.news1.kr/sports/baseball/6101878",
+      "title": "문보경 \"새로운 별명 '슈퍼 문' 마음에 들어…더 성장해야\"[WBC]",
+      "publisher": "뉴스1"
+    }
+  ],
+  "contents": [
+    {
+      "meme_slug": "람보르길리",
+      "url": "https://www.youtube.com/watch?v=EyV7Ygyrb1g",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/EyV7Ygyrb1g/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "JTBC News · 공식 클립",
+      "content_id": "EyV7Ygyrb1g"
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "url": "https://www.youtube.com/watch?v=luKUcFX0LZk",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/luKUcFX0LZk/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "MLB · 원본",
+      "content_id": "luKUcFX0LZk"
+    }
+  ],
+  "media": [
+    {
+      "meme_slug": "람보르길리",
+      "canonical_url": "https://www.youtube.com/watch?v=EyV7Ygyrb1g",
+      "platform": "youtube",
+      "title": "\"새로운 여제\" \"람보르길리 맞네\" 김길리에 찬사 보낸 외신｜지금 올림픽",
+      "external_id": "EyV7Ygyrb1g",
+      "source_role": "official_reupload",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    },
+    {
+      "meme_slug": "슈퍼문-문보경",
+      "canonical_url": "https://www.youtube.com/watch?v=luKUcFX0LZk",
+      "platform": "youtube",
+      "title": "SUPERMOON 🌕 Bo Gyeong Moon makes World Baseball Classic HISTORY with 11 RBI during Pool Play! 🇰🇷",
+      "external_id": "luKUcFX0LZk",
+      "source_role": "original",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    }
+  ]
+}

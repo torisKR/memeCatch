@@ -1,0 +1,1013 @@
+{
+ "slice": 16,
+ "memes": [
+  {
+   "slug": "떡실신",
+   "short_id": "mf46gd7w",
+   "title": "떡실신",
+   "aliases": [
+    "떡실신하다"
+   ],
+   "summary": "술이나 피로 등으로 완전히 뻗어버린 상태",
+   "origin": "술자리 문화에서 파생된 온라인 신조어",
+   "category": "phrase",
+   "origin_year": 2011,
+   "sources": []
+  },
+  {
+   "slug": "떴다방",
+   "short_id": "kacxby34",
+   "title": "떴다방",
+   "aliases": [],
+   "summary": "분양 현장에 나타나 웃돈을 붙여 되파는 이동식 중개업",
+   "origin": "언론 보도(1990년대 이후)",
+   "category": "phrase",
+   "origin_year": 1990,
+   "sources": []
+  },
+  {
+   "slug": "또국지",
+   "short_id": "ezugma2x",
+   "title": "또국지",
+   "aliases": [
+    "삼국지비유",
+    "ㄸㄱㅈ"
+   ],
+   "summary": "무엇이든 삼국지로 설명하는 침착맨의 말버릇 밈",
+   "origin": "침착맨 방송 말버릇",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "로키체",
+   "short_id": "nvj34yp6",
+   "title": "로키체",
+   "aliases": [],
+   "summary": "엄지를 내리며 '좋음 좋음 좋음'을 반복하는 외계인 말투 밈",
+   "origin": "원작 소설 팬덤에서 쓰이다 2026년 3월 영화 개봉으로 대중화",
+   "category": "phrase",
+   "origin_year": 2026,
+   "sources": []
+  },
+  {
+   "slug": "르르땅",
+   "short_id": "k33m833e",
+   "title": "르르땅",
+   "aliases": [
+    "주르르땅",
+    "ㄹㄹㄸ"
+   ],
+   "summary": "주르르가 자신을 3인칭으로 부르며 스스로 민 애교 별명",
+   "origin": "주르르 본인 발언",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "만수르",
+   "short_id": "3sb5a4ec",
+   "title": "만수르",
+   "aliases": [],
+   "summary": "씀씀이 큰 부자를 UAE 왕족에 빗댄 비유 표현",
+   "origin": "온라인 커뮤니티·축구 팬덤 (2013년경)",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "맛꿀마",
+   "short_id": "dnp8ypth",
+   "title": "맛꿀마",
+   "aliases": [],
+   "summary": "피식대학 이용주가 만든 경상도 사투리 억양의 '맛있다' 표현",
+   "origin": "유튜브 채널 '피식대학' 콘텐츠에서 이용주가 사용한 표현이 2024년 확산",
+   "category": "comment",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "먹부림",
+   "short_id": "e4j8dxup",
+   "title": "먹부림",
+   "aliases": [
+    "먹부림 떨다"
+   ],
+   "summary": "게걸스럽게 몰아서 많이 먹는 모습을 가리키는 말",
+   "origin": "먹방 문화와 맞물려 확산된 신조어",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "먹태깡",
+   "short_id": "cccgbx8v",
+   "title": "먹태깡",
+   "aliases": [],
+   "summary": "농심 출시 즉시 품절 대란을 일으킨 먹태 맛 스낵",
+   "origin": "농심 출시 (2023)",
+   "category": "phrase",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "무쇠팔",
+   "short_id": "8dw8p3h7",
+   "title": "무쇠팔",
+   "aliases": [],
+   "summary": "최동원을 가리키는 강철 같은 어깨 별명",
+   "origin": "스포츠 언론",
+   "category": "phrase",
+   "origin_year": 1984,
+   "sources": []
+  },
+  {
+   "slug": "무해력",
+   "short_id": "hn4r4z54",
+   "title": "무해력",
+   "aliases": [
+    "무해력 트렌드",
+    "무해한 매력",
+    "해를 끼치지 않는 힘"
+   ],
+   "summary": "작고 순수해서 위안을 주는 존재의 힘을 뜻하는 신조어",
+   "origin": "2024년 트렌드 코리아 등에서 소개된 신조어, 판다 푸바오 신드롬과 함께 확산",
+   "category": "comment",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "밥똥던",
+   "short_id": "948e4ecz",
+   "title": "밥똥던",
+   "aliases": [
+    "밥똥롤",
+    "밥똥메"
+   ],
+   "summary": "하루종일 던전앤파이터만 하는 사람을 조롱하다 논란으로 번진 표현",
+   "origin": "던전앤파이터 커뮤니티의 게임 과몰입 조롱 표현, 2024년 버추얼 유튜버 발언 논란으로 재확산",
+   "category": "comment",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "뱅울프",
+   "short_id": "9caccyke",
+   "title": "뱅울프",
+   "aliases": [
+    "뱅-울프"
+   ],
+   "summary": "SKT T1 왕조 시절 원딜-서포터 듀오 배준식·이재완의 애칭",
+   "origin": "SKT T1 (2015~2017)",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "벨램핑",
+   "short_id": "k28tr83f",
+   "title": "벨램핑",
+   "aliases": [
+    "하우스캠핑",
+    "베란다 캠핑"
+   ],
+   "summary": "코로나19로 실외 캠핑이 어려워지자 베란다나 집 안에서 캠핑 기분을 내는 2020년 홈캠핑 신조어",
+   "origin": "2020년 코로나19 시기 실내·베란다 캠핑 트렌드",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "보이루",
+   "short_id": "ktkct8xw",
+   "title": "보이루",
+   "aliases": [
+    "보겸 보이루"
+   ],
+   "summary": "BJ보겸의 인사말(보겸+하이루), 이후 여성혐오 논란으로 번짐",
+   "origin": "BJ보겸이 방송 오프닝 인사말로 사용하며 유행, 2018년 논란 확산",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "복붙충",
+   "short_id": "mcq7e4yy",
+   "title": "복붙충",
+   "aliases": [
+    "복붙"
+   ],
+   "summary": "다른 사람 글을 그대로 베껴 붙여넣는 행위를 하는 사람을 비하하는 말",
+   "origin": "인터넷 커뮤니티 표절 비판 문화",
+   "category": "comment",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "본좌론",
+   "short_id": "yb4bqsb6",
+   "title": "본좌론",
+   "aliases": [
+    "본좌 계보"
+   ],
+   "summary": "역대 최강 스타크래프트 선수를 가리는 팬덤 논쟁",
+   "origin": "스타크래프트 온라인 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2005,
+   "sources": []
+  },
+  {
+   "slug": "브라더",
+   "short_id": "myy7gtcz",
+   "title": "브라더",
+   "aliases": [],
+   "summary": "영화 '신세계' 정청의 능청스러운 호칭이 유행어가 된 밈",
+   "origin": "영화 '신세계' (2013)",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "브이앱",
+   "short_id": "v7k2xqyx",
+   "title": "브이앱",
+   "aliases": [
+    "V LIVE",
+    "V앱",
+    "브이라이브"
+   ],
+   "summary": "아이돌이 팬과 실시간 소통하던 네이버 라이브 방송 플랫폼",
+   "origin": "네이버 V LIVE 서비스 (2015~2023)",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "빼애액",
+   "short_id": "msyf8mf6",
+   "title": "빼애액",
+   "aliases": [
+    "빼액"
+   ],
+   "summary": "떼쓰듯 소리지르는 반응을 뜻하는 게임 커뮤니티 밈",
+   "origin": "2014년 후반 인터넷 커뮤니티에서 유행 시작",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "사수대",
+   "short_id": "v8aqece9",
+   "title": "사수대",
+   "aliases": [],
+   "summary": "1세대 아이돌 팬덤의 자체 경호·질서 유지 조직",
+   "origin": "1세대 아이돌 팬덤 문화 (1990년대 말)",
+   "category": "phrase",
+   "origin_year": 1999,
+   "sources": []
+  },
+  {
+   "slug": "산스장",
+   "short_id": "vrejzepk",
+   "title": "산스장",
+   "aliases": [
+    "공스장"
+   ],
+   "summary": "헬스장 이용이 어려워지자 산·공원의 운동기구를 찾는 사람들이 늘며 생긴 2020년 신조어",
+   "origin": "2020년 9월 사회적 거리두기 2.5단계 시행에 따른 실외 운동 트렌드",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "삼귀다",
+   "short_id": "bkd2bn7h",
+   "title": "삼귀다",
+   "aliases": [],
+   "summary": "사귀기 전 썸 타는 단계를 뜻하는 신조어 동사",
+   "origin": "10~20대 연애 신조어(2010년대 중반)",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "수능엿",
+   "short_id": "d7nps8qj",
+   "title": "수능엿",
+   "aliases": [
+    "수능 엿 선물"
+   ],
+   "summary": "수험생에게 '찰싹 붙으라'는 의미로 엿을 선물하는 한국 특유의 세시풍속형 밈",
+   "origin": "한국 전통 엿 선물 풍습, 1994년 수능 도입 이후 정착",
+   "category": "phrase",
+   "origin_year": 1994,
+   "sources": []
+  },
+  {
+   "slug": "스몸비",
+   "short_id": "kvjebzwx",
+   "title": "스몸비",
+   "aliases": [
+    "smombie"
+   ],
+   "summary": "스마트폰을 보며 좀비처럼 걷는 사람을 이르는 말",
+   "origin": "2015년 독일에서 만들어진 신조어가 한국의 보행 중 스마트폰 사용 문제 논의로 확산",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "스벅각",
+   "short_id": "4r83cvbt",
+   "title": "스벅각",
+   "aliases": [],
+   "summary": "스타벅스가 당기는 상황을 뜻하는 신조어",
+   "origin": "온라인 커뮤니티 신조어",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "슬세권",
+   "short_id": "hv2hsw7x",
+   "title": "슬세권",
+   "aliases": [
+    "슬리퍼세권"
+   ],
+   "summary": "슬리퍼 차림으로 편의시설을 이용할 수 있는 주거 권역",
+   "origin": "역세권에서 파생된 말로 코로나19 장기화로 집 주변 생활권의 중요성이 커지며 등장",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "시성비",
+   "short_id": "qxkea7q2",
+   "title": "시성비",
+   "aliases": [
+    "시간 대비 성능"
+   ],
+   "summary": "가격이 아닌 시간 대비 효율을 따지는 소비 기준을 이르는 말",
+   "origin": "가성비·가심비 신조어 계열에서 파생돼 청년층 시간 중시 소비 트렌드를 가리킴",
+   "category": "phrase",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "십식이",
+   "short_id": "bxgbcxt8",
+   "title": "십식이",
+   "aliases": [],
+   "summary": "하루 열 끼 먹는다는 펭수의 별명",
+   "origin": "EBS 자이언트 펭TV (2019)",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "싸이질",
+   "short_id": "8eyz5kna",
+   "title": "싸이질",
+   "aliases": [],
+   "summary": "미니홈피를 꾸미고 들여다보는 데 몰두하던 행위",
+   "origin": "싸이월드 이용자 은어",
+   "category": "phrase",
+   "origin_year": 2003,
+   "sources": []
+  },
+  {
+   "slug": "안읽씹",
+   "short_id": "3hd5n5g8",
+   "title": "안읽씹",
+   "aliases": [
+    "안 읽고 씹기"
+   ],
+   "summary": "메시지를 일부러 읽지 않은 채로 두는 행동을 이르는 말",
+   "origin": "'읽씹' 문화에서 파생돼 더 소극적인 회피 행동을 가리키며 생긴 신조어",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "애빼시",
+   "short_id": "fa4vzxye",
+   "title": "애빼시",
+   "aliases": [
+    "애교 빼면 시체"
+   ],
+   "summary": "애교가 없으면 아무것도 아니라는 뜻",
+   "origin": "청소년 은어 목록으로 언론에 소개되며 확산",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "어그로",
+   "short_id": "k8dkf8h7",
+   "title": "어그로",
+   "aliases": [
+    "어그로 끌다"
+   ],
+   "summary": "관심을 끌기 위해 일부러 시비나 자극적 언행을 하는 행위",
+   "origin": "온라인 게임 용어에서 유래, 커뮤니티로 확산",
+   "category": "phrase",
+   "origin_year": 2004,
+   "sources": []
+  },
+  {
+   "slug": "어남택",
+   "short_id": "7db2yge6",
+   "title": "어남택",
+   "aliases": [
+    "어차피 남편은 택이"
+   ],
+   "summary": "응팔에서 나온 '어차피 남편은 택이'의 줄임말",
+   "origin": "응답하라 1988 시청자 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "얼불노",
+   "short_id": "aa9pqnqn",
+   "title": "얼불노",
+   "aliases": [
+    "얼어붙은 불타는 노력"
+   ],
+   "summary": "실패해도 포기하지 않는 노력을 뜻하는 줄임말",
+   "origin": "스트리머 김민교 방송",
+   "category": "comment",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "얼죽신",
+   "short_id": "wt2v4ahv",
+   "title": "얼죽신",
+   "aliases": [
+    "얼어죽어도 신축"
+   ],
+   "summary": "낡고 불편해도 신축 아파트를 고집하는 선호를 이르는 말",
+   "origin": "'얼죽아' 표현 방식을 부동산 신축 선호 현상에 적용해 파생",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "엔데믹",
+   "short_id": "5rkjc264",
+   "title": "엔데믹",
+   "aliases": [],
+   "summary": "감염병이 풍토병처럼 일상화된 상태를 뜻하는 말",
+   "origin": "방역 당국·언론 (2022)",
+   "category": "phrase",
+   "origin_year": 2022,
+   "sources": []
+  },
+  {
+   "slug": "역체롤",
+   "short_id": "qwrn48vs",
+   "title": "역체롤",
+   "aliases": [
+    "역대급 롤 선수"
+   ],
+   "summary": "역대 최고의 리그오브레전드 선수를 뜻하는 줄임말",
+   "origin": "리그오브레전드 팬덤, 페이커 커리어 논쟁",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "오픈런",
+   "short_id": "ps3jxtab",
+   "title": "오픈런",
+   "aliases": [
+    "오픈런",
+    "Open Run"
+   ],
+   "summary": "매장 오픈 시간에 맞춰 달려가 한정 상품을 사는 줄서기 문화",
+   "origin": "2020~2021년 샤넬의 잦은 가격 인상으로 소비자들이 매장 오픈 전부터 줄을 서던 현상에서 유래해, 이후 다양한 한정판 상품 구매 문화로 확산됐다.",
+   "category": "comment",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "온택트",
+   "short_id": "pkbjswg6",
+   "title": "온택트",
+   "aliases": [
+    "온택트",
+    "Ontact"
+   ],
+   "summary": "비대면(언택트)에 온라인 연결을 더한 코로나 시대 신조어",
+   "origin": "코로나19로 비대면 거래와 온라인 소통이 급속히 확산된 2020년 언론과 마케팅 업계에서 만들어져 쓰이기 시작했다.",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "완소남",
+   "short_id": "7m5c6srw",
+   "title": "완소남",
+   "aliases": [
+    "완전 소중한 남자",
+    "정일우 완소남"
+   ],
+   "summary": "'완전 소중한 남자'의 준말, 정일우 인기에서 퍼진 2007년 유행어",
+   "origin": "MBC 시트콤 거침없이 하이킥 정일우 인기에서 파생된 신조어(2007)",
+   "category": "phrase",
+   "origin_year": 2007,
+   "sources": []
+  },
+  {
+   "slug": "완전체",
+   "short_id": "3d89scxd",
+   "title": "완전체",
+   "aliases": [
+    "완전체 컴백"
+   ],
+   "summary": "그룹 멤버 전원이 모두 모인 상태를 가리키는 팬덤 용어",
+   "origin": "K-pop 팬덤 용어",
+   "category": "phrase",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "요섹남",
+   "short_id": "qcsv7tcn",
+   "title": "요섹남",
+   "aliases": [
+    "요리하는 섹시한 남자"
+   ],
+   "summary": "냉장고를 부탁해가 유행시킨 '요리 잘하는 매력적인 남자' 신조어",
+   "origin": "JTBC 예능 냉장고를 부탁해(2014~2015) 유행",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "우생순",
+   "short_id": "szt6rcma",
+   "title": "우생순",
+   "aliases": [
+    "우리 생애 최고의 순간"
+   ],
+   "summary": "우리 생애 최고의 순간의 줄임말",
+   "origin": "2004 아테네 올림픽 여자 핸드볼 실화 기반 영화 <우리 생애 최고의 순간>(2008)",
+   "category": "phrase",
+   "origin_year": 2008,
+   "sources": []
+  },
+  {
+   "slug": "웃프다",
+   "short_id": "qzdygedj",
+   "title": "웃프다",
+   "aliases": [
+    "웃프다",
+    "웃픈"
+   ],
+   "summary": "웃기면서도 슬픈 상황을 동시에 표현하는 신조어",
+   "origin": "웃기다+슬프다 합성 신조어, 2012년경 온라인 확산",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "월요병",
+   "short_id": "wpk8tb6h",
+   "title": "월요병",
+   "aliases": [
+    "먼데이 블루"
+   ],
+   "summary": "주말이 끝나고 월요일 출근을 앞두고 겪는 무기력증을 이르는 오래된 직장인 용어",
+   "origin": "직장인 사이 오래된 관용 표현",
+   "category": "phrase",
+   "origin_year": 2005,
+   "sources": []
+  },
+  {
+   "slug": "유느님",
+   "short_id": "ebqrgca7",
+   "title": "유느님",
+   "aliases": [],
+   "summary": "유재석의 진행력과 인성을 신격화해 부르는 애칭",
+   "origin": "각종 예능 프로그램 및 온라인 커뮤니티 (2000년대 후반~)",
+   "category": "phrase",
+   "origin_year": 2008,
+   "sources": []
+  },
+  {
+   "slug": "윾다리",
+   "short_id": "kxsarq76",
+   "title": "윾다리",
+   "aliases": [],
+   "summary": "유영혁이 다리 구간에서 완전히 멈춰버린 사고 장면",
+   "origin": "카트라이더 리그, 비치 해변 드라이브 트랙 다리 구간 사고",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "이태백",
+   "short_id": "p2gvg8sw",
+   "title": "이태백",
+   "aliases": [],
+   "summary": "이십대 태반이 백수라는 2000년대 청년실업 자조어",
+   "origin": "2000년대 초 언론·인터넷 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2004,
+   "sources": []
+  },
+  {
+   "slug": "인구론",
+   "short_id": "2tcf29cg",
+   "title": "인구론",
+   "aliases": [
+    "인구론",
+    "인문계 90%가 논다"
+   ],
+   "summary": "'인문계 졸업생 90%가 논다'는 뜻의 2015년 취업난 신조어",
+   "origin": "취업포털 설문조사에서 2015년 취업 신조어로 소개되며 확산",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "인생샷",
+   "short_id": "sc2sb2vf",
+   "title": "인생샷",
+   "aliases": [],
+   "summary": "인생에서 가장 잘 나온 사진을 뜻하는 SNS 용어",
+   "origin": "인스타그램 SNS 문화 (2016년경)",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "일잘러",
+   "short_id": "m6zfswwv",
+   "title": "일잘러",
+   "aliases": [
+    "일 잘하는 사람"
+   ],
+   "summary": "업무를 능숙하고 효율적으로 처리하는 사람을 이르는 말",
+   "origin": "직장 내 역량 있는 인재를 가리키는 말로 온라인 커뮤니티에서 확산",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "임진록",
+   "short_id": "pnkp43em",
+   "title": "임진록",
+   "aliases": [],
+   "summary": "임요환과 이윤열의 라이벌전을 가리키는 별칭",
+   "origin": "스타크래프트 프로리그, 임요환·이윤열 맞대결",
+   "category": "phrase",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "자기님",
+   "short_id": "v27g2v5b",
+   "title": "자기님",
+   "aliases": [],
+   "summary": "유퀴즈온더블럭에서 유재석이 쓰는 친근한 호칭",
+   "origin": "tvN 유퀴즈온더블럭 (2018~)",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "자낳괴",
+   "short_id": "zfjsefsw",
+   "title": "자낳괴",
+   "aliases": [],
+   "summary": "돈을 위해서라면 뭐든 하는 사람을 이르는 자조·풍자 표현",
+   "origin": "인터넷 방송·스트리머 커뮤니티 (2017년경)",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "자소설",
+   "short_id": "7aezgyg9",
+   "title": "자소설",
+   "aliases": [
+    "자소서+소설"
+   ],
+   "summary": "과장되게 포장해 쓴 자기소개서를 소설에 빗댄 말",
+   "origin": "취업준비 커뮤니티에서 과장된 자기소개서를 풍자하며 생긴 신조어",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "자퇴각",
+   "short_id": "kb4srhmm",
+   "title": "자퇴각",
+   "aliases": [
+    "자퇴각이다"
+   ],
+   "summary": "학교를 그만두고 싶을 만큼 창피하거나 답답한 상황을 뜻하는 신조어",
+   "origin": "온라인 커뮤니티 (디시인사이드 등)",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "잠뜨롤",
+   "short_id": "b8f83qjx",
+   "title": "잠뜨롤",
+   "aliases": [
+    "잠뜰컨트롤",
+    "ㅈㄸㄹ"
+   ],
+   "summary": "마인크래프트 크리에이터 잠뜰의 뜻밖의 컨트롤 실력을 가리키는 밈",
+   "origin": "잠뜰TV 마인크래프트 방송",
+   "category": "phrase",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "점메추",
+   "short_id": "s7ccn5zn",
+   "title": "점메추",
+   "aliases": [
+    "점심메뉴추천"
+   ],
+   "summary": "'점심 메뉴 추천'의 줄임말",
+   "origin": "점심 메뉴 고민 상황에서 자연스럽게 등장해 온라인 커뮤니티로 확산",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "좆문가",
+   "short_id": "udbj35u2",
+   "title": "좆문가",
+   "aliases": [
+    "좃문가"
+   ],
+   "summary": "전문성 없이 아는 척 떠드는 사람을 비꼬는 디시인사이드 조어",
+   "origin": "디시인사이드 커뮤니티 댓글 문화에서 정착",
+   "category": "comment",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "주드럼",
+   "short_id": "js6nxygu",
+   "title": "주드럼",
+   "aliases": [
+    "주르르드럼",
+    "ㅈㄷㄹ"
+   ],
+   "summary": "주르르가 오디션 때 드럼을 격렬히 치던 모습에서 나온 밈",
+   "origin": "이세계아이돌 오디션 영상",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "주린이",
+   "short_id": "7yzdntpf",
+   "title": "주린이",
+   "aliases": [
+    "주린이",
+    "주식어린이"
+   ],
+   "summary": "주식과 어린이를 합쳐 주식 초보 투자자를 부르는 신조어",
+   "origin": "2020년 코로나19發 주가 급락 이후 개인투자자(동학개미)가 급증하면서 온라인 커뮤니티와 언론에서 만들어져 퍼졌다.",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "지린다",
+   "short_id": "bczv84k9",
+   "title": "지린다",
+   "aliases": [
+    "지린다",
+    "지렸다"
+   ],
+   "summary": "너무 놀랍거나 대단해서 오줌을 지릴 정도라는 감탄 표현",
+   "origin": "DC인사이드 댓글 문화에서 감탄 표현으로 반복 사용되며 확산",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "지무비",
+   "short_id": "qh8baee7",
+   "title": "지무비",
+   "aliases": [],
+   "summary": "영화·드라마 결말포함 요약 콘텐츠로 유명한 유튜브 채널",
+   "origin": "유튜브 채널 지무비",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "지옥고",
+   "short_id": "gy9za757",
+   "title": "지옥고",
+   "aliases": [],
+   "summary": "지하방·옥탑방·고시원 등 청년층 주거 빈곤을 이르는 말",
+   "origin": "청년 주거 실태조사 관련 언론 보도",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "지옥철",
+   "short_id": "v6342c7g",
+   "title": "지옥철",
+   "aliases": [
+    "출근 지옥철"
+   ],
+   "summary": "승객이 극도로 몰려 지옥 같은 출퇴근 지하철을 이르는 말",
+   "origin": "만원 지하철의 고통을 풍자하며 오래전부터 쓰이다 SNS 인증 문화로 재확산",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "짠테크",
+   "short_id": "e43hd3pj",
+   "title": "짠테크",
+   "aliases": [
+    "앱테크",
+    "절약재테크",
+    "짠순이 재테크"
+   ],
+   "summary": "불필요한 지출을 줄여 절약하는 재테크 방식",
+   "origin": "고물가·고금리 시대 절약 소비 트렌드로 2022년 전후 등장",
+   "category": "phrase",
+   "origin_year": 2022,
+   "sources": []
+  },
+  {
+   "slug": "짹짹이",
+   "short_id": "kxhgkgp7",
+   "title": "짹짹이",
+   "aliases": [
+    "트위터 애칭"
+   ],
+   "summary": "트위터를 새 지저귀는 소리에 빗대 귀엽게 부르는 팬덤 애칭",
+   "origin": "2010년대 트위터 K팝 팬덤 문화",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "쩌리짱",
+   "short_id": "rhv2ja76",
+   "title": "쩌리짱",
+   "aliases": [],
+   "summary": "무한도전 초기 하하의 조연·2인자 캐릭터 별명",
+   "origin": "MBC 무한도전 초창기 하하 캐릭터",
+   "category": "phrase",
+   "origin_year": 2006,
+   "sources": []
+  },
+  {
+   "slug": "카공족",
+   "short_id": "yw28kzjq",
+   "title": "카공족",
+   "aliases": [],
+   "summary": "카페에서 장시간 공부·업무하는 사람들을 이르는 말",
+   "origin": "온라인 커뮤니티/시사 보도",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "커여워",
+   "short_id": "vggzgpuw",
+   "title": "커여워",
+   "aliases": [
+    "귀여워 야민정음"
+   ],
+   "summary": "'귀여워'를 모양이 비슷한 글자로 바꾼 야민정음 표현",
+   "origin": "디시인사이드 국내야구 갤러리 야민정음(2018)",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "코시국",
+   "short_id": "ta97zcse",
+   "title": "코시국",
+   "aliases": [],
+   "summary": "코로나19가 지배한 비상 시국을 줄여 부르는 말",
+   "origin": "온라인 커뮤니티·SNS (2020)",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "콜건적",
+   "short_id": "qyvr2jcs",
+   "title": "콜건적",
+   "aliases": [
+    "콜라는 제로콜라로 건강하게 적당히"
+   ],
+   "summary": "다른 음식은 다 먹으면서 콜라만 제로콜라를 고집하는 사람을 가리키는 신조어",
+   "origin": "크리에이터 '아이디어보부상'이 만든 신조어",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "키캉스",
+   "short_id": "4vhxyzxc",
+   "title": "키캉스",
+   "aliases": [],
+   "summary": "아이와 함께 즐기는 근거리 짧은 휴가를 뜻하는 신조어",
+   "origin": "2025년 언론이 소개한 여행 트렌드 신조어",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "킹받네",
+   "short_id": "e28sx8mw",
+   "title": "킹받네",
+   "aliases": [
+    "킹받다",
+    "ㅋㅂㄴ"
+   ],
+   "summary": "'열받다'를 '킹'으로 과장해 강조한 신조어",
+   "origin": "유튜버 겸 트위치 스트리머 침착맨(이말년) 방송에서 '열받네'가 '킹받네'로 변형되어 시청자들 사이에 퍼짐",
+   "category": "phrase",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "킹받다",
+   "short_id": "vv3kkcfv",
+   "title": "킹받다",
+   "aliases": [
+    "킹받네",
+    "킹받아",
+    "킹받았다"
+   ],
+   "summary": "매우 화가 난다는 뜻으로 '열받다'를 과장한 신조어",
+   "origin": "2018년 후반 온라인 커뮤니티에서 등장해 쓰이다가, 2021년 1월 tvN 유퀴즈 온 더 블록 출연을 계기로 대중화됐다.",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "투더문",
+   "short_id": "vpnbbn8k",
+   "title": "투더문",
+   "aliases": [
+    "to the moon"
+   ],
+   "summary": "코인 가격이 달까지 치솟을 만큼 오르길 바라는 응원 표현",
+   "origin": "해외 코인 커뮤니티의 표현이 2021년 국내 투자 열풍과 함께 그대로 유입",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "트친소",
+   "short_id": "xaujp5kx",
+   "title": "트친소",
+   "aliases": [
+    "트위터 친구 소개"
+   ],
+   "summary": "같은 팬덤 트위터 이용자끼리 서로를 소개하고 팔로우하는 문화",
+   "origin": "2010년 무렵 트위터 K팝 팬덤 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "패드립",
+   "short_id": "6tygkgjf",
+   "title": "패드립",
+   "aliases": [
+    "패륜드립"
+   ],
+   "summary": "상대방 부모를 욕하는 행위를 가리키는 게임·커뮤니티 은어",
+   "origin": "온라인 게임·커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "핑계고",
+   "short_id": "7duv82p7",
+   "title": "핑계고",
+   "aliases": [],
+   "summary": "유재석이 진행하는 유튜브 토크 예능",
+   "origin": "유튜브 핑계고 (2022~)",
+   "category": "phrase",
+   "origin_year": 2022,
+   "sources": []
+  }
+ ]
+}

@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-19",
+  "items": [
+    {
+      "slug": "파워 J 파워 P",
+      "short_id": "4644w6zv",
+      "file": "images/4644w6zv.jpg",
+      "text": "파워 J 파워 P",
+      "method": "imagegen_text",
+      "motif": "달력과 주사위",
+      "checked": true
+    },
+    {
+      "slug": "KTF SHOW - 쇼를 하라",
+      "short_id": "4yp78kzy",
+      "file": "images/4yp78kzy.jpg",
+      "text": "KTF SHOW - 쇼를 하라",
+      "method": "imagegen_text",
+      "motif": "무대 조명",
+      "checked": true
+    },
+    {
+      "slug": "LG-디오스-냉장고-문-열어줘유",
+      "short_id": "9juzmmzp",
+      "file": "images/9juzmmzp.jpg",
+      "text": "LG 디오스 냉장고 문 열어줘유",
+      "method": "imagegen_text",
+      "motif": "열린 냉장고",
+      "checked": true
+    },
+    {
+      "slug": "아이돌 프로필 MBTI 필수화",
+      "short_id": "hfxtee7s",
+      "file": "images/hfxtee7s.jpg",
+      "text": "아이돌 프로필 MBTI 필수화",
+      "method": "imagegen_text",
+      "motif": "프로필 카드",
+      "checked": true
+    },
+    {
+      "slug": "MBTI 감별사",
+      "short_id": "c29jurjg",
+      "file": "images/c29jurjg.jpg",
+      "text": "MBTI 감별사",
+      "method": "imagegen_text",
+      "motif": "돋보기",
+      "checked": true
+    },
+    {
+      "slug": "MBTI 궁합론",
+      "short_id": "2xp2nyxz",
+      "file": "images/2xp2nyxz.jpg",
+      "text": "MBTI 궁합론",
+      "method": "imagegen_text",
+      "motif": "하트 퍼즐",
+      "checked": true
+    },
+    {
+      "slug": "MBTI 소개팅 필수 질문",
+      "short_id": "8jauvxaq",
+      "file": "images/8jauvxaq.jpg",
+      "text": "MBTI 소개팅 필수 질문",
+      "method": "imagegen_text",
+      "motif": "말풍선",
+      "checked": true
+    },
+    {
+      "slug": "국민 MC",
+      "short_id": "5uqzjpf4",
+      "file": "images/5uqzjpf4.jpg",
+      "text": "국민 MC",
+      "method": "imagegen_text",
+      "motif": "스탠드 마이크",
+      "checked": true
+    },
+    {
+      "slug": "마동석 유니버스 (MCU)",
+      "short_id": "w62spxuk",
+      "file": "images/w62spxuk.jpg",
+      "text": "마동석 유니버스 (MCU)",
+      "method": "imagegen_text",
+      "motif": "영화 슬레이트",
+      "checked": true
+    },
+    {
+      "slug": "알쓸O잡 제목 공식",
+      "short_id": "e2z8tr7g",
+      "file": "images/e2z8tr7g.jpg",
+      "text": "알쓸O잡 제목 공식",
+      "method": "imagegen_text",
+      "motif": "펼친 책",
+      "checked": true
+    },
+    {
+      "slug": "OME(원맨이펙트)",
+      "short_id": "wtkmgj5b",
+      "file": "images/wtkmgj5b.jpg",
+      "text": "OME(원맨이펙트)",
+      "method": "imagegen_text",
+      "motif": "되돌리기 화살표",
+      "checked": true
+    },
+    {
+      "slug": "가정용-OO",
+      "short_id": "kzz5wh52",
+      "file": "images/kzz5wh52.jpg",
+      "text": "가정용 OO",
+      "method": "imagegen_text",
+      "motif": "발자국",
+      "checked": true
+    },
+    {
+      "slug": "알쓸OO잡 접두어",
+      "short_id": "e89b74jh",
+      "file": "images/e89b74jh.jpg",
+      "text": "알쓸OO잡 접두어",
+      "method": "imagegen_text",
+      "motif": "책 더미",
+      "checked": true
+    },
+    {
+      "slug": "OO부심",
+      "short_id": "zd5u38z3",
+      "file": "images/zd5u38z3.jpg",
+      "text": "OO부심",
+      "method": "imagegen_text",
+      "motif": "트로피",
+      "checked": true
+    },
+    {
+      "slug": "OO했던-그날-밈",
+      "short_id": "9znqaxxv",
+      "file": "images/9znqaxxv.jpg",
+      "text": "OO했던 그날 밈",
+      "method": "imagegen_text",
+      "motif": "사진 프레임",
+      "checked": true
+    },
+    {
+      "slug": "OO핑-짓기",
+      "short_id": "w3drw95a",
+      "file": "images/w3drw95a.jpg",
+      "text": "OO핑 짓기",
+      "method": "imagegen_text",
+      "motif": "빈 이름표",
+      "checked": true
+    },
+    {
+      "slug": "OO-소개시켜줘야쥬-밈",
+      "short_id": "r8mu97fy",
+      "file": "images/r8mu97fy.jpg",
+      "text": "OO 소개시켜줘야쥬 밈",
+      "method": "imagegen_text",
+      "motif": "하트 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "OO-알려주겠다-밈",
+      "short_id": "h8m2ykkj",
+      "file": "images/h8m2ykkj.jpg",
+      "text": "OO 알려주겠다 밈",
+      "method": "imagegen_text",
+      "motif": "열린 봉투",
+      "checked": true
+    },
+    {
+      "slug": "OO이가-MT-가면-보게-될-오빠들",
+      "short_id": "hj7chm7z",
+      "file": "images/hj7chm7z.jpg",
+      "text": "OO이가 MT 가면 보게 될 오빠들",
+      "method": "imagegen_text",
+      "motif": "모임 깃발",
+      "checked": true
+    },
+    {
+      "slug": "영원히-고통받는-OOO",
+      "short_id": "uyv548xk",
+      "file": "images/uyv548xk.jpg",
+      "text": "영원히 고통받는 OOO",
+      "method": "imagegen_text",
+      "motif": "반복 화살표",
+      "checked": true
+    },
+    {
+      "slug": "저는 래퍼 OOO입니다",
+      "short_id": "yq38asjm",
+      "file": "images/yq38asjm.jpg",
+      "text": "저는 래퍼 OOO입니다",
+      "method": "imagegen_text",
+      "motif": "핸드 마이크",
+      "checked": true
+    },
+    {
+      "slug": "최강 OOO 응원 구호",
+      "short_id": "cp3x8fq8",
+      "file": "images/cp3x8fq8.jpg",
+      "text": "최강 OOO 응원 구호",
+      "method": "imagegen_text",
+      "motif": "응원 확성기",
+      "checked": true
+    },
+    {
+      "slug": "OO는 OO했다",
+      "short_id": "gdx9jp5s",
+      "file": "images/gdx9jp5s.jpg",
+      "text": "OO는 OO했다",
+      "method": "imagegen_text",
+      "motif": "체크 상자",
+      "checked": true
+    },
+    {
+      "slug": "OTL",
+      "short_id": "w2jqx68u",
+      "file": "images/w2jqx68u.jpg",
+      "text": "OTL",
+      "method": "imagegen_text",
+      "motif": "고개를 숙인 실루엣",
+      "checked": true
+    },
+    {
+      "slug": "기생충 램동(Ram-don)",
+      "short_id": "mmywwygx",
+      "file": "images/mmywwygx.jpg",
+      "text": "기생충 램동(Ram-don)",
+      "method": "imagegen_text",
+      "motif": "면 요리 그릇",
+      "checked": true
+    },
+    {
+      "slug": "S.E.S-해체",
+      "short_id": "cwqhbfbb",
+      "file": "images/cwqhbfbb.jpg",
+      "text": "S.E.S 해체",
+      "method": "imagegen_text",
+      "motif": "갈라진 음반",
+      "checked": true
+    },
+    {
+      "slug": "SKT T1 왕조",
+      "short_id": "9hj32z8u",
+      "file": "images/9hj32z8u.jpg",
+      "text": "SKT T1 왕조",
+      "method": "imagegen_text",
+      "motif": "왕관",
+      "checked": true
+    },
+    {
+      "slug": "나는-SOLO-16기-\"가방-놔요\"",
+      "short_id": "e9mga4q9",
+      "file": "images/e9mga4q9.jpg",
+      "text": "나는 SOLO 16기 \"가방 놔요\"",
+      "method": "imagegen_text",
+      "motif": "손가방",
+      "checked": true
+    },
+    {
+      "slug": "T성애자 F성애자",
+      "short_id": "5m7qxnn6",
+      "file": "images/5m7qxnn6.jpg",
+      "text": "T성애자 F성애자",
+      "method": "imagegen_text",
+      "motif": "두 갈래 하트",
+      "checked": true
+    },
+    {
+      "slug": "T식 위로 vs F식 위로",
+      "short_id": "duk7yt85",
+      "file": "images/duk7yt85.jpg",
+      "text": "T식 위로 vs F식 위로",
+      "method": "imagegen_text",
+      "motif": "겹친 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "고맙다-XX야",
+      "short_id": "xb7sfze5",
+      "file": "images/xb7sfze5.jpg",
+      "text": "고맙다 XX야",
+      "method": "imagegen_text",
+      "motif": "선물 상자",
+      "checked": true
+    },
+    {
+      "slug": "Y이브",
+      "short_id": "sp2k953p",
+      "file": "images/sp2k953p.jpg",
+      "text": "Y이브",
+      "method": "imagegen_text",
+      "motif": "물보라",
+      "checked": true
+    },
+    {
+      "slug": "요노(YONO)",
+      "short_id": "kr6dnhrf",
+      "file": "images/kr6dnhrf.jpg",
+      "text": "요노(YONO)",
+      "method": "imagegen_text",
+      "motif": "동전 지갑",
+      "checked": true
+    },
+    {
+      "slug": "ㄱㅈㄱㅇㅇ",
+      "short_id": "97y8c39s",
+      "file": "images/97y8c39s.jpg",
+      "text": "ㄱㅈㄱㅇㅇ",
+      "method": "imagegen_text",
+      "motif": "하트 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "ㅎㄷㄷ",
+      "short_id": "6vabjjj9",
+      "file": "images/6vabjjj9.jpg",
+      "text": "ㅎㄷㄷ",
+      "method": "imagegen_text",
+      "motif": "놀람을 나타낸 도형",
+      "checked": true
+    },
+    {
+      "slug": "미니홈피 BGM",
+      "short_id": "ge8m99cd",
+      "file": "images/ge8m99cd.jpg",
+      "text": "미니홈피 BGM",
+      "method": "imagegen_text",
+      "motif": "헤드폰",
+      "checked": true
+    },
+    {
+      "slug": "뷁",
+      "short_id": "42zuzc5k",
+      "file": "images/42zuzc5k.jpg",
+      "text": "뷁",
+      "method": "imagegen_text",
+      "motif": "구름",
+      "checked": true
+    },
+    {
+      "slug": "고멤",
+      "short_id": "ea4d8vk7",
+      "file": "images/ea4d8vk7.jpg",
+      "text": "고멤",
+      "method": "imagegen_text",
+      "motif": "세 사람 아이콘",
+      "checked": true
+    },
+    {
+      "slug": "곰신",
+      "short_id": "m6ke24us",
+      "file": "images/m6ke24us.jpg",
+      "text": "곰신",
+      "method": "imagegen_text",
+      "motif": "편지 봉투",
+      "checked": true
+    },
+    {
+      "slug": "냥이",
+      "short_id": "9jgz9gfy",
+      "file": "images/9jgz9gfy.jpg",
+      "text": "냥이",
+      "method": "imagegen_text",
+      "motif": "고양이 실루엣",
+      "checked": true
+    },
+    {
+      "slug": "랜포",
+      "short_id": "takbtz7w",
+      "file": "images/takbtz7w.jpg",
+      "text": "랜포",
+      "method": "imagegen_text",
+      "motif": "포토카드",
+      "checked": true
+    },
+    {
+      "slug": "묘연",
+      "short_id": "yshyhwgd",
+      "file": "images/yshyhwgd.jpg",
+      "text": "묘연",
+      "method": "imagegen_text",
+      "motif": "하트 고양이 발자국",
+      "checked": true
+    },
+    {
+      "slug": "뭐꼬",
+      "short_id": "a6ukf24n",
+      "file": "images/a6ukf24n.jpg",
+      "text": "뭐꼬",
+      "method": "imagegen_text",
+      "motif": "기울어진 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "뭐여",
+      "short_id": "mkz5h8en",
+      "file": "images/mkz5h8en.jpg",
+      "text": "뭐여",
+      "method": "imagegen_text",
+      "motif": "빈 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "반수",
+      "short_id": "kcer9phh",
+      "file": "images/kcer9phh.jpg",
+      "text": "반수",
+      "method": "imagegen_text",
+      "motif": "책과 연필",
+      "checked": true
+    },
+    {
+      "slug": "빡겜",
+      "short_id": "n8nuvmca",
+      "file": "images/n8nuvmca.jpg",
+      "text": "빡겜",
+      "method": "imagegen_text",
+      "motif": "게임패드",
+      "checked": true
+    },
+    {
+      "slug": "스밍",
+      "short_id": "nj8c8uv7",
+      "file": "images/nj8c8uv7.jpg",
+      "text": "스밍",
+      "method": "imagegen_text",
+      "motif": "재생 아이콘",
+      "checked": true
+    },
+    {
+      "slug": "시참",
+      "short_id": "7qe2hmvy",
+      "file": "images/7qe2hmvy.jpg",
+      "text": "시참",
+      "method": "imagegen_text",
+      "motif": "손을 든 방송 화면",
+      "checked": true
+    },
+    {
+      "slug": "열외",
+      "short_id": "s68r8urd",
+      "file": "images/s68r8urd.jpg",
+      "text": "열외",
+      "method": "imagegen_text",
+      "motif": "대열 밖 점",
+      "checked": true
+    },
+    {
+      "slug": "오메",
+      "short_id": "4juzcxzv",
+      "file": "images/4juzcxzv.jpg",
+      "text": "오메",
+      "method": "imagegen_text",
+      "motif": "감탄을 나타낸 햇살 도형",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

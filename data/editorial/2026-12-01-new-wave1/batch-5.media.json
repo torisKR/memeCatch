@@ -1,0 +1,38 @@
+{
+  "slice": "new-5",
+  "checked_at": "2026-11-30T17:21:48.698Z",
+  "results": [
+    {
+      "meme_slug": "우리집-준호",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=lv0B_bvlHRQ",
+          "platform": "youtube",
+          "external_id": "lv0B_bvlHRQ",
+          "title": "[MPD직캠] 2PM 준호 직캠 '우리집(My house)' (2PM JUNHO Fancam) | @MCOUNTDOWN_2015.06.18",
+          "channel_name": "M2",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "Mnet 공식 채널 M2의 2015-06-18 〈엠카운트다운〉 2PM 준호 '우리집' 직캠(3:15). 제목·설명이 곡명과 방송일을 밝히며, 2020년 역주행한 준호 직캠과 같은 무대다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=PXv1o9sV1H8",
+          "platform": "youtube",
+          "external_id": "PXv1o9sV1H8",
+          "title": "GOT7 “Stop stop it(하지하지마)” M/V Dance Ver.",
+          "channel_name": "JYP Entertainment",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "JYP Entertainment 공식 채널의 2014-11-24 업로드 갓세븐 '하지하지마' M/V Dance Ver.(3:17). 챌린지가 따라 추는 곡의 안무 영상이다."
+        }
+      ]
+    }
+  ]
+}

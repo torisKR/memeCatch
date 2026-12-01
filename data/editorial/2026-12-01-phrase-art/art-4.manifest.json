@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-4",
+  "items": [
+    {
+      "slug": "취소해라-방금-그-말",
+      "short_id": "5b9r5csk",
+      "file": "images/5b9r5csk.jpg",
+      "text": "취소해라 방금 그 말",
+      "method": "imagegen_text",
+      "motif": "되감기 화살표",
+      "checked": true
+    },
+    {
+      "slug": "눈부시지-않나?-나한테서-나오는-아우라!",
+      "short_id": "z7bqyrg9",
+      "file": "images/z7bqyrg9.jpg",
+      "text": "눈부시지 않나? 나한테서 나오는 아우라!",
+      "method": "imagegen_text",
+      "motif": "반짝이는 별",
+      "checked": true
+    },
+    {
+      "slug": "국진이빵·여보세요",
+      "short_id": "qghgmq5u",
+      "file": "images/qghgmq5u.jpg",
+      "text": "국진이빵·여보세요",
+      "method": "imagegen_text",
+      "motif": "빵",
+      "checked": true
+    },
+    {
+      "slug": "계모임(스트리머-크루)",
+      "short_id": "cesjuhwq",
+      "file": "images/cesjuhwq.jpg",
+      "text": "계모임(스트리머 크루)",
+      "method": "imagegen_text",
+      "motif": "연결된 점",
+      "checked": true
+    },
+    {
+      "slug": "겜잘알-유라",
+      "short_id": "7a8h7xvh",
+      "file": "images/7a8h7xvh.jpg",
+      "text": "겜잘알 유라",
+      "method": "imagegen_text",
+      "motif": "게임패드",
+      "checked": true
+    },
+    {
+      "slug": "드라군-놀이",
+      "short_id": "2ejtya6p",
+      "file": "images/2ejtya6p.jpg",
+      "text": "드라군 놀이",
+      "method": "imagegen_text",
+      "motif": "말풍선",
+      "checked": true
+    },
+    {
+      "slug": "마루는-강쥐",
+      "short_id": "xfb3ntdr",
+      "file": "images/xfb3ntdr.jpg",
+      "text": "마루는 강쥐",
+      "method": "imagegen_text",
+      "motif": "발바닥",
+      "checked": true
+    },
+    {
+      "slug": "박명수-어록",
+      "short_id": "eb4vgkdn",
+      "file": "images/eb4vgkdn.jpg",
+      "text": "박명수 어록",
+      "method": "imagegen_text",
+      "motif": "인용 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "아디나-다요",
+      "short_id": "26gtxmfp",
+      "file": "images/26gtxmfp.jpg",
+      "text": "아디나 다요",
+      "method": "imagegen_text",
+      "motif": "말풍선",
+      "checked": true
+    },
+    {
+      "slug": "안두인-하향",
+      "short_id": "mdjmx5ng",
+      "file": "images/mdjmx5ng.jpg",
+      "text": "안두인 하향",
+      "method": "imagegen_text",
+      "motif": "아래쪽 화살표",
+      "checked": true
+    },
+    {
+      "slug": "애니팡-하트",
+      "short_id": "9ryyw3kv",
+      "file": "images/9ryyw3kv.jpg",
+      "text": "애니팡 하트",
+      "method": "imagegen_text",
+      "motif": "하트",
+      "checked": true
+    },
+    {
+      "slug": "테란의-황제",
+      "short_id": "mf8qtmz3",
+      "file": "images/mf8qtmz3.jpg",
+      "text": "테란의 황제",
+      "method": "imagegen_text",
+      "motif": "왕관",
+      "checked": true
+    },
+    {
+      "slug": "공기반-소리반",
+      "short_id": "e9zf42th",
+      "file": "images/e9zf42th.jpg",
+      "text": "공기반 소리반",
+      "method": "imagegen_text",
+      "motif": "음파",
+      "checked": true
+    },
+    {
+      "slug": "귀여니-신드롬",
+      "short_id": "4yfes3nd",
+      "file": "images/4yfes3nd.jpg",
+      "text": "귀여니 신드롬",
+      "method": "imagegen_text",
+      "motif": "펼친 책",
+      "checked": true
+    },
+    {
+      "slug": "그뤠잇-스튜핏",
+      "short_id": "ut9gxhmx",
+      "file": "images/ut9gxhmx.jpg",
+      "text": "그뤠잇 스튜핏",
+      "method": "imagegen_text",
+      "motif": "영수증",
+      "checked": true
+    },
+    {
+      "slug": "아프면-환자지",
+      "short_id": "wg6trgyk",
+      "file": "images/wg6trgyk.jpg",
+      "text": "아프면 환자지",
+      "method": "imagegen_text",
+      "motif": "구급함",
+      "checked": true
+    },
+    {
+      "slug": "플레기-다레기",
+      "short_id": "wgp8pkhu",
+      "file": "images/wgp8pkhu.jpg",
+      "text": "플레기 다레기",
+      "method": "imagegen_text",
+      "motif": "티어 배지",
+      "checked": true
+    },
+    {
+      "slug": "김헌곤-유니버스",
+      "short_id": "2hquq98p",
+      "file": "images/2hquq98p.jpg",
+      "text": "김헌곤 유니버스",
+      "method": "imagegen_text",
+      "motif": "야구공",
+      "checked": true
+    },
+    {
+      "slug": "회사에-억울하게-갇혀있는-직장인들-퇴근시켜라",
+      "short_id": "x5ktuksv",
+      "file": "images/x5ktuksv.jpg",
+      "text": "회사에 억울하게 갇혀있는 직장인들 퇴근시켜라",
+      "method": "imagegen_text",
+      "motif": "시계",
+      "checked": true
+    },
+    {
+      "slug": "얼마나-성공하고-싶은지-감도-안-온다",
+      "short_id": "3hrcaf37",
+      "file": "images/3hrcaf37.jpg",
+      "text": "얼마나 성공하고 싶은지 감도 안 온다",
+      "method": "imagegen_text",
+      "motif": "과녁",
+      "checked": true
+    },
+    {
+      "slug": "하울의-움직이는-성-한국-흥행",
+      "short_id": "nuxxzn5c",
+      "file": "images/nuxxzn5c.jpg",
+      "text": "하울의 움직이는 성 한국 흥행",
+      "method": "imagegen_text",
+      "motif": "성탑",
+      "checked": true
+    },
+    {
+      "slug": "라이의-눈높이-교육",
+      "short_id": "syjyw6qn",
+      "file": "images/syjyw6qn.jpg",
+      "text": "라이의 눈높이 교육",
+      "method": "imagegen_text",
+      "motif": "눈높이 눈금",
+      "checked": true
+    },
+    {
+      "slug": "마침내-헤어질-결심",
+      "short_id": "qw2gbpu3",
+      "file": "images/qw2gbpu3.jpg",
+      "text": "마침내 (헤어질 결심)",
+      "method": "imagegen_text",
+      "motif": "체크 표시",
+      "checked": true
+    },
+    {
+      "slug": "외력과-내력의-싸움",
+      "short_id": "md32b8qc",
+      "file": "images/md32b8qc.jpg",
+      "text": "외력과 내력의 싸움",
+      "method": "imagegen_text",
+      "motif": "아치형 다리",
+      "checked": true
+    },
+    {
+      "slug": "시공의-폭풍은-정말-최고야",
+      "short_id": "w43bcuqt",
+      "file": "images/w43bcuqt.jpg",
+      "text": "시공의 폭풍은 정말 최고야",
+      "method": "imagegen_text",
+      "motif": "바람결",
+      "checked": true
+    },
+    {
+      "slug": "차범근-차두리-부자-국가대표",
+      "short_id": "8ha9ndxx",
+      "file": "images/8ha9ndxx.jpg",
+      "text": "차범근-차두리 부자 국가대표",
+      "method": "imagegen_text",
+      "motif": "축구공",
+      "checked": true
+    },
+    {
+      "slug": "왕관을-쓰려는-자-그-무게를-견뎌라",
+      "short_id": "4h5yppbe",
+      "file": "images/4h5yppbe.jpg",
+      "text": "왕관을 쓰려는 자, 그 무게를 견뎌라",
+      "method": "imagegen_text",
+      "motif": "왕관",
+      "checked": true
+    },
+    {
+      "slug": "남자란-말이지-밈-(장송의-프리렌)",
+      "short_id": "tcy54vx8",
+      "file": "images/tcy54vx8.jpg",
+      "text": "남자란 말이지 밈 (장송의 프리렌)",
+      "method": "imagegen_text",
+      "motif": "선물 상자",
+      "checked": true
+    },
+    {
+      "slug": "김대겸-초대-황제",
+      "short_id": "nfmrx2x9",
+      "file": "images/nfmrx2x9.jpg",
+      "text": "김대겸 초대 황제",
+      "method": "imagegen_text",
+      "motif": "트로피",
+      "checked": true
+    },
+    {
+      "slug": "라이언-인형-패기",
+      "short_id": "e3ag7bgf",
+      "file": "images/e3ag7bgf.jpg",
+      "text": "라이언 인형 패기",
+      "method": "imagegen_text",
+      "motif": "스프링",
+      "checked": true
+    },
+    {
+      "slug": "박찬숙-농구-여제",
+      "short_id": "x7s89um4",
+      "file": "images/x7s89um4.jpg",
+      "text": "박찬숙 농구 여제",
+      "method": "imagegen_text",
+      "motif": "농구공",
+      "checked": true
+    },
+    {
+      "slug": "블루록-너무-시시해서-죽을-것-같다-오역-밈",
+      "short_id": "5bzjmeze",
+      "file": "images/5bzjmeze.jpg",
+      "text": "블루록 너무 시시해서 죽을 것 같다 오역 밈",
+      "method": "imagegen_text",
+      "motif": "말풍선",
+      "checked": true
+    },
+    {
+      "slug": "원피스-필름-레드-한국-흥행-부진",
+      "short_id": "2tquhpjh",
+      "file": "images/2tquhpjh.jpg",
+      "text": "원피스 필름 레드 한국 흥행 부진",
+      "method": "imagegen_text",
+      "motif": "필름 릴",
+      "checked": true
+    },
+    {
+      "slug": "샹크스-밈-(원피스)",
+      "short_id": "xgcpk3e9",
+      "file": "images/xgcpk3e9.jpg",
+      "text": "샹크스 밈 (원피스)",
+      "method": "imagegen_text",
+      "motif": "가위바위보 손 모양",
+      "checked": true
+    },
+    {
+      "slug": "먼치킨-(웹소설-클리셰)",
+      "short_id": "5jsn2dwr",
+      "file": "images/5jsn2dwr.jpg",
+      "text": "먼치킨 (웹소설 클리셰)",
+      "method": "imagegen_text",
+      "motif": "방패와 별",
+      "checked": true
+    },
+    {
+      "slug": "오레오-(나루토-이타치-밈)",
+      "short_id": "x67yftm3",
+      "file": "images/x67yftm3.jpg",
+      "text": "오레오 (나루토 이타치 밈)",
+      "method": "imagegen_text",
+      "motif": "샌드 쿠키",
+      "checked": true
+    },
+    {
+      "slug": "애정남-(애정한-것을-정해주는-남자)",
+      "short_id": "ngvj9sct",
+      "file": "images/ngvj9sct.jpg",
+      "text": "애정남 (애정한 것을 정해주는 남자)",
+      "method": "imagegen_text",
+      "motif": "갈림길 화살표",
+      "checked": true
+    },
+    {
+      "slug": "고산병-(한화-이글스)",
+      "short_id": "d8rbjk3h",
+      "file": "images/d8rbjk3h.jpg",
+      "text": "고산병 (한화 이글스)",
+      "method": "imagegen_text",
+      "motif": "산봉우리",
+      "checked": true
+    },
+    {
+      "slug": "만찢남/만찢녀",
+      "short_id": "d4ahr9kr",
+      "file": "images/d4ahr9kr.jpg",
+      "text": "만찢남/만찢녀",
+      "method": "imagegen_text",
+      "motif": "종이 만화 칸",
+      "checked": true
+    },
+    {
+      "slug": "세젤예/세젤귀",
+      "short_id": "meqjuc5a",
+      "file": "images/meqjuc5a.jpg",
+      "text": "세젤예/세젤귀",
+      "method": "imagegen_text",
+      "motif": "하트",
+      "checked": true
+    },
+    {
+      "slug": "엄친아/엄친딸",
+      "short_id": "wqvt4wj4",
+      "file": "images/wqvt4wj4.jpg",
+      "text": "엄친아/엄친딸",
+      "method": "imagegen_text",
+      "motif": "별 배지",
+      "checked": true
+    },
+    {
+      "slug": "선배님?-듣기-참-좋네,-좀-천천히-오지",
+      "short_id": "ysmeypbg",
+      "file": "images/ysmeypbg.jpg",
+      "text": "선배님? 듣기 참 좋네, 좀 천천히 오지",
+      "method": "imagegen_text",
+      "motif": "겹친 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "만찢남·만찢녀",
+      "short_id": "rrkrfqvn",
+      "file": "images/rrkrfqvn.jpg",
+      "text": "만찢남·만찢녀",
+      "method": "imagegen_text",
+      "motif": "찢어진 종이",
+      "checked": true
+    },
+    {
+      "slug": "차도남·차도녀",
+      "short_id": "zpqke8cg",
+      "file": "images/zpqke8cg.jpg",
+      "text": "차도남·차도녀",
+      "method": "imagegen_text",
+      "motif": "도시 스카이라인",
+      "checked": true
+    },
+    {
+      "slug": "번개(번개모임)",
+      "short_id": "76ay9cg6",
+      "file": "images/76ay9cg6.jpg",
+      "text": "번개(번개모임)",
+      "method": "imagegen_text",
+      "motif": "번개",
+      "checked": true
+    },
+    {
+      "slug": "총공(총공격)",
+      "short_id": "gm8ajadm",
+      "file": "images/gm8ajadm.jpg",
+      "text": "총공(총공격)",
+      "method": "imagegen_text",
+      "motif": "응원 확성기",
+      "checked": true
+    },
+    {
+      "slug": "우결(인터넷-방송)",
+      "short_id": "qau6auy3",
+      "file": "images/qau6auy3.jpg",
+      "text": "우결(인터넷 방송)",
+      "method": "imagegen_text",
+      "motif": "방송 화면 속 하트",
+      "checked": true
+    },
+    {
+      "slug": "단종-오빠",
+      "short_id": "8ccs2jws",
+      "file": "images/8ccs2jws.jpg",
+      "text": "단종 오빠",
+      "method": "imagegen_text",
+      "motif": "왕관",
+      "checked": true
+    },
+    {
+      "slug": "폐인-문화",
+      "short_id": "j5sbgbev",
+      "file": "images/j5sbgbev.jpg",
+      "text": "폐인 문화",
+      "method": "imagegen_text",
+      "motif": "달과 화면",
+      "checked": true
+    },
+    {
+      "slug": "호통-개그",
+      "short_id": "bhpsehh2",
+      "file": "images/bhpsehh2.jpg",
+      "text": "호통 개그",
+      "method": "imagegen_text",
+      "motif": "확성기",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

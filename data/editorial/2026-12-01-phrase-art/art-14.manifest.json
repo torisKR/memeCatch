@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-14",
+  "items": [
+    {
+      "slug": "도레미파솔라시도",
+      "short_id": "24pja2cu",
+      "file": "images/24pja2cu.jpg",
+      "text": "도레미파솔라시도",
+      "method": "imagegen_text",
+      "motif": "음표",
+      "checked": true
+    },
+    {
+      "slug": "할아버지께서는-말씀하셨지",
+      "short_id": "n9tad97v",
+      "file": "images/n9tad97v.jpg",
+      "text": "할아버지께서는 말씀하셨지",
+      "method": "imagegen_text",
+      "motif": "말풍선",
+      "checked": true
+    },
+    {
+      "slug": "블루아카이브 '선생님' 밈",
+      "short_id": "uzuuakze",
+      "file": "images/uzuuakze.jpg",
+      "text": "블루아카이브 '선생님' 밈",
+      "method": "imagegen_text",
+      "motif": "칠판과 분필",
+      "checked": true
+    },
+    {
+      "slug": "전국노래자랑 '땡' 밈",
+      "short_id": "n7w3dns7",
+      "file": "images/n7w3dns7.jpg",
+      "text": "전국노래자랑 '땡' 밈",
+      "method": "imagegen_text",
+      "motif": "징과 채",
+      "checked": true
+    },
+    {
+      "slug": "순풍산부인과---책임을-져야지,-그러엄~",
+      "short_id": "gv9xqwpz",
+      "file": "images/gv9xqwpz.jpg",
+      "text": "순풍산부인과 - 책임을 져야지, 그러엄~",
+      "method": "imagegen_text",
+      "motif": "하트가 있는 집",
+      "checked": true
+    },
+    {
+      "slug": "감기몸살엔 판피린",
+      "short_id": "w738tn2y",
+      "file": "images/w738tn2y.jpg",
+      "text": "감기몸살엔 판피린",
+      "method": "imagegen_text",
+      "motif": "약병과 체온계",
+      "checked": true
+    },
+    {
+      "slug": "카카오톡발 문자메시지 시대 종언",
+      "short_id": "ybe74ep6",
+      "file": "images/ybe74ep6.jpg",
+      "text": "카카오톡발 문자메시지 시대 종언",
+      "method": "imagegen_text",
+      "motif": "말풍선과 편지 봉투",
+      "checked": true
+    },
+    {
+      "slug": "리바운드를 지배하는 자가 경기를 지배한다",
+      "short_id": "9xjn669q",
+      "file": "images/9xjn669q.jpg",
+      "text": "리바운드를 지배하는 자가 경기를 지배한다",
+      "method": "imagegen_text",
+      "motif": "농구공",
+      "checked": true
+    },
+    {
+      "slug": "우마무스메 캐릭터 말버릇 밈",
+      "short_id": "hxfjsz68",
+      "file": "images/hxfjsz68.jpg",
+      "text": "우마무스메 캐릭터 말버릇 밈",
+      "method": "imagegen_text",
+      "motif": "말풍선 형태의 편자",
+      "checked": true
+    },
+    {
+      "slug": "알고리즘의 선택을 받아 왔습니다",
+      "short_id": "zbkcsatq",
+      "file": "images/zbkcsatq.jpg",
+      "text": "알고리즘의 선택을 받아 왔습니다",
+      "method": "imagegen_text",
+      "motif": "재생 표시로 모이는 선",
+      "checked": true
+    },
+    {
+      "slug": "맵밸런스가-어딨습니까",
+      "short_id": "mfxmt7ch",
+      "file": "images/mfxmt7ch.jpg",
+      "text": "맵밸런스가 어딨습니까",
+      "method": "imagegen_text",
+      "motif": "기울어진 저울",
+      "checked": true
+    },
+    {
+      "slug": "온라인개학-서버다운-밈",
+      "short_id": "e7826qpj",
+      "file": "images/e7826qpj.jpg",
+      "text": "온라인개학 서버다운 밈",
+      "method": "imagegen_text",
+      "motif": "서버와 아래쪽 화살표",
+      "checked": true
+    },
+    {
+      "slug": "아이오아이-해체-마지막-무대-눈물",
+      "short_id": "xu8q5t7p",
+      "file": "images/xu8q5t7p.jpg",
+      "text": "아이오아이 해체 마지막 무대 눈물",
+      "method": "imagegen_text",
+      "motif": "마이크와 눈물방울",
+      "checked": true
+    },
+    {
+      "slug": "부산엑스포-\"이정재-강점기-해방의-날\"",
+      "short_id": "g8crgsxd",
+      "file": "images/g8crgsxd.jpg",
+      "text": "부산엑스포 \"이정재 강점기 해방의 날\"",
+      "method": "imagegen_text",
+      "motif": "여객선과 물결",
+      "checked": true
+    },
+    {
+      "slug": "드랍십의 신",
+      "short_id": "sbsfnhj5",
+      "file": "images/sbsfnhj5.jpg",
+      "text": "드랍십의 신",
+      "method": "imagegen_text",
+      "motif": "화물기와 상자",
+      "checked": true
+    },
+    {
+      "slug": "싸이월드 부활",
+      "short_id": "f253gmwy",
+      "file": "images/f253gmwy.jpg",
+      "text": "싸이월드 부활",
+      "method": "imagegen_text",
+      "motif": "사진틀과 새로고침 화살표",
+      "checked": true
+    },
+    {
+      "slug": "자이언트 스텝",
+      "short_id": "eszpxyfk",
+      "file": "images/eszpxyfk.jpg",
+      "text": "자이언트 스텝",
+      "method": "imagegen_text",
+      "motif": "상승 화살표가 이어진 계단",
+      "checked": true
+    },
+    {
+      "slug": "타이거즈 왕조",
+      "short_id": "h4b32g4e",
+      "file": "images/h4b32g4e.jpg",
+      "text": "타이거즈 왕조",
+      "method": "imagegen_text",
+      "motif": "왕관이 얹힌 야구공",
+      "checked": true
+    },
+    {
+      "slug": "패밀리가 떴다",
+      "short_id": "sdk2exg5",
+      "file": "images/sdk2exg5.jpg",
+      "text": "패밀리가 떴다",
+      "method": "imagegen_text",
+      "motif": "시골집",
+      "checked": true
+    },
+    {
+      "slug": "이디야는 어디야",
+      "short_id": "bkfz9djk",
+      "file": "images/bkfz9djk.jpg",
+      "text": "이디야는 어디야",
+      "method": "imagegen_text",
+      "motif": "커피잔이 있는 지도 핀",
+      "checked": true
+    },
+    {
+      "slug": "기프티콘 주고받기 문화",
+      "short_id": "68g2c8ye",
+      "file": "images/68g2c8ye.jpg",
+      "text": "기프티콘 주고받기 문화",
+      "method": "imagegen_text",
+      "motif": "선물 상자와 순환 화살표",
+      "checked": true
+    },
+    {
+      "slug": "음성변조 목소리 개그",
+      "short_id": "r3q4v7xp",
+      "file": "images/r3q4v7xp.jpg",
+      "text": "음성변조 목소리 개그",
+      "method": "imagegen_text",
+      "motif": "파형이 든 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "페이커는 티어가 다르다",
+      "short_id": "7hbwagyr",
+      "file": "images/7hbwagyr.jpg",
+      "text": "페이커는 티어가 다르다",
+      "method": "imagegen_text",
+      "motif": "별이 올라간 시상대",
+      "checked": true
+    },
+    {
+      "slug": "늦었다고 생각할 때가 진짜 늦은 때다",
+      "short_id": "zzwdkedk",
+      "file": "images/zzwdkedk.jpg",
+      "text": "늦었다고 생각할 때가 진짜 늦은 때다",
+      "method": "imagegen_text",
+      "motif": "알람시계",
+      "checked": true
+    },
+    {
+      "slug": "스즈메의 문단속 '다녀오세요' 인사 밈",
+      "short_id": "2cnwnff2",
+      "file": "images/2cnwnff2.jpg",
+      "text": "스즈메의 문단속 '다녀오세요' 인사 밈",
+      "method": "imagegen_text",
+      "motif": "열린 문",
+      "checked": true
+    },
+    {
+      "slug": "페이커는 늙지 않는다",
+      "short_id": "5jywq93d",
+      "file": "images/5jywq93d.jpg",
+      "text": "페이커는 늙지 않는다",
+      "method": "imagegen_text",
+      "motif": "별이 있는 모래시계",
+      "checked": true
+    },
+    {
+      "slug": "이모티콘 작가 도전 붐",
+      "short_id": "9nf7d55d",
+      "file": "images/9nf7d55d.jpg",
+      "text": "이모티콘 작가 도전 붐",
+      "method": "imagegen_text",
+      "motif": "모서리가 접힌 웃는 얼굴 스티커",
+      "checked": true
+    },
+    {
+      "slug": "신에게는 아직 열두 척의 배가 있습니다",
+      "short_id": "temjnbrj",
+      "file": "images/temjnbrj.jpg",
+      "text": "신에게는 아직 열두 척의 배가 있습니다",
+      "method": "imagegen_text",
+      "motif": "돛단배",
+      "checked": true
+    },
+    {
+      "slug": "차칸남자 (김종국)",
+      "short_id": "rde4mkfu",
+      "file": "images/rde4mkfu.jpg",
+      "text": "차칸남자 (김종국)",
+      "method": "imagegen_text",
+      "motif": "하트를 받치는 손",
+      "checked": true
+    },
+    {
+      "slug": "허벌나게(전라도-강조부사-밈)",
+      "short_id": "3m9e9a8p",
+      "file": "images/3m9e9a8p.jpg",
+      "text": "허벌나게(전라도 강조부사 밈)",
+      "method": "imagegen_text",
+      "motif": "확성기",
+      "checked": true
+    },
+    {
+      "slug": "뭐라카노(경상도-사투리-밈)",
+      "short_id": "bpfgn4yn",
+      "file": "images/bpfgn4yn.jpg",
+      "text": "뭐라카노(경상도 사투리 밈)",
+      "method": "imagegen_text",
+      "motif": "말풍선",
+      "checked": true
+    },
+    {
+      "slug": "소년가장(롤갤)",
+      "short_id": "kpm9zcx6",
+      "file": "images/kpm9zcx6.jpg",
+      "text": "소년가장(롤갤)",
+      "method": "imagegen_text",
+      "motif": "네모를 들어 올리는 화살표",
+      "checked": true
+    },
+    {
+      "slug": "몬스터볼, 가랏!",
+      "short_id": "hbvmdsp4",
+      "file": "images/hbvmdsp4.jpg",
+      "text": "몬스터볼, 가랏!",
+      "method": "imagegen_text",
+      "motif": "속도선이 달린 원",
+      "checked": true
+    },
+    {
+      "slug": "망고주스-밈",
+      "short_id": "rdhz2s2j",
+      "file": "images/rdhz2s2j.jpg",
+      "text": "망고주스 밈",
+      "method": "imagegen_text",
+      "motif": "빨대가 꽂힌 주스 잔",
+      "checked": true
+    },
+    {
+      "slug": "고무짜기-영상",
+      "short_id": "ycsgpvm2",
+      "file": "images/ycsgpvm2.jpg",
+      "text": "고무짜기 영상",
+      "method": "imagegen_text",
+      "motif": "눌린 용수철",
+      "checked": true
+    },
+    {
+      "slug": "달콤술사-웃음소리",
+      "short_id": "kx4rfc73",
+      "file": "images/kx4rfc73.jpg",
+      "text": "달콤술사 웃음소리",
+      "method": "imagegen_text",
+      "motif": "소리 표시가 있는 케이크",
+      "checked": true
+    },
+    {
+      "slug": "특이하네-희한하네",
+      "short_id": "9r5h4u3y",
+      "file": "images/9r5h4u3y.jpg",
+      "text": "특이하네 희한하네",
+      "method": "imagegen_text",
+      "motif": "두 개의 반짝이",
+      "checked": true
+    },
+    {
+      "slug": "신서유기-끝!",
+      "short_id": "p49qveq9",
+      "file": "images/p49qveq9.jpg",
+      "text": "신서유기 '끝!'",
+      "method": "imagegen_text",
+      "motif": "슬레이트",
+      "checked": true
+    },
+    {
+      "slug": "쌀택이형-나-영거같아",
+      "short_id": "b9hygkmg",
+      "file": "images/b9hygkmg.jpg",
+      "text": "쌀택이형 나 영거같아",
+      "method": "imagegen_text",
+      "motif": "방향이 서로 반대인 화살표",
+      "checked": true
+    },
+    {
+      "slug": "리비리비~",
+      "short_id": "t7nzpdw6",
+      "file": "images/t7nzpdw6.jpg",
+      "text": "리비리비~",
+      "method": "imagegen_text",
+      "motif": "음표",
+      "checked": true
+    },
+    {
+      "slug": "간헐적 단식",
+      "short_id": "q24zewtw",
+      "file": "images/q24zewtw.jpg",
+      "text": "간헐적 단식",
+      "method": "imagegen_text",
+      "motif": "시계가 있는 접시",
+      "checked": true
+    },
+    {
+      "slug": "국보급 투수",
+      "short_id": "tvvr76nf",
+      "file": "images/tvvr76nf.jpg",
+      "text": "국보급 투수",
+      "method": "imagegen_text",
+      "motif": "속도선이 있는 야구공",
+      "checked": true
+    },
+    {
+      "slug": "나영석 매직",
+      "short_id": "7sbv5jbc",
+      "file": "images/7sbv5jbc.jpg",
+      "text": "나영석 매직",
+      "method": "imagegen_text",
+      "motif": "반짝임이 있는 마술봉",
+      "checked": true
+    },
+    {
+      "slug": "나영석 사단",
+      "short_id": "9q3sa8cg",
+      "file": "images/9q3sa8cg.jpg",
+      "text": "나영석 사단",
+      "method": "imagegen_text",
+      "motif": "영화 카메라",
+      "checked": true
+    },
+    {
+      "slug": "늑대의 유혹",
+      "short_id": "ze69hn6b",
+      "file": "images/ze69hn6b.jpg",
+      "text": "늑대의 유혹",
+      "method": "imagegen_text",
+      "motif": "울부짖는 늑대 실루엣",
+      "checked": true
+    },
+    {
+      "slug": "달고나 커피",
+      "short_id": "45n9s5cn",
+      "file": "images/45n9s5cn.jpg",
+      "text": "달고나 커피",
+      "method": "imagegen_text",
+      "motif": "거품을 올린 커피 잔",
+      "checked": true
+    },
+    {
+      "slug": "도하의 기적",
+      "short_id": "r4rfzxjv",
+      "file": "images/r4rfzxjv.jpg",
+      "text": "도하의 기적",
+      "method": "imagegen_text",
+      "motif": "반짝임이 있는 축구공",
+      "checked": true
+    },
+    {
+      "slug": "무지개 회원",
+      "short_id": "9qatqexa",
+      "file": "images/9qatqexa.jpg",
+      "text": "무지개 회원",
+      "method": "imagegen_text",
+      "motif": "세 줄 무지개",
+      "checked": true
+    },
+    {
+      "slug": "무지성 매수",
+      "short_id": "4n5utgda",
+      "file": "images/4n5utgda.jpg",
+      "text": "무지성 매수",
+      "method": "imagegen_text",
+      "motif": "상승 그래프와 동전",
+      "checked": true
+    },
+    {
+      "slug": "바람의 아들",
+      "short_id": "k2vau657",
+      "file": "images/k2vau657.jpg",
+      "text": "바람의 아들",
+      "method": "imagegen_text",
+      "motif": "바람을 그린 곡선",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

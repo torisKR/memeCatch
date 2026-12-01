@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-13",
+  "items": [
+    {
+      "slug": "열정페이",
+      "short_id": "mqfprsap",
+      "file": "images/mqfprsap.jpg",
+      "text": "열정페이",
+      "method": "imagegen_text",
+      "motif": "불꽃을 새긴 동전",
+      "checked": true
+    },
+    {
+      "slug": "예지앞사",
+      "short_id": "dw36n7w3",
+      "file": "images/dw36n7w3.jpg",
+      "text": "예지앞사",
+      "method": "imagegen_text",
+      "motif": "반짝임을 새긴 하트",
+      "checked": true
+    },
+    {
+      "slug": "오빠부대",
+      "short_id": "3jhy8rcp",
+      "file": "images/3jhy8rcp.jpg",
+      "text": "오빠부대",
+      "method": "imagegen_text",
+      "motif": "별이 있는 응원봉",
+      "checked": true
+    },
+    {
+      "slug": "오저치고",
+      "short_id": "xxycctuz",
+      "file": "images/xxycctuz.jpg",
+      "text": "오저치고",
+      "method": "imagegen_text",
+      "motif": "닭다리",
+      "checked": true
+    },
+    {
+      "slug": "와비사비",
+      "short_id": "ur2ffvdk",
+      "file": "images/ur2ffvdk.jpg",
+      "text": "와비사비",
+      "method": "imagegen_text",
+      "motif": "수리 자국이 있는 그릇",
+      "checked": true
+    },
+    {
+      "slug": "왁타버스",
+      "short_id": "h6q9j443",
+      "file": "images/h6q9j443.jpg",
+      "text": "왁타버스",
+      "method": "imagegen_text",
+      "motif": "고리 달린 행성",
+      "checked": true
+    },
+    {
+      "slug": "우주최강",
+      "short_id": "77etsrue",
+      "file": "images/77etsrue.jpg",
+      "text": "우주최강",
+      "method": "imagegen_text",
+      "motif": "궤도 고리가 있는 별",
+      "checked": true
+    },
+    {
+      "slug": "운은진짜",
+      "short_id": "3f97c88x",
+      "file": "images/3f97c88x.jpg",
+      "text": "운은진짜",
+      "method": "imagegen_text",
+      "motif": "네잎클로버",
+      "checked": true
+    },
+    {
+      "slug": "월급루팡",
+      "short_id": "qqabjxf3",
+      "file": "images/qqabjxf3.jpg",
+      "text": "월급루팡",
+      "method": "imagegen_text",
+      "motif": "동전을 곁들인 급여 봉투",
+      "checked": true
+    },
+    {
+      "slug": "유리멘탈",
+      "short_id": "x9gnqnp9",
+      "file": "images/x9gnqnp9.jpg",
+      "text": "유리멘탈",
+      "method": "imagegen_text",
+      "motif": "금이 간 유리 하트",
+      "checked": true
+    },
+    {
+      "slug": "임이최마",
+      "short_id": "5suy89j8",
+      "file": "images/5suy89j8.jpg",
+      "text": "임이최마",
+      "method": "imagegen_text",
+      "motif": "별이 새겨진 트로피",
+      "checked": true
+    },
+    {
+      "slug": "저속노화",
+      "short_id": "hrcqq99z",
+      "file": "images/hrcqq99z.jpg",
+      "text": "저속노화",
+      "method": "imagegen_text",
+      "motif": "모래시계",
+      "checked": true
+    },
+    {
+      "slug": "짠물야구",
+      "short_id": "b2n2qc7y",
+      "file": "images/b2n2qc7y.jpg",
+      "text": "짠물야구",
+      "method": "imagegen_text",
+      "motif": "야구공",
+      "checked": true
+    },
+    {
+      "slug": "쫌쫌따리",
+      "short_id": "dm2v2thg",
+      "file": "images/dm2v2thg.jpg",
+      "text": "쫌쫌따리",
+      "method": "imagegen_text",
+      "motif": "쌓아 올린 조약돌 세 개",
+      "checked": true
+    },
+    {
+      "slug": "청무피사",
+      "short_id": "6gpbz8xj",
+      "file": "images/6gpbz8xj.jpg",
+      "text": "청무피사",
+      "method": "imagegen_text",
+      "motif": "집 열쇠",
+      "checked": true
+    },
+    {
+      "slug": "체리슈머",
+      "short_id": "25yvqty7",
+      "file": "images/25yvqty7.jpg",
+      "text": "체리슈머",
+      "method": "imagegen_text",
+      "motif": "체리 두 알",
+      "checked": true
+    },
+    {
+      "slug": "카톡왔숑",
+      "short_id": "6pvedtgb",
+      "file": "images/6pvedtgb.jpg",
+      "text": "카톡왔숑",
+      "method": "imagegen_text",
+      "motif": "알림종",
+      "checked": true
+    },
+    {
+      "slug": "카피킬러",
+      "short_id": "bfsecqar",
+      "file": "images/bfsecqar.jpg",
+      "text": "카피킬러",
+      "method": "imagegen_text",
+      "motif": "돋보기가 붙은 문서",
+      "checked": true
+    },
+    {
+      "slug": "탱크주의",
+      "short_id": "pjwu9avq",
+      "file": "images/pjwu9avq.jpg",
+      "text": "탱크주의",
+      "method": "imagegen_text",
+      "motif": "중앙 보강선이 있는 방패",
+      "checked": true
+    },
+    {
+      "slug": "티키타카",
+      "short_id": "ewqrkdaj",
+      "file": "images/ewqrkdaj.jpg",
+      "text": "티키타카",
+      "method": "imagegen_text",
+      "motif": "포개진 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "패닉바잉",
+      "short_id": "u6zwzkc8",
+      "file": "images/u6zwzkc8.jpg",
+      "text": "패닉바잉",
+      "method": "imagegen_text",
+      "motif": "상승 화살표를 새긴 집",
+      "checked": true
+    },
+    {
+      "slug": "폭풍트윗",
+      "short_id": "2hg8v4ha",
+      "file": "images/2hg8v4ha.jpg",
+      "text": "폭풍트윗",
+      "method": "imagegen_text",
+      "motif": "번개를 새긴 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "프리터족",
+      "short_id": "ekgme8jf",
+      "file": "images/ekgme8jf.jpg",
+      "text": "프리터족",
+      "method": "imagegen_text",
+      "motif": "작업 가방",
+      "checked": true
+    },
+    {
+      "slug": "하룰라라",
+      "short_id": "2hxyujqj",
+      "file": "images/2hxyujqj.jpg",
+      "text": "하룰라라",
+      "method": "imagegen_text",
+      "motif": "반짝임을 곁들인 구름",
+      "checked": true
+    },
+    {
+      "slug": "황금막내",
+      "short_id": "sthk2gqa",
+      "file": "images/sthk2gqa.jpg",
+      "text": "황금막내",
+      "method": "imagegen_text",
+      "motif": "별을 새긴 왕관",
+      "checked": true
+    },
+    {
+      "slug": "뉴스파이팅",
+      "short_id": "w3w7whgc",
+      "file": "images/w3w7whgc.jpg",
+      "text": "뉴스파이팅",
+      "method": "imagegen_text",
+      "motif": "복고풍 마이크",
+      "checked": true
+    },
+    {
+      "slug": "비거노믹스",
+      "short_id": "mn7mfsk9",
+      "file": "images/mn7mfsk9.jpg",
+      "text": "비거노믹스",
+      "method": "imagegen_text",
+      "motif": "상승선을 새긴 잎",
+      "checked": true
+    },
+    {
+      "slug": "삼겹살데이",
+      "short_id": "myq75akk",
+      "file": "images/myq75akk.jpg",
+      "text": "삼겹살데이",
+      "method": "imagegen_text",
+      "motif": "삼겹살 세 줄",
+      "checked": true
+    },
+    {
+      "slug": "세구라이드",
+      "short_id": "4rdvt55h",
+      "file": "images/4rdvt55h.jpg",
+      "text": "세구라이드",
+      "method": "imagegen_text",
+      "motif": "롤러코스터",
+      "checked": true
+    },
+    {
+      "slug": "셰프테이너",
+      "short_id": "94n6cjdh",
+      "file": "images/94n6cjdh.jpg",
+      "text": "셰프테이너",
+      "method": "imagegen_text",
+      "motif": "별을 새긴 요리사 모자",
+      "checked": true
+    },
+    {
+      "slug": "손세이셔널",
+      "short_id": "acqjv8d3",
+      "file": "images/acqjv8d3.jpg",
+      "text": "손세이셔널",
+      "method": "imagegen_text",
+      "motif": "축구공",
+      "checked": true
+    },
+    {
+      "slug": "스타자판기",
+      "short_id": "dys57q9y",
+      "file": "images/dys57q9y.jpg",
+      "text": "스타자판기",
+      "method": "imagegen_text",
+      "motif": "별을 담은 자판기",
+      "checked": true
+    },
+    {
+      "slug": "스토브리그",
+      "short_id": "kup3mjpg",
+      "file": "images/kup3mjpg.jpg",
+      "text": "스토브리그",
+      "method": "imagegen_text",
+      "motif": "이동 화살표를 새긴 야구공",
+      "checked": true
+    },
+    {
+      "slug": "오글거리다",
+      "short_id": "xwg5pe2j",
+      "file": "images/xwg5pe2j.jpg",
+      "text": "오글거리다",
+      "method": "imagegen_text",
+      "motif": "나선형 스프링",
+      "checked": true
+    },
+    {
+      "slug": "위드코로나",
+      "short_id": "utf79p87",
+      "file": "images/utf79p87.jpg",
+      "text": "위드코로나",
+      "method": "imagegen_text",
+      "motif": "열린 창문",
+      "checked": true
+    },
+    {
+      "slug": "정시파이터",
+      "short_id": "7bu98y3w",
+      "file": "images/7bu98y3w.jpg",
+      "text": "정시파이터",
+      "method": "imagegen_text",
+      "motif": "연필과 체크 표시",
+      "checked": true
+    },
+    {
+      "slug": "정신줄놓다",
+      "short_id": "4fpczc8m",
+      "file": "images/4fpczc8m.jpg",
+      "text": "정신줄놓다",
+      "method": "imagegen_text",
+      "motif": "풀린 실 한 가닥",
+      "checked": true
+    },
+    {
+      "slug": "징쁘아까오",
+      "short_id": "pzdc4tgg",
+      "file": "images/pzdc4tgg.jpg",
+      "text": "징쁘아까오",
+      "method": "imagegen_text",
+      "motif": "줄넘기",
+      "checked": true
+    },
+    {
+      "slug": "찌질의역사",
+      "short_id": "j8ttc3fq",
+      "file": "images/j8ttc3fq.jpg",
+      "text": "찌질의역사",
+      "method": "imagegen_text",
+      "motif": "모서리가 접힌 일기장",
+      "checked": true
+    },
+    {
+      "slug": "칼바람나락",
+      "short_id": "h8wx5jzb",
+      "file": "images/h8wx5jzb.jpg",
+      "text": "칼바람나락",
+      "method": "imagegen_text",
+      "motif": "회오리 바람",
+      "checked": true
+    },
+    {
+      "slug": "트위터리안",
+      "short_id": "qfk9wgxp",
+      "file": "images/qfk9wgxp.jpg",
+      "text": "트위터리안",
+      "method": "imagegen_text",
+      "motif": "울림이 퍼지는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "패패승승승",
+      "short_id": "b25fqnqs",
+      "file": "images/b25fqnqs.jpg",
+      "text": "패패승승승",
+      "method": "imagegen_text",
+      "motif": "다섯 점으로 그린 반등선",
+      "checked": true
+    },
+    {
+      "slug": "폭룡적이다",
+      "short_id": "5dwvy3ag",
+      "file": "images/5dwvy3ag.jpg",
+      "text": "폭룡적이다",
+      "method": "imagegen_text",
+      "motif": "별 모양 반짝임",
+      "checked": true
+    },
+    {
+      "slug": "헬시플레저",
+      "short_id": "fnq84ahb",
+      "file": "images/fnq84ahb.jpg",
+      "text": "헬시플레저",
+      "method": "imagegen_text",
+      "motif": "하트를 새긴 사과",
+      "checked": true
+    },
+    {
+      "slug": "환장하겠네",
+      "short_id": "qugz4vuz",
+      "file": "images/qugz4vuz.jpg",
+      "text": "환장하겠네",
+      "method": "imagegen_text",
+      "motif": "소용돌이를 새긴 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "후메잌디스",
+      "short_id": "uuwjmkaz",
+      "file": "images/uuwjmkaz.jpg",
+      "text": "후메잌디스",
+      "method": "imagegen_text",
+      "motif": "별 모양 상장 배지",
+      "checked": true
+    },
+    {
+      "slug": "다니엘공화국",
+      "short_id": "ednamhu2",
+      "file": "images/ednamhu2.jpg",
+      "text": "다니엘공화국",
+      "method": "imagegen_text",
+      "motif": "하트를 새긴 깃발",
+      "checked": true
+    },
+    {
+      "slug": "무비무비무비",
+      "short_id": "9qt2zgd6",
+      "file": "images/9qt2zgd6.jpg",
+      "text": "무비무비무비",
+      "method": "imagegen_text",
+      "motif": "연속 전진 꺾쇠",
+      "checked": true
+    },
+    {
+      "slug": "시고르자브종",
+      "short_id": "9389qvdq",
+      "file": "images/9389qvdq.jpg",
+      "text": "시고르자브종",
+      "method": "imagegen_text",
+      "motif": "강아지 발자국",
+      "checked": true
+    },
+    {
+      "slug": "여신강림했다",
+      "short_id": "b2ubv5ad",
+      "file": "images/b2ubv5ad.jpg",
+      "text": "여신강림했다",
+      "method": "imagegen_text",
+      "motif": "반짝임을 곁들인 손거울",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

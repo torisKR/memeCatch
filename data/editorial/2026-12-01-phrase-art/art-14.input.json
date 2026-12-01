@@ -1,0 +1,624 @@
+{
+ "batch": "phrase-art-14",
+ "memes": [
+  {
+   "slug": "도레미파솔라시도",
+   "short_id": "24pja2cu",
+   "title": "도레미파솔라시도",
+   "aliases": [],
+   "summary": "귀여니의 인터넷 소설 원작으로 영화화된 하이틴 로맨스",
+   "usage_note": "무난하게 사용 가능한 향수 소재.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "할아버지께서는-말씀하셨지",
+   "short_id": "n9tad97v",
+   "title": "할아버지께서는 말씀하셨지",
+   "aliases": [],
+   "summary": "응팔 정봉이의 맥가이버 패러디 대사",
+   "usage_note": "근거 없는 말을 격언처럼 던질 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "블루아카이브 '선생님' 밈",
+   "short_id": "uzuuakze",
+   "title": "블루아카이브 '선생님' 밈",
+   "aliases": [
+    "센세"
+   ],
+   "summary": "블루아카이브 플레이어 호칭이 밈으로 쓰임",
+   "usage_note": "팬덤 내부 농담이라 일반 대화에서 쓰면 어색할 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "전국노래자랑 '땡' 밈",
+   "short_id": "n7w3dns7",
+   "title": "전국노래자랑 '땡' 밈",
+   "aliases": [
+    "땡 처리",
+    "도전 땡"
+   ],
+   "summary": "실격 시 울리는 징 소리가 상징이 된 장수 프로그램",
+   "usage_note": "실패나 탈락을 가볍게 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "순풍산부인과---책임을-져야지,-그러엄~",
+   "short_id": "gv9xqwpz",
+   "title": "순풍산부인과 - 책임을 져야지, 그러엄~",
+   "aliases": [
+    "그러엄",
+    "책임져"
+   ],
+   "summary": "시트콤 순풍산부인과, 미달이-정배 커플 관련 유행어",
+   "usage_note": "장난스레 책임을 묻는 상황에서 패러디용으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "감기몸살엔 판피린",
+   "short_id": "w738tn2y",
+   "title": "감기몸살엔 판피린",
+   "aliases": [
+    "감기몸살엔 판피린"
+   ],
+   "summary": "감기몸살엔 판피린 카피로 유명한 감기약 광고 문구",
+   "usage_note": "감기 관련 드립에 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "카카오톡발 문자메시지 시대 종언",
+   "short_id": "ybe74ep6",
+   "title": "카카오톡발 문자메시지 시대 종언",
+   "aliases": [
+    "국민 메신저 카카오톡"
+   ],
+   "summary": "카카오톡 등장으로 유료 SMS가 사실상 대체된 흐름",
+   "usage_note": "통신 문화 변화를 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "리바운드를 지배하는 자가 경기를 지배한다",
+   "short_id": "9xjn669q",
+   "title": "리바운드를 지배하는 자가 경기를 지배한다",
+   "aliases": [
+    "리바운드 명언"
+   ],
+   "summary": "슬램덩크 명대사에서 나온 동기부여 밈",
+   "usage_note": "진지한 격려·다짐 맥락에서 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우마무스메 캐릭터 말버릇 밈",
+   "short_id": "hxfjsz68",
+   "title": "우마무스메 캐릭터 말버릇 밈",
+   "aliases": [
+    "말딸"
+   ],
+   "summary": "우마무스메 캐릭터별 말버릇이 밈으로 소비됨",
+   "usage_note": "-",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "알고리즘의 선택을 받아 왔습니다",
+   "short_id": "zbkcsatq",
+   "title": "알고리즘의 선택을 받아 왔습니다",
+   "aliases": [
+    "알고리즘님의 선택",
+    "알고리즘이 여기로 이끌었다"
+   ],
+   "summary": "유튜브 추천 알고리즘으로 영상을 보게 됐다는 댓글 단골 클리셰",
+   "usage_note": "유튜브/SNS 댓글에서 자연스럽게 사용 가능",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "맵밸런스가-어딨습니까",
+   "short_id": "mfxmt7ch",
+   "title": "맵밸런스가 어딨습니까",
+   "aliases": [
+    "마재윤 앞에서 맵밸런스가"
+   ],
+   "summary": "마재윤의 압도적 실력을 표현한 엄재경 해설의 명대사",
+   "usage_note": "압도적인 실력자를 표현할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "온라인개학-서버다운-밈",
+   "short_id": "e7826qpj",
+   "title": "온라인개학 서버다운 밈",
+   "aliases": [
+    "EBS온라인클래스 접속불가",
+    "F5 눌러 서버 터뜨리기"
+   ],
+   "summary": "코로나 온라인개학 첫날 학습 사이트가 먹통 된 사건 밈",
+   "usage_note": "비대면 수업 초기 혼란을 회상하며 웃을 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아이오아이-해체-마지막-무대-눈물",
+   "short_id": "xu8q5t7p",
+   "title": "아이오아이 해체 마지막 무대 눈물",
+   "aliases": [
+    "타임슬립-아이오아이"
+   ],
+   "summary": "해체 마지막 콘서트에서 멤버들이 울어 관객이 대신 노래를 불러준 순간",
+   "usage_note": "프로젝트 그룹 해체 시 팬덤 떼창 감동 사례로 언급",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "부산엑스포-\"이정재-강점기-해방의-날\"",
+   "short_id": "g8crgsxd",
+   "title": "부산엑스포 \"이정재 강점기 해방의 날\"",
+   "aliases": [
+    "이정재 강점기",
+    "엑스포 유치 실패 밈"
+   ],
+   "summary": "2030 부산엑스포 유치 실패 후 나온 부산 시민들의 자조적 유머",
+   "usage_note": "과도한 홍보로 피로감을 느낄 때 자조적으로 비유",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "드랍십의 신",
+   "short_id": "sbsfnhj5",
+   "title": "드랍십의 신",
+   "aliases": [],
+   "summary": "임요환의 드랍십 견제 플레이를 가리키던 별칭",
+   "usage_note": "올드 스타크래프트 팬 사이에서 임요환의 플레이스타일을 언급할 때 쓰는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "싸이월드 부활",
+   "short_id": "f253gmwy",
+   "title": "싸이월드 부활",
+   "aliases": [],
+   "summary": "여러 차례 시도된 싸이월드 재오픈·리부트 사건",
+   "usage_note": "무난한 추억 소재.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "자이언트 스텝",
+   "short_id": "eszpxyfk",
+   "title": "자이언트 스텝",
+   "aliases": [
+    "자이언트스텝"
+   ],
+   "summary": "미국 연준이 한 번에 기준금리 0.75%p를 올리는 통화정책 용어",
+   "usage_note": "경제 뉴스·투자 대화에서 무난하게 사용 가능한 시사 용어",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "타이거즈 왕조",
+   "short_id": "h4b32g4e",
+   "title": "타이거즈 왕조",
+   "aliases": [],
+   "summary": "1980~90년대 해태 타이거즈의 압도적 우승 행진을 가리키는 말",
+   "usage_note": "긍정적 표현으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "패밀리가 떴다",
+   "short_id": "sdk2exg5",
+   "title": "패밀리가 떴다",
+   "aliases": [],
+   "summary": "스타들이 시골·여행지에서 미션을 수행한 리얼버라이어티 원조",
+   "usage_note": "옛날 예능 회상용 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이디야는 어디야",
+   "short_id": "bkfz9djk",
+   "title": "이디야는 어디야",
+   "aliases": [],
+   "summary": "이디야커피 상호를 활용한 언어유희형 밈",
+   "usage_note": "가벼운 언어유희이므로 어디서나 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "기프티콘 주고받기 문화",
+   "short_id": "68g2c8ye",
+   "title": "기프티콘 주고받기 문화",
+   "aliases": [
+    "기프티콘"
+   ],
+   "summary": "카카오톡 선물하기로 모바일 상품권을 주고받는 문화",
+   "usage_note": "일상적으로 자연스럽게 쓰는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "음성변조 목소리 개그",
+   "short_id": "r3q4v7xp",
+   "title": "음성변조 목소리 개그",
+   "aliases": [
+    "음성변조"
+   ],
+   "summary": "뉴스 시민 인터뷰의 음성변조된 목소리를 흉내 내는 패러디",
+   "usage_note": "뉴스 연출 방식을 가볍게 흉내 내는 개그로 무난하게 사용 가능",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "페이커는 티어가 다르다",
+   "short_id": "7hbwagyr",
+   "title": "페이커는 티어가 다르다",
+   "aliases": [],
+   "summary": "페이커를 다른 선수들과 비교 불가한 별도 등급으로 표현하는 문구",
+   "usage_note": "극찬의 의미이며 타 선수 비하 의도는 아님",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "늦었다고 생각할 때가 진짜 늦은 때다",
+   "short_id": "zzwdkedk",
+   "title": "늦었다고 생각할 때가 진짜 늦은 때다",
+   "aliases": [
+    "박명수 어록"
+   ],
+   "summary": "박명수가 남긴 반전 격언으로 유행한 예능 어록",
+   "usage_note": "냉소적 팩폭 조언을 인용할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스즈메의 문단속 '다녀오세요' 인사 밈",
+   "short_id": "2cnwnff2",
+   "title": "스즈메의 문단속 '다녀오세요' 인사 밈",
+   "aliases": [],
+   "summary": "스즈메의 문단속 속 배웅 인사가 감성 문구로 유행",
+   "usage_note": "-",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "페이커는 늙지 않는다",
+   "short_id": "5jywq93d",
+   "title": "페이커는 늙지 않는다",
+   "aliases": [],
+   "summary": "데뷔 10년이 넘도록 최정상급 기량을 유지하는 페이커를 향한 감탄 표현.",
+   "usage_note": "페이커의 장기간 활약을 칭찬하는 맥락에서 무난하게 사용 가능.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이모티콘 작가 도전 붐",
+   "short_id": "9nf7d55d",
+   "title": "이모티콘 작가 도전 붐",
+   "aliases": [],
+   "summary": "카톡 이모티콘 작가를 부업·창업으로 꿈꾸는 유행",
+   "usage_note": "부업 관련 대화에서 자연스럽게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "신에게는 아직 열두 척의 배가 있습니다",
+   "short_id": "temjnbrj",
+   "title": "신에게는 아직 열두 척의 배가 있습니다",
+   "aliases": [],
+   "summary": "영화 명량 속 이순신 장군의 결연한 각오 대사",
+   "usage_note": "어려운 상황에서 각오를 다질 때 쓰기 좋다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "차칸남자 (김종국)",
+   "short_id": "rde4mkfu",
+   "title": "차칸남자 (김종국)",
+   "aliases": [],
+   "summary": "'착한'의 어눌한 발음이 별명이 된 김종국의 캐릭터",
+   "usage_note": "애정 어린 별명으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "허벌나게(전라도-강조부사-밈)",
+   "short_id": "3m9e9a8p",
+   "title": "허벌나게(전라도 강조부사 밈)",
+   "aliases": [
+    "허벌나다"
+   ],
+   "summary": "'엄청나게'라는 뜻의 전라도식 강조부사 밈",
+   "usage_note": "사투리 패러디에서 강조어로 흔히 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "뭐라카노(경상도-사투리-밈)",
+   "short_id": "bpfgn4yn",
+   "title": "뭐라카노(경상도 사투리 밈)",
+   "aliases": [
+    "뭐라 하노"
+   ],
+   "summary": "'뭐라고 하는거야?'라는 뜻의 경상도 사투리, 사투리 퀴즈의 단골 문구",
+   "usage_note": "사투리 소개나 퀴즈 콘텐츠에서 대표 예문으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "소년가장(롤갤)",
+   "short_id": "kpm9zcx6",
+   "title": "소년가장(롤갤)",
+   "aliases": [
+    "소년가장 밈"
+   ],
+   "summary": "부진한 팀을 홀로 이끄는 어린 선수를 이르는 롤 밈",
+   "usage_note": "어린 선수의 고군분투를 응원할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "몬스터볼, 가랏!",
+   "short_id": "hbvmdsp4",
+   "title": "몬스터볼, 가랏!",
+   "aliases": [],
+   "summary": "포켓몬 더빙판의 상징적인 포켓몬 소환 구호",
+   "usage_note": "무언가를 던지거나 시작할 때 장난스러운 구호로 패러디",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "망고주스-밈",
+   "short_id": "rdhz2s2j",
+   "title": "망고주스 밈",
+   "aliases": [],
+   "summary": "특정 지역 망고주스가 유명하다며 아이돌을 놀리는 팬덤 밈",
+   "usage_note": "팬과 아이돌 사이의 훈훈한 장난을 이야기할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "고무짜기-영상",
+   "short_id": "ycsgpvm2",
+   "title": "고무짜기 영상",
+   "aliases": [
+    "고무 짜기 품평회"
+   ],
+   "summary": "말랑한 고무를 짜는 영상에 한국 이용자들이 모양·익힘 정도를 평가하는 댓글 놀이가 붙은 밈.",
+   "usage_note": "무관한 영상에 그럴듯한 평가 댓글을 다는 놀이로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "달콤술사-웃음소리",
+   "short_id": "kx4rfc73",
+   "title": "달콤술사 웃음소리",
+   "aliases": [
+    "꺼꺼꺼꺼"
+   ],
+   "summary": "TFT 캐릭터의 웃음소리가 케이크 쌓이는 효과음과 닮았다는 밈",
+   "usage_note": "특정 소리가 다른 소리와 비슷하다고 놀릴 때 인용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "특이하네-희한하네",
+   "short_id": "9r5h4u3y",
+   "title": "특이하네 희한하네",
+   "aliases": [
+    "랄랄 아줌마 밈"
+   ],
+   "summary": "유튜버 랄랄의 중년 여성 캐릭터가 자주 쓰는 감탄사에서 나온 밈",
+   "usage_note": "예상 밖의 상황에 대한 반응으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "신서유기-끝!",
+   "short_id": "p49qveq9",
+   "title": "신서유기 '끝!'",
+   "aliases": [
+    "나영석 끝 멘트",
+    "신서유기 엔딩"
+   ],
+   "summary": "신서유기에서 나영석 PD가 매회 급작스레 외치는 마무리 멘트",
+   "usage_note": "예능 편집 개그 사례로 언급할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "쌀택이형-나-영거같아",
+   "short_id": "b9hygkmg",
+   "title": "쌀택이형 나 영거같아",
+   "aliases": [
+    "쌀택이형",
+    "ㅆㅌㅇㅎㄴㅇㄱㄱ"
+   ],
+   "summary": "어순을 뒤바꾼 도네이션 드립에서 나온 우왁굳 밈",
+   "usage_note": "왁물원 내에서 어순을 일부러 꼬아 말할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "리비리비~",
+   "short_id": "t7nzpdw6",
+   "title": "리비리비~",
+   "aliases": [
+    "최홍림 리비리비",
+    "유후 리비리비"
+   ],
+   "summary": "최홍림(이승환)이 개그콘서트에서 유행시킨 의미 없는 추임새",
+   "usage_note": "뜻 없이 흥을 돋우는 추임새로 패러디할 때 사용",
+   "caution": "없음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "간헐적 단식",
+   "short_id": "q24zewtw",
+   "title": "간헐적 단식",
+   "aliases": [
+    "16:8 다이어트"
+   ],
+   "summary": "하루 중 일정 시간만 음식을 먹는 다이어트 방식",
+   "usage_note": "무난한 다이어트 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "국보급 투수",
+   "short_id": "tvvr76nf",
+   "title": "국보급 투수",
+   "aliases": [
+    "국보 투수"
+   ],
+   "summary": "선동열을 가리키는 최고 투수 별명",
+   "usage_note": "긍정적 별명으로 무난하게 사용 가능. 무등산 폭격기와 같은 인물이나 별개 별명",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나영석 매직",
+   "short_id": "7sbv5jbc",
+   "title": "나영석 매직",
+   "aliases": [],
+   "summary": "불평하던 출연진이 결국 몰입해 즐거워하는 나영석 예능의 반복 패턴",
+   "usage_note": "힘든 미션도 결국 재밌어지는 상황을 표현할 때 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나영석 사단",
+   "short_id": "9q3sa8cg",
+   "title": "나영석 사단",
+   "aliases": [
+    "나영석 사단 배우들"
+   ],
+   "summary": "나영석 PD 예능에 단골로 출연하는 고정 배우·방송인 그룹",
+   "usage_note": "특정 PD 프로그램에 반복 출연하는 배우 그룹을 가리킬 때 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "늑대의 유혹",
+   "short_id": "ze69hn6b",
+   "title": "늑대의 유혹",
+   "aliases": [],
+   "summary": "귀여니의 인터넷 소설 원작 하이틴 로맨스 영화",
+   "usage_note": "향수 섞인 농담으로 무난히 사용 가능.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "달고나 커피",
+   "short_id": "45n9s5cn",
+   "title": "달고나 커피",
+   "aliases": [
+    "달고나 라떼",
+    "Dalgona coffee"
+   ],
+   "summary": "인스턴트커피를 오래 저어 거품 낸 코로나 시기 유행 음료",
+   "usage_note": "무난한 음료 트렌드 언급",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "도하의 기적",
+   "short_id": "r4rfzxjv",
+   "title": "도하의 기적",
+   "aliases": [
+    "도하의 비극(일본 시각)"
+   ],
+   "summary": "1993년 카타르 도하 최종예선에서 이라크의 극적 동점골로 한국이 월드컵 본선에 진출한 사건",
+   "usage_note": "한일전 맥락에서 자주 인용됨",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무지개 회원",
+   "short_id": "9qatqexa",
+   "title": "무지개 회원",
+   "aliases": [],
+   "summary": "나 혼자 산다 출연진 친목 모임을 부르는 애칭",
+   "usage_note": "친한 그룹을 가리킬 때 애정 어린 뉘앙스로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무지성 매수",
+   "short_id": "4n5utgda",
+   "title": "무지성 매수",
+   "aliases": [],
+   "summary": "분석 없이 분위기·소문만으로 매수하는 행위를 비꼬는 신조어",
+   "usage_note": "자기 비하 또는 가벼운 놀림 용도로 무난, 특정인 저격에는 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "바람의 아들",
+   "short_id": "k2vau657",
+   "title": "바람의 아들",
+   "aliases": [],
+   "summary": "이종범을 가리키는 발 빠른 천재 야수 별명",
+   "usage_note": "긍정적 별명으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

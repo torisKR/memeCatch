@@ -1,0 +1,461 @@
+{
+  "slice": 14,
+  "checked_at": "2026-11-30T17:35:56.000Z",
+  "results": [
+    {
+      "meme_slug": "포켓몬빵 열풍",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "최강야구 신드롬",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "페이커는 신이다",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "다이어트 브이로그",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "무한도전 자막개그",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "스타벅스 다이어리 대란",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "결혼작사 이혼작곡(결사곡) 막장 신드롬",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "너였으면 좋겠다 (도깨비)",
+      "decision": "none",
+      "note": "[미확인] tvN DRAMA 공식 도깨비 클립은 많으나(예: https://www.youtube.com/watch?v=d4GaQ30slGI EP6) 이 대사가 나오는 장면임을 설명·자막으로 확인하지 못했다."
+    },
+    {
+      "meme_slug": "싸이월드 폐쇄·사진 유실 사태",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "메타버스-신드롬",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "모여봐요-동물의숲-열풍",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "대나무숲-페이스북-페이지",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "무한도전-조정특집-그랜드파이널",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=ZB_l9qEPZRQ",
+          "platform": "youtube",
+          "external_id": "ZB_l9qEPZRQ",
+          "title": "[8月의 무도] EASY OAR! 내가 봤어! 보는 사람조차 눈시울이 붉어지는 눈물의 조정, 그 마지막＂조정＂파이널 infinite challenge",
+          "channel_name": "올끌 (All of MBClassic)",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 클래식 공식 채널 올끌이 올린 무한도전 조정 특집 마지막 편(방영 2011-08-06, 20분 16초). 영상 중반 11분 30초~15분 사이에 결승 레이스와 결승선 통과(약 14분)가 나온다(시청자 댓글의 타임스탬프와 설명으로 확인)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "무한도전-모내기-특집",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=nMCjtR9SBuM",
+          "platform": "youtube",
+          "external_id": "nMCjtR9SBuM",
+          "title": "Infinite Challenge, Rice Planting #01, 모내기 특집 20070602",
+          "channel_name": "MBCentertainment",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBCentertainment 공식 채널의 무한도전 56회 '모내기 특집(강화도 용두레 마을)' 클립(3분 25초). 설명이 방송일 2007-06-02를 밝혀 입력의 2007년 시기와 일치한다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "무한도전-식스맨-프로젝트",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "모여봐요-동물의-숲-신드롬",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "무한도전-\"무비-무비-무비\"",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "마라탕 열풍",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "수호랑 대란",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "알파고 쇼크",
+      "decision": "none",
+      "note": "[미확인] 구글 딥마인드·바둑TV 등 대국 영상은 있으나 공식 HD 업로드와 쇼크 장면 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "요아정 열풍",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "조현우 신드롬",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "탕후루 신드롬",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "포스트 페이커",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "이수지 성대모사",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "우왁굳 이세계아이돌",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "산리오 캐릭터즈 신드롬",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "트위치 망사용료 화질 저하 사태",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "타블로 학력위조 논란 (타진요 사건)",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "렌고쿠 코쥬로 '기둥' 명대사",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "개발자 대체 밈",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "푸바오 중국 반환",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "푸바오 이름 공모전",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "무궁화 꽃이 피었습니다(오징어게임)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=ByirCSSopew",
+          "platform": "youtube",
+          "external_id": "ByirCSSopew",
+          "title": "다시 시작된 그 게임, 무궁화 꽃이 피었습니다 | 오징어 게임 시즌2 | 넷플릭스",
+          "channel_name": "Netflix Korea 넷플릭스 코리아",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "넷플릭스 코리아 공식 채널의 오징어 게임 시즌2 '무궁화 꽃이 피었습니다' 게임 클립(2024-12-28, 4분 45초). 시즌1(2021) 원본 장면의 공식 클립은 찾지 못해, 같은 구호와 게임이 재등장하는 시즌2 장면을 대신 넣었다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "스트릿 우먼 파이터 신드롬",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "드라마 킹덤 '갓' 패션 열풍",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "이세돌 (이세계아이돌)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "고양이-액체설",
+      "decision": "none",
+      "note": "[이미지] 짤·영상 캡처·화면에서 나온 말로 유래가 된 공식 영상이 아니다."
+    },
+    {
+      "meme_slug": "디지털-디톡스",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "침착맨-누리다",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "허경환-유행어",
+      "decision": "none",
+      "note": "[미확인] MBC 놀면 뭐하니 2026-01-17 방송 클립이 있으나 이 밈이 나오는 장면임을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "침착맨-것이다체",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "별그대-치맥-신드롬",
+      "decision": "none",
+      "note": "[미확인] SBS 공식 별에서 온 그대 클립은 있으나 치맥 장면이 들어 있는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "눈물의-여왕-명대사-밈",
+      "decision": "none",
+      "note": "[미확인] tvN DRAMA 눈물의 여왕 클립은 있으나 어느 대사가 밈인지 특정하지 못했다."
+    },
+    {
+      "meme_slug": "돈쭈 사건",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "얼짱 신드롬",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "쯔양 사이버렉카 사건",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "히밥 대식가 먹방",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "무사(개그콘서트)",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "아마,-이랬을-것입니다",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "용서-드립",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "부캐-신드롬",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=w_T1h4loOWI",
+          "platform": "youtube",
+          "external_id": "w_T1h4loOWI",
+          "title": "[엠돌핀]  유재석 '안동역에서' 데뷔무대♬♪ 이젠 유산슬이라 불러주세요😎  l 놀면뭐하니ㅣ엠돌핀",
+          "channel_name": "MBCentertainment",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 공식 채널이 2019-09-24 올린 '놀면 뭐하니?' 유재석 '안동역에서' 유산슬 데뷔 무대 클립(14분 35초). 영상 전체가 유산슬 데뷔 구성이며 9분대에 '유산슬' 이름을 부르는 대목이 나온다(시청자 댓글 타임스탬프로 확인)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "우리-것은-소중한-것이여",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "제 업무 범위 밖의 일입니다",
+      "decision": "none",
+      "note": "[미확인] KBS Drama 공식 직장의 신 1회(https://www.youtube.com/watch?v=LWk39zZUYJc)는 임베드가 막혀 있고 maxresdefault도 404다."
+    },
+    {
+      "meme_slug": "썰-풀다",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "걍-회사-가는-나",
+      "decision": "none",
+      "note": "[이미지] 짤·영상 캡처·화면에서 나온 말로 유래가 된 공식 영상이 아니다."
+    },
+    {
+      "meme_slug": "[속보]/[단독] 드립",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "경고-(1회)-드립니다",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "1.23-정전사건",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "미스트롯2-양지은-신드롬",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=yE8hNHI5lOY",
+          "platform": "youtube",
+          "external_id": "yE8hNHI5lOY",
+          "title": "[미스트롯2] 함께 고생한 동료들을 위해 부른 양지은의 결승 무대 '붓' #TVCHOSUNJOY #TV조선조이 #미스트롯2 (TV CHOSUN 210304 방송)",
+          "channel_name": "TVCHOSUN JOY",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "TV조선 계열 공식 채널 TVCHOSUN JOY가 2021-03-09 올린 내일은 미스트롯2 결승 무대 양지은 '붓' 클립(7분 45초, 방송일 2021-03-04). 우승을 가른 결승 무대 장면이며 입력의 2021년 시기와 일치한다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "7시(전라도-비하-표현)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "할루시네이션 (AI 환각)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "저는 AI 언어모델이므로",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "이거 AI 아니냐 밈",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "문복희 ASMR 먹방",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "페이커 GOAT",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "MBTI 검사 열풍",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "OO충-신조어-현상-(일베충·맘충·설명충)",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "PC방 신드롬",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "하니-국감-SNL-패러디-논란",
+      "decision": "none",
+      "note": "[미확인] 영상이 있을 법하나 공식 HD 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "따효니",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "치팅데이",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "말이야 방구야",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "픽창 승리",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "OO장인",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "공방",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "군싹",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "글쿤",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "노잼",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "닉값",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·줄임말·팬덤 표현으로 유래가 된 단일 영상이 없다."
+    }
+  ]
+}

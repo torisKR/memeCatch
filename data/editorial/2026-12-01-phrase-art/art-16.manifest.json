@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-16",
+  "items": [
+    {
+      "slug": "심심이 (심심이체)",
+      "short_id": "hjv4rwth",
+      "file": "images/hjv4rwth.jpg",
+      "text": "심심이 (심심이체)",
+      "method": "imagegen_text",
+      "motif": "서로 엇갈린 말풍선 두 개",
+      "checked": true
+    },
+    {
+      "slug": "개통령(강형욱)",
+      "short_id": "2hnancn3",
+      "file": "images/2hnancn3.jpg",
+      "text": "개통령(강형욱)",
+      "method": "imagegen_text",
+      "motif": "강아지 발자국",
+      "checked": true
+    },
+    {
+      "slug": "무쇠팔(최동원)",
+      "short_id": "uj7v82zw",
+      "file": "images/uj7v82zw.jpg",
+      "text": "무쇠팔(최동원)",
+      "method": "imagegen_text",
+      "motif": "야구공",
+      "checked": true
+    },
+    {
+      "slug": "참말로(전라도-부사-밈)",
+      "short_id": "7xnv5r6y",
+      "file": "images/7xnv5r6y.jpg",
+      "text": "참말로(전라도 부사 밈)",
+      "method": "imagegen_text",
+      "motif": "메아리가 퍼지는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "고구마(전개)",
+      "short_id": "c4sy2wb5",
+      "file": "images/c4sy2wb5.jpg",
+      "text": "고구마(전개)",
+      "method": "imagegen_text",
+      "motif": "고구마",
+      "checked": true
+    },
+    {
+      "slug": "땡땡이(수업)",
+      "short_id": "hbq2t5n3",
+      "file": "images/hbq2t5n3.jpg",
+      "text": "땡땡이(수업)",
+      "method": "imagegen_text",
+      "motif": "학교 종",
+      "checked": true
+    },
+    {
+      "slug": "사이다(전개)",
+      "short_id": "eteayxjk",
+      "file": "images/eteayxjk.jpg",
+      "text": "사이다(전개)",
+      "method": "imagegen_text",
+      "motif": "기포가 올라오는 잔",
+      "checked": true
+    },
+    {
+      "slug": "손민수(하다)",
+      "short_id": "7ju9t4re",
+      "file": "images/7ju9t4re.jpg",
+      "text": "손민수(하다)",
+      "method": "imagegen_text",
+      "motif": "겹쳐 놓은 두 옷걸이",
+      "checked": true
+    },
+    {
+      "slug": "추어탕(강지)",
+      "short_id": "ztj4tvdr",
+      "file": "images/ztj4tvdr.jpg",
+      "text": "추어탕(강지)",
+      "method": "imagegen_text",
+      "motif": "김이 오르는 국그릇",
+      "checked": true
+    },
+    {
+      "slug": "정구지(부추-사투리-밈)",
+      "short_id": "sbgexk59",
+      "file": "images/sbgexk59.jpg",
+      "text": "정구지(부추 사투리 밈)",
+      "method": "imagegen_text",
+      "motif": "부추 한 묶음",
+      "checked": true
+    },
+    {
+      "slug": "전집중, ○○의 호흡",
+      "short_id": "a5d6r6r4",
+      "file": "images/a5d6r6r4.jpg",
+      "text": "전집중, ○○의 호흡",
+      "method": "imagegen_text",
+      "motif": "숨결 곡선",
+      "checked": true
+    },
+    {
+      "slug": "드르륵-칵",
+      "short_id": "grypv5sn",
+      "file": "images/grypv5sn.jpg",
+      "text": "드르륵 칵",
+      "method": "imagegen_text",
+      "motif": "바닥을 긁고 미끄러지는 의자",
+      "checked": true
+    },
+    {
+      "slug": "햄부기-밈",
+      "short_id": "qunyp3q8",
+      "file": "images/qunyp3q8.jpg",
+      "text": "햄부기 밈",
+      "method": "imagegen_text",
+      "motif": "작은 햄버거",
+      "checked": true
+    },
+    {
+      "slug": "광안리-대첩",
+      "short_id": "ry623jhw",
+      "file": "images/ry623jhw.jpg",
+      "text": "광안리 대첩",
+      "method": "imagegen_text",
+      "motif": "파도 위 트로피",
+      "checked": true
+    },
+    {
+      "slug": "기계에-졌다",
+      "short_id": "4kw2x4xc",
+      "file": "images/4kw2x4xc.jpg",
+      "text": "기계에 졌다",
+      "method": "imagegen_text",
+      "motif": "오류 표시가 뜬 모니터",
+      "checked": true
+    },
+    {
+      "slug": "돈나무-언니",
+      "short_id": "mgy3ztub",
+      "file": "images/mgy3ztub.jpg",
+      "text": "돈나무 언니",
+      "method": "imagegen_text",
+      "motif": "동전 모양 잎이 난 화분",
+      "checked": true
+    },
+    {
+      "slug": "조용한-퇴사",
+      "short_id": "xm8qdjm2",
+      "file": "images/xm8qdjm2.jpg",
+      "text": "조용한 퇴사",
+      "method": "imagegen_text",
+      "motif": "작은 서류가방",
+      "checked": true
+    },
+    {
+      "slug": "코로나-블루",
+      "short_id": "fwzh89ma",
+      "file": "images/fwzh89ma.jpg",
+      "text": "코로나 블루",
+      "method": "imagegen_text",
+      "motif": "구름과 빗방울",
+      "checked": true
+    },
+    {
+      "slug": "갈테야-갈테야",
+      "short_id": "zzwh4kan",
+      "file": "images/zzwh4kan.jpg",
+      "text": "갈테야 갈테야",
+      "method": "imagegen_text",
+      "motif": "앞으로 굽은 화살표",
+      "checked": true
+    },
+    {
+      "slug": "대발이-아버지",
+      "short_id": "wubqkwet",
+      "file": "images/wubqkwet.jpg",
+      "text": "대발이 아버지",
+      "method": "imagegen_text",
+      "motif": "낡은 텔레비전",
+      "checked": true
+    },
+    {
+      "slug": "배그전-굽는다",
+      "short_id": "s7fvc3sj",
+      "file": "images/s7fvc3sj.jpg",
+      "text": "배그전 굽는다",
+      "method": "imagegen_text",
+      "motif": "반복 화살표가 감싼 게임패드",
+      "checked": true
+    },
+    {
+      "slug": "봄바람-왱왱왱",
+      "short_id": "ua4vgf5y",
+      "file": "images/ua4vgf5y.jpg",
+      "text": "봄바람 왱왱왱",
+      "method": "imagegen_text",
+      "motif": "바람에 날리는 꽃잎",
+      "checked": true
+    },
+    {
+      "slug": "사무실-지박령",
+      "short_id": "3hww5rq3",
+      "file": "images/3hww5rq3.jpg",
+      "text": "사무실 지박령",
+      "method": "imagegen_text",
+      "motif": "불 켜진 책상 스탠드",
+      "checked": true
+    },
+    {
+      "slug": "스맨파-줄행랑",
+      "short_id": "84ch92d8",
+      "file": "images/84ch92d8.jpg",
+      "text": "스맨파 줄행랑",
+      "method": "imagegen_text",
+      "motif": "달리는 운동화",
+      "checked": true
+    },
+    {
+      "slug": "쩜쩜쩜-살인마",
+      "short_id": "e8hugy9m",
+      "file": "images/e8hugy9m.jpg",
+      "text": "쩜쩜쩜 살인마",
+      "method": "imagegen_text",
+      "motif": "점 세 개가 담긴 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "강형욱-탭댄스좌",
+      "short_id": "9g6zrtdq",
+      "file": "images/9g6zrtdq.jpg",
+      "text": "강형욱 탭댄스좌",
+      "method": "imagegen_text",
+      "motif": "탭댄스 구두",
+      "checked": true
+    },
+    {
+      "slug": "그러를-그러세요",
+      "short_id": "42q4kvhq",
+      "file": "images/42q4kvhq.jpg",
+      "text": "그러를 그러세요",
+      "method": "imagegen_text",
+      "motif": "한쪽으로 난 화살표",
+      "checked": true
+    },
+    {
+      "slug": "에이씨-기분이다",
+      "short_id": "tr7sn9a8",
+      "file": "images/tr7sn9a8.jpg",
+      "text": "에이씨 기분이다",
+      "method": "imagegen_text",
+      "motif": "작은 축하 폭죽",
+      "checked": true
+    },
+    {
+      "slug": "이마트-국민가격",
+      "short_id": "wf522a77",
+      "file": "images/wf522a77.jpg",
+      "text": "이마트 국민가격",
+      "method": "imagegen_text",
+      "motif": "아래쪽 화살표가 찍힌 가격표",
+      "checked": true
+    },
+    {
+      "slug": "세뱃돈-인플레이션",
+      "short_id": "q37n9vv8",
+      "file": "images/q37n9vv8.jpg",
+      "text": "세뱃돈 인플레이션",
+      "method": "imagegen_text",
+      "motif": "위로 향하는 화살표가 붙은 봉투",
+      "checked": true
+    },
+    {
+      "slug": "현주엽-다이어트-성공",
+      "short_id": "vmjxc753",
+      "file": "images/vmjxc753.jpg",
+      "text": "현주엽 다이어트 성공",
+      "method": "imagegen_text",
+      "motif": "체크 표시가 있는 체중계",
+      "checked": true
+    },
+    {
+      "slug": "이멤버-리멤버-포에버",
+      "short_id": "aujrt7c3",
+      "file": "images/aujrt7c3.jpg",
+      "text": "이멤버 리멤버 포에버",
+      "method": "imagegen_text",
+      "motif": "맞물린 고리 세 개",
+      "checked": true
+    },
+    {
+      "slug": "건축물-리뷰-밈",
+      "short_id": "y3gkzypu",
+      "file": "images/y3gkzypu.jpg",
+      "text": "건축물 리뷰 밈",
+      "method": "imagegen_text",
+      "motif": "별이 붙은 건물",
+      "checked": true
+    },
+    {
+      "slug": "블로그-제목-밈",
+      "short_id": "nnguxwwk",
+      "file": "images/nnguxwwk.jpg",
+      "text": "블로그 제목 밈",
+      "method": "imagegen_text",
+      "motif": "종이 한 장과 연필",
+      "checked": true
+    },
+    {
+      "slug": "킥플립-계훈-버블",
+      "short_id": "ubbe9xyu",
+      "file": "images/ubbe9xyu.jpg",
+      "text": "킥플립 계훈 버블",
+      "method": "imagegen_text",
+      "motif": "말풍선에 담긴 음표",
+      "checked": true
+    },
+    {
+      "slug": "여자가-봐도-설렌다",
+      "short_id": "g3by4gdf",
+      "file": "images/g3by4gdf.jpg",
+      "text": "여자가 봐도 설렌다",
+      "method": "imagegen_text",
+      "motif": "심장이 뛰는 모양의 하트",
+      "checked": true
+    },
+    {
+      "slug": "은지원-천재-아니면-바보",
+      "short_id": "bgvrfgc8",
+      "file": "images/bgvrfgc8.jpg",
+      "text": "은지원 천재 아니면 바보",
+      "method": "imagegen_text",
+      "motif": "갈림길 화살표",
+      "checked": true
+    },
+    {
+      "slug": "케이팝-데몬-헌터스-세상을-구했다-밈",
+      "short_id": "pcncy97e",
+      "file": "images/pcncy97e.jpg",
+      "text": "케이팝 데몬 헌터스 세상을 구했다 밈",
+      "method": "imagegen_text",
+      "motif": "음표가 뜬 지구본",
+      "checked": true
+    },
+    {
+      "slug": "우리가-돈이-없지-가오가-없냐",
+      "short_id": "qejxp2pd",
+      "file": "images/qejxp2pd.jpg",
+      "text": "우리가 돈이 없지 가오가 없냐",
+      "method": "imagegen_text",
+      "motif": "별 배지",
+      "checked": true
+    },
+    {
+      "slug": "종근당-속청-나-소화-다-됐어요",
+      "short_id": "4wupfjkv",
+      "file": "images/4wupfjkv.jpg",
+      "text": "종근당 속청 나 소화 다 됐어요",
+      "method": "imagegen_text",
+      "motif": "체크 표시가 있는 접시",
+      "checked": true
+    },
+    {
+      "slug": "가문의-영광---가문의-영광을-위하여!",
+      "short_id": "r7gv8gwb",
+      "file": "images/r7gv8gwb.jpg",
+      "text": "가문의 영광 - 가문의 영광을 위하여!",
+      "method": "imagegen_text",
+      "motif": "건배하는 잔 두 개",
+      "checked": true
+    },
+    {
+      "slug": "디셈버-(이대호)",
+      "short_id": "uhpez8vp",
+      "file": "images/uhpez8vp.jpg",
+      "text": "디셈버 (이대호)",
+      "method": "imagegen_text",
+      "motif": "별이 붙은 야구공",
+      "checked": true
+    },
+    {
+      "slug": "형저메-(최희섭)",
+      "short_id": "85stvb3b",
+      "file": "images/85stvb3b.jpg",
+      "text": "형저메 (최희섭)",
+      "method": "imagegen_text",
+      "motif": "야구 글러브",
+      "checked": true
+    },
+    {
+      "slug": "여사친/남사친",
+      "short_id": "bahg7942",
+      "file": "images/bahg7942.jpg",
+      "text": "여사친/남사친",
+      "method": "imagegen_text",
+      "motif": "나란한 말풍선 두 개",
+      "checked": true
+    },
+    {
+      "slug": "직진남/직진녀",
+      "short_id": "v7vkmzmq",
+      "file": "images/v7vkmzmq.jpg",
+      "text": "직진남/직진녀",
+      "method": "imagegen_text",
+      "motif": "하트 옆의 직선 화살표",
+      "checked": true
+    },
+    {
+      "slug": "품절남/품절녀",
+      "short_id": "8kyhxeff",
+      "file": "images/8kyhxeff.jpg",
+      "text": "품절남/품절녀",
+      "method": "imagegen_text",
+      "motif": "맞물린 반지 두 개",
+      "checked": true
+    },
+    {
+      "slug": "영크크·늙크크",
+      "short_id": "swd3qg7n",
+      "file": "images/swd3qg7n.jpg",
+      "text": "영크크·늙크크",
+      "method": "imagegen_overlay",
+      "motif": "크기가 다른 웃는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "유교걸·유교보이",
+      "short_id": "hf7tyuat",
+      "file": "images/hf7tyuat.jpg",
+      "text": "유교걸·유교보이",
+      "method": "imagegen_text",
+      "motif": "예의 바른 인사를 뜻하는 리본",
+      "checked": true
+    },
+    {
+      "slug": "추구미·도달가능미",
+      "short_id": "t6zmvpbk",
+      "file": "images/t6zmvpbk.jpg",
+      "text": "추구미·도달가능미",
+      "method": "imagegen_text",
+      "motif": "다른 높이에 놓인 별 두 개",
+      "checked": true
+    },
+    {
+      "slug": "유재석·강호동 조합",
+      "short_id": "tk9ujnt8",
+      "file": "images/tk9ujnt8.jpg",
+      "text": "유재석·강호동 조합",
+      "method": "imagegen_text",
+      "motif": "나란한 마이크 두 개",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

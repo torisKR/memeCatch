@@ -83,6 +83,20 @@ test.describe("the meme card", () => {
     await expect(art.locator("[data-meme-card-bubble]")).toHaveCount(1);
   });
 
+  // A phrase card (DESIGN.md §21): the art is the phrase, so the card says it
+  // is a phrase, asks what it means and offers the way in.
+  test("a phrase card says what it is and leads to the meaning", async ({ page }) => {
+    await stubOutside(page, { stills: true });
+    const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==", "base64");
+    await page.route(/\/api\/media\/meme-card-art\/pgb2art1\.webp/, (route) => route.fulfill({ status: 200, contentType: "image/png", body: png }));
+    await open(page, "/collections/beginner");
+    const art = card(page, "그림 카드 밈");
+    await expect(art.getByRole("img", { name: "그림 카드 밈 뜻 — 유행어 카드" })).toHaveCount(1);
+    await expect(art.getByText("유행어", { exact: true })).toBeVisible();
+    await expect(art.getByText("무슨 뜻일까요?")).toBeVisible();
+    await expect(art.getByText("뜻 보기")).toBeVisible();
+  });
+
   // A test of its own: a still loaded once may come from the browser's cache.
   test("shows the poster when a video's still does not load", async ({ page }) => {
     await stubOutside(page, { stills: false });
@@ -233,7 +247,7 @@ test.describe("the weekly digest", () => {
     await stubOutside(page);
     await recordGaEvents(page);
     await open(page, "/weekly");
-    await expect(page.getByText("집계 중")).toBeVisible();
+    await expect(page.getByText("집계 중")).toHaveCount(0);
     const trending = page.locator("section").filter({ has: page.getByRole("heading", { name: "지금 가장 뜨거운 밈" }) });
     await expect(trending.getByRole("link")).toHaveCount(10);
     await expect(page.getByRole("heading", { name: "새로 등록된 밈" })).toBeVisible();

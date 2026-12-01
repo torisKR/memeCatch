@@ -1,0 +1,635 @@
+{
+ "batch": "phrase-art-11",
+ "memes": [
+  {
+   "slug": "삼귀다",
+   "short_id": "bkd2bn7h",
+   "title": "삼귀다",
+   "aliases": [],
+   "summary": "사귀기 전 썸 타는 단계를 뜻하는 신조어 동사",
+   "usage_note": "썸 타는 단계의 관계를 설명할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "수능엿",
+   "short_id": "d7nps8qj",
+   "title": "수능엿",
+   "aliases": [
+    "수능 엿 선물"
+   ],
+   "summary": "수험생에게 '찰싹 붙으라'는 의미로 엿을 선물하는 한국 특유의 세시풍속형 밈",
+   "usage_note": "수능 응원 문화 설명에 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스몸비",
+   "short_id": "kvjebzwx",
+   "title": "스몸비",
+   "aliases": [
+    "smombie"
+   ],
+   "summary": "스마트폰을 보며 좀비처럼 걷는 사람을 이르는 말",
+   "usage_note": "스마트폰을 보며 걷는 위험한 습관을 지적할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스벅각",
+   "short_id": "4r83cvbt",
+   "title": "스벅각",
+   "aliases": [],
+   "summary": "스타벅스가 당기는 상황을 뜻하는 신조어",
+   "usage_note": "가벼운 또래 대화체 표현, 격식 있는 자리에서는 어색할 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "슬세권",
+   "short_id": "hv2hsw7x",
+   "title": "슬세권",
+   "aliases": [
+    "슬리퍼세권"
+   ],
+   "summary": "슬리퍼 차림으로 편의시설을 이용할 수 있는 주거 권역",
+   "usage_note": "동네 편의성을 자랑하거나 집을 소개할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "시성비",
+   "short_id": "qxkea7q2",
+   "title": "시성비",
+   "aliases": [
+    "시간 대비 성능"
+   ],
+   "summary": "가격이 아닌 시간 대비 효율을 따지는 소비 기준을 이르는 말",
+   "usage_note": "시간을 아끼는 효율적인 소비·선택을 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "십식이",
+   "short_id": "bxgbcxt8",
+   "title": "십식이",
+   "aliases": [],
+   "summary": "하루 열 끼 먹는다는 펭수의 별명",
+   "usage_note": "대식가를 놀리듯 부를 때 애정 어린 뉘앙스로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "싸이질",
+   "short_id": "8eyz5kna",
+   "title": "싸이질",
+   "aliases": [],
+   "summary": "미니홈피를 꾸미고 들여다보는 데 몰두하던 행위",
+   "usage_note": "무난한 자조적 표현.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "안읽씹",
+   "short_id": "3hd5n5g8",
+   "title": "안읽씹",
+   "aliases": [
+    "안 읽고 씹기"
+   ],
+   "summary": "메시지를 일부러 읽지 않은 채로 두는 행동을 이르는 말",
+   "usage_note": "의도적으로 메시지를 확인하지 않는 상황을 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "애빼시",
+   "short_id": "fa4vzxye",
+   "title": "애빼시",
+   "aliases": [
+    "애교 빼면 시체"
+   ],
+   "summary": "애교가 없으면 아무것도 아니라는 뜻",
+   "usage_note": "애교 많은 사람을 놀리듯 칭찬할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "어그로",
+   "short_id": "k8dkf8h7",
+   "title": "어그로",
+   "aliases": [
+    "어그로 끌다"
+   ],
+   "summary": "관심을 끌기 위해 일부러 시비나 자극적 언행을 하는 행위",
+   "usage_note": "논쟁을 유발하는 언행을 지적할 때 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "어남택",
+   "short_id": "7db2yge6",
+   "title": "어남택",
+   "aliases": [
+    "어차피 남편은 택이"
+   ],
+   "summary": "응팔에서 나온 '어차피 남편은 택이'의 줄임말",
+   "usage_note": "응팔 남편 논쟁을 언급할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "얼불노",
+   "short_id": "aa9pqnqn",
+   "title": "얼불노",
+   "aliases": [
+    "얼어붙은 불타는 노력"
+   ],
+   "summary": "실패해도 포기하지 않는 노력을 뜻하는 줄임말",
+   "usage_note": "게임·스트리밍 커뮤니티 용어라 모르는 사람에겐 설명이 필요함",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "얼죽신",
+   "short_id": "wt2v4ahv",
+   "title": "얼죽신",
+   "aliases": [
+    "얼어죽어도 신축"
+   ],
+   "summary": "낡고 불편해도 신축 아파트를 고집하는 선호를 이르는 말",
+   "usage_note": "신축 아파트 선호 현상을 이야기할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "엔데믹",
+   "short_id": "5rkjc264",
+   "title": "엔데믹",
+   "aliases": [],
+   "summary": "감염병이 풍토병처럼 일상화된 상태를 뜻하는 말",
+   "usage_note": "방역 완화 국면을 가리키는 시사 용어로 무난하게 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "역체롤",
+   "short_id": "qwrn48vs",
+   "title": "역체롤",
+   "aliases": [
+    "역대급 롤 선수"
+   ],
+   "summary": "역대 최고의 리그오브레전드 선수를 뜻하는 줄임말",
+   "usage_note": "특정 선수 팬덤 사이 논쟁 소지가 있을 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "오픈런",
+   "short_id": "ps3jxtab",
+   "title": "오픈런",
+   "aliases": [
+    "오픈런",
+    "Open Run"
+   ],
+   "summary": "매장 오픈 시간에 맞춰 달려가 한정 상품을 사는 줄서기 문화",
+   "usage_note": "한정판이나 인기 상품을 사기 위해 줄서는 상황을 표현할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "온택트",
+   "short_id": "pkbjswg6",
+   "title": "온택트",
+   "aliases": [
+    "온택트",
+    "Ontact"
+   ],
+   "summary": "비대면(언택트)에 온라인 연결을 더한 코로나 시대 신조어",
+   "usage_note": "비대면이지만 온라인으로 연결되는 활동을 소개할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "완전체",
+   "short_id": "3d89scxd",
+   "title": "완전체",
+   "aliases": [
+    "완전체 컴백"
+   ],
+   "summary": "그룹 멤버 전원이 모두 모인 상태를 가리키는 팬덤 용어",
+   "usage_note": "무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "요섹남",
+   "short_id": "qcsv7tcn",
+   "title": "요섹남",
+   "aliases": [
+    "요리하는 섹시한 남자"
+   ],
+   "summary": "냉장고를 부탁해가 유행시킨 '요리 잘하는 매력적인 남자' 신조어",
+   "usage_note": "요리 잘하는 사람을 칭찬할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우생순",
+   "short_id": "szt6rcma",
+   "title": "우생순",
+   "aliases": [
+    "우리 생애 최고의 순간"
+   ],
+   "summary": "우리 생애 최고의 순간의 줄임말",
+   "usage_note": "감동적인 언더독 서사를 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "웃프다",
+   "short_id": "qzdygedj",
+   "title": "웃프다",
+   "aliases": [
+    "웃프다",
+    "웃픈"
+   ],
+   "summary": "웃기면서도 슬픈 상황을 동시에 표현하는 신조어",
+   "usage_note": "안쓰럽지만 웃음이 나는 상황을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "월요병",
+   "short_id": "wpk8tb6h",
+   "title": "월요병",
+   "aliases": [
+    "먼데이 블루"
+   ],
+   "summary": "주말이 끝나고 월요일 출근을 앞두고 겪는 무기력증을 이르는 오래된 직장인 용어",
+   "usage_note": "직장인 공감 소재로 자주 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "유느님",
+   "short_id": "ebqrgca7",
+   "title": "유느님",
+   "aliases": [],
+   "summary": "유재석의 진행력과 인성을 신격화해 부르는 애칭",
+   "usage_note": "존경·농담 섞인 애칭으로 무난히 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "윾다리",
+   "short_id": "kxsarq76",
+   "title": "윾다리",
+   "aliases": [],
+   "summary": "유영혁이 다리 구간에서 완전히 멈춰버린 사고 장면",
+   "usage_note": "특정 구간에서 반복되는 실수를 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "인생샷",
+   "short_id": "sc2sb2vf",
+   "title": "인생샷",
+   "aliases": [],
+   "summary": "인생에서 가장 잘 나온 사진을 뜻하는 SNS 용어",
+   "usage_note": "일상적으로 무난하게 쓸 수 있는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "일잘러",
+   "short_id": "m6zfswwv",
+   "title": "일잘러",
+   "aliases": [
+    "일 잘하는 사람"
+   ],
+   "summary": "업무를 능숙하고 효율적으로 처리하는 사람을 이르는 말",
+   "usage_note": "업무 역량이 뛰어난 동료를 칭찬할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "임진록",
+   "short_id": "pnkp43em",
+   "title": "임진록",
+   "aliases": [],
+   "summary": "임요환과 이윤열의 라이벌전을 가리키는 별칭",
+   "usage_note": "스타크래프트 올드팬 사이에서 통하는 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "자기님",
+   "short_id": "v27g2v5b",
+   "title": "자기님",
+   "aliases": [],
+   "summary": "유퀴즈온더블럭에서 유재석이 쓰는 친근한 호칭",
+   "usage_note": "다정한 호칭 패러디, 실제 사용 시 나이차에 따른 예의는 고려 필요.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "자낳괴",
+   "short_id": "zfjsefsw",
+   "title": "자낳괴",
+   "aliases": [],
+   "summary": "돈을 위해서라면 뭐든 하는 사람을 이르는 자조·풍자 표현",
+   "usage_note": "풍자 섞인 유머 표현, 상대를 진지하게 비난하는 맥락에서는 부적절",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "자소설",
+   "short_id": "7aezgyg9",
+   "title": "자소설",
+   "aliases": [
+    "자소서+소설"
+   ],
+   "summary": "과장되게 포장해 쓴 자기소개서를 소설에 빗댄 말",
+   "usage_note": "자기소개서를 과장해서 썼을 때 자조적으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "자퇴각",
+   "short_id": "kb4srhmm",
+   "title": "자퇴각",
+   "aliases": [
+    "자퇴각이다"
+   ],
+   "summary": "학교를 그만두고 싶을 만큼 창피하거나 답답한 상황을 뜻하는 신조어",
+   "usage_note": "가벼운 자조 표현으로 친구끼리 편하게 쓸 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "잠뜨롤",
+   "short_id": "b8f83qjx",
+   "title": "잠뜨롤",
+   "aliases": [
+    "잠뜰컨트롤",
+    "ㅈㄸㄹ"
+   ],
+   "summary": "마인크래프트 크리에이터 잠뜰의 뜻밖의 컨트롤 실력을 가리키는 밈",
+   "usage_note": "의외로 게임을 잘하는 모습을 칭찬할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "점메추",
+   "short_id": "s7ccn5zn",
+   "title": "점메추",
+   "aliases": [
+    "점심메뉴추천"
+   ],
+   "summary": "'점심 메뉴 추천'의 줄임말",
+   "usage_note": "점심 메뉴를 정하지 못했을 때 질문으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "주드럼",
+   "short_id": "js6nxygu",
+   "title": "주드럼",
+   "aliases": [
+    "주르르드럼",
+    "ㅈㄷㄹ"
+   ],
+   "summary": "주르르가 오디션 때 드럼을 격렬히 치던 모습에서 나온 밈",
+   "usage_note": "주르르의 열정적인 모습을 가리킬 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "주린이",
+   "short_id": "7yzdntpf",
+   "title": "주린이",
+   "aliases": [
+    "주린이",
+    "주식어린이"
+   ],
+   "summary": "주식과 어린이를 합쳐 주식 초보 투자자를 부르는 신조어",
+   "usage_note": "투자 초보임을 겸손하게 소개할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "지린다",
+   "short_id": "bczv84k9",
+   "title": "지린다",
+   "aliases": [
+    "지린다",
+    "지렸다"
+   ],
+   "summary": "너무 놀랍거나 대단해서 오줌을 지릴 정도라는 감탄 표현",
+   "usage_note": "믿기 힘들 정도로 대단한 것을 봤을 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "지무비",
+   "short_id": "qh8baee7",
+   "title": "지무비",
+   "aliases": [],
+   "summary": "영화·드라마 결말포함 요약 콘텐츠로 유명한 유튜브 채널",
+   "usage_note": "영화 결말 요약 콘텐츠 장르를 얘기할 때 대표 채널로 언급",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "지옥철",
+   "short_id": "v6342c7g",
+   "title": "지옥철",
+   "aliases": [
+    "출근 지옥철"
+   ],
+   "summary": "승객이 극도로 몰려 지옥 같은 출퇴근 지하철을 이르는 말",
+   "usage_note": "혼잡한 출퇴근길을 한탄할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "짠테크",
+   "short_id": "e43hd3pj",
+   "title": "짠테크",
+   "aliases": [
+    "앱테크",
+    "절약재테크",
+    "짠순이 재테크"
+   ],
+   "summary": "불필요한 지출을 줄여 절약하는 재테크 방식",
+   "usage_note": "절약 노하우를 공유하거나 소비 습관을 이야기할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "짹짹이",
+   "short_id": "kxhgkgp7",
+   "title": "짹짹이",
+   "aliases": [
+    "트위터 애칭"
+   ],
+   "summary": "트위터를 새 지저귀는 소리에 빗대 귀엽게 부르는 팬덤 애칭",
+   "usage_note": "트위터를 친근하게 지칭할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "쩌리짱",
+   "short_id": "rhv2ja76",
+   "title": "쩌리짱",
+   "aliases": [],
+   "summary": "무한도전 초기 하하의 조연·2인자 캐릭터 별명",
+   "usage_note": "무한도전 초기 하하 캐릭터를 회고할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "카공족",
+   "short_id": "yw28kzjq",
+   "title": "카공족",
+   "aliases": [],
+   "summary": "카페에서 장시간 공부·업무하는 사람들을 이르는 말",
+   "usage_note": "대체로 무난하나 카페 이용 매너 논쟁과 엮으면 예민해질 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "커여워",
+   "short_id": "vggzgpuw",
+   "title": "커여워",
+   "aliases": [
+    "귀여워 야민정음"
+   ],
+   "summary": "'귀여워'를 모양이 비슷한 글자로 바꾼 야민정음 표현",
+   "usage_note": "귀여운 대상을 장난스럽게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "코시국",
+   "short_id": "ta97zcse",
+   "title": "코시국",
+   "aliases": [],
+   "summary": "코로나19가 지배한 비상 시국을 줄여 부르는 말",
+   "usage_note": "이제는 과거형으로 그 시절을 회고할 때 주로 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "콜건적",
+   "short_id": "qyvr2jcs",
+   "title": "콜건적",
+   "aliases": [
+    "콜라는 제로콜라로 건강하게 적당히"
+   ],
+   "summary": "다른 음식은 다 먹으면서 콜라만 제로콜라를 고집하는 사람을 가리키는 신조어",
+   "usage_note": "건강을 챙기는 척하는 모순적 식습관을 놀릴 때 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "키캉스",
+   "short_id": "4vhxyzxc",
+   "title": "키캉스",
+   "aliases": [],
+   "summary": "아이와 함께 즐기는 근거리 짧은 휴가를 뜻하는 신조어",
+   "usage_note": "육아·여행 콘텐츠에서 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "킹받네",
+   "short_id": "e28sx8mw",
+   "title": "킹받네",
+   "aliases": [
+    "킹받다",
+    "ㅋㅂㄴ"
+   ],
+   "summary": "'열받다'를 '킹'으로 과장해 강조한 신조어",
+   "usage_note": "친구와의 대화나 SNS에서 살짝 과장된 분노·황당함을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "킹받다",
+   "short_id": "vv3kkcfv",
+   "title": "킹받다",
+   "aliases": [
+    "킹받네",
+    "킹받아",
+    "킹받았다"
+   ],
+   "summary": "매우 화가 난다는 뜻으로 '열받다'를 과장한 신조어",
+   "usage_note": "짜증나거나 어이없는 상황을 가볍게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "탕진잼",
+   "short_id": "5mpe4rek",
+   "title": "탕진잼",
+   "aliases": [
+    "탕진하는 재미"
+   ],
+   "summary": "소소하게 돈을 쓰며 느끼는 재미를 뜻하는 신조어",
+   "usage_note": "작은 사치를 즐긴다고 유쾌하게 말할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

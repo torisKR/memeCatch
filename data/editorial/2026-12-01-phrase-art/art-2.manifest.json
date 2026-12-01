@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-2",
+  "items": [
+    {
+      "slug": "지름신",
+      "short_id": "4fuxkzs7",
+      "file": "images/4fuxkzs7.jpg",
+      "text": "지름신",
+      "method": "imagegen_text",
+      "motif": "쇼핑 카트",
+      "checked": true
+    },
+    {
+      "slug": "쯔유소",
+      "short_id": "pkqj9syn",
+      "file": "images/pkqj9syn.jpg",
+      "text": "쯔유소",
+      "method": "imagegen_text",
+      "motif": "음료가 담긴 유리잔",
+      "checked": true
+    },
+    {
+      "slug": "책없쾌",
+      "short_id": "qkts8872",
+      "file": "images/qkts8872.jpg",
+      "text": "책없쾌",
+      "method": "imagegen_text",
+      "motif": "야구공",
+      "checked": true
+    },
+    {
+      "slug": "초성체",
+      "short_id": "32v5hkm3",
+      "file": "images/32v5hkm3.jpg",
+      "text": "초성체",
+      "method": "imagegen_text",
+      "motif": "말풍선",
+      "checked": true
+    },
+    {
+      "slug": "최애캐",
+      "short_id": "p3zdatak",
+      "file": "images/p3zdatak.jpg",
+      "text": "최애캐",
+      "method": "imagegen_text",
+      "motif": "별이 들어간 하트",
+      "checked": true
+    },
+    {
+      "slug": "취켓팅",
+      "short_id": "j3tqbc9u",
+      "file": "images/j3tqbc9u.jpg",
+      "text": "취켓팅",
+      "method": "imagegen_text",
+      "motif": "화살표로 둘러싼 티켓",
+      "checked": true
+    },
+    {
+      "slug": "츤데레",
+      "short_id": "nxxd8atv",
+      "file": "images/nxxd8atv.jpg",
+      "text": "츤데레",
+      "method": "imagegen_text",
+      "motif": "눈송이가 붙은 하트",
+      "checked": true
+    },
+    {
+      "slug": "치느님",
+      "short_id": "b8a56wbg",
+      "file": "images/b8a56wbg.jpg",
+      "text": "치느님",
+      "method": "imagegen_text",
+      "motif": "빛살이 퍼지는 닭다리",
+      "checked": true
+    },
+    {
+      "slug": "치트키",
+      "short_id": "5yx4nu7y",
+      "file": "images/5yx4nu7y.jpg",
+      "text": "치트키",
+      "method": "imagegen_text",
+      "motif": "별 모양 열쇠",
+      "checked": true
+    },
+    {
+      "slug": "테토남",
+      "short_id": "hevckwv6",
+      "file": "images/hevckwv6.jpg",
+      "text": "테토남",
+      "method": "imagegen_text",
+      "motif": "나침반 바늘",
+      "checked": true
+    },
+    {
+      "slug": "통제칸",
+      "short_id": "pmhddx4h",
+      "file": "images/pmhddx4h.jpg",
+      "text": "통제칸",
+      "method": "imagegen_overlay",
+      "motif": "문",
+      "checked": true
+    },
+    {
+      "slug": "퇴마록",
+      "short_id": "drxj4skw",
+      "file": "images/drxj4skw.jpg",
+      "text": "퇴마록",
+      "method": "imagegen_text",
+      "motif": "펼친 책",
+      "checked": true
+    },
+    {
+      "slug": "폰은정",
+      "short_id": "jfbryjdc",
+      "file": "images/jfbryjdc.jpg",
+      "text": "폰은정",
+      "method": "imagegen_text",
+      "motif": "명찰",
+      "checked": true
+    },
+    {
+      "slug": "하줌마",
+      "short_id": "u7f3vveb",
+      "file": "images/u7f3vveb.jpg",
+      "text": "하줌마",
+      "method": "imagegen_text",
+      "motif": "깃털",
+      "checked": true
+    },
+    {
+      "slug": "한턱쏴",
+      "short_id": "3ugrmstp",
+      "file": "images/3ugrmstp.jpg",
+      "text": "한턱쏴",
+      "method": "imagegen_text",
+      "motif": "식당 계산서",
+      "checked": true
+    },
+    {
+      "slug": "핵꿀잼",
+      "short_id": "8suv3fy4",
+      "file": "images/8suv3fy4.jpg",
+      "text": "핵꿀잼",
+      "method": "imagegen_text",
+      "motif": "반짝이는 별",
+      "checked": true
+    },
+    {
+      "slug": "핵이득",
+      "short_id": "r2zsubzc",
+      "file": "images/r2zsubzc.jpg",
+      "text": "핵이득",
+      "method": "imagegen_text",
+      "motif": "별이 새겨진 동전",
+      "checked": true
+    },
+    {
+      "slug": "핵인싸",
+      "short_id": "m9n8uxh2",
+      "file": "images/m9n8uxh2.jpg",
+      "text": "핵인싸",
+      "method": "imagegen_text",
+      "motif": "점과 선을 이은 연결망",
+      "checked": true
+    },
+    {
+      "slug": "헬린이",
+      "short_id": "aepdjcrw",
+      "file": "images/aepdjcrw.jpg",
+      "text": "헬린이",
+      "method": "imagegen_text",
+      "motif": "아령",
+      "checked": true
+    },
+    {
+      "slug": "혼코노",
+      "short_id": "m2vpvmfz",
+      "file": "images/m2vpvmfz.jpg",
+      "text": "혼코노",
+      "method": "imagegen_text",
+      "motif": "스탠드 마이크",
+      "checked": true
+    },
+    {
+      "slug": "환생물",
+      "short_id": "vpv3ufrt",
+      "file": "images/vpv3ufrt.jpg",
+      "text": "환생물",
+      "method": "imagegen_text",
+      "motif": "순환 화살표",
+      "checked": true
+    },
+    {
+      "slug": "회크닉",
+      "short_id": "pfzyjkpp",
+      "file": "images/pfzyjkpp.jpg",
+      "text": "회크닉",
+      "method": "imagegen_text",
+      "motif": "소풍 바구니",
+      "checked": true
+    },
+    {
+      "slug": "후덜덜",
+      "short_id": "ucy3fahb",
+      "file": "images/ucy3fahb.jpg",
+      "text": "후덜덜",
+      "method": "imagegen_text",
+      "motif": "떨림을 나타내는 번개",
+      "checked": true
+    },
+    {
+      "slug": "흑역사",
+      "short_id": "sebuqw5g",
+      "file": "images/sebuqw5g.jpg",
+      "text": "흑역사",
+      "method": "imagegen_text",
+      "motif": "자물쇠가 달린 보관함",
+      "checked": true
+    },
+    {
+      "slug": "힘숨찐",
+      "short_id": "yzxpfpuu",
+      "file": "images/yzxpfpuu.jpg",
+      "text": "힘숨찐",
+      "method": "imagegen_text",
+      "motif": "열린 상자와 빛",
+      "checked": true
+    },
+    {
+      "slug": "간지폭풍",
+      "short_id": "nmfbw76r",
+      "file": "images/nmfbw76r.jpg",
+      "text": "간지폭풍",
+      "method": "imagegen_text",
+      "motif": "소용돌이",
+      "checked": true
+    },
+    {
+      "slug": "께롱께롱",
+      "short_id": "95vzubhd",
+      "file": "images/95vzubhd.jpg",
+      "text": "께롱께롱",
+      "method": "imagegen_text",
+      "motif": "웃는 무대 가면",
+      "checked": true
+    },
+    {
+      "slug": "낄끼빠빠",
+      "short_id": "xg73q6se",
+      "file": "images/xg73q6se.jpg",
+      "text": "낄끼빠빠",
+      "method": "imagegen_text",
+      "motif": "서로 반대 방향의 화살표",
+      "checked": true
+    },
+    {
+      "slug": "내로남불",
+      "short_id": "mrkevd3k",
+      "file": "images/mrkevd3k.jpg",
+      "text": "내로남불",
+      "method": "imagegen_text",
+      "motif": "기울어진 저울",
+      "checked": true
+    },
+    {
+      "slug": "다주하다",
+      "short_id": "d82744ca",
+      "file": "images/d82744ca.jpg",
+      "text": "다주하다",
+      "method": "imagegen_text",
+      "motif": "베개",
+      "checked": true
+    },
+    {
+      "slug": "대프리카",
+      "short_id": "s43h2me2",
+      "file": "images/s43h2me2.jpg",
+      "text": "대프리카",
+      "method": "imagegen_text",
+      "motif": "해",
+      "checked": true
+    },
+    {
+      "slug": "댓망진창",
+      "short_id": "qc6fuq2d",
+      "file": "images/qc6fuq2d.jpg",
+      "text": "댓망진창",
+      "method": "imagegen_text",
+      "motif": "엉킨 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "떡지순례",
+      "short_id": "6ut5g2xw",
+      "file": "images/6ut5g2xw.jpg",
+      "text": "떡지순례",
+      "method": "imagegen_text",
+      "motif": "떡이 든 지도 핀",
+      "checked": true
+    },
+    {
+      "slug": "모태솔로",
+      "short_id": "9eqrydx9",
+      "file": "images/9eqrydx9.jpg",
+      "text": "모태솔로",
+      "method": "imagegen_text",
+      "motif": "가운데 점이 있는 하트",
+      "checked": true
+    },
+    {
+      "slug": "미니홈피",
+      "short_id": "acy77h6t",
+      "file": "images/acy77h6t.jpg",
+      "text": "미니홈피",
+      "method": "imagegen_text",
+      "motif": "지붕이 있는 홈페이지 창",
+      "checked": true
+    },
+    {
+      "slug": "미닝아웃",
+      "short_id": "6s59xpb9",
+      "file": "images/6s59xpb9.jpg",
+      "text": "미닝아웃",
+      "method": "imagegen_text",
+      "motif": "잎이 그려진 장바구니",
+      "checked": true
+    },
+    {
+      "slug": "빼박캔트",
+      "short_id": "8yqx53ku",
+      "file": "images/8yqx53ku.jpg",
+      "text": "빼박캔트",
+      "method": "imagegen_text",
+      "motif": "체크 도장",
+      "checked": true
+    },
+    {
+      "slug": "성지순례",
+      "short_id": "ce5h6eek",
+      "file": "images/ce5h6eek.jpg",
+      "text": "성지순례",
+      "method": "imagegen_text",
+      "motif": "지도 핀",
+      "checked": true
+    },
+    {
+      "slug": "신화창조",
+      "short_id": "aenew46n",
+      "file": "images/aenew46n.jpg",
+      "text": "신화창조",
+      "method": "imagegen_text",
+      "motif": "별이 들어간 응원봉",
+      "checked": true
+    },
+    {
+      "slug": "야민정음",
+      "short_id": "hvhjy6fd",
+      "file": "images/hvhjy6fd.jpg",
+      "text": "야민정음",
+      "method": "imagegen_text",
+      "motif": "겹친 활자 블록",
+      "checked": true
+    },
+    {
+      "slug": "영혁나무",
+      "short_id": "743x43u8",
+      "file": "images/743x43u8.jpg",
+      "text": "영혁나무",
+      "method": "imagegen_text",
+      "motif": "야자수",
+      "checked": true
+    },
+    {
+      "slug": "오시카츠",
+      "short_id": "ewznbhj4",
+      "file": "images/ewznbhj4.jpg",
+      "text": "오시카츠",
+      "method": "imagegen_text",
+      "motif": "하트가 그려진 응원 부채",
+      "checked": true
+    },
+    {
+      "slug": "오조오억",
+      "short_id": "q3dk67kg",
+      "file": "images/q3dk67kg.jpg",
+      "text": "오조오억",
+      "method": "imagegen_text",
+      "motif": "별무리",
+      "checked": true
+    },
+    {
+      "slug": "용준했다",
+      "short_id": "ry2ezqgs",
+      "file": "images/ry2ezqgs.jpg",
+      "text": "용준했다",
+      "method": "imagegen_text",
+      "motif": "스톱워치와 마이크",
+      "checked": true
+    },
+    {
+      "slug": "웃긴대학",
+      "short_id": "cexwrct3",
+      "file": "images/cexwrct3.jpg",
+      "text": "웃긴대학",
+      "method": "imagegen_text",
+      "motif": "학사모",
+      "checked": true
+    },
+    {
+      "slug": "워케이션",
+      "short_id": "gkahe6tk",
+      "file": "images/gkahe6tk.jpg",
+      "text": "워케이션",
+      "method": "imagegen_text",
+      "motif": "해가 떠 있는 노트북",
+      "checked": true
+    },
+    {
+      "slug": "이드기여",
+      "short_id": "mzd2bbv7",
+      "file": "images/mzd2bbv7.jpg",
+      "text": "이드기여",
+      "method": "imagegen_text",
+      "motif": "보석",
+      "checked": true
+    },
+    {
+      "slug": "이세계물",
+      "short_id": "wsg64cfg",
+      "file": "images/wsg64cfg.jpg",
+      "text": "이세계물",
+      "method": "imagegen_text",
+      "motif": "소용돌이가 담긴 포털",
+      "checked": true
+    },
+    {
+      "slug": "잠수타다",
+      "short_id": "sbjz5ggp",
+      "file": "images/sbjz5ggp.jpg",
+      "text": "잠수타다",
+      "method": "imagegen_text",
+      "motif": "물결 위 잠망경",
+      "checked": true
+    },
+    {
+      "slug": "장카설유",
+      "short_id": "kjm8jvxc",
+      "file": "images/kjm8jvxc.jpg",
+      "text": "장카설유",
+      "method": "imagegen_text",
+      "motif": "반짝임 네 개",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

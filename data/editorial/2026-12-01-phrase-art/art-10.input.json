@@ -1,0 +1,641 @@
+{
+ "batch": "phrase-art-10",
+ "memes": [
+  {
+   "slug": "칼퇴",
+   "short_id": "tb7jxmzd",
+   "title": "칼퇴",
+   "aliases": [
+    "칼퇴근"
+   ],
+   "summary": "정시가 되자마자 칼같이 퇴근하는 것",
+   "usage_note": "정시에 퇴근하는 것을 부러워하거나 칭찬할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "케미",
+   "short_id": "6yht4hsy",
+   "title": "케미",
+   "aliases": [
+    "케미스트리",
+    "케미 폭발"
+   ],
+   "summary": "두 사람 사이의 잘 어울리는 조합, 궁합",
+   "usage_note": "잘 어울리는 조합이나 관계를 칭찬할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "쿡방",
+   "short_id": "ktcpm7e4",
+   "title": "쿡방",
+   "aliases": [],
+   "summary": "셰프·요리 예능이 인기를 끌며 생긴 방송 장르 신조어",
+   "usage_note": "요리 예능 얘기할 때 무난히 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "텅장",
+   "short_id": "t7hrdeb2",
+   "title": "텅장",
+   "aliases": [
+    "텅 빈 통장",
+    "텅장인증"
+   ],
+   "summary": "월급 받자마자 텅 비어버리는 통장을 자조적으로 이르는 말",
+   "usage_note": "월급날 잔고 한탄, 소비 자조개그로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "트친",
+   "short_id": "muncp9b5",
+   "title": "트친",
+   "aliases": [],
+   "summary": "트위터에서 친하게 지내는 사이를 뜻하는 줄임말",
+   "usage_note": "트위터 사용자 사이 인간관계 지칭 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "팩폭",
+   "short_id": "rzhzss42",
+   "title": "팩폭",
+   "aliases": [
+    "팩트폭행"
+   ],
+   "summary": "팩트로 상대를 아프게 지적한다는 뜻의 신조어",
+   "usage_note": "무난하게 쓰이지만 상대가 상처받을 수도 있으니 정도 조절 필요",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "펭하",
+   "short_id": "8d2n5bsn",
+   "title": "펭하",
+   "aliases": [
+    "펭하이"
+   ],
+   "summary": "펭수식 반말 인사말 밈",
+   "usage_note": "친근한 인사로 SNS·방송에서 두루 쓰이며 부정적 의미 없음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "필력",
+   "short_id": "b6ze2mbz",
+   "title": "필력",
+   "aliases": [
+    "필력 갑"
+   ],
+   "summary": "글솜씨, 특히 재미있고 설득력 있게 쓰는 능력을 뜻함",
+   "usage_note": "글 잘 쓰는 사람을 칭찬할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "휴덕",
+   "short_id": "n9hg4de4",
+   "title": "휴덕",
+   "aliases": [
+    "휴덕기"
+   ],
+   "summary": "완전히 탈덕하지 않고 잠시 덕질을 쉬는 상태를 뜻하는 말",
+   "usage_note": "일시적으로 덕질을 쉬는 상황을 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "가면비",
+   "short_id": "ra75u8v7",
+   "title": "가면비",
+   "aliases": [
+    "가격 대비 얼굴"
+   ],
+   "summary": "비싸도 직원의 얼굴·태도 덕분에 가격이 아깝지 않게 느껴지는 상황을 가리키는 신조어",
+   "usage_note": "비싼 값을 직원의 매력으로 정당화하는 소비 심리를 가리킬 때 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "갑통알",
+   "short_id": "zbmkzfkr",
+   "title": "갑통알",
+   "aliases": [
+    "갑자기 통장을 보니 알바"
+   ],
+   "summary": "통장 잔고를 보고 알바를 결심하게 되는 상황",
+   "usage_note": "갑자기 돈이 궁해진 상황을 자조적으로 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "갓기업",
+   "short_id": "v74xt6r8",
+   "title": "갓기업",
+   "aliases": [
+    "4.0+ 기업"
+   ],
+   "summary": "직장인 앱 블라인드에서 평점 4.0 이상 만족스러운 회사를 가리키는 표현",
+   "usage_note": "회사 만족도를 논할 때 블라인드 평점 등급을 인용하며 쓴다",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "갓비션",
+   "short_id": "w99kskaj",
+   "title": "갓비션",
+   "aliases": [
+    "GOD 앰비션"
+   ],
+   "summary": "정글러로 전향한 앰비션 강찬용의 안정적 캐리력에 붙은 별명",
+   "usage_note": "옛 정글러 팬 사이 향수 섞인 존칭",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "갓생템",
+   "short_id": "mqtv6782",
+   "title": "갓생템",
+   "aliases": [
+    "갓생 아이템"
+   ],
+   "summary": "갓생을 실천하는 데 도움 되는 제품이나 아이템",
+   "usage_note": "자기계발용 제품 추천, 광고 카피에서 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "관태기",
+   "short_id": "2ht7skt8",
+   "title": "관태기",
+   "aliases": [],
+   "summary": "인간관계에 지쳐 권태를 느끼는 심리를 뜻하는 신조어",
+   "usage_note": "인간관계 스트레스를 설명할 때 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "궁예질",
+   "short_id": "8zq74vyg",
+   "title": "궁예질",
+   "aliases": [
+    "궁예 관심법"
+   ],
+   "summary": "근거 없이 넘겨짚어 상대 속마음을 단정짓는 행위",
+   "usage_note": "상대를 몰아세우는 뉘앙스가 있어 실제 논쟁 중엔 조심스럽게 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그로치",
+   "short_id": "4andm7cd",
+   "title": "그로치",
+   "aliases": [
+    "그렇지",
+    "ㄱㄹㅊ"
+   ],
+   "summary": "우왁굳이 상황이 잘 풀릴 때 외치는 '그렇지'의 발음 변형",
+   "usage_note": "뭔가 예상대로 잘 풀렸을 때 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "금사빠",
+   "short_id": "7y5nwq96",
+   "title": "금사빠",
+   "aliases": [
+    "금방 사랑에 빠지는 사람"
+   ],
+   "summary": "금방 사랑에 빠지는 사람을 이르는 줄임말",
+   "usage_note": "자기소개·농담용으로 무난, 타인을 가볍게 지칭할 때도 큰 문제 없음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "까이스",
+   "short_id": "8wqr6fau",
+   "title": "까이스",
+   "aliases": [
+    "까비나이스",
+    "ㄲㅇㅅ"
+   ],
+   "summary": "로스트아크 방송 중 발음이 꼬여 생긴 한동숙 유행어",
+   "usage_note": "아쉬운 결과를 웃어넘길 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "꽃청춘",
+   "short_id": "rg6sxnbw",
+   "title": "꽃청춘",
+   "aliases": [
+    "꽃보다 청춘"
+   ],
+   "summary": "tvN 예능 꽃보다 청춘을 줄여 부르는 애칭",
+   "usage_note": "방송명을 편하게 줄여 부르는 표현으로 무난하게 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "꿀오프",
+   "short_id": "7jqgk6qh",
+   "title": "꿀오프",
+   "aliases": [
+    "헬오프"
+   ],
+   "summary": "만족스러운 팬 이벤트 경험을 '꿀', 힘들었던 경험을 '헬'로 표현하는 말",
+   "usage_note": "팬 행사 경험의 만족도를 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나심비",
+   "short_id": "99zvzr2p",
+   "title": "나심비",
+   "aliases": [
+    "나심비"
+   ],
+   "summary": "가격보다 나의 심리적 만족을 우선하는 소비 성향을 뜻하는 신조어",
+   "usage_note": "가격보다 만족을 우선한 소비를 설명할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "낫닝겐",
+   "short_id": "ar899vbp",
+   "title": "낫닝겐",
+   "aliases": [],
+   "summary": "사람이 아닐 정도로 뛰어나다는 뜻의 감탄 표현",
+   "usage_note": "순수 감탄 표현, 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "내또출",
+   "short_id": "58mrjn4s",
+   "title": "내또출",
+   "aliases": [
+    "내일또출근"
+   ],
+   "summary": "'내일 또 출근'의 줄임말, 월요병을 표현하는 직장인 신조어",
+   "usage_note": "일요일 밤 출근 스트레스를 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "느그네",
+   "short_id": "akth846v",
+   "title": "느그네",
+   "aliases": [
+    "느그네님",
+    "ㄴㄱㄴ"
+   ],
+   "summary": "배틀그라운드 합방에서 접속이 늦어 생긴 아이네 별명",
+   "usage_note": "아이네의 오디션 에피소드를 가리킬 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "다모임",
+   "short_id": "eqtsy7xk",
+   "title": "다모임",
+   "aliases": [],
+   "summary": "동창 찾기용 커뮤니티 사이트, 아이러브스쿨의 경쟁 서비스",
+   "usage_note": "옛 인터넷 서비스 회고 시 사용. 다음(Daum) 운영 서비스가 아니라 별도 서비스임에 유의.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "답정너",
+   "short_id": "qaw9y4u8",
+   "title": "답정너",
+   "aliases": [
+    "답은 정해져 있고 너는 대답만 하면 돼",
+    "답은 정해져있고 너는 대답만 하면 돼",
+    "답정너"
+   ],
+   "summary": "질문자가 원하는 답을 정해놓고 강요하는 화법",
+   "usage_note": "상대가 원하는 답을 유도할 때 가볍게 지적하는 상황에 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "덕계못",
+   "short_id": "y2bydhh2",
+   "title": "덕계못",
+   "aliases": [
+    "덕후와 계는 만나면 망한다"
+   ],
+   "summary": "좋아하는 대상을 실제로 만나기 어렵다는 뜻의 팬덤 자조적 표현",
+   "usage_note": "최애를 만나기 어려운 현실을 자조적으로 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "돈복사",
+   "short_id": "xz5pdu2d",
+   "title": "돈복사",
+   "aliases": [
+    "돈파쇄"
+   ],
+   "summary": "시세 급등으로 손쉽게 돈을 불렸다는 뜻의 과시·자조성 표현",
+   "usage_note": "급등장 자랑 또는 반대로 하락장 자조 모두에 쓰이는 범용 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "돌직구",
+   "short_id": "xpszn2rq",
+   "title": "돌직구",
+   "aliases": [
+    "돌직구 발언"
+   ],
+   "summary": "돌려 말하지 않고 대놓고 하는 직설적인 말",
+   "usage_note": "거침없이 할 말 다 하는 사람을 칭찬하거나 묘사할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "돔황차",
+   "short_id": "ftageak2",
+   "title": "돔황차",
+   "aliases": [
+    "도망쳐"
+   ],
+   "summary": "'도망쳐'를 강조한 표기, 하락장에서 빨리 팔고 빠지라는 경고",
+   "usage_note": "하락장에서 매도를 권할 때 경고성으로 사용",
+   "caution": "투자 조언으로 오인되지 않도록 주의",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "동숙좌",
+   "short_id": "hfe8g5hd",
+   "title": "동숙좌",
+   "aliases": [],
+   "summary": "스트리머 한동숙을 실력자로 높여 부르는 팬덤 존칭",
+   "usage_note": "팬덤 내 애칭이라 대체로 무난하게 쓰인다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "딩펫족",
+   "short_id": "3ub3xdfb",
+   "title": "딩펫족",
+   "aliases": [
+    "딩크+펫"
+   ],
+   "summary": "자녀 대신 반려동물을 키우는 부부를 이르는 신조어",
+   "usage_note": "저출산·반려동물 트렌드 설명에 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "떡실신",
+   "short_id": "mf46gd7w",
+   "title": "떡실신",
+   "aliases": [
+    "떡실신하다"
+   ],
+   "summary": "술이나 피로 등으로 완전히 뻗어버린 상태",
+   "usage_note": "완전히 지치거나 취한 상태를 유쾌하게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "또국지",
+   "short_id": "ezugma2x",
+   "title": "또국지",
+   "aliases": [
+    "삼국지비유",
+    "ㄸㄱㅈ"
+   ],
+   "summary": "무엇이든 삼국지로 설명하는 침착맨의 말버릇 밈",
+   "usage_note": "뭐든 하나의 소재로 설명하려는 사람을 놀릴 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "롤린이",
+   "short_id": "5w3jfsp3",
+   "title": "롤린이",
+   "aliases": [],
+   "summary": "리그 오브 레전드 초보자를 뜻하는 신조어",
+   "usage_note": "주로 자신을 낮추는 표현으로 무난하나, '~린이' 조어가 어린이 비하라는 지적도 있다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "르르땅",
+   "short_id": "k33m833e",
+   "title": "르르땅",
+   "aliases": [
+    "주르르땅",
+    "ㄹㄹㄸ"
+   ],
+   "summary": "주르르가 자신을 3인칭으로 부르며 스스로 민 애교 별명",
+   "usage_note": "주르르를 애정 있게 부를 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "만수르",
+   "short_id": "3sb5a4ec",
+   "title": "만수르",
+   "aliases": [],
+   "summary": "씀씀이 큰 부자를 UAE 왕족에 빗댄 비유 표현",
+   "usage_note": "실존 인물 이름 사용, 조롱이 아닌 부러움·장난 맥락으로만",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "맛꿀마",
+   "short_id": "dnp8ypth",
+   "title": "맛꿀마",
+   "aliases": [],
+   "summary": "피식대학 이용주가 만든 경상도 사투리 억양의 '맛있다' 표현",
+   "usage_note": "음식이 아주 맛있다는 뜻으로 장난스럽게 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "먹부림",
+   "short_id": "e4j8dxup",
+   "title": "먹부림",
+   "aliases": [
+    "먹부림 떨다"
+   ],
+   "summary": "게걸스럽게 몰아서 많이 먹는 모습을 가리키는 말",
+   "usage_note": "양껏 맛있게 먹는 모습을 묘사할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "먹태깡",
+   "short_id": "cccgbx8v",
+   "title": "먹태깡",
+   "aliases": [],
+   "summary": "농심 출시 즉시 품절 대란을 일으킨 먹태 맛 스낵",
+   "usage_note": "품절템 화제 얘기할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무쇠팔",
+   "short_id": "8dw8p3h7",
+   "title": "무쇠팔",
+   "aliases": [],
+   "summary": "최동원을 가리키는 강철 같은 어깨 별명",
+   "usage_note": "고인을 기리는 존경의 의미라 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무해력",
+   "short_id": "hn4r4z54",
+   "title": "무해력",
+   "aliases": [
+    "무해력 트렌드",
+    "무해한 매력",
+    "해를 끼치지 않는 힘"
+   ],
+   "summary": "작고 순수해서 위안을 주는 존재의 힘을 뜻하는 신조어",
+   "usage_note": "작고 순수한 존재에 대한 애정을 표현할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "뱅울프",
+   "short_id": "9caccyke",
+   "title": "뱅울프",
+   "aliases": [
+    "뱅-울프"
+   ],
+   "summary": "SKT T1 왕조 시절 원딜-서포터 듀오 배준식·이재완의 애칭",
+   "usage_note": "특정 듀오의 케미를 칭찬할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "벨램핑",
+   "short_id": "k28tr83f",
+   "title": "벨램핑",
+   "aliases": [
+    "하우스캠핑",
+    "베란다 캠핑"
+   ],
+   "summary": "코로나19로 실외 캠핑이 어려워지자 베란다나 집 안에서 캠핑 기분을 내는 2020년 홈캠핑 신조어",
+   "usage_note": "집에서 소소하게 분위기 내는 활동을 이야기할 때 쓰기 좋다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "본좌론",
+   "short_id": "yb4bqsb6",
+   "title": "본좌론",
+   "aliases": [
+    "본좌 계보"
+   ],
+   "summary": "역대 최강 스타크래프트 선수를 가리는 팬덤 논쟁",
+   "usage_note": "스타크래프트 옛 팬 사이에서만 통하는 심화 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "브라더",
+   "short_id": "myy7gtcz",
+   "title": "브라더",
+   "aliases": [],
+   "summary": "영화 '신세계' 정청의 능청스러운 호칭이 유행어가 된 밈",
+   "usage_note": "장난스러운 호칭으로 사용, 성대모사 밈과 함께 자주 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "빼애액",
+   "short_id": "msyf8mf6",
+   "title": "빼애액",
+   "aliases": [
+    "빼액"
+   ],
+   "summary": "떼쓰듯 소리지르는 반응을 뜻하는 게임 커뮤니티 밈",
+   "usage_note": "억지스러운 반응이나 떼쓰는 모습을 놀릴 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "사수대",
+   "short_id": "v8aqece9",
+   "title": "사수대",
+   "aliases": [],
+   "summary": "1세대 아이돌 팬덤의 자체 경호·질서 유지 조직",
+   "usage_note": "무난하지만 다소 생소할 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "산스장",
+   "short_id": "vrejzepk",
+   "title": "산스장",
+   "aliases": [
+    "공스장"
+   ],
+   "summary": "헬스장 이용이 어려워지자 산·공원의 운동기구를 찾는 사람들이 늘며 생긴 2020년 신조어",
+   "usage_note": "헬스장 대신 야외에서 운동하는 트렌드를 이야기할 때 쓰기 좋다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

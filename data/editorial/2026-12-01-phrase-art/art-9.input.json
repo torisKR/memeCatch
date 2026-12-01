@@ -1,0 +1,659 @@
+{
+ "batch": "phrase-art-9",
+ "memes": [
+  {
+   "slug": "걍-회사-가는-나",
+   "short_id": "f4bkjg9q",
+   "title": "걍 회사 가는 나",
+   "aliases": [
+    "무표정 강아지 출근 밈"
+   ],
+   "summary": "무표정으로 운전하는 강아지 영상에 붙은 직장인 공감 캡션",
+   "usage_note": "직장인 공감 콘텐츠 소재로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "[속보]/[단독] 드립",
+   "short_id": "6q2zf7sf",
+   "title": "[속보]/[단독] 드립",
+   "aliases": [
+    "속보 드립",
+    "단독 드립"
+   ],
+   "summary": "뉴스 속보·단독 형식을 흉내 내 사소한 개인사를 과장해 알리는 농담",
+   "usage_note": "가벼운 일상 농담 형식으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "경고-(1회)-드립니다",
+   "short_id": "p4jcp6p7",
+   "title": "경고 (1회) 드립니다",
+   "aliases": [
+    "경고1회",
+    "ㄱㄱㄷㄹㄴㄷ"
+   ],
+   "summary": "뇌절하는 게스트나 시청자에게 침착맨이 던지는 경고 유행어",
+   "usage_note": "누군가의 오버스러운 드립에 장난으로 제재할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "1.23-정전사건",
+   "short_id": "mr4xgztp",
+   "title": "1.23 정전사건",
+   "aliases": [
+    "1.23 사태"
+   ],
+   "summary": "2010년 스타리그 결승 도중 정전으로 중단된 방송사고",
+   "usage_note": "스타1 리그 쇠퇴사를 이야기할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "할루시네이션 (AI 환각)",
+   "short_id": "4ghusg2f",
+   "title": "할루시네이션 (AI 환각)",
+   "aliases": [
+    "AI 환각"
+   ],
+   "summary": "AI가 없는 사실을 그럴듯하게 지어내 답하는 현상을 가리키는 용어",
+   "usage_note": "AI의 오답을 지적할 때 가벼운 용어로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "저는 AI 언어모델이므로",
+   "short_id": "bdv9cwtc",
+   "title": "저는 AI 언어모델이므로",
+   "aliases": [
+    "AI 언어모델으로서",
+    "정책상 답변 불가"
+   ],
+   "summary": "챗GPT의 정형화된 답변 거절 문구를 패러디하는 표현",
+   "usage_note": "곤란한 질문을 회피할 때 장난스럽게 패러디하는 용도",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이거 AI 아니냐 밈",
+   "short_id": "7j3nw6ws",
+   "title": "이거 AI 아니냐 밈",
+   "aliases": [
+    "AI 아니냐",
+    "AI 티 난다"
+   ],
+   "summary": "부자연스럽거나 완벽한 사진·글을 보고 AI 생성물로 의심하는 반응 밈",
+   "usage_note": "사진이나 글의 부자연스러움을 가볍게 지적할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "문복희 ASMR 먹방",
+   "short_id": "5wkt35m5",
+   "title": "문복희 ASMR 먹방",
+   "aliases": [],
+   "summary": "무자막·저소음 조용한 ASMR 먹방의 대표주자",
+   "usage_note": "실존 공인 지칭이므로 비하성 언급은 피할 것",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "페이커 GOAT",
+   "short_id": "nhj7z98c",
+   "title": "페이커 GOAT",
+   "aliases": [
+    "Faker GOAT"
+   ],
+   "summary": "이상혁을 리그 오브 레전드 역대 최고 선수로 칭하는 표현",
+   "usage_note": "페이커의 활약을 극찬할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "MBTI 검사 열풍",
+   "short_id": "s5xtuvvq",
+   "title": "MBTI 검사 열풍",
+   "aliases": [
+    "MBTI 열풍",
+    "엠비티아이 신드롬"
+   ],
+   "summary": "16personalities 무료검사가 국민 성격테스트로 자리잡은 현상",
+   "usage_note": "거의 모든 맥락에서 무난하게 쓸 수 있는 일상 화제.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "PC방 신드롬",
+   "short_id": "gezpapa8",
+   "title": "PC방 신드롬",
+   "aliases": [
+    "스타크래프트 PC방 붐"
+   ],
+   "summary": "스타크래프트 열풍이 만든 전국 PC방 창업 붐",
+   "usage_note": "그 시절을 겪은 세대끼리 향수로 얘기하기 좋은 소재",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "따효니",
+   "short_id": "vkb5ctmz",
+   "title": "따효니",
+   "aliases": [
+    "따효니체"
+   ],
+   "summary": "메이플스토리 전문 유튜버·스트리머 별명",
+   "usage_note": "실존 스트리머 지칭이므로 놀림조로 쓸 때 맥락 주의(비하 아님)",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "치팅데이",
+   "short_id": "a44b87uc",
+   "title": "치팅데이",
+   "aliases": [],
+   "summary": "다이어트 중 하루를 정해 원하는 음식을 먹는 날",
+   "usage_note": "무난한 일상 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "공방",
+   "short_id": "jw7bjhpv",
+   "title": "공방",
+   "aliases": [
+    "공개방송"
+   ],
+   "summary": "음악방송 공개방송에 직접 참여해 응원하는 팬 활동을 가리키는 말",
+   "usage_note": "음악방송 현장 참여 활동을 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "군싹",
+   "short_id": "f5vrkvyg",
+   "title": "군싹",
+   "aliases": [
+    "군침이싹돈다"
+   ],
+   "summary": "'군침이 싹 돈다'의 줄임말, 먹음직스러운 음식을 볼 때 쓰는 표현",
+   "usage_note": "맛있는 음식 사진에 다는 댓글로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "노잼",
+   "short_id": "wgbdv6e7",
+   "title": "노잼",
+   "aliases": [
+    "노잼이다"
+   ],
+   "summary": "'재미없다'는 뜻의 영어 no와 '재미'의 합성 신조어",
+   "usage_note": "재미없는 콘텐츠나 상황을 짧게 평가할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "닉값",
+   "short_id": "p4gpj32j",
+   "title": "닉값",
+   "aliases": [
+    "닉값하다",
+    "닉값못하다"
+   ],
+   "summary": "닉네임에 걸맞게 또는 안 어울리게 행동한다는 뜻의 표현",
+   "usage_note": "가벼운 농담으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "다꾸",
+   "short_id": "htynsmjx",
+   "title": "다꾸",
+   "aliases": [
+    "다이어리 꾸미기"
+   ],
+   "summary": "다이어리를 스티커·마스킹테이프로 꾸미는 취미를 이르는 말",
+   "usage_note": "다이어리·문구 꾸미기 취미를 공유할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "떡밥",
+   "short_id": "kgk8gvbs",
+   "title": "떡밥",
+   "aliases": [
+    "떡밥 던지다",
+    "떡밥 물다"
+   ],
+   "summary": "화제나 논쟁을 불러일으키는 소재·정보를 가리키는 말",
+   "usage_note": "화제가 될 만한 소재나 정보를 언급할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "롱디",
+   "short_id": "jhjrcz3p",
+   "title": "롱디",
+   "aliases": [
+    "장거리 연애"
+   ],
+   "summary": "장거리 연애를 줄여 이르는 신조어",
+   "usage_note": "관계 상황을 설명하는 용도로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "마피",
+   "short_id": "3ceupxuw",
+   "title": "마피",
+   "aliases": [
+    "마이너스피"
+   ],
+   "summary": "분양권을 분양가보다 싸게 파는 마이너스 프리미엄",
+   "usage_note": "분양권 거래 대화에서 자연스럽게 쓰이는 업계 은어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "막콘",
+   "short_id": "raqggsfc",
+   "title": "막콘",
+   "aliases": [
+    "마지막 콘서트"
+   ],
+   "summary": "투어나 활동의 마지막 콘서트 회차를 가리키는 팬덤 용어",
+   "usage_note": "투어 마지막 회차 공연을 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "만렙",
+   "short_id": "bw2a88sc",
+   "title": "만렙",
+   "aliases": [
+    "만렙",
+    "만렙 찍다"
+   ],
+   "summary": "게임 캐릭터의 최고 레벨을 뜻하다가 '최고 수준'을 뜻하게 된 신조어",
+   "usage_note": "어떤 분야의 실력이나 경지가 최고 수준임을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "머글",
+   "short_id": "ayhghzd7",
+   "title": "머글",
+   "aliases": [
+    "일반인"
+   ],
+   "summary": "특정 팬덤에 속하지 않은 일반 대중을 가리키는 말",
+   "usage_note": "팬이 아닌 일반 대중을 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무나",
+   "short_id": "t9qumpwq",
+   "title": "무나",
+   "aliases": [
+    "무료 나눔"
+   ],
+   "summary": "이벤트에서 얻은 여분의 포토카드·굿즈를 조건 없이 나눠주는 팬 문화",
+   "usage_note": "팬덤 내 무료 나눔 문화를 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "박서",
+   "short_id": "u99ujqam",
+   "title": "박서",
+   "aliases": [
+    "복서"
+   ],
+   "summary": "임요환의 게임 아이디에서 비롯된 애칭",
+   "usage_note": "올드 스타크래프트 팬 사이의 애칭으로, 모르는 사람에겐 설명이 필요함",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "베프",
+   "short_id": "gz22p3d3",
+   "title": "베프",
+   "aliases": [
+    "베스트 프렌드"
+   ],
+   "summary": "영어 'best friend'를 줄인, 가장 친한 친구를 뜻하는 말",
+   "usage_note": "가장 친한 친구를 소개할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "볼매",
+   "short_id": "2wmxrenp",
+   "title": "볼매",
+   "aliases": [
+    "볼매",
+    "볼수록 매력"
+   ],
+   "summary": "'볼수록 매력있다'를 줄인 말, 처음엔 별로였지만 갈수록 좋아짐",
+   "usage_note": "볼수록 매력이 느껴지는 대상을 칭찬할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "빚투",
+   "short_id": "j56bqxrv",
+   "title": "빚투",
+   "aliases": [],
+   "summary": "빚을 내서라도 투자하는 2021년 재테크 세태를 가리키는 말",
+   "usage_note": "연예인 채무 폭로를 뜻하는 동음이의 '빚투'와 혼동하지 않도록 재테크 맥락에서 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "성덕",
+   "short_id": "rskmhvf3",
+   "title": "성덕",
+   "aliases": [
+    "성덕",
+    "성공한 덕후"
+   ],
+   "summary": "'성공한 덕후'의 줄임말, 덕질 대상과 만나거나 성공한 팬을 뜻함",
+   "usage_note": "팬으로서 소원을 이룬 상황을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "신병",
+   "short_id": "46x82hmt",
+   "title": "신병",
+   "aliases": [],
+   "summary": "군대 내 부조리를 사실적으로 그린 웹툰 및 드라마 시리즈",
+   "usage_note": "작품 제목을 인용해 군대 현실을 이야기할 때 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "썩소",
+   "short_id": "2durvxke",
+   "title": "썩소",
+   "aliases": [
+    "썩은 미소"
+   ],
+   "summary": "어이없거나 억지로 짓는 냉소적인 미소",
+   "usage_note": "황당한 상황에서 짓는 표정을 설명할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "쓰읍",
+   "short_id": "v6gfht9f",
+   "title": "쓰읍",
+   "aliases": [
+    "쓰읍스택",
+    "ㅆㅇ"
+   ],
+   "summary": "우왁굳이 언짢을 때 내는 소리에서 나온 불편함 표현 밈",
+   "usage_note": "뭔가 불편하거나 애매한 상황에 반응할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아미",
+   "short_id": "6fap8u5u",
+   "title": "아미",
+   "aliases": [
+    "ARMY"
+   ],
+   "summary": "방탄소년단(BTS) 공식 팬덤을 가리키는 이름",
+   "usage_note": "BTS 팬덤을 지칭하는 고유명사로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아아",
+   "short_id": "ajghexj3",
+   "title": "아아",
+   "aliases": [
+    "아이스아메리카노"
+   ],
+   "summary": "아이스 아메리카노를 줄여 부르는 카페 주문 은어",
+   "usage_note": "실생활 주문어이자 밈이므로 어디서나 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "영끌",
+   "short_id": "pfgf2adf",
+   "title": "영끌",
+   "aliases": [
+    "영끌",
+    "영혼까지 끌어모아",
+    "영혼까지 끌어모으다",
+    "영혼까지끌어모아"
+   ],
+   "summary": "영혼까지 끌어모아 대출받아 집을 사는 행위를 뜻하는 신조어",
+   "usage_note": "무리해서 큰 지출을 감행하는 상황을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "올출",
+   "short_id": "ug6uzpwb",
+   "title": "올출",
+   "aliases": [
+    "올 스케줄 출근"
+   ],
+   "summary": "아이돌의 모든 공개 일정을 빠짐없이 챙겨 참석하는 팬 활동",
+   "usage_note": "공식 일정을 빠짐없이 챙기는 팬을 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "올콘",
+   "short_id": "jtwjt493",
+   "title": "올콘",
+   "aliases": [
+    "올 콘서트"
+   ],
+   "summary": "한 투어의 모든 콘서트 회차를 빠짐없이 참석하는 팬을 가리키는 말",
+   "usage_note": "투어 전 회차를 관람한 팬을 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "올킬",
+   "short_id": "vmhqpg24",
+   "title": "올킬",
+   "aliases": [],
+   "summary": "e스포츠 팀 대항전에서 한 선수가 상대 전원을 이기는 것을 뜻하는 용어",
+   "usage_note": "e스포츠 맥락 밖에서는 뜻이 잘 안 통할 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "일코",
+   "short_id": "d2tvwm8e",
+   "title": "일코",
+   "aliases": [
+    "일반인 코스프레"
+   ],
+   "summary": "덕질을 숨기고 평범한 사람인 척하는 것",
+   "usage_note": "덕질을 숨기는 상황을 가볍게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "임장",
+   "short_id": "gv7srqm7",
+   "title": "임장",
+   "aliases": [
+    "임장 크루"
+   ],
+   "summary": "매수 전 현장을 직접 방문해 답사하는 부동산 활동",
+   "usage_note": "부동산 스터디 모임 등에서 일상적으로 쓰이는 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "잉여",
+   "short_id": "97mfey3h",
+   "title": "잉여",
+   "aliases": [
+    "잉여인간",
+    "잉여짓"
+   ],
+   "summary": "할 일 없이 시간 보내는 사람을 뜻하는 자조적 신조어",
+   "usage_note": "자기 자신을 낮추는 자조 표현으로 주로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "조공",
+   "short_id": "hhpkqet5",
+   "title": "조공",
+   "aliases": [
+    "팬 선물 조공"
+   ],
+   "summary": "팬들이 아이돌에게 값비싼 선물이나 서포트 물품을 보내는 문화",
+   "usage_note": "팬이 아이돌에게 선물하는 문화를 가리킬 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "직캠",
+   "short_id": "5gqtb9wq",
+   "title": "직캠",
+   "aliases": [
+    "직촬"
+   ],
+   "summary": "팬이 콘서트·음방에서 특정 멤버만 촬영한 개인 직촬 영상",
+   "usage_note": "신곡·무대 반응 표현에 자연스럽게 쓸 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "집콘",
+   "short_id": "eq46cd4z",
+   "title": "집콘",
+   "aliases": [
+    "온라인 콘서트"
+   ],
+   "summary": "현장에 가지 않고 집에서 온라인 스트리밍으로 콘서트를 즐기는 관람 방식",
+   "usage_note": "온라인 스트리밍 콘서트 관람 방식을 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "짬바",
+   "short_id": "v64qdvgf",
+   "title": "짬바",
+   "aliases": [
+    "짬에서 나오는 바이브"
+   ],
+   "summary": "오랜 연차·경험에서 나오는 여유와 관록",
+   "usage_note": "칭찬 표현으로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "찐친",
+   "short_id": "avqs9n6n",
+   "title": "찐친",
+   "aliases": [],
+   "summary": "진짜 친한 친구를 가리키는 줄임말",
+   "usage_note": "무난하고 긍정적인 표현이라 대부분 상황에서 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "취뽀",
+   "short_id": "khcbgv3b",
+   "title": "취뽀",
+   "aliases": [
+    "취업뽀개기"
+   ],
+   "summary": "'취업 뽀개기'의 줄임말로 취업 성공을 이르는 말",
+   "usage_note": "취업 성공을 축하하거나 목표로 삼을 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "침하",
+   "short_id": "s4tfx9nf",
+   "title": "침하",
+   "aliases": [
+    "쏘하",
+    "ㅊㅎ"
+   ],
+   "summary": "'이름+하이'를 줄인 침착맨식 인사 밈",
+   "usage_note": "특정 인물이 등장했을 때 인사말로 쓴다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "칼답",
+   "short_id": "4yrdqn7n",
+   "title": "칼답",
+   "aliases": [
+    "칼같은 답장"
+   ],
+   "summary": "메시지를 받자마자 바로바로 답장하는 것",
+   "usage_note": "빠른 답장 습관을 칭찬하거나 놀릴 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

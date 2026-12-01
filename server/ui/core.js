@@ -41,6 +41,10 @@ const measuredPath = analyticsPath(location.pathname);
 // send page_view or enhanced-measurement events; never pass through the result URL.
 // The result response also limits the browser's Referer on outgoing requests.
 if (root.dataset.ga) {
+  // Only the production host reports: local and test servers carry the same
+  // measurement ID and would otherwise count as visitors. gtag's own opt-out
+  // flag stops the hits and keeps the dataLayer as it is.
+  if (location.hostname !== "catchmeme.com") window[`ga-disable-${root.dataset.ga}`] = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
     window.dataLayer.push(arguments);

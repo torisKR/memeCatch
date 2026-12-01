@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-21",
+  "items": [
+    {
+      "slug": "다이어트는 내일부터",
+      "short_id": "tn3r9h74",
+      "file": "images/tn3r9h74.jpg",
+      "text": "다이어트는 내일부터",
+      "method": "imagegen_text",
+      "motif": "달력 한 장",
+      "checked": true
+    },
+    {
+      "slug": "정시퇴근이 최고의 복지",
+      "short_id": "tkvq9n7k",
+      "file": "images/tkvq9n7k.jpg",
+      "text": "정시퇴근이 최고의 복지",
+      "method": "imagegen_text",
+      "motif": "퇴근 알림 시계",
+      "checked": true
+    },
+    {
+      "slug": "예비군복만 입으면 사람이 용감해진다",
+      "short_id": "dduk8tcx",
+      "file": "images/dduk8tcx.jpg",
+      "text": "예비군복만 입으면 사람이 용감해진다",
+      "method": "imagegen_text",
+      "motif": "작은 방패",
+      "checked": true
+    },
+    {
+      "slug": "예비군복만 입으면 사람이 개그맨이 된다",
+      "short_id": "tav76e2e",
+      "file": "images/tav76e2e.jpg",
+      "text": "예비군복만 입으면 사람이 개그맨이 된다",
+      "method": "imagegen_text",
+      "motif": "마이크",
+      "checked": true
+    },
+    {
+      "slug": "부부싸움은 칼로 물베기",
+      "short_id": "yb5q5wk3",
+      "file": "images/yb5q5wk3.jpg",
+      "text": "부부싸움은 칼로 물베기",
+      "method": "imagegen_text",
+      "motif": "이어지는 물결",
+      "checked": true
+    },
+    {
+      "slug": "베스트댓글(베댓)",
+      "short_id": "aydhk9yy",
+      "file": "images/aydhk9yy.jpg",
+      "text": "베스트댓글(베댓)",
+      "method": "imagegen_text",
+      "motif": "별 표시 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "바리바리 싸주기",
+      "short_id": "gcf845u4",
+      "file": "images/gcf845u4.jpg",
+      "text": "바리바리 싸주기",
+      "method": "imagegen_text",
+      "motif": "포개진 반찬통",
+      "checked": true
+    },
+    {
+      "slug": "언킬러블 데몬킹",
+      "short_id": "m5ggturv",
+      "file": "images/m5ggturv.jpg",
+      "text": "언킬러블 데몬킹",
+      "method": "imagegen_text",
+      "motif": "왕관",
+      "checked": true
+    },
+    {
+      "slug": "물냉이냐 비냉이냐",
+      "short_id": "nnaabybk",
+      "file": "images/nnaabybk.jpg",
+      "text": "물냉이냐 비냉이냐",
+      "method": "imagegen_text",
+      "motif": "냉면 그릇",
+      "checked": true
+    },
+    {
+      "slug": "통촉하여 주시옵소서",
+      "short_id": "3rgm5q9x",
+      "file": "images/3rgm5q9x.jpg",
+      "text": "통촉하여 주시옵소서",
+      "method": "imagegen_text",
+      "motif": "접힌 두루마리",
+      "checked": true
+    },
+    {
+      "slug": "도라에몽 로컬라이즈 캐릭터 이름",
+      "short_id": "ebd3yvmd",
+      "file": "images/ebd3yvmd.jpg",
+      "text": "도라에몽 로컬라이즈 캐릭터 이름",
+      "method": "imagegen_text",
+      "motif": "빈 이름표",
+      "checked": true
+    },
+    {
+      "slug": "김수한무 거북이와 두루미",
+      "short_id": "znnqpn63",
+      "file": "images/znnqpn63.jpg",
+      "text": "김수한무 거북이와 두루미",
+      "method": "imagegen_text",
+      "motif": "거북이",
+      "checked": true
+    },
+    {
+      "slug": "말년에는 떨어지는 낙엽도 조심해라",
+      "short_id": "jkz8vtvs",
+      "file": "images/jkz8vtvs.jpg",
+      "text": "말년에는 떨어지는 낙엽도 조심해라",
+      "method": "imagegen_text",
+      "motif": "낙엽 한 장",
+      "checked": true
+    },
+    {
+      "slug": "조별과제 발표자 가위바위보",
+      "short_id": "79z6mn4q",
+      "file": "images/79z6mn4q.jpg",
+      "text": "조별과제 발표자 가위바위보",
+      "method": "imagegen_text",
+      "motif": "가위를 낸 손",
+      "checked": true
+    },
+    {
+      "slug": "바나나는 원래 하얗다 (빙그레 바나나맛우유)",
+      "short_id": "ebq248w6",
+      "file": "images/ebq248w6.jpg",
+      "text": "바나나는 원래 하얗다 (빙그레 바나나맛우유)",
+      "method": "imagegen_text",
+      "motif": "껍질을 벗긴 바나나",
+      "checked": true
+    },
+    {
+      "slug": "선배찬스 (밥약)",
+      "short_id": "vs4e4xhz",
+      "file": "images/vs4e4xhz.jpg",
+      "text": "선배찬스 (밥약)",
+      "method": "imagegen_text",
+      "motif": "밥그릇",
+      "checked": true
+    },
+    {
+      "slug": "리부트 서버",
+      "short_id": "e8ferq5u",
+      "file": "images/e8ferq5u.jpg",
+      "text": "리부트 서버",
+      "method": "imagegen_text",
+      "motif": "재시작 화살표",
+      "checked": true
+    },
+    {
+      "slug": "메이플 감성",
+      "short_id": "tx56vrqf",
+      "file": "images/tx56vrqf.jpg",
+      "text": "메이플 감성",
+      "method": "imagegen_text",
+      "motif": "단풍잎",
+      "checked": true
+    },
+    {
+      "slug": "발바닥 젤리",
+      "short_id": "kk5ca8en",
+      "file": "images/kk5ca8en.jpg",
+      "text": "발바닥 젤리",
+      "method": "imagegen_text",
+      "motif": "고양이 발바닥",
+      "checked": true
+    },
+    {
+      "slug": "살과의 전쟁",
+      "short_id": "44c38ame",
+      "file": "images/44c38ame.jpg",
+      "text": "살과의 전쟁",
+      "method": "imagegen_text",
+      "motif": "체중계",
+      "checked": true
+    },
+    {
+      "slug": "임팩트 탑신",
+      "short_id": "fu9fbf4a",
+      "file": "images/fu9fbf4a.jpg",
+      "text": "임팩트 탑신",
+      "method": "imagegen_text",
+      "motif": "깃발",
+      "checked": true
+    },
+    {
+      "slug": "고구마 다이어트",
+      "short_id": "uq2j7xr6",
+      "file": "images/uq2j7xr6.jpg",
+      "text": "고구마 다이어트",
+      "method": "imagegen_text",
+      "motif": "고구마",
+      "checked": true
+    },
+    {
+      "slug": "강호동 으하하하 웃음",
+      "short_id": "rjw3wutd",
+      "file": "images/rjw3wutd.jpg",
+      "text": "강호동 으하하하 웃음",
+      "method": "imagegen_text",
+      "motif": "웃음 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "말년에 떨어지는 낙엽도 조심하라",
+      "short_id": "hhxybv7v",
+      "file": "images/hhxybv7v.jpg",
+      "text": "말년에 떨어지는 낙엽도 조심하라",
+      "method": "imagegen_text",
+      "motif": "바람에 날리는 낙엽",
+      "checked": true
+    },
+    {
+      "slug": "단톡방 잠수함 탈퇴",
+      "short_id": "23eb3ayj",
+      "file": "images/23eb3ayj.jpg",
+      "text": "단톡방 잠수함 탈퇴",
+      "method": "imagegen_text",
+      "motif": "잠수함",
+      "checked": true
+    },
+    {
+      "slug": "고무신 거꾸로 신는다",
+      "short_id": "xs7ugjct",
+      "file": "images/xs7ugjct.jpg",
+      "text": "고무신 거꾸로 신는다",
+      "method": "imagegen_text",
+      "motif": "거꾸로 놓인 고무신",
+      "checked": true
+    },
+    {
+      "slug": "임영웅 콘서트 피케팅",
+      "short_id": "5y48jcvu",
+      "file": "images/5y48jcvu.jpg",
+      "text": "임영웅 콘서트 피케팅",
+      "method": "imagegen_text",
+      "motif": "공연 티켓",
+      "checked": true
+    },
+    {
+      "slug": "며느리 사랑은 시아버지",
+      "short_id": "mxr85jy9",
+      "file": "images/mxr85jy9.jpg",
+      "text": "며느리 사랑은 시아버지",
+      "method": "imagegen_text",
+      "motif": "하트를 얹은 손",
+      "checked": true
+    },
+    {
+      "slug": "국방부 시계는 거꾸로 매달아도 간다",
+      "short_id": "zxpdkgmm",
+      "file": "images/zxpdkgmm.jpg",
+      "text": "국방부 시계는 거꾸로 매달아도 간다",
+      "method": "imagegen_text",
+      "motif": "거꾸로 걸린 시계",
+      "checked": true
+    },
+    {
+      "slug": "국방부 시계는 거꾸로 매달아도 돌아간다",
+      "short_id": "e7nzup9y",
+      "file": "images/e7nzup9y.jpg",
+      "text": "국방부 시계는 거꾸로 매달아도 돌아간다",
+      "method": "imagegen_text",
+      "motif": "벽시계",
+      "checked": true
+    },
+    {
+      "slug": "월급은 통장을 스칠 뿐",
+      "short_id": "j26knytg",
+      "file": "images/j26knytg.jpg",
+      "text": "월급은 통장을 스칠 뿐",
+      "method": "imagegen_text",
+      "motif": "동전이 스치는 통장",
+      "checked": true
+    },
+    {
+      "slug": "죠죠의 기묘한 모험 '오라오라' 밈",
+      "short_id": "rbufzgn9",
+      "file": "images/rbufzgn9.jpg",
+      "text": "죠죠의 기묘한 모험 '오라오라' 밈",
+      "method": "imagegen_text",
+      "motif": "만화식 속도선",
+      "checked": true
+    },
+    {
+      "slug": "회의를 위한 회의",
+      "short_id": "mfj66vt6",
+      "file": "images/mfj66vt6.jpg",
+      "text": "회의를 위한 회의",
+      "method": "imagegen_text",
+      "motif": "원형 회전 화살표",
+      "checked": true
+    },
+    {
+      "slug": "요플레 뚜껑 핥아먹기",
+      "short_id": "3wjwz86n",
+      "file": "images/3wjwz86n.jpg",
+      "text": "요플레 뚜껑 핥아먹기",
+      "method": "imagegen_text",
+      "motif": "요구르트 포일 뚜껑",
+      "checked": true
+    },
+    {
+      "slug": "무릎에 사서 어깨에 팔아라",
+      "short_id": "q8u8vnza",
+      "file": "images/q8u8vnza.jpg",
+      "text": "무릎에 사서 어깨에 팔아라",
+      "method": "imagegen_text",
+      "motif": "오르는 선 그래프",
+      "checked": true
+    },
+    {
+      "slug": "명탐정 코난 '진실은 언제나 하나!' 밈",
+      "short_id": "8kt4m6rp",
+      "file": "images/8kt4m6rp.jpg",
+      "text": "명탐정 코난 '진실은 언제나 하나!' 밈",
+      "method": "imagegen_text",
+      "motif": "돋보기",
+      "checked": true
+    },
+    {
+      "slug": "부채표 안 보이면 안 삽니다 (활명수)",
+      "short_id": "5sz5v7ak",
+      "file": "images/5sz5v7ak.jpg",
+      "text": "부채표 안 보이면 안 삽니다 (활명수)",
+      "method": "imagegen_text",
+      "motif": "부채",
+      "checked": true
+    },
+    {
+      "slug": "치킨은 살 안쪄, 살은 내가 쪄",
+      "short_id": "tkycun8r",
+      "file": "images/tkycun8r.jpg",
+      "text": "치킨은 살 안쪄, 살은 내가 쪄",
+      "method": "imagegen_text",
+      "motif": "닭다리",
+      "checked": true
+    },
+    {
+      "slug": "골드 지옥",
+      "short_id": "sfwxj2yw",
+      "file": "images/sfwxj2yw.jpg",
+      "text": "골드 지옥",
+      "method": "imagegen_text",
+      "motif": "메달",
+      "checked": true
+    },
+    {
+      "slug": "구도 부산",
+      "short_id": "pppqkseg",
+      "file": "images/pppqkseg.jpg",
+      "text": "구도 부산",
+      "method": "imagegen_text",
+      "motif": "야구공",
+      "checked": true
+    },
+    {
+      "slug": "라임 맛집",
+      "short_id": "zydgcbva",
+      "file": "images/zydgcbva.jpg",
+      "text": "라임 맛집",
+      "method": "imagegen_text",
+      "motif": "라임 조각",
+      "checked": true
+    },
+    {
+      "slug": "상투 잡다",
+      "short_id": "p9tg4hdp",
+      "file": "images/p9tg4hdp.jpg",
+      "text": "상투 잡다",
+      "method": "imagegen_text",
+      "motif": "꺾인 가격 그래프",
+      "checked": true
+    },
+    {
+      "slug": "수능 대박",
+      "short_id": "n7kbv6zf",
+      "file": "images/n7kbv6zf.jpg",
+      "text": "수능 대박",
+      "method": "imagegen_text",
+      "motif": "연필",
+      "checked": true
+    },
+    {
+      "slug": "식빵 굽기",
+      "short_id": "d5e2qp55",
+      "file": "images/d5e2qp55.jpg",
+      "text": "식빵 굽기",
+      "method": "imagegen_text",
+      "motif": "식빵 자세의 고양이",
+      "checked": true
+    },
+    {
+      "slug": "열외 없다",
+      "short_id": "nac3mj5m",
+      "file": "images/nac3mj5m.jpg",
+      "text": "열외 없다",
+      "method": "imagegen_text",
+      "motif": "줄 맞춘 표시",
+      "checked": true
+    },
+    {
+      "slug": "인분 하다",
+      "short_id": "bwucphub",
+      "file": "images/bwucphub.jpg",
+      "text": "인분 하다",
+      "method": "imagegen_text",
+      "motif": "체크 표시",
+      "checked": true
+    },
+    {
+      "slug": "정글 차이",
+      "short_id": "3vpdevx8",
+      "file": "images/3vpdevx8.jpg",
+      "text": "정글 차이",
+      "method": "imagegen_text",
+      "motif": "나뭇잎",
+      "checked": true
+    },
+    {
+      "slug": "픽창 승리",
+      "short_id": "cpwg4djy",
+      "file": "images/cpwg4djy.jpg",
+      "text": "픽창 승리",
+      "method": "imagegen_text",
+      "motif": "선택된 카드",
+      "checked": true
+    },
+    {
+      "slug": "냥이 발라당",
+      "short_id": "xgdpmw4q",
+      "file": "images/xgdpmw4q.jpg",
+      "text": "냥이 발라당",
+      "method": "imagegen_text",
+      "motif": "배를 보인 고양이",
+      "checked": true
+    },
+    {
+      "slug": "버스 태워줘",
+      "short_id": "jwwcr8mq",
+      "file": "images/jwwcr8mq.jpg",
+      "text": "버스 태워줘",
+      "method": "imagegen_text",
+      "motif": "버스",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

@@ -1,8 +1,8 @@
 //! `GET /{locale}` (`app/[locale]/page.tsx`, with the `[locale]` layout):
 //! a translated edition's home. The same `HomeExperience` as `/`, in the
 //! edition's language, without the Korean home's daily quiz, battle and
-//! edition hint; its deck is the newest reviewed translations
-//! (`getLocalizedFeaturedMemes`), topped up with curated memes.
+//! edition hint, nor its Korean-only safety guide and self-check; its deck
+//! is the newest reviewed translations (`getLocalizedFeaturedMemes`).
 
 use std::cmp::Ordering;
 use std::sync::Arc;
@@ -14,7 +14,7 @@ use maud::{Markup, PreEscaped, html};
 use serde_json::json;
 
 use super::sections::Entry;
-use super::{CACHE, HOME_TTL, copy, experience, guaranteed, head, localized};
+use super::{CACHE, HOME_TTL, copy, experience, head, localized};
 use crate::AppState;
 use crate::pages::cache::Freshness;
 use crate::pages::cache::Keyed;
@@ -73,9 +73,11 @@ fn newest(available: &[LocalizedMeme]) -> Vec<&LocalizedMeme> {
     sorted
 }
 
+/// Only reviewed translations: a Korean meme is never linked under an
+/// edition's path, where it has no page.
 fn deck(code: &'static str, available: &[LocalizedMeme]) -> Vec<Entry> {
     let copy = copy::copy(code);
-    let live = newest(available)
+    newest(available)
         .into_iter()
         .map(|meme| Entry {
             href: localized(code, &meme_path(&meme.short_id, &meme.slug)),
@@ -89,8 +91,7 @@ fn deck(code: &'static str, available: &[LocalizedMeme]) -> Vec<Entry> {
             meme: meme.card.clone(),
             image_card: None,
         })
-        .collect();
-    guaranteed(code, copy, live)
+        .collect()
 }
 
 /// The page's `@graph`: the edition's `WebSite` and its glossary.
@@ -164,4 +165,17 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
             locale,
         ),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_edition_links_only_its_reviewed_translations() {
+        // The curated Korean memes have no page under an edition's path.
+        for code in EDITIONS {
+            assert!(deck(code, &[]).is_empty());
+        }
+    }
 }

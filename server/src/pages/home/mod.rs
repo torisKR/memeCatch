@@ -24,7 +24,7 @@ use serde_json::json;
 use self::copy::{Copy, HOME, SIGNAL_LEVELS};
 use self::sections::Entry;
 use super::document::{self, Head, ShareImage, Site};
-use super::meme_card::{CardMeme, MIN_LISTING};
+use super::meme_card::MIN_LISTING;
 use super::{explore, html_cached, json_ld, path_and_query};
 use crate::AppState;
 
@@ -35,10 +35,6 @@ const CACHE: &str = "s-maxage=3600, stale-while-revalidate=31532400";
 pub const HOME_TTL: Duration = Duration::from_secs(300);
 /// `getRecentlyPublishedMemes(6, …)`.
 const RECENT: usize = 6;
-/// Translated editions with fewer live entries are topped up with curated
-/// memes, up to `DECK_MAX`. The Korean home only shows image-backed entries.
-const LIVE_ENOUGH: usize = 4;
-const DECK_MAX: usize = 8;
 
 /// What the page reads from the database.
 #[derive(Clone)]
@@ -116,44 +112,6 @@ async fn load(state: &AppState) -> Data {
         .unwrap_or_else(|partial| partial)
 }
 
-/// `getGuaranteedHomeEntries(locale, liveEntries)`.
-fn guaranteed(code: &str, copy: &Copy, mut entries: Vec<Entry>) -> Vec<Entry> {
-    let label = |category: &str| copy.seo.categories.get(category).cloned();
-    if entries.len() >= LIVE_ENOUGH {
-        return entries;
-    }
-    let live: Vec<String> = entries.iter().map(|entry| entry.meme.id.clone()).collect();
-    let fallback = HOME
-        .curated
-        .iter()
-        .filter(|curated| !live.contains(&curated.id))
-        .map(|curated| {
-            let meme = CardMeme {
-                id: curated.id.clone(),
-                category: curated.category.clone(),
-                short_id: curated.short_id.clone(),
-                slug: curated.slug.clone(),
-                title: curated.title.clone(),
-                summary: curated.summary.clone(),
-                safety_level: super::labels::SafetyLevel::parse_known(&curated.safety_level),
-                origin_year: Some(curated.origin_year),
-                trend_score: None,
-                // Its thumbnail is a data: URL card, which is not owned art.
-                contents: Vec::new(),
-            };
-            Entry {
-                href: localized(code, &meme.path()),
-                category_label: label(&curated.category).unwrap_or_else(|| "밈 용어".to_owned()),
-                original_title: None,
-                meme,
-                image_card: None,
-            }
-        });
-    entries.extend(fallback);
-    entries.truncate(DECK_MAX);
-    entries
-}
-
 /// `entrySearchText` before it is normalized.
 fn search_text(entry: &Entry) -> String {
     [
@@ -216,7 +174,8 @@ fn script_data(
                 "original": entry.original_title,
             })).collect::<Vec<_>>(),
         },
-        "diagnostic": HOME.diagnostic.iter().map(|question| json!({
+        // The self-check is Korean: an edition has none.
+        "diagnostic": HOME.diagnostic.iter().filter(|_| korean).map(|question| json!({
             "situation": question.situation,
             "targetMeme": question.target_meme,
             "memeHref": question.meme_href,
@@ -255,8 +214,11 @@ fn experience(site: &Site, code: &str, entries: &[Entry], boards: &[battle::Boar
                     }
                 }
             }
-            section id="home-safety-showcase" data-home-section="safety-showcase" class="home-web3-plain-section" { (sections::showcase()) }
-            section id="home-safety-quiz" data-home-section="safety-quiz" class="home-web3-plain-section" { (sections::diagnostic()) }
+            // The safety guide and the self-check are written in Korean only.
+            @if korean {
+                section id="home-safety-showcase" data-home-section="safety-showcase" class="home-web3-plain-section" { (sections::showcase()) }
+                section id="home-safety-quiz" data-home-section="safety-quiz" class="home-web3-plain-section" { (sections::diagnostic()) }
+            }
             section id="home-signals" data-home-section="usage-signals" class="home-web3-signals-section home-web3-anchor-target" {
                 div class="home-web3-signals-frame" { (sections::signals(copy)) }
             }
@@ -342,24 +304,6 @@ mod tests {
         assert_eq!(
             localized("zh-tw", "/explore?sort=recent"),
             "/zh-tw/explore?sort=recent"
-        );
-    }
-
-    #[test]
-    fn translated_decks_are_topped_up_with_curated_memes_when_thin() {
-        let copy = copy::copy("en");
-        let fallback = guaranteed("en", copy, Vec::new());
-        assert_eq!(fallback.len(), HOME.curated.len().min(DECK_MAX));
-        assert!(fallback.iter().all(|entry| entry.meme.contents.is_empty()));
-        let live = fallback[0].clone();
-        let topped = guaranteed("en", copy, vec![live.clone()]);
-        assert_eq!(topped[0].meme.id, live.meme.id);
-        assert_eq!(
-            topped
-                .iter()
-                .filter(|entry| entry.meme.id == live.meme.id)
-                .count(),
-            1
         );
     }
 

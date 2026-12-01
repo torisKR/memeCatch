@@ -435,6 +435,7 @@ fn samples(css_name: &str) -> Vec<(&'static str, &'static str, String)> {
             "POST",
             "/api/admin/source-ingestions",
         ),
+        ("content-audit", "GET", "/api/ops/content-audit"),
         ("source-refresh-run", "GET", "/api/cron/source-refresh"),
         ("dead-link-sweep", "GET", "/api/cron/dead-link-sweep"),
         (

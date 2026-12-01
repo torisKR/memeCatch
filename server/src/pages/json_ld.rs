@@ -80,6 +80,60 @@ fn script(data: &Json) -> Markup {
     html! { script type="application/ld+json" { (PreEscaped(json.replace('<', "\\u003c"))) } }
 }
 
+/// Facts from a verified KMDb movie record.
+pub(super) fn movie(site: &Site, path: &str, work: &super::works::Work) -> Markup {
+    let mut fields = vec![
+        ("@context", text("https://schema.org")),
+        ("@type", text("Movie")),
+        ("@id", text(format!("{}#movie", site.absolute(path)))),
+        ("url", text(site.absolute(path))),
+        ("name", text(&work.title)),
+        ("dateCreated", text(&work.years)),
+        ("sameAs", text(&work.facts_source.url)),
+    ];
+    let alternate_names: Vec<_> = work
+        .original_title
+        .iter()
+        .chain(&work.english_title)
+        .filter(|name| *name != &work.title)
+        .map(text)
+        .collect();
+    if !alternate_names.is_empty() {
+        fields.push(("alternateName", Json::List(alternate_names)));
+    }
+    let directors: Vec<_> = work
+        .director
+        .iter()
+        .flat_map(|names| names.split(" · "))
+        .collect();
+    let cast: Vec<_> = work.cast.iter().map(String::as_str).collect();
+    let companies: Vec<_> = work
+        .production_companies
+        .iter()
+        .map(String::as_str)
+        .collect();
+    for (property, class, names) in [
+        ("director", "Person", directors),
+        ("actor", "Person", cast),
+        ("productionCompany", "Organization", companies),
+    ] {
+        if !names.is_empty() {
+            fields.push((
+                property,
+                Json::List(
+                    names
+                        .into_iter()
+                        .map(|name| {
+                            Json::Object(vec![("@type", text(class)), ("name", text(name))])
+                        })
+                        .collect(),
+                ),
+            ));
+        }
+    }
+    script(&Json::Object(fields))
+}
+
 /// `OrganizationJsonLd`: once on every page.
 pub fn organization(site: &Site) -> Markup {
     let url = &site.url;

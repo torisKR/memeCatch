@@ -389,6 +389,7 @@ async fn trending(db: &Db) -> Result<Vec<Card>, sqlx::Error> {
             .map(|content| ContentRow {
                 availability: content.availability.clone(),
                 moderation_status: content.moderation_status.clone(),
+                ..ContentRow::default()
             })
             .collect();
         let usage_examples: Option<String> = row.try_get("usage_examples")?;

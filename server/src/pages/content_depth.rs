@@ -42,12 +42,14 @@ pub struct SourceRow {
     pub captured_at: Option<String>,
 }
 
-/// A row of `meme_contents`, with the two columns that decide whether the
-/// page shows it.
+/// A row of `meme_contents` with the fields used by the depth and publication rules.
 #[derive(Clone, Debug, Default, Deserialize)]
 pub struct ContentRow {
     pub availability: Option<String>,
     pub moderation_status: Option<String>,
+    pub platform: Option<String>,
+    #[serde(rename = "type")]
+    pub kind: Option<String>,
 }
 
 /// `ContentDepthInput`.
@@ -60,6 +62,14 @@ pub struct DepthInput<'a> {
     pub sources: &'a [SourceRow],
     pub contents: &'a [ContentRow],
     pub tag_count: usize,
+}
+
+pub struct LocalizedText<'a> {
+    pub description: &'a str,
+    pub origin: &'a str,
+    pub usage_note: Option<&'a str>,
+    pub caution: Option<&'a str>,
+    pub usage_examples: &'a Value,
 }
 
 /// `ContentDepth` with the signals the pages use.
@@ -226,6 +236,55 @@ fn is_renderable_content(content: &ContentRow) -> bool {
     ) && content.moderation_status.as_deref() == Some("approved")
 }
 
+/// At least one approved, available YouTube video or embed.
+pub fn has_verified_video(contents: &[ContentRow]) -> bool {
+    contents.iter().any(|content| {
+        content.moderation_status.as_deref() == Some("approved")
+            && matches!(content.availability.as_deref(), Some("live" | "unchecked"))
+            && matches!(content.kind.as_deref(), Some("video" | "embed"))
+            && content.platform.as_deref().is_some_and(|platform| {
+                // Production stores the Shorts platform as "YouTube Shorts".
+                ["youtube", "youtube shorts", "youtube_shorts"]
+                    .iter()
+                    .any(|name| platform.eq_ignore_ascii_case(name))
+            })
+    })
+}
+
+/// Two distinct public documents, including at least one non-wiki source.
+pub fn has_two_sources(sources: &[SourceRow]) -> bool {
+    let mut documents = HashSet::new();
+    let mut has_non_wiki = false;
+    for url in sources
+        .iter()
+        .filter(|source| is_public_display_source(source))
+        .filter_map(|source| public_source_url(source.source_url.as_deref()))
+    {
+        let document = source_document_key(&url);
+        has_non_wiki |= !is_context_source_url(document);
+        documents.insert(document.to_owned());
+        if has_non_wiki && documents.len() >= 2 {
+            return true;
+        }
+    }
+    false
+}
+
+pub fn is_publishable(input: &DepthInput<'_>) -> bool {
+    has_verified_video(input.contents)
+        && has_two_sources(input.sources)
+        && content_depth(input).is_indexable()
+}
+
+/// Length of translated prose in UTF-16 code units, including complete examples.
+pub fn localized_prose_chars(text: &LocalizedText<'_>) -> usize {
+    text_length(text.description)
+        + text_length(text.origin)
+        + text.usage_note.map_or(0, text_length)
+        + text.caution.map_or(0, text_length)
+        + usage_examples(text.usage_examples).1
+}
+
 /// `contentDepth`.
 pub fn content_depth(meme: &DepthInput<'_>) -> ContentDepth {
     let description_chars = text_length(meme.description);
@@ -280,7 +339,7 @@ m.description, m.origin, m.usage_note, m.caution, m.usage_examples::text as usag
         'hidden_from_public', s.hidden_from_public)), '[]'::json)::text \
    from public.meme_sources s where s.meme_id = m.id) as sources, \
 (select coalesce(json_agg(json_build_object('availability', c.availability, \
-        'moderation_status', c.moderation_status)), '[]'::json)::text \
+        'moderation_status', c.moderation_status, 'platform', c.platform, 'type', c.type)), '[]'::json)::text \
    from public.meme_contents c where c.meme_id = m.id) as contents, \
 (select count(*) from public.meme_tags_map t where t.meme_id = m.id) as tag_count";
 
@@ -448,5 +507,78 @@ mod tests {
         assert!(is_context_source_url("https://ko.wikipedia.org/wiki/x"));
         assert!(!is_context_source_url("https://wikipedia.org.example.com/"));
         assert!(!is_context_source_url("nope"));
+    }
+
+    #[test]
+    fn verified_video_uses_platform_kind_availability_and_moderation() {
+        for (platform, kind, availability, moderation, expected) in [
+            ("YouTube", "video", "live", "approved", true),
+            ("YouTube Shorts", "embed", "live", "approved", true),
+            ("youtube_shorts", "embed", "unchecked", "approved", true),
+            ("youtube", "embed", "dead", "approved", false),
+            ("youtube", "embed", "region_blocked", "approved", false),
+            ("youtube", "image", "live", "approved", false),
+            ("tiktok", "video", "live", "approved", false),
+            ("youtube", "video", "live", "pending", false),
+        ] {
+            let content: ContentRow = serde_json::from_value(json!({
+                "platform": platform, "type": kind, "availability": availability,
+                "moderation_status": moderation,
+            }))
+            .unwrap();
+            assert_eq!(
+                has_verified_video(&[content]),
+                expected,
+                "{platform}/{kind}/{availability}/{moderation}"
+            );
+        }
+        assert!(!has_verified_video(&[ContentRow::default()]));
+    }
+
+    #[test]
+    fn publication_sources_need_two_public_documents_with_one_outside_wikis() {
+        let original = source("https://www.youtube.com/watch?v=example#first");
+        let wiki = source("https://namu.wiki/w/example");
+        assert!(has_two_sources(&[wiki.clone(), original.clone()]));
+        assert!(!has_two_sources(&[
+            wiki,
+            source("https://ko.wikipedia.org/wiki/example"),
+        ]));
+        assert!(!has_two_sources(&[
+            original.clone(),
+            source("https://www.youtube.com/watch?v=example#second"),
+        ]));
+        assert!(!has_two_sources(&[
+            original,
+            source("https://localhost/source"),
+            SourceRow {
+                hidden_from_public: Some(true),
+                ..source("https://example.org/hidden")
+            },
+        ]));
+    }
+
+    #[test]
+    fn localized_prose_counts_trimmed_utf16_and_complete_examples() {
+        let description = format!(" {} ", "가".repeat(239));
+        let examples = json!([
+            {"situation": " 회의 ", "text": " 예시😄 "},
+            {"situation": " ", "text": "ignored"},
+        ]);
+        let text = LocalizedText {
+            description: &description,
+            origin: " 沿革 ",
+            usage_note: Some(" 例 "),
+            caution: Some(" 注意 "),
+            usage_examples: &examples,
+        };
+        assert_eq!(localized_prose_chars(&text), 250);
+        assert_eq!(
+            localized_prose_chars(&LocalizedText {
+                usage_note: None,
+                ..text
+            }),
+            249
+        );
     }
 }

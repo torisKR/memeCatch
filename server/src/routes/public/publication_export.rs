@@ -29,7 +29,7 @@ macro_rules! depth_embeds {
     () => {
         concat!(
             r#"(SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2."source_url", r2."hidden_from_public" FROM public."meme_sources" r2 WHERE r2."meme_id" = r1."id" AND TRUE) e) AS "meme_sources", "#,
-            r#"(SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."availability", r3."moderation_status" FROM public."meme_contents" r3 WHERE r3."meme_id" = r1."id" AND TRUE) e) AS "meme_contents", "#,
+            r#"(SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."availability", r3."moderation_status", r3."platform", r3."type" FROM public."meme_contents" r3 WHERE r3."meme_id" = r1."id" AND TRUE) e) AS "meme_contents", "#,
             r#"(SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r4."tag_id" FROM public."meme_tags_map" r4 WHERE r4."meme_id" = r1."id" AND TRUE) e) AS "meme_tags_map""#
         )
     };
@@ -209,10 +209,10 @@ mod tests {
     fn export_statements_are_the_ones_the_typescript_planner_compiles() {
         // The statement lib/db/execute.ts sent for the /llms-full.txt query
         // (captured with pg's query logged), with the three columns that
-        // route does not select added and `::text` on the outer row.
+        // route does not select, the publication video fields, and `::text` on the outer row.
         assert_eq!(
             PrimaryOrder::TrendScore.sql(),
-            r#"WITH __q AS (SELECT r1."id", r1."short_id", r1."slug", r1."title", r1."summary", r1."category", r1."origin_year", r1."published_at", r1."updated_at", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", r1."aliases", r1."safety_level", r1."moderation_status", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2."source_url", r2."hidden_from_public" FROM public."meme_sources" r2 WHERE r2."meme_id" = r1."id" AND TRUE) e) AS "meme_sources", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."availability", r3."moderation_status" FROM public."meme_contents" r3 WHERE r3."meme_id" = r1."id" AND TRUE) e) AS "meme_contents", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r4."tag_id" FROM public."meme_tags_map" r4 WHERE r4."meme_id" = r1."id" AND TRUE) e) AS "meme_tags_map" FROM public."memes" r1 WHERE r1."moderation_status"::text = ANY($1::text[]) ORDER BY r1."trend_score" DESC, r1."id" DESC LIMIT $2::int OFFSET $3::int) SELECT row_to_json(__q)::text FROM __q"#
+            r#"WITH __q AS (SELECT r1."id", r1."short_id", r1."slug", r1."title", r1."summary", r1."category", r1."origin_year", r1."published_at", r1."updated_at", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", r1."aliases", r1."safety_level", r1."moderation_status", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2."source_url", r2."hidden_from_public" FROM public."meme_sources" r2 WHERE r2."meme_id" = r1."id" AND TRUE) e) AS "meme_sources", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3."availability", r3."moderation_status", r3."platform", r3."type" FROM public."meme_contents" r3 WHERE r3."meme_id" = r1."id" AND TRUE) e) AS "meme_contents", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r4."tag_id" FROM public."meme_tags_map" r4 WHERE r4."meme_id" = r1."id" AND TRUE) e) AS "meme_tags_map" FROM public."memes" r1 WHERE r1."moderation_status"::text = ANY($1::text[]) ORDER BY r1."trend_score" DESC, r1."id" DESC LIMIT $2::int OFFSET $3::int) SELECT row_to_json(__q)::text FROM __q"#
         );
         assert!(
             PrimaryOrder::PublishedAt

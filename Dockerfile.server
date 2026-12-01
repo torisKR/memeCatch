@@ -17,6 +17,7 @@ COPY server/src ./src
 # scripts are built ahead of time by server/scripts/build-ui.mjs and
 # committed, so this image needs no Node.
 COPY server/assets ./assets
+COPY data/works/works.json /data/works/works.json
 COPY server/i18n ./i18n
 RUN touch src/main.rs src/lib.rs && cargo build --release --locked
 

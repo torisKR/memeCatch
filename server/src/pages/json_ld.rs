@@ -88,8 +88,8 @@ pub(super) fn movie(site: &Site, path: &str, work: &super::works::Work) -> Marku
         ("@id", text(format!("{}#movie", site.absolute(path)))),
         ("url", text(site.absolute(path))),
         ("name", text(&work.title)),
-        ("dateCreated", text(work.production_year.to_string())),
-        ("sameAs", text(&work.kmdb_url)),
+        ("dateCreated", text(&work.years)),
+        ("sameAs", text(&work.facts_source.url)),
     ];
     let alternate_names: Vec<_> = work
         .original_title
@@ -101,21 +101,28 @@ pub(super) fn movie(site: &Site, path: &str, work: &super::works::Work) -> Marku
     if !alternate_names.is_empty() {
         fields.push(("alternateName", Json::List(alternate_names)));
     }
+    let directors: Vec<_> = work
+        .director
+        .iter()
+        .flat_map(|names| names.split(" · "))
+        .collect();
+    let cast: Vec<_> = work.cast.iter().map(String::as_str).collect();
+    let companies: Vec<_> = work
+        .production_companies
+        .iter()
+        .map(String::as_str)
+        .collect();
     for (property, class, names) in [
-        ("director", "Person", &work.directors),
-        ("actor", "Person", &work.principal_cast),
-        (
-            "productionCompany",
-            "Organization",
-            &work.production_companies,
-        ),
+        ("director", "Person", directors),
+        ("actor", "Person", cast),
+        ("productionCompany", "Organization", companies),
     ] {
         if !names.is_empty() {
             fields.push((
                 property,
                 Json::List(
                     names
-                        .iter()
+                        .into_iter()
                         .map(|name| {
                             Json::Object(vec![("@type", text(class)), ("name", text(name))])
                         })

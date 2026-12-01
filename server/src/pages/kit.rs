@@ -144,19 +144,6 @@ pub fn fact(mark: Icon, name: &str, value: &str) -> Markup {
     }
 }
 
-/// A fact with a visible label where the value alone would be ambiguous.
-pub(super) fn labeled_fact(mark: Icon, name: &str, value: &str) -> Markup {
-    html! {
-        div class="inline-flex max-w-full items-start gap-1.5 rounded-xl bg-surface-2 px-2.5 py-1 text-sm" {
-            dt class="inline-flex shrink-0 items-center gap-1.5 font-semibold text-muted" {
-                (icon(mark, "size-3.5 text-accent-text"))
-                (name)
-            }
-            dd class="min-w-0 wrap-break-word font-semibold" { (value) }
-        }
-    }
-}
-
 /// A link as a pill with its icon.
 pub fn chip_link(mark: Icon, href: &str, label: &str) -> Markup {
     html! {

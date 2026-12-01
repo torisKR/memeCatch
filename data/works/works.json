@@ -1,0 +1,1264 @@
+{
+  "version": 1,
+  "works": [
+    {
+      "slug": "1987-when-the-day-comes-2017",
+      "title": "1987",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2017",
+      "director": "장준환",
+      "cast": [
+        "김윤석",
+        "하정우",
+        "유해진",
+        "김태리",
+        "박희순"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/16659"
+      },
+      "kmdb_id": "K16659",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "1987: When the Day Comes",
+      "production_companies": [
+        "우정필름"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "a-bittersweet-life-2005",
+      "title": "달콤한 인생",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2005",
+      "director": "김지운",
+      "cast": [
+        "이병헌",
+        "김영철",
+        "신민아",
+        "김뢰하",
+        "이기영"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/06539"
+      },
+      "kmdb_id": "K06539",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "A Bittersweet Life",
+      "production_companies": [
+        "㈜영화사봄"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "assassination-2015",
+      "title": "암살",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2015",
+      "director": "최동훈",
+      "cast": [
+        "전지현",
+        "이정재",
+        "하정우",
+        "오달수",
+        "조진웅"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/14409"
+      },
+      "kmdb_id": "K14409",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Assassination",
+      "production_companies": [
+        "케이퍼필름"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "doolie-ice-planet-1996",
+      "title": "아기공룡 둘리 - 얼음별 대모험",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "1996",
+      "director": "김수정 · 임경원",
+      "cast": [
+        "박영남",
+        "이인성",
+        "정미숙",
+        "이선",
+        "최덕희"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/04845"
+      },
+      "kmdb_id": "K04845",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "A Little Dinosour Doolie - The Adventure of Ice Planet",
+      "production_companies": [
+        "㈜둘리나라"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "escape-from-mogadishu-2021",
+      "title": "모가디슈",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2021",
+      "director": "류승완",
+      "cast": [
+        "김윤석",
+        "조인성",
+        "허준호",
+        "김소진",
+        "정만식"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/23889"
+      },
+      "kmdb_id": "K23889",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Escape from Mogadishu",
+      "production_companies": [
+        "덱스터스튜디오",
+        "㈜외유내강"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "exhuma-2024",
+      "title": "파묘",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2024",
+      "director": "장재현",
+      "cast": [
+        "최민식",
+        "김고은",
+        "유해진",
+        "이도현",
+        "김재철"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/35655"
+      },
+      "kmdb_id": "K35655",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Exhuma",
+      "production_companies": [
+        "㈜쇼박스",
+        "㈜파인타운 프로덕션"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "extraordinary-attorney-woo",
+      "title": "이상한 변호사 우영우",
+      "kind": "drama",
+      "source": "broadcaster_program",
+      "network_or_distributor": "ENA",
+      "years": "2022",
+      "director": null,
+      "cast": [
+        "박은빈",
+        "강태오",
+        "강기영"
+      ],
+      "facts_source": {
+        "label": "ENA 공식 페이지",
+        "url": "https://ktena.co.kr/bbs/board.php?bo_table=drama&wr_id=25"
+      },
+      "kmdb_id": null,
+      "intro": "ENA 〈이상한 변호사 우영우〉에는 박은빈이 연기한 신입 변호사 우영우가 등장한다. 밈캐치의 자기소개 항목은 이름을 앞뒤로 읽는 말의 형식에 주목하고, ‘봄날의 햇살’ 항목은 우영우가 동료 최수연을 부르는 표현을 다룬다. 고래나 회전문이 등장하는 짧은 영상과 드라마 속 장소를 찾아가는 사례도 각각 다른 맥락에서 이어졌다. 대사, 화면에 반복해 나타난 소재, 실제 촬영지처럼 원래 무엇을 가리켰는지 나눠 확인할 수 있다.",
+      "intro_sources": [
+        "https://ktena.co.kr/bbs/board.php?bo_table=drama&wr_id=25",
+        "https://folkency.nfm.go.kr/topic/detail/12116"
+      ],
+      "license": "공식 프로그램의 사실 항목 인용"
+    },
+    {
+      "slug": "extreme-job-2018",
+      "title": "극한직업",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2018",
+      "director": "이병헌",
+      "cast": [
+        "류승룡",
+        "이하늬",
+        "진선규",
+        "이동휘",
+        "공명"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/18606"
+      },
+      "kmdb_id": "K18606",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Extreme Job",
+      "production_companies": [
+        "㈜어바웃필름"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "friend-2001",
+      "title": "친구",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2001",
+      "director": "곽경택",
+      "cast": [
+        "유오성",
+        "장동건",
+        "서태화",
+        "정운택",
+        "김보경"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/05421"
+      },
+      "kmdb_id": "K05421",
+      "intro": "곽경택 감독의 2001년 영화 〈친구〉에는 유오성, 장동건, 서태화, 정운택이 출연한다. 밈캐치에 정리한 대사에는 아버지의 직업을 묻는 질문과 하와이에 가라는 응수, 친구 사이의 서열을 따지는 항의가 함께 있다. 문장만 떼어 읽으면 같은 사투리가 두드러지지만, 각각 묻고 받아치고 항의하는 말이라 쓰임은 다르다. 각 항목에서 화자나 상대가 확인되는 범위와 영상이 담고 있는 장면을 함께 살펴볼 수 있다.",
+      "intro_sources": [
+        "https://www.kmdb.or.kr/db/kor/detail/movie/K/05421"
+      ],
+      "original_title": null,
+      "english_title": "Friend",
+      "production_companies": [
+        "㈜시네라인Ⅱ",
+        "㈜JR픽쳐스"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "gag-concert",
+      "title": "개그콘서트",
+      "kind": "variety",
+      "source": "broadcaster_program",
+      "network_or_distributor": "KBS 2TV",
+      "years": "1999–2020, 2023년 재개",
+      "director": null,
+      "cast": [],
+      "facts_source": {
+        "label": "KBS 공식 페이지",
+        "url": "https://program.kbs.co.kr/2tv/enter/gagcon/pc/index.html"
+      },
+      "kmdb_id": null,
+      "intro": "〈개그콘서트〉는 1999년 첫 방송을 시작한 KBS 공개 코미디 프로그램이다. 몇 분짜리 코너가 한 회에 여럿 편성됐기 때문에 같은 방송에서 나온 밈이라도 어떤 코너를 보느냐에 따라 맥락이 달라진다. 예를 들어 ‘마빡이’와 ‘달인’은 코너나 캐릭터를 가리키는 말이고, ‘소는 누가 키울 거야’는 다른 코너에서 나온 대사다. KBS가 2023년 방송 재개를 발표한 뒤의 코너도 있다. 아래 항목에 적힌 코너명과 영상으로 시기를 함께 확인할 수 있다.",
+      "intro_sources": [
+        "https://mylove.kbs.co.kr/index.html?contents_id=70000000400710&sname=mylovekbs&source=mylovekbs&stype=magazine",
+        "https://padmin.static.kbs.co.kr/nbroad/2023/11/17/1700177316984_nbroad.pdf#page=5"
+      ],
+      "license": "공식 프로그램의 사실 항목 인용"
+    },
+    {
+      "slug": "hangout-with-yoo",
+      "title": "놀면 뭐하니?",
+      "kind": "variety",
+      "source": "broadcaster_program",
+      "network_or_distributor": "MBC",
+      "years": "2019년 시작",
+      "director": null,
+      "cast": [],
+      "facts_source": {
+        "label": "MBC 공식 페이지",
+        "url": "https://program.imbc.com/Info/hangoutwithyoo?seq=592"
+      },
+      "kmdb_id": null,
+      "intro": "MBC 〈놀면 뭐하니?〉의 공식 소개에는 뽕포유, 싹쓰리, 환불원정대, MSG 워너비가 별도 프로젝트로 실려 있다. 트로트 가수 유산슬은 한 출연자의 배역 이름인 반면, 싹쓰리와 환불원정대는 방송에서 활동한 그룹 이름이다. MSG 워너비를 찾는 사람에게는 앞선 프로젝트와 다른 항목이라는 점도 중요하다. 같은 프로그램 안에서 출연자 이름과 배역 이름, 프로젝트 이름이 오가는 사례라서 각각 어떤 활동을 가리키는지 나눠 읽을 수 있다.",
+      "intro_sources": [
+        "https://m.imbc.com/program/info/1004711100000100000?seq=594",
+        "https://with.mbc.co.kr/images/2020_report.pdf#page=16",
+        "https://program.imbc.com/Enews/Detail/hangoutwithyoo?idx=408550"
+      ],
+      "license": "공식 프로그램의 사실 항목 인용"
+    },
+    {
+      "slug": "infinite-challenge",
+      "title": "무한도전",
+      "kind": "variety",
+      "source": "broadcaster_program",
+      "network_or_distributor": "MBC",
+      "years": "2006–2018",
+      "director": null,
+      "cast": [],
+      "facts_source": {
+        "label": "MBC 공식 페이지",
+        "url": "https://m.imbc.com/vod/vodlist/1000786100000100000"
+      },
+      "kmdb_id": null,
+      "intro": "〈무한도전〉은 2006년 MBC에서 단독 프로그램으로 편성됐다. 공식 다시보기에는 장기 프로젝트와 한 회 분량의 상황극이 함께 남아 있다. 가요제나 토토가는 특집 제목으로 기억되는 경우이고, ‘정 총무’는 방송 속 배역이 별명처럼 쓰인 경우다. ‘명수는 12살’처럼 출연자 이름이 들어간 항목도 원래 방송에서는 별도의 특집이었다. 회차나 특집 이름을 같이 찾아보면 방송에서 실제로 붙인 제목과 이후 온라인에서 줄여 부른 이름을 구별하기 쉽다.",
+      "intro_sources": [
+        "https://www.imbc.com/broad/tv/ent/challenge/info/index.html",
+        "https://imnews.imbc.com/replay/2019/nwtoday/article/5277007_28984.html",
+        "https://m.imbc.com/wiz/challenge/pay/event.html"
+      ],
+      "license": "공식 프로그램의 사실 항목 인용"
+    },
+    {
+      "slug": "inside-men-2015",
+      "title": "내부자들",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2015",
+      "director": "우민호",
+      "cast": [
+        "이병헌",
+        "조승우",
+        "백윤식",
+        "이경영",
+        "김홍파"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/14347"
+      },
+      "kmdb_id": "K14347",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Inside Men",
+      "production_companies": [
+        "(유)내부자들 문화전문회사"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "king-and-the-clown-2005",
+      "title": "왕의 남자",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2005",
+      "director": "이준익",
+      "cast": [
+        "감우성",
+        "정진영",
+        "강성연",
+        "이준기",
+        "장항선"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/06750"
+      },
+      "kmdb_id": "K06750",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "King and the Clown",
+      "production_companies": [
+        "㈜이글픽쳐스"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "kingsman-the-secret-service-2014",
+      "title": "킹스맨: 시크릿 에이전트",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2014",
+      "director": "매튜 본",
+      "cast": [
+        "콜린 퍼스",
+        "태런 에저튼",
+        "사무엘 L. 잭슨",
+        "마이클 케인",
+        "마크 스트롱"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/F/33436"
+      },
+      "kmdb_id": "F33436",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Kingsman: The Secret Service",
+      "production_companies": [
+        "Marv Films",
+        "Twentieth Century Fox Film Corporation"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "lady-vengeance-2005",
+      "title": "친절한 금자씨",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2005",
+      "director": "박찬욱",
+      "cast": [
+        "이영애",
+        "최민식",
+        "권예영",
+        "김시후",
+        "남일우"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/06626"
+      },
+      "kmdb_id": "K06626",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Sympathy For Lady Vengeance",
+      "production_companies": [
+        "㈜모호필름"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "marrying-the-mafia-2002",
+      "title": "가문의 영광",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2002",
+      "director": "정흥순",
+      "cast": [
+        "정준호",
+        "김정은",
+        "유동근",
+        "성지루",
+        "박상욱"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/05710"
+      },
+      "kmdb_id": "K05710",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Marrying the Mafia",
+      "production_companies": [
+        "㈜태원엔터테인먼트"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "master-2016",
+      "title": "마스터",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2016",
+      "director": "조의석",
+      "cast": [
+        "이병헌",
+        "강동원",
+        "김우빈",
+        "엄지원",
+        "오달수"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/15797"
+      },
+      "kmdb_id": "K15797",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Master",
+      "production_companies": [
+        "영화사 집"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "memories-of-murder-2003",
+      "title": "살인의 추억",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2003",
+      "director": "봉준호",
+      "cast": [
+        "송강호",
+        "김상경",
+        "김뢰하",
+        "송재호",
+        "변희봉"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/05928"
+      },
+      "kmdb_id": "K05928",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Memories of Murder",
+      "production_companies": [
+        "㈜싸이더스"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "my-sassy-girl-2001",
+      "title": "엽기적인 그녀",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2001",
+      "director": "곽재용",
+      "cast": [
+        "차태현",
+        "전지현",
+        "김인문",
+        "송옥숙",
+        "한진희"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/05460"
+      },
+      "kmdb_id": "K05460",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "My Sassy Girl",
+      "production_companies": [
+        "신씨네"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "nameless-gangster-2011",
+      "title": "범죄와의 전쟁 : 나쁜놈들 전성시대",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2011",
+      "director": "윤종빈",
+      "cast": [
+        "최민식",
+        "하정우",
+        "조진웅",
+        "마동석",
+        "곽도원"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/13025"
+      },
+      "kmdb_id": "K13025",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Nameless Gangster: Rules of Time",
+      "production_companies": [
+        "㈜팔레트 픽처스",
+        "쇼박스㈜미디어플렉스"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "one-fine-spring-day-2001",
+      "title": "봄날은 간다",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2001",
+      "director": "허진호",
+      "cast": [
+        "유지태",
+        "이영애",
+        "백성희",
+        "박인환",
+        "신신애"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/05481"
+      },
+      "kmdb_id": "K05481",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "One Fine Spring Day",
+      "production_companies": [
+        "㈜싸이더스",
+        "쇼치쿠 컴퍼니 어플로즈 픽쳐스"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "one-night-two-days",
+      "title": "1박 2일",
+      "kind": "variety",
+      "source": "broadcaster_program",
+      "network_or_distributor": "KBS 2TV",
+      "years": "2007년 시작",
+      "director": null,
+      "cast": [],
+      "facts_source": {
+        "label": "KBS 공식 페이지",
+        "url": "https://program.kbs.co.kr/2tv/enter/1n2d/pc/index.html"
+      },
+      "kmdb_id": null,
+      "intro": "KBS 2TV 〈1박 2일〉의 첫 시즌은 2007년 충북 영동에서 출발했다. 밈캐치에서 묶은 항목은 이 시기의 방송을 근거로 한다. ‘복불복’은 한 판의 승패가 식사나 잠자리 같은 여행 조건에 영향을 주는 상황에서 자주 들렸고, ‘나만 아니면 돼’는 그 안에서 벌칙을 피한 사람의 반응으로 인용된다. ‘버라이어티 정신’은 출연자가 고생스러운 미션에 뛰어드는 태도를 설명할 때 쓰인다. 한 단어, 한마디, 진행 방식의 차이를 함께 살펴볼 수 있다.",
+      "intro_sources": [
+        "https://world.kbs.co.kr/service/contents_view.htm?board_code=&board_seq=211603&id=&lang=k&menu_cate=enternews&page=1751",
+        "https://www.youtube.com/watch?v=x_ZWFooybho"
+      ],
+      "license": "공식 프로그램의 사실 항목 인용"
+    },
+    {
+      "slug": "parasite-2019",
+      "title": "기생충",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2019",
+      "director": "봉준호",
+      "cast": [
+        "송강호",
+        "이선균",
+        "조여정",
+        "최우식",
+        "박소담"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/17748"
+      },
+      "kmdb_id": "K17748",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Parasite",
+      "production_companies": [
+        "㈜바른손이앤에이"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "running-man",
+      "title": "런닝맨",
+      "kind": "variety",
+      "source": "broadcaster_program",
+      "network_or_distributor": "SBS",
+      "years": "2010년 시작",
+      "director": null,
+      "cast": [],
+      "facts_source": {
+        "label": "SBS 공식 페이지",
+        "url": "https://programs.sbs.co.kr/enter/runningman/main"
+      },
+      "kmdb_id": null,
+      "intro": "SBS 〈런닝맨〉 공식 회차 목록에서 첫 방송은 2010년 7월 11일로 확인된다. 밈캐치에 모은 항목 중 ‘기린’은 출연자를 부르는 별명이고, ‘월요커플’은 두 출연자의 관계를 가리키는 방송 속 호칭이다. ‘초능력자 특집’과 ‘유임스본드’는 한 사람의 별명으로만 읽으면 놓치는 회차별 설정이 있다. 이름을 검색할 때 별명과 특집 이름을 따로 살펴보면 공식 다시보기에서 찾을 회차와 여러 회에 걸쳐 등장한 호칭을 구별할 수 있다.",
+      "intro_sources": [
+        "https://programs.sbs.co.kr/enter/runningman/vods/55286?order=old",
+        "https://programs.sbs.co.kr/enter/runningman/cast/67779",
+        "https://m.programs.sbs.co.kr/programTemplate/amp/clip/mobile/22000052330"
+      ],
+      "license": "공식 프로그램의 사실 항목 인용"
+    },
+    {
+      "slug": "silmido-2003",
+      "title": "실미도",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2003",
+      "director": "강우석",
+      "cast": [
+        "설경구",
+        "안성기",
+        "허준호",
+        "임원희",
+        "정재영"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/06076"
+      },
+      "kmdb_id": "K06076",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Silmido",
+      "production_companies": [
+        "㈜한맥영화",
+        "플레너스엔터테인먼트㈜"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "squid-game",
+      "title": "오징어 게임",
+      "kind": "drama",
+      "source": "streaming_program",
+      "network_or_distributor": "넷플릭스",
+      "years": "2021–2025",
+      "director": null,
+      "cast": [],
+      "facts_source": {
+        "label": "넷플릭스 공식 페이지",
+        "url": "https://www.netflix.com/kr/title/81040344"
+      },
+      "kmdb_id": null,
+      "intro": "〈오징어 게임〉은 2021년 넷플릭스에서 첫 시즌을 공개했다. 공식 회차 목록에는 첫 회 ‘무궁화 꽃이 피던 날’과 여섯 번째 회 ‘깐부’가 따로 실려 있다. 밈캐치에서 모은 항목에는 이처럼 회차별 장면을 떠올리게 하는 말과 달고나 게임을 본뜬 도전, 초록색 참가복을 재현한 사례가 함께 있다. 후속 시즌에서 나온 표현도 있으므로 각각 어느 시즌의 장면인지 항목에서 확인할 수 있다. 이 작품에서 쓰인 놀이와 온라인에서 이를 재현하는 방식도 함께 살펴볼 수 있다.",
+      "intro_sources": [
+        "https://www.netflix.com/kr/title/81040344",
+        "https://about.netflix.com/ko/news/kill-or-be-killed-main-trailer-and-ensemble-poster-released-showing-the",
+        "https://folkency.nfm.go.kr/topic/%EC%98%A4%EC%A7%95%EC%96%B4_%EA%B2%8C%EC%9E%84"
+      ],
+      "license": "공식 프로그램의 사실 항목 인용"
+    },
+    {
+      "slug": "tazza-2006",
+      "title": "타짜",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2006",
+      "director": "최동훈",
+      "cast": [
+        "조승우",
+        "김혜수",
+        "백윤식",
+        "유해진",
+        "김응수"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/07435"
+      },
+      "kmdb_id": "K07435",
+      "intro": "최동훈 감독의 2006년 영화 〈타짜〉에는 조승우, 김혜수, 백윤식, 유해진, 김응수가 출연한다. 밈캐치에 연결한 말 가운데 곽철용의 베팅 대사는 판돈을 더 얹자는 뜻이고, 밑장빼기를 따지는 대사는 속임수를 의심하는 말이다. 학력을 내세우는 정마담의 대사까지 비교하면 같은 영화에서 나온 말도 제안, 추궁, 자기 과시처럼 쓰이는 맥락이 다르다. 대사마다 등장인물과 장면을 따로 적어 어떤 말이 누구의 것인지 구별해 볼 수 있다.",
+      "intro_sources": [
+        "https://www.kmdb.or.kr/db/kor/detail/movie/K/07435"
+      ],
+      "original_title": null,
+      "english_title": "Tazza: The High Rollers",
+      "production_companies": [
+        "싸이더스FNH"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "the-attorney-2013",
+      "title": "변호인",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2013",
+      "director": "양우석",
+      "cast": [
+        "송강호",
+        "김영애",
+        "오달수",
+        "곽도원",
+        "임시완"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/13977"
+      },
+      "kmdb_id": "K13977",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "The Attorney",
+      "production_companies": [
+        "위더스필름㈜",
+        "㈜윌엔터테인먼트"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "the-classic-2002",
+      "title": "클래식",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2002",
+      "director": "곽재용",
+      "cast": [
+        "손예진",
+        "조승우",
+        "조인성",
+        "이기우",
+        "서영희"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/05894"
+      },
+      "kmdb_id": "K05894",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Classic",
+      "production_companies": [
+        "㈜에그필름"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "the-outlaws-2017",
+      "title": "범죄도시",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2017",
+      "director": "강윤성",
+      "cast": [
+        "마동석",
+        "윤계상",
+        "조재윤",
+        "최귀화",
+        "임형준"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/16540"
+      },
+      "kmdb_id": "K16540",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "The Outlaws",
+      "production_companies": [
+        "(주)홍필름",
+        "㈜비에이엔터테인먼트"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "the-roundup-2022",
+      "title": "범죄도시2",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2022",
+      "director": "이상용",
+      "cast": [
+        "마동석",
+        "손석구",
+        "최귀화",
+        "박지환",
+        "허동원"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/28220"
+      },
+      "kmdb_id": "K28220",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "The Roundup",
+      "production_companies": [
+        "주식회사 빅펀치픽쳐스",
+        "㈜홍필름",
+        "㈜비에이엔터테인먼트"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "the-roundup-punishment-2024",
+      "title": "범죄도시4",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2024",
+      "director": "허명행",
+      "cast": [
+        "마동석",
+        "김무열",
+        "박지환",
+        "이동휘",
+        "이범수"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/35965"
+      },
+      "kmdb_id": "K35965",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "The Roundup : Punishment",
+      "production_companies": [
+        "주식회사 빅펀치픽쳐스",
+        "㈜홍필름",
+        "㈜비에이엔터테인먼트"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "the-unjust-2010",
+      "title": "부당거래",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2010",
+      "director": "류승완",
+      "cast": [
+        "황정민",
+        "류승범",
+        "유해진",
+        "천호진",
+        "마동석"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/12528"
+      },
+      "kmdb_id": "K12528",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "The Unjust",
+      "production_companies": [
+        "(주)외유내강",
+        "㈜필름트레인"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "the-wailing-2015",
+      "title": "곡성",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2015",
+      "director": "나홍진",
+      "cast": [
+        "곽도원",
+        "황정민",
+        "쿠니무라 준",
+        "천우희",
+        "김환희"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/14385"
+      },
+      "kmdb_id": "K14385",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "The Wailing",
+      "production_companies": [
+        "사이드미러",
+        "폭스 인터내셔널 프로덕션(코리아)"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "the-witch-2018",
+      "title": "마녀",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2018",
+      "director": "박훈정",
+      "cast": [
+        "김다미",
+        "조민수",
+        "박희순",
+        "최우식",
+        "최정우"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/17298"
+      },
+      "kmdb_id": "K17298",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "The Witch : Part 1. The Subversion",
+      "production_companies": [
+        "㈜영화사 금월",
+        "페퍼민트앤컴퍼니"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "twenty-2014",
+      "title": "스물",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2014",
+      "director": "이병헌",
+      "cast": [
+        "김우빈",
+        "이준호",
+        "강하늘",
+        "정소민",
+        "이유비"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/14368"
+      },
+      "kmdb_id": "K14368",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Twenty",
+      "production_companies": [
+        "영화나무"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "unstoppable-high-kick",
+      "title": "거침없이 하이킥",
+      "kind": "drama",
+      "source": "broadcaster_program",
+      "network_or_distributor": "MBC",
+      "years": "2006–2007",
+      "director": null,
+      "cast": [
+        "이순재",
+        "나문희",
+        "박해미",
+        "정준하",
+        "서민정"
+      ],
+      "facts_source": {
+        "label": "MBC 공식 페이지",
+        "url": "https://m.imbc.com/program/1000385100000100000"
+      },
+      "kmdb_id": null,
+      "intro": "〈거침없이 하이킥〉은 MBC의 하이킥 시리즈 첫 작품이다. 이 작품에 연결한 ‘호박고구마’는 한 장면에서 강조된 말이고, ‘꽈당민정’과 ‘야동순재’는 서로 다른 인물의 이름에 행동이나 에피소드가 붙은 별명이다. 작품 제목을 빼고 봐도 돌아다니는 표현들이지만, 어떤 배우의 등장인물을 가리키는지 알면 같은 가족 시트콤에서 나온 여러 장면을 구별할 수 있다. 영상마다 원래 장면에서 누가 나오고 무슨 일을 겪는지 확인할 수 있는 항목을 모았다.",
+      "intro_sources": [
+        "https://enews.imbc.com/Tpl/View/296447?progcode=0",
+        "https://m.imbc.com/Vod/VodPlay?broadcastID=1000385100191100000&progCode=1000385100000100000",
+        "https://playvod.imbc.com/Vod/VodPlay?broadcastId=1000385100177100000"
+      ],
+      "license": "공식 프로그램의 사실 항목 인용"
+    },
+    {
+      "slug": "veteran-2014",
+      "title": "베테랑",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2014",
+      "director": "류승완",
+      "cast": [
+        "황정민",
+        "유아인",
+        "유해진",
+        "오달수",
+        "장윤주"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/14173"
+      },
+      "kmdb_id": "K14173",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Veteran",
+      "production_companies": [
+        "㈜외유내강"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "whispering-corridors-1998",
+      "title": "여고괴담",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "1998",
+      "director": "박기형",
+      "cast": [
+        "이미연",
+        "김규리",
+        "박용수",
+        "최세연",
+        "윤지혜"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/K/04951"
+      },
+      "kmdb_id": "K04951",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Whispering Corridors",
+      "production_companies": [
+        "씨네2000"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    },
+    {
+      "slug": "wonka-2023",
+      "title": "웡카",
+      "kind": "film",
+      "source": "kmdb_detail",
+      "network_or_distributor": null,
+      "years": "2023",
+      "director": "폴 킹",
+      "cast": [
+        "티모시 샬라메",
+        "휴 그랜트",
+        "칼라 레인",
+        "올리비아 콜맨",
+        "톰 데이비스"
+      ],
+      "facts_source": {
+        "label": "KMDb(한국영상자료원) 작품 상세",
+        "url": "https://www.kmdb.or.kr/db/kor/detail/movie/F/59063"
+      },
+      "kmdb_id": "F59063",
+      "intro": "",
+      "intro_sources": [],
+      "original_title": null,
+      "english_title": "Wonka",
+      "production_companies": [
+        "워너브라더스 픽쳐스",
+        "Heyday Films"
+      ],
+      "license": "작품 상세의 사실 항목 인용"
+    }
+  ],
+  "memes": {
+    "22nefatc": "gag-concert",
+    "2bgagy6m": "the-attorney-2013",
+    "2cryr569": "the-roundup-2022",
+    "35jbkzz3": "gag-concert",
+    "3pedrmwc": "gag-concert",
+    "3t93h8ru": "gag-concert",
+    "3twv853g": "gag-concert",
+    "3yktc9pj": "one-night-two-days",
+    "3z347zyd": "gag-concert",
+    "46n84j7c": "infinite-challenge",
+    "4ae4pkpa": "hangout-with-yoo",
+    "4dns5nsm": "extraordinary-attorney-woo",
+    "5r3f7r8a": "squid-game",
+    "5svrjr3j": "squid-game",
+    "5t2uxae6": "whispering-corridors-1998",
+    "5ter2ucf": "the-unjust-2010",
+    "6d2gv3zv": "friend-2001",
+    "6umhkq5y": "infinite-challenge",
+    "7szefer4": "the-classic-2002",
+    "7uxr7cvb": "running-man",
+    "7v78crmd": "gag-concert",
+    "7x27yksp": "unstoppable-high-kick",
+    "82z6zq97": "the-outlaws-2017",
+    "9eabh3s5": "one-fine-spring-day-2001",
+    "a97cbw2z": "squid-game",
+    "abp29ywg": "gag-concert",
+    "ah2zk3m5": "one-night-two-days",
+    "amtuc4nf": "infinite-challenge",
+    "b6mrm8y5": "a-bittersweet-life-2005",
+    "b9say6xr": "master-2016",
+    "bkqxq8my": "escape-from-mogadishu-2021",
+    "brbq5b8a": "unstoppable-high-kick",
+    "by5gkxee": "gag-concert",
+    "cpxnd4p6": "squid-game",
+    "cr3dqg2v": "gag-concert",
+    "czjn7yet": "the-roundup-punishment-2024",
+    "d4f2bkbs": "marrying-the-mafia-2002",
+    "d9jexv7y": "exhuma-2024",
+    "dbjgg4vn": "friend-2001",
+    "df42f2ya": "infinite-challenge",
+    "dgd3vzd9": "hangout-with-yoo",
+    "dj3ahwmm": "gag-concert",
+    "ef2cynar": "running-man",
+    "fxryahdn": "infinite-challenge",
+    "g29fb9dn": "running-man",
+    "g96tsbcm": "hangout-with-yoo",
+    "gg2mxjme": "parasite-2019",
+    "gh7pme36": "twenty-2014",
+    "gubbxvhn": "king-and-the-clown-2005",
+    "h4hqnxyh": "hangout-with-yoo",
+    "h5t34yxz": "1987-when-the-day-comes-2017",
+    "hrag2e8g": "nameless-gangster-2011",
+    "jfaxvtjz": "my-sassy-girl-2001",
+    "jgrnwbj7": "lady-vengeance-2005",
+    "jvk7w2ct": "kingsman-the-secret-service-2014",
+    "kf9mvvut": "inside-men-2015",
+    "kpgp4bwc": "the-wailing-2015",
+    "kv4mvmgp": "doolie-ice-planet-1996",
+    "m636h8p8": "tazza-2006",
+    "mcm6hsmr": "assassination-2015",
+    "mdytamf7": "veteran-2014",
+    "mr344abf": "the-witch-2018",
+    "nrtbeeuh": "exhuma-2024",
+    "nwgk9f8g": "extraordinary-attorney-woo",
+    "pg42snjh": "unstoppable-high-kick",
+    "q25nw5m3": "gag-concert",
+    "q27kuvy5": "one-night-two-days",
+    "qz6c5pkw": "infinite-challenge",
+    "ra86attn": "gag-concert",
+    "rhdc5ybw": "squid-game",
+    "rp65ru4r": "gag-concert",
+    "rqt9wdaz": "wonka-2023",
+    "s26gzmev": "infinite-challenge",
+    "s64tpdwu": "friend-2001",
+    "scacaxbj": "extreme-job-2018",
+    "suqzav8y": "tazza-2006",
+    "tc692cm4": "tazza-2006",
+    "tdk6c5u7": "silmido-2003",
+    "tfx4fybm": "extraordinary-attorney-woo",
+    "tgq5gbm7": "running-man",
+    "twe3bysb": "silmido-2003",
+    "txhw84yg": "infinite-challenge",
+    "u5fev46w": "parasite-2019",
+    "u5w3wz3t": "running-man",
+    "vcf55pcs": "squid-game",
+    "vzne4ypr": "extraordinary-attorney-woo",
+    "wejsbxs6": "infinite-challenge",
+    "wtcrevxq": "one-night-two-days",
+    "x83f998q": "my-sassy-girl-2001",
+    "xnxd9gbu": "one-fine-spring-day-2001",
+    "xtm69k7y": "memories-of-murder-2003",
+    "xvguwt8n": "infinite-challenge",
+    "xyfnse8f": "friend-2001",
+    "ymaywg3g": "gag-concert",
+    "yqmctwyc": "one-night-two-days",
+    "yv2fk2un": "infinite-challenge"
+  }
+}

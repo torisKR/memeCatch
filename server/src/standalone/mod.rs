@@ -137,6 +137,27 @@ async fn unrouted(state: &AppState, method: &Method, uri: &Uri, headers: &Header
     if path == "/sw.js" && reading {
         return worker(state);
     }
+    if reading
+        && let Some(key) = &state.config.indexnow_key
+        && path
+            .strip_prefix('/')
+            .and_then(|name| name.strip_suffix(".txt"))
+            == Some(key.expose())
+    {
+        let body = if method == Method::HEAD {
+            ""
+        } else {
+            key.expose()
+        };
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            CONTENT_TYPE,
+            HeaderValue::from_static("text/plain; charset=utf-8"),
+        );
+        headers.insert(CACHE_CONTROL, HeaderValue::from_static("no-store"));
+        state.native_headers.apply_config(&mut headers);
+        return respond(StatusCode::OK, headers, body.to_owned());
+    }
     if let Some(file) = public_files::serve(state, method, uri, headers).await {
         return file;
     }

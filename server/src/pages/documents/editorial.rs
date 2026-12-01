@@ -12,8 +12,8 @@ use serde::Deserialize;
 use super::{korean_share, respond};
 use crate::AppState;
 
-const TITLE: &str = "편집 원칙";
-const DESCRIPTION: &str = "밈캐치가 밈을 수록하는 기준, 사용 안전 신호를 매기는 근거, 사실확인·저작권 검수 절차와 오류 정정 요청 방법을 공개합니다.";
+const TITLE: &str = "편집 원칙 — 수록 기준·출처 확인·정정 기록";
+const DESCRIPTION: &str = "밈캐치가 밈을 수록하는 기준과 사용 안전 신호를 매기는 근거를 공개합니다. 출처 확인과 저작권 검수 절차, 오류 정정 요청 방법과 실제 정정 기록도 확인할 수 있습니다.";
 
 pub const REVISED_ON: &str = "2026-12-01";
 const LINK: &str = "text-accent-text underline underline-offset-2";

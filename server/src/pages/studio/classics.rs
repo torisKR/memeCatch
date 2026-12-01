@@ -252,7 +252,7 @@ fn picker(works: &[Work]) -> Markup {
                             input type="radio" name="work" value=(work.slug) checked[index == 0] class="sr-only"
                                 data-image=(work.image) data-title=(work.title) data-bubble=(format!("{},{}", work.bubble[0], work.bubble[1]))
                                 data-credit=(credit(work).join("\n")) data-top=(work.example_top) data-bottom=(work.example_bottom);
-                            img src=(work.thumb) alt="" width="360" height=(work.height * 360 / work.width) loading="lazy" decoding="async" class="aspect-[4/5] w-full rounded-lg bg-surface-2 object-cover";
+                            img src=(work.thumb) alt="" aria-hidden="true" width="360" height=(work.height * 360 / work.width) loading="lazy" decoding="async" class="aspect-[4/5] w-full rounded-lg bg-surface-2 object-cover";
                             span class="mt-1 block truncate text-center text-xs font-semibold text-muted group-has-[:checked]:text-foreground" { (work.title) }
                         }
                     }

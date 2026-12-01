@@ -32,7 +32,7 @@ pub mod merge;
 mod passport;
 mod related;
 mod sections;
-mod seo;
+pub(super) mod seo;
 mod sources;
 mod translations;
 mod view;
@@ -85,7 +85,7 @@ const AD_LONG_PROSE_MIN_CHARS: usize = 600;
 // text the structured data carries.
 const MEME_BY_SHORT_ID: &str = "\
 select m.id::text as id, m.short_id, m.slug, m.title, m.summary, m.description, m.origin, \
-       m.usage_note, m.caution, m.usage_examples::text as usage_examples, \
+       m.aliases, m.usage_note, m.caution, m.usage_examples::text as usage_examples, \
        m.category::text as category, m.origin_year, m.year_precision, \
        m.safety_level::text as safety_level, \
        m.moderation_status::text as moderation_status, m.doc_class, m.origin_kind, \
@@ -116,6 +116,7 @@ pub struct MemeDocument {
     pub short_id: String,
     pub slug: String,
     pub title: String,
+    pub aliases: Vec<String>,
     pub summary: String,
     pub description: String,
     pub origin: String,
@@ -387,11 +388,13 @@ async fn load(db: &Db, short_id: String) -> Result<Option<MemeDocument>, sqlx::E
     };
     let usage_examples: Option<String> = row.try_get("usage_examples")?;
     let tag_count: i64 = row.try_get("tag_count")?;
+    let title: String = row.try_get("title")?;
     Ok(Some(MemeDocument {
         id: row.try_get("id")?,
         short_id: row.try_get("short_id")?,
         slug: row.try_get("slug")?,
-        title: row.try_get("title")?,
+        aliases: display_aliases(&title, row.try_get("aliases")?),
+        title,
         summary: row.try_get("summary")?,
         description: row.try_get("description")?,
         origin: row.try_get("origin")?,
@@ -424,6 +427,16 @@ async fn load(db: &Db, short_id: String) -> Result<Option<MemeDocument>, sqlx::E
         content_reviewed_at: row.try_get("content_reviewed_at")?,
         tags: json_rows(row.try_get("tags")?)?,
     }))
+}
+
+fn display_aliases(title: &str, aliases: Vec<Option<String>>) -> Vec<String> {
+    let mut seen = std::collections::HashSet::new();
+    aliases
+        .into_iter()
+        .flatten()
+        .map(|alias| js::collapse_spaces(js::trim(&alias)))
+        .filter(|alias| !alias.is_empty() && alias != title && seen.insert(alias.clone()))
+        .collect()
 }
 
 /// The 308 `proxy.ts` sends: a relative `Location` with the query kept, the
@@ -815,6 +828,7 @@ fn render(
         description: Some(seo::description(&seo::DescriptionInput {
             title: &meme.title,
             summary: &meme.summary,
+            meaning: &meme.description,
             origin_year: meme.origin_year,
             year_precision: &meme.year_precision,
             safety_level: &meme.safety_level,
@@ -854,6 +868,7 @@ fn render(
 
     let term = MemeTerm {
         name: &meme.title,
+        aliases: &meme.aliases,
         summary: &meme.summary,
         description: &meme.description,
         path: &path,
@@ -1008,6 +1023,7 @@ mod tests {
             short_id: "pt000001".to_owned(),
             slug: "x".to_owned(),
             title: "밈".to_owned(),
+            aliases: Vec::new(),
             summary: "한 줄 뜻".to_owned(),
             description: "가".repeat(400),
             origin: String::new(),

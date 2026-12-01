@@ -14,11 +14,13 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import {
-  INDEXNOW_KEY,
-  INDEXNOW_KEY_LOCATION,
+  INDEXNOW_MAX_URLS,
   INDEXNOW_ORIGIN,
+  indexNowKeyServed,
   indexNowPayloads,
+  indexNowUrls,
   postIndexNowPayloads,
+  requireIndexNowKey,
   sitemapLocs,
 } from "../lib/indexnow.ts";
 
@@ -52,36 +54,28 @@ async function loadSitemap(source, fetchImpl) {
   return readFile(resolve(source), "utf8");
 }
 
-async function keyFileServed(fetchImpl) {
-  try {
-    const response = await fetchImpl(INDEXNOW_KEY_LOCATION);
-    return response.ok && (await response.text()).trim() === INDEXNOW_KEY;
-  } catch {
-    return false;
-  }
-}
-
-export async function run(argv, { fetchImpl = fetch, log = console.log } = {}) {
+export async function run(argv, { fetchImpl = fetch, log = console.log, configuredKey = process.env.INDEXNOW_KEY } = {}) {
   const options = parseArgs(argv);
   const xml = await loadSitemap(options.sitemap, fetchImpl);
   const locs = sitemapLocs(xml);
-  const payloads = indexNowPayloads(locs);
-  const accepted = payloads.reduce((sum, payload) => sum + payload.urlList.length, 0);
+  const urls = indexNowUrls(locs);
+  const accepted = urls.length;
   const summary = {
     mode: options.apply ? "apply" : "dry-run",
     sitemap_urls: locs.length,
     accepted_urls: accepted,
     dropped_urls: locs.length - accepted,
-    requests: payloads.length,
+    requests: Math.ceil(accepted / INDEXNOW_MAX_URLS),
   };
   if (!options.apply) {
     log(JSON.stringify({ ...summary, note: "dry run: nothing sent. Re-run with --apply." }));
     return { ...summary, results: [] };
   }
-  if (!options.skipKeyCheck && !(await keyFileServed(fetchImpl))) {
+  const key = requireIndexNowKey(configuredKey);
+  if (!options.skipKeyCheck && !(await indexNowKeyServed(key, fetchImpl))) {
     throw new Error("key file is not served at the key location yet; deploy first");
   }
-  const results = await postIndexNowPayloads(payloads, { fetchImpl, timeoutMs: 30_000 });
+  const results = await postIndexNowPayloads(indexNowPayloads(urls, key), { fetchImpl, timeoutMs: 30_000 });
   const report = {
     ...summary,
     submitted_urls: results.reduce((sum, r) => sum + (r.ok ? r.urls : 0), 0),

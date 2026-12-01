@@ -280,6 +280,10 @@ pub struct Config {
     pub og_test_origin: Option<String>,
     /// `INDEXNOW_DISABLED === "1"` (lib/indexnow.server.ts).
     pub indexnow_disabled: bool,
+    /// `INDEXNOW_KEY`, validated before it can become a root text file.
+    pub indexnow_key: Option<Secret>,
+    /// `DAUM_WEBMASTER_PIN`, restricted to one robots.txt comment line.
+    pub daum_webmaster_pin: Option<Secret>,
     /// For tests only: `AXUM_TEST_INDEXNOW_ORIGIN`, a loopback
     /// `https://host:port` (its certificate from `AXUM_EXTRA_CA_CERTS`) that
     /// receives the submissions meant for `https://api.indexnow.org`. With it
@@ -588,6 +592,17 @@ impl Config {
             },
             og_test_origin,
             indexnow_disabled: lookup("INDEXNOW_DISABLED").as_deref() == Some("1"),
+            indexnow_key: optional("INDEXNOW_KEY")
+                .filter(|key| {
+                    (8..=128).contains(&key.len())
+                        && key
+                            .bytes()
+                            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+                })
+                .map(Secret::new),
+            daum_webmaster_pin: optional("DAUM_WEBMASTER_PIN")
+                .filter(|pin| !pin.chars().any(char::is_control))
+                .map(Secret::new),
             indexnow_test_origin,
             google: oauth_client(&optional, "GOOGLE"),
             kakao: oauth_client(&optional, "KAKAO"),

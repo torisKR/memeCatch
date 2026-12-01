@@ -514,7 +514,7 @@ fn thumbnail(item: &Item, priority: bool) -> Markup {
     };
     match &item.thumbnail {
         Some(src) => html! {
-            img src=(src) alt="" loading=(if priority { "eager" } else { "lazy" }) fetchpriority=[priority.then_some("high")] decoding="async" referrerpolicy="no-referrer" draggable="false" data-thumbnail-state="image" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100";
+            img src=(src) alt="" aria-hidden="true" loading=(if priority { "eager" } else { "lazy" }) fetchpriority=[priority.then_some("high")] decoding="async" referrerpolicy="no-referrer" draggable="false" data-thumbnail-state="image" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100";
             template data-thumbnail-fallback { (fallback) }
         },
         None => fallback,

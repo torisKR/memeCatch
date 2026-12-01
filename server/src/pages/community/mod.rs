@@ -509,7 +509,7 @@ pub fn error_panel(
         div role="alert" class=(format!("glass-panel relative overflow-hidden rounded-3xl px-6 py-7 text-center sm:px-8 sm:py-8 {class}")) {
             div aria-hidden="true" class="instrument-grid pointer-events-none absolute inset-0" {}
             div class="relative mx-auto max-w-md" {
-                img src="/brand/state-error.webp" alt="" width="1024" height="768" loading="lazy" decoding="async" class="mx-auto mb-3 w-44 mix-blend-screen [mask-image:radial-gradient(closest-side,#000_55%,transparent_98%)] sm:w-48";
+                img src="/brand/state-error.webp" alt="" aria-hidden="true" width="1024" height="768" loading="lazy" decoding="async" class="mx-auto mb-3 w-44 mix-blend-screen [mask-image:radial-gradient(closest-side,#000_55%,transparent_98%)] sm:w-48";
                 div class="inline-flex min-h-8 items-center gap-2 rounded-full bg-ink px-3 text-xs font-semibold text-white" {
                     span aria-hidden="true" class="flex items-center gap-1" {
                         span class="h-2 w-2 rounded-full " style="background-color:rgb(255 255 255 / 0.22)" {}

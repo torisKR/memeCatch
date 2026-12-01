@@ -34,7 +34,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let count = indexable_meme_count(&state).await;
     let site = &state.pages.site;
     let head = Head {
-        title: "소개".to_owned(),
+        title: "밈캐치 소개 — 원본 장면과 출처를 확인하는 편집 과정".to_owned(),
         description: Some(DESCRIPTION.to_owned()),
         robots: None,
         canonical: Some("/about".to_owned()),
@@ -49,7 +49,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
 }
 
 pub const REVISED_ON: &str = "2026-12-01";
-const DESCRIPTION: &str = "밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다. 뜻, 유래, 지금 써도 되는지를 출처와 함께 정리합니다.";
+const DESCRIPTION: &str = "밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다. 공식 영상과 출처를 대조해 뜻·유래를 기록하고, 실제 용례를 바탕으로 사용 안전 신호를 정합니다.";
 const LINK: &str = "text-accent-text underline underline-offset-2";
 const SECTION: &str = "space-y-3";
 const HEADING: &str = "text-xl font-bold";

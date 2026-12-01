@@ -1,17 +1,14 @@
 /**
- * IndexNow protocol helpers shared by the app (lib/indexnow.server.ts) and the
- * one-off sitemap submitter (scripts/indexnow-submit-sitemap.mjs).
+ * IndexNow protocol helpers shared by the sitemap and renewal submitters.
  *
  * Keep this file free of `@/` imports and runtime-only TypeScript syntax: the
  * script imports it directly through Node's type stripping.
  *
- * The key is public by design. Engines fetch https://catchmeme.com/{key}.txt
- * (public/{key}.txt) and compare it with the submitted key, so it is not a secret.
+ * Engines fetch https://catchmeme.com/{key}.txt and compare it with the
+ * submitted key. Both the server and scripts read the configured key.
  */
-export const INDEXNOW_KEY = "ead23314e11dd6f3fcad6b6566a1b881";
 export const INDEXNOW_HOST = "catchmeme.com";
 export const INDEXNOW_ORIGIN = `https://${INDEXNOW_HOST}`;
-export const INDEXNOW_KEY_LOCATION = `${INDEXNOW_ORIGIN}/${INDEXNOW_KEY}.txt`;
 /** Shared endpoint: one submission reaches Bing, Yandex, Naver, Seznam and the others. */
 export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 /** Protocol limit per POST. */
@@ -49,6 +46,7 @@ export function indexNowUrls(urls: Iterable<string | null | undefined>): string[
 /** Split filtered URLs into protocol-sized payloads. */
 export function indexNowPayloads(
   urls: Iterable<string | null | undefined>,
+  key: string,
   maxUrls: number = INDEXNOW_MAX_URLS,
 ): IndexNowPayload[] {
   const size = Math.max(1, Math.min(INDEXNOW_MAX_URLS, Math.floor(maxUrls)));
@@ -57,12 +55,36 @@ export function indexNowPayloads(
   for (let i = 0; i < list.length; i += size) {
     payloads.push({
       host: INDEXNOW_HOST,
-      key: INDEXNOW_KEY,
-      keyLocation: INDEXNOW_KEY_LOCATION,
+      key,
+      keyLocation: indexNowKeyLocation(key),
       urlList: list.slice(i, i + size),
     });
   }
   return payloads;
+}
+
+export function indexNowKeyLocation(key: string): string {
+  return `${INDEXNOW_ORIGIN}/${key}.txt`;
+}
+
+export function requireIndexNowKey(value: string | undefined): string {
+  const key = value?.trim() ?? "";
+  if (!/^[A-Za-z0-9-]{8,128}$/.test(key)) {
+    throw new Error("INDEXNOW_KEY must be 8–128 ASCII letters, digits or dashes");
+  }
+  return key;
+}
+
+export async function indexNowKeyServed(key: string, fetchImpl: typeof fetch): Promise<boolean> {
+  try {
+    const response = await fetchImpl(indexNowKeyLocation(key), {
+      redirect: "error",
+      signal: AbortSignal.timeout(10_000),
+    });
+    return response.status === 200 && (await response.text()).trim() === key;
+  } catch {
+    return false;
+  }
 }
 
 /** `<loc>` values of a sitemap (urlset). XML entities in URLs are decoded. */
@@ -89,14 +111,15 @@ export type IndexNowBatchResult = { urls: number; status: number | null; ok: boo
  */
 export async function postIndexNowPayloads(
   payloads: readonly IndexNowPayload[],
-  options: { fetchImpl?: typeof fetch; timeoutMs?: number } = {},
+  options: { fetchImpl?: typeof fetch; timeoutMs?: number; endpoint?: string } = {},
 ): Promise<IndexNowBatchResult[]> {
   const fetchImpl = options.fetchImpl ?? fetch;
   const results: IndexNowBatchResult[] = [];
   for (const payload of payloads) {
     try {
-      const response = await fetchImpl(INDEXNOW_ENDPOINT, {
+      const response = await fetchImpl(options.endpoint ?? INDEXNOW_ENDPOINT, {
         method: "POST",
+        redirect: "error",
         headers: { "Content-Type": "application/json; charset=utf-8" },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(options.timeoutMs ?? 10_000),

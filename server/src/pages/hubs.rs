@@ -283,7 +283,7 @@ pub async fn page(state: &AppState, hub: &'static Hub, target: &str) -> Response
         }
     };
     let head = Head {
-        title: format!("{} — 뜻·유래를 연대별로", hub.title),
+        title: format!("{} 밈 모음 — 뜻과 원본 장면", hub.title),
         description: Some(hub.description.clone()),
         canonical: Some(hub.path.clone()),
         image: Some(ShareImage::site_default(site)),

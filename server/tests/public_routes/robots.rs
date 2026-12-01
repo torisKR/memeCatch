@@ -3,7 +3,7 @@
 use super::*;
 
 // The body for NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3001.
-const ROBOTS_FROM_NEXT: &str = include_str!("../fixtures/robots.txt");
+const ROBOTS: &str = include_str!("../fixtures/robots.txt");
 
 #[tokio::test]
 async fn robots_txt_is_the_rendered_text_with_its_headers() {
@@ -14,18 +14,62 @@ async fn robots_txt_is_the_rendered_text_with_its_headers() {
     assert_eq!(reply.status, StatusCode::OK);
     assert_eq!(
         reply.body,
-        ROBOTS_FROM_NEXT.replace("http://127.0.0.1:3001", SITE_URL)
+        ROBOTS.replace("http://127.0.0.1:3001", SITE_URL)
     );
     assert_eq!(
         reply.header("content-type"),
         Some("text/plain; charset=utf-8")
     );
-    assert_eq!(reply.header("cache-control"), Some("s-maxage=31536000"));
+    assert_eq!(reply.header("cache-control"), Some("public, max-age=300"));
     assert_eq!(reply.header("x-nextjs-cache"), Some("HIT"));
     assert_eq!(reply.header("vary"), Some(NEXT_VARY));
     assert_eq!(reply.header("x-memecatch-release-sha"), Some("abc123"));
     // Chunked, with no length.
     assert_eq!(reply.header("content-length"), None);
+}
+
+#[tokio::test]
+async fn verification_values_are_optional_and_only_valid_values_are_served() {
+    let good = app_without_db(&[
+        ("INDEXNOW_KEY", "test-key-01"),
+        ("DAUM_WEBMASTER_PIN", "test:pin="),
+    ])
+    .await;
+    let robots = get(good, "/robots.txt").await;
+    assert!(robots.body.ends_with("\n#DaumWebMasterTool:test:pin=\n"));
+    let key = get(good, "/test-key-01.txt").await;
+    assert_eq!(key.status, StatusCode::OK);
+    assert_eq!(key.body, "test-key-01");
+    assert_eq!(
+        key.header("content-type"),
+        Some("text/plain; charset=utf-8")
+    );
+    let head = send(good, "HEAD", "/test-key-01.txt", &[], Body::empty()).await;
+    assert_eq!(head.status, StatusCode::OK);
+    assert!(head.body.is_empty());
+    assert_eq!(
+        get(good, "/wrong-key.txt").await.status,
+        StatusCode::NOT_FOUND
+    );
+
+    for extra in [
+        vec![],
+        vec![
+            ("INDEXNOW_KEY", "invalid_key"),
+            ("DAUM_WEBMASTER_PIN", "test\nAllow: /"),
+        ],
+    ] {
+        let app = app_without_db(&extra).await;
+        assert!(
+            !get(app, "/robots.txt")
+                .await
+                .body
+                .contains("#DaumWebMasterTool:")
+        );
+        for path in ["/test-key-01.txt", "/invalid_key.txt"] {
+            assert_eq!(get(app, path).await.status, StatusCode::NOT_FOUND);
+        }
+    }
 }
 
 #[tokio::test]

@@ -19,7 +19,7 @@ use crate::next_rules;
 use crate::pages::cache::Freshness;
 use crate::pages::cache::Timed;
 use crate::pages::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
-use crate::pages::{collections, documents, weekly, works};
+use crate::pages::{collections, documents, home, weekly, works};
 use crate::routes::ops::radar_text::iso_string;
 
 const CACHE_TTL: Duration = Duration::from_secs(60 * 60);
@@ -149,18 +149,10 @@ impl Site<'_> {
     }
 
     fn home_languages(&self) -> Vec<(String, String)> {
-        let mut languages: Vec<(String, String)> = ["ko"]
+        home::LANGUAGE_PATHS
             .iter()
-            .chain(&SEO_CONTENT_LOCALES)
-            .map(|locale| {
-                (
-                    href_lang(locale).to_owned(),
-                    self.absolute(&localized_path("/", locale)),
-                )
-            })
-            .collect();
-        languages.push(("x-default".to_owned(), self.absolute("/en")));
-        languages
+            .map(|(language, path)| (language.to_string(), self.absolute(path)))
+            .collect()
     }
 }
 

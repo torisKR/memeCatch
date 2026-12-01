@@ -20,7 +20,7 @@ pub const LOCALIZED_MIN_PROSE_CHARS: usize = 250;
 /// `fetchReviewedTranslationRows`, the columns the pages use.
 const REVIEWED: &str = "\
 select meme_id::text as meme_id, locale, status, localized_slug, title, summary, description, origin, \
-       usage_note, caution, usage_examples::text as usage_examples, \
+       aliases, usage_note, caution, usage_examples::text as usage_examples, \
        to_json(source_updated_at) #>> '{}' as source_updated_at, \
        to_json(updated_at) #>> '{}' as updated_at \
   from public.meme_translations where meme_id = $1::uuid and status = 'reviewed'";
@@ -71,6 +71,7 @@ pub struct Stored {
     pub localized_slug: String,
     /// Title, summary, description and origin.
     pub texts: [String; 4],
+    pub aliases: Vec<String>,
     pub usage_note: Option<String>,
     pub caution: Option<String>,
     pub usage_examples: serde_json::Value,
@@ -161,13 +162,15 @@ pub async fn reviewed(db: &Db, meme_id: &str) -> Result<Vec<Stored>, sqlx::Error
             let text = |name: &str| -> Result<String, sqlx::Error> {
                 Ok(row.try_get::<Option<String>, _>(name)?.unwrap_or_default())
             };
+            let title = text("title")?;
             Ok(Stored {
                 meme_id: text("meme_id")?,
                 locale: text("locale")?,
                 status: text("status")?,
                 localized_slug: text("localized_slug")?,
+                aliases: super::display_aliases(&title, row.try_get("aliases")?),
                 texts: [
-                    text("title")?,
+                    title,
                     text("summary")?,
                     text("description")?,
                     text("origin")?,
@@ -202,6 +205,7 @@ mod tests {
                 origin.to_owned(),
             ],
             usage_note: None,
+            aliases: Vec::new(),
             caution: None,
             usage_examples: serde_json::Value::Null,
             source_updated_at: Some(source.to_owned()),

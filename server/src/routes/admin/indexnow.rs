@@ -21,8 +21,6 @@ use crate::pages::content_depth;
 use crate::routes::admin::translations::{is_locale, same_instant};
 use crate::routes::public::{js, labels};
 
-/// Public by design: engines fetch `{ORIGIN}/{KEY}.txt` to check it.
-pub const KEY: &str = "ead23314e11dd6f3fcad6b6566a1b881";
 pub const HOST: &str = "catchmeme.com";
 pub const ORIGIN: &str = "https://catchmeme.com";
 const ENDPOINT: &str = "https://api.indexnow.org/indexnow";
@@ -33,6 +31,9 @@ const TIMEOUT: Duration = Duration::from_secs(10);
 /// `indexNowEnabled()`, or the parity stub.
 pub fn enabled(state: &AppState) -> bool {
     let config = &state.config;
+    if config.indexnow_key.is_none() {
+        return false;
+    }
     if config.indexnow_test_origin.is_some() {
         return true;
     }
@@ -160,15 +161,15 @@ fn kept(urls: &[String]) -> Vec<String> {
 }
 
 /// `indexNowPayloads` as `JSON.stringify` writes each one.
-fn payloads(urls: &[String]) -> Vec<(usize, String)> {
+fn payloads(key: &str, urls: &[String]) -> Vec<(usize, String)> {
     kept(urls)
         .chunks(MAX_URLS)
         .map(|chunk| {
             let body = format!(
                 r#"{{"host":{},"key":{},"keyLocation":{},"urlList":{}}}"#,
                 Value::from(HOST),
-                Value::from(KEY),
-                Value::from(format!("{ORIGIN}/{KEY}.txt")),
+                Value::from(key),
+                Value::from(format!("{ORIGIN}/{key}.txt")),
                 Value::from(chunk.to_vec())
             );
             (chunk.len(), body)
@@ -178,6 +179,9 @@ fn payloads(urls: &[String]) -> Vec<(usize, String)> {
 
 /// `submitIndexNow`: one POST per payload; 200 and 202 are success.
 async fn submit(state: &AppState, urls: &[String]) {
+    let Some(key) = &state.config.indexnow_key else {
+        return;
+    };
     let endpoint = match &state.config.indexnow_test_origin {
         Some(origin) => format!("{origin}{ENDPOINT_PATH}"),
         None => ENDPOINT.to_owned(),
@@ -190,7 +194,7 @@ async fn submit(state: &AppState, urls: &[String]) {
         HeaderValue::from_static("application/json; charset=utf-8"),
     )];
     let mut failed: Vec<Option<u16>> = Vec::new();
-    for (_, body) in payloads(urls) {
+    for (_, body) in payloads(key.expose(), urls) {
         let status = state
             .outbound
             .post(&endpoint, &headers, body, TIMEOUT)
@@ -233,15 +237,18 @@ mod tests {
 
     #[test]
     fn a_payload_is_the_typescripts_json() {
-        let payload = payloads(&["https://catchmeme.com/memes/a-b".to_owned()]);
+        let payload = payloads(
+            "test-key-01",
+            &["https://catchmeme.com/memes/a-b".to_owned()],
+        );
         assert_eq!(
             payload,
             [(
                 1,
-                r#"{"host":"catchmeme.com","key":"ead23314e11dd6f3fcad6b6566a1b881","keyLocation":"https://catchmeme.com/ead23314e11dd6f3fcad6b6566a1b881.txt","urlList":["https://catchmeme.com/memes/a-b"]}"#
+                r#"{"host":"catchmeme.com","key":"test-key-01","keyLocation":"https://catchmeme.com/test-key-01.txt","urlList":["https://catchmeme.com/memes/a-b"]}"#
                     .to_owned()
             )]
         );
-        assert!(payloads(&[]).is_empty());
+        assert!(payloads("test-key-01", &[]).is_empty());
     }
 }

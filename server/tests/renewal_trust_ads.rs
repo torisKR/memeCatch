@@ -84,6 +84,7 @@ async fn byline_and_author_everywhere() {
 
     let term = MemeTerm {
         name: "테스트 밈",
+        aliases: &[],
         summary: "뜻",
         description: "장면의 뜻",
         path: "/memes/example1-test",

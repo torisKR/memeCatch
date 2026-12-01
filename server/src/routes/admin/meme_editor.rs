@@ -14,13 +14,10 @@ use super::memes::{HOUSE_ORIGINAL, SCRATCH_ERROR, looks_like_scratch, publish_er
 use super::{Call, as_operator, call, db_message, fail, log_audit, ok, ok_with, openai};
 use crate::AppState;
 use crate::auth::SessionUser;
-use crate::pages::content_depth::{
-    DEPTH_COLUMNS, RowDepthInput, content_depth, has_two_sources, has_verified_video,
-    is_publishable,
-};
 use crate::routes::js_json;
 use crate::routes::ops::content_audit::possible_duplicates;
 use crate::routes::public::js;
+use crate::routes::publication_guard;
 use crate::routes::request::Json;
 use crate::routes::studio::meme_country;
 
@@ -79,7 +76,7 @@ pub struct TransitionInput {
     attested: Value,
 }
 
-async fn transition_catalog(
+pub(super) async fn transition_catalog(
     tx: &mut PgConnection,
     id: &str,
     to: Option<String>,
@@ -87,32 +84,11 @@ async fn transition_catalog(
 ) -> sqlx::Result<Result<Option<String>, String>> {
     let publishing = matches!(to.as_deref(), Some("approved" | "limited"));
     let mut warning = None;
-    if publishing && guard {
-        let sql =
-            format!("select {DEPTH_COLUMNS} from public.memes m where m.id = $1::uuid for update");
-        let row = sqlx::query(AssertSqlSafe(sql))
-            .bind(id)
-            .fetch_one(&mut *tx)
-            .await?;
-        let depth = RowDepthInput::read(&row)?;
-        let input = depth.input();
-        if !is_publishable(&input) {
-            let mut reasons = Vec::new();
-            if !has_verified_video(input.contents) {
-                reasons.push("영상 없음".to_owned());
-            }
-            if !has_two_sources(input.sources) {
-                reasons.push("출처 2곳 미만".to_owned());
-            }
-            let depth = content_depth(&input);
-            if !depth.is_indexable() {
-                reasons.push(format!(
-                    "설명 부족(산문 {}자·점수 {})",
-                    depth.prose_chars, depth.score
-                ));
-            }
-            return Ok(Err(format!("공개 조건 미달: {}", reasons.join(" / "))));
-        }
+    if publishing
+        && guard
+        && let Some(reason) = publication_guard::refusal(tx, id).await?
+    {
+        return Ok(Err(reason));
     }
     if publishing {
         let candidates = possible_duplicates(tx, id).await?;
@@ -334,21 +310,34 @@ pub async fn update(State(state): State<AppState>, request: Request) -> Response
         "origin_year": input.origin_year,
         "usage_context": input.usage_context,
     });
-    let saved = rows(
-        &state,
-        &actor,
-        "select public.update_meme_with_safety_review(p_meme_id => $1::uuid, p_proposed_level => $2::public.safety_level, p_content => $3::jsonb)",
-        vec![Some(input.meme_id.clone()), super::memes::bound(&input.safety_level), Some(content.to_string())],
-    )
-    .await;
+    let id = input.meme_id.clone();
+    let guard = state.config.publish_guard;
+    let safety = super::memes::bound(&input.safety_level);
+    let saved = as_operator(&state, &actor, Box::new(move |tx| {
+        Box::pin(async move {
+            // Hold the parent lock across RPC, guard and review timestamp.
+            const COPY: &str = "jsonb_build_array(title, summary, description, origin, usage_note, caution, usage_context, usage_examples)";
+            let lock = format!("select {COPY}::text from public.memes where id = $1::uuid for update");
+            let old: String = sqlx::query_scalar(AssertSqlSafe(lock)).bind(&id).fetch_one(&mut *tx).await?;
+            let queued: bool = sqlx::query_scalar(
+                "select public.update_meme_with_safety_review(p_meme_id => $1::uuid, p_proposed_level => $2::public.safety_level, p_content => $3::jsonb)"
+            ).bind(&id).bind(safety).bind(content.to_string()).fetch_one(&mut *tx).await?;
+            let changed = format!(
+                "update public.memes set content_reviewed_at = now() where id = $1::uuid                  and {COPY} is distinct from $2::jsonb returning id::text"
+            );
+            let reviewed: Option<String> = sqlx::query_scalar(AssertSqlSafe(changed)).bind(&id).bind(old)
+                .fetch_optional(&mut *tx).await?;
+            if guard && reviewed.is_some() {
+                publication_guard::check_public_catalog(tx, &id).await?;
+            }
+            Ok(queued)
+        })
+    })).await;
     let queued = match saved {
-        Err(error) => return fail(&db_message(&error)),
-        Ok(found) => {
-            found
-                .first()
-                .and_then(|row| row.try_get::<Option<bool>, _>(0).ok().flatten())
-                == Some(true)
+        Err(error) => {
+            return fail(publication_guard::message(&error).unwrap_or(&db_message(&error)));
         }
+        Ok(queued) => queued,
     };
     let mut reverted = false;
     if let Some((Some(kind), Some(status))) = &before

@@ -363,10 +363,8 @@ fn approval_failed(error: &str, meme_id: &str) -> Response {
     )
 }
 
-/// `approveSubmission(input)`: the meme, its source, the moderation steps,
-/// the tags, the submission's status and the audit row, each its own
-/// statement as in the TypeScript (it is not atomic), and for a supported
-/// platform's link its representative embed (`getOEmbed`).
+/// Accept the submission and attach its evidence before attempting a
+/// catalog publication. An accepted submission can still need fact checking.
 pub async fn approve(State(state): State<AppState>, request: Request) -> Response {
     let Call { actor, input } = match call::<ApproveInput>(&state, request).await {
         Ok(call) => call,
@@ -499,32 +497,6 @@ pub async fn approve(State(state): State<AppState>, request: Request) -> Respons
             );
         }
     }
-    for step in ["fact_checking", "rights_checking", "approved"] {
-        let meme = meme_id.clone();
-        let moved = as_operator(
-            &state,
-            &actor,
-            Box::new(move |tx| {
-                Box::pin(async move {
-                    sqlx::query(r#"UPDATE "public"."memes" SET "moderation_status" = $1::public.moderation_status, "updated_at" = now() WHERE "id" = $2::uuid"#)
-                        .bind(step)
-                        .bind(meme)
-                        .execute(tx)
-                        .await
-                        .map(|_| ())
-                })
-            }),
-        )
-        .await;
-        if moved.is_err() {
-            return approval_failed(
-                &format!(
-                    "밈은 생성됐지만 상태 전이({step})에 실패했어요. 다시 승인하지 말고 밈 관리에서 상태를 확인하고 검수를 이어서 처리해 주세요. (밈 ID: {meme_id})"
-                ),
-                &meme_id,
-            );
-        }
-    }
     if let Some(url) = source_url.as_deref().filter(|url| !url.is_empty()) {
         representative_embed(&state, &actor, &meme_id, url).await;
     }
@@ -534,7 +506,41 @@ pub async fn approve(State(state): State<AppState>, request: Request) -> Respons
             tag(&state, &actor, &meme_id, name).await;
         }
     }
-    finish_approval(&state, &actor, &input.submission_id, &meme_id, &title).await
+    let id = meme_id.clone();
+    let published = as_operator(
+        &state,
+        &actor,
+        Box::new(move |tx| {
+            Box::pin(async move {
+                use super::meme_editor::transition_catalog;
+                let _ = transition_catalog(tx, &id, Some("fact_checking".to_owned()), true).await?;
+                let _ =
+                    transition_catalog(tx, &id, Some("rights_checking".to_owned()), true).await?;
+                match transition_catalog(tx, &id, Some("approved".to_owned()), true).await? {
+                    Ok(_) => Ok(true),
+                    Err(_) => {
+                        let _ = transition_catalog(tx, &id, Some("fact_checking".to_owned()), true)
+                            .await?;
+                        Ok(false)
+                    }
+                }
+            })
+        }),
+    )
+    .await;
+    let published = match published {
+        Ok(published) => published,
+        Err(error) => return approval_failed(&super::db_message(&error), &meme_id),
+    };
+    finish_approval(
+        &state,
+        &actor,
+        &input.submission_id,
+        &meme_id,
+        &title,
+        published,
+    )
+    .await
 }
 
 /// `isSupportedOEmbedUrl`: the hosts `getOEmbed` knows.
@@ -680,6 +686,7 @@ async fn finish_approval(
     submission_id: &str,
     meme_id: &str,
     title: &str,
+    published: bool,
 ) -> Response {
     let mut reconciliation: Vec<&str> = Vec::new();
     let id = submission_id.to_owned();
@@ -729,15 +736,17 @@ async fn finish_approval(
         );
     }
     crate::pages::expire_public(state);
-    // The newly public meme's URLs, after the answer; never its outcome.
-    super::indexnow::schedule(state, actor, meme_id);
+    if published {
+        super::indexnow::schedule(state, actor, meme_id);
+    }
     let mut data = serde_json::Map::new();
     data.insert("memeId".to_owned(), serde_json::Value::from(meme_id));
+    data.insert("published".to_owned(), serde_json::json!(published));
     if !reconciliation.is_empty() {
         data.insert(
             "warning".to_owned(),
             serde_json::Value::from(format!(
-                "밈은 이미 게시됐지만 {}에 실패했어요. 다시 승인하지 말고 제보와 밈 관리에서 저장 상태를 확인해 주세요. (제보 ID: {submission_id}, 밈 ID: {meme_id})",
+                "밈은 등록됐지만 {}에 실패했어요. 다시 승인하지 말고 제보와 밈 관리에서 저장 상태를 확인해 주세요. (제보 ID: {submission_id}, 밈 ID: {meme_id})",
                 reconciliation.join(" 및 ")
             )),
         );

@@ -80,6 +80,55 @@ pub async fn run(
         .map_err(|error: sqlx::Error| database_error(&error))
 }
 
+/// Validate every public catalog row a browser plan writes, before the
+/// transaction can commit. RLS still decides which rows the actor can write.
+pub(super) async fn meme_write(
+    state: &AppState,
+    identity: &DbIdentity,
+    sql: &str,
+    params: &[Json],
+) -> Result<Vec<Json>, PlanError> {
+    let text = as_json_rows(sql);
+    let values: Vec<Option<String>> = params.iter().map(prepare_value).collect();
+    let guard = state.config.publish_guard;
+    state
+        .db
+        .with_identity_uncached(identity, IdentityOptions::default(), |tx| {
+            Box::pin(async move {
+                let Rows::Json(rows) = execute(tx, text, &values, Mode::Json).await? else {
+                    unreachable!("JSON mode")
+                };
+                let mut parsed = Vec::with_capacity(rows.len());
+                for row in rows {
+                    let row = Json::parse(&row).ok_or_else(|| {
+                        sqlx::Error::Protocol("could not read meme write result".into())
+                    })?;
+                    if guard
+                        && let Some(id) = row
+                            .as_object()
+                            .and_then(|entries| crate::routes::request::property(entries, "id"))
+                            .and_then(Json::as_str)
+                    {
+                        crate::routes::publication_guard::check_public_catalog(tx, id).await?;
+                    }
+                    parsed.push(row);
+                }
+                Ok(parsed)
+            })
+        })
+        .await
+        .map_err(|error| {
+            if crate::routes::publication_guard::message(&error).is_some() {
+                PlanError::Database {
+                    code: None,
+                    message: "publication_gate_failed".to_owned(),
+                }
+            } else {
+                database_error(&error)
+            }
+        })
+}
+
 async fn execute(
     conn: &mut PgConnection,
     sql: String,

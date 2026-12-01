@@ -18,9 +18,9 @@ use axum::response::Response;
 use maud::{Markup, html};
 use sqlx::{AssertSqlSafe, Row};
 
-use super::content_depth::{DEPTH_COLUMNS, row_depth};
+use super::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
 use super::document::{self, Head, ShareImage, Site};
-use super::{Pages, directory_order, json_ld, labels, meme_detail, path_and_query};
+use super::{Pages, directory_order, json_ld, labels, path_and_query};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::routes::public::labels::meme_path;
@@ -59,7 +59,7 @@ pub struct Item {
 
 /// The directory, and the ids of `loadDiscoveryIndex`
 /// (lib/index-gate.server.ts): every public meme that passes the index
-/// test, aliases included. Both come from one read of the same rows.
+/// publication gate and have a canonical detail route. Both come from one read of the same rows.
 pub struct Catalog {
     items: Vec<Item>,
     pub indexable_ids: HashSet<String>,
@@ -102,15 +102,10 @@ async fn read(db: &Db) -> Result<Directory, sqlx::Error> {
     for row in rows {
         let id: String = row.try_get("id")?;
         let short_id: String = row.try_get("short_id")?;
-        // `isDirectoryMeme`: in the discovery index and not thin, which is
-        // the same test twice.
-        if !row_depth(&row)?.is_indexable() {
+        if is_listing_alias(&short_id) || !row_is_publishable(&row)? {
             continue;
         }
         indexable_ids.insert(id.clone());
-        if meme_detail::is_canonical_alias(&short_id) {
-            continue;
-        }
         let slug: String = row.try_get("slug")?;
         let title: Option<String> = row.try_get("title")?;
         let summary: Option<String> = row.try_get("summary")?;

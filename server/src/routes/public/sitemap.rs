@@ -1,13 +1,7 @@
-//! `GET /sitemap.xml`: `app/sitemap.ts`, serialised as `resolveSitemap`
-//! serialises one. Route id `sitemap`.
-//!
-//! The static pages, then every public meme of the discovery index (newest
-//! published first) with its reviewed translations, then the pages of
-//! `/memes`, then the localized explore pages that list enough memes. A
-//! catalogue that cannot be read gives the static pages alone, not kept.
-//! The answer is kept for an hour, or until a catalogue edit.
+//! Public sitemap, kept for an hour or until a catalogue edit.
+//! Lists publishable canonical memes and their current, complete translations.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -17,17 +11,16 @@ use serde::Deserialize;
 use sqlx::{AssertSqlSafe, Row};
 
 use super::csp_report::now_ms;
+use super::js_date;
 use super::labels::meme_path;
-use super::localized::load_discovery_ids;
-use super::rankings::RankingsVisibility;
-use super::{js, js_date};
+use super::localized::{TRANSLATION_COLUMNS, Translation};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::next_rules;
 use crate::pages::cache::Freshness;
 use crate::pages::cache::Timed;
-use crate::pages::content_depth::{DEPTH_COLUMNS, row_depth};
-use crate::pages::{collections, directory, documents, meme_detail};
+use crate::pages::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
+use crate::pages::{collections, documents, weekly};
 use crate::routes::ops::radar_text::iso_string;
 
 const CACHE_TTL: Duration = Duration::from_secs(60 * 60);
@@ -36,31 +29,27 @@ const MIN_LOCALIZED_EXPLORE_ITEMS: usize = 24;
 const PAGE: i64 = 1_000;
 const PAGE_LIMIT: i64 = 49_000;
 const SEO_CONTENT_LOCALES: [&str; 4] = ["en", "ja", "zh", "zh-tw"];
-const STATIC_PAGES: [&str; 11] = [
+const STATIC_PAGES: [&str; 10] = [
     "/timeline",
     "/slang",
     "/weekly",
-    "/rankings",
-    "/community",
-    "/news",
+    "/memes",
     "/about",
     "/editorial",
     "/privacy",
     "/terms",
     "/contact",
+    "/originals",
 ];
 
-/// The kept answer, and the switch of `/rankings`.
 pub struct SitemapCache {
     body: Timed<Arc<str>>,
-    rankings: RankingsVisibility,
 }
 
 impl SitemapCache {
     pub fn new(freshness: &Freshness) -> Self {
         Self {
             body: Timed::new(CACHE_TTL, freshness),
-            rankings: RankingsVisibility::new(freshness),
         }
     }
 }
@@ -69,7 +58,7 @@ pub async fn sitemap(state: AppState, cache: Arc<SitemapCache>) -> Response {
     let body = cache
         .body
         .get_or_load(|| async {
-            let (body, available) = build(&state, &cache.rankings).await;
+            let (body, available) = build(&state).await;
             // An outage is not kept: the next request reads again.
             if available { Ok(body) } else { Err(body) }
         })
@@ -152,44 +141,9 @@ impl Site<'_> {
     }
 }
 
-#[derive(Deserialize)]
-struct Translation {
-    locale: String,
-    status: String,
-    localized_slug: Option<String>,
-    source_updated_at: String,
-    updated_at: String,
-    title: String,
-    summary: String,
-    description: String,
-    origin: String,
-}
-
-impl Translation {
-    /// `publishedLocalizedSlug`.
-    fn slug<'a>(&'a self, korean: &'a str) -> &'a str {
-        let trimmed = self
-            .localized_slug
-            .as_deref()
-            .map(js::trim)
-            .unwrap_or_default();
-        if trimmed.is_empty() { korean } else { trimmed }
-    }
-
-    /// `isIndexableLocalizedMeme` for a meme already in the discovery index:
-    /// reviewed, of the meme's current revision, with all four texts.
-    fn is_indexable(&self, meme_updated_ms: i64) -> bool {
-        self.status == "reviewed"
-            && js_date::parse_ms(&self.source_updated_at) == Some(meme_updated_ms)
-            && [&self.title, &self.summary, &self.description, &self.origin]
-                .iter()
-                .all(|text| !js::trim(text).is_empty())
-    }
-}
-
 /// `validDate` for the text of a JSON timestamp.
 fn valid_text_date(text: &str, now: i64) -> Option<i64> {
-    js_date::evidence_ms(js::trim(text), now)
+    js_date::evidence_ms(text.trim(), now)
 }
 
 /// `validDate` for a `Date` node-pg made: its `toISOString()` must pass too.
@@ -199,13 +153,8 @@ fn valid_ms(ms: Option<i64>, now: i64) -> Option<i64> {
 }
 
 /// The entries before the memes; the index of `/explore` among them.
-fn static_entries(
-    site: &Site<'_>,
-    home_modified: Option<i64>,
-    show_rankings: bool,
-) -> (Vec<Entry>, usize) {
+fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
     let mut entries = vec![Entry {
-        last_modified: home_modified,
         languages: site.home_languages(),
         ..Entry::new(site.0.to_owned(), "hourly", "1")
     }];
@@ -215,94 +164,91 @@ fn static_entries(
             ..Entry::new(site.absolute(&localized_path("/", locale)), "daily", "0.8")
         });
     }
-    entries.push(Entry::new(
-        format!("{}/collections", site.0),
-        "daily",
-        "0.75",
-    ));
-    for slug in collections::slugs() {
+    entries.push(Entry::new(site.absolute("/collections"), "daily", "0.75"));
+    for slug in collections::slugs().filter(|slug| matches!(*slug, "challenge" | "song" | "image"))
+    {
         entries.push(Entry::new(
-            format!("{}/collections/{slug}", site.0),
+            site.absolute(&format!("/collections/{slug}")),
             "daily",
             "0.7",
         ));
     }
     let explore = entries.len();
-    entries.push(Entry {
-        last_modified: home_modified,
-        ..Entry::new(format!("{}/explore", site.0), "daily", "0.6")
-    });
-    for path in STATIC_PAGES
-        .iter()
-        .filter(|path| show_rankings || **path != "/rankings")
-    {
-        entries.push(Entry::new(format!("{}{path}", site.0), "daily", "0.6"));
+    entries.push(Entry::new(site.absolute("/explore"), "daily", "0.6"));
+    for path in STATIC_PAGES {
+        // Dates displayed on the documents in pages::documents.
+        let updated = match path {
+            "/editorial" => Some("2026-07-26"),
+            "/privacy" => Some("2026-11-25"),
+            "/terms" => Some("2026-08-18"),
+            _ => None,
+        };
+        entries.push(Entry {
+            last_modified: updated.and_then(|date| valid_text_date(date, now)),
+            ..Entry::new(site.absolute(path), "daily", "0.6")
+        });
     }
-    entries.push(Entry::new(format!("{}/guides", site.0), "monthly", "0.6"));
+    for issue in weekly::issues() {
+        entries.push(Entry {
+            last_modified: valid_text_date(
+                &issue.modified.unwrap_or(issue.published).to_string(),
+                now,
+            ),
+            ..Entry::new(
+                site.absolute(&format!("/weekly/{}", issue.slug)),
+                "weekly",
+                "0.6",
+            )
+        });
+    }
+    entries.push(Entry::new(site.absolute("/guides"), "monthly", "0.6"));
+    let guide_dates: Vec<GuideDate> =
+        serde_json::from_str(include_str!("../../../i18n/guides.json"))
+            .expect("valid guide metadata");
     for slug in documents::guides::slugs() {
-        entries.push(Entry::new(
-            format!("{}/guides/{slug}", site.0),
-            "monthly",
-            "0.6",
-        ));
+        let last_modified = guide_dates
+            .iter()
+            .find(|guide| guide.slug == slug)
+            .and_then(|guide| valid_text_date(&guide.updated, now));
+        entries.push(Entry {
+            last_modified,
+            ..Entry::new(site.absolute(&format!("/guides/{slug}")), "monthly", "0.6")
+        });
     }
     (entries, explore)
 }
 
-/// What the meme loop counts for the localized home and explore pages.
+#[derive(Deserialize)]
+struct GuideDate {
+    slug: String,
+    updated: String,
+}
+
+/// Dates and eligible translation counts for localized landing pages.
 #[derive(Default)]
 struct Localized {
     explore_counts: HashMap<&'static str, usize>,
     modified: HashMap<&'static str, i64>,
 }
 
-async fn build(state: &AppState, rankings: &RankingsVisibility) -> (Arc<str>, bool) {
+async fn build(state: &AppState) -> (Arc<str>, bool) {
     let site = Site(super::labels::site_url(&state.config.site_url));
-    let db = &state.db;
     let now = now_ms();
-    let latest = latest_published_ms(db).await;
-    let mut available = latest.is_ok();
-    let home_modified = latest.ok().flatten().and_then(|ms| valid_ms(Some(ms), now));
-    let show_rankings = rankings.visible(db, now).await;
-    let (mut entries, explore_index) = static_entries(&site, home_modified, show_rankings);
-
-    let mut korean_count = 0;
+    let (mut entries, explore_index) = static_entries(&site, now);
+    let static_count = entries.len();
     let mut localized = Localized::default();
+    let available = Memes { site: &site, now }
+        .add_all(&state.db, &mut entries, &mut localized)
+        .await
+        .is_ok();
     if available {
-        let read = match load_discovery_ids(db).await {
-            Ok(discovery) => {
-                let memes = Memes {
-                    site: &site,
-                    discovery: &discovery,
-                    now,
-                };
-                memes.add_all(db, &mut entries, &mut localized).await
-            }
-            Err(error) => {
-                tracing::warn!(%error, "sitemap discovery index");
-                Err(())
-            }
-        };
-        match read {
-            Ok(count) => korean_count = count,
-            Err(()) => available = false,
+        for (index, locale) in SEO_CONTENT_LOCALES.iter().enumerate() {
+            entries[1 + index].last_modified = localized.modified.get(locale).copied();
         }
+        add_localized_explore(&site, &mut entries, explore_index, &localized);
+    } else {
+        entries.truncate(static_count);
     }
-    if !available {
-        // reportCatalogUnavailable: the error text is not printed there.
-        tracing::error!("[sitemap] catalog unavailable");
-    }
-    if available && korean_count > 0 {
-        for page in 1..=directory::page_count(korean_count) {
-            let priority = if page == 1 { "0.7" } else { "0.5" };
-            let url = site.absolute(&directory::page_path(page));
-            entries.push(Entry::new(url, "weekly", priority));
-        }
-    }
-    for (index, locale) in SEO_CONTENT_LOCALES.iter().enumerate() {
-        entries[1 + index].last_modified = localized.modified.get(locale).copied();
-    }
-    add_localized_explore(&site, &mut entries, explore_index, &localized);
     entries.truncate(MAX_SITEMAP_URLS);
     (Arc::from(serialize(&entries)), available)
 }
@@ -350,61 +296,36 @@ fn add_localized_explore(
     }
 }
 
-/// `published_at` of the newest public meme (`nullsFirst: false`).
-async fn latest_published_ms(db: &Db) -> Result<Option<i64>, sqlx::Error> {
-    const SQL: &str = "select floor(extract(epoch from published_at) * 1000)::bigint \
-                         from public.memes \
-                        where moderation_status in ('approved', 'limited') \
-                        order by published_at desc nulls last limit 1";
-    db.with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
-        Box::pin(async move {
-            sqlx::query_scalar::<_, Option<i64>>(SQL)
-                .fetch_optional(tx)
-                .await
-        })
-    })
-    .await
-    .map(Option::flatten)
-    .inspect_err(|error| tracing::warn!(%error, "sitemap latest meme"))
-}
-
 // `DEPTH_SELECT` with the translations, a thousand rows at a time, newest
 // published first and then by id (the tie-breaker of the TypeScript).
 fn page_sql() -> String {
     format!(
-        "select m.id::text as id, m.short_id, m.slug, \
-                floor(extract(epoch from m.updated_at) * 1000)::bigint as updated_ms, \
-                {DEPTH_COLUMNS}, \
-                (select coalesce(json_agg(json_build_object('locale', t.locale, \
-                        'status', t.status, 'localized_slug', t.localized_slug, \
-                        'source_updated_at', t.source_updated_at, 'updated_at', t.updated_at, \
-                        'title', t.title, 'summary', t.summary, \
-                        'description', t.description, 'origin', t.origin)), '[]'::json)::text \
-                   from public.meme_translations t where t.meme_id = m.id) as translations \
+        "select m.short_id, m.slug,
+                floor(extract(epoch from m.updated_at) * 1000)::bigint as updated_ms,
+                floor(extract(epoch from m.published_at) * 1000)::bigint as published_ms,
+                floor(extract(epoch from m.content_reviewed_at) * 1000)::bigint as reviewed_ms,
+                {DEPTH_COLUMNS}, {TRANSLATION_COLUMNS}
            from public.memes m \
           where m.moderation_status in ('approved', 'limited') \
-          order by m.published_at desc, m.id desc \
+          order by m.published_at desc nulls last, m.id desc \
           limit {PAGE} offset $1"
     )
 }
 
 struct Memes<'a> {
     site: &'a Site<'a>,
-    discovery: &'a HashSet<String>,
     now: i64,
 }
 
 impl Memes<'_> {
-    /// Adds the meme entries; the number of Korean ones, or `Err` when a page
-    /// could not be read.
+    /// Adds complete entries, or returns `Err` if a page cannot be read.
     async fn add_all(
         &self,
         db: &Db,
         entries: &mut Vec<Entry>,
         localized: &mut Localized,
-    ) -> Result<usize, ()> {
+    ) -> Result<(), ()> {
         let sql = page_sql();
-        let mut korean = 0;
         let mut from = 0;
         while from < PAGE_LIMIT {
             let sql = sql.clone();
@@ -420,8 +341,7 @@ impl Memes<'_> {
                 .await
                 .map_err(|error| tracing::warn!(%error, "sitemap catalog page"))?;
             for row in &rows {
-                korean += self
-                    .add(row, entries, localized)
+                self.add(row, entries, localized)
                     .map_err(|error| tracing::warn!(%error, "sitemap catalog row"))?;
             }
             if (rows.len() as i64) < PAGE {
@@ -429,7 +349,7 @@ impl Memes<'_> {
             }
             from += PAGE;
         }
-        Ok(korean)
+        Ok(())
     }
 
     fn add(
@@ -437,14 +357,15 @@ impl Memes<'_> {
         row: &sqlx::postgres::PgRow,
         entries: &mut Vec<Entry>,
         localized: &mut Localized,
-    ) -> Result<usize, sqlx::Error> {
+    ) -> Result<(), sqlx::Error> {
         let short_id: String = row.try_get("short_id")?;
-        let id: String = row.try_get("id")?;
-        if meme_detail::is_canonical_alias(&short_id) || !self.discovery.contains(&id) {
-            return Ok(0);
+        if is_listing_alias(&short_id) || !row_is_publishable(row)? {
+            return Ok(());
         }
         let slug: String = row.try_get("slug")?;
         let updated_ms: Option<i64> = row.try_get("updated_ms")?;
+        let published_ms: Option<i64> = row.try_get("published_ms")?;
+        let reviewed_ms: Option<i64> = row.try_get("reviewed_ms")?;
         let raw: String = row.try_get("translations")?;
         let rows: Vec<Translation> =
             serde_json::from_str(&raw).map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
@@ -473,40 +394,38 @@ impl Memes<'_> {
                 localized_url(locale, translation),
             ));
         }
-        let default = languages
-            .iter()
-            .find(|(lang, _)| lang == "en")
-            .map_or_else(|| self.site.absolute(&korean_path), |(_, url)| url.clone());
-        languages.push(("x-default".to_owned(), default));
+        languages.push(("x-default".to_owned(), self.site.absolute(&korean_path)));
+        let lastmod = |modified| {
+            valid_ms(modified, self.now)
+                .filter(|at| published_ms.is_none_or(|published| *at >= published))
+        };
+        let translated_lastmod = |updated: &str| lastmod(js_date::parse_ms(updated));
 
         for (locale, translation) in &translations {
             *localized.explore_counts.entry(locale).or_default() += 1;
-            if let Some(at) = valid_text_date(&translation.updated_at, self.now) {
+            if let Some(at) = translated_lastmod(&translation.updated_at) {
                 let latest = localized.modified.entry(locale).or_insert(at);
                 *latest = (*latest).max(at);
             }
         }
-        let mut korean = 0;
-        // `!isThinMeme(meme)`: the discovery index already requires it.
-        if entries.len() < MAX_SITEMAP_URLS && row_depth(row)?.is_indexable() {
+        if entries.len() < MAX_SITEMAP_URLS {
             entries.push(Entry {
-                last_modified: valid_ms(updated_ms, self.now),
+                last_modified: lastmod(reviewed_ms).or_else(|| valid_ms(published_ms, self.now)),
                 languages: languages.clone(),
                 ..Entry::new(self.site.absolute(&korean_path), "weekly", "0.8")
             });
-            korean = 1;
         }
         for (locale, translation) in &translations {
             if entries.len() >= MAX_SITEMAP_URLS {
                 break;
             }
             entries.push(Entry {
-                last_modified: valid_text_date(&translation.updated_at, self.now),
+                last_modified: translated_lastmod(&translation.updated_at),
                 languages: languages.clone(),
                 ..Entry::new(localized_url(locale, translation), "weekly", "0.75")
             });
         }
-        Ok(korean)
+        Ok(())
     }
 }
 

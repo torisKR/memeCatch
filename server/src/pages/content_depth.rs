@@ -6,7 +6,7 @@
 //! JavaScript's, as in the TypeScript: one character of difference moves a
 //! document across the 250-character line.
 
-use std::collections::HashSet;
+use std::{collections::HashSet, sync::LazyLock};
 
 use serde::Deserialize;
 use serde_json::Value;
@@ -16,7 +16,7 @@ use crate::routes::public::js;
 
 // CONTENT_DEPTH_THRESHOLDS.
 const MIN_PROSE_CHARS: usize = 250;
-const MIN_PROSE_CHARS_INDEX: usize = 250;
+pub(crate) const MIN_PROSE_CHARS_INDEX: usize = 250;
 const MIN_SCORE: u32 = 5;
 const DESCRIPTION_RICH: usize = 400;
 const DESCRIPTION_SOLID: usize = 250;
@@ -343,32 +343,87 @@ m.description, m.origin, m.usage_note, m.caution, m.usage_examples::text as usag
    from public.meme_contents c where c.meme_id = m.id) as contents, \
 (select count(*) from public.meme_tags_map t where t.meme_id = m.id) as tag_count";
 
-/// `contentDepth` of a row that has `DEPTH_COLUMNS`.
+/// Owned depth fields from a row selected with `DEPTH_COLUMNS`.
+pub(crate) struct RowDepthInput {
+    description: Option<String>,
+    origin: Option<String>,
+    usage_note: Option<String>,
+    caution: Option<String>,
+    usage_examples: Value,
+    sources: Vec<SourceRow>,
+    contents: Vec<ContentRow>,
+    tag_count: usize,
+}
+
+impl RowDepthInput {
+    pub(crate) fn read(row: &sqlx::postgres::PgRow) -> Result<Self, sqlx::Error> {
+        use sqlx::Row;
+        let decode = |error: serde_json::Error| sqlx::Error::Decode(Box::new(error));
+        let examples: Option<String> = row.try_get("usage_examples")?;
+        Ok(Self {
+            sources: serde_json::from_str(row.try_get("sources")?).map_err(decode)?,
+            contents: serde_json::from_str(row.try_get("contents")?).map_err(decode)?,
+            usage_examples: examples
+                .and_then(|text| serde_json::from_str(&text).ok())
+                .unwrap_or(Value::Null),
+            tag_count: usize::try_from(row.try_get::<i64, _>("tag_count")?).unwrap_or_default(),
+            description: row.try_get("description")?,
+            origin: row.try_get("origin")?,
+            usage_note: row.try_get("usage_note")?,
+            caution: row.try_get("caution")?,
+        })
+    }
+
+    pub(crate) fn input(&self) -> DepthInput<'_> {
+        DepthInput {
+            description: self.description.as_deref().unwrap_or_default(),
+            origin: self.origin.as_deref().unwrap_or_default(),
+            usage_note: self.usage_note.as_deref(),
+            caution: self.caution.as_deref(),
+            usage_examples: &self.usage_examples,
+            sources: &self.sources,
+            contents: &self.contents,
+            tag_count: self.tag_count,
+        }
+    }
+}
+
 pub fn row_depth(row: &sqlx::postgres::PgRow) -> Result<ContentDepth, sqlx::Error> {
-    use sqlx::Row;
-    let decode = |error: serde_json::Error| sqlx::Error::Decode(Box::new(error));
-    let sources: Vec<SourceRow> = serde_json::from_str(row.try_get("sources")?).map_err(decode)?;
-    let contents: Vec<ContentRow> =
-        serde_json::from_str(row.try_get("contents")?).map_err(decode)?;
-    let usage_examples: Option<String> = row.try_get("usage_examples")?;
-    let usage_examples = usage_examples
-        .and_then(|text| serde_json::from_str(&text).ok())
-        .unwrap_or(Value::Null);
-    let tag_count: i64 = row.try_get("tag_count")?;
-    let description: Option<String> = row.try_get("description")?;
-    let origin: Option<String> = row.try_get("origin")?;
-    let usage_note: Option<String> = row.try_get("usage_note")?;
-    let caution: Option<String> = row.try_get("caution")?;
-    Ok(content_depth(&DepthInput {
-        description: description.as_deref().unwrap_or_default(),
-        origin: origin.as_deref().unwrap_or_default(),
-        usage_note: usage_note.as_deref(),
-        caution: caution.as_deref(),
-        usage_examples: &usage_examples,
-        sources: &sources,
-        contents: &contents,
-        tag_count: usize::try_from(tag_count).unwrap_or_default(),
-    }))
+    Ok(content_depth(&RowDepthInput::read(row)?.input()))
+}
+
+pub(crate) fn row_is_publishable(row: &sqlx::postgres::PgRow) -> Result<bool, sqlx::Error> {
+    Ok(is_publishable(&RowDepthInput::read(row)?.input()))
+}
+
+#[derive(Deserialize)]
+struct Merge {
+    loser: String,
+    winner: String,
+}
+
+static MERGES: LazyLock<Vec<Merge>> = LazyLock::new(|| {
+    #[derive(Deserialize)]
+    struct Decisions {
+        merges: Vec<Merge>,
+    }
+
+    let decisions: Decisions = serde_json::from_str(include_str!(
+        "../../../data/editorial/2026-12-renewal/merge.json"
+    ))
+    .expect("valid renewal merge decisions");
+    decisions.merges
+});
+
+pub(crate) fn merge_winner(short_id: &str) -> Option<&'static str> {
+    MERGES
+        .iter()
+        .find(|merge| merge.loser == short_id)
+        .map(|merge| merge.winner.as_str())
+}
+
+pub(crate) fn is_listing_alias(short_id: &str) -> bool {
+    merge_winner(short_id).is_some() || super::meme_detail::is_canonical_alias(short_id)
 }
 
 #[cfg(test)]

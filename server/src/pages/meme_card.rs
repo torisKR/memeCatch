@@ -12,7 +12,7 @@ use maud::{Markup, html};
 use serde::Deserialize;
 use url::Url;
 
-use super::content_depth::{DEPTH_COLUMNS, row_depth};
+use super::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
 use super::kit::{self, Icon};
 use super::labels::SafetyLevel;
 use crate::db::{Db, DbIdentity, IdentityOptions};
@@ -126,12 +126,14 @@ pub async fn indexable(
             })
         })
         .await?;
+    use sqlx::Row;
+
     let mut cards = Vec::new();
     for row in rows {
         if cards.len() == take {
             break;
         }
-        if row_depth(&row)?.is_indexable() {
+        if !is_listing_alias(row.try_get("short_id")?) && row_is_publishable(&row)? {
             cards.push(CardMeme::from_row(&row)?);
         }
     }

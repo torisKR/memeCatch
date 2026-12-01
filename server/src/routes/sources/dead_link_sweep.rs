@@ -29,6 +29,7 @@ const SCAN_BUDGET: Duration = Duration::from_secs(20 * 60 - 20);
 const REQUEST_PAUSE: Duration = Duration::from_millis(200);
 const YOUTUBE_BATCH: usize = 50;
 const DEAD_LIMIT: usize = 50;
+const DEMOTION_LIMIT: i64 = 20;
 const DB_TIMEOUT_MS: u32 = 5_000;
 const PLATFORMS: [&str; 7] = [
     "YouTube",
@@ -214,11 +215,14 @@ pub async fn run(_: CronAuthorized, State(state): State<AppState>) -> Response {
     }
 }
 
-const PAGE: &str = "WITH page AS (SELECT id, platform, content_id, url FROM public.meme_contents \
-    WHERE id >= COALESCE($1::text::uuid, '00000000-0000-0000-0000-000000000000'::uuid) \
-    AND id IS DISTINCT FROM $1::text::uuid AND availability = 'live' \
-    AND moderation_status = 'approved' AND type IN ('embed', 'video') \
-    ORDER BY id LIMIT 250) SELECT row_to_json(page)::text FROM page ORDER BY id";
+const PAGE: &str = "WITH page AS (
+    SELECT c.id, c.platform, c.content_id, c.url from public.meme_contents c
+    join public.memes m on m.id = c.meme_id
+    WHERE c.id >= COALESCE($1::text::uuid, '00000000-0000-0000-0000-000000000000'::uuid)
+    AND c.id IS DISTINCT FROM $1::text::uuid AND c.availability = 'live'
+    AND c.moderation_status = 'approved' AND c.type IN ('embed', 'video')
+    AND m.origin_kind is distinct from 'house_original'
+    ORDER BY c.id LIMIT 250) SELECT row_to_json(page)::text FROM page ORDER BY id";
 
 async fn scan(
     state: &AppState,
@@ -256,7 +260,7 @@ async fn scan(
                 })
                 .await
                 .map_err(|error: sqlx::Error| error.to_string())?;
-            for platform in updated {
+            for (platform, _) in updated {
                 platforms
                     .get_mut(platform.as_str())
                     .expect("a checked platform")
@@ -347,22 +351,22 @@ fn db_options() -> IdentityOptions {
 // An editor or source refresh may have changed this row during the sweep.
 // Require the same platform and identity and that it still qualifies.
 const UPDATE: &str = "UPDATE public.meme_contents AS c SET availability = $2::text::public.availability_status \
-    FROM jsonb_to_recordset($1::text::jsonb) AS checked(id uuid, platform text, content_id text, url text) \
-    WHERE c.id = checked.id AND c.platform = checked.platform \
+    FROM jsonb_to_recordset($1::text::jsonb) AS checked(id uuid, platform text, content_id text, url text), public.memes m \
+    WHERE m.id = c.meme_id AND m.origin_kind is distinct from 'house_original' AND c.id = checked.id AND c.platform = checked.platform \
     AND c.content_id IS NOT DISTINCT FROM checked.content_id AND c.url IS NOT DISTINCT FROM checked.url \
     AND c.availability = 'live' AND c.moderation_status = 'approved' AND c.type IN ('embed', 'video') \
-    RETURNING c.platform";
+    RETURNING c.platform, c.meme_id::text as meme_id";
 
 async fn update(
     tx: &mut PgConnection,
     links: impl Iterator<Item = &Link>,
     availability: &str,
-) -> sqlx::Result<Vec<String>> {
+) -> sqlx::Result<Vec<(String, String)>> {
     let links: Vec<_> = links.collect();
     if links.is_empty() {
         return Ok(Vec::new());
     }
-    sqlx::query_scalar(UPDATE)
+    sqlx::query_as(UPDATE)
         .bind(json!(links).to_string())
         .bind(availability)
         .fetch_all(tx)
@@ -504,6 +508,53 @@ async fn update_community(
     Ok(updated.len())
 }
 
+// Lock the affected catalog rows in a deterministic order. The cap is on
+// distinct memes that lost their last qualifying video, across all platforms.
+const DEMOTE: &str = "
+    with candidates as materialized (
+        select m.id from public.memes m
+         where m.id = any($1::uuid[])
+           and m.moderation_status in ('approved', 'limited')
+           and m.origin_kind is distinct from 'house_original'
+           and not exists (
+               select 1 from public.meme_contents c
+                where c.meme_id = m.id and c.moderation_status = 'approved'
+                  and c.availability in ('live', 'unchecked')
+                  and lower(c.platform) in ('youtube', 'youtube_shorts', 'youtube shorts')
+                  and c.type in ('video', 'embed')
+           )
+         order by m.id for update
+    ), demoted as (
+        update public.memes m set moderation_status = 'fact_checking'
+          from candidates
+         where candidates.id = m.id and (select count(*) from candidates) <= $2
+           and m.moderation_status in ('approved', 'limited')
+           and m.origin_kind is distinct from 'house_original'
+        returning m.short_id
+    )
+    select (select count(*) from candidates),
+           coalesce(array_agg(short_id order by short_id), '{}'::text[])
+      from demoted";
+
+async fn demote(tx: &mut PgConnection, meme_ids: Vec<String>) -> sqlx::Result<Vec<String>> {
+    if meme_ids.is_empty() {
+        return Ok(Vec::new());
+    }
+    let (count, demoted): (i64, Vec<String>) = sqlx::query_as(DEMOTE)
+        .bind(meme_ids)
+        .bind(DEMOTION_LIMIT)
+        .fetch_one(tx)
+        .await?;
+    if count > DEMOTION_LIMIT {
+        tracing::warn!(
+            count,
+            limit = DEMOTION_LIMIT,
+            "dead link sweep demotion limit exceeded"
+        );
+    }
+    Ok(demoted)
+}
+
 async fn finish(
     state: &AppState,
     mut platforms: Platforms,
@@ -515,9 +566,12 @@ async fn finish(
     state.db.with_identity(&DbIdentity::service_role(), db_options(), |tx| {
         Box::pin(async move {
             let updated = update(tx, platforms.values().flat_map(|c| &c.pending), "dead").await?;
-            for platform in updated {
+            let mut meme_ids = Vec::with_capacity(updated.len());
+            for (platform, meme_id) in updated {
                 platforms.get_mut(platform.as_str()).expect("a checked platform").dead += 1;
+                meme_ids.push(meme_id);
             }
+            let demoted = demote(tx, meme_ids).await?;
             community.live = update_community(tx, &community.pending_live, "live").await?;
             community.region_blocked =
                 update_community(tx, &community.pending_blocked, "region_blocked").await?;
@@ -532,6 +586,7 @@ async fn finish(
                 "deadline_reached": scan == Ok(false) || community_scan == Ok(false),
                 "database_error": scan.is_err() || community_scan.is_err(),
                 "platforms": platforms,
+                "demoted": demoted,
                 "community_posts": community,
             });
             sqlx::query("INSERT INTO public.job_runs (job_name, started_at, finished_at, ok, detail) \

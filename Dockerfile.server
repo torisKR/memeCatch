@@ -18,6 +18,8 @@ COPY server/src ./src
 # committed, so this image needs no Node.
 COPY server/assets ./assets
 COPY server/i18n ./i18n
+COPY server/build.rs ./
+COPY data/editorial /data/editorial
 RUN touch src/main.rs src/lib.rs && cargo build --release --locked
 
 # ONNX Runtime 1.21.0 for the embedder: the library of onnxruntime-node

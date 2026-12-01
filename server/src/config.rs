@@ -236,6 +236,14 @@ pub struct Config {
     /// `ADSENSE_AUTO_ADS_ENABLED` is exactly `true` and `NODE_ENV` is exactly
     /// `production`, the two runtime conditions of `components/adsense-script.tsx`.
     pub adsense_auto_ads: bool,
+    /// `ADS_LOADER=on` enables the new loader on eligible pages.
+    pub ads_loader: bool,
+    /// `ADS_SLOTS=on` enables manual placements.
+    pub ads_slots: bool,
+    pub adsense_slot_inarticle: Option<String>,
+    pub adsense_slot_display: Option<String>,
+    /// `PUBLISH_GUARD=off` disables publication validation.
+    pub publish_guard: bool,
     /// `BETTER_AUTH_URL`, trimmed; `None` when unset or blank. better-auth's
     /// `baseURL` is this or `SITE_URL` (lib/auth/server.ts:64), and its origin
     /// is a trusted origin of the sign-out check.
@@ -536,6 +544,11 @@ impl Config {
             adsense_client: optional("NEXT_PUBLIC_ADSENSE_CLIENT"),
             adsense_auto_ads: lookup("ADSENSE_AUTO_ADS_ENABLED").as_deref() == Some("true")
                 && lookup("NODE_ENV").as_deref() == Some("production"),
+            ads_loader: optional("ADS_LOADER").as_deref() == Some("on"),
+            ads_slots: optional("ADS_SLOTS").as_deref() == Some("on"),
+            adsense_slot_inarticle: optional("ADSENSE_SLOT_INARTICLE"),
+            adsense_slot_display: optional("ADSENSE_SLOT_DISPLAY"),
+            publish_guard: optional("PUBLISH_GUARD").as_deref() != Some("off"),
             better_auth_url: optional("BETTER_AUTH_URL"),
             auth_email_webhook: optional("AUTH_EMAIL_WEBHOOK"),
             openai_api_key: lookup("OPENAI_API_KEY")
@@ -625,6 +638,29 @@ mod tests {
 
     fn with_required(extra: &[(&'static str, &'static str)]) -> Config {
         config(&[&REQUIRED[..], extra].concat()).expect("valid config")
+    }
+
+    #[test]
+    fn renewal_flags_default_to_ads_off_and_guard_on() {
+        let defaults = with_required(&[]);
+        assert!(!defaults.ads_loader);
+        assert!(!defaults.ads_slots);
+        assert_eq!(defaults.adsense_slot_inarticle, None);
+        assert_eq!(defaults.adsense_slot_display, None);
+        assert!(defaults.publish_guard);
+
+        let configured = with_required(&[
+            ("ADS_LOADER", "on"),
+            ("ADS_SLOTS", "on"),
+            ("ADSENSE_SLOT_INARTICLE", " 123 "),
+            ("ADSENSE_SLOT_DISPLAY", "456"),
+            ("PUBLISH_GUARD", "off"),
+        ]);
+        assert!(configured.ads_loader);
+        assert!(configured.ads_slots);
+        assert_eq!(configured.adsense_slot_inarticle.as_deref(), Some("123"));
+        assert_eq!(configured.adsense_slot_display.as_deref(), Some("456"));
+        assert!(!configured.publish_guard);
     }
 
     #[test]

@@ -5,6 +5,7 @@
 pub mod about;
 pub mod account;
 pub mod admin;
+pub mod ads;
 pub mod cache;
 pub mod chrome;
 pub mod collections;
@@ -15,6 +16,7 @@ pub mod directory;
 pub mod directory_order;
 pub mod document;
 pub mod documents;
+pub mod editor;
 pub mod error;
 pub mod explore;
 pub mod global;

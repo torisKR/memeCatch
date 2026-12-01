@@ -2,15 +2,34 @@
 //!
 //! Static copy.
 
+use std::sync::LazyLock;
+
 use axum::extract::{Request, State};
 use axum::response::Response;
 use maud::{Markup, html};
+use serde::Deserialize;
 
 use super::{korean_share, respond};
 use crate::AppState;
 
 const TITLE: &str = "편집 원칙";
 const DESCRIPTION: &str = "밈캐치가 밈을 수록하는 기준, 사용 안전 신호를 매기는 근거, 사실확인·저작권 검수 절차와 오류 정정 요청 방법을 공개합니다.";
+
+#[derive(Deserialize)]
+struct Correction {
+    meme_short_id: Option<String>,
+}
+
+pub fn corrections_for(short_id: &str) -> usize {
+    static CORRECTIONS: LazyLock<Vec<Correction>> = LazyLock::new(|| {
+        serde_json::from_str(include_str!("../../../../data/editorial/corrections.json"))
+            .expect("valid corrections.json")
+    });
+    CORRECTIONS
+        .iter()
+        .filter(|entry| entry.meme_short_id.as_deref() == Some(short_id))
+        .count()
+}
 
 /// The editorial standards.
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {

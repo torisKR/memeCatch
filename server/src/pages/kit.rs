@@ -16,8 +16,10 @@ pub enum Icon {
     BookOpen,
     Calendar,
     ChevronRight,
+    Clock,
     Compass,
     Eye,
+    Film,
     Flame,
     Heart,
     History,
@@ -27,14 +29,18 @@ pub enum Icon {
     List,
     MessageCircle,
     MessagesSquare,
+    Newspaper,
+    PenLine,
     Play,
     Plus,
+    Quote,
     RotateCcw,
     Scale,
     ShieldCheck,
     Smile,
     TriangleAlert,
     Upload,
+    Users,
 }
 
 impl Icon {
@@ -54,11 +60,17 @@ impl Icon {
                 r#"<path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path>"#
             }
             Self::ChevronRight => r#"<path d="m9 18 6-6-6-6"></path>"#,
+            Self::Clock => {
+                r#"<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>"#
+            }
             Self::Compass => {
                 r#"<circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path>"#
             }
             Self::Eye => {
                 r#"<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle>"#
+            }
+            Self::Film => {
+                r#"<rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18M17 3v18M3 7h4m-4 5h18M3 17h4M17 7h4m-4 10h4"></path>"#
             }
             Self::Flame => {
                 r#"<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>"#
@@ -87,10 +99,19 @@ impl Icon {
             Self::MessagesSquare => {
                 r#"<path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"></path>"#
             }
+            Self::Newspaper => {
+                r#"<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 1 1-4 0V9h4"></path><path d="M10 6h8m-8 4h8m-8 4h8m-8 4h8"></path>"#
+            }
+            Self::PenLine => {
+                r#"<path d="M12 19h10M4 15 16 3a2.83 2.83 0 0 1 4 4L8 19l-5 1zM14 5l4 4"></path>"#
+            }
             Self::Play => {
                 r#"<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>"#
             }
             Self::Plus => r#"<path d="M5 12h14"></path><path d="M12 5v14"></path>"#,
+            Self::Quote => {
+                r#"<path d="M3 21c4 0 7-3 7-8V5H2v8h4c0 2-1 4-3 5zM15 21c4 0 7-3 7-8V5h-8v8h4c0 2-1 4-3 5z"></path>"#
+            }
             Self::RotateCcw => {
                 r#"<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path>"#
             }
@@ -108,6 +129,9 @@ impl Icon {
             }
             Self::Upload => {
                 r#"<path d="M12 3v12"></path><path d="m17 8-5-5-5 5"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>"#
+            }
+            Self::Users => {
+                r#"<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path><circle cx="9" cy="7" r="4"></circle>"#
             }
         }
     }
@@ -181,8 +205,20 @@ mod tests {
         assert!(html.contains(r#"<dt class="sr-only">처음 나온 해</dt>"#));
         assert!(html.contains("<dd>2003년</dd>"));
         assert!(html.contains(r#"aria-hidden="true""#));
-        let html = lead(Icon::BookOpen, "뜻").into_string();
-        assert!(html.ends_with("뜻</span>"));
+        for (mark, label) in [
+            (Icon::BookOpen, "뜻"),
+            (Icon::Newspaper, "이번 주"),
+            (Icon::Clock, "내용 검토"),
+            (Icon::ShieldCheck, "사용 안전"),
+            (Icon::PenLine, "편집 정보"),
+            (Icon::Users, "독자"),
+            (Icon::Film, "원본 장면"),
+            (Icon::Quote, "인용"),
+        ] {
+            let html = lead(mark, label).into_string();
+            assert!(html.contains(r#"aria-hidden="true""#));
+            assert!(html.ends_with(&format!("{label}</span>")));
+        }
     }
 
     #[test]

@@ -4,18 +4,82 @@
 //! components/weekly-digest.tsx). A rail of fewer than three cards is not
 //! shown; a failed read is an empty rail, as in `getWeeklyDigest`.
 
+use std::{cmp::Reverse, sync::LazyLock};
+
 use axum::extract::{Request, State};
 use axum::http::StatusCode;
 use axum::response::Response;
 use maud::{Markup, html};
+use serde::{Deserialize, Deserializer, de};
 use time::format_description::well_known::Rfc3339;
 use time::{Date, Duration, OffsetDateTime, Time, UtcOffset};
 
 use super::document::{self, Head, ShareImage};
 use super::meme_card::{self, CardMeme, MIN_LISTING};
-use super::{html_cached, json_ld, labels, path_and_query};
+use super::{dates, html_cached, json_ld, labels, path_and_query};
 use crate::AppState;
 use crate::db::Db;
+
+#[derive(Debug, Deserialize)]
+pub struct Issue {
+    pub slug: String,
+    pub number: u32,
+    pub title: String,
+    #[serde(deserialize_with = "issue_date")]
+    pub published: Date,
+    #[serde(default, deserialize_with = "optional_issue_date")]
+    pub modified: Option<Date>,
+    pub intro: String,
+    pub items: Vec<Item>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct Item {
+    pub short_id: String,
+    pub why_now: String,
+    pub sources: Vec<String>,
+}
+
+fn parse_issue_date(text: &str) -> Option<Date> {
+    if text.len() != 10 {
+        return None;
+    }
+    dates::parse(text).map(|date| date.date())
+}
+
+fn issue_date<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Date, D::Error> {
+    let text = String::deserialize(deserializer)?;
+    parse_issue_date(&text).ok_or_else(|| de::Error::custom("expected YYYY-MM-DD"))
+}
+
+fn optional_issue_date<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<Option<Date>, D::Error> {
+    Option::<String>::deserialize(deserializer)?
+        .map(|text| parse_issue_date(&text).ok_or_else(|| de::Error::custom("expected YYYY-MM-DD")))
+        .transpose()
+}
+
+/// All repository issues, newest first by issue number.
+pub fn issues() -> &'static [Issue] {
+    const FILES: &[&str] = include!(concat!(env!("OUT_DIR"), "/weekly_issues.rs"));
+    static ISSUES: LazyLock<Vec<Issue>> = LazyLock::new(|| {
+        let mut issues: Vec<Issue> = FILES
+            .iter()
+            .map(|file| serde_json::from_str(file).expect("valid weekly issue JSON"))
+            .collect();
+        issues.sort_by_key(|issue| Reverse(issue.number));
+        issues
+    });
+    &ISSUES
+}
+
+pub fn issues_for(short_id: &str) -> Vec<&'static Issue> {
+    issues()
+        .iter()
+        .filter(|issue| issue.items.iter().any(|item| item.short_id == short_id))
+        .collect()
+}
 
 const TITLE: &str = "이번 주 밈 결산 — 급상승·신규 총정리";
 const DESCRIPTION: &str =

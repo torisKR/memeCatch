@@ -202,6 +202,17 @@ pub fn category_label(category: &str) -> Option<&'static str> {
     })
 }
 
+/// The label and canonical path of the category's editorial hub.
+pub fn category_hub(category: &str) -> Option<(&'static str, &'static str)> {
+    Some(match category {
+        "phrase" => ("유행어·줄임말", "/slang"),
+        "dance" | "challenge" => ("챌린지", "/collections/challenge"),
+        "song" => ("밈송", "/collections/song"),
+        "image" | "comment" => ("짤·장면", "/collections/image"),
+        _ => return None,
+    })
+}
+
 /// `resolveDisplayCategory`: the `category` value of the explore link.
 pub fn display_category(category: &str) -> Option<&'static str> {
     Some(match category {

@@ -38,6 +38,7 @@ pub mod slang;
 pub mod studio;
 pub mod timeline;
 pub mod weekly;
+pub mod works;
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -249,6 +250,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         )
         .add("page-about", "/about", get(about::page))
         .add("page-meme", "/memes/{key}", get(meme_detail::page))
+        .add("page-work", "/works/{slug}", get(works::page))
         .add_all(
             "page-locale-meme",
             &meme_detail::edition::paths(),

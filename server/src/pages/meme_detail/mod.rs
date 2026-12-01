@@ -63,7 +63,8 @@ use crate::routes::public::{explore_previews, js};
 use crate::routes::request::decode_uri_component;
 
 // CANONICAL_MEME_ALIAS_MAP in lib/canonical-meme-path.ts.
-const CANONICAL_ALIASES: [(&str, &str); 2] = [("cssqxwmb", "gnact78h"), ("9ajbp6w6", "gnact78h")];
+pub(super) const CANONICAL_ALIASES: [(&str, &str); 2] =
+    [("cssqxwmb", "gnact78h"), ("9ajbp6w6", "gnact78h")];
 // KOREAN_MEME_CARD_SUFFIX in lib/meme-share-image.ts.
 pub(super) const SHARE_CARD_SUFFIX: &str = "opengraph-image-k2cx9c";
 // lib/usage-examples.ts.

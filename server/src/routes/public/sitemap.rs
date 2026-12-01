@@ -27,7 +27,7 @@ use crate::next_rules;
 use crate::pages::cache::Freshness;
 use crate::pages::cache::Timed;
 use crate::pages::content_depth::{DEPTH_COLUMNS, row_depth};
-use crate::pages::{collections, directory, documents, meme_detail};
+use crate::pages::{collections, directory, documents, meme_detail, works};
 use crate::routes::ops::radar_text::iso_string;
 
 const CACHE_TTL: Duration = Duration::from_secs(60 * 60);
@@ -303,6 +303,19 @@ async fn build(state: &AppState, rankings: &RankingsVisibility) -> (Arc<str>, bo
         entries[1 + index].last_modified = localized.modified.get(locale).copied();
     }
     add_localized_explore(&site, &mut entries, explore_index, &localized);
+    if available {
+        match works::indexable_paths(db).await {
+            Ok(paths) => entries.extend(
+                paths
+                    .into_iter()
+                    .map(|path| Entry::new(site.absolute(&path), "weekly", "0.6")),
+            ),
+            Err(error) => {
+                available = false;
+                tracing::warn!(%error, "sitemap works lookup failed");
+            }
+        }
+    }
     entries.truncate(MAX_SITEMAP_URLS);
     (Arc::from(serialize(&entries)), available)
 }

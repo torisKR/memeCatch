@@ -687,6 +687,27 @@ pub fn preview_index(
         .filter(|index| policies[*index] != Access::LinkOnly)
 }
 
+/// A live video that the delivery policy lets the visitor watch or open.
+pub(super) fn has_public_live_video(
+    contents: &[PreviewContent],
+    sources: &[ReviewedMediaSource],
+    now_ms: i64,
+) -> bool {
+    contents.iter().any(|content| {
+        let Some(url) = content.url.as_deref().map(js::trim) else {
+            return false;
+        };
+        let is_direct_video = content.kind.as_deref() == Some("video")
+            && content.platform().is_none()
+            && Url::parse(url).is_ok_and(|url| matches!(url.scheme(), "http" | "https"));
+        content.is_video()
+            && content.availability.as_deref() == Some("live")
+            && content.is_renderable()
+            && (content.video_identity().is_some() || is_direct_video)
+            && source_policy(content, sources, now_ms).access != Access::Suppressed
+    })
+}
+
 /// `urlKey`: a social link by its platform and id, any other link as a URL.
 pub(crate) fn url_key(url: Option<&str>) -> Option<String> {
     let value = url.map(js::trim).filter(|value| !value.is_empty())?;

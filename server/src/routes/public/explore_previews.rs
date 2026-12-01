@@ -249,27 +249,42 @@ pub(crate) async fn reviewed_media_sources(
     rows.into_iter().map(|row| row.into_source().1).collect()
 }
 
+fn group_ledger(ledger: Vec<LedgerRow>) -> HashMap<String, Option<Vec<ReviewedMediaSource>>> {
+    let mut sources = HashMap::<String, Option<Vec<ReviewedMediaSource>>>::new();
+    for row in ledger {
+        let (meme_id, source) = row.into_source();
+        let entries = sources.entry(meme_id).or_insert_with(|| Some(Vec::new()));
+        match source {
+            Some(source) => {
+                if let Some(entries) = entries {
+                    entries.push(source);
+                }
+            }
+            None => *entries = None,
+        }
+    }
+    sources
+}
+
+fn ledger_for<'a>(
+    sources: &'a HashMap<String, Option<Vec<ReviewedMediaSource>>>,
+    meme_id: &str,
+) -> Option<&'a [ReviewedMediaSource]> {
+    sources
+        .get(meme_id)
+        .map_or(Some(&[]), |rows| rows.as_deref())
+}
+
 /// `qualifySearchPreviews` for the cards read: the ledger rows of their
 /// memes, then the preview each one allows.
 fn qualify(cards: Vec<Card>, ledger: Vec<LedgerRow>, now_ms: i64) -> Vec<CardPreview> {
-    let mut sources: HashMap<String, Vec<ReviewedMediaSource>> = HashMap::new();
-    // A meme with a malformed ledger row shows nothing.
-    let mut failed = HashSet::new();
-    for row in ledger {
-        match row.into_source() {
-            (meme_id, Some(source)) => sources.entry(meme_id).or_default().push(source),
-            (meme_id, None) => {
-                failed.insert(meme_id);
-            }
-        }
-    }
+    let sources = group_ledger(ledger);
     cards
         .into_iter()
         .map(|mut card| {
-            let reviewed = sources.get(&card.id).map_or(&[][..], Vec::as_slice);
-            let preview = (!failed.contains(&card.id))
-                .then(|| meme_delivery::preview_index(&card.meme_contents, reviewed, now_ms))
-                .flatten();
+            let preview = ledger_for(&sources, &card.id).and_then(|reviewed| {
+                meme_delivery::preview_index(&card.meme_contents, reviewed, now_ms)
+            });
             CardPreview {
                 contents: preview
                     .map(|index| vec![card.meme_contents.swap_remove(index)])
@@ -341,6 +356,40 @@ async fn load_previews(db: &Db, ids: Vec<String>) -> Result<Vec<CardPreview>, sq
         read(db, DbIdentity::service_role(), LEDGER_SQL, card_ids, None).await?
     };
     Ok(qualify(cards, ledger, csp_report::now_ms()))
+}
+
+/// The work pages use the same public content and reviewed media ledger as
+/// explore. A known live secondary clip counts even without a card preview.
+pub(crate) async fn public_live_video_ids(
+    db: &Db,
+    ids: Vec<String>,
+) -> Result<HashSet<String>, sqlx::Error> {
+    if ids.is_empty() {
+        return Ok(HashSet::new());
+    }
+    let statuses = PUBLIC_STATUSES.map(str::to_owned).to_vec();
+    let (cards, ledger) = tokio::try_join!(
+        read::<Card>(
+            db,
+            DbIdentity::anon(),
+            CARDS_SQL,
+            ids.clone(),
+            Some(statuses)
+        ),
+        read::<LedgerRow>(db, DbIdentity::service_role(), LEDGER_SQL, ids, None),
+    )?;
+    let sources = group_ledger(ledger);
+    let now = csp_report::now_ms();
+    Ok(cards
+        .into_iter()
+        .filter_map(|card| {
+            ledger_for(&sources, &card.id)
+                .filter(|reviewed| {
+                    meme_delivery::has_public_live_video(&card.meme_contents, reviewed, now)
+                })
+                .map(|_| card.id)
+        })
+        .collect())
 }
 
 pub async fn previews(

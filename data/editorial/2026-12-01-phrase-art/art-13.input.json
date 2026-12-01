@@ -1,0 +1,633 @@
+{
+ "batch": "phrase-art-13",
+ "memes": [
+  {
+   "slug": "열정페이",
+   "short_id": "mqfprsap",
+   "title": "열정페이",
+   "aliases": [],
+   "summary": "열정을 이유로 정당한 대가를 지불하지 않는 관행 비판 신조어",
+   "usage_note": "부당한 무급·저임금 관행을 비판할 때 사용, 사실관계 확인 필요",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "예지앞사",
+   "short_id": "dw36n7w3",
+   "title": "예지앞사",
+   "aliases": [
+    "예전이나 지금이나 앞으로도 사랑해"
+   ],
+   "summary": "비투비 이창섭이 만든 팬 사랑 고백 줄임말이 팬덤 유행어로 번진 사례",
+   "usage_note": "팬과 스타 사이의 애정 표현으로 쓰인다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "오빠부대",
+   "short_id": "3jhy8rcp",
+   "title": "오빠부대",
+   "aliases": [
+    "오빠 부대"
+   ],
+   "summary": "1990년대 아이돌 열성 여성 팬 무리를 부르던 말",
+   "usage_note": "아이돌 팬덤 역사를 설명할 때 중립적으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "오저치고",
+   "short_id": "xxycctuz",
+   "title": "오저치고",
+   "aliases": [
+    "오저치고"
+   ],
+   "summary": "'오늘 저녁 치킨 고(가자)'를 줄인 급식체 표현",
+   "usage_note": "친구들과 저녁 약속을 잡을 때 장난스럽게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "와비사비",
+   "short_id": "ur2ffvdk",
+   "title": "와비사비",
+   "aliases": [
+    "wabi-sabi 밈"
+   ],
+   "summary": "불완전함도 매력이라 여기는 긍정 힐링 밈",
+   "usage_note": "자신이나 상대의 작은 결점을 애정 있게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "왁타버스",
+   "short_id": "h6q9j443",
+   "title": "왁타버스",
+   "aliases": [
+    "WAKTAVERSE"
+   ],
+   "summary": "스트리머 우왁굳을 중심으로 한 버추얼 유튜버 세계관 브랜드",
+   "usage_note": "팬덤 내부에서 주로 쓰이는 고유명사",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우주최강",
+   "short_id": "77etsrue",
+   "title": "우주최강",
+   "aliases": [
+    "우주에서 제일 잘하는 팀"
+   ],
+   "summary": "압도적 강함을 과장해 칭하는 e스포츠 팬덤 수식어",
+   "usage_note": "과장된 칭찬 표현으로 다른 강팀에도 응용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "운은진짜",
+   "short_id": "3f97c88x",
+   "title": "운은진짜",
+   "aliases": [
+    "ㅇㅇㅈㅉ"
+   ],
+   "summary": "롤토체스 플레이 중 행운이 따를 때 도배되는 스트리머 채팅 유행어",
+   "usage_note": "게임 중 억세게 운이 좋을 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "월급루팡",
+   "short_id": "qqabjxf3",
+   "title": "월급루팡",
+   "aliases": [
+    "월급도둑"
+   ],
+   "summary": "일은 적게 하면서 월급은 꼬박꼬박 받는 사람을 이르는 말",
+   "usage_note": "농땡이 부린 하루를 자조할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "유리멘탈",
+   "short_id": "x9gnqnp9",
+   "title": "유리멘탈",
+   "aliases": [
+    "유리멘탈",
+    "유리멘탈러"
+   ],
+   "summary": "작은 자극에도 쉽게 상처받는 여린 마음을 유리에 비유한 신조어",
+   "usage_note": "쉽게 상처받는 자신이나 타인의 성향을 가볍게 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "임이최마",
+   "short_id": "5suy89j8",
+   "title": "임이최마",
+   "aliases": [
+    "임이최마세",
+    "4대 본좌"
+   ],
+   "summary": "스타크래프트 4대 본좌를 묶어 부르던 별칭",
+   "usage_note": "e스포츠 역사를 얘기할 때 쓰는 팬덤 용어로, 일상 대화에선 생소함",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "저속노화",
+   "short_id": "hrcqq99z",
+   "title": "저속노화",
+   "aliases": [],
+   "summary": "혈당 스파이크를 줄여 노화를 늦추자는 건강 트렌드",
+   "usage_note": "건강 정보 공유 시 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "짠물야구",
+   "short_id": "b2n2qc7y",
+   "title": "짠물야구",
+   "aliases": [],
+   "summary": "인천 연고 프로야구단의 알뜰·수비 위주 운영을 부르는 별명",
+   "usage_note": "야구 팬 사이에서 무난하게 쓸 수 있는 스포츠 밈이다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "쫌쫌따리",
+   "short_id": "dm2v2thg",
+   "title": "쫌쫌따리",
+   "aliases": [],
+   "summary": "적은 양이 조금씩 쌓이는 모습을 뜻하는 신조어",
+   "usage_note": "귀엽고 무난한 표현이라 대부분 상황에서 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "청무피사",
+   "short_id": "6gpbz8xj",
+   "title": "청무피사",
+   "aliases": [],
+   "summary": "'청약은 무슨, 프리미엄 주고 사'의 줄임말로 청약 무용론을 담은 자조적 표현",
+   "usage_note": "부동산 대화에서 자연스럽게 쓰이는 업계 은어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "체리슈머",
+   "short_id": "25yvqty7",
+   "title": "체리슈머",
+   "aliases": [],
+   "summary": "필요한 만큼만 알뜰하게 소비하는 실속형 소비자를 뜻하는 신조어",
+   "usage_note": "소비 트렌드 설명 시 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "카톡왔숑",
+   "short_id": "6pvedtgb",
+   "title": "카톡왔숑",
+   "aliases": [
+    "카톡 알림음"
+   ],
+   "summary": "카카오톡 알림 상황을 대표하는 유행어형 알림음 음성",
+   "usage_note": "알림음 이야기할 때 자연스럽게 쓰는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "카피킬러",
+   "short_id": "bfsecqar",
+   "title": "카피킬러",
+   "aliases": [],
+   "summary": "레포트 표절 여부를 검사하는 서비스명",
+   "usage_note": "과제 관련 스몰토크로 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "탱크주의",
+   "short_id": "pjwu9avq",
+   "title": "탱크주의",
+   "aliases": [
+    "탱크주의",
+    "대우자동차 탱크주의"
+   ],
+   "summary": "1990년대 대우자동차의 견고함을 강조한 광고 슬로건",
+   "usage_note": "과하게 튼튼하거나 무식하게 견고한 물건을 가리키는 농담으로 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "티키타카",
+   "short_id": "ewqrkdaj",
+   "title": "티키타카",
+   "aliases": [],
+   "summary": "죽이 척척 맞는 대화를 이르는 축구 용어 차용어",
+   "usage_note": "대화 케미를 칭찬하는 용도로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "패닉바잉",
+   "short_id": "u6zwzkc8",
+   "title": "패닉바잉",
+   "aliases": [],
+   "summary": "집값이 더 오를까 두려워 서둘러 매수에 나서는 현상",
+   "usage_note": "경제 뉴스에서도 흔히 쓰이는 표준화된 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "폭풍트윗",
+   "short_id": "2hg8v4ha",
+   "title": "폭풍트윗",
+   "aliases": [
+    "트윗 폭탄"
+   ],
+   "summary": "특정 이슈에 트위터 글이 폭풍처럼 쏟아지는 현상",
+   "usage_note": "특정 이슈에 대한 실시간 반응 폭주를 설명할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "프리터족",
+   "short_id": "ekgme8jf",
+   "title": "프리터족",
+   "aliases": [
+    "freeter"
+   ],
+   "summary": "정규직 대신 아르바이트로 생계를 이어가는 사람들을 이르는 말",
+   "usage_note": "정규직 대신 자유로운 노동 방식을 택한 삶을 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "하룰라라",
+   "short_id": "2hxyujqj",
+   "title": "하룰라라",
+   "aliases": [
+    "하늘나라 밈"
+   ],
+   "summary": "너무 좋아서 하늘나라(천국) 갈 것 같다는 극찬 표현",
+   "usage_note": "극도로 좋은 상황을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "황금막내",
+   "short_id": "sthk2gqa",
+   "title": "황금막내",
+   "aliases": [
+    "golden maknae"
+   ],
+   "summary": "여러 방면에서 재능을 보이는 그룹 막내를 부르는 애칭",
+   "usage_note": "재능많은 막내를 칭찬할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "뉴스파이팅",
+   "short_id": "w3w7whgc",
+   "title": "뉴스파이팅",
+   "aliases": [],
+   "summary": "뉴스 예능을 패러디해 김민수가 앵커로 등장하는 코너",
+   "usage_note": "특정 방송·앵커 패러디이므로 대상 존중 필요",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "비거노믹스",
+   "short_id": "mn7mfsk9",
+   "title": "비거노믹스",
+   "aliases": [
+    "비건이코노믹스"
+   ],
+   "summary": "비건(채식)과 이코노믹스(경제)를 합친, 채식 소비 트렌드를 이르는 말",
+   "usage_note": "채식·친환경 소비 트렌드를 설명할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "삼겹살데이",
+   "short_id": "myq75akk",
+   "title": "삼겹살데이",
+   "aliases": [
+    "3월 3일 삼겹살 먹는 날"
+   ],
+   "summary": "숫자 3이 겹치는 3월 3일에 삼겹살을 먹는 한국 특유의 비공식 기념일",
+   "usage_note": "한국에만 있는 특유의 식문화 기념일로 소개",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "세구라이드",
+   "short_id": "4rdvt55h",
+   "title": "세구라이드",
+   "aliases": [
+    "세세구라이드",
+    "ㅅㄱㄹㅇㄷ"
+   ],
+   "summary": "고세구의 캐릭터성과 엮여 왁물원에 퍼진 밈",
+   "usage_note": "이세계아이돌 팬덤 내 드립",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "셰프테이너",
+   "short_id": "94n6cjdh",
+   "title": "셰프테이너",
+   "aliases": [
+    "셰프테이너",
+    "쿡방 전성시대"
+   ],
+   "summary": "쿡방 붐 속 예능감 있는 셰프를 가리키는 신조어",
+   "usage_note": "요리와 예능감을 겸비한 셰프를 칭할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "손세이셔널",
+   "short_id": "acqjv8d3",
+   "title": "손세이셔널",
+   "aliases": [
+    "쏘니"
+   ],
+   "summary": "손흥민 선수를 부르는 영문 애칭",
+   "usage_note": "손흥민 선수를 긍정적으로 언급할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스타자판기",
+   "short_id": "dys57q9y",
+   "title": "스타자판기",
+   "aliases": [],
+   "summary": "자판기에 들어가면 연예인으로 빙의된다는 설정의 개그콘서트 코너",
+   "usage_note": "2000년대 초 개그콘서트 성대모사 코너 예시로 언급",
+   "caution": "없음",
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "스토브리그",
+   "short_id": "kup3mjpg",
+   "title": "스토브리그",
+   "aliases": [],
+   "summary": "야구 오프시즌 트레이드·FA 이적 시장을 뜻하는 말",
+   "usage_note": "야구 이적 시장을 가리키는 무난한 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "오글거리다",
+   "short_id": "xwg5pe2j",
+   "title": "오글거리다",
+   "aliases": [
+    "손발이 오그라든다",
+    "오글거리다",
+    "오글거림",
+    "오글오글"
+   ],
+   "summary": "낯간지럽고 유치해서 민망한 느낌을 표현하는 말",
+   "usage_note": "낯간지러운 대사나 상황에 대한 반응으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "위드코로나",
+   "short_id": "utf79p87",
+   "title": "위드코로나",
+   "aliases": [
+    "단계적 일상회복"
+   ],
+   "summary": "코로나19와 공존하며 일상을 회복하자는 방역 전환 정책·개념",
+   "usage_note": "팬데믹 시기 방역 완화 논의를 이야기할 때 사용",
+   "caution": "방역 정책이라는 민감한 주제인 만큼 정치적 논쟁으로 번지지 않도록 주의",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "정시파이터",
+   "short_id": "7bu98y3w",
+   "title": "정시파이터",
+   "aliases": [],
+   "summary": "수시 대신 수능 정시 전형에 올인하는 수험생을 이르는 말",
+   "usage_note": "수험생 사이에서 자기소개용으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "정신줄놓다",
+   "short_id": "4fpczc8m",
+   "title": "정신줄놓다",
+   "aliases": [
+    "정줄놓"
+   ],
+   "summary": "당황하거나 얼이 빠져 넋을 놓은 상태",
+   "usage_note": "황당해서 정신이 나간 상황을 표현할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "징쁘아까오",
+   "short_id": "pzdc4tgg",
+   "title": "징쁘아까오",
+   "aliases": [
+    "쁘아까오",
+    "ㅈㅃㄲㅇ"
+   ],
+   "summary": "징버거가 어릴 때 무에타이를 배웠다는 사실에서 나온 별명",
+   "usage_note": "징버거의 의외의 이력을 놀릴 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "찌질의역사",
+   "short_id": "j8ttc3fq",
+   "title": "찌질의역사",
+   "aliases": [],
+   "summary": "흑역사 경험담 웹툰에서 유래한 관용 표현",
+   "usage_note": "민망한 흑역사를 이야기할 때 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "칼바람나락",
+   "short_id": "h8wx5jzb",
+   "title": "칼바람나락",
+   "aliases": [
+    "칼바람",
+    "ARAM"
+   ],
+   "summary": "LoL 무작위 총력전(ARAM) 모드와 그 전용 맵을 부르는 별칭",
+   "usage_note": "게임 용어라 비게이머에게는 설명이 필요할 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "트위터리안",
+   "short_id": "qfk9wgxp",
+   "title": "트위터리안",
+   "aliases": [],
+   "summary": "트위터를 활발히 이용하는 사람을 부르는 말",
+   "usage_note": "트위터 이용자를 가볍게 지칭할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "패패승승승",
+   "short_id": "b25fqnqs",
+   "title": "패패승승승",
+   "aliases": [
+    "패패승승승 각"
+   ],
+   "summary": "2세트 연패 후 3연승으로 뒤집는 역전승 패턴 밈",
+   "usage_note": "역전 기대감을 표현할 때 쓰는 긍정적 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "폭룡적이다",
+   "short_id": "5dwvy3ag",
+   "title": "폭룡적이다",
+   "aliases": [
+    "폭룡적"
+   ],
+   "summary": "'엄청나다, 대단하다'는 뜻으로 쓰이는 신조어로 '미쳤다'를 대체한 2025년 가을 유행어.",
+   "usage_note": "'대단하다, 엄청나다'는 뜻의 감탄사로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "헬시플레저",
+   "short_id": "fnq84ahb",
+   "title": "헬시플레저",
+   "aliases": [
+    "Healthy Pleasure"
+   ],
+   "summary": "건강 관리를 억지가 아닌 즐거움으로 접근하는 라이프스타일을 뜻하는 신조어",
+   "usage_note": "건강·웰빙 관련 콘텐츠에서 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "환장하겠네",
+   "short_id": "qugz4vuz",
+   "title": "환장하겠네",
+   "aliases": [
+    "아이구야"
+   ],
+   "summary": "강성범·김준호 콤비가 만든 개그콘서트 만담 유행어",
+   "usage_note": "황당한 상황에 대한 감탄사로 인용",
+   "caution": "없음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "후메잌디스",
+   "short_id": "uuwjmkaz",
+   "title": "후메잌디스",
+   "aliases": [
+    "Who made this",
+    "후 메이드 디스"
+   ],
+   "summary": "화내듯 극찬하는 해외 리액션이 국내 밈으로 정착",
+   "usage_note": "정말 잘 만들었다고 극찬하고 싶을 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "다니엘공화국",
+   "short_id": "ednamhu2",
+   "title": "다니엘공화국",
+   "aliases": [],
+   "summary": "강다니엘의 압도적 인기를 국가에 빗대어 부르던 팬덤 밈",
+   "usage_note": "팬덤 내 애정 어린 과장 표현으로 무난하게 쓸 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무비무비무비",
+   "short_id": "9qt2zgd6",
+   "title": "무비무비무비",
+   "aliases": [],
+   "summary": "무한도전 멤버들이 이동할 때 항상 외치던 구호",
+   "usage_note": "다 같이 이동하자고 재촉할 때 장난스럽게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "시고르자브종",
+   "short_id": "9389qvdq",
+   "title": "시고르자브종",
+   "aliases": [
+    "시골잡종",
+    "믹스견 애칭"
+   ],
+   "summary": "'시골 잡종'을 외국어처럼 꼬아 발음한 믹스견 애칭 밈",
+   "usage_note": "믹스견을 애정 있게 부를 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "여신강림했다",
+   "short_id": "b2ubv5ad",
+   "title": "여신강림했다",
+   "aliases": [
+    "여신강림급 변신"
+   ],
+   "summary": "극적인 외모 변신을 가리키는 웹툰 제목발 표현",
+   "usage_note": "외모 변화를 칭찬하는 맥락에서 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+  "slice": "new-4",
+  "checked_at": "2026-11-30T17:21:35.000Z",
+  "results": [
+    {
+      "meme_slug": "너-혹시-뭐-돼",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=I7I1LScjNsw",
+          "platform": "youtube",
+          "external_id": "I7I1LScjNsw",
+          "title": "안본사이에…?🙄 “찐친 완전체\"에게 래호재희의 신메뉴 대.공.개 하기 (+찐친여행 스포)",
+          "channel_name": "LeoJ Makeup",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "레오제이 본인 채널이 2021-12-11 올린 원본 '찐친 브이로그'(16분 26초). 15분 7초 전후에 '너 혹시 뭐 돼?'가 처음 나오는 장면이 있다(업로드일이 한국일보·더피알의 '2021년 12월'과 일치하고, 시청자 댓글의 다시보기 구간 정리와 '가장 많이 다시 본 구간' 15분대로 확인)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "빠끄",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=3dBAmkKEPus",
+          "platform": "youtube",
+          "external_id": "3dBAmkKEPus",
+          "title": "박재범도 인정한 국힙 핵인싸 & 올드앤리치 염따를 알아보자! 빠끄!!",
+          "channel_name": "df 디에프",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "딩고 프리스타일(현 df 디에프) 공식 채널이 2019-05-02 올린 염따 소개 영상(1분 5초). 더팩트가 빠끄의 출처로 지목한 딩고 프리스타일 콘텐츠이며 제목에 '빠끄!!'가 나온다(제목·설명·댓글로 확인, 자막은 인식되지 않음)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "소리-지르지-말고-박수쳐",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=tZ54vfRWxgA",
+          "platform": "youtube",
+          "external_id": "tZ54vfRWxgA",
+          "title": "비투비 \"소리지르지 말고 박수쳐!\" BTOB \"Don't shout, clap!\" BTOB - Outsider K-POP in Suncheon 2021 순천케이팝콘서트",
+          "channel_name": "여수MBC Music+(Kpop&Trot)",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "여수MBC Music+ 공식 채널이 2021-11-03 올린 순천 케이팝콘서트 비투비 '아웃사이더' 무대의 해당 멘트 클립(1분 17초). 설명에 공연명과 곡명이 있고 인사이트·SBS가 전한 장면과 일치한다."
+        }
+      ]
+    }
+  ]
+}

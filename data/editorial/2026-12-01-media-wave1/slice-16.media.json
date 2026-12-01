@@ -1,0 +1,428 @@
+{
+  "slice": 16,
+  "checked_at": "2026-11-30T17:39:14.210Z",
+  "results": [
+    {
+      "meme_slug": "떡실신",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "떴다방",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "또국지",
+      "decision": "none",
+      "note": "[미확인] 침착맨 본인 채널 영상은 많으나(예: https://www.youtube.com/watch?v=4koR5U6UzDg 84분 삼국지) '또국지' 말버릇 장면의 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "로키체",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=E25EG7_Miss",
+          "platform": "youtube",
+          "external_id": "E25EG7_Miss",
+          "title": "[프로젝트 헤일메리] 로키가 궁금. 질문?",
+          "channel_name": "소니픽쳐스코리아",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "소니픽쳐스코리아 공식 '프로젝트 헤일메리' 로키 쇼츠(2026-03-25, 개봉 시기). 해외 원작의 캐릭터 말투를 한국 극장 홍보로 퍼뜨린 영상이라 usage_example. 상위 댓글이 '좋음 좋음 좋음 👎👎👎'로 이 영상에서 밈을 따라 한다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "르르땅",
+      "decision": "none",
+      "note": "[미확인] 주르르 본인 채널의 https://www.youtube.com/watch?v=xM-qv6ef7Hc (제목에 르르땅) 8분이 있으나 별명이 나온 최초 장면인지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "만수르",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "맛꿀마",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=jBf2uNI4HvE (피식대학 공식 경상도 호소인 4분). 자막이 없어 '맛꿀마' 발언을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "먹부림",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "먹태깡",
+      "decision": "none",
+      "note": "[미확인] 농심 공식 먹태깡 광고를 못 찾았다(검색된 광고는 개인 업로드, 예: https://www.youtube.com/watch?v=3b1F6XUpgdk)."
+    },
+    {
+      "meme_slug": "무쇠팔",
+      "decision": "none",
+      "note": "[미확인] 공식 영상은 있으나 SD: https://www.youtube.com/watch?v=Ezk3AvTuunA (MBC 뉴스 2020 '무쇠팔 최동원', 476p)."
+    },
+    {
+      "meme_slug": "무해력",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "밥똥던",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "뱅울프",
+      "decision": "none",
+      "note": "[미확인] 뱅울프 듀오 공식(LCK·T1) 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "벨램핑",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "보이루",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=uq5LClQN3cE (보겸 본인 채널 '안녕하세요 보겸입니다', 2020). 설명·자막이 없어 '보이루' 인사가 나오는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "복붙충",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "본좌론",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "브라더",
+      "decision": "none",
+      "note": "[미확인] 영화 신세계 공식 클립을 못 찾았다(검색 결과는 개인 업로드)."
+    },
+    {
+      "meme_slug": "브이앱",
+      "decision": "none",
+      "note": "[미확인] V LIVE 공식 채널 클립은 많으나 서비스 자체를 보여 주는 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "빼애액",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "사수대",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "산스장",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "삼귀다",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "수능엿",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "스몸비",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "스벅각",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "슬세권",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "시성비",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "십식이",
+      "decision": "none",
+      "note": "[미확인] EBS 자이언트 펭TV 공식 영상에서 십식이 장면을 찾지 못했다."
+    },
+    {
+      "meme_slug": "싸이질",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "안읽씹",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "애빼시",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "어그로",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "어남택",
+      "decision": "none",
+      "note": "[미확인] 응답하라 1988 공식 클립 중 어남택 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "얼불노",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "얼죽신",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "엔데믹",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "역체롤",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오픈런",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "온택트",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "완소남",
+      "decision": "none",
+      "note": "[미확인] MBC 하이킥 공식 클립은 있으나(예: https://www.youtube.com/watch?v=wadJX2ga95g) 완소남 유행어 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "완전체",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "요섹남",
+      "decision": "none",
+      "note": "[미확인] JTBC 냉장고를 부탁해 공식 하이라이트는 최근 회차뿐이라 2014~2015년 요섹남 장면을 못 찾았다."
+    },
+    {
+      "meme_slug": "우생순",
+      "decision": "none",
+      "note": "[미확인] 영화 우리 생애 최고의 순간 예고편은 개인 업로드뿐이다."
+    },
+    {
+      "meme_slug": "웃프다",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "월요병",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "유느님",
+      "decision": "none",
+      "note": "[미확인] 유재석 별명이라 특정 장면이 없고 공식 클립 제목만 있을 뿐 장면 확인이 불가능했다(예: https://www.youtube.com/watch?v=ewu7mNU0fY8)."
+    },
+    {
+      "meme_slug": "윾다리",
+      "decision": "none",
+      "note": "[미확인] 카트라이더 리그 공식 영상에서 유영혁 다리 사고 장면을 못 찾았다."
+    },
+    {
+      "meme_slug": "이태백",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "인구론",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "인생샷",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "일잘러",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "임진록",
+      "decision": "none",
+      "note": "[미확인] 임진록 공식(OGN) 경기 영상은 있으나 임요환·이윤열 대결 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "자기님",
+      "decision": "none",
+      "note": "[미확인] 유퀴즈 공식(디글) 클립 제목에 자기님이 쓰였으나 호칭 장면의 시각을 확인하지 못했다(예: https://www.youtube.com/watch?v=AaIsyZ-kYiE)."
+    },
+    {
+      "meme_slug": "자낳괴",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "자소설",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "자퇴각",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "잠뜨롤",
+      "decision": "none",
+      "note": "[미확인] 잠뜰TV 영상에서 해당 장면을 찾지 못했다."
+    },
+    {
+      "meme_slug": "점메추",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "좆문가",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "주드럼",
+      "decision": "none",
+      "note": "[미확인] 이세계아이돌 오디션 원본 영상 업로드를 못 찾았다(검색 결과는 반응 영상)."
+    },
+    {
+      "meme_slug": "주린이",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "지린다",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "지무비",
+      "decision": "none",
+      "note": "[미확인] 채널 자체가 밈이라 특정 영상이 밈 장면이 아니다(후보 예: https://www.youtube.com/watch?v=K84RprlV07A 지무비 공식 11분)."
+    },
+    {
+      "meme_slug": "지옥고",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "지옥철",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "짠테크",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "짹짹이",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "쩌리짱",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=RTfaxgqtdmM (MBC 공식 무한도전 '쩌리짱의 FOOD 이상형 월드컵' 24분). 원래 별명이 붙은 초기 방송이 아니고 장면 시각도 확인하지 못했다."
+    },
+    {
+      "meme_slug": "카공족",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "커여워",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "코시국",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "콜건적",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "키캉스",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "킹받네",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=QrO6GSs7V2Q (유퀴즈 공식 이말년 편 하이라이트 15분, 2022-01-29). 자막이 없어 '킹받' 발언 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "킹받다",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=QrO6GSs7V2Q (유퀴즈 공식 이말년 편 하이라이트 15분, 2022-01-29). 입력은 2021-01 출연이라 시기가 맞지 않고 발언 시각도 확인하지 못했다."
+    },
+    {
+      "meme_slug": "투더문",
+      "decision": "none",
+      "note": "[유행어] 해외 코인 커뮤니티의 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "트친소",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "패드립",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "핑계고",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=m9m_eHVEGYA",
+          "platform": "youtube",
+          "external_id": "m9m_eHVEGYA",
+          "title": "[EN] 핑계고_설명_영상.mp4 ㅣ EP.0",
+          "channel_name": "뜬뜬 DdeunDdeun",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "뜬뜬 공식 채널의 '핑계고 설명 영상 EP.0'(2022-11-15). 설명에 '핑계고'를 소개하고 11월 17일 첫 공개를 알린다."
+        }
+      ]
+    }
+  ]
+}

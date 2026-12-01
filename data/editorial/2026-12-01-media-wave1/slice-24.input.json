@@ -1,0 +1,561 @@
+{
+ "slice": 24,
+ "memes": [
+  {
+   "slug": "검은 마법사(검마)",
+   "short_id": "56e4yxbk",
+   "title": "검은 마법사(검마)",
+   "aliases": [
+    "검마"
+   ],
+   "summary": "메이플스토리 메인 스토리의 최종 보스를 줄여 부르는 말",
+   "origin": "메이플스토리 게임 스토리",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "새벽 기상 응원",
+   "short_id": "zjyx4gap",
+   "title": "새벽 기상 응원",
+   "aliases": [
+    "새벽 4시 기상",
+    "출근 전 직관"
+   ],
+   "summary": "유럽 시차 때문에 새벽에 일어나 경기를 챙겨보는 팬 문화",
+   "origin": "축구 팬 커뮤니티(해외파 진출 이후 지속)",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "티어 세탁 방송",
+   "short_id": "4jvh3urf",
+   "title": "티어 세탁 방송",
+   "aliases": [
+    "부계정 티어 올리기"
+   ],
+   "summary": "부계정으로 낮은 등급부터 다시 올라가는 스트리밍 콘텐츠",
+   "origin": "리그 오브 레전드 스트리밍 콘텐츠",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "오와 열을 맞추다",
+   "short_id": "uty2ddt6",
+   "title": "오와 열을 맞추다",
+   "aliases": [],
+   "summary": "대오를 가로세로로 반듯하게 정렬한다는 군대 용어에서 온 표현",
+   "origin": "군대 제식 용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "우리 강산 푸르게 푸르게",
+   "short_id": "v3gwu9s4",
+   "title": "우리 강산 푸르게 푸르게",
+   "aliases": [],
+   "summary": "유한킴벌리 환경 캠페인 슬로건, 국민 공익광고 대명사",
+   "origin": "유한킴벌리 나무심기 캠페인 광고",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "동기 사랑 나라 사랑",
+   "short_id": "e73stjkz",
+   "title": "동기 사랑 나라 사랑",
+   "aliases": [],
+   "summary": "동기끼리 서로 챙겨주자는 취지의 유행어",
+   "origin": "조직 문화에서 파생된 유행어 (연도 미상)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "명절 인사 복붙 문자",
+   "short_id": "snbmrejt",
+   "title": "명절 인사 복붙 문자",
+   "aliases": [
+    "복붙 명절인사"
+   ],
+   "summary": "명절마다 같은 문구를 복사해 돌리는 인사 문자",
+   "origin": "명절 문자 인사 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "생일 자정 카톡 폭탄",
+   "short_id": "pc3c6taw",
+   "title": "생일 자정 카톡 폭탄",
+   "aliases": [
+    "생일 자정 축하 폭탄"
+   ],
+   "summary": "생일 0시에 축하 카톡이 쏟아지는 문화",
+   "origin": "카카오톡 생일 알림 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "소리 질러 (감스트)",
+   "short_id": "p25jxxt6",
+   "title": "소리 질러 (감스트)",
+   "aliases": [],
+   "summary": "축구 스트리머 감스트가 골 상황에 내지르는 함성 유행어",
+   "origin": "스트리머 감스트 축구 중계 방송",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "안습 (안구에 습기)",
+   "short_id": "c32xzd3p",
+   "title": "안습 (안구에 습기)",
+   "aliases": [
+    "안구에 습기"
+   ],
+   "summary": "눈물 날 만큼 안타깝거나 딱한 상황을 뜻하는 2000년대 유행어",
+   "origin": "디시인사이드 등 인터넷 커뮤니티 유행어 (2000년대 초중반)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "황소 (황희찬 별명)",
+   "short_id": "4mdsjtqz",
+   "title": "황소 (황희찬 별명)",
+   "aliases": [],
+   "summary": "저돌적인 돌파력으로 붙은 황희찬 선수의 별명",
+   "origin": "황희찬 선수 별명",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "꿀강 / 헬강",
+   "short_id": "2p2s44t8",
+   "title": "꿀강 / 헬강",
+   "aliases": [
+    "꿀강의",
+    "헬강의"
+   ],
+   "summary": "학점 따기 쉬운 강의와 어려운 강의를 부르는 말",
+   "origin": "대학생 은어 (연도 미상)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "그래! 이 맛이야 (다시다)",
+   "short_id": "ufunynqx",
+   "title": "그래! 이 맛이야 (다시다)",
+   "aliases": [
+    "이 맛이야"
+   ],
+   "summary": "CJ 다시다 광고 카피, 조미료 감탄사의 대명사",
+   "origin": "CJ제일제당 다시다 TV광고",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "헐크(최정)",
+   "short_id": "gek3qt6q",
+   "title": "헐크(최정)",
+   "aliases": [],
+   "summary": "SSG 랜더스 최정의 우람한 체격과 파워를 딴 별명",
+   "origin": "스포츠 언론 보도",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "케인-손 콤비",
+   "short_id": "gxyd2xqq",
+   "title": "케인-손 콤비",
+   "aliases": [
+    "케인쏘니"
+   ],
+   "summary": "해리 케인과 손흥민의 공격 파트너십을 부르는 표현",
+   "origin": "토트넘 홋스퍼 팬덤·언론",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "각 잡다",
+   "short_id": "pb6sbfvx",
+   "title": "각 잡다",
+   "aliases": [
+    "각잡기"
+   ],
+   "summary": "자세나 태도를 반듯하게 바짝 잡는다는 뜻의 표현",
+   "origin": "군대 관물대 정리 문화에서 파생",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "밥 뭇나",
+   "short_id": "ax4w6rcv",
+   "title": "밥 뭇나",
+   "aliases": [],
+   "summary": "'밥 먹었니'를 뜻하는 경상도식 안부 인사",
+   "origin": "경상도 방언·지역 정서 드립",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "안 되면 되게 하라",
+   "short_id": "3gec9jy9",
+   "title": "안 되면 되게 하라",
+   "aliases": [],
+   "summary": "대한민국 특전사의 상징적인 구호",
+   "origin": "대한민국 특수전사령부 구호",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "저 푸른 초원 위에",
+   "short_id": "ubm2k8as",
+   "title": "저 푸른 초원 위에",
+   "aliases": [],
+   "summary": "남진 '님과 함께' 속 내 집 마련 로망을 뜻하는 인용구",
+   "origin": "남진 '님과 함께' (1972)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "쫌!",
+   "short_id": "vuanssye",
+   "title": "쫌!",
+   "aliases": [],
+   "summary": "짜증·답답함을 표현하는 경상도 억양 감탄사",
+   "origin": "경상도 방언",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "카톡 읽음표시 1 안 사라지는 버그",
+   "short_id": "pq2y9ycz",
+   "title": "카톡 읽음표시 1 안 사라지는 버그",
+   "aliases": [
+    "1 안사라짐"
+   ],
+   "summary": "메시지를 읽어도 '1'이 남는 카카오톡 오류 현상",
+   "origin": "카카오톡 서버 오류",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "1빠",
+   "short_id": "zmsazdp5",
+   "title": "1빠",
+   "aliases": [
+    "첫댓"
+   ],
+   "summary": "게시물·영상에 가장 먼저 다는 댓글 또는 그 행위",
+   "origin": "인터넷 커뮤니티·블로그 문화",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "순간의 선택이 10년을 좌우합니다",
+   "short_id": "v3ua9b8f",
+   "title": "순간의 선택이 10년을 좌우합니다",
+   "aliases": [
+    "순간의 선택 10년"
+   ],
+   "summary": "금성사(현 LG)의 전자제품 광고 슬로건",
+   "origin": "금성사(LG) 가전 광고 슬로건",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "명수는 12살",
+   "short_id": "rp9myfb4",
+   "title": "명수는 12살",
+   "aliases": [
+    "명수형은 12살"
+   ],
+   "summary": "박명수의 동안 자칭 유행어",
+   "origin": "MBC 무한도전 박명수 유행어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "1차 2차 3차",
+   "short_id": "sjgzhymz",
+   "title": "1차 2차 3차",
+   "aliases": [],
+   "summary": "식사-술집-노래방 순으로 이어지는 한국식 회식 문화",
+   "origin": "한국 전통 회식 문화에서 자연스럽게 형성된 표현",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "부장님 18번",
+   "short_id": "fj2qb6nf",
+   "title": "부장님 18번",
+   "aliases": [],
+   "summary": "회식 노래방에서 상사가 꼭 부르는 단골 애창곡",
+   "origin": "한국 노래방·회식 문화에서 파생된 표현",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "고3병",
+   "short_id": "uy8wjf2h",
+   "title": "고3병",
+   "aliases": [],
+   "summary": "고3이 되면서 겪는 예민함과 특권의식을 중2병에 빗댄 말",
+   "origin": "온라인 커뮤니티 (중2병 패러디)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "3줄요약",
+   "short_id": "csahkf49",
+   "title": "3줄요약",
+   "aliases": [],
+   "summary": "긴 글·영상을 세 줄로 정리해 달라는 댓글 요청 표현",
+   "origin": "온라인 커뮤니티 게시판 문화",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "김종민 4차원",
+   "short_id": "nf5qrzhx",
+   "title": "김종민 4차원",
+   "aliases": [
+    "김종민 4차원 매력"
+   ],
+   "summary": "김종민의 엉뚱하고 예측불가한 4차원 예능 캐릭터",
+   "origin": "KBS 1박 2일",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "김종민 4차원 매력",
+   "short_id": "42fgw3uw",
+   "title": "김종민 4차원 매력",
+   "aliases": [
+    "김종민 4차원"
+   ],
+   "summary": "1박 2일에서 굳어진 김종민의 엉뚱하고 예측불가한 4차원 캐릭터",
+   "origin": "KBS 1박 2일",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "AGAIN 2002",
+   "short_id": "44t8rp9k",
+   "title": "AGAIN 2002",
+   "aliases": [],
+   "summary": "2002 신화를 소환하는 국제대회 응원 문구",
+   "origin": "2002 월드컵 신화를 소환하는 후속 응원 문구",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "FM대로 한다",
+   "short_id": "muz88878",
+   "title": "FM대로 한다",
+   "aliases": [
+    "FM이다"
+   ],
+   "summary": "규정과 매뉴얼을 원칙대로 철저히 지킨다는 뜻의 표현",
+   "origin": "군대 용어 (야전교범 Field Manual)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "It's Faker",
+   "short_id": "feustvfx",
+   "title": "It's Faker",
+   "aliases": [],
+   "summary": "페이커의 결정적 활약 순간에 나오는 해외 중계진의 짧은 감탄구.",
+   "origin": "해외 LoL e스포츠 중계(영어권 캐스터)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "한지붕 두 가족(두산-LG)",
+   "short_id": "k6wqe4b3",
+   "title": "한지붕 두 가족(두산-LG)",
+   "aliases": [
+    "잠실 라이벌전"
+   ],
+   "summary": "잠실구장을 함께 쓰는 두산 베어스와 LG 트윈스의 라이벌 관계",
+   "origin": "스포츠 언론 보도",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "meme-2008-5b953ad84d4f",
+   "short_id": "bqbbn9ce",
+   "title": "욕심쟁이 우후훗!",
+   "aliases": [],
+   "summary": "'무릎팍도사'에서 유세윤이 쓴 유행어.",
+   "origin": "나무위키 · https://namu.wiki/w/2008%EB%85%84",
+   "category": "phrase",
+   "origin_year": 2008,
+   "sources": [
+    "https://www.xportsnews.com/article/204915",
+    "https://news.tf.co.kr/read/entertain/1103173.htm"
+   ]
+  },
+  {
+   "slug": "meme-2008-741f4917028b",
+   "short_id": "t6rm7n97",
+   "title": "스타가 되고 싶으면 연락해~",
+   "aliases": [],
+   "summary": "개그콘서트 '봉숭아 학당'에서 한민관이 쓴 유행어.",
+   "origin": "나무위키 · https://namu.wiki/w/2008%EB%85%84",
+   "category": "phrase",
+   "origin_year": 2008,
+   "sources": [
+    "https://www.cctimes.kr/news/articleView.html?idxno=139258",
+    "https://news.nate.com/view/20090829n02217"
+   ]
+  },
+  {
+   "slug": "meme-2008-bc5b7b187f97",
+   "short_id": "rpdm5pds",
+   "title": "누구? 누?구?",
+   "aliases": [],
+   "summary": "개그콘서트 '봉숭아 학당'에서 윤형빈이 쓴 유행어.",
+   "origin": "나무위키 · https://namu.wiki/w/2008%EB%85%84",
+   "category": "phrase",
+   "origin_year": 2008,
+   "sources": [
+    "https://www.starnewskorea.com/stview.php?no=2008082614503227810",
+    "https://namu.wiki/w/%EC%99%95%EB%B9%84%ED%98%B8"
+   ]
+  },
+  {
+   "slug": "OMR카드 밀려쓰기",
+   "short_id": "ejr2tgqk",
+   "title": "OMR카드 밀려쓰기",
+   "aliases": [
+    "밀려쓰기"
+   ],
+   "summary": "답안지 마킹을 한 칸씩 밀려 써서 전부 틀리는 수험생의 공포 시나리오",
+   "origin": "학생 괴담/커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "쏘니(Sonny)",
+   "short_id": "dccqkwjk",
+   "title": "쏘니(Sonny)",
+   "aliases": [
+    "Sonny"
+   ],
+   "summary": "손흥민의 영미권 애칭, 한국 팬덤에도 정착한 이름",
+   "origin": "토트넘 홋스퍼 팬덤 응원 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "손세이셔널(Sonsational)",
+   "short_id": "mb5ne3kw",
+   "title": "손세이셔널(Sonsational)",
+   "aliases": [
+    "Sonsational"
+   ],
+   "summary": "손흥민 애칭, Son+센세이셔널 합성어",
+   "origin": "토트넘 홋스퍼 구단 공식 SNS",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "초코파이 정(情)",
+   "short_id": "vvh7gfs8",
+   "title": "초코파이 정(情)",
+   "aliases": [
+    "말하지 않아도 알아요"
+   ],
+   "summary": "오리온 초코파이 광고의 정(情) 캠페인, 국민 감성 마케팅의 원조",
+   "origin": "오리온 초코파이 TV광고 캠페인",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "일촌평",
+   "short_id": "rv4veerf",
+   "title": "일촌평",
+   "aliases": [],
+   "summary": "싸이월드 일촌끼리 남기던 짧은 인사 댓글 문화",
+   "origin": "싸이월드",
+   "category": "phrase",
+   "origin_year": 2001,
+   "sources": []
+  },
+  {
+   "slug": "판다월드 개장",
+   "short_id": "9xmude23",
+   "title": "판다월드 개장",
+   "aliases": [
+    "러바오·아이바오 도입"
+   ],
+   "summary": "러바오·아이바오 도입과 함께 문을 연 에버랜드 판다 전시관",
+   "origin": "에버랜드",
+   "category": "comment",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "자물쇠 다이어리(비밀글)",
+   "short_id": "6rgq7gj2",
+   "title": "자물쇠 다이어리(비밀글)",
+   "aliases": [
+    "비밀 다이어리"
+   ],
+   "summary": "싸이월드 다이어리에 걸어두던 비공개 잠금 기능",
+   "origin": "싸이월드",
+   "category": "phrase",
+   "origin_year": 2001,
+   "sources": []
+  },
+  {
+   "slug": "투데이(오늘 방문자수)",
+   "short_id": "rv95a7gb",
+   "title": "투데이(오늘 방문자수)",
+   "aliases": [
+    "투데이"
+   ],
+   "summary": "미니홈피 방문자 수를 실시간 표시하던 카운터",
+   "origin": "싸이월드",
+   "category": "phrase",
+   "origin_year": 2001,
+   "sources": []
+  }
+ ]
+}

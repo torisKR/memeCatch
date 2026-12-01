@@ -1,0 +1,325 @@
+{
+  "batch_id": "new-4-2026-12-01",
+  "checked_at": "2026-11-30T17:21:35.000Z",
+  "memes": [
+    {
+      "slug": "너-혹시-뭐-돼",
+      "title": "너 혹시 뭐 돼?",
+      "aliases": [
+        "너 뭐 돼",
+        "혹시 너 뭐 돼",
+        "레오제이 너 뭐 돼"
+      ],
+      "summary": "뷰티 유튜버 레오제이의 찐친 브이로그에서 친구의 말을 받아치며 나와, 잘난 척하거나 짜증 나게 구는 상대를 퇴치하는 말이 된 2021년 12월 유행어",
+      "description": "뷰티 유튜버 레오제이가 2021년 12월 11일 자신의 채널에 올린 '찐친 브이로그'에서 나온 말이다. 친구들과 여행 계획을 짜던 중 한 친구가 '나 지금 식사 중이잖아'라며 이야기 흐름을 끊자 레오제이가 '너 혹시… 뭐 돼?'라고 받아쳤고, 이 장면은 영상 후반부에 나온다. GQ코리아는 이 말을 2022년 MZ세대 사이 최고의 유행어이자 밈으로 꼽으며, '너는 뭐가 잘났길래 그렇게 말하느냐'는 뜻을 담은 표정과 억양이 화제였고 SNS와 유튜브, 예능 프로그램에서도 짜증나거나 언짢을 때 쓰는 표현으로 퍼졌다고 전했다. 더피알은 이 말이 어이없이 잘난 척하는 사람을 퇴치할 때 쓰인다고 설명했고, 레오제이는 한국일보 인터뷰에서 처음엔 기록용으로 찍은 일상이라 인기를 예상하지 못했다고 말했다.",
+      "origin": "2021년 12월 11일 유튜브 채널 LeoJ Makeup의 '찐친 브이로그'에서 레오제이가 친구에게 한 말에서 나왔다.",
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2021,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "yellow",
+        "sns": "green"
+      },
+      "usage_note": "친한 친구가 괜히 잘난 척하거나 짜증 나게 말할 때 장난스럽게 받아치는 말이다. '혹시'와 '뭐' 사이를 끊어 길게 끄는 말투가 포인트다.",
+      "caution": "윗사람이나 진지한 갈등 상황에서 쓰면 장난이 아니라 무시하는 말로 들릴 수 있다. 레오제이도 인터뷰에서 비하나 은어를 지양하고 무해한 콘텐츠를 만들고 싶다고 말했다.",
+      "usage_examples": [
+        {
+          "situation": "친구가 근거 없이 자기 자랑을 늘어놓을 때",
+          "text": "너 혹시… 뭐 돼?"
+        },
+        {
+          "situation": "단톡방에서 누가 괜히 가르치려 들 때",
+          "text": "아니 혹시 너 뭐 돼?ㅋㅋ"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "빠끄",
+      "title": "빠끄",
+      "aliases": [
+        "염따 빠끄",
+        "빠꺼",
+        "염따 유행어"
+      ],
+      "summary": "래퍼 염따가 딩고 프리스타일 영상에서 외친 추임새가 팬들의 말놀이와 소주 광고 챌린지로 이어진 유행어",
+      "description": "'빠끄'는 래퍼 염따가 딩고 프리스타일 콘텐츠에서 외친 추임새로, 온라인에서 변주를 거치며 젊은 층의 유행어가 됐다. 더팩트는 2020년 6월 이 말이 딩고 프리스타일 영상에서 나온 추임새에서 비롯됐고, 한 주류회사가 염따와 협업해 병뚜껑에 '빠끄'를 새겼다고 전했다. GQ코리아는 2020년 4월 염따가 한국 힙합 어워즈 2020 올해의 아티스트상을 받은 뒤 인스타 라이브에서 술을 마시며 팬들과 소통했고, 소주 광고 모델로 데뷔해 '빠끄' 챌린지가 만들어졌다고 정리했다. 한정판 병뚜껑에 '빠'와 '끄'가 한 글자씩 적혀 있어 이를 찍어 인증샷을 올리면 되는 방식이었다. 팬들은 염따의 '해버렸지 뭐야' 말투에 각자 말을 붙이며 놀았다.",
+      "origin": "2019년 5월 딩고 프리스타일 영상에서 염따가 외친 추임새에서 퍼졌고, 2020년 4월 소주 광고와 연결된 '빠끄 챌린지'로 이어졌다.",
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2019,
+      "year_precision": "year",
+      "lifecycle_status": "cooling",
+      "safety_level": "yellow",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "yellow",
+        "sns": "green"
+      },
+      "usage_note": "문장 끝에 허세 섞인 추임새처럼 '빠끄'를 붙인다. 팬들은 염따의 '~해버렸지 뭐야' 말투 뒤에 '빠끄'를 얹는 말놀이도 했다.",
+      "caution": "염따 개인의 추임새라 모르는 사람에게는 뜻이 통하지 않는다. 소주 광고와 이어진 챌린지가 있었던 말이라 술 이야기와 함께 쓰이는 일이 많다.",
+      "usage_examples": [
+        {
+          "situation": "친구가 갑자기 허세를 부릴 때",
+          "text": "오늘 점심은 내가 쏴버렸지 뭐야? 빠끄"
+        },
+        {
+          "situation": "댓글 말놀이에서 염따 말투를 흉내 내며",
+          "text": "치킨 시켜 먹어버렸지 뭐야~? 빠끄"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "소리-지르지-말고-박수쳐",
+      "title": "소리 지르지 말고 박수쳐",
+      "aliases": [
+        "모두 소리 지르지 말고 박수쳐",
+        "소리지르지 말고 박수쳐",
+        "서은광 박수쳐"
+      ],
+      "summary": "비투비 서은광이 방역 지침이 적용된 콘서트에서 '소리 질러'를 외치려다 다급히 고쳐 말한 멘트가 다른 가수들도 따라 한 유행어가 된 말",
+      "description": "2021년 10월 30일 전남 순천에서 열린 '2021 K-POP in Suncheon' 공연에서 비투비 서은광이 한 멘트다. 순천시는 지정 좌석제와 마스크 의무화, 관객 떼창 금지 같은 거리 두기 지침을 적용했는데, 오랜만의 대면 공연에 신이 난 서은광이 '모두 소리 질러!'를 외치다 방역 지침이 떠올라 '모두 소리 지르지 말고 박수쳐'로 급히 마무리했다. 멤버들이 크게 웃었고, 무대가 끝난 뒤 이창섭이 다시 해 달라고 하자 서은광은 하려던 멘트를 큰 소리로 외치며 타이밍을 놓쳐 죄송하다고 말했다. SBS는 이어진 무대에서 다른 아이돌들도 이 멘트를 따라 하며 분위기를 띄웠다고 전했다. 공연은 온라인 스트리밍으로도 약 130만 명이 함께했다.",
+      "origin": "2021년 10월 30일 순천 '2021 K-POP in Suncheon' 공연의 비투비 '아웃사이더' 무대에서 서은광이 한 멘트에서 나왔다.",
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2021,
+      "year_precision": "year",
+      "lifecycle_status": "cooling",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "신나서 크게 외치려던 말을 상황 때문에 급히 고쳐 말할 때, 또는 환호 대신 박수만 가능한 자리에서 사회자나 출연자가 객석에 건네는 멘트로 쓴다.",
+      "caution": "방역 지침이 적용되던 공연 상황에서 나온 말이라, 함성이 자유로운 자리에서 쓰면 원래의 웃음 포인트가 사라진다.",
+      "usage_examples": [
+        {
+          "situation": "환호 대신 박수만 가능한 행사에서 무대 위 진행자가 객석에",
+          "text": "자, 모두 소리 지르지 말고 박수쳐!"
+        },
+        {
+          "situation": "신나서 '소리 질러'를 외치려다 조용히 해야 한다는 걸 떠올렸을 때",
+          "text": "모두 소리 질… 지르지 말고 박수쳐"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "너-혹시-뭐-돼",
+      "url": "https://www.gqkorea.co.kr/2022/12/02/%EC%9D%B4%EA%B1%B0-%EB%AA%A8%EB%A5%B4%EB%A9%B4-%EC%95%84%EC%8B%B8-%EA%B7%B8-%EC%9E%A1%EC%B1%84-2022%EB%85%84-%EC%98%AC%ED%95%B4%EC%9D%98-k-%EB%B0%88-%EC%B4%9D-%EB%AA%A8%EC%9D%8C",
+      "title": "깻잎논쟁부터 갸루피스까지, 논란의 2022 K-밈 총 모음",
+      "publisher": "지큐 코리아 (GQ Korea)"
+    },
+    {
+      "meme_slug": "너-혹시-뭐-돼",
+      "url": "https://hankookilbo.com/News/Read/A2022080422450003356",
+      "title": "레오제이 \"'너 뭐 돼' 유행어, 인기 예상 못 했죠\" [HI★유튜버②]",
+      "publisher": "한국일보"
+    },
+    {
+      "meme_slug": "너-혹시-뭐-돼",
+      "url": "https://www.the-pr.co.kr/news/articleView.html?idxno=48501",
+      "title": "어머 이건 알아야 해! 요즘 밈 알려드립니다",
+      "publisher": "The PR 더피알"
+    },
+    {
+      "meme_slug": "너-혹시-뭐-돼",
+      "url": "https://www.theden.co.kr/news/articleView.html?idxno=1161",
+      "title": "지금 가장 핫한 신조어",
+      "publisher": "DEN(덴)"
+    },
+    {
+      "meme_slug": "빠끄",
+      "url": "https://news.tf.co.kr/read/ogmeta/1795584.htm",
+      "title": "[밈의 챌린지③] \"유쾌한 분위기 속 유저들의 변주\" (인터뷰)",
+      "publisher": "더팩트"
+    },
+    {
+      "meme_slug": "빠끄",
+      "url": "https://www.gqkorea.co.kr/?p=157522",
+      "title": "2020 상반기 챌린지 결산",
+      "publisher": "지큐 코리아 (GQ Korea)"
+    },
+    {
+      "meme_slug": "소리-지르지-말고-박수쳐",
+      "url": "https://www.insight.co.kr/news/365581",
+      "title": "“소리 지르지 말고 박수쳐”...오랜만의 ‘오프콘’에 흥분해 막말(?)하려다 셀프 수습한 비투비 서은광",
+      "publisher": "인사이트"
+    },
+    {
+      "meme_slug": "소리-지르지-말고-박수쳐",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1006518771",
+      "title": "\"이 시국 대면 콘서트는 처음이라…\" 비투비 서은광의 실수",
+      "publisher": "SBS 뉴스"
+    }
+  ],
+  "translations": [
+    {
+      "meme_slug": "너-혹시-뭐-돼",
+      "locale": "en",
+      "localized_slug": "neo-hokshi-mwo-dwae-leoj",
+      "title": "“Neo Hokshi… Mwo Dwae?” (너 혹시 뭐 돼?)",
+      "summary": "A December 2021 catchphrase from beauty YouTuber LeoJ's friends vlog, used to shut down someone who is being smug or annoying.",
+      "description": "The phrase comes from a “close-friends vlog” that beauty YouTuber LeoJ posted on his channel on 11 December 2021. While the friends were planning a trip, one of them cut the conversation short by saying, “I'm eating right now,” and LeoJ shot back, “Who… do you think you are?” The scene appears late in the video. GQ Korea called it the best catchphrase and meme among the MZ generation in 2022, noting that his expression and intonation, which implied “what makes you so special to talk like that?”, drew attention, and that it spread across SNS, YouTube and variety shows as a handy way to brush off words or behavior that annoy you. The PR described it as a phrase used to fend off someone who is absurdly full of themselves, and in an interview with Hankook Ilbo LeoJ said he had filmed the day just as a record and never expected it to become popular.",
+      "origin": "It comes from what LeoJ said to a friend in his “close-friends vlog” on the YouTube channel LeoJ Makeup, posted on 11 December 2021.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "너-혹시-뭐-돼",
+      "locale": "ja",
+      "localized_slug": "neo-hokshi-mwo-dwae-leoj",
+      "title": "「ノ ホクシ ムォ ドェ?」(너 혹시 뭐 돼?)",
+      "summary": "美容系YouTuberのレオジェイ(LeoJ)の「親友Vlog」で生まれた、いばったり癪に障る態度の相手を退ける2021年12月の流行語。",
+      "description": "美容系YouTuberのレオジェイ(LeoJ)が2021年12月11日に自身のチャンネルへ投稿した「親友Vlog」から生まれた言葉。友だちと旅行の計画を立てている途中、一人が「いま食事中だから」と話を遮ると、レオジェイが「お前、もしかして…何様?」と切り返した。この場面は動画の後半に出てくる。GQ Koreaはこの言葉を2022年のMZ世代で最高の流行語・ミームに挙げ、「何がそんなに偉いのか」という意味を含んだ表情と抑揚が話題になり、SNSやYouTube、バラエティ番組でも、相手の言動が癪に障るときに手軽に退ける表現として使われていると伝えた。The PRは、あきれるほどいばる人を退けるときに使う言葉だと説明し、レオジェイは韓国日報のインタビューで、日常を記録のつもりで撮っただけで人気は予想していなかったと語った。",
+      "origin": "2021年12月11日にYouTubeチャンネルLeoJ Makeupへ投稿された「親友Vlog」で、レオジェイが友人に言った一言から生まれた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "너-혹시-뭐-돼",
+      "locale": "zh",
+      "localized_slug": "neo-hokshi-mwo-dwae-leoj",
+      "title": "“너 혹시 뭐 돼?”（你该不会以为你是谁？）",
+      "summary": "美妆YouTuber Leo J 在“铁哥们vlog”里怼朋友时说出的话，成为2021年12月用来挡回自大或惹人烦的人的流行语。",
+      "description": "这句话出自美妆YouTuber Leo J 于2021年12月11日在自己频道发布的“铁哥们vlog”。朋友们在商量旅行计划时，有一位朋友说“我现在在吃饭”打断了话题，Leo J 便回了一句“你该不会……以为自己是谁吧？”这一幕出现在视频后半段。GQ Korea 把它评为2022年 MZ 世代中最火的流行语和梗，指出他那带着“你凭什么说得这么了不起”意味的表情和语调成为话题，并在 SNS、YouTube 和综艺节目中被用作在对方言行令人烦躁时轻松挡回去的说法。The PR 解释说，这句话用来对付荒唐地自大的人；Leo J 在《韩国日报》采访中说，当初只是为了记录日常而拍，没想到会走红。",
+      "origin": "源自 Leo J 于2021年12月11日发布在 YouTube 频道 LeoJ Makeup 的“铁哥们vlog”中对朋友说的一句话。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "너-혹시-뭐-돼",
+      "locale": "zh-tw",
+      "localized_slug": "neo-hokshi-mwo-dwae-leoj",
+      "title": "「너 혹시 뭐 돼?」（你該不會以為你是誰？）",
+      "summary": "美妝YouTuber Leo J 在「死黨vlog」裡回嗆朋友時說的話，成為2021年12月用來擋回自大或惹人煩的人的流行語。",
+      "description": "這句話出自美妝YouTuber Leo J 於2021年12月11日在自己頻道發布的「死黨vlog」。朋友們在討論旅行計畫時，有一位朋友說「我現在在吃飯」打斷了話題，Leo J 便回了一句「你該不會……以為自己是誰吧？」這一幕出現在影片後半段。GQ Korea 把它評為2022年 MZ 世代中最紅的流行語和梗，指出他那帶著「你憑什麼說得這麼了不起」意味的表情和語調成為話題，並在 SNS、YouTube 和綜藝節目中被用作在對方言行令人煩躁時輕鬆擋回去的說法。The PR 解釋說，這句話用來對付荒唐地自大的人；Leo J 在《韓國日報》訪問中說，當初只是為了記錄日常而拍，沒想到會爆紅。",
+      "origin": "源自 Leo J 於2021年12月11日發布在 YouTube 頻道 LeoJ Makeup 的「死黨vlog」中對朋友說的一句話。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "빠끄",
+      "locale": "en",
+      "localized_slug": "ppakkeu-yumdda",
+      "title": "“Ppakkeu” (빠끄)",
+      "summary": "An interjection that rapper Yumdda shouted in a Dingo Freestyle video, which grew into a catchphrase through fan wordplay and a soju-ad challenge.",
+      "description": "“Ppakkeu” is an interjection that rapper Yumdda shouted in Dingo Freestyle content and that, after being varied online, became a catchphrase among young people. In June 2020 The Fact reported that it came from an interjection in Dingo Freestyle content and that a liquor company collaborated with Yumdda and printed “Ppakkeu” on bottle caps. GQ Korea summarised that in April 2020, after Yumdda won Artist of the Year at the Korean Hip-hop Awards 2020, he chatted with fans on Instagram Live while drinking and debuted as a soju ad model, and a “Ppakkeu challenge” was created. The limited-edition caps carry the syllables “Ppa” and “kkeu” one each, and participants simply posted a photo of them. Fans also played with Yumdda's “~haebeoryeotji mwoya” way of speaking by adding their own words.",
+      "origin": "It spread from an interjection Yumdda shouted in a Dingo Freestyle video in May 2019, and led to a soju-ad “Ppakkeu challenge” in April 2020.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "빠끄",
+      "locale": "ja",
+      "localized_slug": "ppakkeu-yumdda",
+      "title": "「パック」(빠끄)",
+      "summary": "ラッパーのヨムタ(염따)がディンゴ・フリースタイルの動画で叫んだ掛け声が、ファンの言葉遊びと焼酎広告のチャレンジにつながって流行語になった言葉。",
+      "description": "「パック(빠끄)」は、ラッパーのヨムタがディンゴ・フリースタイルのコンテンツで叫んだ掛け声で、オンラインで変奏されながら若い層の流行語になった。ザ・ファクトは2020年6月、この言葉がディンゴ・フリースタイルのコンテンツでの掛け声に由来し、ある酒類会社がヨムタとコラボして瓶のキャップに「빠끄」を刻んだと伝えた。GQ Koreaは、2020年4月にヨムタが韓国ヒップホップ・アワード2020で今年のアーティスト賞を受けた後、インスタライブで酒を飲みながらファンと交流し、焼酎の広告モデルとしてデビューして「빠끄チャレンジ」が作られたとまとめている。限定キャップには「빠」と「끄」が一文字ずつ書かれており、それを撮って投稿するだけの方式だった。ファンはヨムタの「~해버렸지 뭐야」という話し方にそれぞれ言葉を付け足して遊んだ。",
+      "origin": "2019年5月のディンゴ・フリースタイル動画でヨムタが叫んだ掛け声から広まり、2020年4月に焼酎広告と結びついた「빠끄チャレンジ」へ続いた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "빠끄",
+      "locale": "zh",
+      "localized_slug": "ppakkeu-yumdda",
+      "title": "“빠끄”（Ppakkeu）",
+      "summary": "说唱歌手 Yumdda（염따）在 Dingo Freestyle 视频里喊出的口头禅，经粉丝玩梗和烧酒广告挑战而成为流行语。",
+      "description": "“빠끄”（Ppakkeu）是说唱歌手 Yumdda 在 Dingo Freestyle 内容中喊出的口头禅，在网络上不断变化后成为年轻人之间的流行语。The Fact 在2020年6月报道说，这个词源自 Dingo Freestyle 内容里的口头禅，还有一家酒类公司与 Yumdda 合作，把“빠끄”印在了瓶盖上。GQ Korea 总结道，2020年4月，Yumdda 在获得2020韩国嘻哈大奖年度艺人奖后，一边喝酒一边在 Instagram 直播里与粉丝交流，并作为烧酒广告模特出道，随后诞生了“빠끄挑战”。限定瓶盖上分别写着“빠”和“끄”各一个字，只要拍下来上传照片即可。粉丝们还在 Yumdda 的“~해버렸지 뭐야”说话方式前后加上自己的话来玩。",
+      "origin": "源自2019年5月 Yumdda 在 Dingo Freestyle 视频中喊出的口头禅，并在2020年4月延伸为与烧酒广告相关的“빠끄挑战”。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "빠끄",
+      "locale": "zh-tw",
+      "localized_slug": "ppakkeu-yumdda",
+      "title": "「빠끄」（Ppakkeu）",
+      "summary": "饒舌歌手 Yumdda（염따）在 Dingo Freestyle 影片裡喊出的口頭禪，經粉絲玩梗和燒酒廣告挑戰而成為流行語。",
+      "description": "「빠끄」（Ppakkeu）是饒舌歌手 Yumdda 在 Dingo Freestyle 內容中喊出的口頭禪，在網路上不斷變化後成為年輕人之間的流行語。The Fact 在2020年6月報導說，這個詞源自 Dingo Freestyle 內容裡的口頭禪，還有一家酒類公司與 Yumdda 合作，把「빠끄」印在了瓶蓋上。GQ Korea 總結道，2020年4月，Yumdda 在獲得2020韓國嘻哈大獎年度藝人獎後，一邊喝酒一邊在 Instagram 直播裡與粉絲交流，並作為燒酒廣告模特兒出道，隨後誕生了「빠끄挑戰」。限定瓶蓋上分別寫著「빠」和「끄」各一個字，只要拍下來上傳照片即可。粉絲們還在 Yumdda 的「~해버렸지 뭐야」說話方式前後加上自己的話來玩。",
+      "origin": "源自2019年5月 Yumdda 在 Dingo Freestyle 影片中喊出的口頭禪，並在2020年4月延伸為與燒酒廣告相關的「빠끄挑戰」。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "소리-지르지-말고-박수쳐",
+      "locale": "en",
+      "localized_slug": "dont-shout-clap-btob-eunkwang",
+      "title": "“Don't Shout, Clap” (소리 지르지 말고 박수쳐)",
+      "summary": "A line BTOB's Seo Eun-kwang hastily corrected at a concert under COVID rules, which other idols then imitated.",
+      "description": "This is a line BTOB's Seo Eun-kwang said at the “2021 K-POP in Suncheon” concert in Suncheon on 30 October 2021. The city had applied distancing rules such as assigned seating, mandatory masks and a ban on audience sing-alongs. Excited by the first in-person show in a long time, Seo Eun-kwang started to shout “Everyone, scream!” but remembered the rules and hurriedly finished with “Everyone, don't scream, clap!” The members burst out laughing, and after the stage, when Lee Chang-sub asked him to do it again, Seo Eun-kwang shouted the line he had meant to say and apologised for missing the timing. SBS reported that other idols also imitated his line on the stages that followed. About 1.3 million people also watched the concert through online streaming.",
+      "origin": "It comes from a line Seo Eun-kwang said during BTOB's “Outsider” stage at the “2021 K-POP in Suncheon” concert in Suncheon on 30 October 2021.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "소리-지르지-말고-박수쳐",
+      "locale": "ja",
+      "localized_slug": "dont-shout-clap-btob-eunkwang",
+      "title": "「叫ばずに拍手して」(소리 지르지 말고 박수쳐)",
+      "summary": "コロナ対策下のコンサートでBTOBのソ・ウングァンが慌てて言い直したセリフで、他のアイドルも真似して流行語になった言葉。",
+      "description": "2021年10月30日に全羅南道の順天で開かれた「2021 K-POP in Suncheon」公演で、BTOBのソ・ウングァンが言ったセリフ。順天市は指定席制、マスク着用の義務化、観客の大合唱禁止といった距離確保の措置を適用していた。久しぶりの対面公演に興奮したソ・ウングァンは「みんな叫べ!」と言いかけたところで感染対策を思い出し、「みんな叫ばずに拍手して」と慌てて締めくくった。メンバーは大笑いし、ステージの後でイ・チャンソプにもう一度やってほしいと言われると、ソ・ウングァンは言うつもりだったセリフを大声で叫び、タイミングを逃して申し訳ないと話した。SBSは、続くステージで他のアイドルも彼のセリフを真似して場を盛り上げたと伝えた。公演はオンライン配信でも約130万人が視聴した。",
+      "origin": "2021年10月30日、順天「2021 K-POP in Suncheon」公演のBTOB「Outsider」のステージで、ソ・ウングァンが言ったセリフから生まれた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "소리-지르지-말고-박수쳐",
+      "locale": "zh",
+      "localized_slug": "dont-shout-clap-btob-eunkwang",
+      "title": "“不要尖叫，请鼓掌”（소리 지르지 말고 박수쳐）",
+      "summary": "BTOB 的徐恩光在防疫规定下的演唱会上慌忙改口的台词，随后被其他爱豆模仿而成为流行语。",
+      "description": "这是 BTOB 的徐恩光于2021年10月30日在全罗南道顺天举办的“2021 K-POP in Suncheon”演出中说的台词。顺天市实行了指定座位制、强制佩戴口罩、禁止观众大合唱等防疫距离规定。久违地面对面演出让徐恩光很兴奋，他喊出“大家一起尖叫！”时想起了防疫规定，连忙改口收尾说“大家不要尖叫，鼓掌！”成员们大笑起来，演出结束后李昶燮请他再说一次，徐恩光便大声喊出原本想说的台词，并为错过时机道歉。SBS 报道说，在随后的舞台上，其他爱豆也模仿了他的台词来活跃气氛。这场演出通过线上直播也有约130万人观看。",
+      "origin": "源自2021年10月30日顺天“2021 K-POP in Suncheon”演出中，BTOB 的“Outsider”舞台上徐恩光说的台词。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "소리-지르지-말고-박수쳐",
+      "locale": "zh-tw",
+      "localized_slug": "dont-shout-clap-btob-eunkwang",
+      "title": "「不要尖叫，請拍手」（소리 지르지 말고 박수쳐）",
+      "summary": "BTOB 的徐恩光在防疫規定下的演唱會上慌忙改口的台詞，隨後被其他偶像模仿而成為流行語。",
+      "description": "這是 BTOB 的徐恩光於2021年10月30日在全羅南道順天舉辦的「2021 K-POP in Suncheon」演出中說的台詞。順天市實施了指定座位制、強制戴口罩、禁止觀眾大合唱等防疫距離規定。久違地面對面演出讓徐恩光很興奮，他喊出「大家一起尖叫！」時想起了防疫規定，連忙改口收尾說「大家不要尖叫，拍手！」成員們大笑起來，演出結束後李昶燮請他再說一次，徐恩光便大聲喊出原本想說的台詞，並為錯過時機道歉。SBS 報導說，在隨後的舞台上，其他偶像也模仿了他的台詞來炒熱氣氛。這場演出透過線上直播也有約130萬人觀看。",
+      "origin": "源自2021年10月30日順天「2021 K-POP in Suncheon」演出中，BTOB 的「Outsider」舞台上徐恩光說的台詞。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

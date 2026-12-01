@@ -1,0 +1,647 @@
+{
+ "batch": "phrase-art-18",
+ "memes": [
+  {
+   "slug": "나는-완전히-붕괴됐어요",
+   "short_id": "h2tjqahk",
+   "title": "나는 완전히 붕괴됐어요",
+   "aliases": [
+    "헤친자",
+    "울었구나 마침내"
+   ],
+   "summary": "영화 헤어질 결심의 팬덤이 스스로를 헤친자라 칭하며 극중 대사를 신조어로 만든 사례",
+   "usage_note": "무언가에 깊이 몰입하거나 감정이 무너진 상태를 과장되게 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그날-릴파의-세상은-무너졌다",
+   "short_id": "ezhapwbx",
+   "title": "그날 릴파의 세상은 무너졌다",
+   "aliases": [
+    "릴파세상무너짐",
+    "ㄱㄴㄹㅍㅇㅅㅇㅁㄴㅈㄷ"
+   ],
+   "summary": "릴파 관련 팬 만화에서 파생된 좌절 표현 밈",
+   "usage_note": "기대가 어긋난 상황을 과장할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "유명-건축물-리뷰-밈",
+   "short_id": "z5at96up",
+   "title": "유명 건축물 리뷰 밈",
+   "aliases": [
+    "해외 리뷰 번역 밈"
+   ],
+   "summary": "피라미드, 에펠탑 같은 유명 건축물에 달린 황당한 방문 후기를 번역해 웃음을 주는 밈.",
+   "usage_note": "여행지·랜드마크를 유머러스하게 소개할 때 인용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이게-탑이고-이게-플레이메이킹이고",
+   "short_id": "r6bawc5m",
+   "title": "이게 탑이고 이게 플레이메이킹이고",
+   "aliases": [
+    "탑플메",
+    "ㅇㄱㅌㅇㄱㅍㄹㅁㅇㄱㅇ"
+   ],
+   "summary": "한동숙이 활약 후 스스로를 추켜세우며 쓴 롤 유행어",
+   "usage_note": "활약 후 스스로를 과장되게 추켜세울 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "형은... 사랑받았을까",
+   "short_id": "uk4bapk9",
+   "title": "형은... 사랑받았을까",
+   "aliases": [
+    "에이스 사랑받았을까"
+   ],
+   "summary": "원피스 에이스 사망 장면의 명대사 밈",
+   "usage_note": "감성적 맥락에서 사용, 스포일러 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "떡상/떡락",
+   "short_id": "grhbyqw6",
+   "title": "떡상/떡락",
+   "aliases": [
+    "떡상",
+    "떡락"
+   ],
+   "summary": "조회수·인기가 급상승·급하락하는 것을 가리키는 유튜브 은어",
+   "usage_note": "일상적으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "노잼/핵노잼",
+   "short_id": "p2absjzn",
+   "title": "노잼/핵노잼",
+   "aliases": [
+    "노잼",
+    "핵노잼"
+   ],
+   "summary": "전혀 재미없다는 뜻의 신조어, 강조형은 핵노잼",
+   "usage_note": "영화, 게임, 상황 등이 재미없다고 평할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "떡상·떡락",
+   "short_id": "w5cph2k3",
+   "title": "떡상·떡락",
+   "aliases": [
+    "떡상",
+    "떡락"
+   ],
+   "summary": "주가나 코인 가격이 급등(떡상)하거나 급락(떡락)하는 것을 이르는 은어",
+   "usage_note": "주가·코인 가격 변동이나 인기 급상승을 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "생선·생파·생축",
+   "short_id": "hcaphm3c",
+   "title": "생선·생파·생축",
+   "aliases": [
+    "생선",
+    "생파",
+    "생축"
+   ],
+   "summary": "각각 생일선물·생일파티·생일축하를 줄인 급식체 표현",
+   "usage_note": "생일 관련 대화를 짧게 주고받을 때",
+   "caution": "문맥 없이는 뜻을 알아듣기 어려움",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "칸 여포",
+   "short_id": "ukdzegms",
+   "title": "칸 여포",
+   "aliases": [],
+   "summary": "공격적인 탑 라인전으로 유명한 프로게이머 칸의 별명",
+   "usage_note": "공격적 플레이 스타일 칭찬 시 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "네 마음이 흔들리는 것이다",
+   "short_id": "mp65hr5m",
+   "title": "네 마음이 흔들리는 것이다",
+   "aliases": [],
+   "summary": "선문답 형식의 영화 '달콤한 인생' 오프닝 내레이션",
+   "usage_note": "진지하거나 철학적인 순간을 가볍게 인용할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "또 하나의 가족(삼성전자)",
+   "short_id": "uqmsa9jn",
+   "title": "또 하나의 가족(삼성전자)",
+   "aliases": [],
+   "summary": "삼성전자의 1990년대 후반 기업 이미지 광고 슬로건",
+   "usage_note": "애착 물건을 가족에 빗대는 표현으로 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "큰 힘에는 큰 책임이 따른다",
+   "short_id": "w367spmt",
+   "title": "큰 힘에는 큰 책임이 따른다",
+   "aliases": [],
+   "summary": "스파이더맨 시리즈 속 벤 삼촌의 교훈적 명대사",
+   "usage_note": "책임감을 강조하는 상황에 인용하면 잘 어울린다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "안 선생님, 농구가 하고 싶어요",
+   "short_id": "nbr4zpd2",
+   "title": "안 선생님, 농구가 하고 싶어요",
+   "aliases": [
+    "농구가 하고 싶어요"
+   ],
+   "summary": "간절한 진심을 고백할 때 쓰는 정대만의 슬램덩크 명대사",
+   "usage_note": "진심 어린 부탁이나 소망을 우스꽝스럽게 고백할 때 패러디로 활용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "두 개의 심장",
+   "short_id": "fdcv9jnn",
+   "title": "두 개의 심장",
+   "aliases": [
+    "두 개의 심장을 가진 사나이"
+   ],
+   "summary": "박지성의 활동량을 묘사한 상징적 캐치프레이즈",
+   "usage_note": "존경·향수 표현으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나 다시 돌아갈래",
+   "short_id": "b2nqnmv4",
+   "title": "나 다시 돌아갈래",
+   "aliases": [
+    "나 다시 돌아갈래!!"
+   ],
+   "summary": "영화 박하사탕 속 절규 명대사, 인생 후회를 표현하는 밈 문구",
+   "usage_note": "후회되는 상황에 과장되게 쓰면 재미있다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "내 턴, 드로우!",
+   "short_id": "r95ag5w5",
+   "title": "내 턴, 드로우!",
+   "aliases": [
+    "내 턴이다"
+   ],
+   "summary": "자기 차례·주도권을 강조할 때 쓰는 유희왕 더빙 대사",
+   "usage_note": "보드게임·순서 정하기 등에서 장난스럽게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "앗-들켰스",
+   "short_id": "tywn4567",
+   "title": "앗 들켰스",
+   "aliases": [
+    "들켰스",
+    "ㅇㄷㅋㅅ"
+   ],
+   "summary": "정체가 들통났을 때 쓰는 우왁굳발 리액션 밈",
+   "usage_note": "누군가의 비밀이나 실수가 드러났을 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "폼-미쳤다",
+   "short_id": "kqx2eyx2",
+   "title": "폼 미쳤다",
+   "aliases": [
+    "폼미쳤다"
+   ],
+   "summary": "실력이 대단하다는 뜻으로 쓰이는 축구 유래 유행어",
+   "usage_note": "칭찬하거나 반어적으로 놀릴 때 두루 사용",
+   "caution": "'미쳤다'라는 말이 들어가 격식 있는 자리나 윗사람 앞에서는 피하는 게 좋다.",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "홈-프로텍터",
+   "short_id": "7gjxnvqt",
+   "title": "홈 프로텍터",
+   "aliases": [
+    "백수 완곡어",
+    "집 지킴이"
+   ],
+   "summary": "백수를 돌려 말하는 신조어, 연애 예능에서 유행",
+   "usage_note": "무직 상태를 유머러스하게 돌려 말할 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "나-스캔들-내줘",
+   "short_id": "k87nwcpe",
+   "title": "나 스캔들 내줘",
+   "aliases": [
+    "뿜엔터 김민경"
+   ],
+   "summary": "2013년 개그콘서트 '뿜엔터' 코너에서 김민경이 만든 화제성 강조 유행어",
+   "usage_note": "화제성이나 관심을 원할 때 과장해서 쓰는 개그 대사다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "너-죽을래?",
+   "short_id": "rm7qzcg9",
+   "title": "너 죽을래?",
+   "aliases": [
+    "장나라 너 죽을래"
+   ],
+   "summary": "시트콤 '뉴 논스톱'에서 장나라가 유행시킨 협박성 애교 유행어",
+   "usage_note": "장난스러운 협박 멘트로 친한 사이에 인용",
+   "caution": "없음",
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "한-봉지-더",
+   "short_id": "7tn2b2h4",
+   "title": "한 봉지 더",
+   "aliases": [],
+   "summary": "응팔 정봉이의 악운과 행운을 상징하는 치토스 대사",
+   "usage_note": "반복되는 소소한 행운을 이야기할 때",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "대~한민국",
+   "short_id": "4e3kegxq",
+   "title": "대~한민국",
+   "aliases": [
+    "대한민국 짝짝짝짝짝"
+   ],
+   "summary": "2002 월드컵 때 정착된 국가대표 응원 박수 구호",
+   "usage_note": "스포츠 응원 자리에서 언제든 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "~각",
+   "short_id": "beaqtqwb",
+   "title": "~각",
+   "aliases": [
+    "각 나온다",
+    "밤샐 각"
+   ],
+   "summary": "'~할 것 같은 상황'을 뜻하는 2018년 신조어",
+   "usage_note": "어떤 상황이 벌어질 것 같을 때 가볍게 붙여 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "~한-경향이-없지-않아",
+   "short_id": "8wq7nry3",
+   "title": "~한 경향이 없지 않아",
+   "aliases": [],
+   "summary": "그녀는 예뻤다 특유의 완곡한 화법 유행어",
+   "usage_note": "돌려 말하는 화법을 유머러스하게 흉내낼 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "맛있으면 0칼로리",
+   "short_id": "52trqu3w",
+   "title": "맛있으면 0칼로리",
+   "aliases": [],
+   "summary": "맛있는 음식은 칼로리 걱정 없이 먹자는 자기합리화 표현",
+   "usage_note": "유쾌한 자기합리화용으로 실제 칼로리와 무관",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "016-모르면-원시인",
+   "short_id": "nzexn8nt",
+   "title": "016 모르면 원시인",
+   "aliases": [
+    "한국통신프리텔 016"
+   ],
+   "summary": "신생 이동통신 016 서비스를 모르면 시대에 뒤떨어진 사람이라 놀린 광고 카피",
+   "usage_note": "새로운 것을 모르는 사람을 장난스럽게 놀릴 때 원시인 이라는 표현을 인용한다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "봉준호 '1인치 자막의 장벽' 수상소감",
+   "short_id": "cufk2e2y",
+   "title": "봉준호 '1인치 자막의 장벽' 수상소감",
+   "aliases": [
+    "1인치 배리어"
+   ],
+   "summary": "봉준호 감독의 골든글로브 자막 장벽 발언",
+   "usage_note": "정확한 워딩은 통역 과정에서 조금씩 다르게 인용되니 인용 시 출처 확인 권장",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "장첸 (범죄도시1 빌런)",
+   "short_id": "ebp4mhmd",
+   "title": "장첸 (범죄도시1 빌런)",
+   "aliases": [],
+   "summary": "범죄도시1의 강렬한 악역 캐릭터를 지칭하는 이름",
+   "usage_note": "영화 팬 사이에서 악역 캐릭터 회자용으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "1도-없다",
+   "short_id": "hmqmfu4s",
+   "title": "1도 없다",
+   "aliases": [
+    "1도 없어",
+    "1도 모르겠다"
+   ],
+   "summary": "조금도 없다는 뜻, 헨리의 어눌한 발음에서 유행",
+   "usage_note": "전혀 없음을 강조할 때 캐주얼하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "1도-모르겠습니다",
+   "short_id": "q9a4srv2",
+   "title": "1도 모르겠습니다",
+   "aliases": [
+    "1도 없다",
+    "1도 모르겠어요"
+   ],
+   "summary": "헨리가 속담 퀴즈에 남긴 답에서 나온 '전혀 모른다'는 유행어",
+   "usage_note": "'조금도 없다/모르겠다'를 강조하고 싶을 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "신에게는 아직 12척의 배가 있습니다",
+   "short_id": "nf6dn3cj",
+   "title": "신에게는 아직 12척의 배가 있습니다",
+   "aliases": [
+    "아직 ~척이 있습니다"
+   ],
+   "summary": "절망적 상황에서도 포기하지 않는 각오를 표현하는 영화 명대사",
+   "usage_note": "어려운 상황에서도 포기하지 않겠다는 다짐을 유머러스하게 패러디할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "하이트맥주-150미터-천연암반수",
+   "short_id": "3jrsu438",
+   "title": "하이트맥주 150미터 천연암반수",
+   "aliases": [
+    "150m 천연암반수"
+   ],
+   "summary": "지하 150미터 천연암반수를 앞세워 만년 2위 하이트를 1위로 올려놓은 광고 카피",
+   "usage_note": "구체적인 숫자로 신뢰를 강조하는 광고 기법 사례로 인용된다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "150집-가수",
+   "short_id": "azespv24",
+   "title": "150집 가수",
+   "aliases": [
+    "150집가수",
+    "ㄱㅅ"
+   ],
+   "summary": "우왁굳이 부르지 않아도 팬들이 음성을 짜깁기해 노래를 만드는 문화",
+   "usage_note": "팬이 만든 콘텐츠가 많은 크리에이터를 가리킬 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "미쳤다 대한민국 16강 중계",
+   "short_id": "4n5rz3rc",
+   "title": "미쳤다 대한민국 16강 중계",
+   "aliases": [],
+   "summary": "2022 월드컵 포르투갈전 역전 순간의 흥분된 중계 멘트",
+   "usage_note": "감동·흥분 표현 패러디로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "대2병",
+   "short_id": "45yrrzhp",
+   "title": "대2병",
+   "aliases": [],
+   "summary": "중2병을 패러디해 대학교 2학년의 방황과 자기과잉을 놀리는 말",
+   "usage_note": "자조적으로 스스로에게 쓰거나 친한 친구를 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "2080 치약",
+   "short_id": "gpzugvsj",
+   "title": "2080 치약",
+   "aliases": [],
+   "summary": "'스무 살 건강한 치아를 여든까지' 슬로건이 브랜드명이 된 치약",
+   "usage_note": "브랜드명 유래 잡학 이야기로 무난히 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "미샤 3300원의 신화",
+   "short_id": "avydazhj",
+   "title": "미샤 3300원의 신화",
+   "aliases": [
+    "미샤 3300원"
+   ],
+   "summary": "전 제품 균일가 3300원으로 로드샵 붐을 일으킨 화장품 브랜드",
+   "usage_note": "저가·가성비 화장품 이야기할 때 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "조선의 4번타자",
+   "short_id": "6rtvbhk7",
+   "title": "조선의 4번타자",
+   "aliases": [],
+   "summary": "이대호를 가리키는 대표 별명",
+   "usage_note": "긍정적 별명으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "A씨/B씨 표기법",
+   "short_id": "4hgp4bda",
+   "title": "A씨/B씨 표기법",
+   "aliases": [
+    "OOO씨"
+   ],
+   "summary": "신원 미공개 인물을 'A씨·B씨'로 표기하는 뉴스 관행을 놀리는 유머",
+   "usage_note": "실제 언론 관행을 가볍게 놀리는 농담으로 특정 사건 비하 의도는 아님",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아리세 (ARISE)",
+   "short_id": "d25fk83m",
+   "title": "아리세 (ARISE)",
+   "aliases": [
+    "일어나라",
+    "ARISE"
+   ],
+   "summary": "나 혼자만 레벨업 주인공의 소환 스킬 구호",
+   "usage_note": "압도적인 힘이나 소환을 과장되게 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "C9(밈)",
+   "short_id": "wj888frs",
+   "title": "C9(밈)",
+   "aliases": [
+    "C9 초크"
+   ],
+   "summary": "이겨놓은 한타를 허무하게 놓치는 상황을 뜻하는 롤 밈",
+   "usage_note": "유리한 상황을 놓치고 역전당했을 때",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "ENTJ 대표 밈",
+   "short_id": "6ebpvx5d",
+   "title": "ENTJ 대표 밈",
+   "aliases": [
+    "ENTJ 사업가상"
+   ],
+   "summary": "ENTJ를 타고난 리더·사업가형으로 묘사하는 스테레오타입",
+   "usage_note": "대체로 긍정적 뉘앙스라 무난하게 쓰인다.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아시아 최초 EPL 득점왕",
+   "short_id": "sqsbnyjk",
+   "title": "아시아 최초 EPL 득점왕",
+   "aliases": [],
+   "summary": "2021-22 손흥민의 프리미어리그 득점왕 공동 수상 자부심 소재",
+   "usage_note": "자랑스러운 성과 언급 시 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "포모(FOMO)",
+   "short_id": "6hu9zexe",
+   "title": "포모(FOMO)",
+   "aliases": [
+    "포모증후군"
+   ],
+   "summary": "상승장에서 소외될까 봐 조급하게 뒤늦게 따라 사는 심리 신조어",
+   "usage_note": "무리한 추격매수를 경계하는 맥락에서 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "GOD 앰비션",
+   "short_id": "b2vmawsh",
+   "title": "GOD 앰비션",
+   "aliases": [
+    "갓비션"
+   ],
+   "summary": "정글러 앰비션의 지배적 활약에 붙은 존칭",
+   "usage_note": "전성기 정글러에 대한 향수 섞인 존칭",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "GPT피셜",
+   "short_id": "q923gukq",
+   "title": "GPT피셜",
+   "aliases": [
+    "지피티피셜",
+    "챗지피티피셜"
+   ],
+   "summary": "챗GPT 답변을 근거로 확실한 사실처럼 인용하는 자조적 표현",
+   "usage_note": "근거가 불확실함을 자조적으로 인정할 때 사용, 실제 공식 출처로 오해되지 않도록 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "H.O.T-해체",
+   "short_id": "snbmsypv",
+   "title": "H.O.T 해체",
+   "aliases": [
+    "에이치오티 해체",
+    "H.O.T FOREVER"
+   ],
+   "summary": "1세대 아이돌 H.O.T가 2001년 갑작스럽게 해체를 선언한 사건",
+   "usage_note": "1세대 아이돌 팬덤 문화·해체 사건을 이야기할 때 언급",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "보라해(I-PURPLE-YOU)",
+   "short_id": "6fnnpuze",
+   "title": "보라해(I PURPLE YOU)",
+   "aliases": [
+    "아이 퍼플 유",
+    "보라해"
+   ],
+   "summary": "BTS 뷔가 팬미팅에서 즉석으로 만든 무지개 마지막 색 보라색에 담은 애정 표현",
+   "usage_note": "팬덤 간 애정과 신뢰를 표현할 때 널리 쓰는 인사말",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

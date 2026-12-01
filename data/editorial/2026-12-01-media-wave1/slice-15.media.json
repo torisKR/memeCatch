@@ -1,0 +1,450 @@
+{
+  "slice": 15,
+  "checked_at": "2026-11-30T17:36:51.687Z",
+  "results": [
+    {
+      "meme_slug": "다꾸",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "도티",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=R5G54oVAp-I",
+          "platform": "youtube",
+          "external_id": "R5G54oVAp-I",
+          "title": "초록주민 도티!! '상자속의 세계' 스토리 탈출맵 #1편 - The world inside box - [마인크래프트-Minecraft] [도티]",
+          "channel_name": "도티 TV",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "도티 본인 채널 도티 TV의 2014-04-03 업로드 마인크래프트 스토리 탈출맵 1편(22:26). 설명이 도티의 마인크래프트 방송임을 밝히며 영상 전체(0:00~)가 도티 출연분이다. 밈이 가리키는 2014년 시기의 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "떡밥",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "롱디",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "마피",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "막콘",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "만렙",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "머글",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "무나",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "박서",
+      "decision": "none",
+      "note": "[미확인] OGN 공식 임요환 경기 영상은 있으나 '박서' 애칭이 나오는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "발암",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "방폭",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "베프",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "볼매",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "빚투",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "성덕",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "신병",
+      "decision": "none",
+      "note": "[미확인] 드라마 공식 예고편을 찾았으나 밈 장면과 연결하지 못했다."
+    },
+    {
+      "meme_slug": "썩소",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "쓰읍",
+      "decision": "none",
+      "note": "[미확인] 우왁굳 방송 영상에서 해당 리액션 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "씹덕",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "아미",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "아아",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "영끌",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "올출",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "올콘",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "올킬",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "일코",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "임장",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "잉여",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "조공",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "좌좀",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "직캠",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "집콘",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "짬바",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "찐친",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "쵝오",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "취뽀",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "취집",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "침하",
+      "decision": "none",
+      "note": "[미확인] 침착맨 방송 영상에서 인사 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "칼답",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "칼퇴",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "케미",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "쿡방",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "텅장",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "트친",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "팩폭",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "펭하",
+      "decision": "none",
+      "note": "[미확인] 자이언트 펭TV 공식 영상에서 인사 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "포도",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "필력",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "허팝",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=2DcR230u-to",
+          "platform": "youtube",
+          "external_id": "2DcR230u-to",
+          "title": "[ENG Sub] 액체괴물 수영장을 만들어보았다 - 허팝 (Slime Baff Swimming Pool - Heopop)",
+          "channel_name": "허팝Heopop",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "허팝 본인 채널 Heopop의 2015-10-30 업로드 '액체괴물 수영장' 실험 영상(5:42). 밈이 가리키는 기발한 실험 콘텐츠의 사례이며 2014년 밈 시작 시점보다 늦은 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "휴거",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "휴덕",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "가면비",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "갑통알",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "갓기업",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "갓비션",
+      "decision": "none",
+      "note": "[미확인] 삼성 갤럭시 앰비션 정글 경기의 공식 영상에서 별명 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "갓생템",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "갓지원",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=tXZfcNTRjCo",
+          "platform": "youtube",
+          "external_id": "tXZfcNTRjCo",
+          "title": "[티비냥] 갓지원 그는 미션을 하기 위해 태어난 건가요? 4단계까지 될.놈.될(?) 은지원 클라스 | #신서유기4 170808 #09",
+          "channel_name": "디글 클래식 :Diggle Classic",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "tvN D CLASSIC(CJ ENM 공식, 디글 클래식)의 〈신서유기4〉 #09(2017-08-08 방송) 클립(4:08). 제목이 '갓지원'과 은지원의 미션 수행을 다룬다. 밈이 시작된 2015년보다 늦은 방송분이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "관태기",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "궁예질",
+      "decision": "none",
+      "note": "[미확인] KBS Drama Classic 후보(https://www.youtube.com/watch?v=2sI8pgddOM8)는 14분 모음본이라 쓰지 않았다."
+    },
+    {
+      "meme_slug": "그로치",
+      "decision": "none",
+      "note": "[미확인] 우왁굳 방송 영상에서 해당 감탄사 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "글쿠나",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "금사빠",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "까이스",
+      "decision": "none",
+      "note": "[미확인] 한동숙 로스트아크 방송 영상에서 해당 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "꽃청춘",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "꿀오프",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "나심비",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "낫닝겐",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "내또출",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "넌씨눈",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "네가지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=VzAhhuLAdRw",
+          "platform": "youtube",
+          "external_id": "VzAhhuLAdRw",
+          "title": "[크큭티비] 네가지 : 640회 얼마 전에 키 큰 류근지랑 송병철이랑 걸어가는데...",
+          "channel_name": "KBS COMEDY: 크큭티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS COMEDY 크큭티비(KBS 공식)의 〈개그콘서트〉 '네가지' 640회 클립(9:59). 설명이 출연자 김준현·허경환·김기열·양상국과 2012-04-08 방영분임을 밝혀 코너가 시작된 2012년 시기와 맞는다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "느그네",
+      "decision": "none",
+      "note": "[미확인] 이세계아이돌 방송 영상에서 해당 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "다모임",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "답정너",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "덕계못",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "돈복사",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "돌직구",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "돔황차",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "동숙좌",
+      "decision": "none",
+      "note": "[미확인] 한동숙 방송 영상에서 해당 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "딩펫족",
+      "decision": "none",
+      "note": "[유행어] 용어·신조어·은어라 유래 영상이 없다."
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-8",
+  "items": [
+    {
+      "slug": "봉숭아학당-갤러리-정---웨이러-미닛!",
+      "short_id": "znf9nzz2",
+      "file": "images/znf9nzz2.jpg",
+      "text": "봉숭아학당 갤러리 정 - 웨이러 미닛!",
+      "method": "imagegen_text",
+      "motif": "무대 마이크",
+      "checked": true
+    },
+    {
+      "slug": "개그콘서트-첫-방송",
+      "short_id": "jc7x94gc",
+      "file": "images/jc7x94gc.jpg",
+      "text": "개그콘서트 첫 방송",
+      "method": "imagegen_text",
+      "motif": "브라운관 TV",
+      "checked": true
+    },
+    {
+      "slug": "메타버스 열풍",
+      "short_id": "t28vv4g9",
+      "file": "images/t28vv4g9.jpg",
+      "text": "메타버스 열풍",
+      "method": "imagegen_text",
+      "motif": "가상 공간 격자",
+      "checked": true
+    },
+    {
+      "slug": "포켓몬빵 열풍",
+      "short_id": "srv2rhrk",
+      "file": "images/srv2rhrk.jpg",
+      "text": "포켓몬빵 열풍",
+      "method": "imagegen_text",
+      "motif": "빵 한 조각",
+      "checked": true
+    },
+    {
+      "slug": "최강야구 신드롬",
+      "short_id": "54peufky",
+      "file": "images/54peufky.jpg",
+      "text": "최강야구 신드롬",
+      "method": "imagegen_text",
+      "motif": "야구공",
+      "checked": true
+    },
+    {
+      "slug": "페이커는 신이다",
+      "short_id": "wdesnppm",
+      "file": "images/wdesnppm.jpg",
+      "text": "페이커는 신이다",
+      "method": "imagegen_text",
+      "motif": "별 왕관",
+      "checked": true
+    },
+    {
+      "slug": "다이어트 브이로그",
+      "short_id": "bzjdbnjv",
+      "file": "images/bzjdbnjv.jpg",
+      "text": "다이어트 브이로그",
+      "method": "imagegen_text",
+      "motif": "재생 버튼이 있는 카메라",
+      "checked": true
+    },
+    {
+      "slug": "무한도전 자막개그",
+      "short_id": "baw75w9e",
+      "file": "images/baw75w9e.jpg",
+      "text": "무한도전 자막개그",
+      "method": "imagegen_text",
+      "motif": "자막 프레임",
+      "checked": true
+    },
+    {
+      "slug": "스타벅스 다이어리 대란",
+      "short_id": "xvca4f75",
+      "file": "images/xvca4f75.jpg",
+      "text": "스타벅스 다이어리 대란",
+      "method": "imagegen_text",
+      "motif": "밴드가 달린 다이어리",
+      "checked": true
+    },
+    {
+      "slug": "결혼작사 이혼작곡(결사곡) 막장 신드롬",
+      "short_id": "pkczgqf2",
+      "file": "images/pkczgqf2.jpg",
+      "text": "결혼작사 이혼작곡(결사곡) 막장 신드롬",
+      "method": "imagegen_text",
+      "motif": "반으로 갈라진 하트",
+      "checked": true
+    },
+    {
+      "slug": "너였으면 좋겠다 (도깨비)",
+      "short_id": "dg8j4ksa",
+      "file": "images/dg8j4ksa.jpg",
+      "text": "너였으면 좋겠다 (도깨비)",
+      "method": "imagegen_text",
+      "motif": "하트",
+      "checked": true
+    },
+    {
+      "slug": "싸이월드 폐쇄·사진 유실 사태",
+      "short_id": "amxfd7yp",
+      "file": "images/amxfd7yp.jpg",
+      "text": "싸이월드 폐쇄·사진 유실 사태",
+      "method": "imagegen_text",
+      "motif": "사진 인화지",
+      "checked": true
+    },
+    {
+      "slug": "메타버스-신드롬",
+      "short_id": "acg375e9",
+      "file": "images/acg375e9.jpg",
+      "text": "메타버스 신드롬",
+      "method": "imagegen_text",
+      "motif": "가상 포털",
+      "checked": true
+    },
+    {
+      "slug": "모여봐요-동물의숲-열풍",
+      "short_id": "gnmt5jcb",
+      "file": "images/gnmt5jcb.jpg",
+      "text": "모여봐요 동물의숲 열풍",
+      "method": "imagegen_text",
+      "motif": "나뭇잎",
+      "checked": true
+    },
+    {
+      "slug": "대나무숲-페이스북-페이지",
+      "short_id": "99pcya37",
+      "file": "images/99pcya37.jpg",
+      "text": "대나무숲 페이스북 페이지",
+      "method": "imagegen_text",
+      "motif": "대나무 잎",
+      "checked": true
+    },
+    {
+      "slug": "무한도전-식스맨-프로젝트",
+      "short_id": "qearrqg4",
+      "file": "images/qearrqg4.jpg",
+      "text": "무한도전 식스맨 프로젝트",
+      "method": "imagegen_text",
+      "motif": "오디션 마이크",
+      "checked": true
+    },
+    {
+      "slug": "모여봐요-동물의-숲-신드롬",
+      "short_id": "bcay6ew6",
+      "file": "images/bcay6ew6.jpg",
+      "text": "모여봐요 동물의 숲 신드롬",
+      "method": "imagegen_text",
+      "motif": "숲의 나무",
+      "checked": true
+    },
+    {
+      "slug": "무한도전-\"무비-무비-무비\"",
+      "short_id": "asgmqcpt",
+      "file": "images/asgmqcpt.jpg",
+      "text": "무한도전 \"무비 무비 무비\"",
+      "method": "imagegen_text",
+      "motif": "클래퍼보드",
+      "checked": true
+    },
+    {
+      "slug": "마라탕 열풍",
+      "short_id": "tw3f3svn",
+      "file": "images/tw3f3svn.jpg",
+      "text": "마라탕 열풍",
+      "method": "imagegen_text",
+      "motif": "마라탕 그릇",
+      "checked": true
+    },
+    {
+      "slug": "수호랑 대란",
+      "short_id": "98wyygvp",
+      "file": "images/98wyygvp.jpg",
+      "text": "수호랑 대란",
+      "method": "imagegen_text",
+      "motif": "눈송이",
+      "checked": true
+    },
+    {
+      "slug": "알파고 쇼크",
+      "short_id": "2a8d4uk8",
+      "file": "images/2a8d4uk8.jpg",
+      "text": "알파고 쇼크",
+      "method": "imagegen_text",
+      "motif": "바둑돌",
+      "checked": true
+    },
+    {
+      "slug": "요아정 열풍",
+      "short_id": "hkycuhpz",
+      "file": "images/hkycuhpz.jpg",
+      "text": "요아정 열풍",
+      "method": "imagegen_text",
+      "motif": "요거트 컵",
+      "checked": true
+    },
+    {
+      "slug": "조현우 신드롬",
+      "short_id": "dfrzmrgs",
+      "file": "images/dfrzmrgs.jpg",
+      "text": "조현우 신드롬",
+      "method": "imagegen_text",
+      "motif": "골키퍼 장갑",
+      "checked": true
+    },
+    {
+      "slug": "탕후루 신드롬",
+      "short_id": "kgsxt8sy",
+      "file": "images/kgsxt8sy.jpg",
+      "text": "탕후루 신드롬",
+      "method": "imagegen_text",
+      "motif": "과일 꼬치",
+      "checked": true
+    },
+    {
+      "slug": "포스트 페이커",
+      "short_id": "k57nmn59",
+      "file": "images/k57nmn59.jpg",
+      "text": "포스트 페이커",
+      "method": "imagegen_text",
+      "motif": "이어달리기 바통",
+      "checked": true
+    },
+    {
+      "slug": "이수지 성대모사",
+      "short_id": "v3myvn4p",
+      "file": "images/v3myvn4p.jpg",
+      "text": "이수지 성대모사",
+      "method": "imagegen_text",
+      "motif": "마이크와 음파",
+      "checked": true
+    },
+    {
+      "slug": "우왁굳 이세계아이돌",
+      "short_id": "6ynr42tx",
+      "file": "images/6ynr42tx.jpg",
+      "text": "우왁굳 이세계아이돌",
+      "method": "imagegen_text",
+      "motif": "별 마이크",
+      "checked": true
+    },
+    {
+      "slug": "산리오 캐릭터즈 신드롬",
+      "short_id": "u9gr34n8",
+      "file": "images/u9gr34n8.jpg",
+      "text": "산리오 캐릭터즈 신드롬",
+      "method": "imagegen_text",
+      "motif": "리본을 묶은 선물 상자",
+      "checked": true
+    },
+    {
+      "slug": "트위치 망사용료 화질 저하 사태",
+      "short_id": "njtpgq33",
+      "file": "images/njtpgq33.jpg",
+      "text": "트위치 망사용료 화질 저하 사태",
+      "method": "imagegen_text",
+      "motif": "낮은 해상도의 화면",
+      "checked": true
+    },
+    {
+      "slug": "렌고쿠 코쥬로 '기둥' 명대사",
+      "short_id": "man92tqb",
+      "file": "images/man92tqb.jpg",
+      "text": "렌고쿠 코쥬로 '기둥' 명대사",
+      "method": "imagegen_text",
+      "motif": "기둥",
+      "checked": true
+    },
+    {
+      "slug": "개발자 대체 밈",
+      "short_id": "9vu5xnj8",
+      "file": "images/9vu5xnj8.jpg",
+      "text": "개발자 대체 밈",
+      "method": "imagegen_text",
+      "motif": "키보드",
+      "checked": true
+    },
+    {
+      "slug": "푸바오 중국 반환",
+      "short_id": "qvxecfrq",
+      "file": "images/qvxecfrq.jpg",
+      "text": "푸바오 중국 반환",
+      "method": "imagegen_text",
+      "motif": "되돌아가는 화살표",
+      "checked": true
+    },
+    {
+      "slug": "푸바오 이름 공모전",
+      "short_id": "27rjrzvu",
+      "file": "images/27rjrzvu.jpg",
+      "text": "푸바오 이름 공모전",
+      "method": "imagegen_text",
+      "motif": "대나무 잎과 이름표",
+      "checked": true
+    },
+    {
+      "slug": "스트릿 우먼 파이터 신드롬",
+      "short_id": "z6h3h4d6",
+      "file": "images/z6h3h4d6.jpg",
+      "text": "스트릿 우먼 파이터 신드롬",
+      "method": "imagegen_text",
+      "motif": "스니커즈",
+      "checked": true
+    },
+    {
+      "slug": "드라마 킹덤 '갓' 패션 열풍",
+      "short_id": "6wkdhq9b",
+      "file": "images/6wkdhq9b.jpg",
+      "text": "드라마 킹덤 '갓' 패션 열풍",
+      "method": "imagegen_text",
+      "motif": "전통 갓",
+      "checked": true
+    },
+    {
+      "slug": "이세돌 (이세계아이돌)",
+      "short_id": "c9b5byja",
+      "file": "images/c9b5byja.jpg",
+      "text": "이세돌 (이세계아이돌)",
+      "method": "imagegen_text",
+      "motif": "공연 마이크",
+      "checked": true
+    },
+    {
+      "slug": "고양이-액체설",
+      "short_id": "bzzw7kg9",
+      "file": "images/bzzw7kg9.jpg",
+      "text": "고양이 액체설",
+      "method": "imagegen_text",
+      "motif": "그릇 속 고양이 실루엣",
+      "checked": true
+    },
+    {
+      "slug": "디지털-디톡스",
+      "short_id": "8x99jef4",
+      "file": "images/8x99jef4.jpg",
+      "text": "디지털 디톡스",
+      "method": "imagegen_text",
+      "motif": "화면을 끈 휴대전화",
+      "checked": true
+    },
+    {
+      "slug": "침착맨-누리다",
+      "short_id": "mbttxbt7",
+      "file": "images/mbttxbt7.jpg",
+      "text": "침착맨 누리다",
+      "method": "imagegen_text",
+      "motif": "게임패드",
+      "checked": true
+    },
+    {
+      "slug": "허경환-유행어",
+      "short_id": "6yrfjkfp",
+      "file": "images/6yrfjkfp.jpg",
+      "text": "허경환 유행어",
+      "method": "imagegen_text",
+      "motif": "웃음 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "침착맨-것이다체",
+      "short_id": "5jae329t",
+      "file": "images/5jae329t.jpg",
+      "text": "침착맨 '것이다'체",
+      "method": "imagegen_text",
+      "motif": "두 줄이 있는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "별그대-치맥-신드롬",
+      "short_id": "mhec6ee8",
+      "file": "images/mhec6ee8.jpg",
+      "text": "별그대 치맥 신드롬",
+      "method": "imagegen_text",
+      "motif": "치킨 드럼스틱",
+      "checked": true
+    },
+    {
+      "slug": "눈물의-여왕-명대사-밈",
+      "short_id": "vpngtm2h",
+      "file": "images/vpngtm2h.jpg",
+      "text": "눈물의 여왕 명대사 밈",
+      "method": "imagegen_text",
+      "motif": "하트 방울",
+      "checked": true
+    },
+    {
+      "slug": "돈쭈 사건",
+      "short_id": "bh5s592h",
+      "file": "images/bh5s592h.jpg",
+      "text": "돈쭈 사건",
+      "method": "imagegen_text",
+      "motif": "도시락 상자",
+      "checked": true
+    },
+    {
+      "slug": "히밥 대식가 먹방",
+      "short_id": "nj3ur2dx",
+      "file": "images/nj3ur2dx.jpg",
+      "text": "히밥 대식가 먹방",
+      "method": "imagegen_text",
+      "motif": "밥그릇",
+      "checked": true
+    },
+    {
+      "slug": "무사(개그콘서트)",
+      "short_id": "fefr4kas",
+      "file": "images/fefr4kas.jpg",
+      "text": "무사(개그콘서트)",
+      "method": "imagegen_text",
+      "motif": "연극 가면",
+      "checked": true
+    },
+    {
+      "slug": "아마,-이랬을-것입니다",
+      "short_id": "geavr83u",
+      "file": "images/geavr83u.jpg",
+      "text": "아마, 이랬을 것입니다",
+      "method": "imagegen_text",
+      "motif": "생각 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "우리-것은-소중한-것이여",
+      "short_id": "jwzzwfmh",
+      "file": "images/jwzzwfmh.jpg",
+      "text": "우리 것은 소중한 것이여",
+      "method": "imagegen_text",
+      "motif": "보자기 매듭",
+      "checked": true
+    },
+    {
+      "slug": "제 업무 범위 밖의 일입니다",
+      "short_id": "bub7t93n",
+      "file": "images/bub7t93n.jpg",
+      "text": "제 업무 범위 밖의 일입니다",
+      "method": "imagegen_text",
+      "motif": "문서 클립보드",
+      "checked": true
+    },
+    {
+      "slug": "썰-풀다",
+      "short_id": "gg3zv7fu",
+      "file": "images/gg3zv7fu.jpg",
+      "text": "썰 풀다",
+      "method": "imagegen_text",
+      "motif": "겹친 말풍선",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,438 @@
+{
+  "batch": "phrase-art-22",
+  "items": [
+    {
+      "slug": "수능 금지곡",
+      "short_id": "36v9xsus",
+      "file": "images/36v9xsus.jpg",
+      "text": "수능 금지곡",
+      "method": "imagegen_text",
+      "motif": "음표가 붙은 레코드판",
+      "checked": true
+    },
+    {
+      "slug": "퇴근 눈치게임",
+      "short_id": "v7ehjawg",
+      "file": "images/v7ehjawg.jpg",
+      "text": "퇴근 눈치게임",
+      "method": "imagegen_text",
+      "motif": "시계가 달린 사무실 문",
+      "checked": true
+    },
+    {
+      "slug": "양궁 국가대표 담력훈련",
+      "short_id": "atwpe6er",
+      "file": "images/atwpe6er.jpg",
+      "text": "양궁 국가대표 담력훈련",
+      "method": "imagegen_text",
+      "motif": "양궁 과녁",
+      "checked": true
+    },
+    {
+      "slug": "물만 먹어도 살쪄요",
+      "short_id": "jskkfgcz",
+      "file": "images/jskkfgcz.jpg",
+      "text": "물만 먹어도 살쪄요",
+      "method": "imagegen_text",
+      "motif": "물이 든 컵",
+      "checked": true
+    },
+    {
+      "slug": "명절 잔소리 순위 설문",
+      "short_id": "bd5w8m5n",
+      "file": "images/bd5w8m5n.jpg",
+      "text": "명절 잔소리 순위 설문",
+      "method": "imagegen_text",
+      "motif": "설문지 클립보드",
+      "checked": true
+    },
+    {
+      "slug": "끝날 때까지 끝난 게 아니다",
+      "short_id": "mfsp5nra",
+      "file": "images/mfsp5nra.jpg",
+      "text": "끝날 때까지 끝난 게 아니다",
+      "method": "imagegen_text",
+      "motif": "야구공",
+      "checked": true
+    },
+    {
+      "slug": "검은 마법사(검마)",
+      "short_id": "56e4yxbk",
+      "file": "images/56e4yxbk.jpg",
+      "text": "검은 마법사(검마)",
+      "method": "imagegen_text",
+      "motif": "수정 구슬",
+      "checked": true
+    },
+    {
+      "slug": "새벽 기상 응원",
+      "short_id": "zjyx4gap",
+      "file": "images/zjyx4gap.jpg",
+      "text": "새벽 기상 응원",
+      "method": "imagegen_text",
+      "motif": "초승달이 든 알람시계",
+      "checked": true
+    },
+    {
+      "slug": "티어 세탁 방송",
+      "short_id": "4jvh3urf",
+      "file": "images/4jvh3urf.jpg",
+      "text": "티어 세탁 방송",
+      "method": "imagegen_text",
+      "motif": "상승 차트가 있는 모니터",
+      "checked": true
+    },
+    {
+      "slug": "오와 열을 맞추다",
+      "short_id": "uty2ddt6",
+      "file": "images/uty2ddt6.jpg",
+      "text": "오와 열을 맞추다",
+      "method": "imagegen_text",
+      "motif": "가로세로 세 줄로 맞춘 사각형",
+      "checked": true
+    },
+    {
+      "slug": "우리 강산 푸르게 푸르게",
+      "short_id": "v3gwu9s4",
+      "file": "images/v3gwu9s4.jpg",
+      "text": "우리 강산 푸르게 푸르게",
+      "method": "imagegen_text",
+      "motif": "늘푸른 나무",
+      "checked": true
+    },
+    {
+      "slug": "동기 사랑 나라 사랑",
+      "short_id": "e73stjkz",
+      "file": "images/e73stjkz.jpg",
+      "text": "동기 사랑 나라 사랑",
+      "method": "imagegen_text",
+      "motif": "악수",
+      "checked": true
+    },
+    {
+      "slug": "명절 인사 복붙 문자",
+      "short_id": "snbmrejt",
+      "file": "images/snbmrejt.jpg",
+      "text": "명절 인사 복붙 문자",
+      "method": "imagegen_text",
+      "motif": "겹쳐 놓은 봉투",
+      "checked": true
+    },
+    {
+      "slug": "생일 자정 카톡 폭탄",
+      "short_id": "pc3c6taw",
+      "file": "images/pc3c6taw.jpg",
+      "text": "생일 자정 카톡 폭탄",
+      "method": "imagegen_text",
+      "motif": "초 하나를 꽂은 생일 케이크",
+      "checked": true
+    },
+    {
+      "slug": "소리 질러 (감스트)",
+      "short_id": "p25jxxt6",
+      "file": "images/p25jxxt6.jpg",
+      "text": "소리 질러 (감스트)",
+      "method": "imagegen_text",
+      "motif": "확성기",
+      "checked": true
+    },
+    {
+      "slug": "황소 (황희찬 별명)",
+      "short_id": "4mdsjtqz",
+      "file": "images/4mdsjtqz.jpg",
+      "text": "황소 (황희찬 별명)",
+      "method": "imagegen_text",
+      "motif": "소뿔 실루엣",
+      "checked": true
+    },
+    {
+      "slug": "꿀강 / 헬강",
+      "short_id": "2p2s44t8",
+      "file": "images/2p2s44t8.jpg",
+      "text": "꿀강 / 헬강",
+      "method": "imagegen_text",
+      "motif": "펼친 교재",
+      "checked": true
+    },
+    {
+      "slug": "그래! 이 맛이야 (다시다)",
+      "short_id": "ufunynqx",
+      "file": "images/ufunynqx.jpg",
+      "text": "그래! 이 맛이야 (다시다)",
+      "method": "imagegen_text",
+      "motif": "요리 스푼과 그릇",
+      "checked": true
+    },
+    {
+      "slug": "헐크(최정)",
+      "short_id": "gek3qt6q",
+      "file": "images/gek3qt6q.jpg",
+      "text": "헐크(최정)",
+      "method": "imagegen_text",
+      "motif": "야구 배트와 공",
+      "checked": true
+    },
+    {
+      "slug": "케인-손 콤비",
+      "short_id": "gxyd2xqq",
+      "file": "images/gxyd2xqq.jpg",
+      "text": "케인-손 콤비",
+      "method": "imagegen_text",
+      "motif": "궤적을 그리는 축구공",
+      "checked": true
+    },
+    {
+      "slug": "각 잡다",
+      "short_id": "pb6sbfvx",
+      "file": "images/pb6sbfvx.jpg",
+      "text": "각 잡다",
+      "method": "imagegen_text",
+      "motif": "삼각자",
+      "checked": true
+    },
+    {
+      "slug": "밥 뭇나",
+      "short_id": "ax4w6rcv",
+      "file": "images/ax4w6rcv.jpg",
+      "text": "밥 뭇나",
+      "method": "imagegen_text",
+      "motif": "밥그릇",
+      "checked": true
+    },
+    {
+      "slug": "안 되면 되게 하라",
+      "short_id": "3gec9jy9",
+      "file": "images/3gec9jy9.jpg",
+      "text": "안 되면 되게 하라",
+      "method": "imagegen_text",
+      "motif": "언덕 위 깃발",
+      "checked": true
+    },
+    {
+      "slug": "저 푸른 초원 위에",
+      "short_id": "ubm2k8as",
+      "file": "images/ubm2k8as.jpg",
+      "text": "저 푸른 초원 위에",
+      "method": "imagegen_text",
+      "motif": "초원 위 작은 집",
+      "checked": true
+    },
+    {
+      "slug": "쫌!",
+      "short_id": "vuanssye",
+      "file": "images/vuanssye.jpg",
+      "text": "쫌!",
+      "method": "imagegen_text",
+      "motif": "들어 올린 손바닥",
+      "checked": true
+    },
+    {
+      "slug": "카톡 읽음표시 1 안 사라지는 버그",
+      "short_id": "pq2y9ycz",
+      "file": "images/pq2y9ycz.jpg",
+      "text": "카톡 읽음표시 1 안 사라지는 버그",
+      "method": "imagegen_text",
+      "motif": "겹친 빈 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "1빠",
+      "short_id": "zmsazdp5",
+      "file": "images/zmsazdp5.jpg",
+      "text": "1빠",
+      "method": "imagegen_text",
+      "motif": "작은 깃발",
+      "checked": true
+    },
+    {
+      "slug": "순간의 선택이 10년을 좌우합니다",
+      "short_id": "v3ua9b8f",
+      "file": "images/v3ua9b8f.jpg",
+      "text": "순간의 선택이 10년을 좌우합니다",
+      "method": "imagegen_text",
+      "motif": "모래시계",
+      "checked": true
+    },
+    {
+      "slug": "1차 2차 3차",
+      "short_id": "sjgzhymz",
+      "file": "images/sjgzhymz.jpg",
+      "text": "1차 2차 3차",
+      "method": "imagegen_text",
+      "motif": "세 개의 경유점",
+      "checked": true
+    },
+    {
+      "slug": "부장님 18번",
+      "short_id": "fj2qb6nf",
+      "file": "images/fj2qb6nf.jpg",
+      "text": "부장님 18번",
+      "method": "imagegen_text",
+      "motif": "노래방 마이크",
+      "checked": true
+    },
+    {
+      "slug": "고3병",
+      "short_id": "uy8wjf2h",
+      "file": "images/uy8wjf2h.jpg",
+      "text": "고3병",
+      "method": "imagegen_text",
+      "motif": "책 더미",
+      "checked": true
+    },
+    {
+      "slug": "3줄요약",
+      "short_id": "csahkf49",
+      "file": "images/csahkf49.jpg",
+      "text": "3줄요약",
+      "method": "imagegen_text",
+      "motif": "가로줄 세 개가 그려진 문서",
+      "checked": true
+    },
+    {
+      "slug": "김종민 4차원",
+      "short_id": "nf5qrzhx",
+      "file": "images/nf5qrzhx.jpg",
+      "text": "김종민 4차원",
+      "method": "imagegen_text",
+      "motif": "고리가 있는 행성",
+      "checked": true
+    },
+    {
+      "slug": "김종민 4차원 매력",
+      "short_id": "42fgw3uw",
+      "file": "images/42fgw3uw.jpg",
+      "text": "김종민 4차원 매력",
+      "method": "imagegen_text",
+      "motif": "불가능한 큐브",
+      "checked": true
+    },
+    {
+      "slug": "AGAIN 2002",
+      "short_id": "44t8rp9k",
+      "file": "images/44t8rp9k.jpg",
+      "text": "AGAIN 2002",
+      "method": "imagegen_text",
+      "motif": "축구공",
+      "checked": true
+    },
+    {
+      "slug": "FM대로 한다",
+      "short_id": "muz88878",
+      "file": "images/muz88878.jpg",
+      "text": "FM대로 한다",
+      "method": "imagegen_text",
+      "motif": "체크리스트",
+      "checked": true
+    },
+    {
+      "slug": "It's Faker",
+      "short_id": "feustvfx",
+      "file": "images/feustvfx.jpg",
+      "text": "It's Faker",
+      "method": "imagegen_text",
+      "motif": "대회 트로피",
+      "checked": true
+    },
+    {
+      "slug": "한지붕 두 가족(두산-LG)",
+      "short_id": "k6wqe4b3",
+      "file": "images/k6wqe4b3.jpg",
+      "text": "한지붕 두 가족(두산-LG)",
+      "method": "imagegen_text",
+      "motif": "한 지붕 아래의 야구장",
+      "checked": true
+    },
+    {
+      "slug": "meme-2008-5b953ad84d4f",
+      "short_id": "bqbbn9ce",
+      "file": "images/bqbbn9ce.jpg",
+      "text": "욕심쟁이 우후훗!",
+      "method": "imagegen_text",
+      "motif": "리본을 묶은 선물 상자",
+      "checked": true
+    },
+    {
+      "slug": "meme-2008-bc5b7b187f97",
+      "short_id": "rpdm5pds",
+      "file": "images/rpdm5pds.jpg",
+      "text": "누구? 누?구?",
+      "method": "imagegen_text",
+      "motif": "말풍선 속 돋보기",
+      "checked": true
+    },
+    {
+      "slug": "OMR카드 밀려쓰기",
+      "short_id": "ejr2tgqk",
+      "file": "images/ejr2tgqk.jpg",
+      "text": "OMR카드 밀려쓰기",
+      "method": "imagegen_text",
+      "motif": "타원형 마킹이 찍힌 답안지",
+      "checked": true
+    },
+    {
+      "slug": "OO장인",
+      "short_id": "7g3sudjj",
+      "file": "images/7g3sudjj.jpg",
+      "text": "OO장인",
+      "method": "imagegen_text",
+      "motif": "게임 컨트롤러",
+      "checked": true
+    },
+    {
+      "slug": "쏘니(Sonny)",
+      "short_id": "dccqkwjk",
+      "file": "images/dccqkwjk.jpg",
+      "text": "쏘니(Sonny)",
+      "method": "imagegen_text",
+      "motif": "축구화",
+      "checked": true
+    },
+    {
+      "slug": "손세이셔널(Sonsational)",
+      "short_id": "mb5ne3kw",
+      "file": "images/mb5ne3kw.jpg",
+      "text": "손세이셔널(Sonsational)",
+      "method": "imagegen_text",
+      "motif": "별똥별처럼 날아가는 축구공",
+      "checked": true
+    },
+    {
+      "slug": "초코파이 정(情)",
+      "short_id": "vvh7gfs8",
+      "file": "images/vvh7gfs8.jpg",
+      "text": "초코파이 정(情)",
+      "method": "imagegen_text",
+      "motif": "크림 단면을 보인 초콜릿 과자",
+      "checked": true
+    },
+    {
+      "slug": "일촌평",
+      "short_id": "rv4veerf",
+      "file": "images/rv4veerf.jpg",
+      "text": "일촌평",
+      "method": "imagegen_text",
+      "motif": "하트가 담긴 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "자물쇠 다이어리(비밀글)",
+      "short_id": "6rgq7gj2",
+      "file": "images/6rgq7gj2.jpg",
+      "text": "자물쇠 다이어리(비밀글)",
+      "method": "imagegen_text",
+      "motif": "자물쇠가 달린 다이어리",
+      "checked": true
+    },
+    {
+      "slug": "투데이(오늘 방문자수)",
+      "short_id": "rv95a7gb",
+      "file": "images/rv95a7gb.jpg",
+      "text": "투데이(오늘 방문자수)",
+      "method": "imagegen_text",
+      "motif": "기계식 방문자 계수기",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

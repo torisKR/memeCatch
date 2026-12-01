@@ -1,0 +1,597 @@
+{
+ "batch": "phrase-art-20",
+ "memes": [
+  {
+   "slug": "을질",
+   "short_id": "d7uutc8q",
+   "title": "을질",
+   "aliases": [],
+   "summary": "약자인 을이 갑에게 소심하게 되갚는 소소한 저항",
+   "usage_note": "갑질에 대한 통쾌한 대응 사례를 이야기할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "익절",
+   "short_id": "e2sqrhbv",
+   "title": "익절",
+   "aliases": [],
+   "summary": "손절의 반대로 이익을 실현하며 매도하는 것을 뜻하는 투자 신조어",
+   "usage_note": "일상 대화에서 관계 정리 비유로도 자연스럽게 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "짬밥",
+   "short_id": "3dmeeqmu",
+   "title": "짬밥",
+   "aliases": [
+    "짬"
+   ],
+   "summary": "군대 서열·경력을 뜻하는 은어에서 나온 일상 표현",
+   "usage_note": "연차·경력을 뜻하는 일상 표현으로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "찐팬",
+   "short_id": "92tdev6m",
+   "title": "찐팬",
+   "aliases": [],
+   "summary": "진심으로 애정을 쏟는 진짜 팬을 가리키는 말",
+   "usage_note": "애정과 진정성을 강조하는 긍정적 표현으로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "코시",
+   "short_id": "e7bku5ud",
+   "title": "코시",
+   "aliases": [
+    "한국시리즈"
+   ],
+   "summary": "한국시리즈를 줄여 부르는 야구 팬들의 은어",
+   "usage_note": "캐주얼한 대화에서 사용, 공식 자리에서는 풀네임 권장",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "트수",
+   "short_id": "y9vyy3me",
+   "title": "트수",
+   "aliases": [],
+   "summary": "트위치 시청자를 가리키는 줄임말",
+   "usage_note": "무난하게 쓸 수 있는 기본 은어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "팬싸",
+   "short_id": "cn2ejr3s",
+   "title": "팬싸",
+   "aliases": [],
+   "summary": "팬사인회를 줄여 부르는 말",
+   "usage_note": "팬덤 내 기본 용어로 누구나 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "필승",
+   "short_id": "hztr5gxn",
+   "title": "필승",
+   "aliases": [],
+   "summary": "군대에서 상급자에게 하는 경례 구호이자 인사말",
+   "usage_note": "군필자 사이 인사 개그로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "화력",
+   "short_id": "y25z62gt",
+   "title": "화력",
+   "aliases": [],
+   "summary": "팬덤이 스트리밍·투표 등에 쏟는 활동력을 가리키는 말",
+   "usage_note": "팬덤 규모·응집력을 칭찬하는 맥락에서 주로 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "곱버스",
+   "short_id": "7v5c8e6t",
+   "title": "곱버스",
+   "aliases": [],
+   "summary": "지수 하락에 곱절로 베팅하는 인버스 레버리지 ETF 별명",
+   "usage_note": "고위험 상품에 대한 경계·농담으로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "근손실",
+   "short_id": "5b6a9r8g",
+   "title": "근손실",
+   "aliases": [
+    "근손실 온다"
+   ],
+   "summary": "운동을 며칠 쉬면 근육이 빠진다는 헬스인의 불안을 담은 유행어",
+   "usage_note": "과장된 농담 표현으로 통용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "꾹꾹이",
+   "short_id": "q6j25ans",
+   "title": "꾹꾹이",
+   "aliases": [],
+   "summary": "고양이가 앞발로 부드러운 곳을 누르는 행동을 이르는 말",
+   "usage_note": "귀여운 상황 묘사용, 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "눈바디",
+   "short_id": "ym8rgzsb",
+   "title": "눈바디",
+   "aliases": [
+    "눈바디 체크"
+   ],
+   "summary": "체중계 숫자 대신 눈으로 몸 변화를 확인하는 헬스 용어",
+   "usage_note": "무난하게 쓸 수 있는 헬스 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "드가자",
+   "short_id": "25egawe4",
+   "title": "드가자",
+   "aliases": [
+    "드가자아"
+   ],
+   "summary": "힘찬 시작·도전을 외치는 인터넷 구호",
+   "usage_note": "응원·시작 구호로 무난하게 사용, 다만 다소 오래된 느낌을 줄 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "머시마",
+   "short_id": "55gk6f4h",
+   "title": "머시마",
+   "aliases": [],
+   "summary": "남자아이·젊은 남성을 부르는 경상도 사투리 호칭",
+   "usage_note": "가벼운 놀림이나 친근함 표현에 무난하게 쓸 수 있다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "메린이",
+   "short_id": "vkhjhxjy",
+   "title": "메린이",
+   "aliases": [
+    "메이플린이"
+   ],
+   "summary": "메이플스토리 초보 유저를 이르는 합성어",
+   "usage_note": "스스로 초보임을 밝힐 때 주로 쓰며, 타인 비하로 쓰면 다소 무례할 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "물렸다",
+   "short_id": "fm98tgwm",
+   "title": "물렸다",
+   "aliases": [
+    "물림"
+   ],
+   "summary": "매수 후 가격이 하락해 손실 상태로 팔지 못하는 상황을 뜻하는 은어",
+   "usage_note": "자기 손실 상황을 가볍게 웃으며 얘기할 때 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "물타기",
+   "short_id": "xkn29c6h",
+   "title": "물타기",
+   "aliases": [
+    "물타기 신공"
+   ],
+   "summary": "손실 난 종목을 추가 매수해 평균단가를 낮추는 투자 전략",
+   "usage_note": "투자 손실 상황을 자조적으로 표현할 때 사용, 비하 의미 없음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "박스피",
+   "short_id": "7vzfedd4",
+   "title": "박스피",
+   "aliases": [],
+   "summary": "코스피가 오래 박스권에 갇혀 정체된 상태를 부르는 자조 표현",
+   "usage_note": "국내 증시를 논할 때 무난하게 쓸 수 있는 자조 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "벌크업",
+   "short_id": "nd2mpvhx",
+   "title": "벌크업",
+   "aliases": [
+    "벌크업 시즌"
+   ],
+   "summary": "근육량을 늘리려 일부러 증량하는 웨이트 트레이닝 용어",
+   "usage_note": "표준 헬스 용어라 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "사기캐",
+   "short_id": "2qydeur7",
+   "title": "사기캐",
+   "aliases": [
+    "op캐"
+   ],
+   "summary": "게임 밸런스를 깨뜨릴 만큼 강력한 캐릭터를 가리키는 은어",
+   "usage_note": "게임 밸런스 논쟁 맥락에서 자주 쓰임",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "싸지방",
+   "short_id": "rhtpxy58",
+   "title": "싸지방",
+   "aliases": [
+    "사이버지식정보방"
+   ],
+   "summary": "병사들이 이용하는 군부대 내 인터넷 PC방을 뜻하는 은어",
+   "usage_note": "군필자들의 애환을 담은 표현으로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "야근각",
+   "short_id": "7k7uaq3g",
+   "title": "야근각",
+   "aliases": [],
+   "summary": "야근을 하게 될 것 같은 조짐을 예감할 때 쓰는 말",
+   "usage_note": "동료끼리 상황 공유용으로 가볍게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "오빠야",
+   "short_id": "t2dxbdyb",
+   "title": "오빠야",
+   "aliases": [],
+   "summary": "경상도 억양이 밴 애교조의 '오빠' 호칭",
+   "usage_note": "친근하고 귀여운 뉘앙스로 무난하게 쓸 수 있다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "우다다",
+   "short_id": "pb8j2umt",
+   "title": "우다다",
+   "aliases": [],
+   "summary": "고양이가 갑자기 집안을 질주하는 행동을 이르는 말",
+   "usage_note": "귀여운 상황 묘사용, 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "입덕각",
+   "short_id": "cm7khbxz",
+   "title": "입덕각",
+   "aliases": [],
+   "summary": "새로운 대상에 팬이 될 조짐이 보이는 상황",
+   "usage_note": "새로운 관심사에 빠지기 직전 상태를 가볍게 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "지게꾼",
+   "short_id": "nnzetrxy",
+   "title": "지게꾼",
+   "aliases": [
+    "지게러",
+    "부캐 지게꾼"
+   ],
+   "summary": "부캐릭터로 재료·골드만 파밍하는 던파 유저 문화 용어",
+   "usage_note": "반복 파밍 노동을 자조적으로 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "직인다",
+   "short_id": "jf6vpr6e",
+   "title": "직인다",
+   "aliases": [],
+   "summary": "'죽인다(대단하다)'를 뜻하는 경상도 억양 감탄 표기",
+   "usage_note": "감탄 표현으로 가볍게 쓰기 좋으나 원어 '죽인다'가 거친 표현이라 격식 자리는 지양한다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "탄단지",
+   "short_id": "4sjwk39g",
+   "title": "탄단지",
+   "aliases": [],
+   "summary": "탄수화물·단백질·지방 비율을 뜻하는 다이어트 식단 용어",
+   "usage_note": "무난한 표준 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "팀바팀",
+   "short_id": "46wz674m",
+   "title": "팀바팀",
+   "aliases": [],
+   "summary": "회사 문화·분위기가 팀마다 크게 다르다는 신조어",
+   "usage_note": "부서·팀 간 문화 차이를 이야기할 때 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "팬아트",
+   "short_id": "gj6bpnh7",
+   "title": "팬아트",
+   "aliases": [],
+   "summary": "팬이 최애를 그림·일러스트로 그려 만드는 2차창작",
+   "usage_note": "애정 표현으로 무난하게 쓰이는 긍정적 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "포방부",
+   "short_id": "9u8d45un",
+   "title": "포방부",
+   "aliases": [],
+   "summary": "포병 화력 위주 투자를 선호한다는 뜻에서 국방부를 부르는 별명",
+   "usage_note": "밀리터리 마니아 사이에서 통하는 니치 유머, 일반인에겐 설명 필요",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "핵인정",
+   "short_id": "pe8zbhy8",
+   "title": "핵인정",
+   "aliases": [],
+   "summary": "강하게 동의한다는 뜻의 댓글 강조 표현",
+   "usage_note": "가볍게 공감 표현으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "행님아",
+   "short_id": "3efkgwnf",
+   "title": "행님아",
+   "aliases": [],
+   "summary": "형·오빠를 친근하게 부르는 경상도·부산 사투리 호칭",
+   "usage_note": "친근한 손윗사람 호칭으로 무난하나 격식 있는 자리에는 부적절하다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "군대리아",
+   "short_id": "e7uvpzpf",
+   "title": "군대리아",
+   "aliases": [
+    "군대버거"
+   ],
+   "summary": "군대 짬밥 햄버거를 부르는 별명, 롯데리아 패러디 조어",
+   "usage_note": "군필자들 사이에서 자조 섞인 향수 표현으로 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "다나까체",
+   "short_id": "hcu9wvpe",
+   "title": "다나까체",
+   "aliases": [
+    "다나까 말투"
+   ],
+   "summary": "군대식으로 '~다', '~까'로 끝맺는 딱딱한 존댓말 말투",
+   "usage_note": "전역자 특유의 말투를 유머로 놀릴 때 사용, 비하 의도 없이 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "린매스업",
+   "short_id": "a3s2kbyu",
+   "title": "린매스업",
+   "aliases": [],
+   "summary": "체지방 증가 없이 근육량만 늘리려는 한국식 조어 다이어트 용어",
+   "usage_note": "헬스 관련 대화에서 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "말년병장",
+   "short_id": "nnykebp2",
+   "title": "말년병장",
+   "aliases": [
+    "말년"
+   ],
+   "summary": "전역을 앞둔 병장의 여유롭고 느긋한 태도를 가리키는 은어",
+   "usage_note": "가벼운 놀림 표현으로 무난하나 실제 업무 태도 지적엔 톤 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "복도통신",
+   "short_id": "wkb6pny9",
+   "title": "복도통신",
+   "aliases": [],
+   "summary": "공식 발표 전 복도·탕비실에서 도는 사내 소문",
+   "usage_note": "사내 소문 문화를 가볍게 이야기할 때 무난하게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "수능한파",
+   "short_id": "z7mtejyy",
+   "title": "수능한파",
+   "aliases": [],
+   "summary": "수능 날마다 유독 추워지는 날씨를 가리키는 연례 화제",
+   "usage_note": "날씨 관련 잡담으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "요요현상",
+   "short_id": "es8pypaj",
+   "title": "요요현상",
+   "aliases": [
+    "요요"
+   ],
+   "summary": "다이어트 후 체중이 원래대로 돌아가거나 더 느는 현상",
+   "usage_note": "무난한 일상 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "잉꼬부부",
+   "short_id": "5qcmrd4d",
+   "title": "잉꼬부부",
+   "aliases": [],
+   "summary": "사이좋은 부부를 새에 빗댄 전통 표현",
+   "usage_note": "칭찬 표현으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "짬타이거",
+   "short_id": "jfsn6y9q",
+   "title": "짬타이거",
+   "aliases": [],
+   "summary": "군부대에서 병사들이 챙겨 먹이며 키우는 고양이",
+   "usage_note": "훈훈한 밈으로 어디서나 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "취업깡패",
+   "short_id": "cx9drbcf",
+   "title": "취업깡패",
+   "aliases": [],
+   "summary": "취업에 유리한 전공이나 자격증을 이르는 대학가 은어",
+   "usage_note": "특정 전공을 무시하는 뉘앙스로 번질 수 있어 맥락 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "치즈불닭",
+   "short_id": "7cd33deb",
+   "title": "치즈불닭",
+   "aliases": [
+    "불닭치즈범벅",
+    "불닭 치즈 조합"
+   ],
+   "summary": "불닭볶음면에 치즈를 올려 매운맛을 중화하는 조합",
+   "usage_note": "매운맛 완화 팁으로 캐주얼하게 언급되는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "학점세탁",
+   "short_id": "sqa9aztg",
+   "title": "학점세탁",
+   "aliases": [
+    "학점 세탁"
+   ],
+   "summary": "낮은 학점을 재수강으로 좋게 바꾸는 행위",
+   "usage_note": "부정적 뉘앙스 없이 학사 전략 얘기할 때 무난",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "핵과금러",
+   "short_id": "99g2kag9",
+   "title": "핵과금러",
+   "aliases": [
+    "현질러"
+   ],
+   "summary": "게임 내 아이템 구매에 많은 현금을 쓰는 유저를 가리키는 은어",
+   "usage_note": "자조적으로 자기 자신을 가리킬 때도 많이 씀",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "로그인했다",
+   "short_id": "23ps8y4t",
+   "title": "로그인했다",
+   "aliases": [],
+   "summary": "조용하던 선수가 갑자기 활약하기 시작했다는 뜻의 게임 커뮤니티 표현.",
+   "usage_note": "선수의 뒤늦은 활약을 가볍게 놀리듯 표현할 때 무난하게 사용 가능.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "민족대이동",
+   "short_id": "u45bpvf8",
+   "title": "민족대이동",
+   "aliases": [
+    "귀성길 정체"
+   ],
+   "summary": "명절마다 반복되는 전국적 귀성·귀경 행렬",
+   "usage_note": "가족·직장 어디서나 무난하게 쓸 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "헬스타그램",
+   "short_id": "jmc2nzxt",
+   "title": "헬스타그램",
+   "aliases": [],
+   "summary": "인스타그램에 운동·식단 인증을 올리는 헬스인 문화",
+   "usage_note": "무난한 SNS 용어",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

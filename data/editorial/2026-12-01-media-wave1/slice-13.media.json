@@ -1,0 +1,494 @@
+{
+  "slice": 13,
+  "checked_at": "2026-11-30T17:35:41.727Z",
+  "results": [
+    {
+      "meme_slug": "꽃할배",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=7YLwJaQPw2Q",
+          "platform": "youtube",
+          "external_id": "7YLwJaQPw2Q",
+          "title": "꽃보다할배 Ep.1 : 1화 예고, 진짜 어른들의 여행이야기!",
+          "channel_name": "tvN Joy",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "tvN Joy 공식 채널의 '꽃보다할배' 1화 예고(2013-07-02, 7월 5일 첫방송 안내). 별칭의 대상인 프로그램 자체가 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "냐냐냥",
+      "decision": "none",
+      "note": "[이미지] 카카오톡 대화 캡처에서 퍼진 말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "롤린이",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "분깨미",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "빅블러",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "쓱데이",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=rGvyk1LeKsc",
+          "platform": "youtube",
+          "external_id": "rGvyk1LeKsc",
+          "title": "2021년 신세계라인 혜택경쟁, 대한민국 쓱데이 Coming soon",
+          "channel_name": "SSG닷컴",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "SSG닷컴 공식 '2021년 신세계라인 혜택경쟁, 대한민국 쓱데이'(2021-10-13). 신세계그룹이 내건 쓱데이 행사 광고 자체이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "아자스",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "취준생",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "탕진잼",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "퇴준생",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "트잉여",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "고자라니",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=9H_SuFiC85k (SBS 빽드 '야인시대 64회 심영, 고자라니!', 2003-03-04 방송분, 1080p). oEmbed가 401이라 임베드 불가."
+    },
+    {
+      "meme_slug": "동공지진",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "말차코어",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "무민세대",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "미코노미",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "안방수니",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "운은진짜",
+      "decision": "none",
+      "note": "[미확인] 스트리머 조강현 방송 발언이라 클립을 못 찾았다."
+    },
+    {
+      "meme_slug": "종노플예",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "청무피사",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "패닉바잉",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "포포몬쓰",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=_gbkhqfYZoc",
+          "platform": "youtube",
+          "external_id": "_gbkhqfYZoc",
+          "title": "[#신서유기] 강호동의 경이로운 짜장면 포포몬쓰✨ 야무진 곱빼기 클리어부터 가슴 웅장한 명언 마무리까지.. | #신서유기8",
+          "channel_name": "tvN D ENT",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "tvN D ENT 공식 신서유기8 하이라이트 13분(2021 업로드). 제목이 '짜장면 포포몬쓰'로 강호동의 먹는 장면 전체가 해당 자막 장면이다. 자막 트랙이 없어 정확한 시각은 확인 못 했다. 포포몬쓰가 처음 나온 시즌1 영상은 아니다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "폭풍흡입",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "정신줄놓다",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "감축하옵니다",
+      "decision": "none",
+      "note": "[미확인] MBC 허준 공식 클립을 검색에서 찾지 못했다."
+    },
+    {
+      "meme_slug": "동학개미운동",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "갑차기스러운데",
+      "decision": "none",
+      "note": "[이미지] X 메시지 캡처에서 퍼진 오타 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "뿌직뿌직방구뿡뿡띠",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=6H6bx2YqcOM (고세구 채널 '이세돌 방구소리 비교' 8분). 자막이 없어 해당 표현이 나오는지 확인하지 못했다."
+    },
+    {
+      "meme_slug": "함정카드 발동",
+      "decision": "none",
+      "note": "[미확인] 유희왕 한국어 더빙 공식 클립을 못 찾았다(검색 결과는 개인 업로드)."
+    },
+    {
+      "meme_slug": "골든벨을 울려라",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=Epv_8OxmMT8 (KBS LIFE 공식 '역대 골든벨 50번째 문제 모음' 13분). 모음 편집본이라 넣지 않았다."
+    },
+    {
+      "meme_slug": "페이커는 늙지 않는다",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "동결건조-밈",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "달콤술사-웃음소리",
+      "decision": "none",
+      "note": "[미확인] TFT 달콤술사 효과음 영상을 못 찾았다."
+    },
+    {
+      "meme_slug": "신서유기-끝!",
+      "decision": "none",
+      "note": "[미확인] 신서유기 '끝!' 마무리 장면을 담은 공식 클립을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "비주얼 깡패",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "화수분 야구",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "히딩크 매직",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "도파민 디톡스",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "천재는 노력하는 자를 이길 수 없다",
+      "decision": "none",
+      "note": "[미확인] 나루토 한국어 공식 클립을 못 찾았다."
+    },
+    {
+      "meme_slug": "정의의 이름으로 널 용서치 않겠다",
+      "decision": "none",
+      "note": "[미확인] 세일러문 한국어 더빙 공식 클립을 못 찾았다(검색 결과는 개인 업로드 오프닝)."
+    },
+    {
+      "meme_slug": "손웅정 기본기 어록",
+      "decision": "none",
+      "note": "[미확인] 손웅정 인터뷰·저서 어록이라 단일 공식 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "진실은 언제나 하나",
+      "decision": "none",
+      "note": "[미확인] 명탐정 코난 한국어 더빙 공식 클립을 못 찾았다."
+    },
+    {
+      "meme_slug": "역전의 명수(해태 타이거즈)",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "야생마 (이천수)",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "하삼체(~하삼)",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "블로그-제목-밈",
+      "decision": "none",
+      "note": "[이미지] X 감성 문장 캡처에서 퍼진 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "규현법·라미란법",
+      "decision": "none",
+      "note": "[미확인] tvN Joy 놀라운 토요일 공식 클립은 있으나 규현법·라미란법 장면을 확인한 클립이 없다."
+    },
+    {
+      "meme_slug": "직관 필패요정",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "나는 호카게가 될 남자다",
+      "decision": "none",
+      "note": "[미확인] 나루토 한국어 공식 클립을 못 찾았다."
+    },
+    {
+      "meme_slug": "나는 해적왕이 될 사나이다",
+      "decision": "none",
+      "note": "[미확인] 원피스 한국어 더빙 공식 클립을 못 찾았다."
+    },
+    {
+      "meme_slug": "나는 아직 배가 고프다",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=Q6cZsBXJjtw (KBS 뉴스 2022 히딩크 단독 인터뷰, '아직 배고프다' 회고). 2002년 당시 발언 장면이 아니라 넣지 않았다."
+    },
+    {
+      "meme_slug": "에타 (에브리타임)",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "이게-탑이고-이게-플레이메이킹이고",
+      "decision": "none",
+      "note": "[미확인] 스트리머 방송 자화자찬 발언이라 클립을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "내 턴, 드로우!",
+      "decision": "none",
+      "note": "[미확인] 유희왕 한국어 더빙 공식 클립을 못 찾았다(검색 결과는 개인 업로드)."
+    },
+    {
+      "meme_slug": "쇼미더머니9-샤라웃",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=xtG_ICZ6ehY",
+          "platform": "youtube",
+          "external_id": "xtG_ICZ6ehY",
+          "title": "[ENG] SMTM9 [1회] 이센스의 샤라웃! 조커 래퍼, 바이스벌사 @1차 예선 EP.1 201016 | Mnet 201016 방송",
+          "channel_name": "Mnet TV",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "Mnet 공식 '쇼미더머니9' 1회 클립(2020-10-16) 제목이 '이센스의 샤라웃!'. 힙합 용어 샤라웃이 한국 방송에서 유행한 사례라 usage_example."
+        }
+      ]
+    },
+    {
+      "meme_slug": "옛날에-OO가-있었은",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "알쓸OO잡 접두어",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "OO가-되",
+      "decision": "none",
+      "note": "[이미지] 카카오톡 상황극 캡처에서 퍼진 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "S.E.S-해체",
+      "decision": "none",
+      "note": "[미확인] 2002년 해체 발표 관련 공식 영상을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "스웨그 (SWAG)",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "V가-아니면-달리지마",
+      "decision": "none",
+      "note": "[미확인] 2000년 광고 영상은 개인 업로드뿐이다(예: https://www.youtube.com/watch?v=fV72c6vSvzE). 한국타이어 공식 업로드를 못 찾았다."
+    },
+    {
+      "meme_slug": "냥줍",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "미생",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "줍줍",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "편맥",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "냥테크",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "댓림픽",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "많관부",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "알테쉬",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "확찐자",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "먹스타그램",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "이세계아이돌 신드롬",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=fgSXAKsq-Vo (이세계아이돌 리와인드 공식 MV). 음원차트 정복 현상이 담긴 영상은 아니며 영상은 이세계아이돌(이세돌)에 배정했다."
+    },
+    {
+      "meme_slug": "이세계아이돌(이세돌)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=fgSXAKsq-Vo",
+          "platform": "youtube",
+          "external_id": "fgSXAKsq-Vo",
+          "title": "이세계아이돌 (ISEGYE IDOL) - 리와인드 (RE:WIND) Official MV",
+          "channel_name": "왁타버스 WAKTAVERSE",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "이세계아이돌 데뷔곡 '리와인드' 공식 MV(왁타버스 공식, 2021-12-21). 설명 Vocal에 여섯 멤버와 우왁굳 제작이 적혀 그룹 자체가 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "흑백요리사 신드롬",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=vebF7wUQLMo",
+          "platform": "youtube",
+          "external_id": "vebF7wUQLMo",
+          "title": "흑백요리사: 요리 계급 전쟁 | 공식 예고편 | 넷플릭스",
+          "channel_name": "Netflix Korea 넷플릭스 코리아",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "넷플릭스 코리아 공식 '흑백요리사: 요리 계급 전쟁' 예고편(2024-09-03). 신드롬을 일으킨 프로그램 자체의 공식 영상이며 신드롬 현상을 담은 영상은 아니다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "미스터트롯 신드롬(영웅시대)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=HscWr4H4jZI",
+          "platform": "youtube",
+          "external_id": "HscWr4H4jZI",
+          "title": "♨참가자 견제 1순위♨ 노사연 기립박수↗ 임영웅 ‘바램’ ♫",
+          "channel_name": "TVCHOSUN - TV조선",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "TV조선 공식 '내일은 미스터트롯' 1회(2020-01-02) 임영웅 '바램' 무대 클립. 영웅시대 팬덤의 계기가 된 프로그램 무대이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "쿠키런킹덤-신드롬",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=3gguVLkgs9U",
+          "platform": "youtube",
+          "external_id": "3gguVLkgs9U",
+          "title": "[쿠키런: 킹덤] 애니메이션 트레일러 (PV)",
+          "channel_name": "쿠키런: 킹덤",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "쿠키런: 킹덤 공식 채널의 애니메이션 PV(2020-12-04, 출시 직전). 게임 자체의 공식 영상이며 출시 후 흥행 현상을 담은 영상은 아니다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "봉숭아학당-갤러리-정---웨이러-미닛!",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=vCY5iQIJkEU (KBS 크큭티비 봉숭아학당 202회, 2003-09-14 방송, 18분). '웨이러 미닛' 시각·자막을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "개그콘서트-첫-방송",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=mcgs5LW5L-A (KBS 크큭티비 개그콘서트 1회 풀 VOD, 51분). 30분이 넘어 넣지 않았다."
+    },
+    {
+      "meme_slug": "메타버스 열풍",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "밀어주기 논란",
+      "decision": "none",
+      "note": "[유행어] 신조어·유행어·개념 용어라 유래 영상이 없다."
+    }
+  ]
+}

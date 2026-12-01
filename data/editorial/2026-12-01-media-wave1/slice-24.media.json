@@ -1,0 +1,264 @@
+{
+  "slice": 24,
+  "checked_at": "2026-11-30T17:44:14.010Z",
+  "results": [
+    {
+      "meme_slug": "검은 마법사(검마)",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "새벽 기상 응원",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "티어 세탁 방송",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오와 열을 맞추다",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "우리 강산 푸르게 푸르게",
+      "decision": "none",
+      "note": "[미확인] 유한킴벌리 공식 광고의 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "동기 사랑 나라 사랑",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "명절 인사 복붙 문자",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "생일 자정 카톡 폭탄",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "소리 질러 (감스트)",
+      "decision": "none",
+      "note": "[미확인] 감스트 본인 채널 방송에서 해당 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "안습 (안구에 습기)",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "황소 (황희찬 별명)",
+      "decision": "none",
+      "note": "[미확인] 공식 영상에서 별명이 나오는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "꿀강 / 헬강",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "그래! 이 맛이야 (다시다)",
+      "decision": "none",
+      "note": "[미확인] CJ 공식 다시다 광고(https://www.youtube.com/watch?v=Te9n1ekHkPE, 1975년)는 SD(maxres 404)이고 해당 카피 확인도 못 했다."
+    },
+    {
+      "meme_slug": "헐크(최정)",
+      "decision": "none",
+      "note": "[미확인] KBO·SSG 공식 영상에서 별명이 나오는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "케인-손 콤비",
+      "decision": "none",
+      "note": "[미확인] 토트넘·프리미어리그 공식 영상에서 콤비 기록 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "각 잡다",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "밥 뭇나",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "안 되면 되게 하라",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "저 푸른 초원 위에",
+      "decision": "none",
+      "note": "[미확인] 남진 공식 음원 영상은 정지 이미지 아트 트랙뿐이고 방송 무대 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "쫌!",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "카톡 읽음표시 1 안 사라지는 버그",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "1빠",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "순간의 선택이 10년을 좌우합니다",
+      "decision": "none",
+      "note": "[미확인] LG 공식 광고 업로드를 찾지 못했다."
+    },
+    {
+      "meme_slug": "명수는 12살",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=0K0ZyXsupgs",
+          "platform": "youtube",
+          "external_id": "0K0ZyXsupgs",
+          "title": "Infinite Challenge, Twelve(1) #05, 명수는 12살(1) 20111203",
+          "channel_name": "MBCentertainment",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 공식 채널 MBCentertainment의 〈무한도전〉 EP278(2011-12-03 방송) '명수는 12살(1)' 클립(4:00). 설명이 방송일과 회차를 밝히며 제목이 곧 밈의 원본 에피소드다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "1차 2차 3차",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "부장님 18번",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "고3병",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "3줄요약",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "김종민 4차원",
+      "decision": "none",
+      "note": "[미확인] KBS 1박 2일 공식 영상에서 특정 장면을 확정하지 못했다."
+    },
+    {
+      "meme_slug": "김종민 4차원 매력",
+      "decision": "none",
+      "note": "[미확인] KBS 1박 2일 공식 영상에서 특정 장면을 확정하지 못했다."
+    },
+    {
+      "meme_slug": "AGAIN 2002",
+      "decision": "none",
+      "note": "[미확인] 대한축구협회·방송사 공식 영상에서 문구가 나오는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "FM대로 한다",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "It's Faker",
+      "decision": "none",
+      "note": "[미확인] LoL Esports 공식 영상에서 해당 감탄 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "한지붕 두 가족(두산-LG)",
+      "decision": "none",
+      "note": "[미확인] KBO 공식 영상에서 대표 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "meme-2008-5b953ad84d4f",
+      "decision": "none",
+      "note": "[미확인] 올끌 영상(https://www.youtube.com/watch?v=vU0jsqwLSes)은 제목에만 문구가 있고 15분 중 해당 구간을 확인하지 못해 조정자가 제외했다."
+    },
+    {
+      "meme_slug": "meme-2008-741f4917028b",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Pvcz4S61AP4",
+          "platform": "youtube",
+          "external_id": "Pvcz4S61AP4",
+          "title": "[크큭티비] 봉숭아학당 : 465회 노브레이크 엔터테인먼트 대표 한민관입니다잉 #한민관 #여행 #개콘",
+          "channel_name": "KBS COMEDY: 크큭티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS COMEDY 크큭티비(KBS 공식)의 〈개그콘서트〉 봉숭아학당 465회(2008-10-05 방영) 한민관 코너(20:08). 설명이 출연자에 한민관을 포함하고 제목이 '노브레이크 엔터테인먼트 대표 한민관'이다. 유행어가 나오는 구간 시각은 확인하지 못했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "meme-2008-bc5b7b187f97",
+      "decision": "none",
+      "note": "[미확인] KBS COMEDY 후보는 왕비호 모음본(https://www.youtube.com/watch?v=7vJQPzf4e1Y)뿐이라 쓰지 않았다."
+    },
+    {
+      "meme_slug": "OMR카드 밀려쓰기",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "쏘니(Sonny)",
+      "decision": "none",
+      "note": "[미확인] 토트넘 공식 영상에서 애칭이 나오는 장면을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "손세이셔널(Sonsational)",
+      "decision": "none",
+      "note": "[미확인] 토트넘 공식 SNS 게시물이 원본이라 유튜브 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "초코파이 정(情)",
+      "decision": "none",
+      "note": "[미확인] 오리온 공식 초코파이 정 광고(https://www.youtube.com/watch?v=cCslvOewDHE 등)는 SD(maxres 404)다."
+    },
+    {
+      "meme_slug": "일촌평",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "판다월드 개장",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=v4V0k2rKffw",
+          "platform": "youtube",
+          "external_id": "v4V0k2rKffw",
+          "title": "\"판다 보러 왔어요\"…빗속에도 몰린 사람들 '북적북적' / SBS",
+          "channel_name": "SBS 뉴스",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 뉴스 공식 채널의 2016-04-21 보도(1:34). 설명이 중국이 선물한 판다 한 쌍이 오늘부터 일반 관람객에게 공개돼 6천 명 넘게 몰렸다고 밝힌다. 설명에 에버랜드 표기는 없고 도입 시기와 장소는 입력 설명으로 대조했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "자물쇠 다이어리(비밀글)",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "투데이(오늘 방문자수)",
+      "decision": "none",
+      "note": "[유행어] 은어·관용구·사내·문화 표현이라 유래 영상이 없다."
+    }
+  ]
+}

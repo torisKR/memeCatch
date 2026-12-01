@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-1",
+  "items": [
+    {
+      "slug": "뇌피셜",
+      "short_id": "92kpsrma",
+      "file": "images/92kpsrma.jpg",
+      "text": "뇌피셜",
+      "method": "imagegen_text",
+      "motif": "생각 구름",
+      "checked": true
+    },
+    {
+      "slug": "누칼협",
+      "short_id": "qua4sabb",
+      "file": "images/qua4sabb.jpg",
+      "text": "누칼협",
+      "method": "imagegen_text",
+      "motif": "두 갈래 방향 표지",
+      "checked": true
+    },
+    {
+      "slug": "댕댕이",
+      "short_id": "5jysgx3d",
+      "file": "images/5jysgx3d.jpg",
+      "text": "댕댕이",
+      "method": "imagegen_text",
+      "motif": "강아지 발바닥",
+      "checked": true
+    },
+    {
+      "slug": "도파민",
+      "short_id": "fzpg37a6",
+      "file": "images/fzpg37a6.jpg",
+      "text": "도파민",
+      "method": "imagegen_text",
+      "motif": "번개",
+      "checked": true
+    },
+    {
+      "slug": "동수칸",
+      "short_id": "xs8gfxnv",
+      "file": "images/xs8gfxnv.jpg",
+      "text": "동수칸",
+      "method": "imagegen_text",
+      "motif": "방송 마이크",
+      "checked": true
+    },
+    {
+      "slug": "뒷광고",
+      "short_id": "tpzes9t5",
+      "file": "images/tpzes9t5.jpg",
+      "text": "뒷광고",
+      "method": "imagegen_text",
+      "motif": "반쯤 접힌 가격표",
+      "checked": true
+    },
+    {
+      "slug": "드루와",
+      "short_id": "n7w4an8b",
+      "file": "images/n7w4an8b.jpg",
+      "text": "드루와",
+      "method": "imagegen_text",
+      "motif": "열린 문",
+      "checked": true
+    },
+    {
+      "slug": "딸바보",
+      "short_id": "fswgagb7",
+      "file": "images/fswgagb7.jpg",
+      "text": "딸바보",
+      "method": "imagegen_text",
+      "motif": "큰 하트가 작은 하트를 감싼 모양",
+      "checked": true
+    },
+    {
+      "slug": "라을라",
+      "short_id": "4qy999u6",
+      "file": "images/4qy999u6.jpg",
+      "text": "라을라",
+      "method": "imagegen_text",
+      "motif": "하품을 나타내는 공기 곡선",
+      "checked": true
+    },
+    {
+      "slug": "레게노",
+      "short_id": "83wpksf4",
+      "file": "images/83wpksf4.jpg",
+      "text": "레게노",
+      "method": "imagegen_text",
+      "motif": "별을 새긴 트로피",
+      "checked": true
+    },
+    {
+      "slug": "만찢남",
+      "short_id": "4xtm9emu",
+      "file": "images/4xtm9emu.jpg",
+      "text": "만찢남",
+      "method": "imagegen_text",
+      "motif": "가운데가 찢어진 만화 칸",
+      "checked": true
+    },
+    {
+      "slug": "몸테크",
+      "short_id": "mg5xfe4g",
+      "file": "images/mg5xfe4g.jpg",
+      "text": "몸테크",
+      "method": "imagegen_text",
+      "motif": "작은 집",
+      "checked": true
+    },
+    {
+      "slug": "무물보",
+      "short_id": "pb57adjq",
+      "file": "images/pb57adjq.jpg",
+      "text": "무물보",
+      "method": "imagegen_text",
+      "motif": "점이 있는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "버카충",
+      "short_id": "uw25dkjp",
+      "file": "images/uw25dkjp.jpg",
+      "text": "버카충",
+      "method": "imagegen_text",
+      "motif": "버스가 새겨진 교통카드",
+      "checked": true
+    },
+    {
+      "slug": "번아웃",
+      "short_id": "9hx33p29",
+      "file": "images/9hx33p29.jpg",
+      "text": "번아웃",
+      "method": "imagegen_text",
+      "motif": "배터리 잔량 한 칸",
+      "checked": true
+    },
+    {
+      "slug": "브실골",
+      "short_id": "ksbbx9pt",
+      "file": "images/ksbbx9pt.jpg",
+      "text": "브실골",
+      "method": "imagegen_text",
+      "motif": "낮은 단이 있는 시상대",
+      "checked": true
+    },
+    {
+      "slug": "뽀샤시",
+      "short_id": "6fwkea2n",
+      "file": "images/6fwkea2n.jpg",
+      "text": "뽀샤시",
+      "method": "imagegen_text",
+      "motif": "빛나는 렌즈",
+      "checked": true
+    },
+    {
+      "slug": "사바사",
+      "short_id": "da4tvkk7",
+      "file": "images/da4tvkk7.jpg",
+      "text": "사바사",
+      "method": "imagegen_text",
+      "motif": "서로 다른 세 원이 담긴 틀",
+      "checked": true
+    },
+    {
+      "slug": "삽니다",
+      "short_id": "53zg9u27",
+      "file": "images/53zg9u27.jpg",
+      "text": "삽니다",
+      "method": "imagegen_text",
+      "motif": "경매 망치",
+      "checked": true
+    },
+    {
+      "slug": "쉐린마",
+      "short_id": "z6jab6rs",
+      "file": "images/z6jab6rs.jpg",
+      "text": "쉐린마",
+      "method": "imagegen_text",
+      "motif": "별을 새긴 트로피",
+      "checked": true
+    },
+    {
+      "slug": "쉐면제",
+      "short_id": "pmq5wdjw",
+      "file": "images/pmq5wdjw.jpg",
+      "text": "쉐면제",
+      "method": "imagegen_text",
+      "motif": "달이 들어간 쿠션",
+      "checked": true
+    },
+    {
+      "slug": "스라밸",
+      "short_id": "c8cm3zy9",
+      "file": "images/c8cm3zy9.jpg",
+      "text": "스라밸",
+      "method": "imagegen_text",
+      "motif": "책과 잎이 균형을 이루는 저울",
+      "checked": true
+    },
+    {
+      "slug": "실론즈",
+      "short_id": "wb2498zc",
+      "file": "images/wb2498zc.jpg",
+      "text": "실론즈",
+      "method": "imagegen_text",
+      "motif": "나란한 두 메달",
+      "checked": true
+    },
+    {
+      "slug": "야까스",
+      "short_id": "57kwfuz4",
+      "file": "images/57kwfuz4.jpg",
+      "text": "야까스",
+      "method": "imagegen_text",
+      "motif": "접시에 담긴 돈가스",
+      "checked": true
+    },
+    {
+      "slug": "양시론",
+      "short_id": "s2uc7ey9",
+      "file": "images/s2uc7ey9.jpg",
+      "text": "양시론",
+      "method": "imagegen_text",
+      "motif": "양쪽이 같은 높이인 저울",
+      "checked": true
+    },
+    {
+      "slug": "얼죽아",
+      "short_id": "53wy474m",
+      "file": "images/53wy474m.jpg",
+      "text": "얼죽아",
+      "method": "imagegen_text",
+      "motif": "얼음이 든 커피 컵",
+      "checked": true
+    },
+    {
+      "slug": "얼죽코",
+      "short_id": "wzh2hwxu",
+      "file": "images/wzh2hwxu.jpg",
+      "text": "얼죽코",
+      "method": "imagegen_text",
+      "motif": "긴 코트",
+      "checked": true
+    },
+    {
+      "slug": "역조공",
+      "short_id": "pqttvqmg",
+      "file": "images/pqttvqmg.jpg",
+      "text": "역조공",
+      "method": "imagegen_text",
+      "motif": "리본을 묶은 선물 상자",
+      "checked": true
+    },
+    {
+      "slug": "오덕후",
+      "short_id": "kz56s7kc",
+      "file": "images/kz56s7kc.jpg",
+      "text": "오덕후",
+      "method": "imagegen_text",
+      "motif": "돋보기가 합쳐진 수집 상자",
+      "checked": true
+    },
+    {
+      "slug": "오살힘",
+      "short_id": "rv2a3ke6",
+      "file": "images/rv2a3ke6.jpg",
+      "text": "오살힘",
+      "method": "imagegen_text",
+      "motif": "하트가 들어간 배터리",
+      "checked": true
+    },
+    {
+      "slug": "오지다",
+      "short_id": "xbrrke3k",
+      "file": "images/xbrrke3k.jpg",
+      "text": "오지다",
+      "method": "imagegen_text",
+      "motif": "큰 별빛",
+      "checked": true
+    },
+    {
+      "slug": "왁물원",
+      "short_id": "b6eb2rwn",
+      "file": "images/b6eb2rwn.jpg",
+      "text": "왁물원",
+      "method": "imagegen_overlay",
+      "motif": "잎 모양 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "왁뿌볼",
+      "short_id": "7rhhthrd",
+      "file": "images/7rhhthrd.jpg",
+      "text": "왁뿌볼",
+      "method": "imagegen_overlay",
+      "motif": "왁스 공의 작은 균열",
+      "checked": true
+    },
+    {
+      "slug": "외계어",
+      "short_id": "4rsy6tmd",
+      "file": "images/4rsy6tmd.jpg",
+      "text": "외계어",
+      "method": "imagegen_text",
+      "motif": "작은 비행접시",
+      "checked": true
+    },
+    {
+      "slug": "워라밸",
+      "short_id": "djjfesu9",
+      "file": "images/djjfesu9.jpg",
+      "text": "워라밸",
+      "method": "imagegen_text",
+      "motif": "서류 가방과 집이 놓인 저울",
+      "checked": true
+    },
+    {
+      "slug": "유남생",
+      "short_id": "4hdr8d66",
+      "file": "images/4hdr8d66.jpg",
+      "text": "유남생",
+      "method": "imagegen_text",
+      "motif": "서로 맞닿는 두 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "이선좌",
+      "short_id": "uzw7f7pz",
+      "file": "images/uzw7f7pz.jpg",
+      "text": "이선좌",
+      "method": "imagegen_text",
+      "motif": "선택된 좌석 한 칸",
+      "checked": true
+    },
+    {
+      "slug": "이왜진",
+      "short_id": "bmfaj2mn",
+      "file": "images/bmfaj2mn.jpg",
+      "text": "이왜진",
+      "method": "imagegen_text",
+      "motif": "확인 표시가 들어간 원",
+      "checked": true
+    },
+    {
+      "slug": "인만추",
+      "short_id": "gn6tyuw3",
+      "file": "images/gn6tyuw3.jpg",
+      "text": "인만추",
+      "method": "imagegen_text",
+      "motif": "일정표 속 하트",
+      "checked": true
+    },
+    {
+      "slug": "인싸력",
+      "short_id": "y8u576uv",
+      "file": "images/y8u576uv.jpg",
+      "text": "인싸력",
+      "method": "imagegen_text",
+      "motif": "세 방향으로 뻗는 연결점",
+      "checked": true
+    },
+    {
+      "slug": "인싸템",
+      "short_id": "qjekfbax",
+      "file": "images/qjekfbax.jpg",
+      "text": "인싸템",
+      "method": "imagegen_text",
+      "motif": "별을 새긴 쇼핑백",
+      "checked": true
+    },
+    {
+      "slug": "자만추",
+      "short_id": "gbg8mp6t",
+      "file": "images/gbg8mp6t.jpg",
+      "text": "자만추",
+      "method": "imagegen_text",
+      "motif": "하트 모양으로 만나는 두 잎",
+      "checked": true
+    },
+    {
+      "slug": "저그맵",
+      "short_id": "u5n9br46",
+      "file": "images/u5n9br46.jpg",
+      "text": "저그맵",
+      "method": "imagegen_text",
+      "motif": "높낮이가 있는 지형 타일",
+      "checked": true
+    },
+    {
+      "slug": "저메추",
+      "short_id": "3cyttccx",
+      "file": "images/3cyttccx.jpg",
+      "text": "저메추",
+      "method": "imagegen_text",
+      "motif": "뚜껑이 덮인 요리 접시",
+      "checked": true
+    },
+    {
+      "slug": "저세상",
+      "short_id": "ngqhe9fq",
+      "file": "images/ngqhe9fq.jpg",
+      "text": "저세상",
+      "method": "imagegen_text",
+      "motif": "궤도 고리가 있는 행성",
+      "checked": true
+    },
+    {
+      "slug": "저저전",
+      "short_id": "x78c2d68",
+      "file": "images/x78c2d68.jpg",
+      "text": "저저전",
+      "method": "imagegen_text",
+      "motif": "양쪽으로 뻗는 두 화살표",
+      "checked": true
+    },
+    {
+      "slug": "정주행",
+      "short_id": "gj6detxt",
+      "file": "images/gj6detxt.jpg",
+      "text": "정주행",
+      "method": "imagegen_text",
+      "motif": "연속 재생 표시",
+      "checked": true
+    },
+    {
+      "slug": "정줄놓",
+      "short_id": "tc6z9g8d",
+      "file": "images/tc6z9g8d.jpg",
+      "text": "정줄놓",
+      "method": "imagegen_overlay",
+      "motif": "끝이 풀린 실타래",
+      "checked": true
+    },
+    {
+      "slug": "졌잘싸",
+      "short_id": "bzh8g6bk",
+      "file": "images/bzh8g6bk.jpg",
+      "text": "졌잘싸",
+      "method": "imagegen_overlay",
+      "motif": "결승선을 상징하는 깃발",
+      "checked": true
+    },
+    {
+      "slug": "좋좋소",
+      "short_id": "pasuhpck",
+      "file": "images/pasuhpck.jpg",
+      "text": "좋좋소",
+      "method": "imagegen_overlay",
+      "motif": "창문이 있는 작은 사무실",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

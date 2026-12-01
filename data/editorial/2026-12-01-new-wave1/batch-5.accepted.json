@@ -1,0 +1,143 @@
+{
+  "batch_id": "new-wave1-batch-5-2026-12-01-accepted",
+  "checked_at": "2026-11-30T17:23:24.368Z",
+  "memes": [
+    {
+      "year_precision": "exact",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "difficulty": "beginner",
+      "media_type": "video",
+      "origin_kind": "catalog",
+      "doc_class": "meme",
+      "slug": "우리집-준호",
+      "title": "우리집 준호",
+      "aliases": [
+        "2PM 우리집 준호",
+        "우리집 준호 직캠"
+      ],
+      "category": "phrase",
+      "origin_year": 2015,
+      "lifecycle_status": "cooling",
+      "sentiment": "wholesome",
+      "summary": "2PM 준호의 2015년 '우리집' 무대 직캠이 2020년 유튜브에서 다시 퍼지며 붙은 별명",
+      "description": "2PM 준호가 2015년 노래 '우리집' 무대에서 보여 준 춤선과 눈빛이 몇 년 뒤 유튜브에서 다시 퍼지며 생긴 별명이자 밈이다. '우리집'은 2015년 6월 발매된 5집 타이틀곡이다. 위키트리는 2020년 3월 KBS World 채널의 무대 영상이 유튜브에서 떠오르며 역주행 중이라고 전했고, 노래 속 '우리 집으로 가자'라는 가사가 준호의 직캠과 만나 팬들을 설레게 했다고 썼다. 엑스포츠뉴스는 준호가 '우리집 준호'로 불리며 수많은 팬이 '대체 준호 집이 어디냐'며 떠돌아다니게 됐다고 정리했다. 준호는 2021년 7월 SBS 파워FM에서 2019년 9~10월께 직캠 조회수가 조금씩 늘어난 것을 봤고 처음에는 지나가는 해프닝이라고 생각했다고 밝혔다. 이후 그의 실제 집이 소개된 기사에 '주소 알려주세요' 같은 댓글이 달리기도 했다.",
+      "origin": "2015년 6월 2PM 5집 타이틀곡 '우리집' 무대의 준호 직캠 영상이 2019년 하반기부터 유튜브 조회수가 늘고 2020년 3월 무렵 역주행하며 '우리집 준호'라는 이름이 붙었다.",
+      "usage_note": "준호의 '우리집' 무대나 직캠을 가리킬 때, 또는 준호를 '우리집 준호'라고 부르며 집이 어디냐고 묻는 농담에 쓰인다.",
+      "caution": "농담으로 쓰는 표현이다. 실제 거주지를 알아내려는 뜻으로 쓰거나 개인 정보를 캐는 데 쓰지 않는다.",
+      "usage_examples": [
+        {
+          "situation": "2020년 3월 준호의 집이 소개된 기사에 달린 누리꾼 댓글(위키트리 보도)",
+          "text": "고양이 다 돌봐줄 테니 주소 알려주세요"
+        },
+        {
+          "situation": "같은 기사에 달린 또 다른 댓글(위키트리 보도)",
+          "text": "다음 생엔 준호에게 냥줍당하길"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "우리집-준호",
+      "url": "https://www.xportsnews.com/article/1444103",
+      "title": "[아이돌 백과사전⑨] 우리집 준호, 2PM",
+      "publisher": "엑스포츠뉴스"
+    },
+    {
+      "meme_slug": "우리집-준호",
+      "url": "https://www.xportsnews.com/article/1447066",
+      "title": "2PM 준호 \"'우리집' 역주행, 지나가는 해프닝인줄…직캠 자주 봐\"(최파타)[종합]",
+      "publisher": "엑스포츠뉴스"
+    },
+    {
+      "meme_slug": "우리집-준호",
+      "url": "https://www.wikitree.co.kr/articles/517234",
+      "title": "“우리 집으로 가자” 섹시한 춤 영상으로 재주목 받은 2PM 준호 집",
+      "publisher": "위키트리"
+    }
+  ],
+  "contents": [
+    {
+      "meme_slug": "우리집-준호",
+      "url": "https://www.youtube.com/watch?v=lv0B_bvlHRQ",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/lv0B_bvlHRQ/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "M2 · 공식 클립",
+      "content_id": "lv0B_bvlHRQ"
+    }
+  ],
+  "media": [
+    {
+      "meme_slug": "우리집-준호",
+      "canonical_url": "https://www.youtube.com/watch?v=lv0B_bvlHRQ",
+      "platform": "youtube",
+      "title": "[MPD직캠] 2PM 준호 직캠 '우리집(My house)' (2PM JUNHO Fancam) | @MCOUNTDOWN_2015.06.18",
+      "external_id": "lv0B_bvlHRQ",
+      "source_role": "official_reupload",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    }
+  ],
+  "translations": [
+    {
+      "meme_slug": "우리집-준호",
+      "locale": "en",
+      "localized_slug": "urijip-junho",
+      "title": "\"My House Junho\" (우리집 준호)",
+      "summary": "A nickname that stuck to 2PM's Junho when his fancam of the 2015 song \"My House\" resurfaced on YouTube in 2020.",
+      "description": "This nickname and meme grew out of Junho of 2PM's dance lines and gaze in the 2015 song \"My House\" (우리집), which spread again on YouTube some years later. The song was the title track of the 5th album released in June 2015. In March 2020, Wikitree reported that a stage video posted on KBS World's channel was climbing back up on YouTube, and that Junho's fancam, with the lyric \"Let's go to my house,\" made fans' hearts flutter. Xportsnews summed it up by saying Junho came to be called \"My House Junho\" and that many fans wandered around asking, \"Where on earth is Junho's house?\" In July 2021 on SBS Power FM, Junho said he noticed the views creeping up around September-October 2019 and at first thought it was just a passing happening. Comments such as \"Tell me the address\" were also left under an article introducing his actual home.",
+      "origin": "Junho's fancam from the 2015 \"My House\" stage, the title track of 2PM's 5th album from June 2015, saw its views rise from the second half of 2019 and went viral again around March 2020, which is when the name \"My House Junho\" took hold.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "우리집-준호",
+      "locale": "ja",
+      "localized_slug": "urijip-junho",
+      "title": "「ウリチプ・ジュノ」(우리집 준호)",
+      "summary": "2015年の曲「ウリチプ」の2PMジュノのファンカムが2020年にYouTubeで再び広まり、付いたニックネーム。",
+      "description": "2PMのジュノが2015年の曲「ウリチプ(私の家)」のステージで見せたダンスラインと眼差しが、数年後にYouTubeで再び広まって生まれたニックネームであり、ミームでもある。「ウリチプ」は2015年6月に発売された5thアルバムのタイトル曲だ。ウィキツリーは2020年3月、KBS Worldチャンネルのステージ映像がYouTubeで再浮上して逆走中だと伝え、「うちに行こう」という歌詞とジュノのファンカムがファンをときめかせたと書いた。エクスポーツニュースは、ジュノが「ウリチプ・ジュノ」と呼ばれ、多くのファンが「ジュノの家はいったいどこ?」とさまよう状況になったとまとめた。ジュノは2021年7月のSBSパワーFMで、2019年9〜10月ごろに再生回数が少しずつ増えているのを見て、最初は一時的なハプニングだと思ったと話した。彼の実際の家を紹介した記事には「住所を教えて」といったコメントも付いた。",
+      "origin": "2015年6月発売の2PM 5thアルバムのタイトル曲「ウリチプ」のステージでのジュノのファンカムが、2019年後半から再生回数を伸ばし、2020年3月ごろに逆走して広まる中で「ウリチプ・ジュノ」という呼び名が付いた。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "우리집-준호",
+      "locale": "zh",
+      "localized_slug": "urijip-junho",
+      "title": "“我们家俊昊”(우리집 준호)",
+      "summary": "2PM俊昊在2015年歌曲《우리집》的饭拍视频于2020年在YouTube上再度走红后得到的绰号。",
+      "description": "这个绰号兼梗，源自2PM俊昊在2015年歌曲《우리집》（我们家）舞台上的舞姿与眼神，几年后在YouTube上再度流传。《우리집》是2015年6月发行的第5张专辑主打歌。Wikitree在2020年3月报道，KBS World频道的舞台视频在YouTube上重新走红、播放量逆势上升，歌词“去我家吧”配上俊昊的饭拍视频让粉丝心动不已。Xportsnews总结说，俊昊被称为“우리집 준호”，许多粉丝四处打听“俊昊的家到底在哪儿”。2021年7月在SBS Power FM上，俊昊说他在2019年9至10月前后看到播放量一点点增加，起初以为只是一时的小插曲。介绍他真实住所的报道下面，也出现了“告诉我地址”之类的评论。",
+      "origin": "2015年6月2PM第5张专辑主打歌《우리집》舞台上的俊昊饭拍视频，从2019年下半年起播放量上升，并在2020年3月前后再度走红，“우리집 준호”这一称呼随之固定下来。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "우리집-준호",
+      "locale": "zh-tw",
+      "localized_slug": "urijip-junho",
+      "title": "「我們家俊昊」(우리집 준호)",
+      "summary": "2PM俊昊在2015年歌曲《우리집》的直拍影片於2020年在YouTube上再度爆紅後得到的綽號。",
+      "description": "這個綽號兼梗，源自2PM俊昊在2015年歌曲《우리집》（我們家）舞台上的舞姿與眼神，幾年後在YouTube上再度流傳。《우리집》是2015年6月發行的第5張專輯主打歌。Wikitree在2020年3月報導，KBS World頻道的舞台影片在YouTube上重新竄紅、播放量逆勢上升，歌詞「去我家吧」配上俊昊的直拍影片讓粉絲心動不已。Xportsnews總結說，俊昊被稱為「우리집 준호」，許多粉絲四處打聽「俊昊的家到底在哪裡」。2021年7月在SBS Power FM上，俊昊說他在2019年9至10月前後看到播放量一點一點增加，起初以為只是一時的小插曲。介紹他真實住所的報導下方，也出現了「告訴我地址」之類的留言。",
+      "origin": "2015年6月2PM第5張專輯主打歌《우리집》舞台上的俊昊直拍影片，從2019年下半年起播放量上升，並在2020年3月前後再度爆紅，「우리집 준호」這個稱呼隨之固定下來。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

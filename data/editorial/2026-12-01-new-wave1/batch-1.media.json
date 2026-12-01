@@ -1,0 +1,102 @@
+{
+  "slice": "new-1",
+  "checked_at": "2026-11-30T17:08:29.000Z",
+  "results": [
+    {
+      "meme_slug": "붐팔라-인트로-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Gnn4GRSzRXI",
+          "platform": "youtube",
+          "external_id": "Gnn4GRSzRXI",
+          "title": "LE SSERAFIM (르세라핌) 'BOOMPALA' OFFICIAL PERFORMANCE FILM",
+          "channel_name": "HYBE LABELS",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "르세라핌 'BOOMPALA' 공식 퍼포먼스 필름(HYBE LABELS). 일간스포츠가 퍼포먼스 비디오의 킬 포인트로 꼽은 명상 도입부가 이 곡 퍼포먼스의 시작이에요."
+        }
+      ]
+    },
+    {
+      "meme_slug": "최예나-캐치캐치-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=P3j4RexyOBI",
+          "platform": "youtube",
+          "external_id": "P3j4RexyOBI",
+          "title": "YENA(최예나) - '캐치 캐치' Dance Practice Video",
+          "channel_name": "YENA(최예나)",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "최예나 본인 채널의 '캐치 캐치' 공식 댄스 프랙티스. 챌린지의 포인트 안무 전체가 나와요."
+        }
+      ]
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=PXv1o9sV1H8",
+          "platform": "youtube",
+          "external_id": "PXv1o9sV1H8",
+          "title": "GOT7 “Stop stop it(하지하지마)” M/V Dance Ver.",
+          "channel_name": "JYP Entertainment",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "JYP엔터테인먼트가 올린 GOT7 '하지하지마' 공식 M/V 댄스 버전. 챌린지로 다시 퍼진 원곡 안무가 나와요."
+        }
+      ]
+    },
+    {
+      "meme_slug": "두-유어-댄스-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=p3hkvshy5ko",
+          "platform": "youtube",
+          "external_id": "p3hkvshy5ko",
+          "title": "RIIZE 라이즈 'Do your dance' Dance Practice",
+          "channel_name": "RIIZE",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "라이즈 공식 채널의 'Do your dance' 댄스 프랙티스. 챌린지의 포인팅 안무 전체가 나와요."
+        }
+      ]
+    },
+    {
+      "meme_slug": "훌리건-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Zv6JKobJyFY",
+          "platform": "youtube",
+          "external_id": "Zv6JKobJyFY",
+          "title": "BTS (방탄소년단) 'Hooligan' Official Performance Video",
+          "channel_name": "HYBE LABELS",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "HYBE LABELS가 올린 BTS 'Hooligan' 공식 퍼포먼스 비디오. 챌린지 안무의 바탕이 되는 공식 안무가 나와요."
+        }
+      ]
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=a1vHjBy85TU",
+          "platform": "youtube",
+          "external_id": "a1vHjBy85TU",
+          "title": "CORTIS (코르티스) 'REDRED' Conceptual Performance Film",
+          "channel_name": "HYBE LABELS",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "HYBE LABELS가 올린 코르티스 'REDRED' 콘셉추얼 퍼포먼스 필름. 스포츠경향이 소개한 팔랑귀 안무(귀 옆 손 흔들기, X자)가 나오는 바로 그 영상이에요."
+        }
+      ]
+    }
+  ]
+}

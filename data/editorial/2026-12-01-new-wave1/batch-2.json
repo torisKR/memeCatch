@@ -1,0 +1,445 @@
+{
+  "batch_id": "new-2-2026-12-01",
+  "checked_at": "2026-11-30T17:03:01.000Z",
+  "memes": [
+    {
+      "slug": "또루뀨막똫",
+      "title": "또루뀨막똫",
+      "aliases": [
+        "토루크 막토",
+        "지락실 미미 아바타 답"
+      ],
+      "summary": "뿅뿅 지구오락실2에서 미미가 영화 '아바타' 명대사 퀴즈에 자신 있게 내놓은 엉뚱한 답",
+      "description": "2023년 5월 19일 방송된 tvN 예능 '뿅뿅 지구오락실2'의 명대사 퀴즈에서 나온 말이다. 영화 '아바타'를 네 번 봤다고 자신하던 미미가 문제를 보자마자 '또루뀨막똫'(위키트리는 '토루크 막토'로 적었다)이라고 외쳤는데, 정답은 '아이 씨 유(I see you)'였다. 제작진과 멤버들은 '그 나라, 그 행성 말을 했다', '나비족 언어를 하는 줄 알았다'며 폭소했고, 미미는 왜 웃느냐며 억울해하다가 토루크를 길들인 주인공의 호칭이라고 진지하게 설명해 웃음을 더했다. 이 장면은 SNS와 온라인 커뮤니티로 퍼졌고, 일간스포츠는 2025년 5월 이 답 덕분에 미미가 '나비족 언어 사용자'라는 타이틀까지 얻었다고 소개했다.",
+      "origin": "2023년 5월 19일 tvN '뿅뿅 지구오락실2' 명대사 퀴즈에서 미미가 '아바타' 문제에 내놓은 오답에서 나왔다.",
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2023,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "친구가 자신 있게 엉뚱한 답을 내놓았거나 알아듣기 힘든 말을 당당히 했을 때 장난스럽게 붙인다. 표정은 진지할수록 맛이 산다.",
+      "caution": "표기가 '또루뀨막똫'과 '토루크 막토'로 갈린다. 미미는 영화 속 호칭이라고 설명했지만 문제의 정답은 아니었다는 점이 웃음 포인트다.",
+      "usage_examples": [
+        {
+          "situation": "친구가 퀴즈 정답을 자신 있게 틀렸을 때",
+          "text": "방금 그 답, 또루뀨막똫이야?"
+        },
+        {
+          "situation": "시험 마지막 문제를 찍고 나온 단톡방에서",
+          "text": "나 7번은 또루뀨막똫으로 썼어"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "가다실의-여성시대",
+      "title": "가다실의 여성시대",
+      "aliases": [
+        "가다실 여성시대",
+        "지락실3 미미 오답",
+        "안녕하세요 가다실입니다"
+      ],
+      "summary": "뿅뿅 지구오락실3에서 미미가 노래 퀴즈에 '가다실의 여성시대'라고 답해 현장을 초토화한 오답",
+      "description": "tvN '뿅뿅 지구오락실3'에서 나온 미미의 오답이다. 노래를 듣고 가수와 제목을 맞히는 코너에서 미미는 씨야·다비치·티아라 지연이 함께한 2009년 프로젝트 곡 '여성시대'를 '가다실의 여성시대'라고 답했다. 이영지가 '언니, 가다실은 그 주사 말하는 거 아니에요?'라고 되물었고 이은지는 웃다가 나자빠졌다. 2025년 4월 14일 채널 십오야에 시즌3 예고편이 올라오며 이 장면이 먼저 알려졌고, 티아라 지연이 같은 날 인스타그램 스토리에 '안녕하세요 가다실입니다'라는 글을 올려 화제를 키웠다. 시즌3 첫 방송은 4월 25일이었고, 이 장면은 5월 2일 방송된 2회에도 나왔다.",
+      "origin": "2025년 4월 14일 채널 십오야의 '뿅뿅 지구오락실3' 예고편에서 처음 알려졌고, 5월 2일 2회 방송에서 전체 장면이 나왔다.",
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2025,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "yellow",
+        "sns": "green"
+      },
+      "usage_note": "가수 이름이나 제목을 엉뚱하게 잘못 말했을 때, 또는 뜻이 전혀 다른 말과 이어 붙인 오답을 장난스럽게 놀릴 때 쓴다.",
+      "caution": "'가다실'은 방송에서 주사 이름으로 언급된 말이라 건강이나 의료 이야기가 오가는 자리에서는 농담의 결이 어긋날 수 있다.",
+      "usage_examples": [
+        {
+          "situation": "노래 제목을 완전히 잘못 말한 친구에게",
+          "text": "그건 가다실의 여성시대 급인데?"
+        },
+        {
+          "situation": "회식 노래 퀴즈에서 이상한 답이 나왔을 때",
+          "text": "안녕하세요, 가다실입니다"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "괜찮아요-많이-놀랐죠",
+      "title": "괜찮아요? 많이 놀랐죠?",
+      "aliases": [
+        "장수원 로봇연기",
+        "장로봇 대사"
+      ],
+      "summary": "2013년 '사랑과 전쟁2' 아이돌 특집에서 장수원이 감정 없는 말투로 건넨 대사가 유행어가 된 말",
+      "description": "2013년 9월 13일 KBS2 '사랑과 전쟁2' 아이돌 특집 3탄에서 장수원이 건넨 대사다. 사고가 난 듯한 상황에서 상대에게 '괜찮아요? 많이 놀랐죠?'라고 묻는 장면인데, 장수원은 국어책을 읽는 듯한 딱딱한 말투와 어색한 시선 처리로 '발연기'라는 혹평을 받았고 방송 뒤 온라인에서 논란이 번졌다. 그 감정 없는 말투가 오히려 웃음 소재가 됐고, 이듬해 5월 MBC '라디오스타'에서 장수원이 자신의 연기를 쿨하게 인정하며 이미지가 반전됐다. OSEN은 2015년 3월 장수원이 tvN '미생'을 패러디한 '미생물'에서 남긴 이 말을 지난해 손꼽히는 유행어로 소개했다.",
+      "origin": "2013년 9월 13일 KBS2 '사랑과 전쟁2' 아이돌 특집 3탄에서 장수원이 한 대사에서 나왔다.",
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2013,
+      "year_precision": "year",
+      "lifecycle_status": "cooling",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "상대가 별일 아닌 일로 호들갑을 떨 때 일부러 무표정하고 평평한 말투로 건네는 것이 포인트다. 감정을 싣지 않을수록 원본에 가깝다.",
+      "caution": "장수원 본인이 발연기를 웃음으로 받아들인 뒤에 퍼진 말이다. 실제로 연기를 못하는 사람을 비웃는 데 쓰면 원래 분위기와 어긋난다.",
+      "usage_examples": [
+        {
+          "situation": "친구가 계단에서 살짝 미끄러졌을 때",
+          "text": "(무표정으로) 괜찮아요? 많이 놀랐죠?"
+        },
+        {
+          "situation": "팀원이 발표 직전 파일을 날렸다고 호들갑일 때",
+          "text": "괜찮아요? 많이 놀랐죠?"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "데프콘-어때요",
+      "title": "데프콘 어때요",
+      "aliases": [
+        "데프콘 닮은 여자 어때요",
+        "데프콘 썸 어때요",
+        "개콘 데프콘 어때요"
+      ],
+      "summary": "개그콘서트 부활과 함께 시작해 2년 넘게 이어진 소개팅 코너, 데프콘을 닮은 여자와 남자의 연애 개그",
+      "description": "KBS2 '개그콘서트'가 2023년 11월 12일 부활하며 시작한 코너로, 정식 이름은 '데프콘 닮은 여자 어때요'다. 적극적인 조수연과 이성적인 신윤승의 소개팅 상황을 그린 연애 개그다. 머니투데이는 2024년 10월 지난해 12월 방송분이 유튜브에서 268만 뷰를 넘었고 100만 뷰를 넘긴 회차가 15개라고 전하며, 조수연 캐릭터가 털털하지만 비하성 없는 분위기로 사랑받는다고 평했다. 코너는 '데프콘 썸 어때요'로 이어져 100회 넘게 방송한 끝에 2026년 2월 8일 종영했고 '달인'에 이어 개그콘서트 역대 장수 코너 2위에 올랐다. 조수연은 길에서 '데프콘이다'라는 말을 들으면 '데프콘 아니고 데프콘 닮은 여자입니다'라고 답한다고 말했다.",
+      "origin": "2023년 11월 12일 KBS2 '개그콘서트' 부활 첫 방송에서 코너 '데프콘 닮은 여자 어때요'로 시작됐다.",
+      "category": "comment",
+      "media_type": "video",
+      "origin_year": 2023,
+      "year_precision": "year",
+      "lifecycle_status": "archived",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "닮은꼴 연예인을 앞세워 누군가를 소개해 주는 장난에서 코너 이름을 빌려 '○○ 닮은 여자(남자) 어때요?'처럼 쓴다.",
+      "caution": "코너 이름이 실제 인물 데프콘의 이름을 딴 것이라 특정인의 외모를 놀리는 용도로 쓰면 코너의 가볍고 비하성 없는 분위기와 어긋난다.",
+      "usage_examples": [
+        {
+          "situation": "친구에게 지인을 소개해 주면서",
+          "text": "내가 아는 사람인데, 데프콘 닮은 여자 어때요?"
+        },
+        {
+          "situation": "소개팅 뒤 후기를 묻는 단톡방에서",
+          "text": "이번 소개팅 완전 데프콘 어때요 한 편이었어"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "기쁨이-귀해",
+      "title": "기쁨이 귀해",
+      "aliases": [
+        "기쁨이 소중해",
+        "금쪽 유치원 기쁨이"
+      ],
+      "summary": "개그콘서트 '금쪽 유치원'에서 금쪽이 기쁨이를 두고 나온 대사, 유행어가 될 조짐을 보인 말",
+      "description": "KBS2 '개그콘서트' 코너 '금쪽 유치원'에서 나온 대사다. 저출생 시대 귀한 금쪽이들만 다니는 전교생 2명뿐인 유치원이라는 설정이고 기쁨이와 사랑이 캐릭터가 중심이다. 2023년 11월 12일 부활 첫 방송(1051회)에서 '기쁨이 귀해', '기쁨이 소중해' 같은 대사가 유행어 탄생의 조짐을 보였다고 스포츠경향이 전했다. 제작발표회에서는 유아들 사이에서 19세 이상 관람가인 '오징어 게임'이 유행했던 일이나 유튜브에 중독된 아이 같은 사회문제를 코미디로 녹였다고 소개됐다. 머니투데이는 2024년 10월 이 코너를 요즘 개콘의 대표적인 코너 가운데 하나로 꼽았다.",
+      "origin": "2023년 11월 12일 KBS2 '개그콘서트' 1051회 코너 '금쪽 유치원'에서 나왔다.",
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2023,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "내가 아끼는 사람이나 물건을 과장되게 감싸며 말할 때, 또는 누군가를 금쪽이처럼 떠받들어 줄 때 붙인다.",
+      "caution": "코너 속 금쪽이는 어린아이 설정이라 실제 아이나 가족을 놀리는 말투로 쓰면 원래 의도와 달라진다.",
+      "usage_examples": [
+        {
+          "situation": "친구가 새로 산 신발을 모시듯 닦을 때",
+          "text": "그 신발 기쁨이 귀해 급이네"
+        },
+        {
+          "situation": "막내를 챙기는 팀 단톡방에서",
+          "text": "우리 막내 기쁨이 귀해, 오늘은 일찍 퇴근시키자"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "유행유행유",
+      "title": "유행유행유",
+      "aliases": [
+        "조아조아 조아려",
+        "개콘 유행유행유"
+      ],
+      "summary": "개그콘서트에서 출연자가 새 유행어를 제안하고 객석과 상황극으로 따라 하게 만드는 코너",
+      "description": "KBS2 '개그콘서트' 코너로, 서성경 등이 새 유행어를 제안하고 선배와 관객이 상황극 속에서 그 말을 따라 하는 방식이다. 스포츠경향에 따르면 2026년 10월 18일 방송에서 서성경은 '저리 가'라는 뜻의 문구를 총 쏘는 포즈와 함께 선보였고, 서유기는 답답할 때 쓰는 '왜?!'를 고양이 소리처럼 바꾼 유행어를 소개했다. 위키트리는 10월 25일 1195회에서 서성경이 손하트와 함께 '조아조아 조아려, 머리 조아려'를 외치는 새 유행어를 내놨고, 박소라와 황정혜가 헌팅포차 상황극에서 객석의 남성 관객에게 합석을 제안하며 유행어를 시켰다고 전했다.",
+      "origin": "2026년 KBS2 '개그콘서트'의 코너 '유행유행유'에서 새 유행어를 제안하고 따라 하는 구성으로 나왔다.",
+      "category": "comment",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "year",
+      "lifecycle_status": "rising",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "새로 만든 말버릇을 친구들에게 돌아가며 따라 하게 시키는 장난에서 코너 이름을 빌려 '유행유행유~'라고 외친다.",
+      "caution": "코너가 새 유행어를 억지로 퍼뜨리는 설정을 풍자하는 개그라서 상대에게 진짜로 강요하면 웃음이 사라진다.",
+      "usage_examples": [
+        {
+          "situation": "모임에서 새 말버릇을 만들었을 때",
+          "text": "자, 오늘의 유행유행유! 다 같이 따라 해!"
+        },
+        {
+          "situation": "친구가 어색하게 유행어를 따라 했을 때",
+          "text": "유행유행유 하려면 표정부터 제대로 해야지"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "말빨-중계석",
+      "title": "말빨 중계석",
+      "aliases": [
+        "박소라 황정혜 말빨 중계석",
+        "소라야 엉애야"
+      ],
+      "summary": "개그콘서트에서 박소라·윤재웅의 사내 연애에 단짝 황정혜가 끼어들며 100만 뷰를 넘긴 코너",
+      "description": "KBS2 '개그콘서트'의 코너로, 회사에서 알콩달콩 지내는 박소라와 윤재웅 사이에 박소라의 단짝 '엉애'(황정혜)가 등장하면서 인기를 끌었다. 일간스포츠에 따르면 개그콘서트 공식 유튜브의 '박소라 영혼의 단짝 황정혜 등장' 영상은 조회수 112만 회를 넘었고, 이어 올라온 '소라가 오징어 지킴이 되는 꼴 못 보고 나온 엉애' 영상도 일주일 만에 30만 뷰를 넘겼다. 기사는 '데프콘 어때요' 이후 오랜만에 나온 100만 뷰 기록이라고 전했다. 위키트리는 2026년 10월 25일 방송에서 박소라가 윤재웅의 볼 뽀뽀로 설렘을 만들고 황정혜와 오정율의 구도가 더해져 두 쌍의 러브라인이 됐다고 소개했다.",
+      "origin": "2026년 KBS2 '개그콘서트' 코너 '말빨 중계석'에 황정혜가 '박소라의 단짝'으로 합류하며 퍼졌다.",
+      "category": "comment",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "year",
+      "lifecycle_status": "rising",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "친구의 연애 이야기를 중계하듯 끼어들 때, 단짝에게 '엉애야~'라고 부르며 등장하는 장난에서 쓴다.",
+      "caution": "코너 속 인물과 대사를 따라 하는 개그라서 실제 친구 사이의 연애 이야기를 놀리는 데 쓸 때는 선을 지켜야 한다.",
+      "usage_examples": [
+        {
+          "situation": "친구가 소개팅 이야기를 꺼냈을 때",
+          "text": "잠깐, 이거 말빨 중계석 시작해야 하는데?"
+        },
+        {
+          "situation": "단짝이 갑자기 나타나 끼어들었을 때",
+          "text": "엉애야~ 지금 타이밍 완벽해"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "심곡-파출소-휴먼이",
+      "title": "심곡 파출소 휴먼이",
+      "aliases": [
+        "휴먼이",
+        "800억 로봇",
+        "8만 원짜리 로봇"
+      ],
+      "summary": "개그콘서트 '심곡 파출소'의 AI 경찰 로봇 휴먼이, 상황마다 시뮬레이션을 돌려 엉뚱하게 움직이는 캐릭터",
+      "description": "KBS2 '개그콘서트' 코너 '심곡 파출소'에 나오는 AI 경찰 로봇 캐릭터다. 강명선이 연기하는 휴먼이는 상황마다 시뮬레이션을 돌려 엉뚱하게 행동한다. 스포츠경향에 따르면 2026년 5월 17일 방송에서는 유치장 피의자에게 음식을 가져다주라는 미션에 배달 기사 시뮬레이션을 마친 뒤 알뜰 배달이라며 다른 곳을 먼저 들렀다 왔고, 돌잔치 사진작가 시뮬레이션으로 머그샷을 찍으려 했다. 7월 12일 방송에서는 주식이 떨어지자 '내 몸을 담보로 800억을 넣었다. 난 이제 8만 원짜리 로봇이다'라며 절규했다. 머니투데이는 2024년 10월 '심곡 파출소'를 '금쪽 유치원' 등과 함께 요즘 개콘의 대표적인 코너로 꼽았다.",
+      "origin": "KBS2 '개그콘서트' 코너 '심곡 파출소'의 AI 경찰 로봇 '휴먼이'(강명선)에서 나왔다.",
+      "category": "comment",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "year",
+      "lifecycle_status": "rising",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "일이 틀어졌을 때 로봇 말투로 담담하게 손해를 보고하거나, 자기 일을 '시뮬레이션 완료'처럼 기계적으로 말할 때 쓴다.",
+      "caution": "'800억', '8만 원' 같은 숫자는 코너 속 설정에서 나온 것이라 실제 금액이나 투자 이야기에 가볍게 갖다 붙이면 오해를 부를 수 있다.",
+      "usage_examples": [
+        {
+          "situation": "주식이 떨어진 친구가 한숨을 쉴 때",
+          "text": "내 몸을 담보로 800억을 넣었다… 난 이제 8만 원짜리 로봇이다"
+        },
+        {
+          "situation": "배달 앱 주문이 엉뚱하게 왔을 때",
+          "text": "배달 시뮬레이션 완료. 알뜰 배달이라 다른 데 먼저 갔다 왔습니다"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "또루뀨막똫",
+      "url": "https://www.wikitree.co.kr/articles/854666",
+      "title": "'아바타' 4번 봤다는 미미가 '명대사 퀴즈'서 외친 답, 방송 초토화됐다",
+      "publisher": "위키트리"
+    },
+    {
+      "meme_slug": "또루뀨막똫",
+      "url": "https://isplus.com/article/view/isp202505120084",
+      "title": "이젠 예능인...’지락실3’ 미미, 예능 폼 물 올랐다",
+      "publisher": "일간스포츠"
+    },
+    {
+      "meme_slug": "가다실의-여성시대",
+      "url": "https://sports.khan.co.kr/article/202504141349003/",
+      "title": "“가다실, 여성시대” ‘웃수저’ 미미, 또 터졌다…‘지락실’ 본격 레이스 시작",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "가다실의-여성시대",
+      "url": "https://www.ggilbo.com/news/articleView.html?idxno=1084833",
+      "title": "티아라 지연, 미미 퀴즈 장면에 \"ㅋㅋㅋㅋㅋ 안녕하세요. 가다실입니다\"... 왜?",
+      "publisher": "금강일보"
+    },
+    {
+      "meme_slug": "괜찮아요-많이-놀랐죠",
+      "url": "https://www.sidae.com/article/2013091409078053875",
+      "title": "장수원 발연기, 국어책 읽으세요?",
+      "publisher": "시대신문"
+    },
+    {
+      "meme_slug": "괜찮아요-많이-놀랐죠",
+      "url": "https://www.osen.co.kr/article/G1110101819",
+      "title": "‘발호세’부터 ‘장로봇’까지 충격적인 명장면 [발연기 대란①]",
+      "publisher": "OSEN"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "url": "https://www.kukinews.com/article/view/kuk202311010257",
+      "title": "유튜브 코미디도 흡수…돌아온 ‘개그콘서트’ 미리 보니",
+      "publisher": "쿠키뉴스"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "url": "https://www.mt.co.kr/entertainment/2024/10/30/2024103017427220837",
+      "title": "'SNL 코리아' 역풍에 '개콘' 재조명, 세계관 확장 좋은 예",
+      "publisher": "머니투데이"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "url": "https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003210774",
+      "title": "\"술자리 아이디어가 개콘 장수코너로... 데프콘 뛰어넘어야죠\"",
+      "publisher": "오마이스타"
+    },
+    {
+      "meme_slug": "기쁨이-귀해",
+      "url": "https://sports.khan.co.kr/article/202311130931003",
+      "title": "돌아온 ‘개그콘서트’ 공백기 없는 꽉찬웃음···최고 시청률 7%",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "기쁨이-귀해",
+      "url": "https://www.kukinews.com/article/view/kuk202311010257",
+      "title": "유튜브 코미디도 흡수…돌아온 ‘개그콘서트’ 미리 보니",
+      "publisher": "쿠키뉴스"
+    },
+    {
+      "meme_slug": "기쁨이-귀해",
+      "url": "https://www.mt.co.kr/entertainment/2024/10/30/2024103017427220837",
+      "title": "'SNL 코리아' 역풍에 '개콘' 재조명, 세계관 확장 좋은 예",
+      "publisher": "머니투데이"
+    },
+    {
+      "meme_slug": "유행유행유",
+      "url": "https://sports.khan.co.kr/en/article/202610200148007",
+      "title": "‘Gag Concert’ Seo Seong-gyeong, a madcap catchphrase that left veteran Jo Su-yeon flustered",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "유행유행유",
+      "url": "https://www.wikitree.co.kr/articles/1169450",
+      "title": "‘개그콘서트’ 박소라 볼 뽀뽀에 “이제 확신이 들어요?”…황정혜는 왜 수난 겪었나",
+      "publisher": "위키트리"
+    },
+    {
+      "meme_slug": "말빨-중계석",
+      "url": "https://isplus.com/article/view/isp202609300049",
+      "title": "‘데프콘 어때요’ 이어갈 ‘개콘’ 코너 탄생했다... 박소라·황정혜가 캐리 중인 ‘말빨 중계석’ [IS포커스]",
+      "publisher": "일간스포츠"
+    },
+    {
+      "meme_slug": "말빨-중계석",
+      "url": "https://www.wikitree.co.kr/articles/1169450",
+      "title": "‘개그콘서트’ 박소라 볼 뽀뽀에 “이제 확신이 들어요?”…황정혜는 왜 수난 겪었나",
+      "publisher": "위키트리"
+    },
+    {
+      "meme_slug": "심곡-파출소-휴먼이",
+      "url": "https://sports.khan.co.kr/article/202605181916003",
+      "title": "‘개그콘서트’ AI 로봇 엉뚱한 배달+자존감 높은 남녀 소개팅, 웃음 융단 폭격",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "심곡-파출소-휴먼이",
+      "url": "https://sports.khan.co.kr/article/202607131930003",
+      "title": "강명선 “난 이제 8만 원짜리 로봇”·손민경 “용의자, 남·녀·노·소 중 하나” (‘개그콘서트’ 심곡 파출소)",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "심곡-파출소-휴먼이",
+      "url": "https://www.mt.co.kr/entertainment/2024/10/30/2024103017427220837",
+      "title": "'SNL 코리아' 역풍에 '개콘' 재조명, 세계관 확장 좋은 예",
+      "publisher": "머니투데이"
+    }
+  ]
+}

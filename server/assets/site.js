@@ -590,6 +590,8 @@ function analyticsPath(path) {
 }
 const measuredPath = analyticsPath(location.pathname);
 if (root.dataset.ga) {
+    if (location.hostname !== "catchmeme.com")
+        window[`ga-disable-${root.dataset.ga}`] = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() {
         window.dataLayer.push(arguments);

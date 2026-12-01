@@ -117,12 +117,23 @@ fn discovery_links(frame: &Frame) -> Markup {
             latest,
             Icon::Compass,
         ),
-        (
-            "/community".to_owned(),
-            "/community",
-            messages.community.as_str(),
-            Icon::MessagesSquare,
-        ),
+        // Korean has the phrase dictionary, the way in from a phrase card;
+        // the other editions keep the community.
+        if locale.is_korean() {
+            (
+                "/slang".to_owned(),
+                "/slang",
+                "유행어 사전",
+                Icon::MessageCircle,
+            )
+        } else {
+            (
+                "/community".to_owned(),
+                "/community",
+                messages.community.as_str(),
+                Icon::MessagesSquare,
+            )
+        },
     ];
     html! {
         nav aria-label=(messages.discovery_nav) class="hidden shrink-0 items-center gap-0.5 md:flex lg:gap-1" {

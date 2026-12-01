@@ -149,13 +149,7 @@ async fn render(
                     || live_head(site, title, DESCRIPTION),
                     |(code, copy)| locale_head(site, code, copy),
                 ),
-                live(
-                    fallback.as_deref(),
-                    today,
-                    comeback,
-                    state.config.community_enabled,
-                    site,
-                ),
+                live(fallback.as_deref(), today, comeback, site),
             )
         }
         Rankings::Published(memes) => {
@@ -252,7 +246,6 @@ fn live(
     fallback: Option<&[RankedMeme]>,
     today: &[RankedMeme],
     comeback: &[RankedMeme],
-    community_enabled: bool,
     site: &document::Site,
 ) -> Markup {
     let for_schema = fallback.unwrap_or(today);
@@ -261,13 +254,6 @@ fn live(
             @if !for_schema.is_empty() { (schema(site, for_schema)) }
             h1 class="page-title" { "밈캐치 내 급상승" }
             p class="page-lede" { "밈캐치 내부 조회·반응 신호를 기준으로 모았어요." }
-            @if !community_enabled {
-                div role="status" class="mt-4 flex items-center gap-2 rounded-xl border border-border bg-surface-2 px-4 py-3" {
-                    (kit::icon(Icon::Info, "size-5 text-accent-text"))
-                    span class="rounded-full bg-accent-soft px-2 py-0.5 text-sm font-semibold text-accent" { "베타" }
-                    p class="text-base text-muted" { "밈캐치 안에서 모은 조회·저장 신호예요. 표본이 적어 순위는 참고용이에요." }
-                }
-            }
             @if let Some(fallback) = fallback {
                 section aria-label="에디토리얼 픽" class="mt-6" {
                     div class="rounded-2xl border border-border bg-surface-2 p-5 text-center" {
@@ -285,15 +271,12 @@ fn live(
             } @else {
                 div class="mt-8" {
                     input type="radio" name="rank-tab" id="rank-tab-today" class="peer/today sr-only" checked;
-                    input type="radio" name="rank-tab" id="rank-tab-week" class="peer/week sr-only";
                     input type="radio" name="rank-tab" id="rank-tab-again" class="peer/again sr-only";
                     div class="flex gap-2" {
                         label for="rank-tab-today" class={(TAB_CLASS) " peer-checked/today:border-flame-500/70 peer-checked/today:bg-flame-500/10 peer-checked/today:font-semibold peer-checked/today:text-accent peer-checked/today:shadow-[inset_0_-2px_0_0_var(--flame-500),0_0_16px_-4px_var(--flame-500)]"} { (kit::lead(Icon::Flame, "오늘의 급상승")) }
-                        label for="rank-tab-week" class={(TAB_CLASS) " peer-checked/week:border-flame-500/70 peer-checked/week:bg-flame-500/10 peer-checked/week:font-semibold peer-checked/week:text-accent peer-checked/week:shadow-[inset_0_-2px_0_0_var(--flame-500),0_0_16px_-4px_var(--flame-500)]"} { (kit::lead(Icon::Eye, "이번 주 많이 본")) }
                         label for="rank-tab-again" class={(TAB_CLASS) " peer-checked/again:border-flame-500/70 peer-checked/again:bg-flame-500/10 peer-checked/again:font-semibold peer-checked/again:text-accent peer-checked/again:shadow-[inset_0_-2px_0_0_var(--flame-500),0_0_16px_-4px_var(--flame-500)]"} { (kit::lead(Icon::RotateCcw, "다시 뜨는")) }
                     }
                     (tab("오늘의 급상승", "mt-4 hidden peer-checked/today:block", "today", today, "오늘 급상승한 밈이 아직 없어요."))
-                    (tab("이번 주 많이 본", "mt-4 hidden peer-checked/week:block", "weekly", &[], "이번 주 조회 집계가 아직 없어요. 내일 다시 확인해 보세요."))
                     (tab("다시 뜨는", "mt-4 hidden peer-checked/again:block", "comeback", comeback, "다시 뜨는 추억 밈이 아직 없어요."))
                 }
             }
@@ -330,11 +313,6 @@ fn method_note(method: &str) -> Markup {
         div class="mb-4 text-sm text-muted" {
             dl class="flex flex-wrap items-center gap-2" {
                 (kit::fact(Icon::Calendar, "집계 기간", period))
-                div class="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-safety-yellow-bg px-2.5 py-1 text-[13px] font-semibold leading-none text-safety-yellow" {
-                    dt class="sr-only" { "표본" }
-                    (kit::icon(Icon::TriangleAlert, "size-3.5"))
-                    dd { "표본 적음" }
-                }
             }
             details class="group mt-2" {
                 summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-semibold text-foreground [&::-webkit-details-marker]:hidden" {
@@ -343,7 +321,6 @@ fn method_note(method: &str) -> Markup {
                     (kit::icon(Icon::ChevronRight, "size-4 text-muted transition-transform group-open:rotate-90"))
                 }
                 p class="mt-1" { (formula) }
-                p class="mt-1" { "기간 내 조회가 적어 순위 차이가 크지 않아요. 정확한 등수보다 어떤 밈이 올라왔는지를 봐 주세요." }
             }
         }
     }

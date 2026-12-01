@@ -1,0 +1,470 @@
+{
+  "batch_id": "new-wave1-batch-1-accepted",
+  "checked_at": "2026-11-30T17:08:29.000Z",
+  "memes": [
+    {
+      "slug": "붐팔라-인트로-챌린지",
+      "title": "붐팔라 인트로 챌린지",
+      "aliases": [
+        "BOOMPALA 챌린지",
+        "붐팔라 명상 챌린지",
+        "르세라핌 붐팔라"
+      ],
+      "summary": "르세라핌 'BOOMPALA' 도입부에서 명상하는 멤버들 사이 한 명이 몰래 리듬을 타는 장면을 따라 하는 2026년 5월 숏폼 챌린지다.",
+      "description": "르세라핌이 2026년 5월 22일 발매한 정규 2집 'PUREFLOW' pt.1의 타이틀곡 'BOOMPALA(붐팔라)'는 모든 것을 좋은 방향으로 생각하게 하는 긍정의 주문 같은 말이다. 곡은 라틴 팝 '마카레나'를 샘플링했고 두 팔을 교차하는 쉬운 동작도 들어갔다. 퍼포먼스는 멤버들이 명상하는 도입부로 시작하는데, 그 사이에서 한 명이 눈을 살짝 뜨고 내면의 리듬에 맞춰 혼자 춤을 춘다. 일간스포츠는 이 도입부를 킬 포인트로 꼽으며 SNS에서 명상 파트를 따라 하는 챌린지가 글로벌 팬들 사이에서 이미 성행한다고 전했다. 스포츠경향은 음악방송 무대에서 도입부 연기와 다채로운 표정 연기가 눈길을 끌었다고 소개했다.",
+      "origin": "2026년 5월 22일 발매된 르세라핌 정규 2집 'PUREFLOW' pt.1 타이틀곡 'BOOMPALA' 퍼포먼스의 명상 도입부에서 나왔다.",
+      "category": "challenge",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "다들 진지하게 앉아 있는 장면에서 혼자만 몰래 리듬을 타는 반전을 보여 주는 식으로 쓴다.",
+      "caution": "도입부 연기를 한 멤버가 기사마다 다르게 소개돼 특정 멤버로 단정하지 않는 편이 안전하다.",
+      "usage_examples": [
+        {
+          "situation": "도입부 명상 파트를 따라 하는 챌린지",
+          "text": "눈을 감고 명상하다가 눈을 살짝 뜨고 혼자 음악에 맞춰 몸을 흔든다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "최예나-캐치캐치-챌린지",
+      "title": "최예나 캐치캐치 챌린지",
+      "aliases": [
+        "캐치 캐치 챌린지",
+        "Catch Catch 챌린지",
+        "예나 캐치캐치"
+      ],
+      "summary": "최예나 '캐치 캐치'의 포인트 안무를 따라 하는 2026년 3월~ 챌린지로, 이준을 비롯한 남자 스타들의 도전으로 더 널리 퍼졌다.",
+      "description": "가수 최예나가 2026년 3월 11일 발매한 미니 5집 'LOVE CATCHER'의 타이틀곡 '캐치 캐치'는 레트로한 사운드, 중독적인 후렴, 쉽게 따라 할 수 있는 포인트 안무로 챌린지가 퍼졌다. 더팩트는 발매 4개월째인 7월에도 흥행이 이어지고 있으며 올해 발매된 솔로 여가수 곡 중 유일하게 음원차트 톱 5에 들었고, 중국 도우인의 '캐치 캐치' 챌린지 관련 조회수가 10.9억 뷰를 넘었다고 전했다. 같은 매체의 추석 기획은 발매 약 한 달 만에 유튜브 쇼츠에 챌린지 영상이 10만 개 이상 올라왔고, 이준이 '워크맨'에서 선보인 버전은 '주인 박탈 챌린지'라고 불리며 인기를 얻었다고 전했다. 우즈, 김종민, 제로베이스원 장하오, 엔하이픈 정원 등도 이 챌린지에 도전했다.",
+      "origin": "2026년 3월 11일 발매된 최예나 미니 5집 'LOVE CATCHER' 타이틀곡 '캐치 캐치'의 포인트 안무에서 챌린지가 시작됐다.",
+      "category": "challenge",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "쉽고 빠르게 익힐 수 있어 장기자랑이나 짧은 영상에서 남녀 구분 없이 따라 한다.",
+      "caution": "이준의 '캐치캐치' 댓글 밈(얼마나 성공하고 싶은지 감도 안 온다)은 이 챌린지에서 갈라져 나온 별개의 밈이다.",
+      "usage_examples": [
+        {
+          "situation": "유튜브 '워크맨'에서 치어리더 체험 중 이준이 '캐치 캐치' 안무를 선보인 장면",
+          "text": "야구장 관중 앞에서 포인트 안무를 전력으로 추는 영상이 '주인 박탈 챌린지'로 불리며 퍼졌다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "하지하지마-챌린지",
+      "title": "하지하지마 챌린지",
+      "aliases": [
+        "갓세븐 하지하지마 챌린지",
+        "Stop stop it 챌린지",
+        "GOT7 하지하지마"
+      ],
+      "summary": "2014년 GOT7의 '하지하지마'를 2026년에 킥플립 등 후배 아이돌이 다시 추면서 퍼진 역주행 챌린지다.",
+      "description": "GOT7(갓세븐)이 2014년에 낸 '하지하지마(Stop stop it)'가 2026년에 후배 아이돌의 챌린지로 다시 주목받았다. 데일리안은 2026년 1월 킥플립이 첫 팬콘서트에서 선보인 GOT7 'A' 커버가 계기가 되어 챌린지가 확산됐고, 이후 후배 아이돌들이 '하지하지마'까지 다시 꺼내 췄다고 전했다. 킥플립 계훈과 동화가 GOT7 제이비와 함께 '하지하지마'를 추는 영상도 공개됐다. 제이비는 인터뷰에서 역주행은 정말 운인 것 같다며 킥플립과 챌린지를 찍은 일을 언급했고, 12년 전 멜빵 의상을 탓하며 웃었다고 스포츠조선이 전했다.",
+      "origin": "2014년 GOT7의 '하지하지마'가 2026년 후배 그룹 킥플립의 GOT7 커버와 챌린지를 계기로 숏폼에서 다시 퍼졌다.",
+      "category": "challenge",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "선배 곡을 후배가 이어 추는 릴레이 형식의 챌린지로 쓴다.",
+      "caution": "원곡은 2014년 노래다. 새 곡이나 최근 챌린지로 소개하면 사실과 달라진다.",
+      "usage_examples": [
+        {
+          "situation": "킥플립 계훈·동화와 GOT7 제이비가 함께 찍은 챌린지",
+          "text": "선배 그룹의 '하지하지마' 안무를 후배 멤버들이 함께 추는 영상으로 공개됐다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "두-유어-댄스-챌린지",
+      "title": "두 유어 댄스 챌린지",
+      "aliases": [
+        "Do your dance 챌린지",
+        "라이즈 두 유어 댄스",
+        "헤드 힙스 숄더스 토스 챌린지"
+      ],
+      "summary": "라이즈 'Do your dance'의 포인팅 안무와 'Head, hips, shoulders, toes' 구간을 따라 하는 2026년 6월~ 숏폼 챌린지다.",
+      "description": "라이즈(RIIZE)가 2026년 6월 15일 발매한 미니 2집의 타이틀곡 'Do your dance'는 'Do your dance like a pro' 가사에 맞춘 따라 하기 쉬운 손동작과 포인팅 안무로 숏폼에서 퍼졌다. 동아일보(뉴스1)와 톱스타뉴스는 7월 4일 기준으로 틱톡의 관련 콘텐츠가 누적 조회수 1억 뷰를 넘었고 유튜브 쇼츠에서도 이 음원을 쓴 콘텐츠가 3,000건을 넘었다고 전했다. 'Head, hips, shoulders, toes' 가사에 맞춰 아웃핏을 확인하는 OOTD 버전, 월드컵 시즌에 축구공을 트래핑하는 버전이 나왔고, 동방신기 최강창민, 엑소 찬열·카이, NCT WISH, 박명수, 정준하, 양세찬 등이 함께 챌린지를 했다.",
+      "origin": "2026년 6월 15일 발매된 라이즈 미니 2집 타이틀곡 'Do your dance'의 포인트 안무에서 챌린지가 시작됐다.",
+      "category": "challenge",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "가사에 맞춰 머리부터 발끝까지 짚는 동작을 활용해 코디 소개나 스포츠 영상으로 바꿔 쓴다.",
+      "caution": "가수 이름이나 곡 제목 없이 쓰면 무슨 챌린지인지 전달되지 않을 수 있다.",
+      "usage_examples": [
+        {
+          "situation": "'Head, hips, shoulders, toes' 가사 구간",
+          "text": "머리, 엉덩이, 어깨, 발끝 순서로 그날의 OOTD를 하나씩 보여 준다."
+        },
+        {
+          "situation": "월드컵 시즌 응용 버전",
+          "text": "같은 구간에 맞춰 축구공을 트래핑한다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "훌리건-챌린지",
+      "title": "훌리건 챌린지",
+      "aliases": [
+        "Hooligan 챌린지",
+        "BTS 훌리건 챌린지",
+        "정국 훌리건 바이크"
+      ],
+      "summary": "BTS 'Hooligan'에 맞춘 팬 제작 안무 챌린지와 정국의 심야 오토바이 영상에서 번진 2026년 4월 숏폼 챌린지다.",
+      "description": "BTS 신보 'ARIRANG' 수록곡 'Hooligan'을 쓴 챌린지다. 2026년 4월 22일 정국이 개인 인스타그램과 틱톡에 '해보고 싶었다'는 글과 함께 'Hooligan'에 맞춰 심야 서울 도심을 오토바이로 달리는 영상을 올렸고, 스타뉴스에 따르면 24시간 만에 7600만 뷰, 23일 저녁에는 8400만 뷰를 넘겼다. 실제 바이커들도 영감을 받아 자기만의 'Hooligan' 오토바이 버전을 공유하며 퍼졌다. 연합뉴스는 RM이 위버스 라이브에서 팬이 만든 안무가 새로운 챌린지로 파생돼 더 많이 확산됐다고 말했다고 전했다.",
+      "origin": "2026년 4월 BTS 'ARIRANG' 수록곡 'Hooligan'을 쓴 팬 제작 안무와 정국의 오토바이 영상으로 챌린지가 번졌다.",
+      "category": "challenge",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "곡에 맞춘 안무 버전이나 오토바이·이동 장면 편집 버전으로 짧은 영상을 만들어 쓴다.",
+      "caution": "오토바이 버전을 따라 할 때는 면허와 헬멧 등 안전장비가 필수다. 바이크 트렌드의 원조 크리에이터가 따로 있다는 일부 팬의 주장은 개인 계정의 주장이라 확인된 사실이 아니다.",
+      "usage_examples": [
+        {
+          "situation": "정국의 오토바이 영상을 본 일반 바이커들의 참여",
+          "text": "'Hooligan'에 맞춰 자기 오토바이로 달리는 장면을 올린다."
+        },
+        {
+          "situation": "팬이 만든 쉬운 안무 버전",
+          "text": "공식 안무보다 따라 하기 쉬운 팬 안무로 챌린지에 참여한다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "코르티스-redred-챌린지",
+      "title": "코르티스 REDRED 챌린지",
+      "aliases": [
+        "REDRED 챌린지",
+        "팔랑귀 춤",
+        "코르티스 팔랑귀 춤"
+      ],
+      "summary": "코르티스 'REDRED'의 '팔랑귀 팔랑귀' 가사에 양손을 귀 옆에서 흔들고 팔로 X자를 그리는 2026년 4월~ 챌린지다.",
+      "description": "코르티스가 2026년 4월 21일 HYBE LABELS 유튜브에 올린 'REDRED' 콘셉추얼 퍼포먼스 필름에는 가사를 그대로 옮긴 안무가 담겼다. 스포츠경향에 따르면 'that's red-red'와 '팔랑귀 팔랑귀' 가사를 부를 때 양손을 귀 주변에서 흔들고 양팔로 X자를 그린다. 연합뉴스는 이 챌린지가 반향을 일으키며 보이그룹 노래로는 이례적으로 멜론 톱 100 1위까지 올랐다고 전했다. 머니투데이방송은 '팔랑귀 팔랑귀', '도가니 사리기' 같은 가사가 밈으로 소비됐다고 짚었고, 더팩트 추석 기획에서는 ITZY 류진이 팬미팅에서 'REDRED'를 선보인 장면도 소개됐다.",
+      "origin": "2026년 4월 코르티스 미니 2집 타이틀곡 'REDRED'의 팔랑귀 안무에서 챌린지가 시작됐다.",
+      "category": "challenge",
+      "media_type": "video",
+      "origin_year": 2026,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "가사에 맞춰 귀 옆에서 손을 흔들고 X자를 그리는 포인트 동작을 짧은 영상에 넣는다.",
+      "caution": "곡 분위기와 의상까지 맞춰야 맛이 산다는 업계 평가가 있다. 안무 없이 가사만 인용할 때는 곡 제목을 함께 밝히는 편이 좋다.",
+      "usage_examples": [
+        {
+          "situation": "'팔랑귀 팔랑귀' 가사 구간",
+          "text": "양손을 귀 옆에서 흔들고 양팔로 X자를 그린다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "붐팔라-인트로-챌린지",
+      "url": "https://isplus.com/article/view/isp202605280046",
+      "title": "[IS포커스] 독기 뺀 르세라핌? ‘붐팔라’로 더 무서워졌다",
+      "publisher": "일간스포츠"
+    },
+    {
+      "meme_slug": "붐팔라-인트로-챌린지",
+      "url": "https://sports.khan.co.kr/article/202605251257003",
+      "title": "모두가 신나게 ‘BOOMPALA’! 르세라핌, 축제 같은 무대 선보여!",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "붐팔라-인트로-챌린지",
+      "url": "https://sports.khan.co.kr/article/202605211303013",
+      "title": "르세라핌 ‘BOOMPALA’, ‘마카레나’ 안무 넣은 퍼포먼스 공개! 컴백 열기 최고조",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "최예나-캐치캐치-챌린지",
+      "url": "https://news.tf.co.kr/read/ogmeta/2340807.htm",
+      "title": "[히트곡의 탄생③] \"국경 넘는 직관적 매력\"…'캐치 캐치' 인기 원동력",
+      "publisher": "더팩트"
+    },
+    {
+      "meme_slug": "최예나-캐치캐치-챌린지",
+      "url": "https://isplus.com/article/view/isp202605100034",
+      "title": "TOP10 뚫었다…최예나, ‘캐치 캐치’로 대중 마음 캐치 성공 [IS포커스]",
+      "publisher": "일간스포츠"
+    },
+    {
+      "meme_slug": "최예나-캐치캐치-챌린지",
+      "url": "https://news.tf.co.kr/read/ogmeta/2369580.htm",
+      "title": "[TF추석기획] 추석 용돈을 부르는 장기자랑…업계가 추천하는 '베스트 챌린지'",
+      "publisher": "더팩트"
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "url": "https://www.dailian.co.kr/news/view/1714351/",
+      "title": "베스티·갓세븐 역주행 이끈 숏폼…‘챌린지 특수’ 신곡까지 이어질까 [가요 뷰]",
+      "publisher": "데일리안"
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "url": "https://www.etoday.co.kr/news/view/2640797",
+      "title": "제이비의 무기는 솔직함, 그리고 자신감(종합) [인터뷰]",
+      "publisher": "이투데이"
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "url": "https://www.sportschosun.com/entertainment/2026-10-29/202610280100177650011841",
+      "title": "[SC인터뷰]\"그때의 저는 죽었다\"…제이비, 데뷔 13년 차의 솔직한 고백(종합)",
+      "publisher": "스포츠조선"
+    },
+    {
+      "meme_slug": "두-유어-댄스-챌린지",
+      "url": "https://www.donga.com/news/Entertainment/article/all/20260707/134249784/1",
+      "title": "라이즈, ‘두 유어 댄스’ SNS 챌린지 흥행 열풍…틱톡 누적 1억뷰 돌파",
+      "publisher": "동아일보"
+    },
+    {
+      "meme_slug": "두-유어-댄스-챌린지",
+      "url": "https://www.topstarnews.net/news/articleView.html?idxno=16126435",
+      "title": "라이즈, “Do your dance” 숏폼 열풍…틱톡 1억뷰 돌파",
+      "publisher": "톱스타뉴스"
+    },
+    {
+      "meme_slug": "훌리건-챌린지",
+      "url": "https://www.starnewskorea.com/music/2026/04/23/2026042318323475026",
+      "title": "BTS정국, 심야 바이크 도심 질주 영상 글로벌팬 마음 흔들다.. 하루만에 8400만뷰 [K-EYES]",
+      "publisher": "스타뉴스"
+    },
+    {
+      "meme_slug": "훌리건-챌린지",
+      "url": "https://www.yna.co.kr/view/AKR20260704025700005",
+      "title": "신인부터 BTS까지 챌린지 힘쓰는 K팝…숏폼시대 최우선 홍보수단",
+      "publisher": "연합뉴스"
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "url": "https://sports.khan.co.kr/article/202604221044003",
+      "title": "코르티스 ‘팔랑귀’ 춤, 봤니?",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "url": "https://www.yna.co.kr/view/AKR20260704025700005",
+      "title": "신인부터 BTS까지 챌린지 힘쓰는 K팝…숏폼시대 최우선 홍보수단",
+      "publisher": "연합뉴스"
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "url": "https://news.mtn.co.kr/news-detail/2026081414103294347",
+      "title": "'밈' 전쟁서 승리한 아이돌이 음원차트 휩쓰는 세상 [엔터그알]",
+      "publisher": "머니투데이방송"
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "url": "https://news.tf.co.kr/read/ogmeta/2369580.htm",
+      "title": "[TF추석기획] 추석 용돈을 부르는 장기자랑…업계가 추천하는 '베스트 챌린지'",
+      "publisher": "더팩트"
+    }
+  ],
+  "contents": [
+    {
+      "meme_slug": "붐팔라-인트로-챌린지",
+      "url": "https://www.youtube.com/watch?v=Gnn4GRSzRXI",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/Gnn4GRSzRXI/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "HYBE LABELS · 원본",
+      "content_id": "Gnn4GRSzRXI"
+    },
+    {
+      "meme_slug": "최예나-캐치캐치-챌린지",
+      "url": "https://www.youtube.com/watch?v=P3j4RexyOBI",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/P3j4RexyOBI/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "YENA(최예나) · 원본",
+      "content_id": "P3j4RexyOBI"
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "url": "https://www.youtube.com/watch?v=PXv1o9sV1H8",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/PXv1o9sV1H8/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "JYP Entertainment · 원본",
+      "content_id": "PXv1o9sV1H8"
+    },
+    {
+      "meme_slug": "두-유어-댄스-챌린지",
+      "url": "https://www.youtube.com/watch?v=p3hkvshy5ko",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/p3hkvshy5ko/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "RIIZE · 원본",
+      "content_id": "p3hkvshy5ko"
+    },
+    {
+      "meme_slug": "훌리건-챌린지",
+      "url": "https://www.youtube.com/watch?v=Zv6JKobJyFY",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/Zv6JKobJyFY/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "HYBE LABELS · 원본",
+      "content_id": "Zv6JKobJyFY"
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "url": "https://www.youtube.com/watch?v=a1vHjBy85TU",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/a1vHjBy85TU/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "HYBE LABELS · 원본",
+      "content_id": "a1vHjBy85TU"
+    }
+  ],
+  "media": [
+    {
+      "meme_slug": "붐팔라-인트로-챌린지",
+      "canonical_url": "https://www.youtube.com/watch?v=Gnn4GRSzRXI",
+      "platform": "youtube",
+      "title": "LE SSERAFIM (르세라핌) 'BOOMPALA' OFFICIAL PERFORMANCE FILM",
+      "external_id": "Gnn4GRSzRXI",
+      "source_role": "original",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    },
+    {
+      "meme_slug": "최예나-캐치캐치-챌린지",
+      "canonical_url": "https://www.youtube.com/watch?v=P3j4RexyOBI",
+      "platform": "youtube",
+      "title": "YENA(최예나) - '캐치 캐치' Dance Practice Video",
+      "external_id": "P3j4RexyOBI",
+      "source_role": "original",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    },
+    {
+      "meme_slug": "하지하지마-챌린지",
+      "canonical_url": "https://www.youtube.com/watch?v=PXv1o9sV1H8",
+      "platform": "youtube",
+      "title": "GOT7 “Stop stop it(하지하지마)” M/V Dance Ver.",
+      "external_id": "PXv1o9sV1H8",
+      "source_role": "original",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    },
+    {
+      "meme_slug": "두-유어-댄스-챌린지",
+      "canonical_url": "https://www.youtube.com/watch?v=p3hkvshy5ko",
+      "platform": "youtube",
+      "title": "RIIZE 라이즈 'Do your dance' Dance Practice",
+      "external_id": "p3hkvshy5ko",
+      "source_role": "original",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    },
+    {
+      "meme_slug": "훌리건-챌린지",
+      "canonical_url": "https://www.youtube.com/watch?v=Zv6JKobJyFY",
+      "platform": "youtube",
+      "title": "BTS (방탄소년단) 'Hooligan' Official Performance Video",
+      "external_id": "Zv6JKobJyFY",
+      "source_role": "original",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    },
+    {
+      "meme_slug": "코르티스-redred-챌린지",
+      "canonical_url": "https://www.youtube.com/watch?v=a1vHjBy85TU",
+      "platform": "youtube",
+      "title": "CORTIS (코르티스) 'REDRED' Conceptual Performance Film",
+      "external_id": "a1vHjBy85TU",
+      "source_role": "original",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    }
+  ]
+}

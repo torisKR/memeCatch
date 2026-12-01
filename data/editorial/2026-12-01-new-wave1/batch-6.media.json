@@ -1,0 +1,38 @@
+{
+  "slice": "new-6",
+  "checked_at": "2026-11-30T17:21:48.000Z",
+  "results": [
+    {
+      "meme_slug": "링딩동",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=roughtzsCDI",
+          "platform": "youtube",
+          "external_id": "roughtzsCDI",
+          "title": "SHINee 샤이니 'Ring Ding Dong' MV",
+          "channel_name": "SMTOWN",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "SMTOWN 공식 채널의 샤이니 '링딩동' 공식 MV. 수능 금지곡으로 불리는 원곡이 그대로 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "하지원-홈런",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=6LJVO5HTVvM",
+          "platform": "youtube",
+          "external_id": "6LJVO5HTVvM",
+          "title": "Ha Jiwon (하지원) - Home Run (홈런) | Show! MusicCore | MBC260530방송",
+          "channel_name": "MBCkpop",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 공식 K팝 채널(MBCkpop)이 올린 2026년 5월 30일 '쇼! 음악중심' 하지원 '홈런' 무대. 기사들이 다룬 23년 만의 재현 무대 그대로다."
+        }
+      ]
+    }
+  ]
+}

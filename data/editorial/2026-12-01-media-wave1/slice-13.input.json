@@ -1,0 +1,1008 @@
+{
+ "slice": 13,
+ "memes": [
+  {
+   "slug": "꽃할배",
+   "short_id": "z3geznyf",
+   "title": "꽃할배",
+   "aliases": [
+    "꽃보다 할배"
+   ],
+   "summary": "tvN 예능 꽃보다 할배를 줄여 부르는 애칭",
+   "origin": "tvN 꽃보다 할배 (2013)",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "냐냐냥",
+   "short_id": "pukxj2rj",
+   "title": "냐냐냥",
+   "aliases": [
+    "냐냐냥!!!"
+   ],
+   "summary": "다음 내용 궁금하면 댓글로 '냐냐냥'을 입력하라는 궁금증 유발 밈",
+   "origin": "2023년 카카오톡 대화 캡처에서 시작, 2026년 3월 재유행",
+   "category": "comment",
+   "origin_year": 2026,
+   "sources": []
+  },
+  {
+   "slug": "롤린이",
+   "short_id": "5w3jfsp3",
+   "title": "롤린이",
+   "aliases": [],
+   "summary": "리그 오브 레전드 초보자를 뜻하는 신조어",
+   "origin": "게임 커뮤니티·스트리밍 채팅",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "분깨미",
+   "short_id": "4unq3c4s",
+   "title": "분깨미",
+   "aliases": [],
+   "summary": "'분위기 깨서 미안해'의 줄임말로, 흥을 깬 상황에 쓰는 신조어",
+   "origin": "2024년 언론이 소개한 Z세대 줄임말 신조어",
+   "category": "phrase",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "빅블러",
+   "short_id": "qmga225k",
+   "title": "빅블러",
+   "aliases": [
+    "Big Blur"
+   ],
+   "summary": "산업 간 경계가 흐려지는 현상을 가리키는 2025년 트렌드 용어",
+   "origin": "2025년 언론이 소개한 산업 트렌드 신조어",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "쓱데이",
+   "short_id": "kzmq6c24",
+   "title": "쓱데이",
+   "aliases": [],
+   "summary": "SSG 랜더스 구단명과 이마트 '쓱' 브랜드를 결합한 말장난",
+   "origin": "신세계그룹 SSG 랜더스 마케팅",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "아자스",
+   "short_id": "n5t97bye",
+   "title": "아자스",
+   "aliases": [
+    "ㅇㅈㅅ",
+    "아자스요"
+   ],
+   "summary": "일본어 '아리가토'의 줄임말, 가벼운 감사 표현 신조어",
+   "origin": "일본어 표현이 2025년 한국 SNS에서 유행어로 확산",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "취준생",
+   "short_id": "7tvs6g7m",
+   "title": "취준생",
+   "aliases": [
+    "취업준비생"
+   ],
+   "summary": "취업을 준비 중인 사람을 이르는 줄임말",
+   "origin": "'취업준비생'의 자연스러운 축약어로 언론·커뮤니티에서 정착",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "탕진잼",
+   "short_id": "5mpe4rek",
+   "title": "탕진잼",
+   "aliases": [
+    "탕진하는 재미"
+   ],
+   "summary": "소소하게 돈을 쓰며 느끼는 재미를 뜻하는 신조어",
+   "origin": "밀레니얼 소비 트렌드 신조어(2017)",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "퇴준생",
+   "short_id": "2nv8883q",
+   "title": "퇴준생",
+   "aliases": [],
+   "summary": "퇴사를 준비하는 직장인을 취준생에 빗댄 신조어",
+   "origin": "2016~2017년 취업 매체·SNS",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "트잉여",
+   "short_id": "dy7ymj8w",
+   "title": "트잉여",
+   "aliases": [],
+   "summary": "트위터에 과하게 몰두하는 잉여 이용자를 뜻하는 말",
+   "origin": "트위터 이용자 자칭 용어",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "고자라니",
+   "short_id": "7rf76ygq",
+   "title": "고자라니",
+   "aliases": [
+    "반박 불가 고자라니"
+   ],
+   "summary": "야인시대 심영 대사에서 파생된 반박 불가 드립",
+   "origin": "SBS 야인시대 (2002), 인터넷 유행 2009년경",
+   "category": "phrase",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "동공지진",
+   "short_id": "gqesh8ay",
+   "title": "동공지진",
+   "aliases": [
+    "동공 지진"
+   ],
+   "summary": "몹시 당황해 눈동자가 흔들리는 모습을 지진에 빗댄 말",
+   "origin": "방송 자막에서 대중화된 비유적 신조어",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "말차코어",
+   "short_id": "br85ac3j",
+   "title": "말차코어",
+   "aliases": [
+    "Matcha Core"
+   ],
+   "summary": "말차의 건강하고 감성적인 이미지를 트렌드로 소비하는 것을 가리키는 신조어",
+   "origin": "2025년 MZ세대 소비 트렌드",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "무민세대",
+   "short_id": "64manhhd",
+   "title": "무민세대",
+   "aliases": [
+    "No-Mean세대"
+   ],
+   "summary": "의미 없는 행동에서 즐거움을 찾는 젊은 세대를 이르는 말",
+   "origin": "2018년 대학내일 20대연구소 트렌드 키워드로 처음 제시",
+   "category": "phrase",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "미코노미",
+   "short_id": "rjgmjfrq",
+   "title": "미코노미",
+   "aliases": [
+    "Me + Economy"
+   ],
+   "summary": "나 자신을 위한 소비를 아끼지 않는 경제 트렌드를 뜻하는 신조어",
+   "origin": "2025년 언론이 소개한 소비 트렌드 신조어",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "안방수니",
+   "short_id": "9y7z5hmt",
+   "title": "안방수니",
+   "aliases": [
+    "안방 관람 팬"
+   ],
+   "summary": "행사장에 직접 가지 않고 집에서 방송·중계로 응원하는 팬을 가리키는 말",
+   "origin": "2000년대 아이돌 팬덤 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "운은진짜",
+   "short_id": "3f97c88x",
+   "title": "운은진짜",
+   "aliases": [
+    "ㅇㅇㅈㅉ"
+   ],
+   "summary": "롤토체스 플레이 중 행운이 따를 때 도배되는 스트리머 채팅 유행어",
+   "origin": "TFT 스트리머 조강현의 방송 발언",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "종노플예",
+   "short_id": "k8haba5h",
+   "title": "종노플예",
+   "aliases": [],
+   "summary": "종이 빨대 대신 플라스틱 빨대를 선호하는 사람을 가리키는 신조어",
+   "origin": "2025년 언론이 소개한 친환경 정책 관련 신조어",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "청무피사",
+   "short_id": "6gpbz8xj",
+   "title": "청무피사",
+   "aliases": [],
+   "summary": "'청약은 무슨, 프리미엄 주고 사'의 줄임말로 청약 무용론을 담은 자조적 표현",
+   "origin": "부동산 온라인 커뮤니티(2020년대 초)",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "패닉바잉",
+   "short_id": "u6zwzkc8",
+   "title": "패닉바잉",
+   "aliases": [],
+   "summary": "집값이 더 오를까 두려워 서둘러 매수에 나서는 현상",
+   "origin": "언론 보도(2020년)",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "포포몬쓰",
+   "short_id": "yf5nvah5",
+   "title": "포포몬쓰",
+   "aliases": [],
+   "summary": "신서유기 자막에서 탄생한 뜻 모를 애교 표현",
+   "origin": "신서유기 자막팀",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "폭풍흡입",
+   "short_id": "xb8856xc",
+   "title": "폭풍흡입",
+   "aliases": [
+    "폭풍흡입하다"
+   ],
+   "summary": "음식을 빠르고 게걸스럽게 먹어치우는 모습",
+   "origin": "'폭풍' 접두 신조어 계열에서 파생, 먹방 문화와 결합",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "정신줄놓다",
+   "short_id": "4fpczc8m",
+   "title": "정신줄놓다",
+   "aliases": [
+    "정줄놓"
+   ],
+   "summary": "당황하거나 얼이 빠져 넋을 놓은 상태",
+   "origin": "온라인 커뮤니티·방송 자막에서 파생된 신조어",
+   "category": "phrase",
+   "origin_year": 2011,
+   "sources": []
+  },
+  {
+   "slug": "감축하옵니다",
+   "short_id": "dtdnwyfk",
+   "title": "감축하옵니다",
+   "aliases": [
+    "허준 사극체"
+   ],
+   "summary": "드라마 '허준'에서 유행한 사극식 축하 인사말",
+   "origin": "1999년 11월 22일부터 2000년 6월 27일까지 방영된 MBC 드라마 '허준'.",
+   "category": "phrase",
+   "origin_year": 2000,
+   "sources": []
+  },
+  {
+   "slug": "동학개미운동",
+   "short_id": "way9eekh",
+   "title": "동학개미운동",
+   "aliases": [
+    "동학개미",
+    "서학개미"
+   ],
+   "summary": "코로나 폭락장에서 개인투자자들이 주식을 사들인 현상",
+   "origin": "2020년 코로나19發 증시 폭락 이후 개인투자자 매수세를 다룬 언론 보도",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "갑차기스러운데",
+   "short_id": "4ypx55yw",
+   "title": "갑차기스러운데",
+   "aliases": [
+    "갑작스러운데 오타밈",
+    "갑차기스러운데 고백 취소",
+    "갑차기스러운데 취소해도 돼"
+   ],
+   "summary": "'갑작스러운데'의 오타에서 시작된 만능 취소 표현",
+   "origin": "2025년 10월 X에 올라온 메시지 캡처에서 시작",
+   "category": "comment",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "뿌직뿌직방구뿡뿡띠",
+   "short_id": "vmzwayjk",
+   "title": "뿌직뿌직방구뿡뿡띠",
+   "aliases": [
+    "방구뿡뿡띠",
+    "ㅃㅈㅃㅈㅂㄱㅃㅃㄸ"
+   ],
+   "summary": "고세구 관련 방귀 의성어 밈, 우왁굳발 유행어에서 파생",
+   "origin": "우왁굳 방송 의성어",
+   "category": "phrase",
+   "origin_year": 2022,
+   "sources": []
+  },
+  {
+   "slug": "함정카드 발동",
+   "short_id": "t4rsm4q7",
+   "title": "함정카드 발동",
+   "aliases": [],
+   "summary": "예상치 못한 반전·낚임 상황을 가리키는 유희왕 밈",
+   "origin": "만화/애니메이션 유희왕, 국내 방영 (2000년대 초)",
+   "category": "phrase",
+   "origin_year": 2001,
+   "sources": []
+  },
+  {
+   "slug": "골든벨을 울려라",
+   "short_id": "bq8rjc7c",
+   "title": "골든벨을 울려라",
+   "aliases": [
+    "도전 골든벨"
+   ],
+   "summary": "마지막 문제를 맞혀 우승할 때 쓰는 도전 골든벨의 상징 대사",
+   "origin": "KBS 도전 골든벨 (1999)",
+   "category": "phrase",
+   "origin_year": 1999,
+   "sources": []
+  },
+  {
+   "slug": "페이커는 늙지 않는다",
+   "short_id": "5jywq93d",
+   "title": "페이커는 늙지 않는다",
+   "aliases": [],
+   "summary": "데뷔 10년이 넘도록 최정상급 기량을 유지하는 페이커를 향한 감탄 표현.",
+   "origin": "LoL e스포츠 팬 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "동결건조-밈",
+   "short_id": "w3zf2pgp",
+   "title": "동결건조 밈",
+   "aliases": [],
+   "summary": "소중한 것이 변하지 않길 바라는 마음을 표현하는 밈",
+   "origin": "2026년 3월 SNS에서 확산된 비유 표현",
+   "category": "phrase",
+   "origin_year": 2026,
+   "sources": []
+  },
+  {
+   "slug": "달콤술사-웃음소리",
+   "short_id": "kx4rfc73",
+   "title": "달콤술사 웃음소리",
+   "aliases": [
+    "꺼꺼꺼꺼"
+   ],
+   "summary": "TFT 캐릭터의 웃음소리가 케이크 쌓이는 효과음과 닮았다는 밈",
+   "origin": "전략적 팀 전투(TFT) 커뮤니티, 캐릭터 효과음에 대한 반응",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "신서유기-끝!",
+   "short_id": "p49qveq9",
+   "title": "신서유기 '끝!'",
+   "aliases": [
+    "나영석 끝 멘트",
+    "신서유기 엔딩"
+   ],
+   "summary": "신서유기에서 나영석 PD가 매회 급작스레 외치는 마무리 멘트",
+   "origin": "2015년 9월 tvN·네이버TV캐스트 '신서유기' 시즌1 연출 방식에서 시작",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "비주얼 깡패",
+   "short_id": "zhp9jrdp",
+   "title": "비주얼 깡패",
+   "aliases": [
+    "비주얼 담당"
+   ],
+   "summary": "그룹 내 압도적 외모를 가진 멤버를 칭하는 표현",
+   "origin": "K-pop 팬덤 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "화수분 야구",
+   "short_id": "km7p2ftx",
+   "title": "화수분 야구",
+   "aliases": [],
+   "summary": "선수를 끊임없이 키워내는 두산 베어스의 육성 시스템을 가리키는 말",
+   "origin": "스포츠 언론·팬 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2000,
+   "sources": []
+  },
+  {
+   "slug": "히딩크 매직",
+   "short_id": "c84kxqv3",
+   "title": "히딩크 매직",
+   "aliases": [],
+   "summary": "2002 월드컵 4강 신화를 이끈 거스 히딩크 감독의 리더십",
+   "origin": "2002 한일 월드컵 거스 히딩크 감독",
+   "category": "phrase",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "도파민 디톡스",
+   "short_id": "eywvjz8r",
+   "title": "도파민 디톡스",
+   "aliases": [],
+   "summary": "스마트폰·SNS 자극을 끊고 뇌를 쉬게 하는 웰빙 트렌드",
+   "origin": "유튜브/자기계발 콘텐츠 (2024)",
+   "category": "phrase",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "천재는 노력하는 자를 이길 수 없다",
+   "short_id": "7vkpau9r",
+   "title": "천재는 노력하는 자를 이길 수 없다",
+   "aliases": [
+    "노력하는 자는 즐기는 자를 이길 수 없다"
+   ],
+   "summary": "노력의 가치를 강조할 때 인용되는 나루토발 명언 밈",
+   "origin": "만화/애니메이션 나루토 (2002 국내 정발)",
+   "category": "phrase",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "정의의 이름으로 널 용서치 않겠다",
+   "short_id": "3gqyv6qs",
+   "title": "정의의 이름으로 널 용서치 않겠다",
+   "aliases": [],
+   "summary": "장난스러운 응징을 선언할 때 쓰는 세일러문의 상징적 대사",
+   "origin": "애니메이션 세일러문, 국내 더빙 방영 (1997)",
+   "category": "phrase",
+   "origin_year": 1997,
+   "sources": []
+  },
+  {
+   "slug": "손웅정 기본기 어록",
+   "short_id": "nm9nhnk3",
+   "title": "손웅정 기본기 어록",
+   "aliases": [],
+   "summary": "손흥민 부친 손웅정의 기본기 중심 훈련 철학 어록",
+   "origin": "손웅정 인터뷰·저서(2020년대)",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "진실은 언제나 하나",
+   "short_id": "nqecjer8",
+   "title": "진실은 언제나 하나",
+   "aliases": [],
+   "summary": "확신에 찬 결론을 낼 때 쓰는 명탐정 코난의 대표 대사",
+   "origin": "만화/애니메이션 명탐정 코난, 국내 정발 (1999)",
+   "category": "phrase",
+   "origin_year": 1999,
+   "sources": []
+  },
+  {
+   "slug": "역전의 명수(해태 타이거즈)",
+   "short_id": "sfb9rnrw",
+   "title": "역전의 명수(해태 타이거즈)",
+   "aliases": [],
+   "summary": "극적인 역전승을 자주 거두던 해태 타이거즈의 별명",
+   "origin": "스포츠 언론 보도(1980년대)",
+   "category": "phrase",
+   "origin_year": 1983,
+   "sources": []
+  },
+  {
+   "slug": "야생마 (이천수)",
+   "short_id": "c5ysdndp",
+   "title": "야생마 (이천수)",
+   "aliases": [],
+   "summary": "2002 월드컵 당시 활약한 이천수 선수의 별명",
+   "origin": "2002 한일 월드컵 이천수 별명",
+   "category": "phrase",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "하삼체(~하삼)",
+   "short_id": "rw76s7f7",
+   "title": "하삼체(~하삼)",
+   "aliases": [
+    "하삼체",
+    "~하셈",
+    "PC통신체"
+   ],
+   "summary": "어미에 \"~하삼\"을 붙이는 PC통신식 반말체",
+   "origin": "1990년대 후반 PC통신 채팅 문화",
+   "category": "phrase",
+   "origin_year": 1998,
+   "sources": []
+  },
+  {
+   "slug": "블로그-제목-밈",
+   "short_id": "nnguxwwk",
+   "title": "블로그 제목 밈",
+   "aliases": [],
+   "summary": "감성적인 문장을 보면 '이달의 블로그 제목'이라 반응하는 밈",
+   "origin": "2025년 X의 감성 문장 캡처에서 시작",
+   "category": "comment",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "규현법·라미란법",
+   "short_id": "dftfs2rk",
+   "title": "규현법·라미란법",
+   "aliases": [
+    "놀토 도레미마켓 규족법"
+   ],
+   "summary": "놀라운 토요일 도레미마켓 출연 규칙을 부르는 팬덤 용어 밈",
+   "origin": "tvN 예능 놀라운 토요일 도레미마켓 방영 내용",
+   "category": "comment",
+   "origin_year": 2018,
+   "sources": []
+  },
+  {
+   "slug": "직관 필패요정",
+   "short_id": "npp4e7ce",
+   "title": "직관 필패요정",
+   "aliases": [
+    "승리요정"
+   ],
+   "summary": "본인이 경기장에 가면 팀이 진다고 믿는 야구팬들의 징크스",
+   "origin": "온라인 야구 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "나는 호카게가 될 남자다",
+   "short_id": "yw5hrkrk",
+   "title": "나는 호카게가 될 남자다",
+   "aliases": [],
+   "summary": "큰 꿈을 당당히 선언할 때 쓰는 나루토의 대표 대사",
+   "origin": "만화/애니메이션 나루토, 국내 정발 (2002)",
+   "category": "phrase",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "나는 해적왕이 될 사나이다",
+   "short_id": "dhjdv3ce",
+   "title": "나는 해적왕이 될 사나이다",
+   "aliases": [],
+   "summary": "원대한 포부를 선언할 때 쓰는 원피스 루피의 대표 대사",
+   "origin": "만화/애니메이션 원피스, 국내 정발 (1990년대 후반)",
+   "category": "phrase",
+   "origin_year": 1999,
+   "sources": []
+  },
+  {
+   "slug": "나는 아직 배가 고프다",
+   "short_id": "cssqxwmb",
+   "title": "나는 아직 배가 고프다",
+   "aliases": [
+    "나는 아직 배고프다",
+    "히딩크 명언"
+   ],
+   "summary": "히딩크 감독의 4강 신화 후 명언",
+   "origin": "거스 히딩크 감독, 2002 월드컵 인터뷰",
+   "category": "phrase",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "에타 (에브리타임)",
+   "short_id": "zcwv6zqs",
+   "title": "에타 (에브리타임)",
+   "aliases": [
+    "에브리타임"
+   ],
+   "summary": "대학생 필수 커뮤니티 앱 에브리타임의 줄임말",
+   "origin": "에브리타임 앱 출시 (2010)",
+   "category": "phrase",
+   "origin_year": 2010,
+   "sources": []
+  },
+  {
+   "slug": "이게-탑이고-이게-플레이메이킹이고",
+   "short_id": "r6bawc5m",
+   "title": "이게 탑이고 이게 플레이메이킹이고",
+   "aliases": [
+    "탑플메",
+    "ㅇㄱㅌㅇㄱㅍㄹㅁㅇㄱㅇ"
+   ],
+   "summary": "한동숙이 활약 후 스스로를 추켜세우며 쓴 롤 유행어",
+   "origin": "한동숙 롤 방송 자화자찬",
+   "category": "phrase",
+   "origin_year": 2022,
+   "sources": []
+  },
+  {
+   "slug": "내 턴, 드로우!",
+   "short_id": "r95ag5w5",
+   "title": "내 턴, 드로우!",
+   "aliases": [
+    "내 턴이다"
+   ],
+   "summary": "자기 차례·주도권을 강조할 때 쓰는 유희왕 더빙 대사",
+   "origin": "만화/애니메이션 유희왕, 국내 방영 (2000년대 초)",
+   "category": "phrase",
+   "origin_year": 2001,
+   "sources": []
+  },
+  {
+   "slug": "쇼미더머니9-샤라웃",
+   "short_id": "xskz8zc3",
+   "title": "쇼미더머니9 샤라웃",
+   "aliases": [
+    "샤라웃"
+   ],
+   "summary": "쇼미더머니9 출연진이 자주 쓴 감탄사 겸 인사말",
+   "origin": "2020년 Mnet 힙합 서바이벌 '쇼미더머니9'",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "옛날에-OO가-있었은",
+   "short_id": "958drqvs",
+   "title": "옛날에 OO가 있었은",
+   "aliases": [
+    "~슨 말투 밈"
+   ],
+   "summary": "단어 끝에 '~슨'을 붙이는 Z세대 말투에서 파생된 무심한 서술 밈",
+   "origin": "X에서 화제가 된 '~슨' 말투 대화",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "알쓸OO잡 접두어",
+   "short_id": "e89b74jh",
+   "title": "알쓸OO잡 접두어",
+   "aliases": [
+    "알쓸신잡 시리즈"
+   ],
+   "summary": "알쓸신잡에서 파생된 '알아두면 쓸데없는 신비한 OO사전' 제목 공식",
+   "origin": "tvN 알쓸신잡 시리즈 (2017~)",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "OO가-되",
+   "short_id": "udfzcmkn",
+   "title": "OO가 되",
+   "aliases": [
+    "귀멸의 칼날 패러디 카톡"
+   ],
+   "summary": "초등학생이 만든 애니메이션 패러디 카카오톡 상황극에서 나온 문법 파괴 표현",
+   "origin": "초등학생이 만든 '귀멸의 칼날' 패러디 카카오톡 상황극",
+   "category": "phrase",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "S.E.S-해체",
+   "short_id": "cwqhbfbb",
+   "title": "S.E.S 해체",
+   "aliases": [
+    "에스이에스 활동중단"
+   ],
+   "summary": "1세대 걸그룹 S.E.S의 활동 중단과 공식 해체 발표",
+   "origin": "2002년 12월 19일 SM엔터테인먼트가 S.E.S 재계약 불발을 공식 발표",
+   "category": "comment",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "스웨그 (SWAG)",
+   "short_id": "szsbrdqs",
+   "title": "스웨그 (SWAG)",
+   "aliases": [
+    "스웩"
+   ],
+   "summary": "자신감 있는 태도·멋을 뜻하는 힙합 유래 유행어",
+   "origin": "Mnet 쇼미더머니 유행 (2012~2013)",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "V가-아니면-달리지마",
+   "short_id": "2jvnegea",
+   "title": "V가 아니면 달리지마",
+   "aliases": [
+    "한국타이어 블랙버드V"
+   ],
+   "summary": "한국타이어 블랙버드V 광고에서 송윤아가 남긴 도발적인 타이어 슬로건",
+   "origin": "2000년 한국타이어 블랙버드V TV광고, 송윤아 출연",
+   "category": "phrase",
+   "origin_year": 2000,
+   "sources": []
+  },
+  {
+   "slug": "냥줍",
+   "short_id": "ppktqz85",
+   "title": "냥줍",
+   "aliases": [
+    "고양이 줍기"
+   ],
+   "summary": "길고양이를 우연히 만나 집으로 데려오는 것",
+   "origin": "반려동물 커뮤니티에서 파생된 신조어",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "미생",
+   "short_id": "46tebepk",
+   "title": "미생",
+   "aliases": [
+    "미생 신드롬"
+   ],
+   "summary": "웹툰 미생에서 유래해 비정규직의 고단한 삶을 가리키게 된 표현",
+   "origin": "웹툰 '미생' (윤태호 작가)",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "줍줍",
+   "short_id": "v9pbf4w7",
+   "title": "줍줍",
+   "aliases": [
+    "줍줍 대란"
+   ],
+   "summary": "무순위 청약 물량을 저렴하게 얻는다는 뜻의 신조어",
+   "origin": "부동산 온라인 커뮤니티/언론(2018~2019년)",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "편맥",
+   "short_id": "abc2mr53",
+   "title": "편맥",
+   "aliases": [
+    "편의점 맥주"
+   ],
+   "summary": "편의점에서 산 맥주를 그 자리 또는 집에서 간단히 즐기는 것",
+   "origin": "1인 가구 증가와 혼술 문화 확산 속에서 편의점 맥주 소비가 늘며 생긴 줄임말",
+   "category": "phrase",
+   "origin_year": 2017,
+   "sources": []
+  },
+  {
+   "slug": "냥테크",
+   "short_id": "d87fvxs2",
+   "title": "냥테크",
+   "aliases": [
+    "고양이 앱테크"
+   ],
+   "summary": "고양이 키우기 앱 기능으로 소소한 보상을 챙기는 재테크 신조어",
+   "origin": "토스 앱 '고양이 키우기' 기능",
+   "category": "phrase",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "댓림픽",
+   "short_id": "n53xucs4",
+   "title": "댓림픽",
+   "aliases": [
+    "댓글 올림픽"
+   ],
+   "summary": "선착순 댓글 이벤트에 참여하는 경쟁을 올림픽에 빗댄 표현",
+   "origin": "2010년대 온라인 이벤트 응모 문화",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  },
+  {
+   "slug": "많관부",
+   "short_id": "9rwdkz5y",
+   "title": "많관부",
+   "aliases": [
+    "많은관심부탁드립니다"
+   ],
+   "summary": "'많은 관심 부탁드립니다'의 줄임말",
+   "origin": "신곡·신작 발매나 방송 출연 시 관심을 요청하는 연예인·크리에이터 사이에서 확산",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "알테쉬",
+   "short_id": "dr9zjpm6",
+   "title": "알테쉬",
+   "aliases": [
+    "알테쉬 신드롬"
+   ],
+   "summary": "알리·테무·쉬인 등 중국 초저가 이커머스 3사를 묶어 부르는 말",
+   "origin": "2024년 중국 이커머스 앱 확산 관련 언론 신조어",
+   "category": "phrase",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "확찐자",
+   "short_id": "yegt5qzc",
+   "title": "확찐자",
+   "aliases": [
+    "코로나 확찐자",
+    "확찐",
+    "확찐자",
+    "확찐자짤"
+   ],
+   "summary": "코로나로 집콕하다 살이 확 찐 사람을 가리키는 신조어",
+   "origin": "코로나19 확진자라는 단어의 발음을 패러디해 2020년 초 온라인 커뮤니티에서 생겨난 말이다.",
+   "category": "phrase",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "먹스타그램",
+   "short_id": "5wwrevrx",
+   "title": "먹스타그램",
+   "aliases": [
+    "먹방 인스타그램"
+   ],
+   "summary": "먹은 음식 사진을 인스타그램에 올리는 문화·해시태그",
+   "origin": "인스타그램 음식 사진 해시태그 문화에서 파생",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "이세계아이돌 신드롬",
+   "short_id": "5bjr3p6u",
+   "title": "이세계아이돌 신드롬",
+   "aliases": [
+    "ISEGYE IDOL",
+    "이세돌"
+   ],
+   "summary": "버추얼 스트리머 그룹이 실물 음원차트까지 정복한 사건",
+   "origin": "스트리머 우왁굳 기획 (2021 데뷔)",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "이세계아이돌(이세돌)",
+   "short_id": "d6adefm8",
+   "title": "이세계아이돌(이세돌)",
+   "aliases": [
+    "이세돌"
+   ],
+   "summary": "우왁굳이 기획한 버추얼 아이돌 그룹",
+   "origin": "유튜버 우왁굳 기획 방송(2021)",
+   "category": "comment",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "흑백요리사 신드롬",
+   "short_id": "ak5ky449",
+   "title": "흑백요리사 신드롬",
+   "aliases": [
+    "흑백요리사"
+   ],
+   "summary": "넷플릭스 요리 서바이벌 예능이 촉발한 셰프 신드롬",
+   "origin": "넷플릭스 '흑백요리사' (2024)",
+   "category": "comment",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "미스터트롯 신드롬(영웅시대)",
+   "short_id": "kx3xfsw3",
+   "title": "미스터트롯 신드롬(영웅시대)",
+   "aliases": [
+    "영웅시대"
+   ],
+   "summary": "2020년 트로트 오디션 열풍과 임영웅 팬덤 '영웅시대' 탄생",
+   "origin": "TV조선 미스터트롯 (2020)",
+   "category": "comment",
+   "origin_year": 2020,
+   "sources": []
+  },
+  {
+   "slug": "쿠키런킹덤-신드롬",
+   "short_id": "ssmwzdyr",
+   "title": "쿠키런킹덤 신드롬",
+   "aliases": [
+    "쿠키런:킹덤 흥행"
+   ],
+   "summary": "모바일게임 '쿠키런: 킹덤'이 출시 직후 폭발적 인기를 끈 현상",
+   "origin": "2021년 1월 정식 출시 직후 폭발적인 흥행과 함께 화제성이 확산",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "봉숭아학당-갤러리-정---웨이러-미닛!",
+   "short_id": "znf9nzz2",
+   "title": "봉숭아학당 갤러리 정 - 웨이러 미닛!",
+   "aliases": [],
+   "summary": "개그콘서트 갤러리 정 캐릭터의 콩글리시 유행어",
+   "origin": "KBS 개그콘서트 '봉숭아 학당' 갤러리 정, 정형돈(2003)",
+   "category": "phrase",
+   "origin_year": 2003,
+   "sources": []
+  },
+  {
+   "slug": "개그콘서트-첫-방송",
+   "short_id": "jc7x94gc",
+   "title": "개그콘서트 첫 방송",
+   "aliases": [
+    "개콘 1회",
+    "봉숭아학당(개콘)"
+   ],
+   "summary": "1999년 시작한 공개 코미디쇼, 한국 개그의 새 시대",
+   "origin": "KBS2 '개그콘서트' 정규 방송(1999.9.4 첫방, 파일럿 1999.7.18)",
+   "category": "comment",
+   "origin_year": 1999,
+   "sources": []
+  },
+  {
+   "slug": "메타버스 열풍",
+   "short_id": "t28vv4g9",
+   "title": "메타버스 열풍",
+   "aliases": [],
+   "summary": "가상융합공간 서비스가 갑자기 전 산업의 화두가 된 현상",
+   "origin": "글로벌 IT 업계·국내 산업계 (2021)",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "밀어주기 논란",
+   "short_id": "qnaqfwhw",
+   "title": "밀어주기 논란",
+   "aliases": [],
+   "summary": "제작사가 특정 소속사 연습생을 편애·조작해 데뷔시킨다는 오디션 프로그램 의혹",
+   "origin": "Mnet 프로듀스101 시리즈 (2016~2019)",
+   "category": "phrase",
+   "origin_year": 2016,
+   "sources": []
+  }
+ ]
+}

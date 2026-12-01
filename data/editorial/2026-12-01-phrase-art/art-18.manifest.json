@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-18",
+  "items": [
+    {
+      "slug": "나는-완전히-붕괴됐어요",
+      "short_id": "h2tjqahk",
+      "file": "images/h2tjqahk.jpg",
+      "text": "나는 완전히 붕괴됐어요",
+      "method": "imagegen_text",
+      "motif": "가운데에 짧은 균열이 있는 납작한 도형 한 개",
+      "checked": true
+    },
+    {
+      "slug": "그날-릴파의-세상은-무너졌다",
+      "short_id": "ezhapwbx",
+      "file": "images/ezhapwbx.jpg",
+      "text": "그날 릴파의 세상은 무너졌다",
+      "method": "imagegen_text",
+      "motif": "한쪽이 기울어진 작은 블록 탑",
+      "checked": true
+    },
+    {
+      "slug": "유명-건축물-리뷰-밈",
+      "short_id": "z5at96up",
+      "file": "images/z5at96up.jpg",
+      "text": "유명 건축물 리뷰 밈",
+      "method": "imagegen_text",
+      "motif": "기하학적인 피라미드 옆 작은 별점 한 개",
+      "checked": true
+    },
+    {
+      "slug": "이게-탑이고-이게-플레이메이킹이고",
+      "short_id": "r6bawc5m",
+      "file": "images/r6bawc5m.jpg",
+      "text": "이게 탑이고 이게 플레이메이킹이고",
+      "method": "imagegen_text",
+      "motif": "큰 점과 작은 점을 잇는 부드러운 전략 화살표",
+      "checked": true
+    },
+    {
+      "slug": "형은... 사랑받았을까",
+      "short_id": "uk4bapk9",
+      "file": "images/uk4bapk9.jpg",
+      "text": "형은... 사랑받았을까",
+      "method": "imagegen_text",
+      "motif": "얇은 윤곽선의 작은 하트",
+      "checked": true
+    },
+    {
+      "slug": "떡상/떡락",
+      "short_id": "grhbyqw6",
+      "file": "images/grhbyqw6.jpg",
+      "text": "떡상/떡락",
+      "method": "imagegen_text",
+      "motif": "오르내리는 화살표",
+      "checked": true
+    },
+    {
+      "slug": "노잼/핵노잼",
+      "short_id": "p2absjzn",
+      "file": "images/p2absjzn.jpg",
+      "text": "노잼/핵노잼",
+      "method": "imagegen_text",
+      "motif": "눈 코 입이 없는 작은 모래시계",
+      "checked": true
+    },
+    {
+      "slug": "떡상·떡락",
+      "short_id": "w5cph2k3",
+      "file": "images/w5cph2k3.jpg",
+      "text": "떡상·떡락",
+      "method": "imagegen_text",
+      "motif": "오르내림을 보여 주는 작은 연결형 선그래프",
+      "checked": true
+    },
+    {
+      "slug": "생선·생파·생축",
+      "short_id": "hcaphm3c",
+      "file": "images/hcaphm3c.jpg",
+      "text": "생선·생파·생축",
+      "method": "imagegen_text",
+      "motif": "작은 리본이 곁들여진 선물 상자",
+      "checked": true
+    },
+    {
+      "slug": "칸 여포",
+      "short_id": "ukdzegms",
+      "file": "images/ukdzegms.jpg",
+      "text": "칸 여포",
+      "method": "imagegen_text",
+      "motif": "단순한 체스 나이트 말",
+      "checked": true
+    },
+    {
+      "slug": "네 마음이 흔들리는 것이다",
+      "short_id": "mp65hr5m",
+      "file": "images/mp65hr5m.jpg",
+      "text": "네 마음이 흔들리는 것이다",
+      "method": "imagegen_text",
+      "motif": "잔물결이 일렁이는 작은 원",
+      "checked": true
+    },
+    {
+      "slug": "또 하나의 가족(삼성전자)",
+      "short_id": "uqmsa9jn",
+      "file": "images/uqmsa9jn.jpg",
+      "text": "또 하나의 가족(삼성전자)",
+      "method": "imagegen_text",
+      "motif": "지붕과 따뜻한 창문이 있는 단순한 집",
+      "checked": true
+    },
+    {
+      "slug": "큰 힘에는 큰 책임이 따른다",
+      "short_id": "w367spmt",
+      "file": "images/w367spmt.jpg",
+      "text": "큰 힘에는 큰 책임이 따른다",
+      "method": "imagegen_text",
+      "motif": "가로로 균형 잡힌 저울",
+      "checked": true
+    },
+    {
+      "slug": "안 선생님, 농구가 하고 싶어요",
+      "short_id": "nbr4zpd2",
+      "file": "images/nbr4zpd2.jpg",
+      "text": "안 선생님, 농구가 하고 싶어요",
+      "method": "imagegen_text",
+      "motif": "농구공이 들어가는 작은 림",
+      "checked": true
+    },
+    {
+      "slug": "두 개의 심장",
+      "short_id": "fdcv9jnn",
+      "file": "images/fdcv9jnn.jpg",
+      "text": "두 개의 심장",
+      "method": "imagegen_text",
+      "motif": "나란히 붙인 하트 두 개",
+      "checked": true
+    },
+    {
+      "slug": "나 다시 돌아갈래",
+      "short_id": "b2nqnmv4",
+      "file": "images/b2nqnmv4.jpg",
+      "text": "나 다시 돌아갈래",
+      "method": "imagegen_text",
+      "motif": "뒤로 도는 개방형 화살표",
+      "checked": true
+    },
+    {
+      "slug": "내 턴, 드로우!",
+      "short_id": "r95ag5w5",
+      "file": "images/r95ag5w5.jpg",
+      "text": "내 턴, 드로우!",
+      "method": "imagegen_text",
+      "motif": "대각으로 포갠 무지 카드 두 장",
+      "checked": true
+    },
+    {
+      "slug": "앗-들켰스",
+      "short_id": "tywn4567",
+      "file": "images/tywn4567.jpg",
+      "text": "앗 들켰스",
+      "method": "imagegen_text",
+      "motif": "들춰진 작은 커튼",
+      "checked": true
+    },
+    {
+      "slug": "폼-미쳤다",
+      "short_id": "kqx2eyx2",
+      "file": "images/kqx2eyx2.jpg",
+      "text": "폼 미쳤다",
+      "method": "imagegen_text",
+      "motif": "반짝임 하나가 붙은 축구공",
+      "checked": true
+    },
+    {
+      "slug": "홈-프로텍터",
+      "short_id": "7gjxnvqt",
+      "file": "images/7gjxnvqt.jpg",
+      "text": "홈 프로텍터",
+      "method": "imagegen_text",
+      "motif": "집 모양이 새겨진 작은 방패",
+      "checked": true
+    },
+    {
+      "slug": "나-스캔들-내줘",
+      "short_id": "k87nwcpe",
+      "file": "images/k87nwcpe.jpg",
+      "text": "나 스캔들 내줘",
+      "method": "imagegen_text",
+      "motif": "단순한 메가폰",
+      "checked": true
+    },
+    {
+      "slug": "너-죽을래?",
+      "short_id": "rm7qzcg9",
+      "file": "images/rm7qzcg9.jpg",
+      "text": "너 죽을래?",
+      "method": "imagegen_text",
+      "motif": "장식 없는 빈 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "한-봉지-더",
+      "short_id": "7tn2b2h4",
+      "file": "images/7tn2b2h4.jpg",
+      "text": "한 봉지 더",
+      "method": "imagegen_text",
+      "motif": "작은 무지 과자 봉지",
+      "checked": true
+    },
+    {
+      "slug": "대~한민국",
+      "short_id": "4e3kegxq",
+      "file": "images/4e3kegxq.jpg",
+      "text": "대~한민국",
+      "method": "imagegen_text",
+      "motif": "두 손이 박수 치는 작은 평면 아이콘",
+      "checked": true
+    },
+    {
+      "slug": "~각",
+      "short_id": "beaqtqwb",
+      "file": "images/beaqtqwb.jpg",
+      "text": "~각",
+      "method": "imagegen_text",
+      "motif": "호 눈금이 있는 직각 표시",
+      "checked": true
+    },
+    {
+      "slug": "~한-경향이-없지-않아",
+      "short_id": "8wq7nry3",
+      "file": "images/8wq7nry3.jpg",
+      "text": "~한 경향이 없지 않아",
+      "method": "imagegen_text",
+      "motif": "점 세 개가 들어간 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "맛있으면 0칼로리",
+      "short_id": "52trqu3w",
+      "file": "images/52trqu3w.jpg",
+      "text": "맛있으면 0칼로리",
+      "method": "imagegen_text",
+      "motif": "포크와 둥근 접시",
+      "checked": true
+    },
+    {
+      "slug": "016-모르면-원시인",
+      "short_id": "nzexn8nt",
+      "file": "images/nzexn8nt.jpg",
+      "text": "016 모르면 원시인",
+      "method": "imagegen_text",
+      "motif": "화면과 키가 모두 비어 있는 작은 폴더형 전화기",
+      "checked": true
+    },
+    {
+      "slug": "봉준호 '1인치 자막의 장벽' 수상소감",
+      "short_id": "cufk2e2y",
+      "file": "images/cufk2e2y.jpg",
+      "text": "봉준호 '1인치 자막의 장벽' 수상소감",
+      "method": "imagegen_text",
+      "motif": "자막을 두 개의 가로선으로 표시한 필름 프레임",
+      "checked": true
+    },
+    {
+      "slug": "장첸 (범죄도시1 빌런)",
+      "short_id": "ebp4mhmd",
+      "file": "images/ebp4mhmd.jpg",
+      "text": "장첸 (범죄도시1 빌런)",
+      "method": "imagegen_text",
+      "motif": "테두리에 절취 홈이 있는 작은 무지 극장표",
+      "checked": true
+    },
+    {
+      "slug": "1도-없다",
+      "short_id": "hmqmfu4s",
+      "file": "images/hmqmfu4s.jpg",
+      "text": "1도 없다",
+      "method": "imagegen_text",
+      "motif": "가운데가 비어 있는 작은 원형 그릇",
+      "checked": true
+    },
+    {
+      "slug": "1도-모르겠습니다",
+      "short_id": "q9a4srv2",
+      "file": "images/q9a4srv2.jpg",
+      "text": "1도 모르겠습니다",
+      "method": "imagegen_text",
+      "motif": "기울어진 빈 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "신에게는 아직 12척의 배가 있습니다",
+      "short_id": "nf6dn3cj",
+      "file": "images/nf6dn3cj.jpg",
+      "text": "신에게는 아직 12척의 배가 있습니다",
+      "method": "imagegen_text",
+      "motif": "물결 위 작은 돛단배 한 척",
+      "checked": true
+    },
+    {
+      "slug": "하이트맥주-150미터-천연암반수",
+      "short_id": "3jrsu438",
+      "file": "images/3jrsu438.jpg",
+      "text": "하이트맥주 150미터 천연암반수",
+      "method": "imagegen_text",
+      "motif": "두 개의 잔물결 위 큰 물방울",
+      "checked": true
+    },
+    {
+      "slug": "150집-가수",
+      "short_id": "azespv24",
+      "file": "images/azespv24.jpg",
+      "text": "150집 가수",
+      "method": "imagegen_text",
+      "motif": "라벨이 비어 있는 작은 원형 음반",
+      "checked": true
+    },
+    {
+      "slug": "미쳤다 대한민국 16강 중계",
+      "short_id": "4n5rz3rc",
+      "file": "images/4n5rz3rc.jpg",
+      "text": "미쳤다 대한민국 16강 중계",
+      "method": "imagegen_text",
+      "motif": "축구공이 들어간 작은 라디오 중계 마이크",
+      "checked": true
+    },
+    {
+      "slug": "대2병",
+      "short_id": "45yrrzhp",
+      "file": "images/45yrrzhp.jpg",
+      "text": "대2병",
+      "method": "imagegen_text",
+      "motif": "꼬리표가 없는 작은 배낭",
+      "checked": true
+    },
+    {
+      "slug": "2080 치약",
+      "short_id": "gpzugvsj",
+      "file": "images/gpzugvsj.jpg",
+      "text": "2080 치약",
+      "method": "imagegen_text",
+      "motif": "칫솔과 소량의 치약",
+      "checked": true
+    },
+    {
+      "slug": "미샤 3300원의 신화",
+      "short_id": "avydazhj",
+      "file": "images/avydazhj.jpg",
+      "text": "미샤 3300원의 신화",
+      "method": "imagegen_text",
+      "motif": "동그란 무지 콤팩트 케이스",
+      "checked": true
+    },
+    {
+      "slug": "조선의 4번타자",
+      "short_id": "6rtvbhk7",
+      "file": "images/6rtvbhk7.jpg",
+      "text": "조선의 4번타자",
+      "method": "imagegen_text",
+      "motif": "야구 배트와 한 개의 야구공",
+      "checked": true
+    },
+    {
+      "slug": "A씨/B씨 표기법",
+      "short_id": "4hgp4bda",
+      "file": "images/4hgp4bda.jpg",
+      "text": "A씨/B씨 표기법",
+      "method": "imagegen_text",
+      "motif": "서로 포갠 두 개의 무지 명찰",
+      "checked": true
+    },
+    {
+      "slug": "아리세 (ARISE)",
+      "short_id": "d25fk83m",
+      "file": "images/d25fk83m.jpg",
+      "text": "아리세 (ARISE)",
+      "method": "imagegen_text",
+      "motif": "작은 원에서 위로 올라가는 한 줄 화살표",
+      "checked": true
+    },
+    {
+      "slug": "C9(밈)",
+      "short_id": "wj888frs",
+      "file": "images/wj888frs.jpg",
+      "text": "C9(밈)",
+      "method": "imagegen_text",
+      "motif": "기울어진 작은 깃발",
+      "checked": true
+    },
+    {
+      "slug": "ENTJ 대표 밈",
+      "short_id": "6ebpvx5d",
+      "file": "images/6ebpvx5d.jpg",
+      "text": "ENTJ 대표 밈",
+      "method": "imagegen_text",
+      "motif": "위로 높아지는 막대그래프",
+      "checked": true
+    },
+    {
+      "slug": "아시아 최초 EPL 득점왕",
+      "short_id": "sqsbnyjk",
+      "file": "images/sqsbnyjk.jpg",
+      "text": "아시아 최초 EPL 득점왕",
+      "method": "imagegen_text",
+      "motif": "꼭대기에 작은 축구공이 있는 트로피",
+      "checked": true
+    },
+    {
+      "slug": "포모(FOMO)",
+      "short_id": "6hu9zexe",
+      "file": "images/6hu9zexe.jpg",
+      "text": "포모(FOMO)",
+      "method": "imagegen_text",
+      "motif": "바늘이 크게 기운 작은 시계",
+      "checked": true
+    },
+    {
+      "slug": "GOD 앰비션",
+      "short_id": "b2vmawsh",
+      "file": "images/b2vmawsh.jpg",
+      "text": "GOD 앰비션",
+      "method": "imagegen_text",
+      "motif": "별 하나가 떠 있는 작은 왕관",
+      "checked": true
+    },
+    {
+      "slug": "GPT피셜",
+      "short_id": "q923gukq",
+      "file": "images/q923gukq.jpg",
+      "text": "GPT피셜",
+      "method": "imagegen_text",
+      "motif": "단순한 반짝임 표시가 있는 빈 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "H.O.T-해체",
+      "short_id": "snbmsypv",
+      "file": "images/snbmsypv.jpg",
+      "text": "H.O.T 해체",
+      "method": "imagegen_text",
+      "motif": "서로 떨어진 두 개의 맞물릴 듯한 퍼즐 조각",
+      "checked": true
+    },
+    {
+      "slug": "보라해(I-PURPLE-YOU)",
+      "short_id": "6fnnpuze",
+      "file": "images/6fnnpuze.jpg",
+      "text": "보라해(I PURPLE YOU)",
+      "method": "imagegen_text",
+      "motif": "선이 간결한 작은 하트 하나",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

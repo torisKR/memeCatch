@@ -1,0 +1,975 @@
+{
+ "slice": 23,
+ "memes": [
+  {
+   "slug": "다나까체",
+   "short_id": "hcu9wvpe",
+   "title": "다나까체",
+   "aliases": [
+    "다나까 말투"
+   ],
+   "summary": "군대식으로 '~다', '~까'로 끝맺는 딱딱한 존댓말 말투",
+   "origin": "대한민국 군대 언어 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "린매스업",
+   "short_id": "a3s2kbyu",
+   "title": "린매스업",
+   "aliases": [],
+   "summary": "체지방 증가 없이 근육량만 늘리려는 한국식 조어 다이어트 용어",
+   "origin": "헬스 커뮤니티 조어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "말년병장",
+   "short_id": "nnykebp2",
+   "title": "말년병장",
+   "aliases": [
+    "말년"
+   ],
+   "summary": "전역을 앞둔 병장의 여유롭고 느긋한 태도를 가리키는 은어",
+   "origin": "군대 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "복도통신",
+   "short_id": "wkb6pny9",
+   "title": "복도통신",
+   "aliases": [],
+   "summary": "공식 발표 전 복도·탕비실에서 도는 사내 소문",
+   "origin": "직장 문화에서 오래전부터 쓰인 관용 표현",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "복지부동",
+   "short_id": "pqay8wd8",
+   "title": "복지부동",
+   "aliases": [],
+   "summary": "몸을 낮춰 문제를 피하려는 공무원·직장인의 소극적 태도",
+   "origin": "언론·행정 비판 관용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "수능한파",
+   "short_id": "z7mtejyy",
+   "title": "수능한파",
+   "aliases": [],
+   "summary": "수능 날마다 유독 추워지는 날씨를 가리키는 연례 화제",
+   "origin": "언론 보도 (연례 반복)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "요요현상",
+   "short_id": "es8pypaj",
+   "title": "요요현상",
+   "aliases": [
+    "요요"
+   ],
+   "summary": "다이어트 후 체중이 원래대로 돌아가거나 더 느는 현상",
+   "origin": "다이어트 관련 통용 용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "잉꼬부부",
+   "short_id": "5qcmrd4d",
+   "title": "잉꼬부부",
+   "aliases": [],
+   "summary": "사이좋은 부부를 새에 빗댄 전통 표현",
+   "origin": "전통 표현, 잉꼬(사랑앵무)의 습성에서 유래 (연도 미상)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "짬타이거",
+   "short_id": "jfsn6y9q",
+   "title": "짬타이거",
+   "aliases": [],
+   "summary": "군부대에서 병사들이 챙겨 먹이며 키우는 고양이",
+   "origin": "대한민국 군부대 문화, SNS 확산",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "취업깡패",
+   "short_id": "cx9drbcf",
+   "title": "취업깡패",
+   "aliases": [],
+   "summary": "취업에 유리한 전공이나 자격증을 이르는 대학가 은어",
+   "origin": "대학생·취준생 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "치즈불닭",
+   "short_id": "7cd33deb",
+   "title": "치즈불닭",
+   "aliases": [
+    "불닭치즈범벅",
+    "불닭 치즈 조합"
+   ],
+   "summary": "불닭볶음면에 치즈를 올려 매운맛을 중화하는 조합",
+   "origin": "먹방 유튜브/온라인 커뮤니티 레시피 공유",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "학점세탁",
+   "short_id": "sqa9aztg",
+   "title": "학점세탁",
+   "aliases": [
+    "학점 세탁"
+   ],
+   "summary": "낮은 학점을 재수강으로 좋게 바꾸는 행위",
+   "origin": "대학생 은어 (2000년대~)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "핵과금러",
+   "short_id": "99g2kag9",
+   "title": "핵과금러",
+   "aliases": [
+    "현질러"
+   ],
+   "summary": "게임 내 아이템 구매에 많은 현금을 쓰는 유저를 가리키는 은어",
+   "origin": "모바일·온라인 게임 유저 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "로그인했다",
+   "short_id": "23ps8y4t",
+   "title": "로그인했다",
+   "aliases": [],
+   "summary": "조용하던 선수가 갑자기 활약하기 시작했다는 뜻의 게임 커뮤니티 표현.",
+   "origin": "게임 커뮤니티 은어에서 LoL e스포츠 팬덤으로 확산",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "민족대이동",
+   "short_id": "u45bpvf8",
+   "title": "민족대이동",
+   "aliases": [
+    "귀성길 정체"
+   ],
+   "summary": "명절마다 반복되는 전국적 귀성·귀경 행렬",
+   "origin": "언론 보도 관용구",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "헬스타그램",
+   "short_id": "jmc2nzxt",
+   "title": "헬스타그램",
+   "aliases": [],
+   "summary": "인스타그램에 운동·식단 인증을 올리는 헬스인 문화",
+   "origin": "SNS 문화 조어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "다이어트는 내일부터",
+   "short_id": "tn3r9h74",
+   "title": "다이어트는 내일부터",
+   "aliases": [],
+   "summary": "오늘의 식단 실패를 내일로 미루는 자기합리화 유행어",
+   "origin": "온라인 커뮤니티 관용구",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "정시퇴근이 최고의 복지",
+   "short_id": "tkvq9n7k",
+   "title": "정시퇴근이 최고의 복지",
+   "aliases": [],
+   "summary": "화려한 복지보다 정시 퇴근이 최선이라는 자조적 표현",
+   "origin": "직장인 커뮤니티에서 자연스럽게 형성된 표현",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "예비군복만 입으면 사람이 용감해진다",
+   "short_id": "dduk8tcx",
+   "title": "예비군복만 입으면 사람이 용감해진다",
+   "aliases": [],
+   "summary": "예비군복을 입으면 평소와 달리 대담해진다는 자조 속담",
+   "origin": "대한민국 예비군 문화 속담",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "예비군복만 입으면 사람이 개그맨이 된다",
+   "short_id": "tav76e2e",
+   "title": "예비군복만 입으면 사람이 개그맨이 된다",
+   "aliases": [],
+   "summary": "예비군 훈련장 특유의 헐렁하고 장난스러운 분위기를 가리키는 표현",
+   "origin": "예비군 문화 구전 표현",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "부부싸움은 칼로 물베기",
+   "short_id": "yb5q5wk3",
+   "title": "부부싸움은 칼로 물베기",
+   "aliases": [],
+   "summary": "부부 싸움이 금방 풀림을 이르는 전통 속담",
+   "origin": "전통 속담 (연도 미상)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "베스트댓글(베댓)",
+   "short_id": "aydhk9yy",
+   "title": "베스트댓글(베댓)",
+   "aliases": [
+    "베댓"
+   ],
+   "summary": "추천을 많이 받아 상단에 노출되는 댓글을 줄인 말",
+   "origin": "네이버·유튜브 댓글 추천 시스템",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "바리바리 싸주기",
+   "short_id": "gcf845u4",
+   "title": "바리바리 싸주기",
+   "aliases": [
+    "명절 반찬 폭탄"
+   ],
+   "summary": "부모가 명절에 반찬·음식을 잔뜩 챙겨 보내는 모습",
+   "origin": "온라인 커뮤니티·SNS",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "언킬러블 데몬킹",
+   "short_id": "m5ggturv",
+   "title": "언킬러블 데몬킹",
+   "aliases": [
+    "Unkillable Demon King",
+    "언데몬킹"
+   ],
+   "summary": "해외 캐스터가 붙인 페이커의 별명 \"Unkillable Demon King\"이 국내에도 정착한 사례.",
+   "origin": "해외 LoL 캐스터가 붙인 페이커 별명",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "물냉이냐 비냉이냐",
+   "short_id": "nnaabybk",
+   "title": "물냉이냐 비냉이냐",
+   "aliases": [],
+   "summary": "물냉면과 비빔냉면 중 무엇이 더 맛있는지를 둘러싼 취향 논쟁 밈",
+   "origin": "SNS 취향 논쟁",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "통촉하여 주시옵소서",
+   "short_id": "3rgm5q9x",
+   "title": "통촉하여 주시옵소서",
+   "aliases": [
+    "마마 통촉하여 주시옵소서"
+   ],
+   "summary": "사극 신하가 왕에게 간청할 때 외치는 정형화된 대사",
+   "origin": "다수의 KBS/MBC/SBS 사극 드라마",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "도라에몽 로컬라이즈 캐릭터 이름",
+   "short_id": "ebd3yvmd",
+   "title": "도라에몽 로컬라이즈 캐릭터 이름",
+   "aliases": [
+    "노진구",
+    "이슬이",
+    "비실이",
+    "퉁퉁이"
+   ],
+   "summary": "노진구·이슬이 등 한국식으로 바뀐 도라에몽 등장인물 이름들",
+   "origin": "도라에몽 국내 만화·애니메이션 로컬라이제이션",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "김수한무 거북이와 두루미",
+   "short_id": "znnqpn63",
+   "title": "김수한무 거북이와 두루미",
+   "aliases": [
+    "긴 이름 개그"
+   ],
+   "summary": "말도 안 되게 긴 이름으로 웃음을 주는 전통 코미디 개그",
+   "origin": "코미디언 서영춘 계열 코미디 무대 개그 (1970년대)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "말년에는 떨어지는 낙엽도 조심해라",
+   "short_id": "jkz8vtvs",
+   "title": "말년에는 떨어지는 낙엽도 조심해라",
+   "aliases": [
+    "말년 조심"
+   ],
+   "summary": "전역이 임박할수록 사고를 조심하라는 군대 격언",
+   "origin": "대한민국 군대 구전 속담",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "조별과제 발표자 가위바위보",
+   "short_id": "79z6mn4q",
+   "title": "조별과제 발표자 가위바위보",
+   "aliases": [],
+   "summary": "발표자를 가위바위보로 정하는 문화",
+   "origin": "대학가 조별과제 문화 (유래 불명)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "바나나는 원래 하얗다 (빙그레 바나나맛우유)",
+   "short_id": "ebq248w6",
+   "title": "바나나는 원래 하얗다 (빙그레 바나나맛우유)",
+   "aliases": [],
+   "summary": "빙그레 바나나맛우유 광고 카피, 색과 원료의 괴리 유머",
+   "origin": "빙그레 바나나맛우유 TV광고",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "선배찬스 (밥약)",
+   "short_id": "vs4e4xhz",
+   "title": "선배찬스 (밥약)",
+   "aliases": [
+    "밥약"
+   ],
+   "summary": "선배에게 밥을 얻어먹는 대학가 문화",
+   "origin": "대학가 선후배 문화 (유래 불명)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "리부트 서버",
+   "short_id": "e8ferq5u",
+   "title": "리부트 서버",
+   "aliases": [
+    "리붓"
+   ],
+   "summary": "거래 불가 설정으로 유명한 메이플스토리 전용 서버 문화",
+   "origin": "메이플스토리 서버 시스템",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "메이플 감성",
+   "short_id": "tx56vrqf",
+   "title": "메이플 감성",
+   "aliases": [],
+   "summary": "메이플스토리 특유의 옛 배경음악·분위기에 대한 향수 표현",
+   "origin": "메이플스토리 유저 커뮤니티",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "발바닥 젤리",
+   "short_id": "kk5ca8en",
+   "title": "발바닥 젤리",
+   "aliases": [
+    "냥발 젤리"
+   ],
+   "summary": "고양이 발바닥의 말랑한 살을 부르는 애칭",
+   "origin": "반려동물 커뮤니티 관용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "살과의 전쟁",
+   "short_id": "44c38ame",
+   "title": "살과의 전쟁",
+   "aliases": [],
+   "summary": "다이어트의 고단함을 표현하는 관용구",
+   "origin": "다이어트 관용 표현 (통용)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "임팩트 탑신",
+   "short_id": "fu9fbf4a",
+   "title": "임팩트 탑신",
+   "aliases": [],
+   "summary": "오랜 기간 안정적 기량을 보인 탑라이너 임팩트의 별명",
+   "origin": "LCK/LCS 팬덤",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "쨍하고 해뜰날",
+   "short_id": "vyh7x8tc",
+   "title": "쨍하고 해뜰날",
+   "aliases": [],
+   "summary": "송대관 '해뜰날' 속 희망을 뜻하는 인용구",
+   "origin": "송대관 '해뜰날' (1975)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "고구마 다이어트",
+   "short_id": "uq2j7xr6",
+   "title": "고구마 다이어트",
+   "aliases": [],
+   "summary": "밥 대신 고구마를 먹어 살을 빼는 국민 다이어트법",
+   "origin": "2000년대 이후 다이어트 트렌드",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "강호동 으하하하 웃음",
+   "short_id": "rjw3wutd",
+   "title": "강호동 으하하하 웃음",
+   "aliases": [
+    "강호동 웃음소리"
+   ],
+   "summary": "강호동의 크고 호탕한 시그니처 웃음소리",
+   "origin": "KBS 1박 2일 / tvN 신서유기 등 강호동 출연 예능",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "말년에 떨어지는 낙엽도 조심하라",
+   "short_id": "hhxybv7v",
+   "title": "말년에 떨어지는 낙엽도 조심하라",
+   "aliases": [
+    "말년 낙엽"
+   ],
+   "summary": "전역이 임박할수록 사소한 사고도 조심하라는 군대 속설",
+   "origin": "군대 구전 속설",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "단톡방 잠수함 탈퇴",
+   "short_id": "23eb3ayj",
+   "title": "단톡방 잠수함 탈퇴",
+   "aliases": [
+    "단톡방 조용히 나가기"
+   ],
+   "summary": "알림 없이 조용히 단톡방을 나가고 싶어 하는 심리",
+   "origin": "카카오톡 단체채팅방 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "고무신 거꾸로 신는다",
+   "short_id": "xs7ugjct",
+   "title": "고무신 거꾸로 신는다",
+   "aliases": [],
+   "summary": "군 복무 중 여자친구가 이별을 통보하는 것을 뜻하는 속담",
+   "origin": "대한민국 군대 구전 속담",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "임영웅 콘서트 피케팅",
+   "short_id": "5y48jcvu",
+   "title": "임영웅 콘서트 피케팅",
+   "aliases": [
+    "피케팅"
+   ],
+   "summary": "임영웅 콘서트 티켓 예매 경쟁이 극심함을 이르는 말",
+   "origin": "임영웅 전국투어 콘서트 예매 관련 보도",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "며느리 사랑은 시아버지",
+   "short_id": "mxr85jy9",
+   "title": "며느리 사랑은 시아버지",
+   "aliases": [
+    "사위 사랑은 장모"
+   ],
+   "summary": "이성 어른이 사위·며느리를 더 아낀다는 옛 속담",
+   "origin": "전통 속담",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "국방부 시계는 거꾸로 매달아도 간다",
+   "short_id": "zxpdkgmm",
+   "title": "국방부 시계는 거꾸로 매달아도 간다",
+   "aliases": [],
+   "summary": "아무리 힘들어도 전역일은 온다는 군대 격언",
+   "origin": "대한민국 군대 구전 속담",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "국방부 시계는 거꾸로 매달아도 돌아간다",
+   "short_id": "e7nzup9y",
+   "title": "국방부 시계는 거꾸로 매달아도 돌아간다",
+   "aliases": [
+    "국방부 시계"
+   ],
+   "summary": "군 복무 기간은 아무리 힘들어도 반드시 끝난다는 격언",
+   "origin": "군대 구전 속담",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "월급은 통장을 스칠 뿐",
+   "short_id": "j26knytg",
+   "title": "월급은 통장을 스칠 뿐",
+   "aliases": [
+    "텅장"
+   ],
+   "summary": "월급이 곧바로 지출로 빠져나간다는 직장인 자조 표현",
+   "origin": "직장인 SNS·커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "죠죠의 기묘한 모험 '오라오라' 밈",
+   "short_id": "rbufzgn9",
+   "title": "죠죠의 기묘한 모험 '오라오라' 밈",
+   "aliases": [
+    "무다무다무다"
+   ],
+   "summary": "죠죠 시리즈 특유의 기합 소리를 흉내내는 밈",
+   "origin": "만화/애니메이션 죠죠의 기묘한 모험",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "회의를 위한 회의",
+   "short_id": "mfj66vt6",
+   "title": "회의를 위한 회의",
+   "aliases": [],
+   "summary": "결론 없이 형식적으로 반복되는 무의미한 회의 문화",
+   "origin": "직장 문화 비판 담론에서 자연스럽게 형성",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "요플레 뚜껑 핥아먹기",
+   "short_id": "3wjwz86n",
+   "title": "요플레 뚜껑 핥아먹기",
+   "aliases": [],
+   "summary": "빙그레 요플레 뚜껑에 남은 요구르트를 핥아먹던 90년대 아이들의 습관",
+   "origin": "빙그레 요플레 문화 (1990년대)",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "재수는 필수 삼수는 선택",
+   "short_id": "qcgsrsv3",
+   "title": "재수는 필수 삼수는 선택",
+   "aliases": [
+    "삼수는 선택 사수는 기적"
+   ],
+   "summary": "재수가 당연시되는 한국 입시 경쟁 문화를 풍자하는 말",
+   "origin": "입시 커뮤니티/언론",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "무릎에 사서 어깨에 팔아라",
+   "short_id": "q8u8vnza",
+   "title": "무릎에 사서 어깨에 팔아라",
+   "aliases": [],
+   "summary": "저점 근처에서 사고 고점 조금 아래서 팔라는 오래된 투자 격언",
+   "origin": "전통 증권가 격언",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "명탐정 코난 '진실은 언제나 하나!' 밈",
+   "short_id": "8kt4m6rp",
+   "title": "명탐정 코난 '진실은 언제나 하나!' 밈",
+   "aliases": [],
+   "summary": "명탐정 코난의 상징 대사를 인용하는 유행어",
+   "origin": "애니메이션 명탐정 코난",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "부채표 안 보이면 안 삽니다 (활명수)",
+   "short_id": "5sz5v7ak",
+   "title": "부채표 안 보이면 안 삽니다 (활명수)",
+   "aliases": [],
+   "summary": "동화약품 활명수 광고 슬로건, 정품 확인 강조 카피",
+   "origin": "동화약품 활명수 TV광고",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "치킨은 살 안쪄, 살은 내가 쪄",
+   "short_id": "tkycun8r",
+   "title": "치킨은 살 안쪄, 살은 내가 쪄",
+   "aliases": [],
+   "summary": "치킨을 먹는 죄책감을 덜어주는 인터넷 자기위안 문구",
+   "origin": "온라인 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "지못미 (지켜주지 못해 미안해)",
+   "short_id": "bqcbxvnz",
+   "title": "지못미 (지켜주지 못해 미안해)",
+   "aliases": [
+    "지켜주지 못해 미안해"
+   ],
+   "summary": "안타까운 상황을 위로하듯 놀릴 때 쓰는 2000년대 인터넷 유행어",
+   "origin": "인터넷 커뮤니티 짤방 자막 유행어 (2000년대 중반)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "노처녀·노총각",
+   "short_id": "escv75wc",
+   "title": "노처녀·노총각",
+   "aliases": [
+    "노처녀",
+    "노총각"
+   ],
+   "summary": "결혼 적령기를 넘긴 미혼 남녀를 가리키던 옛 호칭",
+   "origin": "전통 관용 표현",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "그저 빛",
+   "short_id": "csy6ezjx",
+   "title": "그저 빛",
+   "aliases": [
+    "그저 빛이다"
+   ],
+   "summary": "압도적으로 잘하는 플레이를 극찬하는 표현",
+   "origin": "리그오브레전드 팬덤·중계 반응",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "골드 지옥",
+   "short_id": "sfwxj2yw",
+   "title": "골드 지옥",
+   "aliases": [
+    "다이아 지옥",
+    "엘로 헬"
+   ],
+   "summary": "랭크 게임에서 특정 티어를 벗어나지 못하는 상황을 가리키는 밈",
+   "origin": "온라인 랭크 게임 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "구도 부산",
+   "short_id": "pppqkseg",
+   "title": "구도 부산",
+   "aliases": [],
+   "summary": "부산을 야구의 도시로 자부하는 롯데 자이언츠 팬 표현",
+   "origin": "스포츠 언론·롯데 팬 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "라임 맛집",
+   "short_id": "zydgcbva",
+   "title": "라임 맛집",
+   "aliases": [],
+   "summary": "라임을 잘 살린 사람을 칭찬하는 힙합 유래 표현",
+   "origin": "한국 힙합 씬 유래 표현('맛집' 접미 밈 파생)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "상투 잡다",
+   "short_id": "p9tg4hdp",
+   "title": "상투 잡다",
+   "aliases": [
+    "상투 잡았다"
+   ],
+   "summary": "가격 최고점에서 매수해 손해 보는 상황을 뜻하는 전통 투자 은어",
+   "origin": "전통 증권가 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "수능 대박",
+   "short_id": "n7kbv6zf",
+   "title": "수능 대박",
+   "aliases": [
+    "수능대박나세요"
+   ],
+   "summary": "수능을 앞둔 수험생에게 건네는 대표적인 응원 인사말",
+   "origin": "수능 선물/응원 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "식빵 굽기",
+   "short_id": "d5e2qp55",
+   "title": "식빵 굽기",
+   "aliases": [
+    "식빵 자세",
+    "냥빵"
+   ],
+   "summary": "고양이가 앞발을 접고 웅크려 앉는 자세를 이르는 말",
+   "origin": "고양이 집사 커뮤니티 관용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "열외 없다",
+   "short_id": "nac3mj5m",
+   "title": "열외 없다",
+   "aliases": [],
+   "summary": "예외 없이 모두가 규칙을 따라야 한다는 군대식 표현",
+   "origin": "대한민국 군대 용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "인분 하다",
+   "short_id": "bwucphub",
+   "title": "인분 하다",
+   "aliases": [
+    "0인분",
+    "5인분"
+   ],
+   "summary": "팀원 수만큼의 몫을 해냈다는 뜻의 게임 커뮤니티 평가 표현.",
+   "origin": "게임 커뮤니티 은어에서 LoL e스포츠 팬덤으로 확산",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "정글 차이",
+   "short_id": "3vpdevx8",
+   "title": "정글 차이",
+   "aliases": [
+    "OO 차이"
+   ],
+   "summary": "정글러의 스노볼링이 승부를 가른 상황을 짚는 해설·팬덤 용어.",
+   "origin": "LCK 중계 해설 용어에서 팬덤 밈으로 확장",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "냥이 발라당",
+   "short_id": "xgdpmw4q",
+   "title": "냥이 발라당",
+   "aliases": [
+    "발라당냥"
+   ],
+   "summary": "고양이가 배를 보이며 눕는 애교 자세를 이르는 말",
+   "origin": "고양이 집사 커뮤니티 관용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "버스 태워줘",
+   "short_id": "jwwcr8mq",
+   "title": "버스 태워줘",
+   "aliases": [
+    "버스탄다",
+    "버스기사"
+   ],
+   "summary": "실력 낮은 유저가 강한 유저에게 묻어가 승리하는 것을 뜻하는 게임 은어",
+   "origin": "온라인 게임 커뮤니티 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "수능 금지곡",
+   "short_id": "36v9xsus",
+   "title": "수능 금지곡",
+   "aliases": [],
+   "summary": "너무 신나서 시험 기간 중 듣기 위험한 노래를 이르는 밈",
+   "origin": "온라인 커뮤니티/SNS",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "대전 노잼도시",
+   "short_id": "sbkaavwh",
+   "title": "대전 노잼도시",
+   "aliases": [],
+   "summary": "즐길 거리가 부족하다는 이유로 대전을 놀리는 지역 밈",
+   "origin": "온라인 커뮤니티 지역드립",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "퇴근 눈치게임",
+   "short_id": "v7ehjawg",
+   "title": "퇴근 눈치게임",
+   "aliases": [
+    "퇴근눈치작전"
+   ],
+   "summary": "상사보다 먼저 퇴근하기 눈치를 보는 직장 문화를 이르는 말",
+   "origin": "직장인 커뮤니티(블라인드 등)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "양궁 국가대표 담력훈련",
+   "short_id": "atwpe6er",
+   "title": "양궁 국가대표 담력훈련",
+   "aliases": [
+    "롤러코스터 활쏘기 훈련"
+   ],
+   "summary": "롤러코스터·소음 등 극한 환경서 활 쏘는 훈련 일화",
+   "origin": "양궁 국가대표 훈련 다큐멘터리·언론 보도",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "수능 듣기평가 비행기 이착륙 금지",
+   "short_id": "tyxyukmp",
+   "title": "수능 듣기평가 비행기 이착륙 금지",
+   "aliases": [],
+   "summary": "수능 영어 듣기평가 시간 동안 전국 비행기 이착륙을 통제하는 제도",
+   "origin": "수능 시행 규정/언론 보도",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "문자 마침표 화남설",
+   "short_id": "7ssr3gvy",
+   "title": "문자 마침표 화남설",
+   "aliases": [],
+   "summary": "문장 끝 마침표가 화난 느낌을 준다는 메신저 속설",
+   "origin": "메신저 대화 문화 밈",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "물만 먹어도 살쪄요",
+   "short_id": "jskkfgcz",
+   "title": "물만 먹어도 살쪄요",
+   "aliases": [],
+   "summary": "조금만 먹어도 살이 찐다는 억울함을 표현한 자조 유행어",
+   "origin": "오래된 대중 관용구",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "명절 잔소리 순위 설문",
+   "short_id": "bd5w8m5n",
+   "title": "명절 잔소리 순위 설문",
+   "aliases": [],
+   "summary": "취업포털이 매년 발표하는 '듣기 싫은 명절 잔소리' 순위 조사",
+   "origin": "취업포털 설문(사람인·잡코리아 등)",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "수능 지각생 경찰 오토바이 호송",
+   "short_id": "hvscnqwz",
+   "title": "수능 지각생 경찰 오토바이 호송",
+   "aliases": [],
+   "summary": "수능 시험장에 지각한 수험생을 경찰이 오토바이로 호송해주는 연례 풍경",
+   "origin": "언론 보도 (연례 반복)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "끝날 때까지 끝난 게 아니다",
+   "short_id": "mfsp5nra",
+   "title": "끝날 때까지 끝난 게 아니다",
+   "aliases": [
+    "9회말 투아웃부터"
+   ],
+   "summary": "야구 역전승 가능성을 강조하는 국민 격언",
+   "origin": "요기 베라 명언, KBO 중계 해설",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  }
+ ]
+}

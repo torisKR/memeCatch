@@ -1,0 +1,186 @@
+{
+  "batch": "phrase-art-pilot",
+  "items": [
+    {
+      "slug": "가심비",
+      "short_id": "y6me6cbw",
+      "file": "images/y6me6cbw.jpg",
+      "text": "가심비",
+      "method": "imagegen_text",
+      "motif": "하트가 올라간 저울",
+      "checked": true
+    },
+    {
+      "slug": "가즈아",
+      "short_id": "ew9evj5r",
+      "file": "images/ew9evj5r.jpg",
+      "text": "가즈아",
+      "method": "imagegen_text",
+      "motif": "위로 치솟는 화살표",
+      "checked": true
+    },
+    {
+      "slug": "갓띵작",
+      "short_id": "kwwutywf",
+      "file": "images/kwwutywf.jpg",
+      "text": "갓띵작",
+      "method": "imagegen_text",
+      "motif": "별을 새긴 트로피",
+      "checked": true
+    },
+    {
+      "slug": "갓물주",
+      "short_id": "xzpvrwh2",
+      "file": "images/xzpvrwh2.jpg",
+      "text": "갓물주",
+      "method": "imagegen_text",
+      "motif": "창문이 있는 건물",
+      "checked": true
+    },
+    {
+      "slug": "고답이",
+      "short_id": "p9uuugxy",
+      "file": "images/p9uuugxy.jpg",
+      "text": "고답이",
+      "method": "imagegen_text",
+      "motif": "고구마",
+      "checked": true
+    },
+    {
+      "slug": "고척단",
+      "short_id": "3ghmkxm7",
+      "file": "images/3ghmkxm7.jpg",
+      "text": "고척단",
+      "method": "imagegen_text",
+      "motif": "한 장이 비어 있는 세 칸 좌석표",
+      "checked": true
+    },
+    {
+      "slug": "교도리",
+      "short_id": "nrtfa3ww",
+      "file": "images/nrtfa3ww.jpg",
+      "text": "교도리",
+      "method": "imagegen_text",
+      "motif": "체스 나이트",
+      "checked": true
+    },
+    {
+      "slug": "교이루",
+      "short_id": "mkbpmpus",
+      "file": "images/mkbpmpus.jpg",
+      "text": "교이루",
+      "method": "imagegen_text",
+      "motif": "손을 흔드는 인사",
+      "checked": true
+    },
+    {
+      "slug": "금쪽이",
+      "short_id": "egc6q7dq",
+      "file": "images/egc6q7dq.jpg",
+      "text": "금쪽이",
+      "method": "imagegen_text",
+      "motif": "금빛 보석",
+      "checked": true
+    },
+    {
+      "slug": "급식체",
+      "short_id": "67zvzczp",
+      "file": "images/67zvzczp.jpg",
+      "text": "급식체",
+      "method": "imagegen_text",
+      "motif": "점 세 개가 있는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "긱워커",
+      "short_id": "ka7ycwty",
+      "file": "images/ka7ycwty.jpg",
+      "text": "긱워커",
+      "method": "imagegen_text",
+      "motif": "작은 손잡이가 달린 서류 가방",
+      "checked": true
+    },
+    {
+      "slug": "까방권",
+      "short_id": "hqw7q38q",
+      "file": "images/hqw7q38q.jpg",
+      "text": "까방권",
+      "method": "imagegen_text",
+      "motif": "동그란 구멍 세 개가 있는 입장권",
+      "checked": true
+    },
+    {
+      "slug": "꼬님탱",
+      "short_id": "m8p8bpnb",
+      "file": "images/m8p8bpnb.jpg",
+      "text": "꼬님탱",
+      "method": "imagegen_text",
+      "motif": "단단한 방패",
+      "checked": true
+    },
+    {
+      "slug": "꾸준글",
+      "short_id": "pd5hpawp",
+      "file": "images/pd5hpawp.jpg",
+      "text": "꾸준글",
+      "method": "imagegen_text",
+      "motif": "겹쳐진 게시물 카드",
+      "checked": true
+    },
+    {
+      "slug": "나상실",
+      "short_id": "6tvcnre5",
+      "file": "images/6tvcnre5.jpg",
+      "text": "나상실",
+      "method": "imagegen_text",
+      "motif": "한 조각이 비어 있는 퍼즐",
+      "checked": true
+    },
+    {
+      "slug": "낚였다",
+      "short_id": "78q9skag",
+      "file": "images/78q9skag.jpg",
+      "text": "낚였다",
+      "method": "imagegen_text",
+      "motif": "낚싯바늘 모양 커서",
+      "checked": true
+    },
+    {
+      "slug": "내쫌잘",
+      "short_id": "q72me423",
+      "file": "images/q72me423.jpg",
+      "text": "내쫌잘",
+      "method": "imagegen_text",
+      "motif": "리본이 달린 메달",
+      "checked": true
+    },
+    {
+      "slug": "냥아치",
+      "short_id": "wjjjmsfb",
+      "file": "images/wjjjmsfb.jpg",
+      "text": "냥아치",
+      "method": "imagegen_text",
+      "motif": "고양이 발바닥",
+      "checked": true
+    },
+    {
+      "slug": "네임드",
+      "short_id": "uczeyssf",
+      "file": "images/uczeyssf.jpg",
+      "text": "네임드",
+      "method": "imagegen_text",
+      "motif": "별이 새겨진 이름표",
+      "checked": true
+    },
+    {
+      "slug": "뇌섹남",
+      "short_id": "twpjnzz6",
+      "file": "images/twpjnzz6.jpg",
+      "text": "뇌섹남",
+      "method": "imagegen_text",
+      "motif": "전구",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

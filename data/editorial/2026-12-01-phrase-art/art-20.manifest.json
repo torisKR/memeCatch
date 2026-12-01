@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-20",
+  "items": [
+    {
+      "slug": "을질",
+      "short_id": "d7uutc8q",
+      "file": "images/d7uutc8q.jpg",
+      "text": "을질",
+      "method": "imagegen_text",
+      "motif": "작은 종이비행기",
+      "checked": true
+    },
+    {
+      "slug": "익절",
+      "short_id": "e2sqrhbv",
+      "file": "images/e2sqrhbv.jpg",
+      "text": "익절",
+      "method": "imagegen_text",
+      "motif": "오름선과 동전",
+      "checked": true
+    },
+    {
+      "slug": "짬밥",
+      "short_id": "3dmeeqmu",
+      "file": "images/3dmeeqmu.jpg",
+      "text": "짬밥",
+      "method": "imagegen_text",
+      "motif": "캠핑용 식판",
+      "checked": true
+    },
+    {
+      "slug": "찐팬",
+      "short_id": "92tdev6m",
+      "file": "images/92tdev6m.jpg",
+      "text": "찐팬",
+      "method": "imagegen_text",
+      "motif": "하트 모양 깃발",
+      "checked": true
+    },
+    {
+      "slug": "코시",
+      "short_id": "e7bku5ud",
+      "file": "images/e7bku5ud.jpg",
+      "text": "코시",
+      "method": "imagegen_text",
+      "motif": "야구공",
+      "checked": true
+    },
+    {
+      "slug": "트수",
+      "short_id": "y9vyy3me",
+      "file": "images/y9vyy3me.jpg",
+      "text": "트수",
+      "method": "imagegen_text",
+      "motif": "화면과 재생 삼각형",
+      "checked": true
+    },
+    {
+      "slug": "팬싸",
+      "short_id": "cn2ejr3s",
+      "file": "images/cn2ejr3s.jpg",
+      "text": "팬싸",
+      "method": "imagegen_text",
+      "motif": "펜과 사인 카드",
+      "checked": true
+    },
+    {
+      "slug": "필승",
+      "short_id": "hztr5gxn",
+      "file": "images/hztr5gxn.jpg",
+      "text": "필승",
+      "method": "imagegen_text",
+      "motif": "시상대의 별",
+      "checked": true
+    },
+    {
+      "slug": "화력",
+      "short_id": "y25z62gt",
+      "file": "images/y25z62gt.jpg",
+      "text": "화력",
+      "method": "imagegen_text",
+      "motif": "불꽃",
+      "checked": true
+    },
+    {
+      "slug": "곱버스",
+      "short_id": "7v5c8e6t",
+      "file": "images/7v5c8e6t.jpg",
+      "text": "곱버스",
+      "method": "imagegen_text",
+      "motif": "하강하는 계단형 화살표",
+      "checked": true
+    },
+    {
+      "slug": "근손실",
+      "short_id": "5b6a9r8g",
+      "file": "images/5b6a9r8g.jpg",
+      "text": "근손실",
+      "method": "imagegen_text",
+      "motif": "가벼운 덤벨",
+      "checked": true
+    },
+    {
+      "slug": "꾹꾹이",
+      "short_id": "q6j25ans",
+      "file": "images/q6j25ans.jpg",
+      "text": "꾹꾹이",
+      "method": "imagegen_text",
+      "motif": "고양이 앞발 자국",
+      "checked": true
+    },
+    {
+      "slug": "눈바디",
+      "short_id": "ym8rgzsb",
+      "file": "images/ym8rgzsb.jpg",
+      "text": "눈바디",
+      "method": "imagegen_text",
+      "motif": "손거울",
+      "checked": true
+    },
+    {
+      "slug": "드가자",
+      "short_id": "25egawe4",
+      "file": "images/25egawe4.jpg",
+      "text": "드가자",
+      "method": "imagegen_text",
+      "motif": "열린 문과 전진 화살표",
+      "checked": true
+    },
+    {
+      "slug": "머시마",
+      "short_id": "55gk6f4h",
+      "file": "images/55gk6f4h.jpg",
+      "text": "머시마",
+      "method": "imagegen_text",
+      "motif": "야구 모자",
+      "checked": true
+    },
+    {
+      "slug": "메린이",
+      "short_id": "vkhjhxjy",
+      "file": "images/vkhjhxjy.jpg",
+      "text": "메린이",
+      "method": "imagegen_text",
+      "motif": "새싹과 게임패드",
+      "checked": true
+    },
+    {
+      "slug": "물렸다",
+      "short_id": "fm98tgwm",
+      "file": "images/fm98tgwm.jpg",
+      "text": "물렸다",
+      "method": "imagegen_text",
+      "motif": "잠긴 자물쇠",
+      "checked": true
+    },
+    {
+      "slug": "물타기",
+      "short_id": "xkn29c6h",
+      "file": "images/xkn29c6h.jpg",
+      "text": "물타기",
+      "method": "imagegen_text",
+      "motif": "계량컵의 물방울",
+      "checked": true
+    },
+    {
+      "slug": "박스피",
+      "short_id": "7vzfedd4",
+      "file": "images/7vzfedd4.jpg",
+      "text": "박스피",
+      "method": "imagegen_text",
+      "motif": "상자 안의 완만한 그래프",
+      "checked": true
+    },
+    {
+      "slug": "벌크업",
+      "short_id": "nd2mpvhx",
+      "file": "images/nd2mpvhx.jpg",
+      "text": "벌크업",
+      "method": "imagegen_text",
+      "motif": "바벨",
+      "checked": true
+    },
+    {
+      "slug": "사기캐",
+      "short_id": "2qydeur7",
+      "file": "images/2qydeur7.jpg",
+      "text": "사기캐",
+      "method": "imagegen_text",
+      "motif": "별 달린 게임패드",
+      "checked": true
+    },
+    {
+      "slug": "싸지방",
+      "short_id": "rhtpxy58",
+      "file": "images/rhtpxy58.jpg",
+      "text": "싸지방",
+      "method": "imagegen_text",
+      "motif": "데스크톱 모니터",
+      "checked": true
+    },
+    {
+      "slug": "야근각",
+      "short_id": "7k7uaq3g",
+      "file": "images/7k7uaq3g.jpg",
+      "text": "야근각",
+      "method": "imagegen_text",
+      "motif": "달 모양 책상시계",
+      "checked": true
+    },
+    {
+      "slug": "오빠야",
+      "short_id": "t2dxbdyb",
+      "file": "images/t2dxbdyb.jpg",
+      "text": "오빠야",
+      "method": "imagegen_text",
+      "motif": "하트 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "우다다",
+      "short_id": "pb8j2umt",
+      "file": "images/pb8j2umt.jpg",
+      "text": "우다다",
+      "method": "imagegen_text",
+      "motif": "달리는 고양이 실루엣",
+      "checked": true
+    },
+    {
+      "slug": "입덕각",
+      "short_id": "cm7khbxz",
+      "file": "images/cm7khbxz.jpg",
+      "text": "입덕각",
+      "method": "imagegen_text",
+      "motif": "하트가 있는 입장권",
+      "checked": true
+    },
+    {
+      "slug": "지게꾼",
+      "short_id": "nnzetrxy",
+      "file": "images/nnzetrxy.jpg",
+      "text": "지게꾼",
+      "method": "imagegen_text",
+      "motif": "짐을 실은 나무 운반틀",
+      "checked": true
+    },
+    {
+      "slug": "직인다",
+      "short_id": "jf6vpr6e",
+      "file": "images/jf6vpr6e.jpg",
+      "text": "직인다",
+      "method": "imagegen_text",
+      "motif": "반짝이는 별",
+      "checked": true
+    },
+    {
+      "slug": "탄단지",
+      "short_id": "4sjwk39g",
+      "file": "images/4sjwk39g.jpg",
+      "text": "탄단지",
+      "method": "imagegen_text",
+      "motif": "세 칸 접시",
+      "checked": true
+    },
+    {
+      "slug": "팀바팀",
+      "short_id": "46wz674m",
+      "file": "images/46wz674m.jpg",
+      "text": "팀바팀",
+      "method": "imagegen_text",
+      "motif": "모양이 다른 두 명찰",
+      "checked": true
+    },
+    {
+      "slug": "팬아트",
+      "short_id": "gj6bpnh7",
+      "file": "images/gj6bpnh7.jpg",
+      "text": "팬아트",
+      "method": "imagegen_text",
+      "motif": "연필과 스케치 종이",
+      "checked": true
+    },
+    {
+      "slug": "포방부",
+      "short_id": "9u8d45un",
+      "file": "images/9u8d45un.jpg",
+      "text": "포방부",
+      "method": "imagegen_text",
+      "motif": "동심원 안의 작은 불꽃",
+      "checked": true
+    },
+    {
+      "slug": "핵인정",
+      "short_id": "pe8zbhy8",
+      "file": "images/pe8zbhy8.jpg",
+      "text": "핵인정",
+      "method": "imagegen_text",
+      "motif": "둥근 체크 배지",
+      "checked": true
+    },
+    {
+      "slug": "행님아",
+      "short_id": "3efkgwnf",
+      "file": "images/3efkgwnf.jpg",
+      "text": "행님아",
+      "method": "imagegen_text",
+      "motif": "하이파이브 손",
+      "checked": true
+    },
+    {
+      "slug": "군대리아",
+      "short_id": "e7uvpzpf",
+      "file": "images/e7uvpzpf.jpg",
+      "text": "군대리아",
+      "method": "imagegen_text",
+      "motif": "포장지 없는 햄버거",
+      "checked": true
+    },
+    {
+      "slug": "다나까체",
+      "short_id": "hcu9wvpe",
+      "file": "images/hcu9wvpe.jpg",
+      "text": "다나까체",
+      "method": "imagegen_text",
+      "motif": "작은 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "린매스업",
+      "short_id": "a3s2kbyu",
+      "file": "images/a3s2kbyu.jpg",
+      "text": "린매스업",
+      "method": "imagegen_text",
+      "motif": "덤벨과 작은 잎",
+      "checked": true
+    },
+    {
+      "slug": "말년병장",
+      "short_id": "nnykebp2",
+      "file": "images/nnykebp2.jpg",
+      "text": "말년병장",
+      "method": "imagegen_text",
+      "motif": "해먹",
+      "checked": true
+    },
+    {
+      "slug": "복도통신",
+      "short_id": "wkb6pny9",
+      "file": "images/wkb6pny9.jpg",
+      "text": "복도통신",
+      "method": "imagegen_text",
+      "motif": "문과 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "수능한파",
+      "short_id": "z7mtejyy",
+      "file": "images/z7mtejyy.jpg",
+      "text": "수능한파",
+      "method": "imagegen_text",
+      "motif": "눈송이와 연필",
+      "checked": true
+    },
+    {
+      "slug": "요요현상",
+      "short_id": "es8pypaj",
+      "file": "images/es8pypaj.jpg",
+      "text": "요요현상",
+      "method": "imagegen_text",
+      "motif": "줄 달린 요요",
+      "checked": true
+    },
+    {
+      "slug": "잉꼬부부",
+      "short_id": "5qcmrd4d",
+      "file": "images/5qcmrd4d.jpg",
+      "text": "잉꼬부부",
+      "method": "imagegen_text",
+      "motif": "마주 보는 작은 새",
+      "checked": true
+    },
+    {
+      "slug": "짬타이거",
+      "short_id": "jfsn6y9q",
+      "file": "images/jfsn6y9q.jpg",
+      "text": "짬타이거",
+      "method": "imagegen_text",
+      "motif": "고양이와 밥그릇",
+      "checked": true
+    },
+    {
+      "slug": "취업깡패",
+      "short_id": "cx9drbcf",
+      "file": "images/cx9drbcf.jpg",
+      "text": "취업깡패",
+      "method": "imagegen_text",
+      "motif": "서류가방",
+      "checked": true
+    },
+    {
+      "slug": "치즈불닭",
+      "short_id": "7cd33deb",
+      "file": "images/7cd33deb.jpg",
+      "text": "치즈불닭",
+      "method": "imagegen_text",
+      "motif": "치즈를 올린 면 그릇",
+      "checked": true
+    },
+    {
+      "slug": "학점세탁",
+      "short_id": "sqa9aztg",
+      "file": "images/sqa9aztg.jpg",
+      "text": "학점세탁",
+      "method": "imagegen_text",
+      "motif": "지우개와 종이",
+      "checked": true
+    },
+    {
+      "slug": "핵과금러",
+      "short_id": "99g2kag9",
+      "file": "images/99g2kag9.jpg",
+      "text": "핵과금러",
+      "method": "imagegen_text",
+      "motif": "동전 더미",
+      "checked": true
+    },
+    {
+      "slug": "로그인했다",
+      "short_id": "23ps8y4t",
+      "file": "images/23ps8y4t.jpg",
+      "text": "로그인했다",
+      "method": "imagegen_text",
+      "motif": "켜진 게임패드",
+      "checked": true
+    },
+    {
+      "slug": "민족대이동",
+      "short_id": "u45bpvf8",
+      "file": "images/u45bpvf8.jpg",
+      "text": "민족대이동",
+      "method": "imagegen_text",
+      "motif": "여행 가방",
+      "checked": true
+    },
+    {
+      "slug": "헬스타그램",
+      "short_id": "jmc2nzxt",
+      "file": "images/jmc2nzxt.jpg",
+      "text": "헬스타그램",
+      "method": "imagegen_text",
+      "motif": "카메라와 덤벨",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

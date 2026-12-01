@@ -1,0 +1,219 @@
+{
+  "batch_id": "new-2-2026-12-01-translations",
+  "checked_at": "2026-11-30T17:10:10.791Z",
+  "memes": [],
+  "catalog": {
+    "memes": [
+      {
+        "slug": "또루뀨막똫",
+        "title": "또루뀨막똫"
+      },
+      {
+        "slug": "가다실의-여성시대",
+        "title": "가다실의 여성시대"
+      },
+      {
+        "slug": "괜찮아요-많이-놀랐죠",
+        "title": "괜찮아요? 많이 놀랐죠?"
+      },
+      {
+        "slug": "데프콘-어때요",
+        "title": "데프콘 어때요"
+      }
+    ]
+  },
+  "translations": [
+    {
+      "meme_slug": "또루뀨막똫",
+      "locale": "en",
+      "localized_slug": "ttorukkyumakttok-mimi-avatar-quiz",
+      "title": "\"Ttorukkyumakttok\" (또루뀨막똫)",
+      "summary": "Mimi's confident wrong answer to an 'Avatar' line in the famous-quotes quiz on tvN's 'Earth Arcade 2'.",
+      "description": "The phrase comes from the famous-quotes quiz on tvN's variety show 'Earth Arcade 2', aired on 19 May 2023. Mimi, who said she had watched 'Avatar' four times, shouted \"Ttorukkyumakttok\" (Wikitree spelled it \"Toruk Makto\") as soon as she saw the question. The correct answer was \"I see you\". The cast and crew burst out laughing, saying it sounded like the language of that planet, and Mimi earnestly explained that it was the title of the hero who tamed the Toruk. The clip spread across social media, and in May 2025 Ilgan Sports wrote that the answer had earned her the nickname \"Na'vi speaker\".",
+      "origin": "Mimi's wrong answer to an 'Avatar' question in the famous-quotes quiz on tvN's 'Earth Arcade 2' on 19 May 2023.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "또루뀨막똫",
+      "locale": "ja",
+      "localized_slug": "ttorukkyumakttok-mimi-avatar-quiz",
+      "title": "「トルキュマクトッ」(또루뀨막똫)",
+      "summary": "tvN『ピョンピョン地球娯楽室2』の名台詞クイズで、ミミが映画『アバター』の問題に自信満々で出した珍回答。",
+      "description": "2023年5月19日放送のtvNバラエティ『ピョンピョン地球娯楽室2』の名台詞クイズで生まれた言葉。『アバター』を4回見たと自信を見せていたミミが、問題を見るなり「トルキュマクトッ」(ウィキツリーは「トルーク・マクト」と表記)と叫んだが、正解は「I see you」だった。制作陣とメンバーは「あの星の言葉を話した」と大笑いし、ミミはトルークを手なずけた主人公の呼び名だと真剣に説明してさらに笑いを誘った。場面はSNSで広まり、日刊スポーツは2025年5月、この答えでミミが「ナヴィ語話者」という称号まで得たと紹介した。",
+      "origin": "2023年5月19日、tvN『ピョンピョン地球娯楽室2』の名台詞クイズでミミが『アバター』の問題に出した誤答から。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "또루뀨막똫",
+      "locale": "zh",
+      "localized_slug": "ttorukkyumakttok-mimi-avatar-quiz",
+      "title": "“Ttorukkyumakttok”(또루뀨막똫)",
+      "summary": "Mimi 在 tvN《啵啵地球娱乐室2》名台词竞猜中，对电影《阿凡达》题目自信喊出的离谱答案。",
+      "description": "这句话出自 2023 年 5 月 19 日播出的 tvN 综艺《啵啵地球娱乐室2》名台词竞猜环节。自称看过四遍《阿凡达》的 Mimi 一看到题目就大喊“Ttorukkyumakttok”（Wikitree 写作“Toruk Makto”），而正确答案是“I see you”。制作组和成员们笑称她“说起了那个星球的语言”，Mimi 还一本正经地解释这是驯服魅影骑士的主角称号，引得更多笑声。片段在社交媒体上流传开来，日刊体育在 2025 年 5 月报道说，她因这个答案得到了“纳美语使用者”的称号。",
+      "origin": "源自 2023 年 5 月 19 日 tvN《啵啵地球娱乐室2》名台词竞猜中 Mimi 对《阿凡达》题目的错误答案。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "또루뀨막똫",
+      "locale": "zh-tw",
+      "localized_slug": "ttorukkyumakttok-mimi-avatar-quiz",
+      "title": "「Ttorukkyumakttok」(또루뀨막똫)",
+      "summary": "Mimi 在 tvN《啵啵地球娛樂室2》名台詞猜謎中，對電影《阿凡達》題目自信喊出的離譜答案。",
+      "description": "這句話出自 2023 年 5 月 19 日播出的 tvN 綜藝《啵啵地球娛樂室2》名台詞猜謎環節。自稱看過四遍《阿凡達》的 Mimi 一看到題目就大喊「Ttorukkyumakttok」（Wikitree 寫作「Toruk Makto」），而正確答案是「I see you」。製作團隊和成員們笑說她「講起了那顆星球的語言」，Mimi 還一本正經地解釋這是馴服魅影騎士的主角稱號，引來更多笑聲。片段在社群媒體上流傳開來，日刊體育在 2025 年 5 月報導，她因這個答案得到了「納美語使用者」的稱號。",
+      "origin": "源自 2023 年 5 月 19 日 tvN《啵啵地球娛樂室2》名台詞猜謎中 Mimi 對《阿凡達》題目的錯誤答案。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "가다실의-여성시대",
+      "locale": "en",
+      "localized_slug": "gardasil-yeoseong-sidae-mimi",
+      "title": "\"Gardasil's Women's Generation\" (가다실의 여성시대)",
+      "summary": "Mimi's wrong answer in a song quiz on tvN's 'Earth Arcade 3' that left the set in stitches.",
+      "description": "A wrong answer from Mimi on tvN's 'Earth Arcade 3'. In a round where the cast heard a song and had to name the singer and title, Mimi answered \"Gardasil's Women's Generation\" for 'Women's Generation', a 2009 project song by SeeYa, Davichi and T-ara's Jiyeon. Lee Young-ji asked back, \"Isn't Gardasil that vaccine?\", and Lee Eun-ji fell over laughing. The scene first came out in a season 3 trailer on the channel Fifteen Nights on 14 April 2025, and T-ara's Jiyeon posted \"Hello, this is Gardasil\" on her Instagram story the same day. Season 3 premiered on 25 April, and the full scene aired in episode 2 on 2 May.",
+      "origin": "It first appeared in the 'Earth Arcade 3' trailer on the channel Fifteen Nights on 14 April 2025, and the full scene aired in episode 2 on 2 May.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "가다실의-여성시대",
+      "locale": "ja",
+      "localized_slug": "gardasil-yeoseong-sidae-mimi",
+      "title": "「ガーダシルの女性時代」(가다실의 여성시대)",
+      "summary": "tvN『ピョンピョン地球娯楽室3』の歌クイズで、ミミが答えて現場を爆笑させた珍回答。",
+      "description": "tvN『ピョンピョン地球娯楽室3』で生まれたミミの誤答。曲を聞いて歌手と曲名を当てるコーナーで、ミミはSeeYa・ダビチ・T-ARAのジヨンによる2009年のプロジェクト曲「女性時代」を「ガーダシルの女性時代」と答えた。イ・ヨンジが「ガーダシルってあの注射のことじゃないですか?」と聞き返し、イ・ウンジは笑い転げた。2025年4月14日にチャンネル十五夜でシーズン3の予告編が公開されてこの場面が先に知られ、同じ日にT-ARAのジヨンがインスタグラムのストーリーに「こんにちは、ガーダシルです」と投稿して話題を広げた。シーズン3の初回は4月25日で、場面全体は5月2日放送の第2話で流れた。",
+      "origin": "2025年4月14日にチャンネル十五夜で公開された『ピョンピョン地球娯楽室3』の予告編で初めて知られ、5月2日の第2話で場面全体が放送された。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "가다실의-여성시대",
+      "locale": "zh",
+      "localized_slug": "gardasil-yeoseong-sidae-mimi",
+      "title": "“加卫苗的女性时代”(가다실의 여성시대)",
+      "summary": "Mimi 在 tvN《啵啵地球娱乐室3》听歌竞猜中给出、让现场笑翻的错误答案。",
+      "description": "这是 Mimi 在 tvN《啵啵地球娱乐室3》中的错误答案。在听歌猜歌手和歌名的环节里，Mimi 把 SeeYa、Davichi 和 T-ara 智妍 2009 年合作的企划曲《女性时代》答成了“加卫苗（Gardasil）的女性时代”。李泳知反问“加卫苗不是那个疫苗吗？”，李恩智笑到倒地。2025 年 4 月 14 日“十五夜”频道发布第三季预告片时，这个片段率先曝光；同一天 T-ara 智妍在 Instagram 快拍发文“大家好，我是加卫苗”，让话题更热。第三季于 4 月 25 日首播，完整片段在 5 月 2 日播出的第 2 集中出现。",
+      "origin": "最早出现在 2025 年 4 月 14 日“十五夜”频道发布的《啵啵地球娱乐室3》预告片中，完整片段于 5 月 2 日第 2 集播出。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "가다실의-여성시대",
+      "locale": "zh-tw",
+      "localized_slug": "gardasil-yeoseong-sidae-mimi",
+      "title": "「嘉喜的女性時代」(가다실의 여성시대)",
+      "summary": "Mimi 在 tvN《啵啵地球娛樂室3》聽歌猜謎中給出、讓現場笑翻的錯誤答案。",
+      "description": "這是 Mimi 在 tvN《啵啵地球娛樂室3》中的錯誤答案。在聽歌猜歌手和歌名的環節裡，Mimi 把 SeeYa、Davichi 和 T-ara 智妍 2009 年合作的企劃曲《女性時代》答成了「嘉喜（Gardasil）的女性時代」。李泳知反問「嘉喜不是那個疫苗嗎？」，李恩智笑到倒地。2025 年 4 月 14 日「十五夜」頻道公開第三季預告片時，這個片段率先曝光；同一天 T-ara 智妍在 Instagram 限時動態發文「大家好，我是嘉喜」，讓話題更熱。第三季於 4 月 25 日首播，完整片段在 5 月 2 日播出的第 2 集中出現。",
+      "origin": "最早出現在 2025 年 4 月 14 日「十五夜」頻道公開的《啵啵地球娛樂室3》預告片中，完整片段於 5 月 2 日第 2 集播出。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "괜찮아요-많이-놀랐죠",
+      "locale": "en",
+      "localized_slug": "are-you-okay-jang-suwon-robot-acting",
+      "title": "\"Are you okay? Were you startled?\" (괜찮아요? 많이 놀랐죠?)",
+      "summary": "A line Jang Su-won delivered without any emotion in the 2013 idol special of 'Love and War 2', which became a catchphrase.",
+      "description": "Jang Su-won said this line in the third idol special of KBS2's 'Love and War 2' on 13 September 2013. In a scene that looks like an accident, he asks the other person \"Are you okay? Were you startled?\" His stiff, textbook-reading delivery and awkward gaze drew harsh reviews as \"bad acting\", and the debate spread online after the broadcast. That flat delivery became a source of laughs instead, and his image turned around when he good-humouredly owned up to his acting on MBC's 'Radio Star' the following May. In March 2015 OSEN listed the line, which he also used in 'Misaengmul', a parody of tvN's 'Misaeng', among the standout catchphrases of the previous year.",
+      "origin": "A line Jang Su-won said in the third idol special of KBS2's 'Love and War 2' on 13 September 2013.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "괜찮아요-많이-놀랐죠",
+      "locale": "ja",
+      "localized_slug": "are-you-okay-jang-suwon-robot-acting",
+      "title": "「大丈夫ですか?すごく驚いたでしょう?」(괜찮아요? 많이 놀랐죠?)",
+      "summary": "2013年『愛と戦争2』のアイドル特集でチャン・スウォンが感情のない口調で言い、流行語になったセリフ。",
+      "description": "2013年9月13日、KBS2『愛と戦争2』のアイドル特集第3弾でチャン・スウォンが口にしたセリフ。事故が起きたような場面で相手に「大丈夫ですか?すごく驚いたでしょう?」と尋ねるが、国語の教科書を読むような硬い口調とぎこちない視線で「棒演技」と酷評され、放送後ネットで議論が広がった。その感情のない口調がかえって笑いの種になり、翌年5月にMBC『ラジオスター』で本人が自分の演技をさらりと認めてイメージが好転した。OSENは2015年3月、チャン・スウォンがtvN『ミセン』のパロディ『ミセンムル』でも使ったこのセリフを、前年の代表的な流行語として紹介した。",
+      "origin": "2013年9月13日、KBS2『愛と戦争2』アイドル特集第3弾でチャン・スウォンが言ったセリフから。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "괜찮아요-많이-놀랐죠",
+      "locale": "zh",
+      "localized_slug": "are-you-okay-jang-suwon-robot-acting",
+      "title": "“没事吧？吓坏了吧？”(괜찮아요? 많이 놀랐죠?)",
+      "summary": "2013 年《爱情与战争2》偶像特辑中张水院毫无感情地说出、后来成为流行语的台词。",
+      "description": "这是张水院在 2013 年 9 月 13 日 KBS2《爱情与战争2》偶像特辑第三弹中说的台词。在一场像是出了事故的戏里，他问对方“没事吧？吓坏了吧？”，但像念课本一样僵硬的语气和尴尬的眼神让他被批评为“演技灾难”，播出后在网上引发热议。这种毫无起伏的语气反而成了笑点，第二年 5 月他在 MBC《黄金渔场 Radio Star》上大方承认自己的演技，形象随之反转。OSEN 在 2015 年 3 月把这句他在 tvN《未生》恶搞短剧《微生物》中也用过的台词，列为前一年的代表性流行语。",
+      "origin": "源自 2013 年 9 月 13 日 KBS2《爱情与战争2》偶像特辑第三弹中张水院说的台词。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "괜찮아요-많이-놀랐죠",
+      "locale": "zh-tw",
+      "localized_slug": "are-you-okay-jang-suwon-robot-acting",
+      "title": "「沒事吧？嚇壞了吧？」(괜찮아요? 많이 놀랐죠?)",
+      "summary": "2013 年《愛情與戰爭2》偶像特輯中張水院毫無感情地說出、後來成為流行語的台詞。",
+      "description": "這是張水院在 2013 年 9 月 13 日 KBS2《愛情與戰爭2》偶像特輯第三彈中說的台詞。在一場像是出了事故的戲裡，他問對方「沒事吧？嚇壞了吧？」，但像唸課本一樣僵硬的語氣和尷尬的眼神讓他被批評為「演技災難」，播出後在網路上引發熱議。這種毫無起伏的語氣反而成了笑點，隔年 5 月他在 MBC《黃金漁場 Radio Star》上大方承認自己的演技，形象隨之反轉。OSEN 在 2015 年 3 月把這句他在 tvN《未生》惡搞短劇《微生物》中也用過的台詞，列為前一年的代表性流行語。",
+      "origin": "源自 2013 年 9 月 13 日 KBS2《愛情與戰爭2》偶像特輯第三彈中張水院說的台詞。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "locale": "en",
+      "localized_slug": "defconn-eottaeyo-gag-concert",
+      "title": "\"How About Defconn?\" (데프콘 어때요)",
+      "summary": "A blind-date sketch about a woman who looks like Defconn, which began with the revival of 'Gag Concert' and ran for more than two years.",
+      "description": "A sketch that started when KBS2's 'Gag Concert' returned on 12 November 2023. Its full name is \"How About a Woman Who Looks Like Defconn?\", and it is a dating comedy about a blind date between the forward Jo Su-yeon and the level-headed Shin Yun-seung. In October 2024 Money Today reported that the episode from the previous December had passed 2.68 million views on YouTube and that 15 episodes had topped one million, noting that Jo Su-yeon's character was loved for being easy-going without putting anyone down. The sketch continued as \"How About a Defconn Fling?\", ran for more than 100 episodes and ended on 8 February 2026, becoming the second-longest-running sketch in the show's history after 'Dalin'. Jo Su-yeon said that when people on the street call her Defconn, she replies, \"I'm not Defconn, I'm the woman who looks like Defconn.\"",
+      "origin": "It began as the sketch \"How About a Woman Who Looks Like Defconn?\" in the first episode of the revived KBS2 'Gag Concert' on 12 November 2023.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "locale": "ja",
+      "localized_slug": "defconn-eottaeyo-gag-concert",
+      "title": "「デフコン、どうですか」(데프콘 어때요)",
+      "summary": "『ギャグコンサート』の復活とともに始まり2年以上続いた、デフコン似の女性と男性のお見合いコント。",
+      "description": "KBS2『ギャグコンサート』が2023年11月12日に復活した際に始まったコーナーで、正式名は「デフコンに似た女性、どうですか」。積極的なチョ・スヨンと理性的なシン・ユンスンのお見合いを描く恋愛コントだ。マネートゥデイは2024年10月、前年12月の放送回がYouTubeで268万回再生を超え、100万回を超えた回が15本あると伝え、チョ・スヨンのキャラクターはさっぱりしていて人をおとしめない雰囲気で愛されていると評した。コーナーは「デフコン、ときめきどうですか」へと続き、100回以上放送して2026年2月8日に終了、「達人」に次ぐ同番組歴代2位の長寿コーナーとなった。チョ・スヨンは道で「デフコンだ」と言われると「デフコンではなく、デフコンに似た女性です」と答えると話している。",
+      "origin": "2023年11月12日、復活したKBS2『ギャグコンサート』初回のコーナー「デフコンに似た女性、どうですか」から始まった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "locale": "zh",
+      "localized_slug": "defconn-eottaeyo-gag-concert",
+      "title": "“Defconn 怎么样”(데프콘 어때요)",
+      "summary": "随《搞笑演唱会》复播而开始、持续两年多的相亲小品，讲述长得像 Defconn 的女生与男生的恋爱笑料。",
+      "description": "这是 KBS2《搞笑演唱会》（Gag Concert）在 2023 年 11 月 12 日复播时开始的单元，正式名称为“长得像 Defconn 的女生怎么样”，讲述主动的赵秀妍与理性的申允承相亲的恋爱喜剧。Money Today 在 2024 年 10 月报道，前一年 12 月播出的一期在 YouTube 上播放量超过 268 万，播放破百万的集数有 15 集，并评价赵秀妍的角色爽朗又不带贬低意味，因而受到喜爱。这个单元后来延续为“Defconn 暧昧怎么样”，播出 100 多次后于 2026 年 2 月 8 日结束，成为仅次于“达人”的该节目史上第二长寿单元。赵秀妍说，在路上有人喊她“是 Defconn”时，她会回答“我不是 Defconn，是长得像 Defconn 的女生”。",
+      "origin": "源自 2023 年 11 月 12 日复播的 KBS2《搞笑演唱会》首期单元“长得像 Defconn 的女生怎么样”。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "locale": "zh-tw",
+      "localized_slug": "defconn-eottaeyo-gag-concert",
+      "title": "「Defconn 怎麼樣」(데프콘 어때요)",
+      "summary": "隨《搞笑演唱會》復播而開始、持續兩年多的相親短劇，講述長得像 Defconn 的女生與男生的戀愛笑料。",
+      "description": "這是 KBS2《搞笑演唱會》（Gag Concert）在 2023 年 11 月 12 日復播時開始的單元，正式名稱為「長得像 Defconn 的女生怎麼樣」，講述主動的趙秀妍與理性的申允承相親的戀愛喜劇。Money Today 在 2024 年 10 月報導，前一年 12 月播出的一集在 YouTube 上觀看次數超過 268 萬，觀看破百萬的集數有 15 集，並評價趙秀妍的角色爽朗又不帶貶低意味，因而受到喜愛。這個單元後來延續為「Defconn 曖昧怎麼樣」，播出 100 多次後於 2026 年 2 月 8 日結束，成為僅次於「達人」的該節目史上第二長壽單元。趙秀妍說，在路上有人喊她「是 Defconn」時，她會回答「我不是 Defconn，是長得像 Defconn 的女生」。",
+      "origin": "源自 2023 年 11 月 12 日復播的 KBS2《搞笑演唱會》首集單元「長得像 Defconn 的女生怎麼樣」。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-opus-5-5"
+    }
+  ]
+}

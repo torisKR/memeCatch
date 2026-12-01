@@ -1,0 +1,537 @@
+{
+  "slice": 19,
+  "checked_at": "2026-11-30T17:45:59.000Z",
+  "results": [
+    {
+      "meme_slug": "늑대의 유혹",
+      "decision": "none",
+      "note": "[미확인] 2004년 영화. 배급사 공식 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "달고나 커피",
+      "decision": "none",
+      "note": "[유행어] 음료 유행이라 특정 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "도하의 기적",
+      "decision": "none",
+      "note": "[미확인] 1993년 경기 사건. 공식 중계 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "무지개 회원",
+      "decision": "none",
+      "note": "[미확인] 나 혼자 산다 출연진 애칭. 후보 c4f0V7oygaU(나혼자산다 STUDIO)는 달력 공개 장면이라 유래 장면이 아니다."
+    },
+    {
+      "meme_slug": "무지성 매수",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "바람의 아들",
+      "decision": "none",
+      "note": "[미확인] 이종범 별명. 공식 경기 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "사랑과 전쟁",
+      "decision": "none",
+      "note": "[미확인] KBS 프로그램 소개라 특정 장면이 없고, 후보 영상(예: 3Ch0xlC8e6g, KBS 같이삽시다 전편)은 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "신바람 야구",
+      "decision": "none",
+      "note": "[미확인] LG 트윈스 1994년 시즌 스타일. 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "악마의 편집",
+      "decision": "none",
+      "note": "[유행어] 방송 편집을 비꼬는 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "유재석 어록",
+      "decision": "none",
+      "note": "[유행어] 인용구라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "이름표 떼기",
+      "decision": "none",
+      "note": "[미확인] 런닝맨 미션. 공식 영상은 모음·회차 전체(예: XfufhjgOXko 모음)뿐이라 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "이승기 허당",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=iGfeOlBsdNs",
+          "platform": "youtube",
+          "external_id": "iGfeOlBsdNs",
+          "title": "[1박2일 스페셜] 이승기 '허당' 칭호 획득!🤣 \"경북 울진\"│KBS 080113 방송",
+          "channel_name": "KBS Entertain: 깔깔티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 깔깔티비의 1박2일 시즌1 '이승기 허당 칭호 획득'(2008-01-13 방송, 23분 41초). 허당 칭호가 나오는 장면은 4분 30초~5분 전후이며 자막으로 확인했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "인프피 감성",
+      "decision": "none",
+      "note": "[유행어] 성격 유형 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "조용한 사직",
+      "decision": "none",
+      "note": "[유행어] 해외에서 온 신조어라 한국 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "카더라 통신",
+      "decision": "none",
+      "note": "[유행어] 소문을 가리키는 말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "코로나 학번",
+      "decision": "none",
+      "note": "[유행어] 세대 호칭이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "핵쟁이 드립",
+      "decision": "none",
+      "note": "[유행어] 게임 커뮤니티 드립이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "그분이 오셨다",
+      "decision": "none",
+      "note": "[미확인] 게임 중계 감탄구. 해당 장면 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "놓지마 정신줄",
+      "decision": "none",
+      "note": "[유행어] 웹툰 제목에서 나온 말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "데일리 코리안",
+      "decision": "none",
+      "note": "[미확인] 피식대학 코너. 본인 채널 영상을 찾지 못했다. 후보 PnvrLoy1FtM(빠더너스)은 다른 크리에이터의 다른 콘텐츠다."
+    },
+    {
+      "meme_slug": "리추얼 라이프",
+      "decision": "none",
+      "note": "[유행어] 트렌드 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "무등산 폭격기",
+      "decision": "none",
+      "note": "[유행어] 선수 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "배신의 아이콘",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=sVHWJBFQjvQ",
+          "platform": "youtube",
+          "external_id": "sVHWJBFQjvQ",
+          "title": "런닝맨 하하 아바타 기린광수'배신아이콘'(92회)",
+          "channel_name": "런닝맨 - 스브스 공식 채널",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 런닝맨 공식 채널의 92회 클립(2011년 방송). 제목에 '배신아이콘'이 있고 방송 시기가 밈의 2011년과 맞는다. 자막이 없어 제목·설명으로 확인했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "사랑과 전쟁급",
+      "decision": "none",
+      "note": "[유행어] 비유 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "사랑의 작대기",
+      "decision": "none",
+      "note": "[미확인] SBS X맨 게임. SBS 옛날 예능 빽능 클립(wNyuS-yHuHY 등)은 있으나 자막으로 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "손홍만 인터뷰",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=FODfAO4yaKY",
+          "platform": "youtube",
+          "external_id": "FODfAO4yaKY",
+          "title": "EPL 득점왕 손홍만 수상소감 영어 인터뷰",
+          "channel_name": "피식대학Psick Univ",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "피식대학 본인 채널의 '손홍만' 영어 인터뷰 콩트(2021-22 시즌 득점왕 소감, 2022년). 제목과 설명에 손홍만 성대모사 콩트라고 밝힌다. 자막이 없어 제목·설명으로 확인했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "쌀딩크 박항서",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=6xdLQ11A-nk",
+          "platform": "youtube",
+          "external_id": "6xdLQ11A-nk",
+          "title": "준우승의 기적…훈장 받은 ‘베트남 쌀딩크’ 박항서",
+          "channel_name": "채널A News",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "채널A News의 신문이야기 돌직구쇼+(2018-01-30 방송). 제목과 설명에 '베트남 쌀딩크' 박항서가 나오며 방송 시기가 밈의 2018년과 맞는다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "우리가 남이가",
+      "decision": "none",
+      "note": "[미확인] 1992년 초원복집 사건 발언. 방송사 공식 뉴스 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "이호창 본부장",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=R0wWnd6AQ8U",
+          "platform": "youtube",
+          "external_id": "R0wWnd6AQ8U",
+          "title": "김갑생할머니김 2021 ESG 경영 발표 (전세계 195개국 송출)",
+          "channel_name": "피식대학Psick Univ",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "피식대학 본인 채널의 '김갑생할머니김 2021 ESG 경영 발표'(2021-05-26 행사 영상). 이호창 본부장이 발표하는 콩트이고 자막에 이호창 본부장 소개가 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "한지붕 두가족",
+      "decision": "none",
+      "note": "[유행어] 구단 호칭이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "핵주먹 마동석",
+      "decision": "none",
+      "note": "[유행어] 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "현우진 갓우진",
+      "decision": "none",
+      "note": "[유행어] 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "그놈은 멋있었다",
+      "decision": "none",
+      "note": "[미확인] 2001년 인터넷 소설과 영화. 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "그런데 말입니다",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=MyGgA848SQg",
+          "platform": "youtube",
+          "external_id": "MyGgA848SQg",
+          "title": "SBS [그것이 알고싶다] - MC 김상중 인사말",
+          "channel_name": "SBS ",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 공식 채널의 그것이 알고싶다 1000회(2015-09-05) 김상중 인사말. 자막에 '그런데 말입니다'가 나온다."
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XggGTlvg6fA",
+          "platform": "youtube",
+          "external_id": "XggGTlvg6fA",
+          "title": "김상중 직접 개발한 “그런데 말입니다”에 대한 굴욕?   @힐링캠프 20180831",
+          "channel_name": "SBS Entertainment",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS Entertainment의 힐링캠프(2018-08-31) 클립. 김상중이 '그런데 말입니다' 멘트를 직접 개발한 이유를 설명하며 자막에 이 멘트가 반복해서 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "박명수 반대명언",
+      "decision": "none",
+      "note": "[미확인] MBC 무한도전 박명수 어록. 공식 오분순삭 모음 영상(LBctll6gh7Y 등)은 모음이라 제외했다."
+    },
+    {
+      "meme_slug": "가슴이 웅장해진다",
+      "decision": "none",
+      "note": "[유행어] 감탄 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "포켓몬 로컬라이즈 캐릭터 이름",
+      "decision": "none",
+      "note": "[이미지] 번역 이름 이미지 밈이다."
+    },
+    {
+      "meme_slug": "빽다방 아메리카노 한 통",
+      "decision": "none",
+      "note": "[이미지] 사진 밈이다."
+    },
+    {
+      "meme_slug": "회사가 전쟁터라고? 그럼 밖은 지옥이다",
+      "decision": "none",
+      "note": "[미확인] tvN 드라마 '미생' 대사. 공식 클립을 찾지 못했다. 후보는 디글 클래식 등 재편집 영상뿐이다."
+    },
+    {
+      "meme_slug": "무관중 양궁장의 정적",
+      "decision": "none",
+      "note": "[미확인] 2021년 도쿄올림픽 양궁 경기. 방송사 공식 중계 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "아버지 이만하면 저 잘 살았지예?",
+      "decision": "none",
+      "note": "[미확인] 영화 '국제시장'(2014) 마지막 장면. 배급사 공식 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "고길동 재평가 밈",
+      "decision": "none",
+      "note": "[미확인] 둘리 재해석 밈. 후보 NfMaEEmCRkk(EBS 지식채널e)는 해설 영상이라 제외했다."
+    },
+    {
+      "meme_slug": "반박시 니말이 맞음",
+      "decision": "none",
+      "note": "[유행어] 온라인 드립이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "혈액형 성격론 대체",
+      "decision": "none",
+      "note": "[유행어] 세태 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "사나이 울리는 신라면",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=JE_5aWdcCPQ",
+          "platform": "youtube",
+          "external_id": "JE_5aWdcCPQ",
+          "title": "[농심] 사나이 울리는 신라면! 최수종 편",
+          "channel_name": "농심 nongshim",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "농심 공식 채널의 '사나이 울리는 신라면! 최수종 편' 광고. 설명이 슬로건 30주년(1986년 출시, 2016년)을 밝혀 슬로건 시기와 맞는다. 슬로건의 첫 광고 영상은 아니다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "오지고 지리고 렛츠고",
+      "decision": "none",
+      "note": "[유행어] 감탄 유행어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "구독과 좋아요 부탁드립니다",
+      "decision": "none",
+      "note": "[유행어] 관용구라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "초원이 다리는 백만불짜리 다리",
+      "decision": "none",
+      "note": "[미확인] 영화 '말아톤'(2005). 쇼박스 공식 클립 UMDeKbv_oZs가 있으나 oEmbed가 401이라 임베드할 수 없다."
+    },
+    {
+      "meme_slug": "짱구는 못말려 로컬라이즈 캐릭터 이름",
+      "decision": "none",
+      "note": "[이미지] 번역 이름 이미지 밈이다."
+    },
+    {
+      "meme_slug": "실시간 정보에 접근할 수 없습니다",
+      "decision": "none",
+      "note": "[유행어] AI 응답 문구라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "국영수 위주로 개념 잡고",
+      "decision": "none",
+      "note": "[유행어] 인터뷰 답변을 조롱하는 말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "너희는 내일만 보고 살지? 나는 오늘만 보고 산다",
+      "decision": "none",
+      "note": "[미확인] 영화 '아저씨'(2010) 대사. 공식 클립을 찾지 못했고 개인 채널 영상만 있다(uSaU-dAwuds)."
+    },
+    {
+      "meme_slug": "무등산 폭격기(선동열)",
+      "decision": "none",
+      "note": "[유행어] 선수 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "저녁이 있는 삶",
+      "decision": "none",
+      "note": "[유행어] 정치 슬로건에서 나온 말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "아이돌 가수 강하",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=89Uxzy3BQkI",
+          "platform": "youtube",
+          "external_id": "89Uxzy3BQkI",
+          "title": "[ENG] 200919 NINE-IN-ONE(나인 인 원) 상암 팬싸인회 강하 입덕영상⭐️ KANGHA FOCUS",
+          "channel_name": "빠더너스 BDNS",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "빠더너스 BDNS 본인 채널의 가상 아이돌 NINE-IN-ONE 강하 입덕영상(2020-09-19 팬싸인회 포커스캠). 설명이 강하 FOCUS 캠이라고 밝힌다. 자막이 없어 제목·설명으로 확인했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "월드컵 치킨 대란",
+      "decision": "none",
+      "note": "[유행어] 시즌 현상이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "이세돌 은퇴 발언",
+      "decision": "none",
+      "note": "[미확인] 2019년 이세돌 은퇴 발언. 방송사 공식 뉴스 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "인스타 감성 카페",
+      "decision": "none",
+      "note": "[이미지] 사진 중심 밈이다."
+    },
+    {
+      "meme_slug": "결혼은 미친 짓이다",
+      "decision": "none",
+      "note": "[미확인] 영화 '결혼은 미친 짓이다'(2002). 공식 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "다만세 시위 응원가",
+      "decision": "none",
+      "note": "[미확인] 소녀시대 '다시 만난 세계' 공식 MV는 있으나 집회 응원가로 불린 현상 자체를 보여 주지 않아 붙이지 않았다."
+    },
+    {
+      "meme_slug": "책책책 책을 읽읍시다",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=HdIWHUqSPAA",
+          "platform": "youtube",
+          "external_id": "HdIWHUqSPAA",
+          "title": "!Exclamation Mark, Let's Read Books #01, 책을 읽읍시다 20011208",
+          "channel_name": "MBCentertainment",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 공식 채널의 느낌표 5회 '책을 읽읍시다'(2001-12-08, 20분 영상). 자막으로 확인한 '책책책 책을 읽읍시다' 구호는 영상 끝인 19분 50초 전후에 나온다. 방송 시기가 밈의 2001년과 맞는다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "파도를 보되 바람을 보지 못했다",
+      "decision": "none",
+      "note": "[미확인] 영화 '관상'(2013). 쇼박스 공식 클립 IRDcmQN_p94(파도와 바람)가 있으나 oEmbed가 401이라 임베드할 수 없다."
+    },
+    {
+      "meme_slug": "파도만 보고 바람은 보지 못했다",
+      "decision": "none",
+      "note": "[미확인] 영화 '관상'(2013). 쇼박스 공식 클립 IRDcmQN_p94(파도와 바람)가 있으나 oEmbed가 401이라 임베드할 수 없다."
+    },
+    {
+      "meme_slug": "원영적 사고(럭키비키)",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Xl0216HenI0",
+          "platform": "youtube",
+          "external_id": "Xl0216HenI0",
+          "title": "[IVE LOG] WONYOUNG in SPAIN 🐰 | NYOUNG LOG",
+          "channel_name": "IVE",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "IVE 공식 채널의 'WONYOUNG in SPAIN'(8분 55초). 5분 36초~5분 50초에 앞사람이 사려던 뺑 오 쇼콜라가 다 팔려 갓 나온 빵을 받았다며 '너무 럭키하게'라고 말하는 장면이 자막으로 확인된다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "강아지 공장(퍼피밀)",
+      "decision": "none",
+      "note": "[유행어] 사회 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "국보급 투수(선동열)",
+      "decision": "none",
+      "note": "[유행어] 선수 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "메이드 인 경상도(경상도 호소인)",
+      "decision": "none",
+      "note": "[미확인] 피식대학 콩트. 본인 채널 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "정대만 '포기를 모르는 남자'",
+      "decision": "none",
+      "note": "[이미지] 만화 장면 이미지 밈이다."
+    },
+    {
+      "meme_slug": "심심이 (심심이체)",
+      "decision": "none",
+      "note": "[유행어] 챗봇 말투를 따라 하는 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "개통령(강형욱)",
+      "decision": "none",
+      "note": "[유행어] 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "무쇠팔(최동원)",
+      "decision": "none",
+      "note": "[유행어] 선수 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "참말로(전라도-부사-밈)",
+      "decision": "none",
+      "note": "[유행어] 사투리 부사라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "고구마(전개)",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "땡땡이(수업)",
+      "decision": "none",
+      "note": "[유행어] 학생 은어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "사이다(전개)",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "손민수(하다)",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "추어탕(강지)",
+      "decision": "none",
+      "note": "[미확인] 스트리머 강지의 구독 알림 리액션. 본인 채널 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "정구지(부추-사투리-밈)",
+      "decision": "none",
+      "note": "[유행어] 사투리 낱말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "회장님, 회장님, 우리 회장님",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=_lTeZmXkO5w",
+          "platform": "youtube",
+          "external_id": "_lTeZmXkO5w",
+          "title": "크큭티비 : 871226 송년특집 유머1번지 회장님 우리회장님 김형곤, 엄용수, 김학래, 양종철, 이경래, 김한국, 정명재, 조문식",
+          "channel_name": "KBS COMEDY: 크큭티비",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 크큭티비의 유머1번지 '회장님 우리 회장님' 1987-12-26 송년특집(22분 52초, 영상 전체가 이 코너). 자막에 '회장님'이 반복되고 방송 시기가 밈의 1987년과 맞는다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "전집중, ○○의 호흡",
+      "decision": "none",
+      "note": "[이미지] 애니 패러디 포맷 이미지 밈이다."
+    }
+  ]
+}

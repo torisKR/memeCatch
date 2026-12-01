@@ -1,0 +1,316 @@
+{
+  "batch_id": "new-2-2026-12-01-accepted",
+  "checked_at": "2026-11-30T17:03:01.000Z",
+  "memes": [
+    {
+      "slug": "또루뀨막똫",
+      "title": "또루뀨막똫",
+      "aliases": [
+        "토루크 막토",
+        "지락실 미미 아바타 답"
+      ],
+      "summary": "뿅뿅 지구오락실2에서 미미가 영화 '아바타' 명대사 퀴즈에 자신 있게 내놓은 엉뚱한 답",
+      "description": "2023년 5월 19일 방송된 tvN 예능 '뿅뿅 지구오락실2'의 명대사 퀴즈에서 나온 말이다. 영화 '아바타'를 네 번 봤다고 자신하던 미미가 문제를 보자마자 '또루뀨막똫'(위키트리는 '토루크 막토'로 적었다)이라고 외쳤는데, 정답은 '아이 씨 유(I see you)'였다. 제작진과 멤버들은 '그 나라, 그 행성 말을 했다', '나비족 언어를 하는 줄 알았다'며 폭소했고, 미미는 왜 웃느냐며 억울해하다가 토루크를 길들인 주인공의 호칭이라고 진지하게 설명해 웃음을 더했다. 이 장면은 SNS와 온라인 커뮤니티로 퍼졌고, 일간스포츠는 2025년 5월 이 답 덕분에 미미가 '나비족 언어 사용자'라는 타이틀까지 얻었다고 소개했다.",
+      "origin": "2023년 5월 19일 tvN '뿅뿅 지구오락실2' 명대사 퀴즈에서 미미가 '아바타' 문제에 내놓은 오답에서 나왔다.",
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2023,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "친구가 자신 있게 엉뚱한 답을 내놓았거나 알아듣기 힘든 말을 당당히 했을 때 장난스럽게 붙인다. 표정은 진지할수록 맛이 산다.",
+      "caution": "표기가 '또루뀨막똫'과 '토루크 막토'로 갈린다. 미미는 영화 속 호칭이라고 설명했지만 문제의 정답은 아니었다는 점이 웃음 포인트다.",
+      "usage_examples": [
+        {
+          "situation": "친구가 퀴즈 정답을 자신 있게 틀렸을 때",
+          "text": "방금 그 답, 또루뀨막똫이야?"
+        },
+        {
+          "situation": "시험 마지막 문제를 찍고 나온 단톡방에서",
+          "text": "나 7번은 또루뀨막똫으로 썼어"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "가다실의-여성시대",
+      "title": "가다실의 여성시대",
+      "aliases": [
+        "가다실 여성시대",
+        "지락실3 미미 오답",
+        "안녕하세요 가다실입니다"
+      ],
+      "summary": "뿅뿅 지구오락실3에서 미미가 노래 퀴즈에 '가다실의 여성시대'라고 답해 현장을 초토화한 오답",
+      "description": "tvN '뿅뿅 지구오락실3'에서 나온 미미의 오답이다. 노래를 듣고 가수와 제목을 맞히는 코너에서 미미는 씨야·다비치·티아라 지연이 함께한 2009년 프로젝트 곡 '여성시대'를 '가다실의 여성시대'라고 답했다. 이영지가 '언니, 가다실은 그 주사 말하는 거 아니에요?'라고 되물었고 이은지는 웃다가 나자빠졌다. 2025년 4월 14일 채널 십오야에 시즌3 예고편이 올라오며 이 장면이 먼저 알려졌고, 티아라 지연이 같은 날 인스타그램 스토리에 '안녕하세요 가다실입니다'라는 글을 올려 화제를 키웠다. 시즌3 첫 방송은 4월 25일이었고, 이 장면은 5월 2일 방송된 2회에도 나왔다.",
+      "origin": "2025년 4월 14일 채널 십오야의 '뿅뿅 지구오락실3' 예고편에서 처음 알려졌고, 5월 2일 2회 방송에서 전체 장면이 나왔다.",
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2025,
+      "year_precision": "year",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "yellow",
+        "sns": "green"
+      },
+      "usage_note": "가수 이름이나 제목을 엉뚱하게 잘못 말했을 때, 또는 뜻이 전혀 다른 말과 이어 붙인 오답을 장난스럽게 놀릴 때 쓴다.",
+      "caution": "'가다실'은 방송에서 주사 이름으로 언급된 말이라 건강이나 의료 이야기가 오가는 자리에서는 농담의 결이 어긋날 수 있다.",
+      "usage_examples": [
+        {
+          "situation": "노래 제목을 완전히 잘못 말한 친구에게",
+          "text": "그건 가다실의 여성시대 급인데?"
+        },
+        {
+          "situation": "회식 노래 퀴즈에서 이상한 답이 나왔을 때",
+          "text": "안녕하세요, 가다실입니다"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "괜찮아요-많이-놀랐죠",
+      "title": "괜찮아요? 많이 놀랐죠?",
+      "aliases": [
+        "장수원 로봇연기",
+        "장로봇 대사"
+      ],
+      "summary": "2013년 '사랑과 전쟁2' 아이돌 특집에서 장수원이 감정 없는 말투로 건넨 대사가 유행어가 된 말",
+      "description": "2013년 9월 13일 KBS2 '사랑과 전쟁2' 아이돌 특집 3탄에서 장수원이 건넨 대사다. 사고가 난 듯한 상황에서 상대에게 '괜찮아요? 많이 놀랐죠?'라고 묻는 장면인데, 장수원은 국어책을 읽는 듯한 딱딱한 말투와 어색한 시선 처리로 '발연기'라는 혹평을 받았고 방송 뒤 온라인에서 논란이 번졌다. 그 감정 없는 말투가 오히려 웃음 소재가 됐고, 이듬해 5월 MBC '라디오스타'에서 장수원이 자신의 연기를 쿨하게 인정하며 이미지가 반전됐다. OSEN은 2015년 3월 장수원이 tvN '미생'을 패러디한 '미생물'에서 남긴 이 말을 지난해 손꼽히는 유행어로 소개했다.",
+      "origin": "2013년 9월 13일 KBS2 '사랑과 전쟁2' 아이돌 특집 3탄에서 장수원이 한 대사에서 나왔다.",
+      "category": "phrase",
+      "media_type": "video",
+      "origin_year": 2013,
+      "year_precision": "year",
+      "lifecycle_status": "cooling",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "상대가 별일 아닌 일로 호들갑을 떨 때 일부러 무표정하고 평평한 말투로 건네는 것이 포인트다. 감정을 싣지 않을수록 원본에 가깝다.",
+      "caution": "장수원 본인이 발연기를 웃음으로 받아들인 뒤에 퍼진 말이다. 실제로 연기를 못하는 사람을 비웃는 데 쓰면 원래 분위기와 어긋난다.",
+      "usage_examples": [
+        {
+          "situation": "친구가 계단에서 살짝 미끄러졌을 때",
+          "text": "(무표정으로) 괜찮아요? 많이 놀랐죠?"
+        },
+        {
+          "situation": "팀원이 발표 직전 파일을 날렸다고 호들갑일 때",
+          "text": "괜찮아요? 많이 놀랐죠?"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    },
+    {
+      "slug": "데프콘-어때요",
+      "title": "데프콘 어때요",
+      "aliases": [
+        "데프콘 닮은 여자 어때요",
+        "데프콘 썸 어때요",
+        "개콘 데프콘 어때요"
+      ],
+      "summary": "개그콘서트 부활과 함께 시작해 2년 넘게 이어진 소개팅 코너, 데프콘을 닮은 여자와 남자의 연애 개그",
+      "description": "KBS2 '개그콘서트'가 2023년 11월 12일 부활하며 시작한 코너로, 정식 이름은 '데프콘 닮은 여자 어때요'다. 적극적인 조수연과 이성적인 신윤승의 소개팅 상황을 그린 연애 개그다. 머니투데이는 2024년 10월 지난해 12월 방송분이 유튜브에서 268만 뷰를 넘었고 100만 뷰를 넘긴 회차가 15개라고 전하며, 조수연 캐릭터가 털털하지만 비하성 없는 분위기로 사랑받는다고 평했다. 코너는 '데프콘 썸 어때요'로 이어져 100회 넘게 방송한 끝에 2026년 2월 8일 종영했고 '달인'에 이어 개그콘서트 역대 장수 코너 2위에 올랐다. 조수연은 길에서 '데프콘이다'라는 말을 들으면 '데프콘 아니고 데프콘 닮은 여자입니다'라고 답한다고 말했다.",
+      "origin": "2023년 11월 12일 KBS2 '개그콘서트' 부활 첫 방송에서 코너 '데프콘 닮은 여자 어때요'로 시작됐다.",
+      "category": "comment",
+      "media_type": "video",
+      "origin_year": 2023,
+      "year_precision": "year",
+      "lifecycle_status": "archived",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "green",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "닮은꼴 연예인을 앞세워 누군가를 소개해 주는 장난에서 코너 이름을 빌려 '○○ 닮은 여자(남자) 어때요?'처럼 쓴다.",
+      "caution": "코너 이름이 실제 인물 데프콘의 이름을 딴 것이라 특정인의 외모를 놀리는 용도로 쓰면 코너의 가볍고 비하성 없는 분위기와 어긋난다.",
+      "usage_examples": [
+        {
+          "situation": "친구에게 지인을 소개해 주면서",
+          "text": "내가 아는 사람인데, 데프콘 닮은 여자 어때요?"
+        },
+        {
+          "situation": "소개팅 뒤 후기를 묻는 단톡방에서",
+          "text": "이번 소개팅 완전 데프콘 어때요 한 편이었어"
+        }
+      ],
+      "sentiment": "funny",
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "또루뀨막똫",
+      "url": "https://www.wikitree.co.kr/articles/854666",
+      "title": "'아바타' 4번 봤다는 미미가 '명대사 퀴즈'서 외친 답, 방송 초토화됐다",
+      "publisher": "위키트리"
+    },
+    {
+      "meme_slug": "또루뀨막똫",
+      "url": "https://isplus.com/article/view/isp202505120084",
+      "title": "이젠 예능인...’지락실3’ 미미, 예능 폼 물 올랐다",
+      "publisher": "일간스포츠"
+    },
+    {
+      "meme_slug": "가다실의-여성시대",
+      "url": "https://sports.khan.co.kr/article/202504141349003/",
+      "title": "“가다실, 여성시대” ‘웃수저’ 미미, 또 터졌다…‘지락실’ 본격 레이스 시작",
+      "publisher": "스포츠경향"
+    },
+    {
+      "meme_slug": "가다실의-여성시대",
+      "url": "https://www.ggilbo.com/news/articleView.html?idxno=1084833",
+      "title": "티아라 지연, 미미 퀴즈 장면에 \"ㅋㅋㅋㅋㅋ 안녕하세요. 가다실입니다\"... 왜?",
+      "publisher": "금강일보"
+    },
+    {
+      "meme_slug": "괜찮아요-많이-놀랐죠",
+      "url": "https://www.sidae.com/article/2013091409078053875",
+      "title": "장수원 발연기, 국어책 읽으세요?",
+      "publisher": "시대신문"
+    },
+    {
+      "meme_slug": "괜찮아요-많이-놀랐죠",
+      "url": "https://www.osen.co.kr/article/G1110101819",
+      "title": "‘발호세’부터 ‘장로봇’까지 충격적인 명장면 [발연기 대란①]",
+      "publisher": "OSEN"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "url": "https://www.kukinews.com/article/view/kuk202311010257",
+      "title": "유튜브 코미디도 흡수…돌아온 ‘개그콘서트’ 미리 보니",
+      "publisher": "쿠키뉴스"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "url": "https://www.mt.co.kr/entertainment/2024/10/30/2024103017427220837",
+      "title": "'SNL 코리아' 역풍에 '개콘' 재조명, 세계관 확장 좋은 예",
+      "publisher": "머니투데이"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "url": "https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003210774",
+      "title": "\"술자리 아이디어가 개콘 장수코너로... 데프콘 뛰어넘어야죠\"",
+      "publisher": "오마이스타"
+    }
+  ],
+  "contents": [
+    {
+      "meme_slug": "또루뀨막똫",
+      "url": "https://www.youtube.com/watch?v=DrtxS_zcieo",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/DrtxS_zcieo/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "tvN D ENT · 공식 클립",
+      "content_id": "DrtxS_zcieo"
+    },
+    {
+      "meme_slug": "가다실의-여성시대",
+      "url": "https://www.youtube.com/watch?v=8FdoGeGl9VY",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/8FdoGeGl9VY/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "tvN Joy · 공식 클립",
+      "content_id": "8FdoGeGl9VY"
+    },
+    {
+      "meme_slug": "괜찮아요-많이-놀랐죠",
+      "url": "https://www.youtube.com/watch?v=GrK7Yliv0p0",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/GrK7Yliv0p0/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "에헤라 티비 : KBS LIFE · 공식 클립",
+      "content_id": "GrK7Yliv0p0"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "url": "https://www.youtube.com/watch?v=lzEiBSOHLSQ",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/lzEiBSOHLSQ/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "개그콘서트 · 공식 클립",
+      "content_id": "lzEiBSOHLSQ"
+    }
+  ],
+  "media": [
+    {
+      "meme_slug": "또루뀨막똫",
+      "canonical_url": "https://www.youtube.com/watch?v=DrtxS_zcieo",
+      "platform": "youtube",
+      "title": "[#뿅뿅지구오락실2] 🌟김미미 레전드의 시작 (feat. 또루뀨막똫)🌟 지락이들이 말아주는 대환장 '오답 차력쇼' | #티전드",
+      "external_id": "DrtxS_zcieo",
+      "source_role": "official_reupload",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    },
+    {
+      "meme_slug": "가다실의-여성시대",
+      "canonical_url": "https://www.youtube.com/watch?v=8FdoGeGl9VY",
+      "platform": "youtube",
+      "title": "가다실의 여성시대..? 미미 역대급 발언에 현장 초토화🤣 #뿅뿅지구오락실3 EP.2 | tvN 250502 방송",
+      "external_id": "8FdoGeGl9VY",
+      "source_role": "official_reupload",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    },
+    {
+      "meme_slug": "괜찮아요-많이-놀랐죠",
+      "canonical_url": "https://www.youtube.com/watch?v=GrK7Yliv0p0",
+      "platform": "youtube",
+      "title": "장수원, 유라 AI 시대 로봇연기 레슨 [사랑과전쟁2] KBS 130913 방송",
+      "external_id": "GrK7Yliv0p0",
+      "source_role": "official_reupload",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    },
+    {
+      "meme_slug": "데프콘-어때요",
+      "canonical_url": "https://www.youtube.com/watch?v=lzEiBSOHLSQ",
+      "platform": "youtube",
+      "title": "[무삭제풀버전✂] 조회수 300만뷰 찍음; 역대급 애드립에 방송사고 날 뻔한 '데프콘 어때요' [개그 콘서트/Gag Concert Ep.1054] | KBS 231203 방송",
+      "external_id": "lzEiBSOHLSQ",
+      "source_role": "official_reupload",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    }
+  ]
+}

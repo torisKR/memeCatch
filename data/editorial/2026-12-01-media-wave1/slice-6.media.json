@@ -1,0 +1,527 @@
+{
+  "slice": 6,
+  "checked_at": "2026-11-30T17:31:16.589Z",
+  "results": [
+    {
+      "meme_slug": "ballerina-cappuccina",
+      "decision": "none",
+      "note": "[미확인] 틱톡·쇼트폼에서 퍼진 AI 캐릭터라 첫 작자·원본 업로드가 불명(입력 origin도 첫 이미지 작자 미확인). 유튜브 공식 업로드를 못 찾았다."
+    },
+    {
+      "meme_slug": "tralalero-tralala",
+      "decision": "none",
+      "note": "[미확인] 초기 틱톡 게시물이 삭제됐고 재업로드만 남아 공식·원본 채널 영상이 없다."
+    },
+    {
+      "meme_slug": "개죽이",
+      "decision": "none",
+      "note": "[유행어] 2002년 개인이 찍은 사진 짤이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "부캉이",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=tFYDE58Xej4",
+          "platform": "youtube",
+          "external_id": "tFYDE58Xej4",
+          "title": "“부캉이 보러왔어요”…전국서 인파 / KBS  2026.09.25.",
+          "channel_name": "KBS News",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 뉴스 2026-09-24 보도. '지난 18일 처음 모습을 드러낸' 북항 상어를 '부캉이'로 부르며 현장 인파와 상어 모습을 보여 준다(영상 설명에 보도문 전체)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "서담시",
+      "decision": "none",
+      "note": "[미확인] 인스타그램 AI 공포 시리즈로 제작자 미확인. 유튜브 업로드를 검색에서 못 찾았다."
+    },
+    {
+      "meme_slug": "으심되",
+      "decision": "none",
+      "note": "[유행어] 인스타그램 이미지 짤에서 나온 감탄사로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "일찐맨",
+      "decision": "none",
+      "note": "[유행어] 침착맨 학창 시절 사진에서 붙은 별명으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "챤바오",
+      "decision": "none",
+      "note": "[미확인] 비챤 본인 채널 219분 VOD(https://www.youtube.com/watch?v=b-rPKBnxr9I)에 '바오' 호칭이 나오나 밈 장면 위치를 확인하지 못했고, 처음부터 재생되는 미리보기로 쓰기에 너무 길어 조정자가 제외했다."
+    },
+    {
+      "meme_slug": "포도알",
+      "decision": "none",
+      "note": "[유행어] 티켓팅 좌석 화면에서 나온 별명으로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "스노우캣",
+      "decision": "none",
+      "note": "[유행어] 1999년 개인 홈페이지 캐릭터 일러스트로 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "유고스타",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=vnJM5burmuo (MBC 놀면 뭐하니? 공식, 2019-10-05, 유재석 드럼 선글라스 연주 클립)와 https://www.youtube.com/watch?v=22xAqkDnWmQ (2020-01-11 '유고스타' 제목). 둘 다 '유고스타' 첫 등장 장면이라는 근거를 못 찾아 넣지 않았다."
+    },
+    {
+      "meme_slug": "추르르르",
+      "decision": "none",
+      "note": "[유행어] 방송 리액션을 그린 팬아트 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "프리드로우",
+      "decision": "none",
+      "note": "[유행어] 네이버 웹툰 원작 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "나노바나나-피규어",
+      "decision": "none",
+      "note": "[유행어] AI 프롬프트 유행이라 단일 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오이이아이-고양이",
+      "decision": "none",
+      "note": "[미확인] 중국발 리믹스라 원본 제작자 채널을 못 찾았다. 유튜브 검색의 W&W 'OIIA OIIA'(IxX_QHay02M)는 2024년 후속 곡이라 밈 원본이 아니어서 넣지 않았다."
+    },
+    {
+      "meme_slug": "포켓몬스터-애니메이션-방영",
+      "decision": "none",
+      "note": "[미확인] 포켓몬 공식 채널(Pokémon Korea)에는 1999년 SBS 방영분이 없고 오프닝·엔딩은 개인 재업로드뿐이다(예: https://www.youtube.com/watch?v=mPaNK28VSoI)."
+    },
+    {
+      "meme_slug": "김영태식-와드",
+      "decision": "none",
+      "note": "[미확인] 풍월량 본인 채널의 https://www.youtube.com/watch?v=BMCjCGMzaS8 (2021, '김영태식 전령')는 후속 이야기이고 원래 와드 장면이 아니라서 넣지 않았다."
+    },
+    {
+      "meme_slug": "마시멜로-쫀득쿠키",
+      "decision": "none",
+      "note": "[유행어] 음식 유행이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "파페포포-메모리즈",
+      "decision": "none",
+      "note": "[유행어] 만화책(다음 카페 연재)이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "도라에몽-친구를-기다리는-밈",
+      "decision": "none",
+      "note": "[유행어] 디시 게시글 사연이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "여자친구-꽈당-직캠",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Ag2R7Mt8yI8",
+          "platform": "youtube",
+          "external_id": "Ag2R7Mt8yI8",
+          "title": "150905 여자친구(GFRIEND) - 오늘부터 우리는 (Me gustas tu) @인제 SBS 라디오 공개방송 직캠/Fancam by -wA-",
+          "channel_name": "smile -wA-",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "2015-09-05 인제 SBS 라디오 공개방송 '오늘부터 우리는' 직캠을 찍은 본인 채널 업로드. 세계일보(2015-09-09)가 '빗속 투혼 공개방송 직캠, 4일 만에 300만 뷰'로 소개한 바로 그 영상이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "세상에서-제일-하찮은-프롬프트",
+      "decision": "none",
+      "note": "[유행어] 스레드 게시물에서 시작된 AI 프롬프트 유행이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "육각형(릴파-스탯-밈)",
+      "decision": "none",
+      "note": "[유행어] 스탯 그래프 이미지 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "은주의-방",
+      "decision": "none",
+      "note": "[유행어] 네이버 웹툰 원작 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "마음의-소리",
+      "decision": "none",
+      "note": "[유행어] 네이버 웹툰 원작 밈이라 유래 영상이 없다(넷플릭스 드라마 예고편은 웹툰 장면이 아님)."
+    },
+    {
+      "meme_slug": "살려줘-제트",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Z4OmWSiwSpk",
+          "platform": "youtube",
+          "external_id": "Z4OmWSiwSpk",
+          "title": "Skye Agent Abilities Preview - VALORANT",
+          "channel_name": "VALORANT",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "라이엇 VALORANT 공식 채널의 스카이 스킬 프리뷰(2020-10-09). 0:19경 팀원 닉네임이 'Jett / Revive / Me / Please'로 이어지며 밈이 됐다는 것을 상위 댓글 다수가 시각과 함께 짚는다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "신유빈-먹방",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=zVHxG-v5lOA",
+          "platform": "youtube",
+          "external_id": "zVHxG-v5lOA",
+          "title": "바나나도 냠냠 주먹밥도 냠냠...'삐약이' 신유빈의 저력은 먹방에서 나온다? / 스포츠머그",
+          "channel_name": "스포츠머그 - SPORTSMUG",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 스포츠머그 공식 채널 2024-08-02 리포트. 파리올림픽 탁구 8강 중 타임아웃마다 바나나·주먹밥 등 간식을 먹는 신유빈 장면이 나온다(설명에 명시)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "원숭이-펀치",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=BHjmvnbZg_k",
+          "platform": "youtube",
+          "external_id": "BHjmvnbZg_k",
+          "title": "어미 대신 인형…일본 울린 아기 원숭이 ‘펀치’ [잇슈 SNS] / KBS  2026.02.20.",
+          "channel_name": "KBS News",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 뉴스 2026-02-19 보도. 어미에게 버림받은 아기 원숭이 펀치가 오랑우탄 인형을 끌어안고 지내는 영상과 사연을 다룬다(설명에 명시)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "개노답-삼형제",
+      "decision": "none",
+      "note": "[유행어] 만화 컷 패러디 짤이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "꼬꼬마-텔레토비",
+      "decision": "none",
+      "note": "[미확인] KBS 방영분은 개인 재업로드뿐이다(예: https://www.youtube.com/watch?v=9B5PRBuf0cQ). 공식 채널 업로드를 못 찾았다."
+    },
+    {
+      "meme_slug": "집행검-세리머니",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=z1rOGZpffec",
+          "platform": "youtube",
+          "external_id": "z1rOGZpffec",
+          "title": "린의지는 어떻게 현실 세계에서 집행검을 뽑게 됐나 / 스포츠머그",
+          "channel_name": "스포츠머그 - SPORTSMUG",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 스포츠머그 공식 채널 2020-11-25 리포트. NC 다이노스 한국시리즈 우승 직후 양의지가 뽑아 든 '집행검 세리머니'를 다룬다(설명에 명시). NC 공식 28분 풀영상(NENwnVJGdkY)도 있으나 장면 시각 미확인."
+        }
+      ]
+    },
+    {
+      "meme_slug": "최형우-유니폼-찢는다",
+      "decision": "none",
+      "note": "[유행어] 팬 커뮤니티 사진 짤이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "던전밥-마르실-리액션-밈",
+      "decision": "none",
+      "note": "[미확인] 마르실 표정은 애니메이션 여러 장면이라 단일 장면을 특정하지 못했고 공식 클립 검색 결과가 없었다."
+    },
+    {
+      "meme_slug": "유미의-세포들-구웅-세포-밈",
+      "decision": "none",
+      "note": "[유행어] 네이버 웹툰 원작 컷 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "손잡고-자는-해달",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=zHIIzcWqsP0",
+          "platform": "youtube",
+          "external_id": "zHIIzcWqsP0",
+          "title": "Sea Otters Milo and Tanu Holding Paws",
+          "channel_name": "Vancouver Aquarium",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "밴쿠버 아쿠아리움 공식 채널의 '밀로와 타누가 손을 잡고 있는' 해달 영상(2011-09-30, 제목 Holding Paws). 손잡은 해달 영상의 가장 알려진 공식 업로드이나 잠드는 장면인지는 확인 못 했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "시그마-밈(그레빠)",
+      "decision": "none",
+      "note": "[미확인] 크레이지 그레빠 본인 채널의 'SIGMA GIRL' MV(NCSkn0ytuj8, 2023-05)는 시그마 밈 자체가 아니다. 2022-12 원래 시그마 콘텐츠를 못 찾았다."
+    },
+    {
+      "meme_slug": "엑셀-방송",
+      "decision": "none",
+      "note": "[유행어] 방송 포맷 이름이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "개를-낳았다",
+      "decision": "none",
+      "note": "[유행어] 네이버 웹툰 원작이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "골든-햄스터",
+      "decision": "none",
+      "note": "[유행어] 디시 갤러리 낚시글 드립이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "우리-결혼했어요-알렉스-신애-커플",
+      "decision": "none",
+      "note": "[미확인] MBC 공식(MBCentertainment)에서 알렉스·신애 커플 클립을 못 찾았다(검색에 나온 K_C9OrkGBMA는 환희·화요비 커플이라 제외)."
+    },
+    {
+      "meme_slug": "원딜-발견(도란)",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=h1H5dn84sGs (LCK 공식 '어? 원딜?', T1 vs MKOI 2026 월드). 2025 LCK 3라운드 원 장면이 아니고 도란의 원딜 발견 장면이라는 근거(설명·댓글)도 없어 넣지 않았다."
+    },
+    {
+      "meme_slug": "요르-포저-곰-밈-(스파이-패밀리)",
+      "decision": "none",
+      "note": "[미확인] 요르 장면이 단일 영상으로 특정되지 않고 공식 클립 검색 결과가 없었다."
+    },
+    {
+      "meme_slug": "청명-헤헤-밈-(화산귀환)",
+      "decision": "none",
+      "note": "[유행어] 웹툰 컷 리액션 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "침-하디",
+      "decision": "none",
+      "note": "[유행어] 침착맨 정장 사진 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "침-카다시안",
+      "decision": "none",
+      "note": "[유행어] 침착맨 체형을 두고 붙은 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "몰?루",
+      "decision": "none",
+      "note": "[유행어] 서브컬처 이모티콘에서 나온 말버릇이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "쭈굴택-/-거북택-(응답하라-1988)",
+      "decision": "none",
+      "note": "[미확인] tvN 공식 채널의 응답하라 1988 클립은 많으나 택이가 움츠리는 장면이 담겼다고 확인되는 클립을 못 찾았다."
+    },
+    {
+      "meme_slug": "초42어인",
+      "decision": "none",
+      "note": "[유행어] 나이를 놀리는 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "유리-과일-asmr",
+      "decision": "none",
+      "note": "[미확인] AI 생성 숏폼 유행이라 첫 업로드를 특정하지 못했다."
+    },
+    {
+      "meme_slug": "ChatGPT-지브리-스타일",
+      "decision": "none",
+      "note": "[유행어] AI 이미지 변환 유행이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "칠가이(Chill-Guy)-밈",
+      "decision": "none",
+      "note": "[유행어] 캐릭터 이미지에서 나온 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "Italian-Brainrot",
+      "decision": "none",
+      "note": "[미확인] 틱톡발 AI 캐릭터 총칭이라 단일 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "SK와이번스-2007년-창단-첫-우승",
+      "decision": "none",
+      "note": "[미확인] 공식(KBO·SSG) 채널 업로드를 못 찾았다. 검색된 6차전 영상은 개인 업로드(예: https://www.youtube.com/watch?v=yyDzKEP56rw)."
+    },
+    {
+      "meme_slug": "흙(土)",
+      "decision": "none",
+      "note": "[유행어] 아바타 캡처에서 나온 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "AI 프로필 사진 (스노우 AI 프사)",
+      "decision": "none",
+      "note": "[유행어] 앱 보정 기능 유행이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "레전드짤",
+      "decision": "none",
+      "note": "[유행어] 커뮤니티 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오징어게임 동그라미 세모 네모 문양",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=b96oSVw75lA (넷플릭스 코리아 공식 예고편, 2160p). 설명·제목에 도형 마스크 장면이 명시되지 않아 넣지 않았다."
+    },
+    {
+      "meme_slug": "오징어게임 가면 도형(동그라미·세모·네모)",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=b96oSVw75lA (넷플릭스 코리아 공식 예고편, 2160p). 설명·제목에 도형 마스크 장면이 명시되지 않아 넣지 않았다."
+    },
+    {
+      "meme_slug": "푸바오 도망 대작전",
+      "decision": "none",
+      "note": "[미확인] 에버랜드 공식 채널에서 사육사를 피해 도망 다니는 푸바오 영상을 특정하지 못했다. 2023-11 '탈출 소동' 뉴스(SBS Oqgam3qK0mM)는 철조망을 넘은 사건이라 다른 장면이다."
+    },
+    {
+      "meme_slug": "우영우-김밥-성지순례",
+      "decision": "none",
+      "note": "[미확인] ENA 공식 채널에서 김밥집 장면 클립을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "AI 그림 손가락 개수 밈",
+      "decision": "none",
+      "note": "[유행어] AI 오류를 놀리는 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "김장조끼",
+      "decision": "none",
+      "note": "[유행어] 옷 별칭이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "솔트베이",
+      "decision": "none",
+      "note": "[미확인] 2017년 인스타그램 영상이 원본이고 Nusr-Et 공식 유튜브 업로드를 찾지 못했다. 검색 결과는 모두 개인·언론 재업로드."
+    },
+    {
+      "meme_slug": "얼먹젤리",
+      "decision": "none",
+      "note": "[유행어] 먹방 유행이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "탕후루 밈",
+      "decision": "none",
+      "note": "[유행어] 음식 유행 풍자 드립이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "12시네-점심",
+      "decision": "none",
+      "note": "[유행어] 네이버 웹툰에서 나온 인증 놀이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "냥신",
+      "decision": "none",
+      "note": "[유행어] 반려묘 커뮤니티 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "냥냥펀치",
+      "decision": "none",
+      "note": "[유행어] 반려묘 행동 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "트롤페이스",
+      "decision": "none",
+      "note": "[유행어] 2008년 손그림 이미지 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "이세계아이돌",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=fgSXAKsq-Vo",
+          "platform": "youtube",
+          "external_id": "fgSXAKsq-Vo",
+          "title": "이세계아이돌 (ISEGYE IDOL) - 리와인드 (RE:WIND) Official MV",
+          "channel_name": "왁타버스 WAKTAVERSE",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "이세계아이돌 데뷔곡 '리와인드' 공식 MV(왁타버스 공식, 2021-12-21). 설명의 Vocal에 이세계아이돌 여섯 멤버와 우왁굳 제작이 명시되어 그룹 자체가 나온다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "카카오프렌즈 캐릭터 신드롬",
+      "decision": "none",
+      "note": "[유행어] 이모티콘 캐릭터 인기 현상이라 단일 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오징어게임 구슬치기 신",
+      "decision": "none",
+      "note": "[미확인] 넷플릭스 코리아 공식 채널에서 구슬치기 장면 클립을 못 찾았다(검색에 나온 건 개인 편집·리믹스)."
+    },
+    {
+      "meme_slug": "오징어게임 유리다리 신",
+      "decision": "none",
+      "note": "[미확인] 넷플릭스 코리아 공식 채널의 시즌1 유리다리 클립을 못 찾았다(Still Watching Netflix 21분 풀 씬 lwZJHHQ8ib4가 있으나 영어 채널·장면 시각 미확인)."
+    },
+    {
+      "meme_slug": "오징어게임 프론트맨 마스크",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=n-PFcNEgixU (넷플릭스 코리아 공식, 2024-10-28, 이병헌의 프론트맨 가면 벗는 장면 비하인드). 장면 자체가 아닌 제작 해설 영상이라 넣지 않았다."
+    },
+    {
+      "meme_slug": "사고방식을-바꾸세요(므야아아오옹)",
+      "decision": "none",
+      "note": "[유행어] X 비교 이미지 형식이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "하츄핑 신드롬",
+      "decision": "none",
+      "note": "[미확인] 후보: https://www.youtube.com/watch?v=Acrv8EqCa4o (티니핑TV 공식 하츄핑 소개). 어른이 신드롬 자체가 나오는 영상이 아니라 넣지 않았다."
+    },
+    {
+      "meme_slug": "푸바오 생일파티",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=NTq_b12-BMw",
+          "platform": "youtube",
+          "external_id": "NTq_b12-BMw",
+          "title": "(귀여움주의) 생일 케이크 받고 신난 푸바오🎉 | Happy Fubao's Day",
+          "channel_name": "에버랜드 - EVERLAND",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "에버랜드 공식 채널이 올린 푸바오 세 번째 생일(2023-07-20) 케이크 영상. 설명에 '할부지들이 준비한 생일 케이크'와 생일 축하가 명시된다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "천서진 리액션짤 (펜트하우스)",
+      "decision": "none",
+      "note": "[미확인] SBS 공식 채널의 천서진 연기 모음(https://www.youtube.com/watch?v=sNql5_AlRgo, 31분)은 특정 리액션 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "김제덕 파이팅 포효",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=HJG_RLSjPu0",
+          "platform": "youtube",
+          "external_id": "HJG_RLSjPu0",
+          "title": "‘파이팅’ 10대 궁사 김제덕, 형들에게도 전해진 에너지 / KBS 2021.07.26.",
+          "channel_name": "KBS News",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 뉴스 2021-07-26 도쿄올림픽 양궁 리포트. 막내 김제덕이 경기장이 울리도록 '파이팅'을 외치는 모습을 다룬다(설명에 명시)."
+        }
+      ]
+    },
+    {
+      "meme_slug": "푸바오 마지막 인사",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=W6kEny6McD4",
+          "platform": "youtube",
+          "external_id": "W6kEny6McD4",
+          "title": "\"덕분에 행복했어\"…푸바오, 마지막 출근 / 연합뉴스 (Yonhapnews)",
+          "channel_name": "연합뉴스 Yonhapnews",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "연합뉴스 2024-03-03 '푸바오, 마지막 출근'. 푸바오가 국내에서 팬들과 마지막으로 만난 날의 현장이다(설명에 명시)."
+        }
+      ]
+    }
+  ]
+}

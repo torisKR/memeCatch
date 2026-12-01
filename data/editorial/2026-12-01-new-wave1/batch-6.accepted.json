@@ -1,0 +1,148 @@
+{
+  "batch_id": "new-wave1-batch-6-accepted",
+  "checked_at": "2026-11-30T17:22:53.000Z",
+  "memes": [
+    {
+      "slug": "링딩동",
+      "title": "링딩동",
+      "aliases": [
+        "샤이니 링딩동",
+        "Ring Ding Dong",
+        "링딩동 수능 금지곡"
+      ],
+      "summary": "샤이니가 2009년에 발표한 곡으로, 후렴이 머릿속에서 떠나지 않아 해마다 수능 철이면 '수능 금지곡'의 원조로 소환된다.",
+      "description": "샤이니가 2009년 발매한 '링딩동(Ring Ding Dong)'은 짧은 가사와 반복되는 후렴구 때문에 한 번 들으면 머릿속에서 떠나지 않는 곡이다. 부산일보는 2015년 수능 때 온라인 사이트 조사에서 '링딩동'이 수능 금지곡 1위로 뽑혔고 SS501 'U R Man'이 2위였다고 전했다. 텐아시아에 따르면 '링딩동'이라는 단어가 후렴구를 한 번 부르는 데 열두 번 나오고, 옥타브를 오가는 멜로디가 자꾸 되뇌게 만든다. 2025년에는 안무가 카니가 '매끈매끈하다' 챌린지를 하며 링딩동의 원곡자인 샤이니 키와 함께 영상을 찍었고, 일간스포츠는 이 영상이 X에서 조회수 160만 회를 넘었다고 전했다. 2026년 톱스타뉴스는 올해의 수능 금지곡 후보를 소개하면서 링딩동과 U R Man의 계보를 잇는다고 표현했다.",
+      "origin": "2009년 샤이니가 발표한 '링딩동'이 수능 철마다 '수능 금지곡'의 대표로 불리며 밈이 됐다.",
+      "category": "song",
+      "media_type": "video",
+      "origin_year": 2009,
+      "year_precision": "exact",
+      "lifecycle_status": "active",
+      "safety_level": "green",
+      "moderation_status": "pending",
+      "published_at": null,
+      "usage_context": {
+        "work": "yellow",
+        "friends": "green",
+        "family": "green",
+        "sns": "green"
+      },
+      "usage_note": "수능을 앞둔 시기에 이 노래를 듣지 말라거나 머릿속에서 안 떠난다는 농담으로 쓴다.",
+      "caution": "수능 금지곡은 공식적인 금지 대상이 아니라 노래의 중독성을 표현하는 대중문화 용어다. 수험생을 겁주는 말투로 쓰지 않는 편이 좋다.",
+      "usage_examples": [
+        {
+          "situation": "수능을 앞둔 시기 언론과 온라인 커뮤니티",
+          "text": "시험 전 이 노래 절대 듣지 마세요!"
+        },
+        {
+          "situation": "2025년 키와 카니의 챌린지 영상에 달린 반응",
+          "text": "'링딩동'의 키와 '매끈매끈'의 카니라니, 수능을 망치러 온 사람들이다."
+        }
+      ],
+      "origin_kind": "catalog",
+      "doc_class": "meme"
+    }
+  ],
+  "sources": [
+    {
+      "meme_slug": "링딩동",
+      "url": "https://mobile.busan.com/view/busan/view.php?code=20151112000091",
+      "title": "샤이니 '링딩동' 수능 전 절대 듣지 마세요!",
+      "publisher": "부산일보"
+    },
+    {
+      "meme_slug": "링딩동",
+      "url": "https://www.tenasia.co.kr/article/2025111291944",
+      "title": "'링딩동→매끈매끈하다' 수능 앞두고 들으면 큰일…수능 금지곡 시대별로 모아 보니 [TEN피플]",
+      "publisher": "텐아시아"
+    },
+    {
+      "meme_slug": "링딩동",
+      "url": "https://isplus.com/article/view/isp202511110092",
+      "title": "“매끈매끈하다, 울퉁불퉁한”… 카니가 만든 제2의 ‘수능 금지곡’ [줌인]",
+      "publisher": "일간스포츠"
+    },
+    {
+      "meme_slug": "링딩동",
+      "url": "https://www.topstarnews.net/news/articleView.html?idxno=16276953",
+      "title": "A2O LITE 'NEON'·아일릿 'It's Me', 수능 금지곡 새 얼굴…'링딩동·암욜맨' 계보 잇나",
+      "publisher": "톱스타뉴스"
+    }
+  ],
+  "contents": [
+    {
+      "meme_slug": "링딩동",
+      "url": "https://www.youtube.com/watch?v=roughtzsCDI",
+      "type": "embed",
+      "moderation_status": "approved",
+      "thumbnail_url": "https://i.ytimg.com/vi/roughtzsCDI/hqdefault.jpg",
+      "is_representative": true,
+      "availability": "live",
+      "platform": "YouTube",
+      "caption": "SMTOWN · 원본",
+      "content_id": "roughtzsCDI"
+    }
+  ],
+  "media": [
+    {
+      "meme_slug": "링딩동",
+      "canonical_url": "https://www.youtube.com/watch?v=roughtzsCDI",
+      "platform": "youtube",
+      "title": "SHINee 샤이니 'Ring Ding Dong' MV",
+      "external_id": "roughtzsCDI",
+      "source_role": "original",
+      "rights_basis": "official_embed",
+      "review_state": "approved"
+    }
+  ],
+  "translations": [
+    {
+      "meme_slug": "링딩동",
+      "locale": "en",
+      "localized_slug": "ring-ding-dong-shinee-exam-banned-song",
+      "title": "\"Ring Ding Dong\" (링딩동)",
+      "summary": "SHINee's 2009 song, whose hook sticks in the head, is recalled every college-entrance-exam season as the original 'exam-banned song'.",
+      "description": "SHINee's 'Ring Ding Dong', released in 2009, has short lyrics and a repeated chorus that stays in your head once you hear it. Busan Ilbo reported that in an online-site survey around the 2015 exam, 'Ring Ding Dong' was voted the No. 1 'exam-banned song', with SS501's 'U R Man' in second place. According to TenAsia, the words 'Ring Ding Dong' appear twelve times in a single run of the chorus, and the melody, which jumps across octaves, makes people keep humming it. In 2025, choreographer Kani filmed a video with SHINee's Key, the original singer of 'Ring Ding Dong', during his 'smooth, smooth' (매끈매끈하다) challenge, and Ilgan Sports reported that the video passed 1.6 million views on X. In 2026, Top Star News introduced that year's exam-banned song candidates as heirs to the lineage of 'Ring Ding Dong' and 'U R Man'.",
+      "origin": "SHINee's 2009 song 'Ring Ding Dong' became a meme as the representative 'exam-banned song' every college-entrance-exam season.",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "링딩동",
+      "locale": "ja",
+      "localized_slug": "ring-ding-dong-shinee-exam-banned-song",
+      "title": "「リンディンドン」(링딩동)",
+      "summary": "SHINeeが2009年に発表した曲。サビが頭から離れず、大学入試の時期になるたびに「受験禁止曲」の元祖として呼び出される。",
+      "description": "SHINeeが2009年に発売した「Ring Ding Dong(링딩동)」は、短い歌詞と繰り返されるサビのせいで、一度聴くと頭から離れない曲だ。釜山日報は、2015年の大学修学能力試験(수능)の時期にあるオンラインサイトが行った調査で「Ring Ding Dong」が「受験禁止曲」1位になり、SS501の「U R Man」が2位だったと伝えた。テンアジアによると、サビを一度歌う間に「リンディンドン」という言葉が12回出てきて、オクターブを行き来するメロディーが繰り返し口ずさみたくなる。2025年には振付師のカニが「매끈매끈하다」チャレンジの際、「Ring Ding Dong」の原曲歌手であるSHINeeのキーと一緒に動画を撮り、日刊スポーツはこの動画がXで160万回再生を超えたと伝えた。2026年にはトップスターニュースが、その年の受験禁止曲の候補を「Ring Ding Dong」と「U R Man」の系譜を継ぐものとして紹介した。",
+      "origin": "2009年にSHINeeが発表した「Ring Ding Dong」が、大学入試のたびに「受験禁止曲」の代表として呼ばれてミームになった。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "링딩동",
+      "locale": "zh",
+      "localized_slug": "ring-ding-dong-shinee-exam-banned-song",
+      "title": "《Ring Ding Dong》(링딩동)",
+      "summary": "SHINee 2009年发行的歌曲,副歌洗脑,每到高考(韩国修能)季就会被当作“考前禁听曲”的鼻祖重新提起。",
+      "description": "SHINee 2009年发行的《Ring Ding Dong》歌词短、副歌反复,听过一次就很难从脑海中消失。釜山日报报道称,在2015年修能前后某网站的调查中,《Ring Ding Dong》被评为“考前禁听曲”第一名,SS501的《U R Man》位列第二。据TenAsia介绍,唱一遍副歌,“Ring Ding Dong”这个词会出现十二次,在八度之间起伏的旋律让人忍不住反复哼唱。2025年,编舞师Kani在“매끈매끈하다”挑战中与《Ring Ding Dong》的原唱SHINee成员Key一起拍摄了视频,日刊体育报道称该视频在X上的播放量超过160万次。2026年,Top Star News在介绍当年的考前禁听曲候选时,称其延续了《Ring Ding Dong》和《U R Man》的谱系。",
+      "origin": "SHINee 2009年的歌曲《Ring Ding Dong》每逢修能季就被当作代表性的“考前禁听曲”,由此成为梗。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "meme_slug": "링딩동",
+      "locale": "zh-tw",
+      "localized_slug": "ring-ding-dong-shinee-exam-banned-song",
+      "title": "〈Ring Ding Dong〉(링딩동)",
+      "summary": "SHINee 2009年發行的歌曲,副歌洗腦,每到大學學測(韓國修能)季就會被當作「考前禁聽曲」的始祖重新提起。",
+      "description": "SHINee 2009年發行的〈Ring Ding Dong〉歌詞短、副歌反覆,聽過一次就很難從腦海中消失。釜山日報報導指出,在2015年修能前後某網站的調查中,〈Ring Ding Dong〉被評為「考前禁聽曲」第一名,SS501的〈U R Man〉排名第二。根據TenAsia的介紹,唱一遍副歌,「Ring Ding Dong」這個詞會出現十二次,在八度之間起伏的旋律讓人忍不住反覆哼唱。2025年,編舞師Kani在「매끈매끈하다」挑戰中與〈Ring Ding Dong〉的原唱SHINee成員Key一起拍攝了影片,日刊體育報導稱該影片在X上的觀看次數超過160萬次。2026年,Top Star News在介紹當年的考前禁聽曲候選時,稱其延續了〈Ring Ding Dong〉和〈U R Man〉的譜系。",
+      "origin": "SHINee 2009年的歌曲〈Ring Ding Dong〉每逢修能季就被當作代表性的「考前禁聽曲」,因此成為梗。",
+      "status": "machine",
+      "provider": "claude",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-6",
+  "items": [
+    {
+      "slug": "sns는-인생의-낭비",
+      "short_id": "jevskmyw",
+      "file": "images/jevskmyw.jpg",
+      "text": "SNS는 인생의 낭비",
+      "method": "imagegen_text",
+      "motif": "말풍선 속 시계",
+      "checked": true
+    },
+    {
+      "slug": "The-Young-King(김도영)",
+      "short_id": "39syeqeg",
+      "file": "images/39syeqeg.jpg",
+      "text": "The Young King(김도영)",
+      "method": "imagegen_text",
+      "motif": "야구공 실밥을 넣은 왕관",
+      "checked": true
+    },
+    {
+      "slug": "TMI",
+      "short_id": "pqth6a5d",
+      "file": "images/pqth6a5d.jpg",
+      "text": "TMI",
+      "method": "imagegen_text",
+      "motif": "점 세 개가 있는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "TTL-임은경-스무살의-011",
+      "short_id": "ywh3wq2f",
+      "file": "images/ywh3wq2f.jpg",
+      "text": "TTL 임은경 '스무살의 011'",
+      "method": "imagegen_text",
+      "motif": "모래시계",
+      "checked": true
+    },
+    {
+      "slug": "V-LIVE-서비스-종료",
+      "short_id": "83wqz668",
+      "file": "images/83wqz668.jpg",
+      "text": "V LIVE 서비스 종료",
+      "method": "imagegen_text",
+      "motif": "정지 버튼이 있는 영상 플레이어",
+      "checked": true
+    },
+    {
+      "slug": "핑클-vs-S.E.S.-라이벌-구도",
+      "short_id": "4zk6pwsu",
+      "file": "images/4zk6pwsu.jpg",
+      "text": "핑클 vs S.E.S. 라이벌 구도",
+      "method": "imagegen_text",
+      "motif": "마주 보는 음표",
+      "checked": true
+    },
+    {
+      "slug": "곤육몬-밈-(헌터x헌터)",
+      "short_id": "a8pzg9we",
+      "file": "images/a8pzg9we.jpg",
+      "text": "곤육몬 밈 (헌터x헌터)",
+      "method": "imagegen_text",
+      "motif": "위쪽으로 빛을 내는 마름모",
+      "checked": true
+    },
+    {
+      "slug": "숨지-마라-XX",
+      "short_id": "x5pkcbf9",
+      "file": "images/x5pkcbf9.jpg",
+      "text": "숨지 마라 XX",
+      "method": "imagegen_text",
+      "motif": "열린 문",
+      "checked": true
+    },
+    {
+      "slug": "감성-XX",
+      "short_id": "sdnyb2rn",
+      "file": "images/sdnyb2rn.jpg",
+      "text": "감성 XX",
+      "method": "imagegen_text",
+      "motif": "빗겨 간 궤적과 과녁",
+      "checked": true
+    },
+    {
+      "slug": "XX유리",
+      "short_id": "9hnde48v",
+      "file": "images/9hnde48v.jpg",
+      "text": "XX유리",
+      "method": "imagegen_text",
+      "motif": "점 하나가 있는 전광판",
+      "checked": true
+    },
+    {
+      "slug": "XX-되는-상상함",
+      "short_id": "wghgtk95",
+      "file": "images/wghgtk95.jpg",
+      "text": "XX 되는 상상함",
+      "method": "imagegen_text",
+      "motif": "생각 풍선",
+      "checked": true
+    },
+    {
+      "slug": "무고한-XXX",
+      "short_id": "pazd24sg",
+      "file": "images/pazd24sg.jpg",
+      "text": "무고한 XXX",
+      "method": "imagegen_text",
+      "motif": "점이 빗나간 과녁",
+      "checked": true
+    },
+    {
+      "slug": "골든-XXX",
+      "short_id": "4d4b4vra",
+      "file": "images/4d4b4vra.jpg",
+      "text": "골든 XXX",
+      "method": "imagegen_text",
+      "motif": "반짝이는 별",
+      "checked": true
+    },
+    {
+      "slug": "Y2K-밀레니엄버그-소동",
+      "short_id": "2c4grqvz",
+      "file": "images/2c4grqvz.jpg",
+      "text": "Y2K 밀레니엄버그 소동",
+      "method": "imagegen_text",
+      "motif": "경고 표시가 있는 구형 모니터",
+      "checked": true
+    },
+    {
+      "slug": "Yo-DJ-뽕디스-파뤼",
+      "short_id": "r6dm73h2",
+      "file": "images/r6dm73h2.jpg",
+      "text": "Yo DJ 뽕디스 파뤼",
+      "method": "imagegen_text",
+      "motif": "바이닐 음반",
+      "checked": true
+    },
+    {
+      "slug": "큰거온다·대기대기(ㄷㄱㄷㄱ)",
+      "short_id": "tys6azw2",
+      "file": "images/tys6azw2.jpg",
+      "text": "큰거온다·대기대기(ㄷㄱㄷㄱ)",
+      "method": "imagegen_text",
+      "motif": "울리는 종",
+      "checked": true
+    },
+    {
+      "slug": "다시-갈게요(ㄷㅅㄱㄱㅇ)",
+      "short_id": "bapqfa98",
+      "file": "images/bapqfa98.jpg",
+      "text": "다시 갈게요(ㄷㅅㄱㄱㅇ)",
+      "method": "imagegen_text",
+      "motif": "되돌리기 화살표",
+      "checked": true
+    },
+    {
+      "slug": "ㅁ랄로-표현할-수가-없네요",
+      "short_id": "gptsjt7h",
+      "file": "images/gptsjt7h.jpg",
+      "text": "ㅁ랄로 표현할 수가 없네요",
+      "method": "imagegen_text",
+      "motif": "인용 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "ㅅㅌㅊ",
+      "short_id": "5fdetb89",
+      "file": "images/5fdetb89.jpg",
+      "text": "ㅅㅌㅊ",
+      "method": "imagegen_text",
+      "motif": "평균을 넘긴 눈금",
+      "checked": true
+    },
+    {
+      "slug": "ㅇㄱㄹㅇ",
+      "short_id": "s9rsygfg",
+      "file": "images/s9rsygfg.jpg",
+      "text": "ㅇㄱㄹㅇ",
+      "method": "imagegen_text",
+      "motif": "원 안의 체크 표시",
+      "checked": true
+    },
+    {
+      "slug": "오오심상치않은데?(ㅇㅇㅅㅅㅊㅇㅇㄷ)",
+      "short_id": "zjzs8whq",
+      "file": "images/zjzs8whq.jpg",
+      "text": "오오심상치않은데?(ㅇㅇㅅㅅㅊㅇㅇㄷ)",
+      "method": "imagegen_text",
+      "motif": "지그재그 시세선",
+      "checked": true
+    },
+    {
+      "slug": "초성체-ㅇㅋ-ㅊㅋ-ㄱㄱ",
+      "short_id": "k9qy4r8v",
+      "file": "images/k9qy4r8v.jpg",
+      "text": "초성체 ㅇㅋ ㅊㅋ ㄱㄱ",
+      "method": "imagegen_text",
+      "motif": "작은 키보드",
+      "checked": true
+    },
+    {
+      "slug": "팬하(ㅍㄴㅍㄴ)",
+      "short_id": "76gadw93",
+      "file": "images/76gadw93.jpg",
+      "text": "팬하(ㅍㄴㅍㄴ)",
+      "method": "imagegen_text",
+      "motif": "손 인사",
+      "checked": true
+    },
+    {
+      "slug": "ㅍㅌㅊ",
+      "short_id": "duf6f8nx",
+      "file": "images/duf6f8nx.jpg",
+      "text": "ㅍㅌㅊ",
+      "method": "imagegen_text",
+      "motif": "가운데를 가리키는 눈금",
+      "checked": true
+    },
+    {
+      "slug": "한-장-정도(ㅎㅈㅈㄷ)",
+      "short_id": "py6pjbvd",
+      "file": "images/py6pjbvd.jpg",
+      "text": "한 장 정도(ㅎㅈㅈㄷ)",
+      "method": "imagegen_text",
+      "motif": "마름모가 그려진 카드 한 장",
+      "checked": true
+    },
+    {
+      "slug": "폭풍드립",
+      "short_id": "hahzr25c",
+      "file": "images/hahzr25c.jpg",
+      "text": "폭풍드립",
+      "method": "imagegen_text",
+      "motif": "소용돌이 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "고구마-(신조어)",
+      "short_id": "yrn8ersr",
+      "file": "images/yrn8ersr.jpg",
+      "text": "고구마 (신조어)",
+      "method": "imagegen_text",
+      "motif": "고구마",
+      "checked": true
+    },
+    {
+      "slug": "웃찾사-\"그만해\"",
+      "short_id": "agksxemm",
+      "file": "images/agksxemm.jpg",
+      "text": "웃찾사 \"그만해\"",
+      "method": "imagegen_text",
+      "motif": "펼친 손바닥",
+      "checked": true
+    },
+    {
+      "slug": "힘든-것도-나눠-가지자",
+      "short_id": "w84mdpdd",
+      "file": "images/w84mdpdd.jpg",
+      "text": "힘든 것도 나눠 가지자",
+      "method": "imagegen_text",
+      "motif": "두 조각으로 나눈 하트",
+      "checked": true
+    },
+    {
+      "slug": "쟁",
+      "short_id": "zgtzp2n9",
+      "file": "images/zgtzp2n9.jpg",
+      "text": "쟁",
+      "method": "imagegen_text",
+      "motif": "작은 깃발",
+      "checked": true
+    },
+    {
+      "slug": "즐",
+      "short_id": "cyapy83p",
+      "file": "images/cyapy83p.jpg",
+      "text": "즐",
+      "method": "imagegen_text",
+      "motif": "점 하나가 있는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "헐",
+      "short_id": "j3n8rcxe",
+      "file": "images/j3n8rcxe.jpg",
+      "text": "헐",
+      "method": "imagegen_text",
+      "motif": "놀람을 나타내는 별",
+      "checked": true
+    },
+    {
+      "slug": "분좋카",
+      "short_id": "wezsd8he",
+      "file": "images/wezsd8he.jpg",
+      "text": "분좋카",
+      "method": "imagegen_text",
+      "motif": "커피잔과 받침",
+      "checked": true
+    },
+    {
+      "slug": "스세권",
+      "short_id": "sjc38ayk",
+      "file": "images/sjc38ayk.jpg",
+      "text": "스세권",
+      "method": "imagegen_text",
+      "motif": "컵 모양 위치 표시",
+      "checked": true
+    },
+    {
+      "slug": "완내스",
+      "short_id": "3s8e39ka",
+      "file": "images/3s8e39ka.jpg",
+      "text": "완내스",
+      "method": "imagegen_text",
+      "motif": "하트가 들어간 체크 표시",
+      "checked": true
+    },
+    {
+      "slug": "일며들다",
+      "short_id": "n9atkq5b",
+      "file": "images/n9atkq5b.jpg",
+      "text": "일며들다",
+      "method": "imagegen_text",
+      "motif": "잔물결이 이어진 서류 가방",
+      "checked": true
+    },
+    {
+      "slug": "meme-2008-11736de92d9a",
+      "short_id": "v5acdvgw",
+      "file": "images/v5acdvgw.jpg",
+      "text": "신상",
+      "method": "imagegen_text",
+      "motif": "반짝이는 가격표",
+      "checked": true
+    },
+    {
+      "slug": "meme-2008-4f5464c0f3eb",
+      "short_id": "q26mtzhq",
+      "file": "images/q26mtzhq.jpg",
+      "text": "뒤질랜드",
+      "method": "imagegen_text",
+      "motif": "언덕에 꽂힌 깃발",
+      "checked": true
+    },
+    {
+      "slug": "meme-2008-6172e5022706",
+      "short_id": "qy7mw7wa",
+      "file": "images/qy7mw7wa.jpg",
+      "text": "빠삐놈",
+      "method": "imagegen_text",
+      "motif": "물결 모양 음표",
+      "checked": true
+    },
+    {
+      "slug": "meme-2008-81cda30d8805",
+      "short_id": "6tuppz2g",
+      "file": "images/6tuppz2g.jpg",
+      "text": "똥덩어리",
+      "method": "imagegen_text",
+      "motif": "첼로",
+      "checked": true
+    },
+    {
+      "slug": "meme-2008-b77b0306fae7",
+      "short_id": "j825qwka",
+      "file": "images/j825qwka.jpg",
+      "text": "호롤롤로",
+      "method": "imagegen_text",
+      "motif": "나선형 음파",
+      "checked": true
+    },
+    {
+      "slug": "meme-2008-c8c24c7dd400",
+      "short_id": "5xav2xm9",
+      "file": "images/5xav2xm9.jpg",
+      "text": "난~ A했고, B했을 뿐이고!",
+      "method": "imagegen_text",
+      "motif": "방송용 마이크",
+      "checked": true
+    },
+    {
+      "slug": "meme-2008-fbc61e6d0ae2",
+      "short_id": "kf9adjwa",
+      "file": "images/kf9adjwa.jpg",
+      "text": "Would you please 닥.쳐.줄.래?",
+      "method": "imagegen_text",
+      "motif": "점 세 개가 있는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "○○가-되♡",
+      "short_id": "mu9jsrzq",
+      "file": "images/mu9jsrzq.jpg",
+      "text": "○○가 되♡",
+      "method": "imagegen_text",
+      "motif": "리본 매듭",
+      "checked": true
+    },
+    {
+      "slug": "꿀잼",
+      "short_id": "jgf6twya",
+      "file": "images/jgf6twya.jpg",
+      "text": "꿀잼",
+      "method": "imagegen_text",
+      "motif": "꿀 한 방울이 맺힌 디퍼",
+      "checked": true
+    },
+    {
+      "slug": "덕메",
+      "short_id": "pw9resdh",
+      "file": "images/pw9resdh.jpg",
+      "text": "덕메",
+      "method": "imagegen_text",
+      "motif": "이어진 하트 두 개",
+      "checked": true
+    },
+    {
+      "slug": "입덕",
+      "short_id": "ptefbf7x",
+      "file": "images/ptefbf7x.jpg",
+      "text": "입덕",
+      "method": "imagegen_text",
+      "motif": "하트가 있는 열린 문",
+      "checked": true
+    },
+    {
+      "slug": "잡덕",
+      "short_id": "kmxbq8pk",
+      "file": "images/kmxbq8pk.jpg",
+      "text": "잡덕",
+      "method": "imagegen_text",
+      "motif": "작은 별 세 개",
+      "checked": true
+    },
+    {
+      "slug": "취저",
+      "short_id": "dpk4st74",
+      "file": "images/dpk4st74.jpg",
+      "text": "취저",
+      "method": "imagegen_text",
+      "motif": "하트가 가운데 놓인 과녁",
+      "checked": true
+    },
+    {
+      "slug": "혼족",
+      "short_id": "z4fy3r57",
+      "file": "images/z4fy3r57.jpg",
+      "text": "혼족",
+      "method": "imagegen_text",
+      "motif": "1인용 식탁 세팅",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

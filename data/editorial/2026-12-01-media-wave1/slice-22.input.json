@@ -1,0 +1,974 @@
+{
+ "slice": 22,
+ "memes": [
+  {
+   "slug": "OME(원맨이펙트)",
+   "short_id": "wtkmgj5b",
+   "title": "OME(원맨이펙트)",
+   "aliases": [
+    "오엠이"
+   ],
+   "summary": "너무 충격적이라 기억을 지우고 싶다는 뜻의 스타판 용어",
+   "origin": "스타크래프트 갤러리의 마재윤 팬픽 게시물에서 유래",
+   "category": "phrase",
+   "origin_year": 2006,
+   "sources": []
+  },
+  {
+   "slug": "가정용-OO",
+   "short_id": "kzz5wh52",
+   "title": "가정용 OO",
+   "aliases": [
+    "가정집 물개"
+   ],
+   "summary": "반려동물의 특징을 야생동물에 빗대 '가정용 OO'이라 표현하는 밈",
+   "origin": "X에서 확산된 반려동물 비유 표현",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "OO부심",
+   "short_id": "zd5u38z3",
+   "title": "OO부심",
+   "aliases": [],
+   "summary": "별것 아닌 일에도 자부심을 부린다는 접미사형 신조어",
+   "origin": "청소년 신조어",
+   "category": "phrase",
+   "origin_year": 2015,
+   "sources": []
+  },
+  {
+   "slug": "OO했던-그날-밈",
+   "short_id": "9znqaxxv",
+   "title": "OO했던 그날 밈",
+   "aliases": [
+    "그 날 밈"
+   ],
+   "summary": "뉴진스 'ETA' 가사 구조를 활용해 한 가지 주제로 연결된 여러 순간을 나열하는 밈.",
+   "origin": "뉴진스 2023년 곡 'ETA'의 반복 가사 구조",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "OO핑-짓기",
+   "short_id": "w3drw95a",
+   "title": "OO핑 짓기",
+   "aliases": [
+    "티니핑 이름 짓기",
+    "부끄핑",
+    "차나핑"
+   ],
+   "summary": "'캐치! 티니핑' 캐릭터명을 본떠 상황에 맞는 새로운 '핑'을 만드는 밈",
+   "origin": "애니메이션 '캐치! 티니핑'의 캐릭터 작명 방식",
+   "category": "phrase",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "OO-소개시켜줘야쥬-밈",
+   "short_id": "r8mu97fy",
+   "title": "OO 소개시켜줘야쥬 밈",
+   "aliases": [],
+   "summary": "특유의 말투로 소개팅을 조르는 언니 컨셉 밈",
+   "origin": "2026년 5월 SNS 콘텐츠에서 확산",
+   "category": "phrase",
+   "origin_year": 2026,
+   "sources": []
+  },
+  {
+   "slug": "OO-알려주겠다-밈",
+   "short_id": "h8m2ykkj",
+   "title": "OO 알려주겠다 밈",
+   "aliases": [
+    "알려주겠다 밈"
+   ],
+   "summary": "정보를 알려주겠다며 예상 밖 내용으로 반전을 주는 밈",
+   "origin": "2025년 8월 SNS에서 확산된 반전형 문구 밈",
+   "category": "phrase",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "OO이가-MT-가면-보게-될-오빠들",
+   "short_id": "hj7chm7z",
+   "title": "OO이가 MT 가면 보게 될 오빠들",
+   "aliases": [
+    "MT 가면 보게 될 오빠들"
+   ],
+   "summary": "MT에서 마주칠 느끼한 오빠들을 나열하는 유머 영상 포맷",
+   "origin": "인스타그램 릴스에서 확산된 유머 영상 포맷",
+   "category": "comment",
+   "origin_year": 2025,
+   "sources": []
+  },
+  {
+   "slug": "영원히-고통받는-OOO",
+   "short_id": "uyv548xk",
+   "title": "영원히 고통받는 OOO",
+   "aliases": [
+    "고통받는"
+   ],
+   "summary": "특정 인물이 계속 곤란을 겪는 상황을 가리키는 게임 밈",
+   "origin": "디시인사이드 합필갤에서 유래, 이후 게임 갤러리로 확산",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "저는 래퍼 OOO입니다",
+   "short_id": "yq38asjm",
+   "title": "저는 래퍼 OOO입니다",
+   "aliases": [],
+   "summary": "쇼미더머니 참가자들의 정형화된 자기소개 멘트에서 나온 밈",
+   "origin": "Mnet 쇼미더머니",
+   "category": "phrase",
+   "origin_year": 2012,
+   "sources": []
+  },
+  {
+   "slug": "최강 OOO 응원 구호",
+   "short_id": "cp3x8fq8",
+   "title": "최강 OOO 응원 구호",
+   "aliases": [],
+   "summary": "각 구단 이름 앞에 '최강'을 붙이는 응원 구호 형식",
+   "origin": "KBO 구단 응원단 문화",
+   "category": "phrase",
+   "origin_year": 2000,
+   "sources": []
+  },
+  {
+   "slug": "OO는 OO했다",
+   "short_id": "gdx9jp5s",
+   "title": "OO는 OO했다",
+   "aliases": [
+    "이영호는 이영호했다",
+    "페이커는 페이커했다"
+   ],
+   "summary": "선수가 평소 실력·성향대로 결과를 냈다는 뜻의 문장 템플릿",
+   "origin": "스포츠·e스포츠 팬덤 커뮤니티 관용구",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "OTL",
+   "short_id": "w2jqx68u",
+   "title": "OTL",
+   "aliases": [
+    "orz"
+   ],
+   "summary": "무릎 꿇고 좌절한 사람 모양을 형상화한 문자 이모티콘",
+   "origin": "한국 인터넷 커뮤니티",
+   "category": "phrase",
+   "origin_year": 2002,
+   "sources": []
+  },
+  {
+   "slug": "기생충 램동(Ram-don)",
+   "short_id": "mmywwygx",
+   "title": "기생충 램동(Ram-don)",
+   "aliases": [
+    "Ram-don",
+    "짜파구리"
+   ],
+   "summary": "짜파구리의 영어 자막 번역명 '램동'",
+   "origin": "영화 기생충 (2019)",
+   "category": "phrase",
+   "origin_year": 2019,
+   "sources": []
+  },
+  {
+   "slug": "SKT T1 왕조",
+   "short_id": "9hj32z8u",
+   "title": "SKT T1 왕조",
+   "aliases": [
+    "T1 왕조"
+   ],
+   "summary": "2013~2017년 SKT T1의 압도적 국제대회 지배를 가리키는 표현",
+   "origin": "SKT T1 (2013~2017)",
+   "category": "phrase",
+   "origin_year": 2013,
+   "sources": []
+  },
+  {
+   "slug": "한경-SM-전속계약-소송",
+   "short_id": "84anb86f",
+   "title": "한경 SM 전속계약 소송",
+   "aliases": [
+    "한경 탈퇴 소송"
+   ],
+   "summary": "슈퍼주니어 출신 한경이 SM을 상대로 전속계약 무효 소송을 내고 승소한 사건",
+   "origin": "2009년 12월 한경의 전속계약 무효 소송 제기",
+   "category": "comment",
+   "origin_year": 2009,
+   "sources": []
+  },
+  {
+   "slug": "나는-SOLO-16기-\"가방-놔요\"",
+   "short_id": "e9mga4q9",
+   "title": "나는 SOLO 16기 \"가방 놔요\"",
+   "aliases": [
+    "가방 놔요",
+    "영숙 어록"
+   ],
+   "summary": "나는 SOLO 16기 영숙의 직설적인 대사에서 나온 밈",
+   "origin": "2023년 '나는 SOLO' 16기 방영분에서 출연자 영숙의 발언",
+   "category": "comment",
+   "origin_year": 2023,
+   "sources": []
+  },
+  {
+   "slug": "T성애자 F성애자",
+   "short_id": "5m7qxnn6",
+   "title": "T성애자 F성애자",
+   "aliases": [],
+   "summary": "T유형 또는 F유형 이성을 유독 선호한다는 뜻의 신조어",
+   "origin": "SNS 연애 밈",
+   "category": "phrase",
+   "origin_year": 2022,
+   "sources": []
+  },
+  {
+   "slug": "피식쇼(The Psick Show)",
+   "short_id": "a7zrdekm",
+   "title": "피식쇼(The Psick Show)",
+   "aliases": [
+    "피식쇼",
+    "The Psick Show"
+   ],
+   "summary": "유명인 게스트를 초청하는 피식대학의 정통 토크쇼 코너",
+   "origin": "피식대학 유튜브",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "T식 위로 vs F식 위로",
+   "short_id": "duk7yt85",
+   "title": "T식 위로 vs F식 위로",
+   "aliases": [
+    "T의 위로법",
+    "F의 위로법"
+   ],
+   "summary": "고민 상담 시 T와 F유형의 정반대 반응을 비교하는 밈 포맷",
+   "origin": "SNS 카드뉴스 밈 포맷",
+   "category": "comment",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "고맙다-XX야",
+   "short_id": "xb7sfze5",
+   "title": "고맙다 XX야",
+   "aliases": [
+    "고맙다",
+    "ㄱㅁㄷㅇ"
+   ],
+   "summary": "웹툰 참교육 패러디에서 나온 침착맨식 감사 인사 밈",
+   "origin": "웹툰 참교육 패러디",
+   "category": "phrase",
+   "origin_year": 2021,
+   "sources": []
+  },
+  {
+   "slug": "Y이브",
+   "short_id": "sp2k953p",
+   "title": "Y이브",
+   "aliases": [],
+   "summary": "본인이 설치한 짧은 물에 본인이 맞아버린 유영혁의 실수",
+   "origin": "카트라이더 리그, 공동묘지 트랙에서 유영혁의 자충수",
+   "category": "phrase",
+   "origin_year": 2014,
+   "sources": []
+  },
+  {
+   "slug": "요노(YONO)",
+   "short_id": "kr6dnhrf",
+   "title": "요노(YONO)",
+   "aliases": [],
+   "summary": "You Only Need One, 무지출·미니멀 소비를 뜻하는 소비 트렌드어",
+   "origin": "소비 트렌드 리포트/언론 보도 (2024)",
+   "category": "phrase",
+   "origin_year": 2024,
+   "sources": []
+  },
+  {
+   "slug": "ㄱㅈㄱㅇㅇ",
+   "short_id": "97y8c39s",
+   "title": "ㄱㅈㄱㅇㅇ",
+   "aliases": [
+    "강지기여어",
+    "ㄱㅈㄱㅇㅇ"
+   ],
+   "summary": "열성 팬 채팅이 필터링돼 초성으로 남은 강지 밈",
+   "origin": "강지 방송 채팅 필터링",
+   "category": "phrase",
+   "origin_year": 2022,
+   "sources": []
+  },
+  {
+   "slug": "ㅎㄷㄷ",
+   "short_id": "6vabjjj9",
+   "title": "ㅎㄷㄷ",
+   "aliases": [
+    "ㅎㄷㄷ",
+    "후덜덜"
+   ],
+   "summary": "'후덜덜'을 초성으로 줄인 표현, 놀라움이나 감탄을 뜻함",
+   "origin": "의태어 '덜덜'을 자음만 남겨 표기하는 통신체 관행에서 파생",
+   "category": "phrase",
+   "origin_year": 2008,
+   "sources": []
+  },
+  {
+   "slug": "미니홈피 BGM",
+   "short_id": "ge8m99cd",
+   "title": "미니홈피 BGM",
+   "aliases": [
+    "미니홈피 배경음악"
+   ],
+   "summary": "미니홈피에 깔아두던 배경음악 문화",
+   "origin": "싸이월드",
+   "category": "phrase",
+   "origin_year": 2001,
+   "sources": []
+  },
+  {
+   "slug": "뷁",
+   "short_id": "42zuzc5k",
+   "title": "뷁",
+   "aliases": [],
+   "summary": "황당하거나 어이없는 감정을 나타내는 무의미 한글 감탄사",
+   "origin": "디시인사이드 이모티콘 문화",
+   "category": "phrase",
+   "origin_year": 2003,
+   "sources": []
+  },
+  {
+   "slug": "고멤",
+   "short_id": "ea4d8vk7",
+   "title": "고멤",
+   "aliases": [
+    "고정멤버"
+   ],
+   "summary": "우왁굳 방송의 '고정 멤버'를 뜻하는 팬덤 줄임말",
+   "origin": "우왁굳 방송 팬덤 용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "곰신",
+   "short_id": "m6ke24us",
+   "title": "곰신",
+   "aliases": [],
+   "summary": "군 복무 중인 남자친구를 기다리는 여자친구를 뜻하는 신조어",
+   "origin": "온라인 커뮤니티 신조어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "냥이",
+   "short_id": "9jgz9gfy",
+   "title": "냥이",
+   "aliases": [],
+   "summary": "고양이를 부르는 대표적인 인터넷 애칭",
+   "origin": "온라인 커뮤니티 자연발생 애칭",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "랜포",
+   "short_id": "takbtz7w",
+   "title": "랜포",
+   "aliases": [
+    "랜덤포카"
+   ],
+   "summary": "무작위로 들어있는 랜덤 포토카드를 줄인 말",
+   "origin": "아이돌 앨범 랜덤 포토카드 구성 방식",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "먹토",
+   "short_id": "mwyw2xuh",
+   "title": "먹토",
+   "aliases": [],
+   "summary": "먹고 토하는 섭식장애성 다이어트 행위를 뜻하는 은어",
+   "origin": "다이어트/섭식장애 커뮤니티 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "묘연",
+   "short_id": "yshyhwgd",
+   "title": "묘연",
+   "aliases": [
+    "견연"
+   ],
+   "summary": "고양이와의 특별한 인연을 뜻하는 말",
+   "origin": "반려동물 커뮤니티 관용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "뭐꼬",
+   "short_id": "a6ukf24n",
+   "title": "뭐꼬",
+   "aliases": [],
+   "summary": "'뭐지·뭐야'를 뜻하는 경상도 사투리 의문 표현",
+   "origin": "경상도 방언",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "뭐여",
+   "short_id": "mkz5h8en",
+   "title": "뭐여",
+   "aliases": [],
+   "summary": "놀람·의문을 나타내는 충청도 사투리 감탄사",
+   "origin": "충청도 방언",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "반수",
+   "short_id": "kcer9phh",
+   "title": "반수",
+   "aliases": [],
+   "summary": "대학 재학 중 수능을 다시 준비하는 것을 뜻하는 입시 용어",
+   "origin": "입시 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "빡겜",
+   "short_id": "n8nuvmca",
+   "title": "빡겜",
+   "aliases": [
+    "즐겜"
+   ],
+   "summary": "장난 없이 진지하게 임하는 게임 플레이",
+   "origin": "게임 스트리밍 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "스밍",
+   "short_id": "nj8c8uv7",
+   "title": "스밍",
+   "aliases": [
+    "스트밍"
+   ],
+   "summary": "음원 순위를 위해 팬덤이 벌이는 스트리밍 총공을 줄인 말",
+   "origin": "아이돌 팬덤 음원총공 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "시참",
+   "short_id": "7qe2hmvy",
+   "title": "시참",
+   "aliases": [
+    "시청자 참여 방송"
+   ],
+   "summary": "시청자가 함께 참여하는 방송 형식('시청자 참여')",
+   "origin": "인터넷 방송 채팅·콘텐츠 문화",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "열외",
+   "short_id": "s68r8urd",
+   "title": "열외",
+   "aliases": [],
+   "summary": "훈련이나 단체 활동에서 제외되는 것을 뜻하는 군대 용어",
+   "origin": "군대 용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "오메",
+   "short_id": "4juzcxzv",
+   "title": "오메",
+   "aliases": [],
+   "summary": "놀람·감탄을 나타내는 전라도 사투리 감탄사",
+   "origin": "전라도 방언",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "을질",
+   "short_id": "d7uutc8q",
+   "title": "을질",
+   "aliases": [],
+   "summary": "약자인 을이 갑에게 소심하게 되갚는 소소한 저항",
+   "origin": "'갑질'의 반대 개념으로 온라인 커뮤니티에서 파생",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "익절",
+   "short_id": "e2sqrhbv",
+   "title": "익절",
+   "aliases": [],
+   "summary": "손절의 반대로 이익을 실현하며 매도하는 것을 뜻하는 투자 신조어",
+   "origin": "온라인 주식 커뮤니티 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "짬밥",
+   "short_id": "3dmeeqmu",
+   "title": "짬밥",
+   "aliases": [
+    "짬"
+   ],
+   "summary": "군대 서열·경력을 뜻하는 은어에서 나온 일상 표현",
+   "origin": "대한민국 군대 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "찐팬",
+   "short_id": "92tdev6m",
+   "title": "찐팬",
+   "aliases": [],
+   "summary": "진심으로 애정을 쏟는 진짜 팬을 가리키는 말",
+   "origin": "아이돌 팬덤 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "코시",
+   "short_id": "e7bku5ud",
+   "title": "코시",
+   "aliases": [
+    "한국시리즈"
+   ],
+   "summary": "한국시리즈를 줄여 부르는 야구 팬들의 은어",
+   "origin": "KBO 팬 커뮤니티 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "트수",
+   "short_id": "y9vyy3me",
+   "title": "트수",
+   "aliases": [],
+   "summary": "트위치 시청자를 가리키는 줄임말",
+   "origin": "트위치 시청자 커뮤니티 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "팬싸",
+   "short_id": "cn2ejr3s",
+   "title": "팬싸",
+   "aliases": [],
+   "summary": "팬사인회를 줄여 부르는 말",
+   "origin": "아이돌 팬사인회 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "필승",
+   "short_id": "hztr5gxn",
+   "title": "필승",
+   "aliases": [],
+   "summary": "군대에서 상급자에게 하는 경례 구호이자 인사말",
+   "origin": "대한민국 군대 경례 구호",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "화력",
+   "short_id": "y25z62gt",
+   "title": "화력",
+   "aliases": [],
+   "summary": "팬덤이 스트리밍·투표 등에 쏟는 활동력을 가리키는 말",
+   "origin": "아이돌 팬덤 총공 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "곱버스",
+   "short_id": "7v5c8e6t",
+   "title": "곱버스",
+   "aliases": [],
+   "summary": "지수 하락에 곱절로 베팅하는 인버스 레버리지 ETF 별명",
+   "origin": "온라인 주식 커뮤니티 은어(레버리지 인버스 ETF)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "근손실",
+   "short_id": "5b6a9r8g",
+   "title": "근손실",
+   "aliases": [
+    "근손실 온다"
+   ],
+   "summary": "운동을 며칠 쉬면 근육이 빠진다는 헬스인의 불안을 담은 유행어",
+   "origin": "헬스 커뮤니티 유행어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "꾹꾹이",
+   "short_id": "q6j25ans",
+   "title": "꾹꾹이",
+   "aliases": [],
+   "summary": "고양이가 앞발로 부드러운 곳을 누르는 행동을 이르는 말",
+   "origin": "고양이 집사 커뮤니티 관용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "눈바디",
+   "short_id": "ym8rgzsb",
+   "title": "눈바디",
+   "aliases": [
+    "눈바디 체크"
+   ],
+   "summary": "체중계 숫자 대신 눈으로 몸 변화를 확인하는 헬스 용어",
+   "origin": "헬스 커뮤니티 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "드가자",
+   "short_id": "25egawe4",
+   "title": "드가자",
+   "aliases": [
+    "드가자아"
+   ],
+   "summary": "힘찬 시작·도전을 외치는 인터넷 구호",
+   "origin": "스트리밍 방송·온라인 커뮤니티 유행어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "머시마",
+   "short_id": "55gk6f4h",
+   "title": "머시마",
+   "aliases": [],
+   "summary": "남자아이·젊은 남성을 부르는 경상도 사투리 호칭",
+   "origin": "경상도 방언",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "메린이",
+   "short_id": "vkhjhxjy",
+   "title": "메린이",
+   "aliases": [
+    "메이플린이"
+   ],
+   "summary": "메이플스토리 초보 유저를 이르는 합성어",
+   "origin": "메이플스토리 유저 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "물렸다",
+   "short_id": "fm98tgwm",
+   "title": "물렸다",
+   "aliases": [
+    "물림"
+   ],
+   "summary": "매수 후 가격이 하락해 손실 상태로 팔지 못하는 상황을 뜻하는 은어",
+   "origin": "온라인 주식·코인 커뮤니티 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "물타기",
+   "short_id": "xkn29c6h",
+   "title": "물타기",
+   "aliases": [
+    "물타기 신공"
+   ],
+   "summary": "손실 난 종목을 추가 매수해 평균단가를 낮추는 투자 전략",
+   "origin": "온라인 주식·코인 커뮤니티 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "박스피",
+   "short_id": "7vzfedd4",
+   "title": "박스피",
+   "aliases": [],
+   "summary": "코스피가 오래 박스권에 갇혀 정체된 상태를 부르는 자조 표현",
+   "origin": "온라인 주식 커뮤니티·경제 언론",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "벌크업",
+   "short_id": "nd2mpvhx",
+   "title": "벌크업",
+   "aliases": [
+    "벌크업 시즌"
+   ],
+   "summary": "근육량을 늘리려 일부러 증량하는 웨이트 트레이닝 용어",
+   "origin": "보디빌딩/헬스 커뮤니티 용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "복부인",
+   "short_id": "7vytcg2y",
+   "title": "복부인",
+   "aliases": [],
+   "summary": "1970~80년대 부동산 투기에 나선 여성 투자자를 가리키던 옛말",
+   "origin": "언론 보도(1970~80년대)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "사기캐",
+   "short_id": "2qydeur7",
+   "title": "사기캐",
+   "aliases": [
+    "op캐"
+   ],
+   "summary": "게임 밸런스를 깨뜨릴 만큼 강력한 캐릭터를 가리키는 은어",
+   "origin": "온라인 게임 커뮤니티 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "싸지방",
+   "short_id": "rhtpxy58",
+   "title": "싸지방",
+   "aliases": [
+    "사이버지식정보방"
+   ],
+   "summary": "병사들이 이용하는 군부대 내 인터넷 PC방을 뜻하는 은어",
+   "origin": "대한민국 군대 시설 은어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "야근각",
+   "short_id": "7k7uaq3g",
+   "title": "야근각",
+   "aliases": [],
+   "summary": "야근을 하게 될 것 같은 조짐을 예감할 때 쓰는 말",
+   "origin": "직장인 SNS·메신저",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "오빠야",
+   "short_id": "t2dxbdyb",
+   "title": "오빠야",
+   "aliases": [],
+   "summary": "경상도 억양이 밴 애교조의 '오빠' 호칭",
+   "origin": "경상도 방언",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "우다다",
+   "short_id": "pb8j2umt",
+   "title": "우다다",
+   "aliases": [],
+   "summary": "고양이가 갑자기 집안을 질주하는 행동을 이르는 말",
+   "origin": "고양이 집사 커뮤니티 관용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "입덕각",
+   "short_id": "cm7khbxz",
+   "title": "입덕각",
+   "aliases": [],
+   "summary": "새로운 대상에 팬이 될 조짐이 보이는 상황",
+   "origin": "아이돌 팬덤 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "지게꾼",
+   "short_id": "nnzetrxy",
+   "title": "지게꾼",
+   "aliases": [
+    "지게러",
+    "부캐 지게꾼"
+   ],
+   "summary": "부캐릭터로 재료·골드만 파밍하는 던파 유저 문화 용어",
+   "origin": "던전앤파이터 유저 커뮤니티",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "지잡대",
+   "short_id": "rjqtthad",
+   "title": "지잡대",
+   "aliases": [
+    "지방잡대"
+   ],
+   "summary": "비수도권·비명문 대학을 비하하는 은어",
+   "origin": "온라인 커뮤니티 은어 (2000년대~)",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "직인다",
+   "short_id": "jf6vpr6e",
+   "title": "직인다",
+   "aliases": [],
+   "summary": "'죽인다(대단하다)'를 뜻하는 경상도 억양 감탄 표기",
+   "origin": "경상도 방언 표기 드립",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "탄단지",
+   "short_id": "4sjwk39g",
+   "title": "탄단지",
+   "aliases": [],
+   "summary": "탄수화물·단백질·지방 비율을 뜻하는 다이어트 식단 용어",
+   "origin": "헬스/영양 커뮤니티 용어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "팀바팀",
+   "short_id": "46wz674m",
+   "title": "팀바팀",
+   "aliases": [],
+   "summary": "회사 문화·분위기가 팀마다 크게 다르다는 신조어",
+   "origin": "'케바케' 언어유희에서 파생된 온라인 신조어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "팬아트",
+   "short_id": "gj6bpnh7",
+   "title": "팬아트",
+   "aliases": [],
+   "summary": "팬이 최애를 그림·일러스트로 그려 만드는 2차창작",
+   "origin": "아이돌 팬덤 2차창작 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "포방부",
+   "short_id": "9u8d45un",
+   "title": "포방부",
+   "aliases": [],
+   "summary": "포병 화력 위주 투자를 선호한다는 뜻에서 국방부를 부르는 별명",
+   "origin": "밀리터리 온라인 커뮤니티 유행어",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "학실히",
+   "short_id": "devby5yt",
+   "title": "학실히",
+   "aliases": [],
+   "summary": "경상도 억양을 흉내낸 '확실히'의 개그 표기",
+   "origin": "코미디 성대모사 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "핵인정",
+   "short_id": "pe8zbhy8",
+   "title": "핵인정",
+   "aliases": [],
+   "summary": "강하게 동의한다는 뜻의 댓글 강조 표현",
+   "origin": "온라인 커뮤니티·유튜브 댓글 문화",
+   "category": "comment",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "행님아",
+   "short_id": "3efkgwnf",
+   "title": "행님아",
+   "aliases": [],
+   "summary": "형·오빠를 친근하게 부르는 경상도·부산 사투리 호칭",
+   "origin": "경상도·부산 방언",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "감자바위",
+   "short_id": "5wxswqe8",
+   "title": "감자바위",
+   "aliases": [],
+   "summary": "강원도 사람을 감자에 빗대 부르는 지역 별명",
+   "origin": "강원도 지역 별칭",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  },
+  {
+   "slug": "군대리아",
+   "short_id": "e7uvpzpf",
+   "title": "군대리아",
+   "aliases": [
+    "군대버거"
+   ],
+   "summary": "군대 짬밥 햄버거를 부르는 별명, 롯데리아 패러디 조어",
+   "origin": "대한민국 군대 급식 문화",
+   "category": "phrase",
+   "origin_year": null,
+   "sources": []
+  }
+ ]
+}

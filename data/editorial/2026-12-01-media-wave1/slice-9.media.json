@@ -1,0 +1,439 @@
+{
+  "slice": 9,
+  "checked_at": "2026-11-30T17:28:43.000Z",
+  "results": [
+    {
+      "meme_slug": "야까스",
+      "decision": "none",
+      "note": "[미확인] 트위치 스트리머 공혁준 방송 발언으로, 공식 채널의 원본 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "양시론",
+      "decision": "none",
+      "note": "[미확인] 삼성 갤럭시노트7 광고 카피에서 파생됐으나 삼성 공식 채널 업로드를 찾지 못했다(찾은 영상은 개인 재업로드뿐, 예: https://www.youtube.com/watch?v=n2jATpcp7Gk)."
+    },
+    {
+      "meme_slug": "얼죽아",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "얼죽코",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "여병추",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "역조공",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "오나전",
+      "decision": "none",
+      "note": "[미확인] 2008년 개그콘서트에서 대중화됐다는 입력 정보만 있고 해당 코너 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "오덕후",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "오또케",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "오살힘",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "오지다",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "왁물원",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "왁뿌볼",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "외계어",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "워라밸",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "유남생",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "이선좌",
+      "decision": "none",
+      "note": "[이미지] 짤·웹툰·화면 문구에서 나온 말로 유래가 된 영상이 아니다."
+    },
+    {
+      "meme_slug": "이왜진",
+      "decision": "none",
+      "note": "[미확인] 2020년 5월 인터넷 방송인의 복권 당첨 방송에서 유행했으나 원본 영상과 방송인을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "인만추",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "인싸력",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "인싸템",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "자만추",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "저그맵",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "저메추",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "저세상",
+      "decision": "none",
+      "note": "[미확인] 레쓰비 광고 카피에서 파생됐다는 입력 정보만 있고 해당 광고의 공식 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "저저전",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "정주행",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "정줄놓",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "졌잘싸",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "좋좋소",
+      "decision": "none",
+      "note": "[미확인] 공식 영상은 있으나 SD: 제작 채널 '이과장'의 1~22화(예: https://www.youtube.com/watch?v=PPiuHeDowQ8 Ep.01, 2021-01-06)는 maxresdefault가 404다. HD는 몰아보기 편집본 https://www.youtube.com/watch?v=kEH-ABsHbFI 뿐이라 쓰지 않았다."
+    },
+    {
+      "meme_slug": "지름신",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "쯔유소",
+      "decision": "none",
+      "note": "[미확인] 쯔양 먹방 영상의 음료 준비 장면이라는 정보뿐이며 해당 장면이 들어 있는 영상을 확인하지 못했다. 후보(확인 안 됨): https://www.youtube.com/watch?v=E3GGTGeEZFE (MBC 전지적 참견 시점 2025-08-09 클립)."
+    },
+    {
+      "meme_slug": "책없쾌",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "초성체",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "최애캐",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "취켓팅",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "츤데레",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "치느님",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "치트키",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "컨셉충",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "테토남",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "통제칸",
+      "decision": "none",
+      "note": "[미확인] 트위치 스트리머 한동숙 관련 밈으로, 공식 채널의 원본 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "퇴마록",
+      "decision": "none",
+      "note": "[유행어] PC통신 연재 소설이라 밈의 유래가 된 영상이 없다."
+    },
+    {
+      "meme_slug": "폰은정",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "플렉스",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Bt1XIgsEwMU",
+          "platform": "youtube",
+          "external_id": "Bt1XIgsEwMU",
+          "title": "하루에 4천만 원을 다 조졌다고???? / 급이 다른 염따의 원데이 FLEX / EP. 01",
+          "channel_name": "df 디에프",
+          "source_role": "usage_example",
+          "rights_basis": "official_embed",
+          "why": "딩고 프리스타일(df 디에프) 공식 채널이 2019-05-14 올린 염따 '4천만원 FLEX' EP.01(16분 52초). 영상 앞부분 0분 30초~1분 10초 사이에 염따가 '플렉스'를 말하는 대목이 자막에 나오고, 더팩트 2020-06-01 기사가 이 시리즈의 'Flex' 외침을 밈으로 소개한다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "하줌마",
+      "decision": "none",
+      "note": "[이미지] 짤·웹툰·화면 문구에서 나온 말로 유래가 된 영상이 아니다."
+    },
+    {
+      "meme_slug": "한남충",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "한턱쏴",
+      "decision": "none",
+      "note": "[미확인] 2002년 양동근의 유행어이나 해당 방송·광고의 공식 HD 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "핵꿀잼",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "핵이득",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "핵인싸",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "헬린이",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "혼코노",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "환생물",
+      "decision": "none",
+      "note": "[유행어] 웹소설 장르 이름이라 유래가 된 영상이 없다."
+    },
+    {
+      "meme_slug": "회크닉",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "후덜덜",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "흑역사",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "흠좀무",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "힘숨찐",
+      "decision": "none",
+      "note": "[이미지] 짤·웹툰·화면 문구에서 나온 말로 유래가 된 영상이 아니다."
+    },
+    {
+      "meme_slug": "간지나다",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "간지폭풍",
+      "decision": "none",
+      "note": "[이미지] 짤·웹툰·화면 문구에서 나온 말로 유래가 된 영상이 아니다."
+    },
+    {
+      "meme_slug": "경상디언",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "께롱께롱",
+      "decision": "none",
+      "note": "[미확인] 1990년대 MBC '오늘은 좋은 날' 코너 유행어이나 공식 채널의 해당 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "낄끼빠빠",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "내로남불",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "다주하다",
+      "decision": "none",
+      "note": "[미확인] 트위치 스트리머 다주 방송 해프닝에서 나왔으나 공식 채널의 원본 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "당근이지",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "대프리카",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "댓망진창",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "떡지순례",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "메갈저스",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "모태솔로",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "미니홈피",
+      "decision": "none",
+      "note": "[미확인] 싸이월드 서비스 이름으로, 밈이 된 장면을 담은 공식 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "미닝아웃",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "방가방가",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "빼박캔트",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "성지순례",
+      "decision": "none",
+      "note": "[유행어] 낱말·신조어·은어·줄임말로 유래가 된 단일 영상이 없다."
+    },
+    {
+      "meme_slug": "솔로대첩",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=s7l9lSCuUHU",
+          "platform": "youtube",
+          "external_id": "s7l9lSCuUHU",
+          "title": "솔로대첩 그 현장을 가다! (여의도공원) ㅣ KBS방송",
+          "channel_name": "KBS 한국방송",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 한국방송 공식 채널이 2012-12-24 올린 '솔로대첩 그 현장을 가다! (여의도공원)'(2분 30초). 행사 당일 현장 취재 영상이고 설명이 여의도공원 솔로대첩 편이라고 밝힌다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "신화창조",
+      "decision": "none",
+      "note": "[미확인] 신화 공식 팬클럽 이름으로, 밈이 된 장면을 담은 공식 영상을 특정하지 못했다."
+    },
+    {
+      "meme_slug": "싸펑피펑",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=CLj9ijrdOWw",
+          "platform": "youtube",
+          "external_id": "CLj9ijrdOWw",
+          "title": "[싸펑피펑 스페셜] 쫄지 마, 연기야~ 돼소드 \"피 팍팍 나고시퍼!!\" 아는 형님(Knowing bros) 71회",
+          "channel_name": "JTBC Entertainment",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "JTBC 공식 채널이 2017-04-15 올린 '아는 형님' 71회 클립(3분 20초). 설명에 강호동의 '싸우고 싶어? 피나고 싶어?'가 적혀 있고 자막에서도 확인된다. 입력 출처의 2017년 시기와 일치한다."
+        }
+      ]
+    }
+  ]
+}

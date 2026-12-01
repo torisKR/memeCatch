@@ -1,0 +1,612 @@
+{
+ "batch": "phrase-art-15",
+ "memes": [
+  {
+   "slug": "사랑과 전쟁",
+   "short_id": "95v3dqm9",
+   "title": "사랑과 전쟁",
+   "aliases": [
+    "사랑과 전쟁 그 자체"
+   ],
+   "summary": "부부 갈등 재연 드라마로 유명한 KBS 프로그램",
+   "usage_note": "부부·연인 다툼 상황을 우스꽝스럽게 비유할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "신바람 야구",
+   "short_id": "6bnvq8e3",
+   "title": "신바람 야구",
+   "aliases": [],
+   "summary": "1994년 LG 트윈스 우승 시즌의 공격적 스타일을 부르던 말",
+   "usage_note": "LG 트윈스 전성기를 이야기할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "악마의 편집",
+   "short_id": "sqanv6wv",
+   "title": "악마의 편집",
+   "aliases": [
+    "악편"
+   ],
+   "summary": "출연자를 실제보다 나쁘게 보이도록 짜깁기하는 방송 편집을 비꼬는 표현",
+   "usage_note": "방송 비평 맥락에서 무난하게 쓰이는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "유재석 어록",
+   "short_id": "nrcga94c",
+   "title": "유재석 어록",
+   "aliases": [],
+   "summary": "\"말을 독점하면 적이 생기고 나누면 친구가 생긴다\"는 인용구",
+   "usage_note": "구전 인용이라 실제 발언 출처가 불명확할 수 있으니 '유재석 어록으로 알려진'처럼 완화해 인용 권장",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이름표 떼기",
+   "short_id": "445sbsdh",
+   "title": "이름표 떼기",
+   "aliases": [
+    "네임태그 떼기"
+   ],
+   "summary": "런닝맨 대표 미션, 상대 이름표를 먼저 떼야 이기는 게임",
+   "usage_note": "게임 이름으로 무난히 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "인프피 감성",
+   "short_id": "8u3t9rv3",
+   "title": "인프피 감성",
+   "aliases": [
+    "인프피st"
+   ],
+   "summary": "INFP를 몽상가적이고 감성적인 예술가 유형으로 묘사하는 표현",
+   "usage_note": "자기소개나 농담으로 무난하게 쓰이는 표현.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "조용한 사직",
+   "short_id": "tbjez87f",
+   "title": "조용한 사직",
+   "aliases": [
+    "Quiet Quitting"
+   ],
+   "summary": "정해진 업무만 하고 그 이상은 하지 않는 근로 태도, Quiet Quitting",
+   "usage_note": "직장 내 태도를 설명할 때 중립적으로 사용, 상사 앞에서는 맥락 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "카더라 통신",
+   "short_id": "r2uhaguu",
+   "title": "카더라 통신",
+   "aliases": [
+    "카더라"
+   ],
+   "summary": "확인 안 된 소문을 사실처럼 전하는 행태를 가리키는 말",
+   "usage_note": "정확한 유래 시점은 불명확하나 오래전부터 통용된 무난한 관용 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "코로나 학번",
+   "short_id": "r2hg8f89",
+   "title": "코로나 학번",
+   "aliases": [
+    "코로나 학번 세대"
+   ],
+   "summary": "팬데믹으로 비대면 입학한 20학번 세대를 부르는 말",
+   "usage_note": "안타까움을 담은 표현이라 놀리듯 쓰면 실례가 될 수 있음",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "핵쟁이 드립",
+   "short_id": "ztp8w34e",
+   "title": "핵쟁이 드립",
+   "aliases": [],
+   "summary": "잘하는 상대를 장난으로 핵 유저라 몰아붙이는 드립",
+   "usage_note": "농담조가 일반적이지만 실제 비난으로 오해될 수 있어 대상 앞에서는 주의.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "히딩크 매직",
+   "short_id": "c84kxqv3",
+   "title": "히딩크 매직",
+   "aliases": [],
+   "summary": "2002 월드컵 4강 신화를 이끈 거스 히딩크 감독의 리더십",
+   "usage_note": "리더십 비유로도 종종 인용됨",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그분이 오셨다",
+   "short_id": "rgu4g93f",
+   "title": "그분이 오셨다",
+   "aliases": [
+    "매드라이프 후크 밈"
+   ],
+   "summary": "매드라이프의 클러치 후크 등장 시 나온 캐스터의 감탄구",
+   "usage_note": "극적인 반전 상황에 관용구로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "놓지마 정신줄",
+   "short_id": "uydecc43",
+   "title": "놓지마 정신줄",
+   "aliases": [
+    "정신줄을 놓지마"
+   ],
+   "summary": "황당한 상황에 정신 차리라는 뜻의 웹툰 제목발 유행어",
+   "usage_note": "당황스러운 상황에 장난스럽게 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "데일리 코리안",
+   "short_id": "fyga4bfa",
+   "title": "데일리 코리안",
+   "aliases": [
+    "데일리코리안"
+   ],
+   "summary": "한국어 유행어를 영어로 알려주는 척하는 쇼츠 코너",
+   "usage_note": "짧고 무난해 어디서나 언급하기 좋음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "리추얼 라이프",
+   "short_id": "sr3fv5u8",
+   "title": "리추얼 라이프",
+   "aliases": [],
+   "summary": "규칙적 습관으로 삶을 관리하는 자기계발 트렌드",
+   "usage_note": "규칙적인 습관을 소개할 때 긍정적으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무등산 폭격기",
+   "short_id": "mq56ttwc",
+   "title": "무등산 폭격기",
+   "aliases": [],
+   "summary": "해태 타이거즈 전설의 투수 선동열의 별명",
+   "usage_note": "긍정적 별명으로 어디서나 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "사랑과 전쟁급",
+   "short_id": "yyrzzrmf",
+   "title": "사랑과 전쟁급",
+   "aliases": [
+    "사랑과 전쟁 그 자체",
+    "사랑과 전쟁 각"
+   ],
+   "summary": "막장 드라마 수준의 극적인 실화·상황을 비유하는 표현",
+   "usage_note": "자극적이거나 막장스러운 실화 사연을 비유할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "사랑의 작대기",
+   "short_id": "3mrrnvg5",
+   "title": "사랑의 작대기",
+   "aliases": [],
+   "summary": "SBS 엑스맨의 남녀 매칭 게임에서 유행한 국민 밈",
+   "usage_note": "옛날 예능 드립이라 아재밈으로 느껴질 수 있음",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "한지붕 두가족",
+   "short_id": "7npvp6ag",
+   "title": "한지붕 두가족",
+   "aliases": [],
+   "summary": "잠실야구장을 공동 홈으로 쓰는 LG·두산을 가리키는 말",
+   "usage_note": "두 팀 관계를 설명하는 무난한 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "핵주먹 마동석",
+   "short_id": "283nd49a",
+   "title": "핵주먹 마동석",
+   "aliases": [
+    "국민 주먹"
+   ],
+   "summary": "마동석의 압도적 완력과 액션을 강조하는 별명",
+   "usage_note": "팬심 섞인 애칭으로 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "현우진 갓우진",
+   "short_id": "swpe7mwp",
+   "title": "현우진 갓우진",
+   "aliases": [
+    "갓우진"
+   ],
+   "summary": "인기 수학 강사 현우진의 실력을 '신'에 비유해 부르는 별명",
+   "usage_note": "수험생·인강 커뮤니티 맥락 밖에서는 생소할 수 있으며, 미화·비하 없이 별명으로만 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "그놈은 멋있었다",
+   "short_id": "atp94ybx",
+   "title": "그놈은 멋있었다",
+   "aliases": [],
+   "summary": "귀여니의 데뷔 인터넷 소설이자 하이틴 로맨스 원조",
+   "usage_note": "옛 인터넷 소설을 놀리듯 회상할 때 사용.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "박명수 반대명언",
+   "short_id": "uk25kdhk",
+   "title": "박명수 반대명언",
+   "aliases": [
+    "박명수 명언"
+   ],
+   "summary": "기존 명언을 정반대로 비틀어 웃음을 주는 박명수식 어록",
+   "usage_note": "기존 명언을 비틀어 유머러스하게 인용할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "가슴이 웅장해진다",
+   "short_id": "r42qpqx7",
+   "title": "가슴이 웅장해진다",
+   "aliases": [],
+   "summary": "벅찬 명장면을 볼 때 감탄하며 쓰는 과장 리액션 유행어",
+   "usage_note": "가벼운 감탄 표현으로 어디서나 무난하게 쓰인다.",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "포켓몬 로컬라이즈 캐릭터 이름",
+   "short_id": "gvt84676",
+   "title": "포켓몬 로컬라이즈 캐릭터 이름",
+   "aliases": [],
+   "summary": "이상해씨·파이리·꼬부기 등 재치 있게 번역된 포켓몬 이름들",
+   "usage_note": "번역 품질을 칭찬하는 맥락에서 자주 인용되는 로컬라이제이션 사례",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "빽다방 아메리카노 한 통",
+   "short_id": "tvrwj45u",
+   "title": "빽다방 아메리카노 한 통",
+   "aliases": [
+    "빽다방 대용량 커피"
+   ],
+   "summary": "빽다방의 대용량 아메리카노를 화제 삼는 밈",
+   "usage_note": "가성비 소재로 가볍게 쓰기 좋음",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "회사가 전쟁터라고? 그럼 밖은 지옥이다",
+   "short_id": "zdj52pkx",
+   "title": "회사가 전쟁터라고? 그럼 밖은 지옥이다",
+   "aliases": [],
+   "summary": "직장생활의 냉혹함을 압축한 미생 명대사",
+   "usage_note": "직장 고충을 이야기할 때 공감 표현으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무관중 양궁장의 정적",
+   "short_id": "jk3vc3gm",
+   "title": "무관중 양궁장의 정적",
+   "aliases": [],
+   "summary": "무관중으로 활시위·화살 소리까지 들렸던 도쿄 경기장",
+   "usage_note": "특이한 경기 관람 경험을 설명할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "아버지 이만하면 저 잘 살았지예?",
+   "short_id": "9jmy7c3s",
+   "title": "아버지 이만하면 저 잘 살았지예?",
+   "aliases": [],
+   "summary": "영화 국제시장 속 세대의 회한이 담긴 마무리 대사",
+   "usage_note": "고생 끝에 스스로를 다독일 때 쓰기 좋다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "고길동 재평가 밈",
+   "short_id": "5mye4a8a",
+   "title": "고길동 재평가 밈",
+   "aliases": [
+    "고길동 불쌍론"
+   ],
+   "summary": "둘리보다 고길동이 불쌍하다는 재해석 밈",
+   "usage_note": "원작 서사를 뒤집어 웃음 포인트로 삼는 재해석 밈",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "반박시 니말이 맞음",
+   "short_id": "kg8g8ahw",
+   "title": "반박시 니말이 맞음",
+   "aliases": [
+    "반박시 니 말이 맞음"
+   ],
+   "summary": "자기 주장을 반박 못하게 선수 치는 온라인 드립",
+   "usage_note": "억지 논리 개그이므로 실제 논쟁에서 진지하게 쓰면 어색함",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "혈액형 성격론 대체",
+   "short_id": "p8vq9vmb",
+   "title": "혈액형 성격론 대체",
+   "aliases": [
+    "혈액형에서 MBTI로"
+   ],
+   "summary": "기존 혈액형 성격론을 MBTI가 대체한 세대 교체 현상",
+   "usage_note": "성격유형론의 유행 변천사를 이야기할 때 쓰는 표현.",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "구독과 좋아요 부탁드립니다",
+   "short_id": "ewtakyd2",
+   "title": "구독과 좋아요 부탁드립니다",
+   "aliases": [
+    "알림설정까지"
+   ],
+   "summary": "유튜브 영상 말미 관용구가 밈처럼 굳어진 클리셰",
+   "usage_note": "유튜브 특유의 클리셰를 패러디할 때 쓰는 표현",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "초원이 다리는 백만불짜리 다리",
+   "short_id": "v7zr6snn",
+   "title": "초원이 다리는 백만불짜리 다리",
+   "aliases": [],
+   "summary": "영화 말아톤 속 엄마의 애정 어린 응원 대사",
+   "usage_note": "응원·격려 상황에서 훈훈하게 쓸 수 있다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "짱구는 못말려 로컬라이즈 캐릭터 이름",
+   "short_id": "gc4c2pxg",
+   "title": "짱구는 못말려 로컬라이즈 캐릭터 이름",
+   "aliases": [
+    "흰둥이",
+    "맹구"
+   ],
+   "summary": "흰둥이·맹구·철수 등 한국식으로 바뀐 짱구 등장인물 이름들",
+   "usage_note": "향수 섞인 농담이나 로컬라이제이션 우수 사례로 언급됨(개별 캐릭터 원명 매칭은 자료마다 다를 수 있어 단정 주의)",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "실시간 정보에 접근할 수 없습니다",
+   "short_id": "y8anzxy2",
+   "title": "실시간 정보에 접근할 수 없습니다",
+   "aliases": [
+    "실시간 정보 접근 불가"
+   ],
+   "summary": "챗GPT가 최신 정보 질문에 답하지 못할 때 쓰는 정형 문구",
+   "usage_note": "최신 정보를 모르는 상황을 가볍게 패러디할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "너희는 내일만 보고 살지? 나는 오늘만 보고 산다",
+   "short_id": "52y3mup3",
+   "title": "너희는 내일만 보고 살지? 나는 오늘만 보고 산다",
+   "aliases": [],
+   "summary": "하루하루를 절박하게 사는 인물의 각오를 담은 영화 명대사",
+   "usage_note": "결연하고 절박한 각오를 과장해서 표현할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "무등산 폭격기(선동열)",
+   "short_id": "q5rha54u",
+   "title": "무등산 폭격기(선동열)",
+   "aliases": [],
+   "summary": "광주 출신 선동열의 강속구를 상징하는 또 다른 별명",
+   "usage_note": "야구 원로 팬 사이에서 주로 쓰이는 다소 옛말",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "저녁이 있는 삶",
+   "short_id": "uar8dyab",
+   "title": "저녁이 있는 삶",
+   "aliases": [],
+   "summary": "야근 없는 워라밸을 상징하는 슬로건에서 나온 표현",
+   "usage_note": "정치적 기원이 있으나 현재는 워라밸을 뜻하는 일반 표현으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "월드컵 치킨 대란",
+   "short_id": "794utpwh",
+   "title": "월드컵 치킨 대란",
+   "aliases": [
+    "치킨 대란"
+   ],
+   "summary": "월드컵 시즌마다 반복되는 치킨 주문 폭주",
+   "usage_note": "월드컵 시즌 배달 지연 등을 언급할 때 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "이세돌 은퇴 발언",
+   "short_id": "cgvbt4v7",
+   "title": "이세돌 은퇴 발언",
+   "aliases": [
+    "이세돌 은퇴"
+   ],
+   "summary": "이세돌 9단이 AI의 존재를 이유로 프로 바둑 은퇴를 선언한 사건",
+   "usage_note": "AI의 압도적 능력을 이야기할 때 비유로 사용",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "인스타 감성 카페",
+   "short_id": "3y8qgmck",
+   "title": "인스타 감성 카페",
+   "aliases": [
+    "사진맛집"
+   ],
+   "summary": "커피 맛보다 사진 찍기 좋은 인테리어로 소문난 카페",
+   "usage_note": "가볍게 카페를 평가할 때 쓰기 좋은 표현",
+   "caution": null,
+   "category": "comment",
+   "safety_level": "green"
+  },
+  {
+   "slug": "결혼은 미친 짓이다",
+   "short_id": "ujtwe7hh",
+   "title": "결혼은 미친 짓이다",
+   "aliases": [],
+   "summary": "결혼 압박에 냉소적으로 받아치는 인용구가 된 영화 제목",
+   "usage_note": "가벼운 농담으로 쓰기 좋으나 상대의 결혼관을 무시하지 않도록 주의",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "다만세 시위 응원가",
+   "short_id": "fhtbyn6v",
+   "title": "다만세 시위 응원가",
+   "aliases": [
+    "다만세"
+   ],
+   "summary": "소녀시대 '다시 만난 세계'가 각종 집회 응원가로 불린 현상",
+   "usage_note": "특정 정치 진영과 무관한 연대·응원의 상징으로 통용됨",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "파도를 보되 바람을 보지 못했다",
+   "short_id": "99wtfjue",
+   "title": "파도를 보되 바람을 보지 못했다",
+   "aliases": [],
+   "summary": "영화 관상 속 시대 흐름을 못 읽었다는 자책 명대사",
+   "usage_note": "예측이 빗나갔을 때 자조적으로 쓰기 좋다",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "파도만 보고 바람은 보지 못했다",
+   "short_id": "etpayh2m",
+   "title": "파도만 보고 바람은 보지 못했다",
+   "aliases": [],
+   "summary": "겉모습만 보고 본질을 놓쳤을 때 인용하는 영화 명대사",
+   "usage_note": "큰 흐름을 못 읽고 지엽적인 것에만 집중했을 때 비유로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "국보급 투수(선동열)",
+   "short_id": "27zr7j8q",
+   "title": "국보급 투수(선동열)",
+   "aliases": [],
+   "summary": "해태 타이거즈 에이스 선동열을 가리키던 최고의 찬사",
+   "usage_note": "야구 대화에서 최고 투수를 비유할 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "역전의 명수(해태 타이거즈)",
+   "short_id": "sfb9rnrw",
+   "title": "역전의 명수(해태 타이거즈)",
+   "aliases": [],
+   "summary": "극적인 역전승을 자주 거두던 해태 타이거즈의 별명",
+   "usage_note": "타이거즈 팬 사이에서 향수 섞인 표현으로 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "메이드 인 경상도(경상도 호소인)",
+   "short_id": "7meqhukf",
+   "title": "메이드 인 경상도(경상도 호소인)",
+   "aliases": [
+    "경상도 호소인"
+   ],
+   "summary": "경상도 사람 행세를 하며 사투리를 지어내는 콩트",
+   "usage_note": "특정 지역 사투리를 서투르게 흉내내는 상황을 놀릴 때 사용",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  },
+  {
+   "slug": "정대만 '포기를 모르는 남자'",
+   "short_id": "chja358u",
+   "title": "정대만 '포기를 모르는 남자'",
+   "aliases": [
+    "포기를 모르는 남자",
+    "농구가 하고 싶어요"
+   ],
+   "summary": "슬램덩크 정대만의 재기 명장면 밈",
+   "usage_note": "격려·다짐 맥락에서 무난하게 사용 가능",
+   "caution": null,
+   "category": "phrase",
+   "safety_level": "green"
+  }
+ ]
+}

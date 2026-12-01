@@ -428,7 +428,8 @@ async fn media_and_editorial_memes_are_native() {
     );
     assert!(!community_on.body.contains("댓글은 곧 열려요"));
     assert!(!with_media.body.contains("reaction-bar-title"));
-    assert!(with_media.body.contains("댓글은 곧 열려요"));
+    // No "coming soon" block while the community is closed.
+    assert!(!with_media.body.contains("댓글은 곧 열려요"));
 }
 
 /// `NEXT_PUBLIC_SUBMISSIONS_OPEN=false`, as the server image now gets it from

@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-12",
+  "items": [
+    {
+      "slug": "투더문",
+      "short_id": "vpnbbn8k",
+      "file": "images/vpnbbn8k.jpg",
+      "text": "투더문",
+      "method": "imagegen_text",
+      "motif": "달과 상승 화살표",
+      "checked": true
+    },
+    {
+      "slug": "트친소",
+      "short_id": "xaujp5kx",
+      "file": "images/xaujp5kx.jpg",
+      "text": "트친소",
+      "method": "imagegen_text",
+      "motif": "별이 달린 두 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "혼카페",
+      "short_id": "pra7y5px",
+      "file": "images/pra7y5px.jpg",
+      "text": "혼카페",
+      "method": "imagegen_text",
+      "motif": "커피잔 한 개",
+      "checked": true
+    },
+    {
+      "slug": "홈트족",
+      "short_id": "hqdfd5xg",
+      "file": "images/hqdfd5xg.jpg",
+      "text": "홈트족",
+      "method": "imagegen_text",
+      "motif": "지붕 아래 덤벨",
+      "checked": true
+    },
+    {
+      "slug": "후크송",
+      "short_id": "tcjm9s26",
+      "file": "images/tcjm9s26.jpg",
+      "text": "후크송",
+      "method": "imagegen_text",
+      "motif": "반복 화살표가 감싼 음표",
+      "checked": true
+    },
+    {
+      "slug": "흑기사",
+      "short_id": "58vq54p9",
+      "file": "images/58vq54p9.jpg",
+      "text": "흑기사",
+      "method": "imagegen_text",
+      "motif": "방패",
+      "checked": true
+    },
+    {
+      "slug": "힙지로",
+      "short_id": "e7ejxndj",
+      "file": "images/e7ejxndj.jpg",
+      "text": "힙지로",
+      "method": "imagegen_text",
+      "motif": "골목 가로등",
+      "checked": true
+    },
+    {
+      "slug": "가차없죠",
+      "short_id": "mju686tr",
+      "file": "images/mju686tr.jpg",
+      "text": "가차없죠",
+      "method": "imagegen_text",
+      "motif": "서로 떨어진 두 퍼즐 조각",
+      "checked": true
+    },
+    {
+      "slug": "강지시간",
+      "short_id": "7a58j43j",
+      "file": "images/7a58j43j.jpg",
+      "text": "강지시간",
+      "method": "imagegen_text",
+      "motif": "달을 품은 시계",
+      "checked": true
+    },
+    {
+      "slug": "국민청원",
+      "short_id": "xpbx6uka",
+      "file": "images/xpbx6uka.jpg",
+      "text": "국민청원",
+      "method": "imagegen_text",
+      "motif": "체크된 청원 문서",
+      "checked": true
+    },
+    {
+      "slug": "국민타자",
+      "short_id": "8t6tm4ns",
+      "file": "images/8t6tm4ns.jpg",
+      "text": "국민타자",
+      "method": "imagegen_text",
+      "motif": "야구 배트와 공",
+      "checked": true
+    },
+    {
+      "slug": "꽈당효리",
+      "short_id": "hd8nt68y",
+      "file": "images/hd8nt68y.jpg",
+      "text": "꽈당효리",
+      "method": "imagegen_text",
+      "motif": "기우뚱한 별과 움직임 선",
+      "checked": true
+    },
+    {
+      "slug": "낮도밤세",
+      "short_id": "jvxmrw57",
+      "file": "images/jvxmrw57.jpg",
+      "text": "낮도밤세",
+      "method": "imagegen_text",
+      "motif": "해와 초승달을 반으로 나눈 원",
+      "checked": true
+    },
+    {
+      "slug": "네이트온",
+      "short_id": "s493d7q4",
+      "file": "images/s493d7q4.jpg",
+      "text": "네이트온",
+      "method": "imagegen_text",
+      "motif": "말풍선이 뜬 복고풍 모니터",
+      "checked": true
+    },
+    {
+      "slug": "노란딱지",
+      "short_id": "srgn53vw",
+      "file": "images/srgn53vw.jpg",
+      "text": "노란딱지",
+      "method": "imagegen_text",
+      "motif": "노란 태그",
+      "checked": true
+    },
+    {
+      "slug": "달달하다",
+      "short_id": "dncd89rr",
+      "file": "images/dncd89rr.jpg",
+      "text": "달달하다",
+      "method": "imagegen_text",
+      "motif": "꿀방울",
+      "checked": true
+    },
+    {
+      "slug": "대도서관",
+      "short_id": "x77fbww6",
+      "file": "images/x77fbww6.jpg",
+      "text": "대도서관",
+      "method": "imagegen_text",
+      "motif": "재생 버튼이 들어간 마이크",
+      "checked": true
+    },
+    {
+      "slug": "덕밍아웃",
+      "short_id": "9gmfjh99",
+      "file": "images/9gmfjh99.jpg",
+      "text": "덕밍아웃",
+      "method": "imagegen_text",
+      "motif": "별이 나오는 열린 상자",
+      "checked": true
+    },
+    {
+      "slug": "덕통사고",
+      "short_id": "xc5jdafz",
+      "file": "images/xc5jdafz.jpg",
+      "text": "덕통사고",
+      "method": "imagegen_text",
+      "motif": "별이 솟아나는 하트",
+      "checked": true
+    },
+    {
+      "slug": "도찐개찐",
+      "short_id": "y7wqdddr",
+      "file": "images/y7wqdddr.jpg",
+      "text": "도찐개찐",
+      "method": "imagegen_text",
+      "motif": "같은 높이의 접시저울",
+      "checked": true
+    },
+    {
+      "slug": "돈맥경화",
+      "short_id": "263pa4p6",
+      "file": "images/263pa4p6.jpg",
+      "text": "돈맥경화",
+      "method": "imagegen_text",
+      "motif": "차단기 앞의 동전",
+      "checked": true
+    },
+    {
+      "slug": "돌밥돌밥",
+      "short_id": "xyswdc2q",
+      "file": "images/xyswdc2q.jpg",
+      "text": "돌밥돌밥",
+      "method": "imagegen_text",
+      "motif": "순환 화살표에 둘러싸인 밥그릇",
+      "checked": true
+    },
+    {
+      "slug": "동학개미",
+      "short_id": "skdzg8hh",
+      "file": "images/skdzg8hh.jpg",
+      "text": "동학개미",
+      "method": "imagegen_text",
+      "motif": "동전을 옮기는 개미",
+      "checked": true
+    },
+    {
+      "slug": "등가교환",
+      "short_id": "vzpwxy7t",
+      "file": "images/vzpwxy7t.jpg",
+      "text": "등가교환",
+      "method": "imagegen_text",
+      "motif": "양방향 교환 화살표",
+      "checked": true
+    },
+    {
+      "slug": "랜선생님",
+      "short_id": "4purnhbm",
+      "file": "images/4purnhbm.jpg",
+      "text": "랜선생님",
+      "method": "imagegen_text",
+      "motif": "화면 속 펼친 책",
+      "checked": true
+    },
+    {
+      "slug": "로또청약",
+      "short_id": "u2adw8ge",
+      "file": "images/u2adw8ge.jpg",
+      "text": "로또청약",
+      "method": "imagegen_text",
+      "motif": "별이 들어간 집 모양 응모권",
+      "checked": true
+    },
+    {
+      "slug": "리셀테크",
+      "short_id": "aa2bd3w4",
+      "file": "images/aa2bd3w4.jpg",
+      "text": "리셀테크",
+      "method": "imagegen_text",
+      "motif": "순환 화살표가 감싼 포장 상자",
+      "checked": true
+    },
+    {
+      "slug": "만반잘부",
+      "short_id": "pjg2amsh",
+      "file": "images/pjg2amsh.jpg",
+      "text": "만반잘부",
+      "method": "imagegen_text",
+      "motif": "인사하는 손",
+      "checked": true
+    },
+    {
+      "slug": "모디슈머",
+      "short_id": "az6cbjsj",
+      "file": "images/az6cbjsj.jpg",
+      "text": "모디슈머",
+      "method": "imagegen_text",
+      "motif": "스패너와 작은 반짝임",
+      "checked": true
+    },
+    {
+      "slug": "무선커플",
+      "short_id": "wvqx539q",
+      "file": "images/wvqx539q.jpg",
+      "text": "무선커플",
+      "method": "imagegen_text",
+      "motif": "서로 맞닿은 두 하트",
+      "checked": true
+    },
+    {
+      "slug": "민수롭다",
+      "short_id": "pf94jvyw",
+      "file": "images/pf94jvyw.jpg",
+      "text": "민수롭다",
+      "method": "imagegen_text",
+      "motif": "무대 커튼",
+      "checked": true
+    },
+    {
+      "slug": "번달번줌",
+      "short_id": "pp3tzbgm",
+      "file": "images/pp3tzbgm.jpg",
+      "text": "번달번줌",
+      "method": "imagegen_text",
+      "motif": "양방향 화살표가 달린 연락처 카드",
+      "checked": true
+    },
+    {
+      "slug": "벼락거지",
+      "short_id": "n9eyxe62",
+      "file": "images/n9eyxe62.jpg",
+      "text": "벼락거지",
+      "method": "imagegen_text",
+      "motif": "번개가 비추는 집",
+      "checked": true
+    },
+    {
+      "slug": "병건하다",
+      "short_id": "9zn8gk77",
+      "file": "images/9zn8gk77.jpg",
+      "text": "병건하다",
+      "method": "imagegen_text",
+      "motif": "잔잔한 물결 위 돌멩이",
+      "checked": true
+    },
+    {
+      "slug": "보복소비",
+      "short_id": "nxnnfaqx",
+      "file": "images/nxnnfaqx.jpg",
+      "text": "보복소비",
+      "method": "imagegen_text",
+      "motif": "반짝이는 쇼핑백",
+      "checked": true
+    },
+    {
+      "slug": "복세편살",
+      "short_id": "fms9q3qa",
+      "file": "images/fms9q3qa.jpg",
+      "text": "복세편살",
+      "method": "imagegen_text",
+      "motif": "구름 위 작은 의자",
+      "checked": true
+    },
+    {
+      "slug": "붉은악마",
+      "short_id": "wws4djrb",
+      "file": "images/wws4djrb.jpg",
+      "text": "붉은악마",
+      "method": "imagegen_overlay",
+      "motif": "축구 응원 머플러",
+      "checked": true
+    },
+    {
+      "slug": "뽀시래기",
+      "short_id": "9mszsvsa",
+      "file": "images/9mszsvsa.jpg",
+      "text": "뽀시래기",
+      "method": "imagegen_overlay",
+      "motif": "작은 별 부스러기",
+      "checked": true
+    },
+    {
+      "slug": "서학개미",
+      "short_id": "bm5a9y4y",
+      "file": "images/bm5a9y4y.jpg",
+      "text": "서학개미",
+      "method": "imagegen_text",
+      "motif": "지구본 위 동전을 든 개미",
+      "checked": true
+    },
+    {
+      "slug": "선팔맞팔",
+      "short_id": "684j8364",
+      "file": "images/684j8364.jpg",
+      "text": "선팔맞팔",
+      "method": "imagegen_text",
+      "motif": "서로 향하는 두 화살표",
+      "checked": true
+    },
+    {
+      "slug": "숨멎멤버",
+      "short_id": "w7dbsvam",
+      "file": "images/w7dbsvam.jpg",
+      "text": "숨멎멤버",
+      "method": "imagegen_text",
+      "motif": "별이 반짝이는 스포트라이트",
+      "checked": true
+    },
+    {
+      "slug": "슈카월드",
+      "short_id": "k38wudyh",
+      "file": "images/k38wudyh.jpg",
+      "text": "슈카월드",
+      "method": "imagegen_text",
+      "motif": "막대 차트와 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "신토불이",
+      "short_id": "ybsmbq96",
+      "file": "images/ybsmbq96.jpg",
+      "text": "신토불이",
+      "method": "imagegen_text",
+      "motif": "새싹이 돋은 씨앗",
+      "checked": true
+    },
+    {
+      "slug": "실물영접",
+      "short_id": "gmy57hcg",
+      "file": "images/gmy57hcg.jpg",
+      "text": "실물영접",
+      "method": "imagegen_text",
+      "motif": "무대 조명과 별",
+      "checked": true
+    },
+    {
+      "slug": "싫존주의",
+      "short_id": "52uwbnkw",
+      "file": "images/52uwbnkw.jpg",
+      "text": "싫존주의",
+      "method": "imagegen_text",
+      "motif": "손바닥 위 작은 하트",
+      "checked": true
+    },
+    {
+      "slug": "십만전자",
+      "short_id": "rxqmmjqk",
+      "file": "images/rxqmmjqk.jpg",
+      "text": "십만전자",
+      "method": "imagegen_text",
+      "motif": "상승 화살표가 달린 방패형 차트",
+      "checked": true
+    },
+    {
+      "slug": "썰렁개그",
+      "short_id": "e4gugufp",
+      "file": "images/e4gugufp.jpg",
+      "text": "썰렁개그",
+      "method": "imagegen_text",
+      "motif": "눈송이 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "안경선배",
+      "short_id": "ggmpk3we",
+      "file": "images/ggmpk3we.jpg",
+      "text": "안경선배",
+      "method": "imagegen_text",
+      "motif": "둥근 안경테",
+      "checked": true
+    },
+    {
+      "slug": "안구정화",
+      "short_id": "rrsdg4zs",
+      "file": "images/rrsdg4zs.jpg",
+      "text": "안구정화",
+      "method": "imagegen_text",
+      "motif": "반짝임이 있는 눈",
+      "checked": true
+    },
+    {
+      "slug": "어덕행덕",
+      "short_id": "fq3f55yu",
+      "file": "images/fq3f55yu.jpg",
+      "text": "어덕행덕",
+      "method": "imagegen_text",
+      "motif": "하트 모양 응원봉",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,461 @@
+{
+  "slice": 12,
+  "checked_at": "2026-11-30T17:37:48.000Z",
+  "results": [
+    {
+      "meme_slug": "넌-쓰레기!",
+      "decision": "none",
+      "note": "[유행어] 트윗 발언을 비튼 놀림 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "돈-내놔라-먹튀야",
+      "decision": "none",
+      "note": "[미확인] 류중일 감독의 농담에서 나온 말로 야구 중계·인터뷰 영상이 있을 수 있으나 장면을 찾지 못했다."
+    },
+    {
+      "meme_slug": "나-혼자-산다-시작",
+      "decision": "none",
+      "note": "[미확인] 2013년 MBC 예능의 시작을 가리키는 항목이다. 회차 영상은 있으나 특정 장면이 아니라 프로그램 소개라 붙이지 않았다."
+    },
+    {
+      "meme_slug": "아~-늙기-싫다",
+      "decision": "none",
+      "note": "[미확인] 스트리머 방송 장면. 본인 채널 클립을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "~에-계속-남고-싶지-않아?",
+      "decision": "none",
+      "note": "[미확인] MBC 드라마 '하얀거탑'(2007) 대사. MBCdrama의 리뷰·편집 영상(sfwVfZSukDA)과 옛드 클립은 있으나 자막으로 대사를 확인하지 못했다."
+    },
+    {
+      "meme_slug": "015B-객원보컬-시스템",
+      "decision": "none",
+      "note": "[미확인] 1990년대 밴드의 운영 방식 설명이라 특정 영상 장면이 없다."
+    },
+    {
+      "meme_slug": "1도-모르겠다",
+      "decision": "none",
+      "note": "[미확인] MBC '진짜 사나이'(2014) 헨리 발언. MBCentertainment 클립(waLCtIEYjCw, UcGZkgCQZFg)을 자막으로 확인했으나 해당 발언을 찾지 못했다."
+    },
+    {
+      "meme_slug": "10데스=1민교",
+      "decision": "none",
+      "note": "[유행어] 방송 상황을 놀리는 환산 단위라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "응답하라-1994-쓰레기",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=6uS1g8wB7So",
+          "platform": "youtube",
+          "external_id": "6uS1g8wB7So",
+          "title": "응답하라1994 EP.2 : 쓰레기 반전!?",
+          "channel_name": "tvN DRAMA",
+          "source_role": "original",
+          "rights_basis": "official_embed",
+          "why": "tvN DRAMA 공식 채널의 응답하라 1994 2회 클립 '쓰레기 반전!?'(2013년 방송). 자막이 없어 제목과 공식 채널 소개로만 쓰레기 캐릭터 장면임을 확인했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "강철부대2-종진이네-꽃밭",
+      "decision": "none",
+      "note": "[미확인] 채널A '강철부대2' 장면. 후보 zE7-CpmNork(play 채널A, 14분 58초)는 제목에 종진이네 꽃밭이 있으나 장면 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "고2병",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "중2병",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "야-4885-너지",
+      "decision": "none",
+      "note": "[미확인] SBS 드라마 '추적자'(2012) 대사. 공식 채널 클립을 찾지 못했다(개인 채널 영상 aJEWEqCGNlc는 영화 '추격자' 장면이라 다른 작품이다)."
+    },
+    {
+      "meme_slug": "60초-후에-공개합니다",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=4BKuhNhsO40",
+          "platform": "youtube",
+          "external_id": "4BKuhNhsO40",
+          "title": "[Mnet 30주년 차트쇼/2회] '60초 후에'는 처음이라💦 그 시절 MC 김성주의 사연 | Mnet 250313 방송",
+          "channel_name": "Mnet TV",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "Mnet 공식 채널의 Mnet 30주년 차트쇼(2025-03-13 방송) 클립. 슈퍼스타K2 최종 발표에서 김성주가 '60초 후에 공개합니다'를 외치던 장면이 자막(\"60초 후에 공개합니다\")으로 확인된다. 밈이 나온 2010년 원 방송이 아니라 회고 클립이다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "첫사랑-시청률-65.8%",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=iVHp_QNkTSI",
+          "platform": "youtube",
+          "external_id": "iVHp_QNkTSI",
+          "title": "65.8% 더 이상 깨질 수 없는 역대급 시청률로 전설이 되다.  '첫사랑'(1996) [세대공감토요일: 별들의고향] | KBS 20120728 방송",
+          "channel_name": "옛날티비 : KBS Archive",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "KBS 공식 아카이브 채널(옛날티비)이 올린 2012-07-28 방송분. 설명이 1996~1997년 방영 '첫사랑'의 최고 시청률 65.8%를 직접 밝힌다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "do-배런(do-baron)",
+      "decision": "none",
+      "note": "[미확인] e스포츠 중계 중 나온 오더라 해당 장면 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "EXO-타오-아육대-부상",
+      "decision": "none",
+      "note": "[미확인] MBC '아육대' 2015 부상 사건. 공식 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "GG(지지치다)",
+      "decision": "none",
+      "note": "[유행어] 게임 인사말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "GM대우-젠트라X-나는-오늘-좀-달려야겠다",
+      "decision": "none",
+      "note": "[미확인] 2007년 GM대우 젠트라X 광고. 공식 채널 업로드를 찾지 못했다. 비공식 후보 6MPYPx0JxqQ(logneun, 김무열 편), AblLP-XhNQQ(tvN CHANNEL COLLECTOR, 2008)."
+    },
+    {
+      "meme_slug": "JMT(존맛탱)",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "N포세대",
+      "decision": "none",
+      "note": "[유행어] 사회 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "N행시-밈",
+      "decision": "none",
+      "note": "[유행어] 언어유희 형식이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "키리토-사기캐-밈-(SAO)",
+      "decision": "none",
+      "note": "[이미지] 애니 주인공을 놀리는 이미지 밈이라 한국 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "짝(SBS)-몇-호",
+      "decision": "none",
+      "note": "[미확인] SBS '짝' 출연자 호칭. 공식 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "sns는-인생의-낭비",
+      "decision": "none",
+      "note": "[유행어] 해외 감독 발언을 옮긴 말이라 한국 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "The-Young-King(김도영)",
+      "decision": "none",
+      "note": "[유행어] 외국인 선수의 인스타그램 댓글에서 나온 별명이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "TMI",
+      "decision": "none",
+      "note": "[유행어] 줄임말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "TTL-임은경-스무살의-011",
+      "decision": "none",
+      "note": "[미확인] 1999년 SK텔레콤 TTL 광고. 공식 업로드를 찾지 못했고 비공식 후보만 있다(F3eF1huIDdY 광고고전, jLe2pyLXdTs 옛날TV)."
+    },
+    {
+      "meme_slug": "V-LIVE-서비스-종료",
+      "decision": "none",
+      "note": "[미확인] 서비스 종료 사건이라 특정 장면 영상이 없다."
+    },
+    {
+      "meme_slug": "핑클-vs-S.E.S.-라이벌-구도",
+      "decision": "none",
+      "note": "[미확인] 1990년대 걸그룹 마케팅 구도 설명이라 특정 장면 영상이 없다."
+    },
+    {
+      "meme_slug": "곤육몬-밈-(헌터x헌터)",
+      "decision": "none",
+      "note": "[이미지] 만화 패러디 이미지 밈이다."
+    },
+    {
+      "meme_slug": "숨지-마라-XX",
+      "decision": "none",
+      "note": "[유행어] 게임 커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "감성-XX",
+      "decision": "none",
+      "note": "[유행어] 게임 커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "XX유리",
+      "decision": "none",
+      "note": "[유행어] 게임 커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "XX-되는-상상함",
+      "decision": "none",
+      "note": "[유행어] 게임 커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "무고한-XXX",
+      "decision": "none",
+      "note": "[유행어] 게임 커뮤니티 표현이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "골든-XXX",
+      "decision": "none",
+      "note": "[유행어] 커뮤니티 접두어 놀이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "Y2K-밀레니엄버그-소동",
+      "decision": "none",
+      "note": "[미확인] 1999년 세기말 소동으로 특정 장면 영상이 없다."
+    },
+    {
+      "meme_slug": "Yo-DJ-뽕디스-파뤼",
+      "decision": "none",
+      "note": "[미확인] KBS '1박2일' 은지원 발언. 후보 odUgRYPVwFE(깔깔티비 2009-08-02 103회)는 자막이 알아볼 수 없어 발언을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "큰거온다·대기대기(ㄷㄱㄷㄱ)",
+      "decision": "none",
+      "note": "[유행어] 방송 플랫폼 유행어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "다시-갈게요(ㄷㅅㄱㄱㅇ)",
+      "decision": "none",
+      "note": "[미확인] 스트리머 풍월량의 말버릇. 해당 장면 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "ㅁ랄로-표현할-수가-없네요",
+      "decision": "none",
+      "note": "[미확인] 스트리머 랄로 방송 도배 표현. 해당 장면 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "ㅅㅌㅊ",
+      "decision": "none",
+      "note": "[유행어] 초성체라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "ㅇㄱㄹㅇ",
+      "decision": "none",
+      "note": "[유행어] 초성체라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "오오심상치않은데?(ㅇㅇㅅㅅㅊㅇㅇㄷ)",
+      "decision": "none",
+      "note": "[미확인] 스트리머 방송 열변에서 나온 밈. 해당 장면 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "초성체-ㅇㅋ-ㅊㅋ-ㄱㄱ",
+      "decision": "none",
+      "note": "[유행어] 초성체라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "우왕ㅋ굳ㅋ",
+      "decision": "none",
+      "note": "[유행어] 디시 만화 대사에서 나온 말이라 공식 영상이 없다."
+    },
+    {
+      "meme_slug": "팬하(ㅍㄴㅍㄴ)",
+      "decision": "none",
+      "note": "[유행어] 방송 플랫폼 인사말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "ㅍㅌㅊ",
+      "decision": "none",
+      "note": "[유행어] 초성체라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "한-장-정도(ㅎㅈㅈㄷ)",
+      "decision": "none",
+      "note": "[미확인] 스트리머 따효니의 말버릇. 해당 장면 클립을 찾지 못했다."
+    },
+    {
+      "meme_slug": "구라龍팝",
+      "decision": "none",
+      "note": "[미확인] SNL코리아 2013-08-03 구라龍팝 코너. 공식 업로드를 찾지 못했고 개인 채널 영상만 있다(2OHJikhMfCw)."
+    },
+    {
+      "meme_slug": "폭풍드립",
+      "decision": "none",
+      "note": "[유행어] 일반 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "고구마-(신조어)",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "봉숭아학당-유행어(인생-뭐-있어)",
+      "decision": "none",
+      "note": "[미확인] KBS 봉숭아학당 2006년 유행어. 크큭티비 회차 영상은 있으나 '인생 뭐 있어' 장면을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "웃찾사-\"그만해\"",
+      "decision": "none",
+      "note": "[미확인] SBS 웃찾사 코너 대사. 해당 코너 영상을 찾지 못했다."
+    },
+    {
+      "meme_slug": "힘든-것도-나눠-가지자",
+      "decision": "none",
+      "note": "[미확인] tvN 드라마 '스물다섯 스물하나'(2022) 대사. tvN DRAMA 하이라이트(3y2uyWobdzs 등)와 명대사 모음은 있으나 자막으로 해당 대사를 확인하지 못했다."
+    },
+    {
+      "meme_slug": "쟁",
+      "decision": "none",
+      "note": "[유행어] 게임 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "즐",
+      "decision": "none",
+      "note": "[유행어] 채팅 인사말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "헐",
+      "decision": "none",
+      "note": "[유행어] 감탄사라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "공시촌",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "분좋카",
+      "decision": "none",
+      "note": "[유행어] 줄임말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "스세권",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "완내스",
+      "decision": "none",
+      "note": "[유행어] 줄임말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "일며들다",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "meme-2008-11736de92d9a",
+      "decision": "none",
+      "note": "[미확인] MBC '우리 결혼했어요' 2008 서인영 발언. 후보 -HhsoDzDYPU(MBCentertainment 2008-08-03, 58초)가 있으나 자막에서 '신상'을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "meme-2008-2f8359a32785",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=Iplbo4k8g9A",
+          "platform": "youtube",
+          "external_id": "Iplbo4k8g9A",
+          "title": "[웃찾사] 잡솨봐 ~ 농촌 BTS 김용명이 책임져~ | Ep. 247 | 2008.03.27",
+          "channel_name": "SBS 옛날 예능 - 빽능",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "SBS 공식 옛날 예능 채널(빽능)의 웃찾사 247회(2008-03-27) '잡솨봐' 코너. 김용명이 약장수로 나온 회차이고 방송 시기가 밈의 2008년과 맞는다. 자막이 없어 대사는 제목으로만 확인했다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "meme-2008-4f5464c0f3eb",
+      "decision": "none",
+      "note": "[미확인] MBC 드라마 '뉴하트'(2008) 박철민 대사. 옛드(MBCdrama_classic) 클립은 있으나 해당 대사를 확인하지 못했다."
+    },
+    {
+      "meme_slug": "meme-2008-6172e5022706",
+      "decision": "none",
+      "note": "[미확인] 2008년 UCC 합성 영상. 비공식 개인 영상(BiReJR1CouE)만 있고 SD(hd404)다."
+    },
+    {
+      "meme_slug": "meme-2008-81cda30d8805",
+      "decision": "none",
+      "note": "[미확인] MBC 드라마 '베토벤 바이러스'(2008-09-11 방송) 강마에 독설. 후보 CIQ2duSQsEc(옛드 MBCdrama_classic, 10분 55초)는 제목이 장면을 가리키나 10분이 넘는데 장면 시각을 확인하지 못했다."
+    },
+    {
+      "meme_slug": "meme-2008-b77b0306fae7",
+      "decision": "none",
+      "note": "[미확인] 뉴스 인터뷰 장면이 합성 소재가 된 것. 방송사 공식 업로드를 찾지 못했고 개인 채널 영상만 있다."
+    },
+    {
+      "meme_slug": "meme-2008-c755ff1f08fe",
+      "decision": "found",
+      "candidates": [
+        {
+          "url": "https://www.youtube.com/watch?v=U2ls-uPW3F4",
+          "platform": "youtube",
+          "external_id": "U2ls-uPW3F4",
+          "title": "[라디오스타] 두뇌 풀 가동🧠 채연의 실수가 해외 논문까지 실리게 된 사연, MBC 260401 방송",
+          "channel_name": "MBCentertainment",
+          "source_role": "official_reupload",
+          "rights_basis": "official_embed",
+          "why": "MBC 공식 예능 채널의 라디오스타(2026-04-01 방송) 클립. 채연의 '두뇌 풀가동' 짤이 논문에 인용된 사연을 다루며 자막에 논문 이야기가 나온다. 원 장면은 SBS '작렬 정신통일' 20회(2007-08-25)이고 SBS 빽능 영상(rW-AmMY3zvA, 19분 40초)은 장면 시각을 확인하지 못해 쓰지 않았다."
+        }
+      ]
+    },
+    {
+      "meme_slug": "meme-2008-c8c24c7dd400",
+      "decision": "none",
+      "note": "[미확인] KBS 개그콘서트 '뜬금뉴스'(2008). 공식 영상은 있으나 SD라 제외: pzJsBsHPKlo(465회 2008-10-05, 크큭티비)."
+    },
+    {
+      "meme_slug": "meme-2008-fbc61e6d0ae2",
+      "decision": "none",
+      "note": "[미확인] KBS 개그콘서트 '준교수의 은밀한 매력'(2008). 공식 영상은 있으나 SD라 제외: gHus3U6vIN8(432회 2008-02-17, 크큭티비, 자막에 '닥쳐 줄래'가 확인됨). HD인 euMDwrgJobw(451회)·Y0TlRaioXEw(439회)는 대사를 확인하지 못했다."
+    },
+    {
+      "meme_slug": "○○가-되♡",
+      "decision": "none",
+      "note": "[유행어] 더빙 밈이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "꿀잼",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "덕메",
+      "decision": "none",
+      "note": "[유행어] 팬덤 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "입덕",
+      "decision": "none",
+      "note": "[유행어] 팬덤 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "잡덕",
+      "decision": "none",
+      "note": "[유행어] 팬덤 용어라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "취저",
+      "decision": "none",
+      "note": "[유행어] 줄임말이라 유래 영상이 없다."
+    },
+    {
+      "meme_slug": "혼족",
+      "decision": "none",
+      "note": "[유행어] 신조어라 유래 영상이 없다."
+    }
+  ]
+}

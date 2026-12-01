@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-5",
+  "items": [
+    {
+      "slug": "미친-존재감",
+      "short_id": "5wb3hkzd",
+      "file": "images/5wb3hkzd.jpg",
+      "text": "미친 존재감",
+      "method": "imagegen_text",
+      "motif": "네 갈래 반짝임",
+      "checked": true
+    },
+    {
+      "slug": "얍얍-가엾어",
+      "short_id": "8xhm38b4",
+      "file": "images/8xhm38b4.jpg",
+      "text": "얍얍 가엾어",
+      "method": "imagegen_text",
+      "motif": "말풍선",
+      "checked": true
+    },
+    {
+      "slug": "입덕-부정기",
+      "short_id": "4xsq5qjy",
+      "file": "images/4xsq5qjy.jpg",
+      "text": "입덕 부정기",
+      "method": "imagegen_text",
+      "motif": "되돌아가는 화살표와 하트",
+      "checked": true
+    },
+    {
+      "slug": "젠지-스테어",
+      "short_id": "97ndn7nz",
+      "file": "images/97ndn7nz.jpg",
+      "text": "젠지 스테어",
+      "method": "imagegen_text",
+      "motif": "말줄임표 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "잔탁-쓰리지마",
+      "short_id": "e8pmfqga",
+      "file": "images/e8pmfqga.jpg",
+      "text": "잔탁 쓰리지마",
+      "method": "imagegen_text",
+      "motif": "약 캡슐",
+      "checked": true
+    },
+    {
+      "slug": "샬럿-포스코어-내놔",
+      "short_id": "37uej5ww",
+      "file": "images/37uej5ww.jpg",
+      "text": "샬럿 포스코어 내놔",
+      "method": "imagegen_text",
+      "motif": "다면체 코어",
+      "checked": true
+    },
+    {
+      "slug": "이걸-진에어가-진에어",
+      "short_id": "yzyqckrs",
+      "file": "images/yzyqckrs.jpg",
+      "text": "이걸 진에어가 진에어",
+      "method": "imagegen_text",
+      "motif": "하향 화살표",
+      "checked": true
+    },
+    {
+      "slug": "술은-마셨지만-음주운전은-하지-않았다",
+      "short_id": "yrnftxbf",
+      "file": "images/yrnftxbf.jpg",
+      "text": "술은 마셨지만 음주운전은 하지 않았다",
+      "method": "imagegen_text",
+      "motif": "정지 표지 도형",
+      "checked": true
+    },
+    {
+      "slug": "키움-히어로즈-돈이-없어요",
+      "short_id": "4k5pbne4",
+      "file": "images/4k5pbne4.jpg",
+      "text": "키움 히어로즈 돈이 없어요",
+      "method": "imagegen_text",
+      "motif": "빈 지갑",
+      "checked": true
+    },
+    {
+      "slug": "위버-사랑은-바평",
+      "short_id": "u25jym9x",
+      "file": "images/u25jym9x.jpg",
+      "text": "위버 사랑은 바평",
+      "method": "imagegen_text",
+      "motif": "꽃과 하트",
+      "checked": true
+    },
+    {
+      "slug": "라면-드시지-마세요-꾸준글",
+      "short_id": "q45r4ph5",
+      "file": "images/q45r4ph5.jpg",
+      "text": "라면 드시지 마세요 꾸준글",
+      "method": "imagegen_text",
+      "motif": "라면 그릇",
+      "checked": true
+    },
+    {
+      "slug": "삐삐-숫자-코드",
+      "short_id": "e3xzt2jh",
+      "file": "images/e3xzt2jh.jpg",
+      "text": "삐삐 숫자 코드",
+      "method": "imagegen_text",
+      "motif": "무선호출기",
+      "checked": true
+    },
+    {
+      "slug": "혈중-마라-농도",
+      "short_id": "qdgsktsx",
+      "file": "images/qdgsktsx.jpg",
+      "text": "혈중 마라 농도",
+      "method": "imagegen_text",
+      "motif": "고추",
+      "checked": true
+    },
+    {
+      "slug": "당신-말이-옳습니다",
+      "short_id": "y9ywpt62",
+      "file": "images/y9ywpt62.jpg",
+      "text": "당신 말이 옳습니다",
+      "method": "imagegen_text",
+      "motif": "확인 표시",
+      "checked": true
+    },
+    {
+      "slug": "잊어-달라-하였느냐",
+      "short_id": "26d9s8cn",
+      "file": "images/26d9s8cn.jpg",
+      "text": "잊어 달라 하였느냐",
+      "method": "imagegen_text",
+      "motif": "초승달",
+      "checked": true
+    },
+    {
+      "slug": "이환-훈남-김치땅콩-리액션",
+      "short_id": "zr8fjsgg",
+      "file": "images/zr8fjsgg.jpg",
+      "text": "이환 훈남 김치땅콩 리액션",
+      "method": "imagegen_text",
+      "motif": "땅콩",
+      "checked": true
+    },
+    {
+      "slug": "느그-서장-남천동-살제",
+      "short_id": "77r6cm4k",
+      "file": "images/77r6cm4k.jpg",
+      "text": "느그 서장 남천동 살제",
+      "method": "imagegen_text",
+      "motif": "지도 핀",
+      "checked": true
+    },
+    {
+      "slug": "우리-게임-한번-해볼까",
+      "short_id": "epf6433m",
+      "file": "images/epf6433m.jpg",
+      "text": "우리 게임 한번 해볼까",
+      "method": "imagegen_text",
+      "motif": "휴대전화",
+      "checked": true
+    },
+    {
+      "slug": "아무-말-대잔치",
+      "short_id": "s7nfrmce",
+      "file": "images/s7nfrmce.jpg",
+      "text": "아무 말 대잔치",
+      "method": "imagegen_text",
+      "motif": "뒤엉킨 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "그건-니-생각이고",
+      "short_id": "ca47qw8m",
+      "file": "images/ca47qw8m.jpg",
+      "text": "그건 니 생각이고",
+      "method": "imagegen_text",
+      "motif": "자르는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "본좌-~좌-밈",
+      "short_id": "v579hwsv",
+      "file": "images/v579hwsv.jpg",
+      "text": "본좌 ~좌 밈",
+      "method": "imagegen_text",
+      "motif": "왕관",
+      "checked": true
+    },
+    {
+      "slug": "인싸/아싸",
+      "short_id": "98gsma8g",
+      "file": "images/98gsma8g.jpg",
+      "text": "인싸/아싸",
+      "method": "imagegen_text",
+      "motif": "점 무리",
+      "checked": true
+    },
+    {
+      "slug": "아으~",
+      "short_id": "jg2rcqrn",
+      "file": "images/jg2rcqrn.jpg",
+      "text": "아으~",
+      "method": "imagegen_text",
+      "motif": "소용돌이",
+      "checked": true
+    },
+    {
+      "slug": "눈팅·강퇴·즐겜",
+      "short_id": "brp5rv98",
+      "file": "images/brp5rv98.jpg",
+      "text": "눈팅·강퇴·즐겜",
+      "method": "imagegen_text",
+      "motif": "채팅창",
+      "checked": true
+    },
+    {
+      "slug": "그-잡채",
+      "short_id": "3fcy28dt",
+      "file": "images/3fcy28dt.jpg",
+      "text": "그 잡채",
+      "method": "imagegen_text",
+      "motif": "잡채 접시",
+      "checked": true
+    },
+    {
+      "slug": "참-쉽죠잉",
+      "short_id": "xuj96bbu",
+      "file": "images/xuj96bbu.jpg",
+      "text": "참 쉽죠잉",
+      "method": "imagegen_text",
+      "motif": "확인 표시",
+      "checked": true
+    },
+    {
+      "slug": "아-오셨군요",
+      "short_id": "3twjp3d6",
+      "file": "images/3twjp3d6.jpg",
+      "text": "아 오셨군요",
+      "method": "imagegen_text",
+      "motif": "열린 문",
+      "checked": true
+    },
+    {
+      "slug": "제-점수는요",
+      "short_id": "pc3kyccf",
+      "file": "images/pc3kyccf.jpg",
+      "text": "제 점수는요",
+      "method": "imagegen_text",
+      "motif": "별",
+      "checked": true
+    },
+    {
+      "slug": "널-좋아하는-마음이-커졌어-막-공룡만-해",
+      "short_id": "w5aw2r2f",
+      "file": "images/w5aw2r2f.jpg",
+      "text": "널 좋아하는 마음이 커졌어 막 공룡만 해",
+      "method": "imagegen_text",
+      "motif": "공룡 실루엣",
+      "checked": true
+    },
+    {
+      "slug": "내-주방에서-여자는-너-하나면-충분하다",
+      "short_id": "5katqgt7",
+      "file": "images/5katqgt7.jpg",
+      "text": "내 주방에서 여자는 너 하나면 충분하다",
+      "method": "imagegen_text",
+      "motif": "조리 모자",
+      "checked": true
+    },
+    {
+      "slug": "넌-쓰레기!",
+      "short_id": "jbzurk6q",
+      "file": "images/jbzurk6q.jpg",
+      "text": "넌 쓰레기!",
+      "method": "imagegen_text",
+      "motif": "휴지통",
+      "checked": true
+    },
+    {
+      "slug": "돈-내놔라-먹튀야",
+      "short_id": "sm7rc2y7",
+      "file": "images/sm7rc2y7.jpg",
+      "text": "돈 내놔라 먹튀야",
+      "method": "imagegen_text",
+      "motif": "지갑",
+      "checked": true
+    },
+    {
+      "slug": "나-혼자-산다-시작",
+      "short_id": "m7eaa6k7",
+      "file": "images/m7eaa6k7.jpg",
+      "text": "나 혼자 산다 시작",
+      "method": "imagegen_text",
+      "motif": "집",
+      "checked": true
+    },
+    {
+      "slug": "아~-늙기-싫다",
+      "short_id": "xf5bsnzc",
+      "file": "images/xf5bsnzc.jpg",
+      "text": "아~ 늙기 싫다",
+      "method": "imagegen_text",
+      "motif": "모래시계",
+      "checked": true
+    },
+    {
+      "slug": "~에-계속-남고-싶지-않아?",
+      "short_id": "2m69d8j6",
+      "file": "images/2m69d8j6.jpg",
+      "text": "~에 계속 남고 싶지 않아?",
+      "method": "imagegen_text",
+      "motif": "문",
+      "checked": true
+    },
+    {
+      "slug": "015B-객원보컬-시스템",
+      "short_id": "4m7a98z2",
+      "file": "images/4m7a98z2.jpg",
+      "text": "015B 객원보컬 시스템",
+      "method": "imagegen_text",
+      "motif": "마이크",
+      "checked": true
+    },
+    {
+      "slug": "1도-모르겠다",
+      "short_id": "66c96552",
+      "file": "images/66c96552.jpg",
+      "text": "1도 모르겠다",
+      "method": "imagegen_text",
+      "motif": "빈 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "10데스=1민교",
+      "short_id": "a2rgzxdh",
+      "file": "images/a2rgzxdh.jpg",
+      "text": "10데스=1민교",
+      "method": "imagegen_text",
+      "motif": "주사위",
+      "checked": true
+    },
+    {
+      "slug": "강철부대2-종진이네-꽃밭",
+      "short_id": "ak3a6y69",
+      "file": "images/ak3a6y69.jpg",
+      "text": "강철부대2 종진이네 꽃밭",
+      "method": "imagegen_text",
+      "motif": "꽃",
+      "checked": true
+    },
+    {
+      "slug": "고2병",
+      "short_id": "vm8c6egp",
+      "file": "images/vm8c6egp.jpg",
+      "text": "고2병",
+      "method": "imagegen_text",
+      "motif": "책가방",
+      "checked": true
+    },
+    {
+      "slug": "중2병",
+      "short_id": "76ba3d9q",
+      "file": "images/76ba3d9q.jpg",
+      "text": "중2병",
+      "method": "imagegen_text",
+      "motif": "노트",
+      "checked": true
+    },
+    {
+      "slug": "야-4885-너지",
+      "short_id": "4jaxsyce",
+      "file": "images/4jaxsyce.jpg",
+      "text": "야 4885 너지",
+      "method": "imagegen_text",
+      "motif": "돋보기",
+      "checked": true
+    },
+    {
+      "slug": "do-배런(do-baron)",
+      "short_id": "82fkyzzk",
+      "file": "images/82fkyzzk.jpg",
+      "text": "do 배런(do baron)",
+      "method": "imagegen_text",
+      "motif": "발톱 표식",
+      "checked": true
+    },
+    {
+      "slug": "GG(지지치다)",
+      "short_id": "z9s6cxs9",
+      "file": "images/z9s6cxs9.jpg",
+      "text": "GG(지지치다)",
+      "method": "imagegen_text",
+      "motif": "작은 깃발",
+      "checked": true
+    },
+    {
+      "slug": "GM대우-젠트라X-나는-오늘-좀-달려야겠다",
+      "short_id": "8epdcqp4",
+      "file": "images/8epdcqp4.jpg",
+      "text": "GM대우 젠트라X 나는 오늘 좀 달려야겠다",
+      "method": "imagegen_text",
+      "motif": "무상표 자동차",
+      "checked": true
+    },
+    {
+      "slug": "JMT(존맛탱)",
+      "short_id": "n838tdsm",
+      "file": "images/n838tdsm.jpg",
+      "text": "JMT(존맛탱)",
+      "method": "imagegen_text",
+      "motif": "숟가락",
+      "checked": true
+    },
+    {
+      "slug": "N포세대",
+      "short_id": "4hun3wdj",
+      "file": "images/4hun3wdj.jpg",
+      "text": "N포세대",
+      "method": "imagegen_text",
+      "motif": "세 단 계단",
+      "checked": true
+    },
+    {
+      "slug": "N행시-밈",
+      "short_id": "k5j3bsuq",
+      "file": "images/k5j3bsuq.jpg",
+      "text": "N행시 밈",
+      "method": "imagegen_text",
+      "motif": "아래로 놓인 세 점",
+      "checked": true
+    },
+    {
+      "slug": "키리토-사기캐-밈-(SAO)",
+      "short_id": "zcakg253",
+      "file": "images/zcakg253.jpg",
+      "text": "키리토 사기캐 밈 (SAO)",
+      "method": "imagegen_text",
+      "motif": "위로 향한 화살표",
+      "checked": true
+    },
+    {
+      "slug": "짝(SBS)-몇-호",
+      "short_id": "8p24w5zm",
+      "file": "images/8p24w5zm.jpg",
+      "text": "짝(SBS) 몇 호",
+      "method": "imagegen_text",
+      "motif": "번호표",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

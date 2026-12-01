@@ -1,0 +1,456 @@
+{
+  "batch": "phrase-art-17",
+  "items": [
+    {
+      "slug": "얼굴 천재",
+      "short_id": "uwpytq5a",
+      "file": "images/uwpytq5a.jpg",
+      "text": "얼굴 천재",
+      "method": "imagegen_text",
+      "motif": "반짝이는 손거울",
+      "checked": true
+    },
+    {
+      "slug": "쵸비 학생",
+      "short_id": "d6ft2kvm",
+      "file": "images/d6ft2kvm.jpg",
+      "text": "쵸비 학생",
+      "method": "imagegen_text",
+      "motif": "공책",
+      "checked": true
+    },
+    {
+      "slug": "결승 자판기",
+      "short_id": "y3mzdfk9",
+      "file": "images/y3mzdfk9.jpg",
+      "text": "결승 자판기",
+      "method": "imagegen_text",
+      "motif": "트로피를 담은 자판기",
+      "checked": true
+    },
+    {
+      "slug": "기욤 패트리",
+      "short_id": "e8vnp992",
+      "file": "images/e8vnp992.jpg",
+      "text": "기욤 패트리",
+      "method": "imagegen_text",
+      "motif": "게이밍 키보드",
+      "checked": true
+    },
+    {
+      "slug": "나는 키라다",
+      "short_id": "bdfbuxz2",
+      "file": "images/bdfbuxz2.jpg",
+      "text": "나는 키라다",
+      "method": "imagegen_text",
+      "motif": "잠긴 공책",
+      "checked": true
+    },
+    {
+      "slug": "무대 찢었다",
+      "short_id": "ee5d32rs",
+      "file": "images/ee5d32rs.jpg",
+      "text": "무대 찢었다",
+      "method": "imagegen_text",
+      "motif": "무대를 비추는 조명",
+      "checked": true
+    },
+    {
+      "slug": "진짜 사나이",
+      "short_id": "w35yyb8f",
+      "file": "images/w35yyb8f.jpg",
+      "text": "진짜 사나이",
+      "method": "imagegen_text",
+      "motif": "등산 배낭",
+      "checked": true
+    },
+    {
+      "slug": "국룰 음식조합",
+      "short_id": "jyquvgg7",
+      "file": "images/jyquvgg7.jpg",
+      "text": "국룰 음식조합",
+      "method": "imagegen_text",
+      "motif": "치킨과 머그잔",
+      "checked": true
+    },
+    {
+      "slug": "밴쯔 우걱우걱",
+      "short_id": "bvasfbe3",
+      "file": "images/bvasfbe3.jpg",
+      "text": "밴쯔 우걱우걱",
+      "method": "imagegen_text",
+      "motif": "숟가락을 곁들인 밥그릇",
+      "checked": true
+    },
+    {
+      "slug": "저는 조선사람입니다 (미스터 션샤인)",
+      "short_id": "6v2ckgk8",
+      "file": "images/6v2ckgk8.jpg",
+      "text": "저는 조선사람입니다 (미스터 션샤인)",
+      "method": "imagegen_text",
+      "motif": "떠오르는 해",
+      "checked": true
+    },
+    {
+      "slug": "양궁 선발전이 올림픽보다 어렵다",
+      "short_id": "6sbshy4e",
+      "file": "images/6sbshy4e.jpg",
+      "text": "양궁 선발전이 올림픽보다 어렵다",
+      "method": "imagegen_text",
+      "motif": "양궁 과녁",
+      "checked": true
+    },
+    {
+      "slug": "안산 심박수 밈",
+      "short_id": "aqu9f5p6",
+      "file": "images/aqu9f5p6.jpg",
+      "text": "안산 심박수 밈",
+      "method": "imagegen_text",
+      "motif": "심박선을 새긴 하트",
+      "checked": true
+    },
+    {
+      "slug": "괴물 수비수 김민재",
+      "short_id": "khu44sxn",
+      "file": "images/khu44sxn.jpg",
+      "text": "괴물 수비수 김민재",
+      "method": "imagegen_text",
+      "motif": "축구공을 새긴 방패",
+      "checked": true
+    },
+    {
+      "slug": "나는 조선의 국모다",
+      "short_id": "bpexabwz",
+      "file": "images/bpexabwz.jpg",
+      "text": "나는 조선의 국모다",
+      "method": "imagegen_text",
+      "motif": "꽃잎을 새긴 왕실 문양",
+      "checked": true
+    },
+    {
+      "slug": "손은 눈보다 빠르다",
+      "short_id": "66jmct89",
+      "file": "images/66jmct89.jpg",
+      "text": "손은 눈보다 빠르다",
+      "method": "imagegen_text",
+      "motif": "빠르게 움직이는 카드",
+      "checked": true
+    },
+    {
+      "slug": "우리 사이에 그런 게 어딨어",
+      "short_id": "fvpd5sy7",
+      "file": "images/fvpd5sy7.jpg",
+      "text": "우리 사이에 그런 게 어딨어",
+      "method": "imagegen_text",
+      "motif": "수평으로 놓은 말풍선 두 개",
+      "checked": true
+    },
+    {
+      "slug": "노포 이용주(용주르이용주)",
+      "short_id": "7p4mgtfn",
+      "file": "images/7p4mgtfn.jpg",
+      "text": "노포 이용주(용주르이용주)",
+      "method": "imagegen_text",
+      "motif": "김이 나는 밥그릇",
+      "checked": true
+    },
+    {
+      "slug": "그냥 하는 거지",
+      "short_id": "q93gqprr",
+      "file": "images/q93gqprr.jpg",
+      "text": "그냥 하는 거지",
+      "method": "imagegen_text",
+      "motif": "발자국 두 개",
+      "checked": true
+    },
+    {
+      "slug": "부먹 찍먹 논쟁",
+      "short_id": "3w2jh5xq",
+      "file": "images/3w2jh5xq.jpg",
+      "text": "부먹 찍먹 논쟁",
+      "method": "imagegen_text",
+      "motif": "소스를 담은 종지",
+      "checked": true
+    },
+    {
+      "slug": "판다 굿즈 오픈런",
+      "short_id": "8syv69pq",
+      "file": "images/8syv69pq.jpg",
+      "text": "판다 굿즈 오픈런",
+      "method": "imagegen_text",
+      "motif": "발바닥을 새긴 쇼핑백",
+      "checked": true
+    },
+    {
+      "slug": "나는 아직 배가 고프다",
+      "short_id": "cssqxwmb",
+      "file": "images/cssqxwmb.jpg",
+      "text": "나는 아직 배가 고프다",
+      "method": "imagegen_text",
+      "motif": "우승컵",
+      "checked": true
+    },
+    {
+      "slug": "우린 답을 찾을 것이다, 늘 그랬듯이",
+      "short_id": "tdw7ugj6",
+      "file": "images/tdw7ugj6.jpg",
+      "text": "우린 답을 찾을 것이다, 늘 그랬듯이",
+      "method": "imagegen_text",
+      "motif": "궤도를 도는 별",
+      "checked": true
+    },
+    {
+      "slug": "내가 왕이 될 상인가",
+      "short_id": "3t5pbb7n",
+      "file": "images/3t5pbb7n.jpg",
+      "text": "내가 왕이 될 상인가",
+      "method": "imagegen_text",
+      "motif": "왕관",
+      "checked": true
+    },
+    {
+      "slug": "아이 엠 아이언맨",
+      "short_id": "53z93qng",
+      "file": "images/53z93qng.jpg",
+      "text": "아이 엠 아이언맨",
+      "method": "imagegen_text",
+      "motif": "원형으로 퍼지는 빛",
+      "checked": true
+    },
+    {
+      "slug": "사심 좀 채우겠습니다 (태양의 후예)",
+      "short_id": "fjtvfy9k",
+      "file": "images/fjtvfy9k.jpg",
+      "text": "사심 좀 채우겠습니다 (태양의 후예)",
+      "method": "imagegen_text",
+      "motif": "하트가 든 봉투",
+      "checked": true
+    },
+    {
+      "slug": "빨간 약, 파란 약",
+      "short_id": "3ujuwydy",
+      "file": "images/3ujuwydy.jpg",
+      "text": "빨간 약, 파란 약",
+      "method": "imagegen_text",
+      "motif": "나란히 놓인 캡슐",
+      "checked": true
+    },
+    {
+      "slug": "광클 (수강신청 전쟁)",
+      "short_id": "66ma8xa3",
+      "file": "images/66ma8xa3.jpg",
+      "text": "광클 (수강신청 전쟁)",
+      "method": "imagegen_text",
+      "motif": "클릭 화살표",
+      "checked": true
+    },
+    {
+      "slug": "기린 (이광수)",
+      "short_id": "uh6pwgk4",
+      "file": "images/uh6pwgk4.jpg",
+      "text": "기린 (이광수)",
+      "method": "imagegen_text",
+      "motif": "기린 실루엣",
+      "checked": true
+    },
+    {
+      "slug": "뭐해!",
+      "short_id": "d94d6v5m",
+      "file": "images/d94d6v5m.jpg",
+      "text": "뭐해!",
+      "method": "imagegen_text",
+      "motif": "별 모양 감탄 표시",
+      "checked": true
+    },
+    {
+      "slug": "영미! 영미!",
+      "short_id": "csaa4r6z",
+      "file": "images/csaa4r6z.jpg",
+      "text": "영미! 영미!",
+      "method": "imagegen_text",
+      "motif": "컬링 스톤",
+      "checked": true
+    },
+    {
+      "slug": "반티(체육대회)",
+      "short_id": "8xc5f4n9",
+      "file": "images/8xc5f4n9.jpg",
+      "text": "반티(체육대회)",
+      "method": "imagegen_text",
+      "motif": "단체 티셔츠",
+      "checked": true
+    },
+    {
+      "slug": "겁나(전라도-강조부사-밈)",
+      "short_id": "tn6tsjws",
+      "file": "images/tn6tsjws.jpg",
+      "text": "겁나(전라도 강조부사 밈)",
+      "method": "imagegen_text",
+      "motif": "음량이 커지는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "실검(실시간-검색어)",
+      "short_id": "qw6c9fbu",
+      "file": "images/qw6c9fbu.jpg",
+      "text": "실검(실시간 검색어)",
+      "method": "imagegen_text",
+      "motif": "돋보기",
+      "checked": true
+    },
+    {
+      "slug": "그려(충청도-사투리-여유-밈)",
+      "short_id": "kjpg5x45",
+      "file": "images/kjpg5x45.jpg",
+      "text": "그려(충청도 사투리 여유 밈)",
+      "method": "imagegen_text",
+      "motif": "말풍선을 새긴 찻잔",
+      "checked": true
+    },
+    {
+      "slug": "아따(전라도-감탄사-밈)",
+      "short_id": "5zbhdb94",
+      "file": "images/5zbhdb94.jpg",
+      "text": "아따(전라도 감탄사 밈)",
+      "method": "imagegen_text",
+      "motif": "별을 새긴 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "타조(강지)",
+      "short_id": "2tmr6vd6",
+      "file": "images/2tmr6vd6.jpg",
+      "text": "타조(강지)",
+      "method": "imagegen_text",
+      "motif": "타조 실루엣",
+      "checked": true
+    },
+    {
+      "slug": "정보) 밈 포맷",
+      "short_id": "7xmhzmr4",
+      "file": "images/7xmhzmr4.jpg",
+      "text": "정보) 밈 포맷",
+      "method": "imagegen_text",
+      "motif": "모서리가 접힌 메모지",
+      "checked": true
+    },
+    {
+      "slug": "떼창-문화",
+      "short_id": "6a7v6huy",
+      "file": "images/6a7v6huy.jpg",
+      "text": "떼창 문화",
+      "method": "imagegen_text",
+      "motif": "울림이 퍼지는 마이크",
+      "checked": true
+    },
+    {
+      "slug": "펭수-펭하",
+      "short_id": "xyupvzhr",
+      "file": "images/xyupvzhr.jpg",
+      "text": "펭수 펭하",
+      "method": "imagegen_text",
+      "motif": "인사하는 손",
+      "checked": true
+    },
+    {
+      "slug": "국민-첫사랑",
+      "short_id": "8h86nup9",
+      "file": "images/8h86nup9.jpg",
+      "text": "국민 첫사랑",
+      "method": "imagegen_text",
+      "motif": "하트가 든 편지",
+      "checked": true
+    },
+    {
+      "slug": "이거-실화냐",
+      "short_id": "vhcqmrp4",
+      "file": "images/vhcqmrp4.jpg",
+      "text": "이거 실화냐",
+      "method": "imagegen_text",
+      "motif": "반짝이는 돋보기",
+      "checked": true
+    },
+    {
+      "slug": "이것-뭐에요",
+      "short_id": "m99959yu",
+      "file": "images/m99959yu.jpg",
+      "text": "이것 뭐에요",
+      "method": "imagegen_text",
+      "motif": "들여다보는 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "형은-신이야",
+      "short_id": "bsdnpubx",
+      "file": "images/bsdnpubx.jpg",
+      "text": "형은 신이야",
+      "method": "imagegen_text",
+      "motif": "별을 새긴 왕관",
+      "checked": true
+    },
+    {
+      "slug": "갓텍-의아했어요",
+      "short_id": "7xag8e2b",
+      "file": "images/7xag8e2b.jpg",
+      "text": "갓텍 의아했어요",
+      "method": "imagegen_text",
+      "motif": "삐뚤어진 별을 새긴 말풍선",
+      "checked": true
+    },
+    {
+      "slug": "그가-매수했습니다",
+      "short_id": "3fzxkhj5",
+      "file": "images/3fzxkhj5.jpg",
+      "text": "그가 매수했습니다",
+      "method": "imagegen_text",
+      "motif": "방향이 바뀌는 주가선",
+      "checked": true
+    },
+    {
+      "slug": "제가-닥터스트레인지가-아니라서-대답을-못-드리겠어요",
+      "short_id": "c7warymx",
+      "file": "images/c7warymx.jpg",
+      "text": "제가 닥터스트레인지가 아니라서 대답을 못 드리겠어요",
+      "method": "imagegen_text",
+      "motif": "겹쳐진 원 두 개",
+      "checked": true
+    },
+    {
+      "slug": "남편-퇴근시간은요-여자하기-나름이에요",
+      "short_id": "qkkyky5q",
+      "file": "images/qkkyky5q.jpg",
+      "text": "남편 퇴근시간은요 여자하기 나름이에요",
+      "method": "imagegen_text",
+      "motif": "집과 시계",
+      "checked": true
+    },
+    {
+      "slug": "직업-범죄조직화-밈",
+      "short_id": "2ky8b8pq",
+      "file": "images/2ky8b8pq.jpg",
+      "text": "직업 범죄조직화 밈",
+      "method": "imagegen_text",
+      "motif": "연결 노드를 새긴 서류가방",
+      "checked": true
+    },
+    {
+      "slug": "서울-다이너스티-뉴욕-엑셀시어-사냥",
+      "short_id": "2yz67ctn",
+      "file": "images/2yz67ctn.jpg",
+      "text": "서울 다이너스티 뉴욕 엑셀시어 사냥",
+      "method": "imagegen_text",
+      "motif": "별을 새긴 트로피",
+      "checked": true
+    },
+    {
+      "slug": "명절-잔소리-빙고",
+      "short_id": "d7agazc2",
+      "file": "images/d7agazc2.jpg",
+      "text": "명절 잔소리 빙고",
+      "method": "imagegen_text",
+      "motif": "빙고 격자",
+      "checked": true
+    }
+  ],
+  "skipped": []
+}

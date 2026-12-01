@@ -69,7 +69,11 @@ for (const width of WIDTHS) {
         await expect(button).toHaveAttribute("aria-expanded", "true");
         const panel = page.locator("#header-hubs-panel");
         await expect(panel).toBeVisible();
-        await expect(panel.getByRole("link")).toHaveCount(5);
+        // The four hubs and the timeline; "작품" joins them while a work hub
+        // is public (pages/works.rs `Site::works_public`).
+        const hubs = ["/slang", "/collections/challenge", "/collections/song", "/collections/image", "/timeline"];
+        const hrefs = await panel.getByRole("link").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+        expect([hubs, [...hubs, "/works"]]).toContainEqual(hrefs);
         await page.keyboard.press("Escape");
         await expect(panel).toHaveCount(0);
         await expect(button).toHaveAttribute("aria-expanded", "false");

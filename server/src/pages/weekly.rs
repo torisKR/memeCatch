@@ -241,10 +241,10 @@ fn issue_body(site: &Site, issue: &Issue, items: &[(&Item, CardMeme)]) -> Markup
         div class="mt-6" {
             @for (index, (item, meme)) in items.iter().enumerate() {
                 (item_block(index, item, meme, &sources))
-                @if let Some(slot) = AD_AFTER.iter().position(|after| *after == index + 1) {
-                    @if index + 1 == AD_AFTER[0] || items.len() >= AD_AFTER[1] {
-                        (ads::slot(site, Placement::WeeklyAfterItem(u8::try_from(slot + 1).unwrap_or(u8::MAX)), true))
-                    }
+                // After the second and the fourth item: the item's number names
+                // the slot (`ads::Placement::WeeklyAfterItem`).
+                @if AD_AFTER.contains(&(index + 1)) {
+                    (ads::slot(site, Placement::WeeklyAfterItem(u8::try_from(index + 1).unwrap_or(u8::MAX)), true))
                 }
             }
         }
@@ -491,11 +491,11 @@ mod tests {
         let site = Site {
             url: "https://memes.example".to_owned(),
             ga_id: None,
-            adsense_client: None,
-            ads_loader: false,
-            ads_slots: false,
-            adsense_slot_inarticle: None,
-            adsense_slot_display: None,
+            adsense_client: Some(ads::CLIENT_ID.to_owned()),
+            ads_loader: true,
+            ads_slots: true,
+            adsense_slot_inarticle: Some("111".to_owned()),
+            adsense_slot_display: Some("222".to_owned()),
             css_href: String::new(),
             js_href: String::new(),
             page_js: Vec::new(),
@@ -510,6 +510,26 @@ mod tests {
             let html = issue_body(&site, &issue, &items).into_string();
             assert_eq!(html.matches("<article").count(), count);
             assert!(!html.contains("자동으로 모았"));
+            // A slot follows the second and the fourth item, named by that item.
+            let slots: Vec<&str> = html
+                .split(r#"data-ad-placement=""#)
+                .skip(1)
+                .map(|rest| rest.split('"').next().unwrap_or_default())
+                .collect();
+            let expected: &[&str] = match count {
+                1 => &[],
+                2 | 3 => &["weekly-after-item-2"],
+                _ => &["weekly-after-item-2", "weekly-after-item-4"],
+            };
+            assert_eq!(slots, expected, "{count} items");
+            if count >= 2 {
+                let second = html.match_indices("</article>").nth(1).unwrap().0;
+                assert!(
+                    html[second..].starts_with("</article>")
+                        && html[second..].contains("weekly-after-item-2")
+                );
+                assert!(html.find("weekly-after-item-2").unwrap() > second);
+            }
         }
     }
 

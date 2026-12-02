@@ -56,7 +56,7 @@ async fn fetch(state: &AppState) -> Data {
                 .collect();
             front::recent_mix(scenes, |(meme, _)| meme)
         });
-    let weekly = match weekly::issues().first() {
+    let weekly = match weekly::issues().first().copied() {
         Some(issue) => weekly::public_items(&state.db, issue)
             .await
             .map(|items| (issue, items)),

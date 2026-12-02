@@ -65,8 +65,22 @@ fn optional_issue_date<'de, D: Deserializer<'de>>(
         .transpose()
 }
 
-/// All repository issues, newest first by issue number.
-pub fn issues() -> &'static [Issue] {
+/// The issues that are out today in Seoul, newest first. An issue can be
+/// merged ahead of its week; it stays off every page until its `published` day.
+pub fn issues() -> Vec<&'static Issue> {
+    let seoul = time::UtcOffset::from_hms(9, 0, 0).expect("valid offset");
+    issues_on(time::OffsetDateTime::now_utc().to_offset(seoul).date())
+}
+
+fn issues_on(today: Date) -> Vec<&'static Issue> {
+    all_issues()
+        .iter()
+        .filter(|issue| issue.published <= today)
+        .collect()
+}
+
+/// All repository issues, newest first by issue number, including ones not out yet.
+fn all_issues() -> &'static [Issue] {
     const FILES: &[&str] = include!(concat!(env!("OUT_DIR"), "/weekly_issues.rs"));
     static ISSUES: LazyLock<Vec<Issue>> = LazyLock::new(|| {
         let mut issues: Vec<Issue> = FILES
@@ -81,7 +95,7 @@ pub fn issues() -> &'static [Issue] {
 
 pub fn issues_for(short_id: &str) -> Vec<&'static Issue> {
     issues()
-        .iter()
+        .into_iter()
         .filter(|issue| issue.items.iter().any(|item| item.short_id == short_id))
         .collect()
 }
@@ -276,7 +290,7 @@ fn issue_body(site: &Site, issue: &Issue, items: &[(&Item, CardMeme)]) -> Markup
 
 /// The issues before and after `issue`, by number.
 fn neighbours(issue: &Issue) -> (Option<&'static Issue>, Option<&'static Issue>) {
-    let find = |number: u32| issues().iter().find(|other| other.number == number);
+    let find = |number: u32| issues().into_iter().find(|other| other.number == number);
     (
         issue.number.checked_sub(1).and_then(find),
         issue.number.checked_add(1).and_then(find),
@@ -301,7 +315,7 @@ pub async fn issue_page(
     Path(slug): Path<String>,
     request: Request,
 ) -> Response {
-    let Some(issue) = issues().iter().find(|issue| issue.slug == slug) else {
+    let Some(issue) = issues().into_iter().find(|issue| issue.slug == slug) else {
         return crate::fallback::not_found(&state, &request);
     };
     let site = &state.pages.site;
@@ -339,7 +353,7 @@ pub async fn issue_page(
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let site = &state.pages.site;
     let all = issues();
-    let latest = match all.first() {
+    let latest = match all.first().copied() {
         Some(issue) => public_items(&state.db, issue)
             .await
             .map(|items| (issue, items)),
@@ -534,9 +548,34 @@ mod tests {
     }
 
     #[test]
+    fn an_issue_written_ahead_goes_out_on_its_published_day() {
+        for issue in all_issues() {
+            let eve = issue.published.previous_day().unwrap();
+            assert!(
+                !issues_on(eve).iter().any(|out| out.slug == issue.slug),
+                "{} before {}",
+                issue.slug,
+                issue.published
+            );
+            assert!(
+                issues_on(issue.published)
+                    .iter()
+                    .any(|out| out.slug == issue.slug),
+                "{} on its day",
+                issue.slug
+            );
+        }
+        let on = issues_on(Date::from_calendar_date(2026, time::Month::December, 1).unwrap());
+        assert!(
+            on.windows(2).all(|pair| pair[0].number > pair[1].number),
+            "newest first"
+        );
+    }
+
+    #[test]
     fn every_repository_issue_follows_the_editing_rules() {
         let mut numbers = Vec::new();
-        for issue in issues() {
+        for issue in all_issues() {
             assert!(
                 issue.slug.len() == 8 && issue.slug.as_bytes()[4..6] == *b"-w",
                 "{} is yyyy-www",

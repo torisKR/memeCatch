@@ -1,0 +1,358 @@
+{
+ "reviews": [
+  {
+   "short_id": "39hjpu7n",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "description": "The phrase comes from a video of Aiching (아이찡), a member of the girl group A2O LITE, in which she was asked to pick the emoji that best represents her and introduced herself with \"Hi, I'm Aiching. Igeo je imoji-ya (this is my emoji).\" A2O LITE is a nine-member girl group that Lee Soo-man launched after a gap of about three years, and it debuted on October 12, 2026 with 'NEON'. The points people copy are her half-polite speech, which attaches the casual ending 'ya' after the polite word 'je' (my), and the greeting gesture of sweeping her side hair back. It started as a fan game of placing a look-alike emoji next to a photo of one's favorite member, and soon widened into a template for introducing one's current mood or pet with a single emoji. Trend Award featured the phrase on October 26, and at the WKBL season-opening media day on October 27, Woori Bank used 'This is our team's W emoji' as its keyword. On the variety show 'Kong Kong Pat Pat' (콩콩팥팥), Lee Kwang-soo introduced himself in this style."
+   },
+   "note": "Added Hangul for the unverified romanization of member name Aiching (아이찡)."
+  },
+  {
+   "short_id": "39hjpu7n",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "39hjpu7n",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "39hjpu7n",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "5m3kfrkx",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "5m3kfrkx",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "ラブライブ！のユニットAiScReamの曲の「何が好き？」の掛け合いをまねるチャレンジ"
+   },
+   "note": "Summary added \"in Korea\" (韓国での); the challenge is global per the Korean text."
+  },
+  {
+   "short_id": "5m3kfrkx",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "5m3kfrkx",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "7cwgffns",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "7cwgffns",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "7cwgffns",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "7cwgffns",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "9evd86p2",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "9evd86p2",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "9evd86p2",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "9evd86p2",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "d58xyjdr",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "d58xyjdr",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "d58xyjdr",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "d58xyjdr",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "ebs8nb43",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "ebs8nb43",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "ebs8nb43",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "ebs8nb43",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "g43hqn23",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "g43hqn23",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "g43hqn23",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "g43hqn23",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "jke6esv3",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "jke6esv3",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "jke6esv3",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "jke6esv3",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "p9mcw2st",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "p9mcw2st",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "p9mcw2st",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "p9mcw2st",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "r46decj8",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "r46decj8",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "description": "日本の音楽クリエイター、Odamayonezu（오다마요네즈）が作った曲「頑張りたい人へ」に合わせて作るショート動画のチャレンジで、韓国では「간바레 챌린지（ガンバレ・チャレンジ）」と呼ばれる。一人が画面を3つに分け、リズムに合わせた指パッチンと手を広げる動きを見せた後、「がんばれ、はいっ！」のタイミングで3つの枠すべてに登場する演出で構成する。派手な振り付けではなく、カット分割と登場のタイミングが肝なので誰でもまねしやすく、新学期、出勤、ダイエットなどさまざまな場面に軽い応援を添えられる。日本で先に流行した後に韓国へ渡り、2026年2月末にガールズグループCSRのユナが日本ツアー中に作った動画をきっかけに、チャン・ウォニョン、ボムギュ、スングァンなどアイドルの参加動画が続いた。",
+    "origin": "音源は日本の音楽クリエイター、Odamayonezuの「頑張りたい人へ」で、日本でショート動画のチャレンジとして先に流行した。韓国では、CSRのユナが2026年2月末の日本ツアー中に作った動画がきっかけになった。スポーツ京郷はこの動画が約900万回再生を記録したと伝え、「元祖」がんばれチャレンジとして紹介した。リール、TikTok、YouTubeで数千本の動画が投稿されたという。",
+    "aliases": [
+     "がんばれチャレンジ",
+     "頑張りたい人へ",
+     "Odamayonezu",
+     "간바레 챌린지"
+    ]
+   },
+   "note": "Guessed katakana for the Japanese creator 오다마요네즈 replaced with romanization + Hangul."
+  },
+  {
+   "short_id": "r46decj8",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "r46decj8",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "t4n9can6",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "t4n9can6",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "t4n9can6",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uhe6h8eu",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uhe6h8eu",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uhe6h8eu",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uhe6h8eu",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uvft4u9n",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uvft4u9n",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uvft4u9n",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "“줴줴이야”（jwejwe-iya）是把游戏结束时互道的“GG（Good Game）”不读成“지지（jiji）”，而是拖长读成“줴줴（jwejwe）”，再在句尾加上“이야（是……啊）”形成的流行语。GG原本是“打得不错”的问候，多由输的一方承认失败时先打出来。Wikitree（위키트리）引用网络社区的说法称，SOOP主播JustLikeThat（저라뎃）参加英雄联盟比赛、观看其他队伍的对局时，看到胜负一边倒就反复大喊“줴줴이야”，这一幕被剪成短视频传开。JustLikeThat的YouTube频道上也有一条2025年4月发布、标题为“第一次无畏契约比赛击杀第一 啊줴줴～이야！”的视频。起初是在游戏输掉时说的话，现在已经扩展为考试考砸、或者确定约会要迟到等局面已经无法挽回时的抱怨。2026年10月，NCT的志晟在Weverse直播中被粉丝问到知不知道这句话时，回答“这个之前被叮嘱过不要说”；11月，演员Go Soo（고수）在社交媒体上写下“列车，治愈줴줴이야”后又把文案改了三次，这件事也被报道。在网上，它有时还和“엄（eom）”“예?（ye?）”“티~원（Ti~won）”等说法放在一起使用。"
+   },
+   "note": "Actor 고수 rendered as guessed Chinese name 高修 (established form uncertain); replaced with Go Soo（고수）."
+  },
+  {
+   "short_id": "uvft4u9n",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "「줴줴이야」（jwejwe-iya）是把遊戲結束時互打的「GG（Good Game）」不唸成「지지（jiji）」，而是拉長唸成「줴줴（jwejwe）」，再在句尾加上「이야（是……啊）」而成的流行語。GG原本是「打得不錯」的招呼，多半由輸的一方承認落敗時先打出來。Wikitree（위키트리）引用網路社群的說法指出，SOOP實況主JustLikeThat（저라뎃）參加英雄聯盟比賽、觀看其他隊伍的對戰時，看到勝負一面倒就反覆大喊「줴줴이야」，這一幕被剪成短片傳開。JustLikeThat的YouTube頻道上也有一支2025年4月上傳、標題為「第一次特戰英豪比賽擊殺第一 啊줴줴～이야！」的影片。一開始是遊戲輸掉時說的話，現在已經擴大成考試考砸、或確定約會會遲到等局面已經回天乏術時的抱怨。2026年10月，NCT的志晟在Weverse直播中被粉絲問到知不知道這句話時，回答「這個之前被交代不要說」；11月，演員Go Soo（고수）在社群上寫下「列車，療癒줴줴이야」後又把文字改了三次，這件事也被報導。在網路上，它有時也和「엄（eom）」、「예?（ye?）」、「티~원（Ti~won）」等說法放在一起使用。"
+   },
+   "note": "Actor 고수 rendered as guessed Chinese name 高修 (established form uncertain); replaced with Go Soo（고수）."
+  },
+  {
+   "short_id": "x4xec2sx",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "x4xec2sx",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "フランス出身のKanyが韓国語の形容詞を覚えるため即興で作ったラップが「修能禁止曲」ミームになった例",
+    "description": "フランス出身の振付師Kany（카니）が、MBCのウェブバラエティ〈Kanyを探して〉（카니를 찾아서）の韓国語レッスン中に、「メックンメックンハダ」（매끈매끈하다、つるつるだ）、「ウルトゥンブルトゥンハダ」（울퉁불퉁하다、でこぼこだ）、「ピョンピョンハダ」（평평하다、平らだ）といった形容詞を覚えようと、その場でラップと踊りを付けた場面である。同じ音を繰り返す構造なので口になじみやすく、単語の部分にほかの擬音語や擬態語を入れれば、リズムを保ったまま替え歌にしやすい点が流行の理由に挙げられた。2025年11月の大学修学能力試験（修能、スヌン）を数日後に控えて広まり、「新たな修能禁止曲」という冗談や「高3は視聴禁止」という警告めいたコメントが付いた。SHINeeのKEYをはじめ、TWS、Hearts2Hearts、ZEROBASEONEなどのアイドルが「メックンメックン・チャレンジ」に参加した。",
+    "origin": "MBCのYouTubeチャンネルのウェブバラエティ〈Kanyを探して〉で、Kanyが韓国語の形容詞を学びながら即興で作ったラップと踊りが始まりである。その回の正確な公開日は確認した出典には載っていないが、2025年11月の修能直前にコミュニティやSNSで急速に広まり、KanyがSHINeeのKEYと一緒に作ったチャレンジにつながった。",
+    "aliases": [
+     "メックンメックンハダ",
+     "メックンメックン チャレンジ",
+     "Kany 形容詞ソング",
+     "매끈매끈하다"
+    ]
+   },
+   "note": "Guessed katakana カニ for French-born choreographer 카니 replaced with Kany（카니）, matching other editions."
+  },
+  {
+   "short_id": "x4xec2sx",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "x4xec2sx",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "yfhvxpdh",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "yfhvxpdh",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "yfhvxpdh",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "yfhvxpdh",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "z6zarg9q",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "z6zarg9q",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "z6zarg9q",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "z6zarg9q",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  }
+ ]
+}

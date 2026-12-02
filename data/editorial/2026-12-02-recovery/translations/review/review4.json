@@ -1,0 +1,307 @@
+{
+ "reviews": [
+  {
+   "short_id": "4vncsqnc",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "4vncsqnc",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "6mcwe79h",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "6mcwe79h",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "6mcwe79h",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "usage_note": "谈论突然流行起来的甜点、美食潮流，或需要排队才能买到的人气商品时，适合像“○○热潮”这样作为比喻套用。也常作为甜点测评和吃播观后感的素材。"
+   },
+   "note": "Removed stray Korean (신드롬) from usage_note."
+  },
+  {
+   "short_id": "6mcwe79h",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "usage_note": "談到突然爆紅的甜點、美食潮流，或要排隊才買得到的人氣商品時，很適合像「○○熱潮」這樣當作比喻套用。也常作為甜點評論和吃播心得的題材。"
+   },
+   "note": "Removed stray Korean (신드롬) from usage_note."
+  },
+  {
+   "short_id": "7jtq8bwe",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "7jtq8bwe",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "7jtq8bwe",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "这是随TWS于2026年4月27日发行的第五张迷你专辑《NO TRAGEDY》主打曲《널 따라가（You, You）》副歌中反复出现的“Dda-rum（따름）”洗脑段落起舞的挑战。在此之前，TWS借用前作《OVERDRIVE》部分编舞的“撒娇（앙탈）挑战”在TikTok上累计播放达44亿次，大获成功，之后才推出这首歌。在发行展示会上，Jihoon（지훈）表示这次准备的不只是单纯的舞蹈挑战，而是可以做出多种变化的形式。发行次日，TWS官方YouTube频道发布了TOMORROW X TOGETHER成员然竣与Jihoon一起跳舞的视频，播放量超过370万次。此后，像歌词所唱那样原样模仿对方动作、或紧跟在对方身后的改编版本流传开来，挑战音源最高升至Instagram“Reels热门上升音频”第2位。与儿童内容品牌碰碰狐（Pinkfong）合作的版本也已公开。专辑首周销量达111万2770张，创下团队最高纪录。",
+    "caution": "“따름”是歌词中的洗脑段落，不熟悉这首歌的人很难马上理解其含义。它与首尔市公共自行车“따릉이”（Ttareungi）的发音相近，容易混淆，Jihoon甚至说过想和“따릉이”一起拍挑战。"
+   },
+   "note": "TWS Jihoon rendered as guessed hanzi 智勋; replaced with Jihoon (지훈)."
+  },
+  {
+   "short_id": "7jtq8bwe",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "這是跟著TWS於2026年4月27日發行的第五張迷你專輯《NO TRAGEDY》主打歌〈널 따라가（You, You）〉副歌中反覆出現的「Dda-rum（따름）」洗腦段落跳舞的挑戰。在此之前，TWS運用前作〈OVERDRIVE〉部分編舞的「撒嬌（앙탈）挑戰」在TikTok上累計觀看達44億次，大受歡迎，之後才推出這首歌。在發行記者會（showcase）上，Jihoon（지훈）表示這次準備的不只是單純的舞蹈挑戰，而是能做出各種變化的形式。發行隔天，TWS官方YouTube頻道上傳了TOMORROW X TOGETHER成員然竣與Jihoon一起跳舞的影片，播放次數超過370萬次。之後，像歌詞那樣原封不動模仿對方動作、或緊跟在對方身後的改編版本流傳開來，挑戰音源最高衝上Instagram「Reels熱門上升音訊」第2名。與兒童內容品牌碰碰狐（Pinkfong）合作的版本也已公開。專輯首週銷量達111萬2770張，創下團體最高紀錄。",
+    "caution": "「따름」是歌詞裡的洗腦段落，不認識這首歌的人很難馬上理解意思。它和首爾市公共腳踏車「따릉이」（Ttareungi）的發音相近，容易搞混，Jihoon甚至說過想和「따릉이」一起拍挑戰。"
+   },
+   "note": "TWS Jihoon rendered as guessed hanzi 智勳; replaced with Jihoon (지훈)."
+  },
+  {
+   "short_id": "c6bu6up2",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "c6bu6up2",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "c6bu6up2",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "c6bu6up2",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "dqdg5gfe",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "dqdg5gfe",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "dqdg5gfe",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "fefq3632",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "fefq3632",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "fefq3632",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "fefq3632",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "h9kbvhzy",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "h9kbvhzy",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "h9kbvhzy",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "h9kbvhzy",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "nwrkxzua",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "nwrkxzua",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "nwrkxzua",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "这是把英语俚语“Take the L”直接译成韩语的说法“L을 가져가”（L-eul gajyeoga，意为“把L拿走”）。L代表失败（Lose），带有“输了就认了吧”的嘲讽意味。2018年游戏《堡垒之夜》推出同名表情动作后，它作为舞蹈动作为人所知，同年世界杯决赛上，法国球员安托万·格列兹曼也用它作为庆祝动作。韩国的流行始于Roblox游戏《RIVALS》中的表情动作。Roblox博主Kwonroot（권루트）于2026年4月25日上传了一段短视频，在现实中模仿游戏里的舞蹈并大喊“L을 가져가”；从8月起，它借助TikTok等短视频平台在小学生中广泛传播。Instagram上的相关帖子超过5000条，演员Park Han-byul（박한별），以及把它改成“外出时把可重复使用的容器带上”的韩国环境公团等艺人和机构账号也纷纷跟风。还有学生在运动会上一起跳这支舞。也陆续有报道称，由于单听发音像“애를 가져가”（把孩子带走），家长们因不明白意思而一头雾水。",
+    "origin": "源自2018年《堡垒之夜》的表情动作“Take the L”；在韩国，“L을 가져가”则是从Kwonroot 2026年4月25日上传的、模仿Roblox《RIVALS》舞蹈的短视频开始流行的。"
+   },
+   "note": "YouTuber name led with Hangul; now romanization first with Hangul once in parentheses."
+  },
+  {
+   "short_id": "nwrkxzua",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "這是把英文俚語「Take the L」直接翻成韓文的說法「L을 가져가」（L-eul gajyeoga，意思是「把L拿走」）。L代表失敗（Lose），帶有「輸了就認了吧」的嘲諷意味。2018年遊戲《要塞英雄》推出同名表情動作後，它作為舞蹈動作而廣為人知，同年世界盃決賽上，法國球員安東尼·格里茲曼也用它當作慶祝動作。韓國的流行始於Roblox遊戲《RIVALS》中的表情動作。Roblox YouTuber Kwonroot（권루트）在2026年4月25日上傳一支短影音，在現實中模仿遊戲裡的舞蹈並大喊「L을 가져가」；從8月起，它透過TikTok等短影音平台在小學生之間大為流行。Instagram上的相關貼文超過5000則，演員Park Han-byul（박한별），以及把它改成「出門時把可重複使用的容器帶上」的韓國環境公團等藝人和機構帳號也紛紛跟風。還有學生在運動會上一起跳這支舞。也陸續有報導指出，由於光聽發音很像「애를 가져가」（把孩子帶走），家長們因為搞不懂意思而一頭霧水。",
+    "origin": "源自2018年《要塞英雄》的表情動作「Take the L」；在韓國，「L을 가져가」則是從Kwonroot 2026年4月25日上傳、模仿Roblox《RIVALS》舞蹈的短影音開始流行的。"
+   },
+   "note": "YouTuber name led with Hangul; now romanization first with Hangul once in parentheses."
+  },
+  {
+   "short_id": "py3fd5gq",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "py3fd5gq",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "py3fd5gq",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "py3fd5gq",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "sexkn7zy",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "sexkn7zy",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "sexkn7zy",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "sexkn7zy",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "traeh9pb",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "traeh9pb",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "traeh9pb",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "traeh9pb",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uqqn4k4g",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uqqn4k4g",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uqqn4k4g",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uqqn4k4g",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "wjdwmwxp",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "wjdwmwxp",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "wjdwmwxp",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "wjdwmwxp",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "xedax3m5",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "xedax3m5",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "xedax3m5",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "xedax3m5",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "yzxswwzs",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "yzxswwzs",
+   "locale": "ja",
+   "verdict": "pass"
+  }
+ ]
+}

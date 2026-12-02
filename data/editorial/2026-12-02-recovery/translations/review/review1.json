@@ -1,0 +1,328 @@
+{
+ "reviews": [
+  {
+   "short_id": "2au7br9f",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "2au7br9f",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "2au7br9f",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "2au7br9f",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "5454dz9j",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "5454dz9j",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "5454dz9j",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "5454dz9j",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "6tnvkf59",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "6tnvkf59",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "6tnvkf59",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "6tnvkf59",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "7rhhthrd",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "7rhhthrd",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "7rhhthrd",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "7rhhthrd",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "c8r7v2h9",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "c8r7v2h9",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "c8r7v2h9",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "c8r7v2h9",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "dukhfbku",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "dukhfbku",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "dukhfbku",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "dukhfbku",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "fgbs726e",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "fgbs726e",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "fgbs726e",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "这个梗出自东方神起郑允浩（U-Know允浩）2021年发行的第二张迷你专辑《NOIR》主打曲《Thank U》的歌词。歌中有“这是第一课，好东西只有你自己知道”（이건 첫 번째 레슨）、“现在是第二课，悲伤也只由你自己承受”、“终于到了第三课，不要大喜大悲”这样依次念出人生教训的段落。2025年夏天，网络主播Looksam（룩삼）看这首歌的MV时笑到不行的反应视频走红，这首歌在发行4年后开始“逆袭”回榜。严肃的歌词、郑允浩一本正经的语气和B级感性交织在一起，成了笑点，剪辑舞台视频的短视频和恶搞作品接连出现。截至7月初，Melon的收听人数比上个月增加了56倍，TikTok和Instagram上带有“#유노윤호레슨”（#U-Know允浩lesson）、“#윤호레슨”（#允浩lesson）标签的帖子超过3000条。7月6日，郑允浩在后辈团体RIIZE的演唱会现场亲自参与挑战，并配上“Lesson完成”的文字打卡，这段视频到9日播放量突破1000万次。Channel A新闻称他为“레슨좌”（意为“lesson大神”）。11月，他在出道22年来首张正规个人专辑《I-KNOW》的媒体见面会上笑着说，托这首歌的福，自己得到了“Thank you哥”“lesson叔叔”的外号。"
+   },
+   "note": "hashtag gloss for #유노윤호레슨 added \"第一课\" (first lesson); the tag just means \"U-Know Yunho lesson\""
+  },
+  {
+   "short_id": "fgbs726e",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "hbhbyd3t",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "hbhbyd3t",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "hbhbyd3t",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "hbhbyd3t",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "p523a89e",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "p523a89e",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "p523a89e",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "p523a89e",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "qpgnpt7m",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "qpgnpt7m",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "qpgnpt7m",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "“야르”（yar）是心情好或兴奋时，像“耶”“呀呼”一样喊出来的感叹词。2026年它在十几二十岁的年轻人中再次被大量使用，还出现了“야르하다”“야르함”这样当谓语用的说法。2026年4月，YouTube频道“유괴된돌고래”（意为“被拐走的海豚”）上传的44秒视频《Yar Song [高考禁曲]》（指洗脑到考前不能听的歌）播放量超过460万次。它虽然被当作新流行语介绍，但使用记录可以追溯到20多年前。演员奉太奎在SBS电台节目中表示，自己在2003年的电影《A Good Lawyer's Wife》（바람난 가족）里用即兴台词第一次说出“Yar”，称自己是大众媒体中的鼻祖。2006年1月，Naver开放词典收录了这个词，解释为十几岁青少年用来表示“好”的词；2008年MBC《无限挑战》创作童谣节特辑中，郑亨敦在唱歌时喊出了“Yar”。2026年9月，2009年KBS电视剧韩版《花样男子》的花絮视频中，Lee Min-jung（이민정）问童星“Yar你知道吧？”的场面再次被翻出来，成为跨世代的话题。",
+    "origin": "这是2000年代初就在青少年中使用的感叹词，奉太奎把自己在2003年电影《A Good Lawyer's Wife》中的即兴台词列为大众媒体中的首次使用。2026年在社交媒体上再次流行。"
+   },
+   "note": "film title was left in Hangul (unglossed in origin); no confident established Chinese title, so English title + Hangul once"
+  },
+  {
+   "short_id": "qpgnpt7m",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "「야르」（yar）是心情好或很嗨的時候，像「耶」「呀呼」一樣喊出來的感嘆詞。2026年它在十幾、二十幾歲的年輕人之間再度大量使用，也出現了「야르하다」「야르함」這種當述語用的說法。2026年4月，YouTube頻道「유괴된돌고래」（意思是「被綁架的海豚」）上傳的44秒影片〈Yar Song [學測禁歌]〉（指洗腦到考前不能聽的歌）觀看次數超過460萬次。雖然它被當成新流行語介紹，但使用紀錄可以追溯到20多年前。演員奉太奎在SBS廣播節目中表示，自己在2003年的電影《A Good Lawyer's Wife》（바람난 가족）中以即興台詞第一次說出「Yar」，自稱是大眾媒體中的始祖。2006年1月，Naver開放辭典收錄了這個詞，說明是十幾歲青少年用來表示「好」的詞；2008年MBC《無限挑戰》創作童謠祭特輯中，鄭亨敦在唱歌時喊出了「Yar」。2026年9月，2009年KBS電視劇韓版《流星花園》的幕後花絮影片中，Lee Min-jung（이민정）問童星「Yar你知道吧？」的畫面再次被翻出來，成為跨世代的話題。",
+    "origin": "這是2000年代初期就在青少年之間使用的感嘆詞，奉太奎把自己在2003年電影《A Good Lawyer's Wife》中的即興台詞列為大眾媒體中的首次使用。2026年在社群媒體上再度流行。"
+   },
+   "note": "film title was left in Hangul (unglossed in origin); no confident established Chinese title, so English title + Hangul once"
+  },
+  {
+   "short_id": "szmb7ujm",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "szmb7ujm",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "szmb7ujm",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "szmb7ujm",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "u5a9yfwr",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "u5a9yfwr",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "u5a9yfwr",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "u5a9yfwr",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "us5jg4gj",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "us5jg4gj",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "us5jg4gj",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "us5jg4gj",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "wkyfyry2",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "wkyfyry2",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "ye43arv5",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "ye43arv5",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "ye43arv5",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "ye43arv5",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "z3bxhpju",
+   "locale": "en",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "z3bxhpju",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "z3bxhpju",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "z3bxhpju",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  }
+ ]
+}

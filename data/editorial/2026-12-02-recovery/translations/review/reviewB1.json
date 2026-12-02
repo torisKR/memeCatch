@@ -1,0 +1,1213 @@
+{
+ "reviews": [
+  {
+   "short_id": "26d9s8cn",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Young Hwon's archaic-style confession to Yeon-woo in 'The Moon Embracing the Sun', iconic of the 2012 first-love craze.",
+    "description": "In MBC's 2012 Wednesday-Thursday drama 'Moon Embracing the Sun' (해를 품은 달), young crown prince Hwon (Yeo Jin-goo) says to Yeon-woo: 'Did you ask me to forget? Do you want me to forget? I'm sorry. You told me to forget, but I could not forget you.' The heartfelt confession in historical-drama style became a huge topic, and even the lead actress Han Ga-in said she screamed while watching the scene, which made it a classic. The drama recorded viewer ratings in the 30–40% range and caused a 'first love' phenomenon. Etoday (이투데이) named this line among the defining lines of the first-love theme in its 2012 pop-culture roundup.",
+    "aliases": [
+     "You Told Me to Forget, But I Couldn't",
+     "Moon Embracing the Sun Line",
+     "잊으라 하였으나 너를 잊지 못하였다"
+    ]
+   },
+   "note": "summary over 120 chars; outlet name guessed as 'iToday' (Etoday); alias reversed who said to forget"
+  },
+  {
+   "short_id": "26d9s8cn",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "ドラマ『太陽を抱く月』で幼いフォンがヨヌに告げた時代劇調の告白で、2012年の初恋ブームを象徴する名台詞",
+    "description": "2012年MBC水木ドラマ『太陽を抱く月』（해를 품은 달）で、幼い世子フォン（훤／ヨ・ジング）がヨヌ（연우）に「忘れてくれと言ったのか。忘れてほしいと願うのか。すまない。忘れろと言われたが、君を忘れることができなかった」と告白する場面から生まれた。時代劇口調の切実な告白が大きな話題になり、主演のハン・ガインもこの場面を叫びながら見たと挙げるほどの名場面となった。ドラマが30〜40%台の視聴率を記録して『初恋』の一大ブームを起こし、ニュースサイトのEtoday（이투데이）は2012年の大衆文化の総括で、この台詞を当年の『初恋』の傾向を象徴する名台詞に挙げた。",
+    "origin": "2012年MBCドラマ『太陽を抱く月』で幼いフォン（ヨ・ジング）が言った台詞。"
+   },
+   "note": "summary over 60; crown prince 훤 is イ・フォン in the Japanese release, not フィ; outlet name guessed"
+  },
+  {
+   "short_id": "26d9s8cn",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "title": "“你说要我忘了你吗”（잊어 달라 하였느냐）",
+    "summary": "电视剧《拥抱太阳的月亮》中年幼的李暄对烟雨说的古装腔告白台词，象征2012年“初恋”热潮的名台词。",
+    "description": "2012年MBC水木剧《拥抱太阳的月亮》（해를 품은 달）中，年幼的世子李暄（吕珍九饰）对烟雨说出“你说要我忘了你吗？你希望我忘了你吗？抱歉。虽然你叫我忘记，我却忘不了你”，这句台词由此而来。古装腔调的深情告白引发巨大话题，主演韩佳人也说自己是尖叫着看这一幕的，使其成为名场面。该剧收视率高达30%至40%，掀起“初恋”热潮，Etoday（이투데이）在2012年大众文化盘点中把这句台词评为象征当年“初恋”元素的名台词。",
+    "origin": "2012年MBC电视剧《拥抱太阳的月亮》中年幼的李暄（吕珍九饰）的台词。",
+    "aliases": [
+     "要我忘记，我却忘不了你",
+     "《拥抱太阳的月亮》名台词",
+     "잊으라 하였으나 너를 잊지 못하였다"
+    ],
+    "usage_examples": [
+     {
+      "text": "因为在减肥，要我忘掉炸鸡……我却忘不了你",
+      "situation": "朋友对话"
+     },
+     {
+      "text": "重播《拥抱太阳的月亮》，看到“你说要我忘了你吗”还是忍不住尖叫",
+      "situation": "SNS 评论"
+     }
+    ]
+   },
+   "note": "awkward title; guessed names (延宇→烟雨, 韩嘉仁→韩佳人, Hangul-only 여진구→吕珍九); stray Korean in alias/example"
+  },
+  {
+   "short_id": "26d9s8cn",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "《擁抱太陽的月亮》中年幼的李暄對煙雨說的古裝劇式告白台詞，象徵2012年「初戀」熱潮。",
+    "description": "2012年 MBC 水木劇《擁抱太陽的月亮》（해를 품은 달）中，年幼的世子李暄（呂珍九 飾）對煙雨說「你要我忘記嗎？你是希望我忘記嗎？抱歉。你叫我忘記，我卻忘不了你」，這句台詞就出自這一幕。古裝劇語氣的懇切告白成為大話題，女主角韓佳人也曾說自己是一邊尖叫一邊看這一幕的，成為名場面。這部劇收視率達30～40%，掀起「初戀」熱潮，Etoday（이투데이）在2012年大眾文化盤點中，把這句台詞列為象徵當年「初戀」風格的名台詞。",
+    "origin": "2012年 MBC 連續劇《擁抱太陽的月亮》中，年幼的李暄（呂珍九 飾）的台詞。",
+    "aliases": [
+     "你叫我忘記，我卻忘不了你",
+     "《擁抱太陽的月亮》名台詞",
+     "잊어 달라 하였느냐"
+    ],
+    "usage_examples": [
+     {
+      "text": "減肥中所以叫自己忘掉炸雞……但還是忘不了你",
+      "situation": "朋友對話"
+     },
+     {
+      "text": "重播《擁抱太陽的月亮》看到「你要我忘記嗎」還是忍不住尖叫",
+      "situation": "SNS 留言"
+     }
+    ]
+   },
+   "note": "summary over 60; used romanized title instead of established 擁抱太陽的月亮 and wrong romanization 'Hwi'; quote reversed (我叫你忘記)"
+  },
+  {
+   "short_id": "32u4kg8y",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "A verb meme from NMIXX's genre-switching songs: a conversation, mood or attitude suddenly flipping to the opposite.",
+    "description": "Comes from the girl group NMIXX's habit of switching genres abruptly within one song, in their 'MIXX POP' style and 'Change Up' slogan. People say 'nmixed' when their mood suddenly turns good or bad, when the weather changes suddenly, or when a topic or attitude flips. In summer 2026 it spread on X (formerly Twitter) as a verb, and was introduced in early July trend newsletters and first-half music roundup articles."
+   },
+   "note": "summary over 120 chars; 'first-half ... year-end articles' contradictory"
+  },
+  {
+   "short_id": "32u4kg8y",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "曲中でジャンルが急変するNMIXXの音楽のように、会話・雰囲気・態度が急に正反対に変わることを表す動詞型ミーム"
+   },
+   "note": "summary over 60 chars"
+  },
+  {
+   "short_id": "32u4kg8y",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "女团 NMIXX（엔믹스）在一首歌中突然切换不同曲风的“MIXX POP”风格，以及“Change Up”口号中衍生的说法。心情突然变好或变坏、天气骤变、对话主题或态度突然转变时，就说“엔믹스했다”（NMIXX了）。2026年夏天在 X（原推特）上像动词一样使用而流行开来。",
+    "origin": "2026年6月底在 X 上流行，7月初被趋势新闻信与上半年音乐盘点报道介绍。",
+    "usage_examples": [
+     {
+      "text": "刚才还在哭，炸鸡一上桌就马上NMIXX了",
+      "situation": "群聊"
+     },
+     {
+      "text": "上午下雨，下午艳阳。天气NMIXX了",
+      "situation": "SNS 文案"
+     }
+    ]
+   },
+   "note": "untranslated Hangul inside examples/description; 'first-half year-end' contradiction in origin"
+  },
+  {
+   "short_id": "32u4kg8y",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "源自女子團體 NMIXX（엔믹스）在一首歌中突然切換不同曲風的「MIXX POP」風格，以及「Change Up」口號。心情突然變好或變差、天氣急遽轉變、對話主題或態度突然翻轉時，就說「엔믹스했다」（NMIXX了）。2026年夏天在 X（舊 Twitter）上以動詞形式流行開來。",
+    "usage_examples": [
+     {
+      "text": "剛才還在哭，炸雞一來就立刻NMIXX了",
+      "situation": "群組聊天室"
+     },
+     {
+      "text": "上午下雨，下午放晴，天氣NMIXX了",
+      "situation": "SNS 文案"
+     }
+    ]
+   },
+   "note": "untranslated Hangul inside examples/description"
+  },
+  {
+   "short_id": "3zt72kgw",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "A temple website a jobseeker in their 20s built with AI in 30 minutes; 1 million visited in a week (late Oct 2026).",
+    "description": "A trend that started with Sansa (산사, 'mountain temple'), a website made by a jobseeker in their twenties. Without logging in or installing anything, you click a link to enter a forest temple hall as a little monk character, put your palms together, bow, tap a wooden moktak, roll prayer beads and listen to chanting. There is no way to chat or compete with other users. Its maker, a 26-year-old English literature graduate looking for a job, said that on a day of repeated rejections at the document-screening stage of second-half recruitment, they asked the AI coding tool Codex to build a temple and had the first version in under 30 minutes. After it was posted on Threads and Instagram on 26 October 2026, 600,000 people visited in three days and a cumulative 1 million in a week. Cushions to sit on ran out, creating a 'temple hall queue', and the cushions grew from 20 to 10,000. 20% of visitors came from abroad, including Vietnam, Taiwan and Thailand, and copycat online churches, memorial halls and yoga studios followed one after another. People use it to mean taking a short break, as in 'Let's cool our minds at the online temple' when worn out from work.",
+    "origin": "It began with Sansa, an online temple website a jobseeker in their twenties built with AI and posted on Threads and Instagram on 26 October 2026.",
+    "aliases": [
+     "Sansa",
+     "Online Sansa",
+     "Sansa online temple"
+    ],
+    "usage_note": "Said when you're worn out at work or school and want a short break, as in 'Off to Sansa for a bit.' The joke is that you don't actually have to go to a temple.",
+    "caution": "It is a personal website, not run by a real temple or Buddhist order. There are reports of a coin named after it cashing in on its popularity, so use the official address.",
+    "usage_examples": [
+     {
+      "text": "I'll go to Sansa over lunch and do 108 bows.",
+      "situation": "When a long meeting gives you a headache"
+     },
+     {
+      "text": "Let's cool our heads at the online temple. I'll save you a cushion.",
+      "situation": "When a friend is down about exam results"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; summary over 120; description dropped countries and recruitment detail, assumed maker's gender"
+  },
+  {
+   "short_id": "3zt72kgw",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "description": "「サンサ(山寺)」はログインやインストールなしでリンクを押すだけで森の中の法堂に入り、小僧キャラクターで合掌し、礼拝し、木魚を叩き、数珠を回し、読経を聞けるウェブサイト。ほかの利用者との会話や競争はない。作ったのは英文学を専攻した26歳の就活生で、下半期の公開採用で書類選考の不合格が続いた日にAIコーディングツールCodexに寺を作ってほしいと頼み、30分足らずで最初の版を作ったという。2026年10月26日にThreadsとInstagramで公開されると、3日で60万人、1週間で累計100万人が訪れた。座布団が足りず「法堂の順番待ち」が起き、座布団は20枚から1万枚に増えた。訪問者の2割はベトナム・台湾・タイなど海外からで、サンサをまねたオンライン教会や追悼館、ヨガ教室も相次いで現れた。仕事で疲れたときに「オンライン寺で心を落ち着けよう」のように、少し休みに行くという意味で使う。",
+    "aliases": [
+     "サンサ",
+     "オンラインサンサ",
+     "サンサ オンライン寺"
+    ],
+    "usage_note": "会社や学校で疲れたとき、少し休んでくるという意味で「サンサ行ってくる」のように言う。実際に寺へ行かなくてもいいところが笑いどころ。",
+    "caution": "実在の寺院や仏教宗派が運営するものではなく、個人が作ったウェブサイトである。人気に便乗して名前を使ったコインが出たという話もあるので、公式アドレスからアクセスする。",
+    "usage_examples": [
+     {
+      "text": "昼休みにサンサで108拝してくるね。",
+      "situation": "会議が長引いて頭が痛いとき"
+     },
+     {
+      "text": "オンライン寺で心を落ち着けよう。座布団ひとつ取っておくね。",
+      "situation": "友達が試験の結果で落ち込んでいるとき"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; recruitment detail dropped"
+  },
+  {
+   "short_id": "3zt72kgw",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "“山寺”是一个无需登录或安装、点开链接就能进入林中佛堂的网站，用户以小和尚角色合掌、礼拜、敲木鱼、转念珠、听诵经，没有与其他用户聊天或竞争的功能。制作者是一名主修英语文学的26岁求职者，据其介绍，在下半年公开招聘中简历接连落选的那天，请AI编程工具Codex帮忙建一座寺，不到30分钟就做出了第一版。2026年10月26日在Threads和Instagram公开后，三天有60万人、一周累计100万人到访。因为蒲团不够出现了“佛堂排队”，蒲团从20个增加到1万个。20%的访客来自越南、台湾、泰国等海外，模仿山寺的线上教堂、追悼馆、瑜伽馆也相继出现。工作累了时，人们会说“去线上寺庙静静心吧”，表示去短暂休息一下。",
+    "aliases": [
+     "山寺",
+     "线上山寺",
+     "山寺线上寺庙"
+    ],
+    "usage_note": "在公司或学校累了、想去短暂休息一下时，会说“去一趟山寺”。不用真的去寺庙这一点就是笑点。",
+    "caution": "这不是真正的寺庙或佛教宗派运营的地方，而是个人制作的网站。有消息称有人趁热度推出了借用其名称的代币，请通过官方网址访问。",
+    "usage_examples": [
+     {
+      "text": "午休时去山寺做个108拜再回来。",
+      "situation": "会议拖太久、头疼的时候"
+     },
+     {
+      "text": "去线上寺庙静静心吧，我先帮你占个蒲团。",
+      "situation": "朋友因考试成绩而郁闷的时候"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; recruitment detail dropped"
+  },
+  {
+   "short_id": "3zt72kgw",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "「山寺」是一個不用登入或安裝、點開連結就能進入林中佛堂的網站，使用者以小沙彌角色合掌、禮拜、敲木魚、轉念珠、聽誦經，沒有與其他使用者聊天或競爭的功能。製作者是一名主修英語文學的26歲求職者，據本人表示，在下半年公開招募中履歷接連落選的那天，請AI程式設計工具Codex幫忙蓋一座寺，不到30分鐘就做出第一版。2026年10月26日在Threads和Instagram公開後，三天有60萬人、一週累計100萬人造訪。因為蒲團不夠出現「佛堂排隊」，蒲團從20個增加到1萬個。20%的訪客來自越南、台灣、泰國等海外，模仿山寺的線上教會、追思館、瑜伽教室也陸續出現。工作累了時，大家會說「去線上寺廟靜靜心吧」，表示去稍微休息一下。",
+    "aliases": [
+     "山寺",
+     "線上山寺",
+     "山寺線上寺廟"
+    ],
+    "usage_note": "在公司或學校累了、想去稍微休息一下時，會說「去一下山寺」。不用真的跑去寺廟這一點就是笑點。",
+    "caution": "這不是真正的寺廟或佛教宗派經營的地方，而是個人製作的網站。有消息指出有人趁熱度推出借用其名稱的代幣，請透過官方網址連線。",
+    "usage_examples": [
+     {
+      "text": "午休去山寺做個108拜再回來。",
+      "situation": "會議拖太久、頭很痛的時候"
+     },
+     {
+      "text": "去線上寺廟靜靜心吧，我先幫你占個蒲團。",
+      "situation": "朋友因為考試結果心情低落的時候"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; recruitment detail dropped"
+  },
+  {
+   "short_id": "4yfes3nd",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Around 2003, Gwiyeoni's emoticon-filled internet novel 'That Guy Was Cool' (그놈은 멋있었다) swept Korean teens."
+   },
+   "note": "summary over 120 chars"
+  },
+  {
+   "short_id": "4yfes3nd",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "絵文字と型破りな語り口のネット小説『あの男は素敵だった』（그놈은 멋있었다）が2003年ごろ10代を席巻した現象",
+    "description": "ペンネーム「クィヨニ（귀여니）」で活動した10代の作家によるネット小説『あの男は素敵だった』（그놈은 멋있었다）が書籍化され、中高生の間で大流行した現象。2003年、『文化日報』は、生徒たちがこの本を読まないと会話に入れないほどだとして「クィヨニ・シンドローム」と呼んだ。文の中に絵文字をそのまま入れたり、「그. 런. 데.」（「でも」を一字ずつ区切る書き方）のように区切って書いたりと既存の文法を崩す文体が特徴で、『新東亜』の評論は、言語破壊の論争と10代の感性を併せて指摘した。作品は映画化もされた。今では、絵文字だらけの気恥ずかしい文章を「クィヨニ体」と呼んだり、2000年代のネット小説の感性の象徴として呼び出したりする。"
+   },
+   "note": "summary over 60; publication names guessed in katakana (文化日報/新東亜); Korean sample left unglossed"
+  },
+  {
+   "short_id": "4yfes3nd",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "title": "“可爱淘现象”（귀여니 신드롬）",
+    "summary": "以表情符号与破格语气写成的网络小说《那小子真帅》席卷青少年的2003年前后现象",
+    "description": "以笔名“可爱淘”（귀여니）活动的十几岁作家所写的网络小说《那小子真帅》（그놈은 멋있었다）出书后，在初高中生之间大为流行的现象。2003年《文化日报》称，学生不读这本书就插不上话，并称之为“可爱淘现象”。其文体特点是把表情符号直接放进句子里，还把词断开写成“그. 런. 데.”（相当于“可. 是. 呢.”），打破既有语法，《新东亚》的评论也同时指出了语言破坏争议与十几岁人群的感性密码。作品还被拍成了电影。如今用“可爱淘体”来称呼满是表情符号、令人尴尬的句子，或把它作为2000年代网络小说感性的象征来召唤。",
+    "origin": "笔名“可爱淘”的网络小说《那小子真帅》2003年出版后，在十几岁人群中大为流行而得名。",
+    "aliases": [
+     "可爱淘体",
+     "可爱淘小说",
+     "귀여니 신드롬"
+    ],
+    "usage_examples": [
+     {
+      "text": "这句完全是可爱淘体哈哈哈，只要再加表情符号就完成了",
+      "situation": "看到朋友的感性文字时"
+     },
+     {
+      "text": "初中时偷偷读可爱淘小说的人，举手",
+      "situation": "SNS 回忆帖"
+     }
+    ]
+   },
+   "note": "author and novel have established Chinese names (可爱淘, 那小子真帅); '可爱妮' was a guess and the novel title was left in Hangul; Hangul in examples"
+  },
+  {
+   "short_id": "4yfes3nd",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "title": "可愛淘熱潮（귀여니 신드롬）",
+    "summary": "可愛淘以表情符號和破格文體寫的網路小說《那小子真帥》，在2003年前後席捲青少年的現象。",
+    "description": "以筆名「可愛淘」（귀여니）活動的十幾歲作家所寫的網路小說《那小子真帥》（그놈은 멋있었다）出版成書後，在國高中生之間大為流行的現象。2003年《文化日報》說，學生如果沒讀這本書就融不進話題，稱之為「可愛淘熱潮」。文句中直接放入表情符號，並像「그. 런. 데.」（相當於「可. 是. 呢.」）這樣斷開寫，是打破既有文法的文體特色，《新東亞》評論則同時指出語言破壞的爭議與青少年的感性密碼。作品也被拍成了電影。如今，把滿是表情符號、令人起雞皮疙瘩的句子稱為「可愛淘體」，或用來喚起2000年代網路小說感性的象徵。",
+    "origin": "筆名「可愛淘」的網路小說《那小子真帥》2003年出版後，在青少年之間大為流行而得名。",
+    "aliases": [
+     "可愛淘體",
+     "可愛淘小說",
+     "귀여니 신드롬"
+    ],
+    "usage_examples": [
+     {
+      "text": "這句話完全是可愛淘體哈哈哈，再加點表情符號就完成了",
+      "situation": "朋友的感性文字"
+     },
+     {
+      "text": "國中時偷偷看可愛淘小說的人，舉手",
+      "situation": "SNS 回憶文"
+     }
+    ]
+   },
+   "note": "summary over 60; established Taiwan names 可愛淘 / 那小子真帥 instead of romanization and Hangul title; Hangul in examples"
+  },
+  {
+   "short_id": "6ut5g2xw",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "A blend of 'tteokjip' (rice cake shop) and 'pilgrimage': a food tour of famous rice cake shops across the country.",
+    "description": "A new word that combines 'tteokjip' (rice cake shop) and 'pilgrimage', meaning a food tour visiting famous rice cake shops across the country. In February 2024, Kyunghyang Shinmun reported that as rice cakes became a hot item among young people, the words 'tteok-peunreon' (rice cake open-run), 'tteok-keting' (rice cake ticketing, i.e. scrambling to buy them like concert tickets), and 'tteok-jisullye' were coined. In 2026, an article on the open-run lines for glutinous rice cakes explained why tteok-jisullye is trending. It is used to refer to visits to rice cake shops, including lining up to buy."
+   },
+   "note": "summary over 120; 떡케팅 is from 'ticketing', not 'marketing'"
+  },
+  {
+   "short_id": "6ut5g2xw",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "description": "餅屋と聖地巡礼を合わせた新語で、全国の有名な餅屋を訪ね歩くグルメ探訪を意味する。2024年2月、京郷新聞（경향신문）は、餅が若い世代のホットアイテムとして浮上し、「餅オープンラン（떡픈런）」「餅チケッティング（떡케팅、チケット争奪戦のように餅を買うこと）」とともに「餅めぐり（떡지순례）」という言葉が生まれたと紹介した。2026年には、もち米餅（찹쌀떡）のオープンランの行列を扱う記事で、餅めぐりが流行する理由を指摘した。使うときは、餅屋を訪れて行列に並ぶ訪問を指す言葉として使えばよい。"
+   },
+   "note": "'餅ケティング' unclear; 떡케팅 is from 'ticketing'"
+  },
+  {
+   "short_id": "6ut5g2xw",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "由“年糕铺”与“圣地巡礼”合成的新词，指走访全国知名年糕店的美食探访。2024年2月《京乡新闻》（경향신문）介绍，随着年糕在年轻人中成为热门商品，与“떡픈런（年糕开门冲）”“떡케팅（年糕抢购，像抢票一样）”一起出现了“떡지순례（年糕朝圣）”一词。2026年，在报道糯米年糕排队潮的文章中，指出了年糕朝圣流行的原因。使用时，指去年糕铺排队拜访的行为即可。",
+    "origin": "作为2024年年糕热潮中出现的新词被介绍。2026年随着糯米年糕排队潮，再度被使用。",
+    "usage_examples": [
+     {
+      "text": "这个周末去年糕朝圣吧，跑三家年糕店",
+      "situation": "群聊"
+     },
+     {
+      "text": "今天的年糕朝圣🍡 糯米年糕三个认证",
+      "situation": "SNS 文案"
+     }
+    ]
+   },
+   "note": "떡케팅 mistranslated as 'marketing' (it is from 'ticketing'); Hangul left in examples; ungrammatical origin"
+  },
+  {
+   "short_id": "6ut5g2xw",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "年糕店（떡집）與聖地巡禮（성지순례）合成的新詞，指走訪全國各地知名年糕店的美食巡禮。2024年2月《京鄉新聞》（경향신문）報導，隨著年糕在年輕族群中成為熱門商品，出現了「떡픈런」（年糕開門衝）、「떡케팅」（像搶票一樣搶年糕）與「떡지순례」（年糕朝聖）等說法。2026年，一篇討論糯米年糕排隊搶購潮的報導中也分析了年糕朝聖流行的原因。使用時，指的是造訪年糕店、排隊購買的行程。",
+    "usage_examples": [
+     {
+      "text": "這週末去年糕朝聖吧，逛三家年糕店",
+      "situation": "群組聊天室"
+     },
+     {
+      "text": "今天的年糕朝聖 🍡 糯米年糕三個認證",
+      "situation": "SNS 文案"
+     }
+    ]
+   },
+   "note": "Hangul terms left without gloss in description and examples"
+  },
+  {
+   "short_id": "825zwnk4",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "An AI-sung song that topped Melon in Nov 2026 via short-form videos; its title became a self-mocking question.",
+    "description": "This is the title of a rock ballad released in June 2026 by the music creator Meomuru (머무르). The lyrics compare the adult you imagined as a child with yourself now, still living with anxiety and worries. Meomuru planned the song and wrote the lyrics, and the vocal was made with the generative music AI Suno. From September it spread by word of mouth as Reels and Shorts background music, climbing to No. 3 on the Melon Top 100 on 15 October and reaching No. 2 on YouTube Music's Korea popular songs chart. As of 5 p.m. on 13 November it topped the Melon Top 100, ahead of RESCENE's 'With' and A2O LITE's 'NEON', which was reported as the first time a song composed and sung with AI reached the top of that chart. When it also won first place on a terrestrial TV music show at the end of November on digital-music scores alone, singer Kim Jae-joong said he felt 'so sorry for the artists who actually sweat and work hard', and the debate over AI music grew. On Reels, templates that swap another word into the 'dreamed of' slot of the title circulate, and people use it by tossing out the title as a question and adding a realistic answer.",
+    "aliases": [
+     "Meomuru - Have You Become the Adult You Dreamed Of",
+     "머무르 꿈꾸던 어른이 되었나요"
+    ],
+    "usage_note": "Used to tease your own situation: toss out the title as a question, then immediately add a realistic answer. It fits year-end reflection posts and commute grumbling.",
+    "caution": "Because it is an AI-made song, debates continue over how royalties are shared and whether music charts are fair. When introducing the song, don't describe it as if a human singer sang it.",
+    "usage_examples": [
+     {
+      "text": "Have you become the adult you dreamed of? No, I've become an adult who missed the last train.",
+      "situation": "When you miss the last train after working late"
+     },
+     {
+      "text": "You became the adult you dreamed of. I'm still an adult who only dreams.",
+      "situation": "When a friend posts a year-end reflection"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; summary over 120; description dropped YouTube Music No. 2, the 13 Nov 5 p.m. rivals, 'digital scores only', Kim Jae-joong's quote and the template usage"
+  },
+  {
+   "short_id": "825zwnk4",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "AIボーカルのモムルの曲がショート動画BGMで広まり2026年11月にメロン1位、自虐の問いかけミームになった言葉",
+    "description": "音楽クリエイターのモムル（머무르）が2026年6月に発表したロックバラード「夢見た大人になれましたか?」のタイトル。子どもの頃に思い描いた大人の姿と、今も不安や悩みを抱えて生きる自分を比べる歌詞で、企画と作詞はモムルが担当し、ボーカルは生成AI音楽サービスSunoで作った。9月からリール・ショートのBGMとして口コミで広まり、10月15日にメロンTOP100で3位まで上昇し、YouTube Musicの韓国人気曲チャートでは2位になった。11月13日午後5時時点では、RESCENE（리센느）の「With」とA2O LITEの「NEON」を抑えてメロンTOP100の1位になり、AIで作曲と歌唱をした曲が同チャートの首位に立ったのは初めてと報じられた。11月末には地上波の音楽番組でも音源スコアだけで1位となり、歌手キム・ジェジュンが「実際に汗を流して努力したアーティストの方々がとても気の毒だ」と述べるなど、AI音楽をめぐる議論にも広がった。リールではタイトルの「夢見た」の部分を別の言葉に置き換えたテンプレートが出回り、タイトルを問いかけのように投げてから現実的な答えを続ける形で使う。",
+    "aliases": [
+     "モムル「夢見た大人になれましたか」",
+     "Have You Become the Adult You Dreamed Of",
+     "꿈꾸던 어른이 되었나요"
+    ],
+    "usage_note": "今の自分の境遇を自虐するとき、タイトルを問いかけのように投げてすぐ現実的な答えを付ける。年末の振り返り投稿や通勤中のぼやきによく合う。",
+    "caution": "AIで作った曲のため、著作権使用料の分配や音源チャートの公正性をめぐって議論が続いている。曲を紹介するときは、人間の歌手が歌った曲のように書かない。",
+    "usage_examples": [
+     {
+      "text": "夢見た大人になれましたか? いいえ、終電を逃した大人になりました。",
+      "situation": "残業して終電を逃したとき"
+     },
+     {
+      "text": "君は夢見た大人になったね。僕はまだ夢を見てるだけの大人。",
+      "situation": "友達が年末の振り返り投稿をしたとき"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; summary over 60; description dropped chart and controversy details"
+  },
+  {
+   "short_id": "825zwnk4",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "这是音乐创作者Meomuru（머무르）2026年6月发布的摇滚抒情曲的歌名。歌词把小时候想象中的大人模样，与如今仍怀着不安和烦恼生活的自己相比较。企划和作词由Meomuru完成，人声由生成式AI音乐服务Suno制作。歌曲从9月起作为Reels和Shorts背景音乐口碑走红，10月15日升至Melon TOP100第3名，在YouTube Music韩国热门歌曲榜上排名第2。以11月13日下午5点为准，它超越RESCENE的《With》和A2O LITE的《NEON》登上Melon TOP100第1名，报道称这是首次有用AI作曲和演唱的歌曲登顶该榜。11月底它又仅凭音源分数在地面波电视台音乐节目中拿下第一，歌手金在中表示“真正流汗努力的艺人们太让人心疼了”，进一步引发关于AI音乐的争论。Reels上流行把歌名中“梦想中”换成其他词的模板，人们把歌名当作问题抛出，再接上现实的回答。",
+    "aliases": [
+     "Meomuru《你成为梦想中的大人了吗》",
+     "Have You Become the Adult You Dreamed Of",
+     "꿈꾸던 어른이 되었나요"
+    ],
+    "usage_note": "自嘲现状时，把歌名当作问题抛出，紧接着给出现实的回答。很适合年终总结帖或上班路上的吐槽。",
+    "caution": "因为是用AI制作的歌曲，围绕著作权使用费分配和音源榜单公平性的争论仍在持续。介绍这首歌时，不要写得像是真人歌手演唱的。",
+    "usage_examples": [
+     {
+      "text": "你成为梦想中的大人了吗？没有，我成了错过末班车的大人。",
+      "situation": "加班错过末班车时"
+     },
+     {
+      "text": "你成了梦想中的大人啊。我还是只会做梦的大人。",
+      "situation": "朋友发了年终总结帖时"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; description dropped chart and controversy details"
+  },
+  {
+   "short_id": "825zwnk4",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "這是音樂創作者Meomuru（머무르）2026年6月發表的搖滾抒情曲的歌名。歌詞把小時候想像中的大人模樣，和現在仍帶著不安與煩惱生活的自己相比較。企劃和作詞由Meomuru完成，人聲由生成式AI音樂服務Suno製作。歌曲從9月起作為Reels和Shorts背景音樂口耳相傳走紅，10月15日升至Melon TOP100第3名，在YouTube Music韓國熱門歌曲榜上拿下第2名。以11月13日下午5點為準，它擊敗RESCENE的〈With〉和A2O LITE的〈NEON〉登上Melon TOP100第1名，報導稱這是首次有用AI作曲和演唱的歌曲登頂該榜。11月底又只憑音源分數在無線電視台音樂節目拿下第一，歌手金在中表示「真正流汗努力的藝人們實在太令人心疼了」，進一步引發關於AI音樂的爭論。Reels上流傳把歌名中「夢想中」換成其他詞的模板，大家把歌名當作問題拋出，再接上現實的回答。",
+    "aliases": [
+     "Meomuru〈你成為夢想中的大人了嗎〉",
+     "Have You Become the Adult You Dreamed Of",
+     "꿈꾸던 어른이 되었나요"
+    ],
+    "usage_note": "自嘲現況時，把歌名當作問題拋出，緊接著給出現實的回答。很適合年底回顧文或上班路上的抱怨。",
+    "caution": "因為是用AI製作的歌曲，關於著作權使用費分配和音源排行榜公平性的爭論仍在持續。介紹這首歌時，不要寫得像是真人歌手唱的。",
+    "usage_examples": [
+     {
+      "text": "你成為夢想中的大人了嗎？沒有，我成了錯過末班車的大人。",
+      "situation": "加班錯過末班車時"
+     },
+     {
+      "text": "你成了夢想中的大人耶。我還是只會做夢的大人。",
+      "situation": "朋友發了年底回顧文時"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; description dropped chart and controversy details"
+  },
+  {
+   "short_id": "8ccs2jws",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "A 2026 SNS meme calling Danjong 'oppa' like an idol after the 10-million-viewer film 'The Man Who Lived With the King'."
+   },
+   "note": "summary over 120 chars"
+  },
+  {
+   "short_id": "8ccs2jws",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "8ccs2jws",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "千万观众电影《与王同住的男人》大热后，把端宗当偶像来称呼的2026年SNS梗。",
+    "description": "随着《与王同住的男人》（왕과 사는 남자）成为2026年首部观影人次破千万的电影，在SNS上扩散开来的梗。把电影中描绘的朝鲜第6代君主端宗（演员朴志训饰）像偶像一样称作“端宗哥哥”“端宗抱抱我”的帖子广为流传，也出现了寻访电影人物真实墓地与史迹并留下感想的“线上圣地巡礼”内容。把历史上的国王当作追星对象的玩法，被介绍为MZ世代的新文化现象。电影的恶搞还延伸到地方政府宣传，大邱达城郡让公务员扮成端宗等剧中人物拍摄的《住在六臣祠的男人》（육신사에 사는 남자）视频，YouTube播放量超过14万次，并获得了地方政府宣传大奖。",
+    "origin": "2026年2月电影《与王同住的男人》大热时，观众在SNS上把朴志训饰演的端宗称为“端宗哥哥”，由此流传开来。",
+    "aliases": [
+     "端宗抱抱我",
+     "《与王同住的男人》梗",
+     "왕사남 밈"
+    ],
+    "usage_examples": [
+     {
+      "text": "因为端宗哥哥，得去宁越做圣地巡礼了",
+      "situation": "看完电影后的群聊"
+     },
+     {
+      "text": "拿到试卷的我的表情 = 《与王同住的男人》里端宗的结局",
+      "situation": "考试期间SNS"
+     }
+    ]
+   },
+   "note": "육신사 is 六臣祠 not 肉身祠; Park Ji-hoon is 朴志训 (not 朴知勋) and Korean '배우' left in text; garbled film title 王与生活的男人"
+  },
+  {
+   "short_id": "8ccs2jws",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "千萬觀眾電影《與王同住的男人》大賣後，把端宗當偶像來稱呼的2026年 SNS 梗。",
+    "description": "2026年成為首部突破千萬觀眾的電影《與王同住的男人》（왕과 사는 남자）大賣後，在 SNS 上流傳的梗。電影中描寫的朝鮮第六代國王端宗（演員朴志訓 飾），被當作偶像來追捧，像「端宗哥哥」（단종 오빠）、「端宗抱抱我」（단종 나 안아）之類的貼文大量出現。也出現了尋訪電影人物實際墓地與史蹟並留下心得的「線上聖地巡禮」內容。把歷史上的國王當作粉絲熱情對象的玩法，被介紹為 MZ 世代的新文化現象。電影的惡搞還延伸到地方政府的宣傳，大邱達城郡讓公務員扮成端宗等角色拍攝的《住在六臣祠的男人》（육신사에 사는 남자）影片，YouTube 觀看數超過14萬，還獲得了地方政府宣傳大獎。",
+    "origin": "2026年2月電影《與王同住的男人》大賣時，觀眾在 SNS 上稱呼朴志訓演的端宗為「端宗哥哥」而開始流傳。"
+   },
+   "note": "Park Ji-hoon is 朴志訓 (not 朴智勳) and Korean '배우' left in text; film title left in Hangul"
+  },
+  {
+   "short_id": "9ryyw3kv",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "description": "In 2012, the puzzle game 'Anipang', linked to KakaoTalk, required one heart per game, and hearts could be received as gifts from friends. So begging acquaintances to send hearts, or sending hearts to anyone at all, became part of daily life. Late-night heart notifications from people you rarely heard from became common, and the press called them 'heart spam'. When teens offered hearts to their seniors, or office workers made sure to send hearts to their bosses, it was called 'heart shuttle', after 'bread shuttle' (being made to run errands like fetching bread for others). The developer and Kakao eventually added a feature to refuse incoming hearts."
+   },
+   "note": "mistranslated 'people who had been quiet late at night' and 'stocked hearts'; unexplained 'bread shuttle'"
+  },
+  {
+   "short_id": "9ryyw3kv",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "9ryyw3kv",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "2012年与 KakaoTalk（카카오톡）联动的益智游戏《Anipang（애니팡）》中，每玩一局都要用掉一颗爱心，而爱心可以作为礼物从朋友那里收到。于是，向熟人索要爱心或随便给人发爱心成了日常。深夜收到平时很少联系的人发来的爱心提示成了常事，媒体把这称为“爱心垃圾信息（하트 스팸）”。青少年把爱心献给学长、上班族给上司按时送爱心的事，被比作“面包跑腿（빵 셔틀）”，叫作“爱心跑腿（하트 셔틀）”。开发商与 Kakao 最终增加了拒收爱心的功能。",
+    "aliases": [
+     "爱心跑腿",
+     "Anipang爱心跑腿",
+     "하트 셔틀"
+    ]
+   },
+   "note": "company is Kakao, not KakaoTalk; aliases mistranslated 셔틀 as 'asking' (description itself uses 跑腿); awkward phrasing"
+  },
+  {
+   "short_id": "9ryyw3kv",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "2012年與 KakaoTalk 連動的拼圖遊戲《Anipang》（애니팡）中，玩一局需要一個愛心，而愛心可以從朋友那裡當作禮物收到。於是向熟人索要愛心、隨便傳愛心給別人，就成了日常。半夜突然收到平常很少聯絡的人的愛心通知很常見，媒體稱之為「愛心垃圾訊息（하트 스팸）」。學生把愛心獻給學長、上班族向上司送愛心的事，被比作「買麵包跑腿（빵 셔틀）」，稱為「愛心跑腿（하트 셔틀）」。開發公司與 Kakao 最終新增了拒收愛心的功能。",
+    "origin": "2012年夏天推出的 KakaoTalk 遊戲《Anipang》爆紅，形成互送愛心的文化。當年9至10月媒體接連報導「愛心垃圾訊息」、「愛心跑腿」。",
+    "caution": "「愛心跑腿」當時是指青少年之間強迫他人的行為，不要用在輕視真正的霸凌的脈絡中。",
+    "aliases": [
+     "愛心跑腿",
+     "Anipang 愛心跑腿",
+     "애니팡 하트 셔틀"
+    ]
+   },
+   "note": "'shuttle' rendered literally as 穿梭 (meaningless; it means errand-running 跑腿); company is Kakao, not KakaoTalk"
+  },
+  {
+   "short_id": "bhpsehh2",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Park Myung-soo's comedy style on Infinite Challenge and other variety shows: abruptly yelling at and cornering others."
+   },
+   "note": "summary over 120 chars"
+  },
+  {
+   "short_id": "bhpsehh2",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "description": "お笑い芸人のパク・ミョンス（박명수）が、MBC『無限挑戦』（무한도전）やSBSのバラエティショーで見せたギャグのスタイル。間抜けに崩れるこれまでのギャグとは違い、『口を閉じろ！』『どこで何をしていたやつだ！ 根本がなってない、根本が』のような言葉で、出演者たちにいきなり怒鳴りつけるのが笑いのポイントだった。2007年には、笑えもしない怒鳴りに視聴者が笑うとして、怒鳴りギャグがお笑い界に広まったという分析記事も出た。パク・ミョンスは後に、『伝統の怒鳴り』イ・ギョンギュ（이경규）の前で『新興の怒鳴り』で張り合っていた時代を振り返ったこともある。今では友達同士でわざと大声を出してふざけるときに、この言葉を使う。",
+    "usage_examples": [
+     {
+      "text": "なんでこんなに遅れたんだ！ 根本がなってない、根本が！（怒鳴りギャグです）",
+      "situation": "友達が遅刻したとき"
+     },
+     {
+      "text": "宿題やってない人、誰だ！ パク・ミョンスの怒鳴りギャグ入ります",
+      "situation": "グループチャット"
+     }
+    ]
+   },
+   "note": "catchphrase 근본이 없어 ('no roots/pedigree') rendered as 礼儀がない ('no manners')"
+  },
+  {
+   "short_id": "bhpsehh2",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "喜剧演员朴明洙（박명수）在MBC《无限挑战》与SBS综艺节目中展示的喜剧方式。与把自己弄得傻乎乎的传统喜剧不同，他用“闭嘴！”“你是从哪儿冒出来的家伙！没有根本，根本都没有！”之类的话，劈头盖脸地训斥出演者，这是笑点所在。2007年甚至出现分析报道称，观众是在笑“根本不好笑的”怒吼，怒吼喜剧在喜剧界蔓延开来。朴明洙后来也回顾过，自己曾以“新兴怒吼”对抗“传统怒吼”Lee Kyung-kyu（이경규）的时期。如今朋友之间故意大声嚷嚷开玩笑时，就用这个说法。",
+    "origin": "出自2000年代中期在SBS《X-Man》（X맨-당연하지）中大放异彩、之后延续到MBC《无限挑战》的朴明洙怒吼角色。"
+   },
+   "note": "guessed hanja name for Lee Kyung-kyu (李景奎); Hangul show title in origin; garbled sentence about traditional/new scolding"
+  },
+  {
+   "short_id": "bhpsehh2",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Park Myung-soo（박명수）在《無限挑戰》等綜藝中不由分說大聲斥責、把對方逼到角落的搞笑風格。",
+    "description": "藝人 Park Myung-soo（박명수）在 MBC《無限挑戰》與 SBS 綜藝節目中展現的搞笑方式。與傳統那種把自己搞得傻呼呼的搞笑不同，他的笑點在於不由分說地對來賓大聲斥責，例如「閉嘴！」、「你是在哪裡做什麼的傢伙！沒有根本啊，根本！」等。2007年，還出現了分析文章，說觀眾笑的正是那種「根本不好笑的斥責」，並指出「斥罵搞笑」已在搞笑界流行開來。Park Myung-soo 後來也曾回顧，自己當年以「新興斥罵」對抗「傳統斥罵」Lee Kyung-kyu（이경규）的時期。如今朋友之間故意大聲嗆對方開玩笑時，會這樣稱呼那種語氣。",
+    "origin": "2000年代中期，Park Myung-soo 在 SBS《X-Man》（X맨-당연하지）中嶄露頭角，之後延續到 MBC《無限挑戰》的斥罵角色。"
+   },
+   "note": "Infinite Challenge left as Hangul 《무한도전》 instead of established 《無限挑戰》; garbled sentence about traditional/new scolding"
+  },
+  {
+   "short_id": "e9zf42th",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Park Jin-young's 'K-pop Star' judging line 'When singing, it should be half air, half sound', widely parodied."
+   },
+   "note": "summary over 120 chars"
+  },
+  {
+   "short_id": "e9zf42th",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "パク・ジニョンが『K-POPスター』の審査で言った「歌うときは空気半分、音半分」がパロディで広まったミーム"
+   },
+   "note": "summary over 60 chars"
+  },
+  {
+   "short_id": "e9zf42th",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "朴振英在《K-pop Star》中说的评语“唱歌时要气声一半、声音一半”被戏仿而流传的梗。",
+    "description": "SBS选秀节目《K-pop Star》（K팝스타）第一季中，评委朴振英（박진영）对参赛者说“唱歌时应该有一半气声、一半声音”的评语。这种说法受到观众关注，各类综艺节目中的歌手、演员、艺人纷纷模仿，引起话题。2012年11月第二季发布会上，朴振英表示“气声半声音半”不是他自己创造的，而是从音乐老师那里学来的，并说这次不会再做这种评语。如今评价歌唱实力或模仿朴振英时，仍在使用。",
+    "origin": "SBS《K-pop Star》第一季（2011~2012）中朴振英的评语。"
+   },
+   "note": "show title left in Hangul 《K팝스타》"
+  },
+  {
+   "short_id": "e9zf42th",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Park Jin-young在《K-Pop Star》評語中說「唱歌時要一半空氣、一半聲音」，被惡搞而流傳的迷因。",
+    "description": "SBS 選秀節目《K-Pop Star》（K팝스타）第1季中，評審 Park Jin-young（박진영）對參賽者說「唱歌時應該要有一半空氣、一半聲音」的評語而來。這句話引起觀眾注意，各種綜藝出演的歌手、演員、喜劇演員紛紛模仿，成為話題。Park Jin-young 在2012年11月第2季記者會中表示，「一半空氣一半聲音」並非他原創，而是從音樂老師那裡學來的，並說這次不會再做這樣的評語。如今評論歌唱實力或模仿 Park Jin-young 時，仍會用到這句話。",
+    "origin": "SBS《K-Pop Star》第1季（2011～2012）中 Park Jin-young 的評語。"
+   },
+   "note": "show title left in Hangul 《K팝스타》; 'imitating Park Jin-young' turned into 'imitating judges'"
+  },
+  {
+   "short_id": "ftx8z7bz",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Dazed home-shopping host Ahn Eo-beong's (Ahn Sang-tae) opener on 'Gag Concert', a national catchphrase of the mid-2000s.",
+    "aliases": [
+     "Ahn Eo-beong",
+     "Ma-de In",
+     "자~ 빠져봅시다"
+    ]
+   },
+   "note": "summary over 120 chars; alias 'Made In' lost the 마데 인 misreading pun"
+  },
+  {
+   "short_id": "ftx8z7bz",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "title": "「さあ、ハマってみましょう」 (빠져봅시다)",
+    "summary": "『ギャグコンサート』のぼんやりしたショッピングホスト、アン・オボンが流行らせた2000年代中盤の国民的流行語",
+    "description": "KBS 2TV『ギャグコンサート』のコーナー「うっかりホームショッピング（깜빡 홈쇼핑）」で、お笑い芸人アン・サンテ（안상태）が演じた、ぼんやりしたショッピングホスト「アン・オボン（안어벙）」の流行語。どんよりした視線と飄々とした話し方で「さあ〜、ハマってみましょう」と商品紹介を始める場面が人気になり、商品の『Made in』を『マデ・イン（마데 인）』と読む言葉遊びも一緒に広まった。アン・サンテはこのコーナーでKBS芸能大賞のコメディ部門の新人賞と最優秀コーナー賞を受賞し、メディアは『ハマってみましょう』を『国民的流行語』として紹介した。2005年の流行語のまとめでも、平凡な文が爆発的な人気を得た例として挙げられた。何かに没頭しようと勧めるときに、ふざけて使う。",
+    "origin": "KBS『ギャグコンサート』のコーナー「うっかりホームショッピング」でアン・サンテが演じたショッピングホスト、アン・オボンのせりふから生まれた。",
+    "aliases": [
+     "どっぷりハマってみましょう",
+     "アン・オボン（안어벙）",
+     "빠져봅시다"
+    ]
+   },
+   "note": "summary over 60; title wrongly added うっかり; 안어벙 is アン・オボン not アン・オベン; Gag Concert is ギャグコンサート"
+  },
+  {
+   "short_id": "ftx8z7bz",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "《搞笑演唱会》迷糊购物主持人“安呆呆”带火的2000年代中期全民流行语",
+    "description": "KBS 2TV《搞笑演唱会》（개그콘서트）的“迷糊购物”（깜빡 홈쇼핑）单元中，喜剧演员Ahn Sang-tae（안상태）饰演的迷糊购物主持人“安呆呆”（안어벙）的流行语。他用迷茫的眼神与悠然的语气，以“자~ 빠져 봅시다”（来，沉浸进去吧）开始介绍商品，这一幕大受欢迎；把商品上的“Made in”读成“ma-de in”（마데 인）的谐音梗也一起流行。Ahn Sang-tae凭借这个单元获得了KBS演艺大赏喜剧部门新人奖与最优秀单元奖，媒体也把“来，沉浸进去吧”称为“全民流行语”。在2005年流行语盘点中，它也被列为平凡句子获得爆炸性人气的例子。用于俏皮地劝大家一起沉浸在某件事中时。",
+    "origin": "出自KBS《搞笑演唱会》“迷糊购物”单元中Ahn Sang-tae饰演的购物主持人安呆呆的台词。",
+    "usage_examples": [
+     {
+      "text": "来~让我们沉浸到这个季度的业绩里吧",
+      "situation": "发表开始时"
+     },
+     {
+      "text": "开始追剧了。来，沉浸进去吧",
+      "situation": "向朋友推荐电视剧"
+     }
+    ]
+   },
+   "note": "summary over 60; Gag Concert has established name 搞笑演唱会; guessed hanja 安相太; untranslated Hangul pun"
+  },
+  {
+   "short_id": "ftx8z7bz",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "KBS《搞笑演唱會》「迷糊購物」中，呆呆的購物主持人「安呆」掀起的2000年代中期全民流行語。",
+    "description": "KBS 2TV《搞笑演唱會》（개그콘서트）單元「迷糊購物」（깜빡 홈쇼핑）中，由喜劇演員 Ahn Sang-tae（안상태）所飾演、呆呆的購物節目主持人「安呆」（안어벙）的流行語。他以恍惚的眼神與悠哉的語氣，用「자～ 빠져 봅시다」（來，我們沉浸吧）開始介紹商品，這一幕大受歡迎；把商品上的「Made in」讀成「ma-de in」（마데 인）的文字遊戲也一起流傳。Ahn Sang-tae 憑這個單元獲得 KBS 演藝大賞喜劇部門新人獎與最佳單元獎，媒體也把「來，沉浸吧」稱為「全民流行語」。在2005年流行語盤點中，也被列為平凡的句子獲得爆發性人氣的例子。如今要邀請大家一起沉浸於某件事或某個內容時，會開玩笑地這樣說。",
+    "origin": "KBS《搞笑演唱會》單元「迷糊購物」中，Ahn Sang-tae（안상태）所飾演主持人安呆的台詞。"
+   },
+   "note": "show/segment names left in Hangul; guessed hanja 安尚泰 inconsistent with romanization"
+  },
+  {
+   "short_id": "n7w4an8b",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Jung Chung's (Hwang Jung-min) 'deuruwa' ('come on in') from the elevator fight in 'New World', a meme of daring bravado.",
+    "description": "From the elevator fight scene in the 2013 film 'New World' (신세계), where Jung Chung (Hwang Jung-min) shouts 'Deuruwa, deuruwa!' It's a Jeolla-dialect way of saying 'come in'. Hwang Jung-min later said the line was his ad-lib, and that he asked someone who speaks Jeolla dialect to polish it. As the line became famous, rapper Swings used it in the 'Control' diss battle, and countless parodies appeared. Now it's used when showing confidence before a match, challenge, or competition, or to playfully tell someone to come at you.",
+    "origin": "From the elevator fight scene in the 2013 film 'New World', where Jung Chung (Hwang Jung-min) shouted it. Hwang said the line was an ad-lib.",
+    "aliases": [
+     "Come On, Come On",
+     "New World Deuruwa",
+     "드루와 드루와"
+    ]
+   },
+   "note": "summary over 120; character 정청 is Jung Chung (surname + name), not 'Jung-cheong'"
+  },
+  {
+   "short_id": "n7w4an8b",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "映画『新世界』でチョン・チョン（ファン・ジョンミン）がエレベーター格闘中に叫んだ、かかってこいという虚勢のミーム"
+   },
+   "note": "summary over 60 chars"
+  },
+  {
+   "short_id": "n7w4an8b",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "电影《新世界》中丁青（黄政民饰）在电梯打斗时喊的“过来”，表达有种就来的虚张声势的梗。",
+    "description": "出自2013年电影《新世界》电梯打斗场景中丁青（黄政民饰）喊出的“드루와 드루와”（过来啊过来啊）。这是把“들어와”（进来）用全罗道方言含糊连读的说法，黄政民后来表示，这句台词是他的即兴发挥，并请说全罗道方言的人帮忙打磨得地道。台词出名后，说唱歌手Swings（스윙스）在“Control”diss战中也用了这句话，大量戏仿随之涌现。如今在比赛、挑战或竞争前表现自信，或俏皮地叫对方放马过来时使用。",
+    "origin": "2013年上映的电影《新世界》中丁青（黄政民饰）在电梯打斗场景中的台词。黄政民表示这是即兴发挥。"
+   },
+   "note": "character's established Chinese name is 丁青 (not guessed 郑清); actor given only in Hangul in places"
+  },
+  {
+   "short_id": "n7w4an8b",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "電影《新世界》中丁青（黃政民 飾）在電梯打鬥時喊的「過來」，表現叫對方放馬過來的虛張聲勢。",
+    "description": "2013年電影《新世界》（신세계）電梯打鬥場面中，丁青（黃政民 飾）喊出「드루와 드루와」（過來吧 過來吧）的台詞。是把「들어와」（進來）用全羅道方言含糊連讀的說法。黃政民之後表示這句台詞是他的即興發揮，並請會說全羅道方言的人幫忙修得道地。台詞走紅後，饒舌歌手 Swings（스윙스）在「Control」的 diss 戰中也用了這句話，大量惡搞隨之湧現。如今面對比賽、挑戰或競爭時展現自信，或開玩笑地叫對方放馬過來，仍會用到這句話。",
+    "origin": "2013年電影《新世界》中丁青（黃政民 飾）在電梯打鬥場面的台詞。黃政民表示這句台詞是即興發揮。",
+    "aliases": [
+     "過來吧過來吧",
+     "《新世界》過來吧",
+     "드루와 드루와"
+    ],
+    "usage_examples": [
+     {
+      "text": "今天排位全部放馬過來，過來吧過來吧",
+      "situation": "遊戲群組聊天室"
+     },
+     {
+      "text": "月底業績比賽？過來吧～",
+      "situation": "同事之間"
+     }
+    ]
+   },
+   "note": "summary over 60; romanized film/names instead of established 新世界 / 丁青 / 黃政民; Hangul left in example"
+  },
+  {
+   "short_id": "pc3kyccf",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "What Superstar K judges said right before revealing scores, parodied to build suspense before rating anything.",
+    "usage_examples": [
+     {
+      "text": "The seasoning is good but the noodles are a bit soggy. My score is~ 85 points!",
+      "situation": "Restaurant review"
+     },
+     {
+      "text": "Today's outfit, my score is… you pass",
+      "situation": "Rating a friend's outfit"
+     }
+    ]
+   },
+   "note": "summary over 120 chars; Konglish 'coordination' in example"
+  },
+  {
+   "short_id": "pc3kyccf",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "pc3kyccf",
+   "locale": "zh",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "pc3kyccf",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "《Superstar K》評審在公布分數前說的話，用來戲謔地模仿評論任何事物前故意吊胃口的台詞。"
+   },
+   "note": "show title left in Hangul in summary"
+  },
+  {
+   "short_id": "qua4sabb",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Short for 'Who held a knife to you?': a cynical retort to people complaining about their own choices, meaning 'own it'."
+   },
+   "note": "summary over 120 chars"
+  },
+  {
+   "short_id": "qua4sabb",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "『誰がナイフで脅した？』の略で、自分で選んだことに不満を言う人に「自分の選択だから受け止めろ」と返す皮肉な流行語",
+    "description": "『誰がナイフを持って脅した？（누가 칼 들고 협박함?）』を略した言葉。誰かが職場や進路、投資先など自分で選んだことで苦しいと言うと、「そうしろって誰がナイフで脅したの？」のように、誰も強制していないのだから自分で責任を持てという意味で返す。『アジア経済』によると、2021年7月にあるゲームコミュニティで、高価な装備の強化に金を使った利用者が、より良い装備が出た後に不満を言ったことを皮肉る言葉として生まれ、他のゲームやオンラインコミュニティに広まった。2022年には公務員の待遇、『ヨンクル（영끌、魂までかき集めるほどの限界借入）』ローン、自営業関連の記事のコメントへと使い方が広がり、『京郷新聞』のコラムが『昨年最も強烈なインターネット流行語』に挙げるほど話題になった。自分の身は自分で守るしかないという風潮を示す言葉だという批判も受けた。"
+   },
+   "note": "summary over 60; Hangul left in sample sentence; 영끌 unexplained"
+  },
+  {
+   "short_id": "qua4sabb",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "“누가 칼 들고 협박함?（谁拿刀威胁你啊？）”的缩略语。当有人说工作、前途、投资等自己选择的事情让自己很累时，就以“没人强迫你这么做，那是你自己的责任”的意思回击：“谁拿刀威胁你啊？”据《亚洲经济》（아시아경제）报道，2021年7月一个游戏社群中，花大钱强化昂贵装备的用户在更好的装备推出后表示不满，有人以此讽刺回应，随后蔓延到其他游戏和网络社群。2022年，它的用法扩展到公务员待遇、“梭哈贷款”（영끌 대출）以及个体户相关新闻的评论中，《京乡新闻》专栏还将其选为“去年最强烈的网络流行语”。也有批评认为，这句话体现了各自求生的社会氛围。"
+   },
+   "note": "각자도생 rendered as non-word 各自图生 with Hangul"
+  },
+  {
+   "short_id": "qua4sabb",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "「誰拿刀威脅你？」的縮寫，對抱怨自己選擇的人冷冷回嗆「自己選的自己扛」的網路流行語。",
+    "description": "「누가 칼 들고 협박함?」（誰拿刀威脅你？）的縮寫。當有人抱怨工作、出路或投資等自己選擇的事情讓自己很辛苦時，就會回嗆「誰拿刀逼你這樣做了？」，意思是沒有人強迫你，你應該自己負責。據《亞洲經濟》（아시아경제）報導，2021年7月某遊戲社群中，花大錢強化昂貴裝備的玩家對更好的裝備推出表示不滿，於是出現了這句諷刺的話，並擴散到其他遊戲與網路社群。2022年，用法擴大到公務員待遇、「영끌」（連靈魂都押上的極限借貸）貸款、自營業相關報導的留言中，《京鄉新聞》專欄還把它評為「去年最強烈的網路流行語」。也有批評認為，這個詞反映了各自求生的氣氛。",
+    "usage_examples": [
+     {
+      "text": "截止前一晚熬夜……誰拿刀逼我啊，是我自己拖的",
+      "situation": "朋友自嘲"
+     },
+     {
+      "text": "他抱怨要去凌晨排隊搶開店，我說誰拿刀逼你？他說也對，哈哈",
+      "situation": "群組聊天室"
+     }
+    ]
+   },
+   "note": "summary over 60; Hangul left in description/examples; newspaper names romanized instead of 亞洲經濟 / 京鄉新聞"
+  },
+  {
+   "short_id": "sft9pjx5",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Nickname for actor Kim Min's rugged life in an old Dongducheon house on MBC's I Live Alone (Oct 2026), and its parodies.",
+    "description": "Actor Kim Min was introduced as the 'Dongducheon natural man' on episode 667 of MBC's I Live Alone on 2 October 2026. He showed his daily life in a roughly 90-year-old house in Dongducheon, Gyeonggi Province: running a generator for power, patching a cracked floor with cement himself and practising martial arts in the yard. Scenes of him tearing into a whole baguette and getting on his motorbike with a bite of Shine Muscat grape still in his mouth also went viral. The episode's nationwide rating was 6.0%, up 2.5 percentage points from 3.5% the week before, and the grilled-meat clip on MBC's official channel reached 4.33 million views by 5 October. Viewers left comments such as 'I live alone, I am a natural man' (a mash-up with the TV show 'I Am a Natural Man') and 'Joseon bohemian'. When some suspected staging, Kim said there was truly no manipulation or set-up, and the production team explained it was his real home. A video of him on Kim Dae-hee's YouTube channel 'Kkondaehee' from three years earlier also climbed back up, passing 12 million views. 'Copying Kim Min' parodies followed, imitating him tearing food apart by hand or reading a book while lying on a motorbike, and Kim himself posted a compilation of them on social media.",
+    "aliases": [
+     "Copying Kim Min",
+     "Dongducheon Natural Man Kim Min",
+     "I Live Alone Kim Min"
+    ],
+    "usage_note": "Tagged onto rough, unpolished living or camping photos of tearing meat by hand, as in 'Dongducheon natural man mode'. Also used to tease a friend who lives inconveniently on purpose.",
+    "caution": "It is a nickname drawn from a real actor's actual life. Avoid jokes that question his nationality based on his looks, and don't use it to look down on the Dongducheon area.",
+    "usage_examples": [
+     {
+      "text": "Dongducheon natural man mode today. Tongs are a luxury.",
+      "situation": "Eating meat without tongs at a campsite"
+     },
+     {
+      "text": "That's 'copying Kim Min' complete. Now you just need to run a generator.",
+      "situation": "To a friend who spent the weekend without a phone"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; summary over 120; description dropped viewer comments and parody details"
+  },
+  {
+   "short_id": "sft9pjx5",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "俳優キム・ミンが2026年10月に『私は一人で暮らす』で見せた東豆川の古民家暮らしのあだ名と、そのパロディ",
+    "description": "俳優キム・ミン（김민）が2026年10月2日のMBC『私は一人で暮らす』第667回で紹介されたあだ名。京畿道東豆川(トンドゥチョン)の築約90年の古民家で、発電機を回して電気を使い、ひびの入った床に自分でセメントを塗り、庭で武術の修練をする日常を見せた。バゲットを丸ごとかじり、シャインマスカットをひと口くわえたままバイクに乗る場面も話題になった。この回の視聴率は全国6.0%で前回の3.5%から2.5ポイント上がり、MBC公式チャンネルの網焼き肉の動画は10月5日までに433万回再生された。視聴者は「私は一人で自然人だ」「朝鮮ボヘミアン」といったコメントを寄せた。演出疑惑が出ると、キム・ミンは操作や設定は本当にないと明かし、制作陣も実際の住まいだと説明した。3年前にキム・デヒのYouTube『コンデヒ（꼰대희）』に出た動画も1200万回を超えて再浮上した。その後、食べ物を手でちぎって食べたり、バイクに寝そべって本を読んだりする姿をまねた「キム・ミンのまね」パロディが広まり、本人もそれを集めた動画をSNSに上げた。",
+    "aliases": [
+     "キム・ミンのまね",
+     "東豆川の自然人キム・ミン",
+     "『私は一人で暮らす』キム・ミン"
+    ],
+    "usage_note": "飾らず素朴に過ごす様子や、手で肉をちぎるキャンプ写真に「東豆川の自然人モード」のように添える。わざと不便に暮らす友達をからかうときにも使う。",
+    "caution": "実在の俳優の実際の暮らしから生まれたあだ名である。見た目を理由に国籍を尋ねるような冗談は避け、東豆川という地域を見下す言葉としては使わない。",
+    "usage_examples": [
+     {
+      "text": "今日は東豆川の自然人モード。トングなんて贅沢だ。",
+      "situation": "キャンプ場でトングなしで肉を食べるとき"
+     },
+     {
+      "text": "これでキム・ミンのまね完成だね。あとは発電機を回すだけ。",
+      "situation": "スマホなしで週末を過ごしたという友達に"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; summary over 60; description dropped viewer comments and parody details"
+  },
+  {
+   "short_id": "sft9pjx5",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "演员Kim Min 2026年10月在MBC《我独自生活》中展示的东豆川老房子生活所得的外号及模仿恶搞。",
+    "description": "这是演员Kim Min（김민）在2026年10月2日MBC《我独自生活》第667期中被介绍时得到的外号。他住在京畿道东豆川一栋约90年的老房子里，用发电机发电，亲手给裂开的地板抹水泥，在院子里练武术。整根撕咬法棍、嘴里咬着一口阳光玫瑰葡萄就骑上摩托车的画面也引发热议。这一期全国收视率为6.0%，比前一期的3.5%上升2.5个百分点，MBC官方频道的烤架烤肉片段到10月5日播放量达433万次。观众留下了“我独自是自然人”“朝鲜波西米亚人”等评论。出现剧本质疑后，Kim Min表示真的没有任何操作或设定，制作组也说明那是他的真实住所。他三年前参加Kim Dae-hee（김대희）的YouTube频道“Kkondaehee”（꼰대희）的视频也突破1200万次播放，再度翻红。之后，模仿他用手撕着吃东西、躺在摩托车上看书等样子的“模仿Kim Min”恶搞流行起来，Kim Min本人也在社交媒体上发布了合集。",
+    "origin": "源自2026年10月2日MBC《我独自生活》把住在东豆川老房子里的演员Kim Min介绍为“东豆川自然人”。",
+    "aliases": [
+     "模仿Kim Min",
+     "东豆川自然人Kim Min",
+     "《我独自生活》Kim Min"
+    ],
+    "usage_note": "给不加修饰、粗犷随性的生活状态，或用手撕肉的露营照片配上“东豆川自然人模式”这样的话。也用来调侃故意过得不方便的朋友。",
+    "caution": "这是出自真实演员真实生活的外号。避免拿长相开询问国籍之类的玩笑，也不要用来贬低东豆川这个地区。",
+    "usage_examples": [
+     {
+      "text": "今天是东豆川自然人模式。夹子是奢侈品。",
+      "situation": "在露营地不用夹子吃肉时"
+     },
+     {
+      "text": "这样就算模仿Kim Min成功了，只差开发电机了。",
+      "situation": "对周末没用手机的朋友"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; guessed hanja names (金珉, 金大熙) replaced with romanization; description dropped viewer comments and parody details"
+  },
+  {
+   "short_id": "sft9pjx5",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "演員Kim Min 2026年10月在MBC《我獨自生活》展示的東豆川老房子生活所得的外號及模仿惡搞。",
+    "description": "這是演員Kim Min（김민）在2026年10月2日MBC《我獨自生活》第667集中被介紹時得到的外號。他住在京畿道東豆川一棟約90年的老房子裡，用發電機發電，親手替裂開的地板抹水泥，在院子裡練武術。整根撕咬法國麵包、嘴裡咬著一口麝香葡萄就騎上機車的畫面也引發熱議。這一集全國收視率為6.0%，比前一集的3.5%上升2.5個百分點，MBC官方頻道的烤網烤肉片段到10月5日播放次數達433萬次。觀眾留下「我獨自是自然人」、「朝鮮波希米亞人」等留言。出現造假質疑後，Kim Min表示真的沒有任何操作或設定，製作組也說明那是他的真實住所。他三年前上Kim Dae-hee（김대희）的YouTube頻道「Kkondaehee」（꼰대희）的影片也突破1200萬次播放，再度爆紅。之後，模仿他用手撕著吃東西、躺在機車上看書等模樣的「模仿Kim Min」惡搞流行起來，Kim Min本人也在社群上發布了合輯。",
+    "origin": "源自2026年10月2日MBC《我獨自生活》把住在東豆川老房子的演員Kim Min介紹為「東豆川自然人」。",
+    "aliases": [
+     "模仿Kim Min",
+     "東豆川自然人Kim Min",
+     "《我獨自生活》Kim Min"
+    ],
+    "usage_note": "替不加修飾、粗獷隨性的生活樣貌，或用手撕肉的露營照片配上「東豆川自然人模式」之類的話。也用來調侃故意過得不方便的朋友。",
+    "caution": "這是出自真實演員真實生活的外號。避免拿長相開詢問國籍之類的玩笑，也不要用來貶低東豆川這個地區。",
+    "usage_examples": [
+     {
+      "text": "今天是東豆川自然人模式。夾子是奢侈品。",
+      "situation": "在露營區不用夾子吃肉時"
+     },
+     {
+      "text": "這樣就算模仿Kim Min成功了，只差開發電機了。",
+      "situation": "對週末沒用手機的朋友"
+     }
+    ]
+   },
+   "note": "usage_note, caution, aliases, usage_examples missing; guessed hanja names (金珉, 金大熙) replaced with romanization; description dropped viewer comments and parody details"
+  },
+  {
+   "short_id": "tpzes9t5",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Content that took ad money or sponsorship without disclosing it; the term spread with the 2020 YouTuber scandal.",
+    "description": "Refers to sponsored or paid advertising content that doesn't tell viewers it's an ad. In July and August 2020, one after another, it was revealed that products that famous YouTubers, celebrities, and influencers introduced as if 'bought with my own money' were actually ads, which greatly spread the 'hidden ads controversy'. Large channels including Sandbox, run by Ddotty (도티), issued official apologies, and several YouTubers posted apology videos. In September of the same year, ahead of the revised Fair Trade Commission guidelines, the obligation to label ads became a social concern, and afterward 'hidden ad' became an everyday word for suspecting whether something is an ad."
+   },
+   "note": "summary over 120 chars; creator name given without Hangul"
+  },
+  {
+   "short_id": "tpzes9t5",
+   "locale": "ja",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "tpzes9t5",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "指收取报酬的广告或赞助内容，却不告知观众这是广告。2020年7至8月，知名 YouTuber、艺人、网红以“自费购买（내돈내산）”的方式介绍的产品实际上是广告一事接连被曝光，“暗中广告争议”大规模发酵。Ddotty（도티）经营的 Sandbox（샌드박스）等大型频道公开道歉，多名 YouTuber 上传了道歉视频。同年9月，在韩国公平交易委员会修订指南实施前夕，广告标注义务成为社会关注的焦点，此后“暗中广告”成为怀疑某内容是否为广告时使用的日常用语。"
+   },
+   "note": "garbled first sentence; creator name guessed as 道地; government body wrongly in 《》"
+  },
+  {
+   "short_id": "tpzes9t5",
+   "locale": "zh-tw",
+   "verdict": "pass"
+  },
+  {
+   "short_id": "uxr68d8h",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Calling an adult child who runs their parents' household instead of working a 'job'; a 2026 meme spread via vlogs.",
+    "description": "A word for unemployed children who live with their parents, take on housework such as cleaning and cooking, and receive pocket money or a salary. It's a new word from the Chinese 'quanzhi ernü' (全職兒女, full-time children), and in Korea it began being used as a meme in 2026 as the job market remained tough. Vlogs called 'full-time child vlogs', showing housework done while parents are at work, were uploaded one after another on Instagram and YouTube, and expressions like 'elite full-time child' emerged for those who live by a schedule. It became so popular that SNL Korea made a sketch, 'The 2026 full-time child job interview'. It's used as a self-deprecating title one applies to oneself, instead of the stigma of being unemployed.",
+    "origin": "The Chinese neologism 'quanzhi ernü' came in and spread with vlogs amid Korea's 2026 job crisis."
+   },
+   "note": "summary over 120; Chinese term mis-romanized from Korean as 'quanzhi erneu'"
+  },
+  {
+   "short_id": "uxr68d8h",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "就職せず親の家で家事を担う子どもを『職業』のように呼ぶ言葉。2026年にVlogとともにミームのように広まった",
+    "description": "親と一緒に暮らしながら、掃除や食事の準備などの家事を一手に引き受け、お小遣いや給料を受け取っている無職の子どもを指す言葉。中国の『全職児女（quanzhi ernü）』から来た新語で、韓国では就職難が長引くにつれ、2026年からミームのように使われ始めた。InstagramとYouTubeには、親が出勤している間に家事をこなす『専業子女Vlog』が相次いで上がり、スケジュール表を作って生活する『エリート専業子女』のような表現も生まれた。『SNL Korea』が『2026年度 専業子女採用面接』というコントを作るほど大衆化した。『無職』というレッテルの代わりに、自ら付ける自嘲を込めた肩書きとして使われる。"
+   },
+   "note": "summary over 60; Korean transliteration of the Chinese word left in Hangul"
+  },
+  {
+   "short_id": "uxr68d8h",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "指与父母同住，包揽打扫、准备饭菜等家务，并领取零花钱或工资的无业子女。这是源于中国的新词“全职儿女”，在韩国因就业困难长期持续，从2026年起开始像梗一样使用。Instagram 与 YouTube 上陆续出现父母上班期间完成家务的“全职子女vlog”，还出现了制定日程表生活的“精英全职子女”等说法。《SNL Korea》甚至制作了题为《2026年度全职子女录用面试》的小品，可见其大众化程度。这是用来代替“无业游民”标签、自己给自己起的带有自嘲意味的头衔。",
+    "origin": "中国新词“全职儿女”传入，2026年在韩国就业困难之中与vlog一起传开。"
+   },
+   "note": "Traditional 職 mixed into Simplified text; Hangul transliteration left; 백수 rendered as 啃老族 (different meaning)"
+  },
+  {
+   "short_id": "uxr68d8h",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "指與父母同住、負責打掃與準備餐點等家務，並領取零用錢或薪水的無業子女。源自中國的新詞「全職兒女」，在韓國因就業難題持續，從2026年起開始像梗一樣使用。Instagram 與 YouTube 上陸續出現父母出門上班時，子女在家做家務的「全職子女 vlog」，還出現了按照時間表過生活的「精英全職子女」之類說法。SNL Korea 還製作了「2026年度全職子女錄用面試」短劇，可見已大眾化。也作為自嘲的頭銜使用，而非「無業遊民」的標籤。",
+    "origin": "中國新詞「全職兒女」傳入後，2026年韓國就業困難中與 vlog 一起流行。",
+    "usage_examples": [
+     {
+      "text": "我最近是全職子女，今天的任務是洗衣服和買菜",
+      "situation": "朋友近況聊天"
+     },
+     {
+      "text": "全職子女的一天：趕在媽媽下班前準備晚餐",
+      "situation": "SNS vlog 標題"
+     }
+    ]
+   },
+   "note": "Hangul transliteration of the Chinese term left in text; unnatural 份量 for quota"
+  },
+  {
+   "short_id": "w43bcuqt",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "A mid-2010s community meme where unrelated posts suddenly ended by plugging the game 'Heroes of the Storm'.",
+    "description": "A community meme based on the 'Storm of Time and Space' (시공의 폭풍, the Korean-version name for the Nexus), the setting of Blizzard's game 'Heroes of the Storm' (히오스). Posts on completely unrelated topics, such as cartoons, meme images, and videos, would suddenly end with an advertisement for Heroes of the Storm and the phrase 'Storm of Time and Space is the best!'. People who posted these were called 'reseutorangseu' (레스토랑스), and the shortened chant was 'Sigong-jo-a' (시공조아, roughly 'Nexus is great'). A video of a DCInside user who made a Heroes of the Storm emblem with a machine drew enough attention to be covered in articles, and in 2017 the game's director even shouted 'Sigong-jo-a' to Korean fans directly. Inven reported that in Korea, Heroes of the Storm terms were more often called by memes like 'reseutorangseu' and 'Sigong-jo-a' than by their original names.",
+    "aliases": [
+     "Sigong-jo-a",
+     "Reseutorangseu",
+     "시공조아"
+    ]
+   },
+   "note": "summary over 120; 레스토랑스 meaning guessed as 'Restaurants'; Korean name of the Nexus unexplained"
+  },
+  {
+   "short_id": "w43bcuqt",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "description": "ブリザードのゲーム『ヒーローズ・オブ・ザ・ストーム（ヒオス）』の舞台を指す韓国版の呼び名『時空の嵐（시공의 폭풍、英語版のネクサス）』を題材にしたコミュニティのミーム。漫画、画像、動画などまったく関係のない投稿が突然ヒオスの宣伝で終わり、『時空の嵐は本当に最高！』のようなフレーズが付くという形で広がった。このような投稿をする人は『レストランス（레스토랑스）』、略して叫ぶ言葉は『シゴンジョア（시공조아）』と呼ばれた。DCインサイドの利用者が機械でヒオスのエンブレムを作った動画が記事になるほど話題になり、2017年にはヒオスのゲームディレクターが韓国のファンに直接『シゴンジョア』と叫んだこともある。インベン（인벤）は、ヒオス関連の用語が韓国国内では本来の名称より『レストランス』『シゴンジョア』のようなミームとしてより多く呼ばれたと伝えた。"
+   },
+   "note": "기계로 ('with a machine') mistranslated as 'with a computer'; 'domestic' left ambiguous; Hangul game title redundant"
+  },
+  {
+   "short_id": "w43bcuqt",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "以暴雪游戏《风暴英雄》（韩国简称“히오스”）的舞台“时空风暴”（시공의 폭풍，韩服对游戏世界“时空枢纽”的称呼）为素材的社群梗。漫画、表情图、视频等毫无关系的帖子突然以宣传《风暴英雄》结尾，并附上“时空风暴真是最棒！”之类的句子而流传。发这类帖子的人被称为“레스토랑스”，把这句口号缩短喊出的说法叫“时空超爱”（시공조아）。DCinside用户用机器制作《风暴英雄》徽章的视频也被报道，2017年游戏总监还亲自在韩国粉丝面前喊了“时空超爱”。Inven（인벤）报道称，在韩国国内，《风暴英雄》相关用语比起原名，更多地以“레스토랑스”“时空超爱”这样的梗来称呼。"
+   },
+   "note": "레스토랑스 meaning guessed as 'Restaurants'; Korean name of the Nexus unexplained; '国内' ambiguous for Chinese readers"
+  },
+  {
+   "short_id": "w43bcuqt",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "2010年代中期韓國社群梗，任何無關的文章都硬以宣傳遊戲《暴雪英霸》作結。",
+    "description": "以暴雪遊戲《暴雪英霸》（Heroes of the Storm，韓國簡稱「히오스」）的舞台「時空風暴」（시공의 폭풍，韓文版對遊戲世界 Nexus 的稱呼）為題材的社群梗。漫畫、圖片、影片等與遊戲毫無關聯的文章，突然以《暴雪英霸》的宣傳作結，並附上「時空風暴真的最棒！」之類的句子，就此流傳。發這類文章的人被稱為「레스토랑스」，把口號縮短喊出的則叫「時空超棒」（시공조아）。DCInside 使用者用機器做出《暴雪英霸》徽章的影片也因此上了新聞，2017年遊戲總監甚至親自對韓國粉絲喊出「時空超棒」。《Inven》報導說，《暴雪英霸》相關用語在韓國國內，比起原本的名稱，更常被以「레스토랑스」、「時空超棒」這類梗來稱呼。",
+    "origin": "2015年前後在 DCInside 等社群中，以強行宣傳《暴雪英霸》的文章遊戲而開始。2017年遊戲開發團隊也曾提及。"
+   },
+   "note": "summary over 60; game has established Taiwan title 暴雪英霸; Hangul terms left unglossed"
+  },
+  {
+   "short_id": "xuj96bbu",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "Park Ji-sun's 'Gag Concert' catchphrase, used to wrap up a hard task as if it were easy.",
+    "description": "A catchphrase used by comedian Park Ji-sun on the 'Bongsunga Academy' segment of KBS 2TV 'Gag Concert'. It slyly stretches the end of 'So easy, right?' with a drawn-out '-ing' (잉), and it made the 2009 year-end broadcast catchphrase roundup. In the same year Park Ji-sun won KBS 2TV's quiz show '1 vs. 100' as the first entertainer to take the top prize, and press headlines of the time even used 'Quiz queen: so easy, right~ ing', making the phrase representative of her. It's used when finishing a complicated task as if it's nothing, or added ironically after an explanation that is anything but easy."
+   },
+   "note": "summary over 120; base phrase mistranslated as 'Is it easy?'"
+  },
+  {
+   "short_id": "xuj96bbu",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "パク・ジソンが『ギャグコンサート』の『ポンスンア学堂』で流行らせた、難しいことを簡単そうに締めくくる言葉",
+    "description": "KBS2『ギャグコンサート』の『ポンスンア学堂（봉숭아학당）』で、お笑いタレントのパク・ジソン（박지선）が使った流行語。「簡単でしょう？」という言葉の末尾に「〜잉（イン）」を付けて、とぼけた調子で伸ばしたもので、2009年の放送流行語まとめに名前が挙がった。パク・ジソンは同年、KBS2のクイズ番組『1対100』でタレントとして初めて最高賞金を獲得して優勝したが、当時の記事の見出しにも「クイズの王様、簡単でしょ〜ん」が使われるほど、彼女を代表する言葉になった。難しいことをやり遂げたあと、なんでもないという調子で締めくくったり、まったく簡単ではない説明のあとに皮肉まじりに付け加えたりするときに使う。",
+    "origin": "2009年KBS2『ギャグコンサート』『ポンスンア学堂』でパク・ジソンが披露した流行語から生まれた。"
+   },
+   "note": "summary over 60; Gag Concert is ギャグコンサート in Japanese"
+  },
+  {
+   "short_id": "xuj96bbu",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "喜剧演员朴智善在《搞笑演唱会》中带火的流行语，用于把难事说得很简单地收尾。",
+    "description": "KBS2《搞笑演唱会》（개그콘서트）的“Bongsunga学堂”（봉숭아학당）单元中，喜剧演员朴智善（박지선）使用的流行语。在“真简单吧？”之后加上撒娇式拖音“~잉”（ing），语调拉长，显得很悠然，2009年被列入电视流行语盘点。同年朴智善在KBS2益智节目《1对100》中以艺人身份首次获得最高奖金并夺冠，当时的报道标题也用了“答题王，真简单哟~”，使这句话成为代表她的说法。完成复杂的工作后若无其事地收尾，或在完全不简单的解释末尾用反语补充时使用。",
+    "origin": "2009年KBS2《搞笑演唱会》“Bongsunga学堂”单元中朴智善所展示的流行语。",
+    "caution": "这是已故的朴智善的流行语，不要用于嘲讽或戏仿逝者的语境。"
+   },
+   "note": "summary over 60; show titles in Hangul/English instead of 搞笑演唱会 / 1对100; stray Hangul in caution"
+  },
+  {
+   "short_id": "xuj96bbu",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "喜劇女藝人 Park Ji-sun（박지선）在《搞笑演唱會》中帶紅的流行語，用於把困難的事輕鬆收尾。",
+    "description": "KBS2《搞笑演唱會》（개그콘서트）單元「Bongsunga學堂」（봉숭아학당）中，喜劇女藝人 Park Ji-sun（박지선）說的流行語。在「真簡單對吧？」後面加上撒嬌拖長的「～잉」（ing），以悠哉的語氣拉長，於2009年電視流行語盤點中留名。Park Ji-sun 同年在 KBS2 益智節目《1對100》中，以藝人身分首次拿下最高獎金並奪冠，當時的報導標題甚至寫著「益智王 真簡單對吧～」，足見這句話已成為她的代表語。用於完成複雜的工作後，裝作沒什麼大不了地收尾，或在一點也不簡單的說明後，反諷地補上這句。",
+    "origin": "2009年 KBS2《搞笑演唱會》「Bongsunga學堂」中 Park Ji-sun 展示的流行語。",
+    "usage_examples": [
+     {
+      "text": "這裡拖曳一下就結束了！真簡單對吧～？",
+      "situation": "Excel 函數說明"
+     },
+     {
+      "text": "倒水等三分鐘就完成了，真簡單對吧～",
+      "situation": "料理影片留言"
+     }
+    ]
+   },
+   "note": "show titles left in Hangul; Hangul 잉 left in examples"
+  },
+  {
+   "short_id": "yrnftxbf",
+   "locale": "en",
+   "verdict": "fixed",
+   "fields": {
+    "summary": "A singer's 2005 drunk hit-and-run excuse, now a parody template mocking 'I did X, but it isn't Y' sophistry.",
+    "description": "In April 2005, singer Kim Sang-hyeok said at a press conference, 'I drank alcohol, but I did not drive drunk,' in response to a hit-and-run charge combined with a drunk-driving charge. Critics said the explanation didn't add up, and it immediately became a parody target. Afterwards it set into a frame mocking sophistry of the form 'I did A, but it wasn't B'. In 2014, when a court ruling was read as 'political involvement, but not election interference', netizens posted parodies imitating the phrase, Kyunghyang Shinmun reported. In 2026, Kim Sang-hyeok himself brought up the controversy from twenty years earlier on the YouTube channel Manrijangseonggyu (만리장성규).",
+    "usage_examples": [
+     {
+      "text": "You ate the cake but didn't break your diet? That's on the level of 'I drank but didn't drive drunk'",
+      "situation": "To a friend on a diet"
+     },
+     {
+      "text": "This explanation is totally in the 'I drank alcohol but didn't drive drunk' style",
+      "situation": "SNS comment on current affairs"
+     }
+    ]
+   },
+   "note": "summary over 120; channel 만리장성규 wrongly called Kim's own channel; garbled 'A did, but B didn't'"
+  },
+  {
+   "short_id": "yrnftxbf",
+   "locale": "ja",
+   "verdict": "fixed",
+   "fields": {
+    "description": "2005年4月、歌手のキム・サンヒョク（김상혁）がひき逃げ容疑に飲酒運転容疑が加わると、記者会見で「酒は飲んだが飲酒運転はしていない」と釈明したことから生まれた言葉。前後が合わない釈明だという批判とともに、すぐにパロディの対象になり、その後「AはしたがBではない」式の詭弁を皮肉る型として定着した。2014年に一つの判決が「政治介入はしたが選挙介入ではない」と解釈されると、ネットユーザーがこの言葉を真似たパロディを大量に投稿したと京郷新聞が報じた。2026年には、キム・サンヒョク本人がYouTubeチャンネル『マンリジャンソンギュ（만리장성규）』で、20年前のこの論争を自ら持ち出したこともある。"
+   },
+   "note": "pun channel name 만리장성규 given an invented Japanese title"
+  },
+  {
+   "short_id": "yrnftxbf",
+   "locale": "zh",
+   "verdict": "fixed",
+   "fields": {
+    "description": "2005年4月歌手金相赫（김상혁）在肇事逃逸嫌疑之外又被加上酒驾嫌疑后，在记者会上辩解“喝了酒，但没有酒驾”而来。因为前后矛盾的辩解遭到批评，并立即成为戏仿对象，之后固定为讽刺“做了A但不是B”式诡辩的框架。2014年有一项判决被解读为“干预政治了，但不是干预选举”，《京乡新闻》报道称网民纷纷推出仿效此句的戏仿。2026年，金相赫本人也在 YouTube 频道“Manrijangseonggyu”（만리장성규）中亲自提起这个20年前的争议。"
+   },
+   "note": "channel name left only in Hangul"
+  },
+  {
+   "short_id": "yrnftxbf",
+   "locale": "zh-tw",
+   "verdict": "fixed",
+   "fields": {
+    "description": "2005年4月，歌手 Kim Sang-hyuk（김상혁）在肇事逃逸嫌疑之外又加上酒駕嫌疑後，在記者會上以「喝了酒但沒有酒駕」辯解，因而得名。被批評為前後矛盾的辯解，隨即成為仿作對象，之後固定為諷刺「做了A，但不是B」式詭辯的框架。據《京鄉新聞》報導，2014年某判決被解釋為「政治介入有，選舉介入沒有」時，網友紛紛仿照這句話推出仿作。2026年，Kim Sang-hyuk 本人也在 YouTube 頻道「Manrijangseonggyu」（만리장성규）中，親自提起了20年前的這場爭議。"
+   },
+   "note": "channel name left only in Hangul"
+  }
+ ]
+}

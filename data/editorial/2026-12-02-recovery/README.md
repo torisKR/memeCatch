@@ -47,3 +47,12 @@
 
 - `translations/` — 오늘 공개한 102개 중 번역이 없거나 낡은 63개의 en·ja·zh·zh-tw 244건(`out*.json`, 텐미닛은 `ye43arv5.fixed.json`). `gen_tr.py`가 검사(필드·주소 중복·기존 주소 유지·250자)와 SQL을 만든다. 상태는 `machine`(검수 대기)이라 외국어 페이지에는 검수(`reviewed`) 뒤에 나온다. 덮은 행은 없던 것과 `stale`뿐이며, 덮기 전 `stale` 60건은 `tr.stale-backup.jsonl`에 있다.
 - `cautions/` — 리뉴얼 본문 수정에서 「주의」 칸에 남은 편집 과정 메모("열어본 두 기사에서 확인되지 않았다" 등)를 공개 밈 32개에서 독자용 주의로 다시 썼다(`cautions-fixed.json`의 `old_caution`이 이전 값). 본문과 어긋나던 요약 4개(텐미닛·롤린·서남용·고무짜기)도 고쳤다. 영수증은 `cautions.receipt.csv`·`epzwegpc-summary.receipt.txt`.
+
+## 같은 날 후속: 번역 2차 검수·공개
+
+소유자 결정("지금 2차 검수 후 공개")에 따라, 오늘 공개한 102개의 번역 408건 전부를 원문(현재 한국어)과 대조해 검수하고 `reviewed`로 공개했다(`translations/review/`).
+
+- 새 초안 244건: 통과 217 · 수정 27. 예전 `machine` 초안 156건(옛 원문 번역): 통과 12 · 수정 144 — 빠진 문단·주의·예문 보충, 추측 한자 이름을 로마자+한글로, 사실 오류(肉身祠→六臣祠, 인용 방향, 목욕/기저귀 등) 수정. 반려 0.
+- `reviewed_by`는 이전 검수 번역 432건과 같은 운영자 프로필(`apply_review.py`의 `OPERATOR`), `source_updated_at`은 밈의 `updated_at`. 검수 전 내용은 `review*.json`의 입력 쪽(`older-machine-before-review.jsonl`과 `../out*.json`)에 있다.
+- 검수 중 원문 오류 발견: WOODZ 'Drowning' 발매 연도 2022 → 2023(뉴시스 2025-09-19 출처 추가, 번역 4건 동시 수정, `woodz.receipt.txt`).
+- 확인: 외국어 페이지 408개 중 406개 200·색인, 2개(zh `wkyfyry2`, zh-tw `4vncsqnc`)는 본문 250자 미만이라 noindex(`loc-check.txt`). 406개 IndexNow·네이버 200(`indexnow-loc.txt`).

@@ -44,7 +44,7 @@ use crate::{AppState, headers};
 
 /// The id of every native route. `Routes::add` takes no other id, so this
 /// list cannot fall behind the routes.
-pub const ROUTE_IDS: [&str; 195] = [
+pub const ROUTE_IDS: [&str; 196] = [
     "page-admin-mpe-candidate",
     "page-admin-mpe",
     "admin-action-mpe-reprocess",
@@ -173,6 +173,7 @@ pub const ROUTE_IDS: [&str; 195] = [
     "meme-studio",
     "admin-meme-studio",
     "memes-semantic-search",
+    "memes-ai-search",
     "auth-get-session",
     "auth-sign-out",
     "memes-chat",

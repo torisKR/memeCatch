@@ -24,7 +24,7 @@
 |---|---|
 | **홈** (`/`) | 검색 히어로 + 오늘의 급상승 + 입문자 큐레이션 |
 | **탐색** (`/explore`) | 전체 밈을 카테고리·난이도·생애주기·연도·미디어 필터 + 정렬(급상승/최신/인기/논쟁) + 목록 내 검색 + 무한 스크롤 |
-| **검색** (`/search`) | 키워드·**초성**(ㅇㅍㅌ→영포티)·유사어·별칭 검색 |
+| **검색** (`/search`) | 키워드·**초성**(ㅇㅍㅌ→영포티)·유사어·별칭 검색. AI 검색을 켜면 기억나는 대사·장면·상황으로 관련 밈과 웹 출처를 더 찾을 수 있어요. |
 | **상세** (`/memes/[key]`) | 정답 카드(뜻+신호등) → 유튜브 임베드 → 상황별 사용 가이드 → 관련 밈 → 반응·댓글 |
 | **제보** (`/submit`) | 새 밈 제보(실시간 중복 검사, 검수 대기) |
 | **MY** (`/my`) | 저장한 밈·내 제보·관심 카테고리·닉네임 |
@@ -129,7 +129,8 @@ node scripts/auto-approve-source-candidates.mjs --operator-confirm-auto-approve 
 | `NEXT_PUBLIC_COMMUNITY_ENABLED` | 커뮤니티(댓글·반응 공개·랭킹) 플래그. `false`로 시작 |
 | `NEXT_PUBLIC_SUBMISSIONS_OPEN` | 제보 기능 on/off |
 | `NEXT_PUBLIC_SITE_URL` | 절대 URL 기준(OG·sitemap) |
-| `OPENAI_API_KEY` | (선택) 관리자 GPT-5.6 Sol high 검수 초안 생성. 서버 전용 |
+| `OPENAI_API_KEY` | (선택) 관리자 검수 초안과 공개 AI 밈 검색에 쓰는 서버 전용 키 |
+| `MEME_AI_SEARCH_ENABLED` | `true`이면 공개 검색의 **AI로 더 찾기**에서 GPT-6.1 Terra Medium을 사용. `OPENAI_API_KEY` 필요 |
 | `OPENAI_REVIEW_MODEL` | 사용하지 않음. 관리자 검수는 `gpt-5.6-sol` + `high`로 고정 |
 | `OPENAI_REVIEW_BASE_URL` | (선택) OpenAI-compatible 검수 게이트웨이 주소. 기본값 `https://api.openai.com/v1` |
 | `R2_ACCOUNT_ID` | (선택) Cloudflare R2 — 제보 이미지 저장소. 서버 전용 |

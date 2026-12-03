@@ -171,7 +171,7 @@ const { referenceSearch } = lib.referenceSearch;
             recent: "최근 검색어",
             clearRecent: "전체 지우기",
             popular: "인기 검색어",
-            emptyHint: "밈 이름이나 초성으로 검색해보세요",
+            emptyHint: "밈 이름, 초성, 기억나는 대사로 찾아보세요",
             removeRecent: "최근 검색어 삭제",
         };
         const CHIP = "hover-glow-flame inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-3.5 text-sm font-medium text-muted hover:text-accent active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -183,8 +183,11 @@ const { referenceSearch } = lib.referenceSearch;
         const BODY = initial.body ?? "/_axum/search/body";
         const input = box.querySelector("#search-q");
         const form = box.querySelector("form");
+        const clearSearch = box.querySelector("[data-search-clear]");
         const tags = box.querySelector("template[data-search-tags]").content;
         const cache = createSearchSuggestionCache();
+        const content = main.querySelector("[data-search-content]");
+        const progress = main.querySelector("[data-search-progress]");
         const el = (tag, className, text) => {
             const node = document.createElement(tag);
             if (className)
@@ -216,6 +219,7 @@ const { referenceSearch } = lib.referenceSearch;
         let loading = false;
         let activeIndex = -1;
         let lastPushed = input.value.trim();
+        let displayedQuery = lastPushed;
         let suggestTimer = 0;
         let suggestRequest = null;
         let pushTimer = 0;
@@ -374,36 +378,57 @@ const { referenceSearch } = lib.referenceSearch;
         }
         function schedulePush() {
             clearTimeout(pushTimer);
-            if (composing || trimmed() === lastPushed)
+            if (composing || (trimmed() === lastPushed && lastPushed === displayedQuery))
                 return;
             pushTimer = setTimeout(() => goTo(trimmed()), DEBOUNCE_MS);
         }
-        let generation = 0;
+        let bodyRequest = null;
         async function refresh(query) {
-            const mine = (generation += 1);
-            let body;
+            bodyRequest?.abort();
+            const controller = new AbortController();
+            bodyRequest = controller;
+            content?.setAttribute("aria-busy", "true");
+            if (progress)
+                progress.textContent = "검색 중이에요.";
             try {
-                const response = await fetch(`${BODY}${query ? `?q=${encodeURIComponent(query)}` : ""}`, { credentials: "same-origin" });
+                const response = await fetch(`${BODY}${query ? `?q=${encodeURIComponent(query)}` : ""}`, {
+                    credentials: "same-origin",
+                    signal: controller.signal,
+                });
                 if (!response.ok)
                     throw new Error(String(response.status));
-                body = await response.json();
+                const body = await response.json();
+                if (bodyRequest !== controller || query !== trimmed())
+                    return;
+                reference?.abort();
+                aiSearch?.abort();
+                const template = document.createElement("template");
+                template.innerHTML = body.html;
+                if (content) {
+                    content.replaceChildren(template.content);
+                }
+                else {
+                    const anchor = box.parentElement;
+                    while (anchor.nextSibling)
+                        anchor.nextSibling.remove();
+                    anchor.after(template.content);
+                }
+                displayedQuery = query;
+                bindResults(query);
+                settle(query, body.results);
+                if (progress)
+                    progress.textContent = query ? `검색 결과 ${body.results}개` : "";
             }
             catch {
-                location.reload();
-                return;
+                if (bodyRequest === controller && query === trimmed())
+                    location.reload();
             }
-            if (mine !== generation)
-                return;
-            reference?.abort();
-            reference = null;
-            const anchor = box.parentElement;
-            while (anchor.nextSibling)
-                anchor.nextSibling.remove();
-            const template = document.createElement("template");
-            template.innerHTML = body.html;
-            anchor.after(template.content);
-            startReference(query);
-            settle(query, body.results);
+            finally {
+                if (bodyRequest === controller) {
+                    bodyRequest = null;
+                    content?.removeAttribute("aria-busy");
+                }
+            }
         }
         function selectSuggestion(item) {
             track("search_suggest_click", { query: trimmed(), meme_short_id: item.short_id });
@@ -414,6 +439,7 @@ const { referenceSearch } = lib.referenceSearch;
         }
         function selectTerm(term) {
             input.value = term;
+            syncInput();
             recordRecent(term);
             goTo(term);
             open = false;
@@ -421,13 +447,19 @@ const { referenceSearch } = lib.referenceSearch;
             render();
         }
         let lastQuery = trimmed();
-        input.addEventListener("input", () => {
+        function syncInput() {
             const query = trimmed();
+            if (clearSearch)
+                clearSearch.hidden = input.value.length === 0;
             if (query !== lastQuery) {
                 suggestions = [];
                 activeIndex = -1;
+                aiSearch?.syncQuery(query);
             }
             lastQuery = query;
+        }
+        input.addEventListener("input", () => {
+            syncInput();
             schedulePush();
             suggest();
             render();
@@ -439,6 +471,7 @@ const { referenceSearch } = lib.referenceSearch;
         });
         input.addEventListener("compositionend", () => {
             composing = false;
+            syncInput();
             schedulePush();
             suggest();
             render();
@@ -489,8 +522,33 @@ const { referenceSearch } = lib.referenceSearch;
             render();
             goTo(trimmed());
         });
+        main.addEventListener("click", (event) => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                return;
+            const example = event.target.closest("[data-search-example]");
+            if (example) {
+                event.preventDefault();
+                selectTerm(example.dataset.searchExample);
+                input.focus();
+                open = false;
+                suggest();
+                render();
+            }
+            else if (event.target.closest("[data-search-clear]")) {
+                event.preventDefault();
+                selectTerm("");
+                input.focus();
+            }
+        });
         document.addEventListener("mousedown", (event) => {
             if (open && !box.contains(event.target)) {
+                open = false;
+                suggest();
+                render();
+            }
+        });
+        box.addEventListener("focusout", (event) => {
+            if (event.relatedTarget && !box.contains(event.relatedTarget)) {
                 open = false;
                 suggest();
                 render();
@@ -513,11 +571,143 @@ const { referenceSearch } = lib.referenceSearch;
             }, SETTLE_MS);
         }
         let reference = null;
-        function startReference(query) {
-            const section = main.querySelector("[data-search-reference]");
-            reference = section ? referenceSearch(section, query) : null;
+        let aiSearch = null;
+        function bindResults(query) {
+            const referenceSection = main.querySelector("[data-search-reference]");
+            reference = referenceSection ? referenceSearch(referenceSection, query) : null;
+            const aiSection = main.querySelector("[data-search-ai]");
+            aiSearch = aiSection ? bindAiSearch(aiSection, query) : null;
         }
-        startReference(initial.query);
+        function bindAiSearch(section, query) {
+            const button = section.querySelector("[data-search-ai-button]");
+            const status = section.querySelector("[data-search-ai-status]");
+            const results = section.querySelector("[data-search-ai-results]");
+            const label = button.textContent;
+            const valid = query.length >= 2 && query.length <= 120;
+            let request = null;
+            function abort() {
+                request?.abort();
+                request = null;
+                results.removeAttribute("aria-busy");
+                button.textContent = label;
+            }
+            function announce(message) {
+                status.classList.toggle("mt-3", Boolean(message));
+                status.textContent = message;
+            }
+            function resultList(title, links) {
+                if (links.length === 0)
+                    return;
+                const list = el("ul", "mt-2 grid gap-2 sm:grid-cols-2");
+                for (const link of links) {
+                    const item = el("li", "min-w-0");
+                    item.append(link);
+                    list.append(item);
+                }
+                results.append(el("h3", "mt-4 text-sm font-bold", title), list);
+            }
+            function linkCard(title, description, href) {
+                const link = el("a", "block h-full min-h-11 rounded-xl border border-border bg-surface p-3 hover:border-accent focus-visible:outline-2 focus-visible:outline-accent");
+                link.href = href;
+                link.append(el("span", "block break-words font-semibold", title));
+                if (description)
+                    link.append(el("span", "mt-1 block break-words text-sm text-muted", description));
+                return link;
+            }
+            function show({ items, sources }) {
+                if (!Array.isArray(items) || !Array.isArray(sources))
+                    throw new Error("invalid_ai_search");
+                const seen = new Set();
+                const matches = [];
+                for (const item of items) {
+                    if (!item || typeof item.title !== "string" || !item.title.trim()
+                        || typeof item.short_id !== "string" || !/^[a-zA-Z0-9]{1,32}$/.test(item.short_id)
+                        || typeof item.slug !== "string" || !item.slug.trim() || seen.has(item.short_id))
+                        continue;
+                    seen.add(item.short_id);
+                    matches.push(linkCard(item.title, typeof item.summary === "string" ? item.summary : "", `/memes/${item.short_id}-${encodeURIComponent(item.slug)}`));
+                }
+                const findings = [];
+                for (const item of sources) {
+                    if (!item || typeof item.title !== "string" || !item.title.trim() || typeof item.url !== "string")
+                        continue;
+                    let url;
+                    try {
+                        url = new URL(item.url);
+                    }
+                    catch {
+                        continue;
+                    }
+                    if (url.protocol !== "https:" || url.username || url.password || seen.has(url.href))
+                        continue;
+                    seen.add(url.href);
+                    const link = linkCard(item.title, url.hostname, url.href);
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    findings.push(link);
+                }
+                resultList("밈캐치에서 찾은 밈", matches);
+                resultList("웹에서 찾은 출처", findings);
+                announce(matches.length + findings.length > 0
+                    ? `밈캐치에서 ${matches.length}개, 웹에서 출처 ${findings.length}개를 찾았어요.`
+                    : "관련 밈을 찾지 못했어요. 기억나는 대사나 장면을 더 넣어보세요.");
+            }
+            button.addEventListener("click", async () => {
+                if (request) {
+                    abort();
+                    announce("AI 검색을 취소했어요.");
+                    return;
+                }
+                if (button.disabled || query !== trimmed())
+                    return;
+                const controller = new AbortController();
+                request = controller;
+                results.replaceChildren();
+                results.setAttribute("aria-busy", "true");
+                button.textContent = "AI 검색 취소";
+                announce("관련 밈과 출처를 찾고 있어요.");
+                try {
+                    const response = await fetch("/api/memes/ai-search", {
+                        method: "POST",
+                        headers: { "content-type": "application/json" },
+                        body: JSON.stringify({ query }),
+                        cache: "no-store",
+                        signal: controller.signal,
+                    });
+                    if (request !== controller)
+                        return;
+                    if (response.status === 429) {
+                        announce("AI 검색 요청이 많아요. 잠시 후 다시 시도해 주세요.");
+                        return;
+                    }
+                    if (!response.ok)
+                        throw new Error("ai_search_failed");
+                    const data = await response.json();
+                    if (request === controller)
+                        show(data);
+                }
+                catch {
+                    if (request === controller)
+                        announce("AI 검색에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
+                }
+                finally {
+                    if (request === controller)
+                        abort();
+                }
+            });
+            return {
+                abort,
+                syncQuery(value) {
+                    button.disabled = !valid || value !== query;
+                    if (value !== query) {
+                        abort();
+                        results.replaceChildren();
+                        announce("");
+                    }
+                },
+            };
+        }
+        bindResults(initial.query);
         settle(initial.query, initial.results);
         if (document.activeElement === input) {
             open = true;

@@ -191,6 +191,8 @@ pub struct Config {
     pub mcp: McpConfig,
     /// `MEME_SEMANTIC_SEARCH_ENABLED === "true"`.
     pub semantic_search_enabled: bool,
+    /// Enables the optional, user-initiated OpenAI search on /search.
+    pub meme_ai_search_enabled: bool,
     /// `flags.communityEnabled` of lib/flags.ts: `NEXT_PUBLIC_COMMUNITY_ENABLED`
     /// is anything but `false` (`deploy/build.env`). /rankings shows its beta
     /// notice when it is off.
@@ -527,6 +529,7 @@ impl Config {
             },
             semantic_search_enabled: lookup("MEME_SEMANTIC_SEARCH_ENABLED").as_deref()
                 == Some("true"),
+            meme_ai_search_enabled: lookup("MEME_AI_SEARCH_ENABLED").as_deref() == Some("true"),
             community_enabled: lookup("NEXT_PUBLIC_COMMUNITY_ENABLED").as_deref() != Some("false"),
             submissions_open: lookup("NEXT_PUBLIC_SUBMISSIONS_OPEN").as_deref() != Some("false"),
             embedding_url: lookup("MEME_EMBEDDING_URL").filter(|url| !url.is_empty()),

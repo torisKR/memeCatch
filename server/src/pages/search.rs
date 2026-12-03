@@ -30,15 +30,14 @@ use crate::routes::public::explore_previews;
 use crate::routes::search;
 use sqlx::Row;
 
-const DESCRIPTION: &str = "밈 이름, 초성, 별칭으로 무슨 밈인지 바로 찾아보세요.";
+const DESCRIPTION: &str = "밈 이름, 초성, 기억나는 대사로 밈의 뜻과 원본을 찾아보세요.";
 /// `searchMemes(q)`: 20 results; `search_memes` returns at most 50 rows.
 const LIMIT: usize = 20;
 const ROWS: usize = 50;
 /// `getTrendingMemes(8)`, of which six are the fallback grid.
 const TRENDING: usize = 8;
 const FALLBACK_CARDS: usize = 6;
-pub(crate) const GRID: &str =
-    "mt-3 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6 max-md:pb-[calc(4.5rem+4rem+1rem)]";
+pub(crate) const GRID: &str = "mt-3 grid grid-cols-1 gap-4 min-[375px]:grid-cols-2 lg:grid-cols-3 lg:gap-6 max-md:pb-[calc(4.5rem+4rem+1rem)]";
 const CATEGORIES: [&str; 6] = ["phrase", "dance", "song", "image", "comment", "challenge"];
 
 fn indexable(rows: &[sqlx::postgres::PgRow], take: usize) -> Result<Vec<Item>, sqlx::Error> {
@@ -157,7 +156,7 @@ struct Body {
     markup: Markup,
 }
 
-async fn body(db: &Db, query: &str) -> Option<Body> {
+async fn body(db: &Db, query: &str, ai_available: bool) -> Option<Body> {
     let results = if query.is_empty() {
         Vec::new()
     } else {
@@ -178,7 +177,10 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
     };
     let cards = render_cards(db, shown).await;
     let markup = html! {
-        @if !query.is_empty() { (reference_search(query)) }
+        @if !query.is_empty() {
+            @if ai_available { (ai_search(query)) }
+            @else { (reference_search(query)) }
+        }
         @if !query.is_empty() && !results.is_empty() {
             section aria-label="검색 결과" class="mt-8" {
                 p class="text-base text-muted" { "‘" (query) "’ 검색 결과 " span class="stat-mono" { (results.len()) } "개예요." }
@@ -192,7 +194,8 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
         }
         @if !query.is_empty() && results.is_empty() { (not_caught(query)) }
         @if query.is_empty() {
-            section aria-labelledby="search-themes" class="mt-7" {
+            (search_examples(ai_available))
+            section aria-labelledby="search-themes" class="mt-6" {
                 h2 id="search-themes" class="text-lg font-bold" { "분류로 찾기" }
                 div class="mt-3" { (super::weekly::hub_links()) }
             }
@@ -214,6 +217,54 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
             .collect(),
         markup,
     })
+}
+
+fn search_examples(ai_available: bool) -> Markup {
+    let examples = [
+        "중꺾마",
+        "ㅇㅍㅌ",
+        if ai_available {
+            "당황했을 때 쓰는 짤"
+        } else {
+            "폼 미쳤다"
+        },
+    ];
+    html! {
+        section aria-labelledby="search-examples" class="mt-5" {
+            h2 id="search-examples" class="text-sm font-semibold text-muted" { "이렇게 찾아보세요" }
+            ul class="mt-2 flex flex-wrap gap-2" {
+                @for term in examples {
+                    li {
+                        a href=(format!("/search?q={}", crate::routes::public::js::encode_uri_component(term)))
+                            data-search-example=(term)
+                            class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-3.5 text-sm font-semibold hover:border-accent hover:text-accent-text focus-visible:outline-2 focus-visible:outline-accent" { (term) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn ai_search(query: &str) -> Markup {
+    let valid = (2..=120).contains(&query.encode_utf16().count());
+    html! {
+        section aria-labelledby="meme-ai-search-title" class="mt-4 rounded-2xl border border-border bg-surface-2 p-4" data-search-ai {
+            div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3" {
+                div class="min-w-0" {
+                    h2 id="meme-ai-search-title" class="font-bold" { "대사·장면·상황으로 찾기" }
+                    p id="meme-ai-search-description" class="mt-0.5 text-sm text-muted" {
+                        @if valid { "AI 검색을 실행하면 이 검색어를 OpenAI에 보내요." }
+                        @else { "AI 검색은 검색어를 2~120자로 입력해 주세요." }
+                    }
+                }
+                button type="button" disabled[!valid] aria-describedby="meme-ai-search-description"
+                    class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-accent-strong px-4 text-sm font-bold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
+                    data-search-ai-button { "AI로 더 찾기" }
+            }
+            p role="status" aria-atomic="true" class="text-sm text-muted" data-search-ai-status {}
+            div data-search-ai-results {}
+        }
+    }
 }
 
 /// `MemeReferenceSearch` before it is used: its button (for 2 to 120
@@ -292,16 +343,18 @@ pub(crate) fn submit_link(query: &str, text: &str) -> Markup {
     }
 }
 
-/// `StatusPanel` with `tone="missing"`.
 fn not_caught(query: &str) -> Markup {
-    status_panel(
-        Tone::Missing,
-        true,
-        "아직 미포착",
-        "이 밈, 저희도 아직 몰라요",
-        "제보해 주시면 뜻과 유래를 정리해서 알려드려요.",
-        submit_link(query, &format!("‘{query}’ 제보하기")),
-    )
+    html! {
+        section aria-labelledby="search-empty" class="mt-5 rounded-2xl border border-border bg-surface p-5 sm:p-6" {
+            h2 id="search-empty" class="break-words text-lg font-bold" { "‘" (query) "’ 검색 결과가 없어요" }
+            p class="mt-1 text-sm text-muted" { "기억나는 대사 일부나 다른 이름으로 다시 검색해 보세요." }
+            div class="mt-4 flex flex-wrap gap-2" {
+                a href="/explore" class="inline-flex min-h-11 items-center rounded-xl bg-accent-strong px-4 text-sm font-bold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-accent" { "밈 목록에서 찾기" }
+                a rel="nofollow" href=(format!("/submit?name={}", crate::routes::public::js::encode_uri_component(query)))
+                    class="inline-flex min-h-11 items-center rounded-xl border border-border px-4 text-sm font-semibold hover:border-accent hover:text-accent-text focus-visible:outline-2 focus-visible:outline-accent" { "이 밈 제보하기" }
+            }
+        }
+    }
 }
 
 /// `SearchInput` as the server renders it (closed), with what the script
@@ -323,12 +376,26 @@ pub(crate) fn input(query: &str, popular: &[String], copy: Option<&serde_json::V
             div class="relative" data-search-box=(config) {
                 form role="search" {
                     label for="search-q" class="sr-only" { (text("label", "밈 검색")) }
-                    div class="relative" {
-                        svg viewBox="0 0 24 24" aria-hidden="true" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" {
-                            circle cx="11" cy="11" r="7" {}
-                            path d="m20 20-3.5-3.5" {}
+                    @if copy.is_none() {
+                        div class="flex min-h-14 items-center gap-1 rounded-2xl border border-border bg-surface p-1.5 shadow-sm focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/25 sm:gap-2" {
+                            svg viewBox="0 0 24 24" aria-hidden="true" class="ml-2.5 size-5 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" {
+                                circle cx="11" cy="11" r="7" {}
+                                path d="m20 20-3.5-3.5" {}
+                            }
+                            input id="search-q" name="q" type="search" value=(query) placeholder="밈 이름, 초성, 기억나는 대사" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="search-suggest-listbox" aria-haspopup="listbox" aria-autocomplete="list" class="min-h-11 min-w-0 flex-1 bg-transparent px-1.5 text-base outline-none [&::-webkit-search-cancel-button]:appearance-none";
+                            a href="/search" aria-label="검색어 지우기" hidden[query.is_empty()] class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent" data-search-clear {
+                                svg viewBox="0 0 24 24" aria-hidden="true" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" { path d="m6 6 12 12M18 6 6 18" {} }
+                            }
+                            button type="submit" class="min-h-11 shrink-0 rounded-xl bg-accent-strong px-3.5 text-sm font-bold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-5" { "검색" }
                         }
-                        input id="search-q" name="q" type="search" value=(query) placeholder=(text("placeholder", "무슨 밈인지 검색해보세요")) autocomplete="off" enterkeyhint="search" autofocus[query.is_empty()] role="combobox" aria-expanded="false" aria-controls="search-suggest-listbox" aria-haspopup="listbox" aria-autocomplete="list" class="h-14 w-full rounded-2xl border border-border bg-surface pl-12 pr-4 text-base shadow-sm outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent focus:ring-4 focus:ring-accent/20";
+                    } @else {
+                        div class="relative" {
+                            svg viewBox="0 0 24 24" aria-hidden="true" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" {
+                                circle cx="11" cy="11" r="7" {}
+                                path d="m20 20-3.5-3.5" {}
+                            }
+                            input id="search-q" name="q" type="search" value=(query) placeholder=(text("placeholder", "무슨 밈인지 검색해보세요")) autocomplete="off" enterkeyhint="search" autofocus[query.is_empty()] role="combobox" aria-expanded="false" aria-controls="search-suggest-listbox" aria-haspopup="listbox" aria-autocomplete="list" class="h-14 w-full rounded-2xl border border-border bg-surface pl-12 pr-4 text-base shadow-sm outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent focus:ring-4 focus:ring-accent/20";
+                        }
                     }
                 }
                 template data-search-tags {
@@ -343,7 +410,7 @@ pub(crate) fn input(query: &str, popular: &[String], copy: Option<&serde_json::V
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let query = query_of(request.uri().query());
-    let Some(body) = body(&state.db, &query).await else {
+    let Some(body) = body(&state.db, &query, search::ai_search_available(&state)).await else {
         return super::error::response(&state.pages.site, super::path_and_query(&request));
     };
     let site = &state.pages.site;
@@ -359,9 +426,10 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let main = html! {
         main class="mx-auto max-w-site px-4 pb-14 pt-6" data-search-page=(json!({ "query": query, "results": body.results })) {
             h1 class="page-title" { "밈 검색" }
-            p class="page-lede" { "이름·초성·별칭으로 바로 찾아보세요." }
+            p class="page-lede" { "기억나는 말 한마디로 밈의 뜻과 원본을 찾아보세요." }
             (input(&query, &body.trending_titles, None))
-            (body.markup)
+            p class="sr-only" role="status" aria-atomic="true" data-search-progress {}
+            div data-search-content { (body.markup) }
         }
     };
     html(
@@ -374,7 +442,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
 /// the result count the outcome events report.
 pub async fn body_fragment(State(state): State<AppState>, request: Request) -> Response {
     let query = query_of(request.uri().query());
-    match body(&state.db, &query).await {
+    match body(&state.db, &query, search::ai_search_available(&state)).await {
         Some(body) => fragment(body.results, body.markup),
         None => StatusCode::SERVICE_UNAVAILABLE.into_response(),
     }

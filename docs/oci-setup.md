@@ -184,6 +184,8 @@ The first release containing this workflow updates the VM agent after its automa
 
 Build-time values live in `deploy/build.env`. Every one ships in the HTML, so the file holds only `NEXT_PUBLIC_*` values; CI fails if anything else appears there. Runtime secrets stay in `/opt/memecatch/.env`, which is not in git. Responses carry `X-MemeCatch-Release-Sha`.
 
+Public AI search is enabled with `MEME_AI_SEARCH_ENABLED=true` and a configured `OPENAI_API_KEY` in the VM runtime `.env`. The app container reads both through Compose on deploy. The automatic deploy and manual redeploy workflows report search readiness by loading `/search` on the deployed release and checking for the AI search button. This check sends no query to OpenAI and reports independently of release verification.
+
 ## The server
 
 `app` is the server (`server/`, `Dockerfile.server`): it answers every page and route. Caddy reaches it as `app:3000`, the scheduler calls `http://app:3000/api/cron/*`. After a deploy the agent asks a few read-only routes from inside the Compose network (`/api/health`, `/robots.txt`, `/llms.txt`, `/feed.xml`, `/sitemap.xml`, `/manifest.webmanifest`, `/api/daily-quiz`, `/api/media/signed`) and logs their status and headers (`route <path>: …`); the health gate and the public release check decide the deploy.

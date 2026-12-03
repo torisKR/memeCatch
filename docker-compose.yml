@@ -83,6 +83,7 @@ services:
       GA4_SERVICE_ACCOUNT_PRIVATE_KEY: ${GA4_SERVICE_ACCOUNT_PRIVATE_KEY:-}
       # The operator's GPT drafts (server/src/routes/admin/openai.rs).
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      MEME_AI_SEARCH_ENABLED: ${MEME_AI_SEARCH_ENABLED:-false}
       OPENAI_REVIEW_BASE_URL: ${OPENAI_REVIEW_BASE_URL:-}
       # IndexNow after admin actions (server/src/routes/admin/indexnow.rs):
       # 1 stops it.

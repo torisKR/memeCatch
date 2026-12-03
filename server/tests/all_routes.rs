@@ -348,6 +348,7 @@ fn samples(css_name: &str) -> Vec<(&'static str, &'static str, String)> {
             "POST",
             "/api/memes/semantic-search",
         ),
+        ("memes-ai-search", "POST", "/api/memes/ai-search"),
         ("auth-get-session", "GET", "/api/auth/get-session"),
         ("auth-sign-out", "POST", "/api/auth/sign-out"),
         ("memes-chat", "POST", "/api/memes/chat"),

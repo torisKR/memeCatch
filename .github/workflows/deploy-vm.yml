@@ -56,3 +56,6 @@ jobs:
           # Verify status after success or an ambiguous 255; the script never
           # repeats a deployment or the manual redeploy command.
           bash deploy/autodeploy/run-ssh-deploy.sh
+      - name: Report public AI search readiness
+        timeout-minutes: 1
+        run: bash deploy/autodeploy/check-search-readiness.sh

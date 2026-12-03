@@ -28,6 +28,9 @@ use super::public::rate_limit::{self, RateLimit, RateLimiter};
 use super::request::{self, Json, SiteOrigin};
 use crate::AppState;
 
+mod ai;
+pub(crate) use ai::ai_search_available;
+
 const MAX_BODY_BYTES: usize = 2048;
 const LIMIT: usize = 20;
 const WINDOW_MS: i64 = 60_000;
@@ -91,12 +94,21 @@ pub fn router(state: &AppState) -> Router<AppState> {
         "disabled"
     };
     let limiter = Arc::new(RateLimiter::new(now_ms()));
+    let ai_limiter = Arc::new(RateLimiter::new(now_ms()));
+    let ai_site = site.clone();
     routes
         .add(
             "memes-semantic-search",
             "/api/memes/semantic-search",
             post(move |state: State<AppState>, request: Request| {
                 search(state, site.clone(), limiter.clone(), reason, request)
+            }),
+        )
+        .add(
+            "memes-ai-search",
+            "/api/memes/ai-search",
+            post(move |State(state): State<AppState>, request: Request| {
+                ai::search(state, ai_site.clone(), ai_limiter.clone(), request)
             }),
         )
         .build()

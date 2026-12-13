@@ -181,7 +181,13 @@ mod tests {
         let site = "https://memes.example";
         let body = render(site, &[], 0, false);
         assert!(body.contains("한국어 밈 해설 0건"));
-        assert!(body.contains("갱신일 2026-12-01"));
+        // The index advances when a scheduled issue is published in Seoul.
+        let mut latest = documents::revised_on("/editorial").unwrap().to_owned();
+        for issue in weekly::issues() {
+            latest = latest.max(issue.modified.unwrap_or(issue.published).to_string());
+        }
+        let displayed = body.lines().find_map(|line| line.strip_prefix("갱신일 "));
+        assert_eq!(displayed, Some(latest.as_str()));
         assert!(body.contains("## 공개 해설 일부\n- (실시간 목록은 사이트에서 확인)"));
         assert!(!body.contains("/works"));
         for path in [

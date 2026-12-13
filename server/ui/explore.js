@@ -309,7 +309,7 @@
         if (shown && !shown.matches("template")) shown.replaceWith(content);
         else grid.prepend(content);
       }
-      if (sentinel.isConnected) watch();
+      if (!loading && sentinel.isConnected) watch();
     }
 
     const autoLoadMore = () => {
@@ -332,7 +332,9 @@
         return;
       }
       observer = new IntersectionObserver((entries) => {
-        if (entries[0]?.isIntersecting) autoLoadMore();
+        // One sentinel can leave and re-enter the margin in the same batch
+        // when a scroll follows a page append. Only its last position counts.
+        if (entries[entries.length - 1]?.isIntersecting) autoLoadMore();
       }, { rootMargin: "600px 0px" });
       observer.observe(sentinel);
     }

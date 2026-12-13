@@ -331,7 +331,7 @@
                 else
                     grid.prepend(content);
             }
-            if (sentinel.isConnected)
+            if (!loading && sentinel.isConnected)
                 watch();
         }
         const autoLoadMore = () => {
@@ -355,7 +355,7 @@
                 return;
             }
             observer = new IntersectionObserver((entries) => {
-                if (entries[0]?.isIntersecting)
+                if (entries[entries.length - 1]?.isIntersecting)
                     autoLoadMore();
             }, { rootMargin: "600px 0px" });
             observer.observe(sentinel);

@@ -20,6 +20,9 @@ use sqlx::AssertSqlSafe;
 
 const SITE_URL: &str = "https://memes.example";
 const PATH: &str = "/api/db/query";
+// Both tests deliberately block six saves. The pg_stat_activity count
+// covers every server in this database, so their lock windows must not overlap.
+static BLOCKED_SAVES: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 const APP_ENV: [(&str, &str); 4] = [
     ("NEXT_PUBLIC_SITE_URL", SITE_URL),
     ("RELEASE_SHA", "abc123"),
@@ -332,6 +335,7 @@ async fn plans_db_run_as_the_caller_under_row_level_security() {
 
 #[tokio::test]
 async fn six_running_queries_db_turn_the_seventh_away() {
+    let _guard = BLOCKED_SAVES.lock().await;
     let db = test_db();
     let server = app(&database_url()).await;
     let user = sign_in(&db, false).await;
@@ -502,6 +506,7 @@ async fn distinct_plans_db_leave_no_prepared_statement_behind() {
 /// and the pool could be emptied. The slot now stays with the statement.
 #[tokio::test]
 async fn queries_whose_clients_left_db_keep_their_slots_until_they_end() {
+    let _guard = BLOCKED_SAVES.lock().await;
     let db = test_db();
     let server = app(&database_url()).await;
     let user = sign_in(&db, false).await;

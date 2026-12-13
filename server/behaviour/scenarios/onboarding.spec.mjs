@@ -19,7 +19,8 @@ for (const role of ["user", "operator"]) {
     await expect(page.getByRole("heading", { name: "밈캐치에 오신 걸 환영해요" })).toBeVisible();
     const nickname = page.getByLabel("닉네임");
     await expect(nickname).toHaveValue(session.nickname);
-    await expect(page.getByRole("link", { name: "건너뛰기" })).toHaveAttribute("href", "/about?x=1");
+    await expect(page.getByRole("link", { name: "본문으로 건너뛰기", exact: true })).toHaveAttribute("href", "#content");
+    await expect(page.getByRole("link", { name: "건너뛰기", exact: true })).toHaveAttribute("href", "/about?x=1");
 
     const purposes = page.getByRole("radiogroup", { name: "어디에 밈을 활용하나요?" });
     await expect(purposes.getByRole("radio", { checked: true })).toHaveText("콘텐츠 크리에이터");

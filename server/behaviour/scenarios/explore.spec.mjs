@@ -7,7 +7,27 @@ const toEnd = (page) => page.evaluate(() => window.scrollTo(0, document.document
 // Next reads the next window through /api/db/query, Axum through a fragment.
 const NEXT_WINDOW = /\/(api\/db\/query|_axum\/explore\/more)/;
 
+// The seeded videos have synthetic IDs. Missing thumbnails collapse the
+// image-only grid and can trigger the next window before the first scroll.
+const still = (width, height) => ({
+  contentType: "image/svg+xml",
+  body: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%"/></svg>`,
+});
+test.beforeEach(async ({ page }) => {
+  await page.route("https://i.ytimg.com/vi/*/hqdefault.jpg", (route) => route.fulfill(still(480, 360)));
+});
+
 test.describe("the explore grid", () => {
+  test("hides a decoded YouTube placeholder and keeps the neighbouring still", async ({ page }) => {
+    await page.route("https://i.ytimg.com/vi/glVideo0001/hqdefault.jpg", (route) => route.fulfill(still(120, 90)));
+    await open(page, "/explore");
+    const missing = page.locator('[data-explore-item][data-key="short:pggl0001"]');
+    await expect(missing.locator('[data-meme-card-art="fallback"]')).toHaveCount(1);
+    await expect(missing).toBeHidden();
+    await expect(page.locator('[data-explore-item][data-key="short:pggl0002"] img')).toBeVisible();
+    await expect(cards(page)).toHaveCount(24);
+  });
+
   test("adds two windows as its end nears, then on a button", async ({ page }) => {
     await open(page, "/explore");
     await expect(cards(page)).toHaveCount(24);

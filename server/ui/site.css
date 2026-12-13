@@ -553,26 +553,9 @@
   }
 }
 
-/*
- * Moving between pages: the frame stays put and the page cross-fades.
- * The reading progress line follows the document. Keep the cards visible
- * at every scroll position, including the last row and horizontal rails.
- */
+/* Avoid a cross-document transition layer over the old page while
+   media and the next document load. Keep local reading progress. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 180ms;
-  }
-  [data-site-header] {
-    view-transition-name: site-header;
-  }
-  [data-site-bottom-nav] {
-    view-transition-name: site-bottom-nav;
-  }
-
   @supports (animation-timeline: view()) {
     /* A meme document is long: a line at the top says how far along it is.
        On the page, not the header, which leaves a phone while scrolling. */

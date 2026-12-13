@@ -185,7 +185,12 @@ export function openDeck(trigger: HTMLButtonElement) {
   }
   const motionChanged = () => show(target, true);
   const resizeObserver = new ResizeObserver(resize);
+  // A page restored from the back/forward cache must not revive a modal
+  // over its links. Drop the top layer while the old document is active.
+  const leave = () => dialog.close();
+  window.addEventListener("pagehide", leave, { once: true });
   dialog.addEventListener("close", () => {
+    window.removeEventListener("pagehide", leave);
     cancelAnimationFrame(frame);
     resizeObserver.disconnect();
     reduce.removeEventListener("change", motionChanged);
@@ -216,7 +221,7 @@ export function openDeck(trigger: HTMLButtonElement) {
     stage.setPointerCapture(event.pointerId);
   });
   stage.addEventListener("pointermove", (event) => {
-    if (drag?.id !== event.pointerId || single || reduce.matches) return;
+    if (drag?.id !== event.pointerId || single || reduce.matches || !width) return;
     current = drag.start - Math.max(-1, Math.min(1, (event.clientX - drag.x) / width));
     draw();
   });

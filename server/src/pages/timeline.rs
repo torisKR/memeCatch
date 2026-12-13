@@ -1,8 +1,8 @@
 //! `GET /timeline` (02-plan §6.5): the Korean meme timeline as a decade
 //! hub. Each decade has an editorial introduction with its sources
 //! (`i18n/timeline.json`), then every year's public memes, the most read
-//! first, one line each. No cards and nothing deferred: the whole page is
-//! in the document and stays under 300 KB (AC-L3-07). Decades are anchors
+//! first. The same reviewed scenes and lazy player as the category hubs
+//! accompany the server-rendered links. Decades are anchors
 //! (`#y1990s` …), which the folded era lists redirect to.
 
 use std::sync::{Arc, LazyLock};
@@ -30,7 +30,7 @@ const PER_YEAR: usize = 8;
 const SCAN: usize = 5000;
 const TAKE: usize = 2500;
 /// The page's `Cache-Control`: an hour at the CDN.
-const CACHE: &str = "s-maxage=3600, stale-while-revalidate=31532400";
+const CACHE: &str = "public, max-age=0, must-revalidate, s-maxage=300";
 // A catalog edit drops it at once (`pages::expire_catalog`).
 pub const TIMELINE_TTL: Duration = Duration::from_secs(300);
 
@@ -57,7 +57,7 @@ static COPY: LazyLock<Copy> = LazyLock::new(|| {
 pub type Timeline = Arc<Vec<(i32, Vec<CardMeme>)>>;
 
 async fn read(db: &Db) -> Result<Timeline, sqlx::Error> {
-    let rows = meme_card::indexable(
+    let mut rows = meme_card::indexable(
         db,
         "m.moderation_status = 'approved' and m.origin_year is not null",
         "m.trend_score desc nulls last, m.id desc",
@@ -66,6 +66,7 @@ async fn read(db: &Db) -> Result<Timeline, sqlx::Error> {
         Vec::new(),
     )
     .await?;
+    hubs::select_scenes(db, &mut rows).await;
     Ok(Arc::new(by_year(rows)))
 }
 
@@ -98,12 +99,15 @@ fn decade(copy: &DecadeCopy, years: &[(i32, Vec<CardMeme>)]) -> Markup {
                 h2 id=(format!("{}-title", copy.key)) class="text-2xl font-extrabold tracking-tight" { (kit::lead(Icon::History, &copy.label)) }
                 @if years.iter().map(|(_, items)| items.len()).sum::<usize>() > 1 { (kit::deck_button("ko")) }
             }
-            p class="mt-3 text-base leading-8 text-foreground [word-break:keep-all]" { (hubs::prose(&copy.intro, &prefix)) }
-            div class="mt-3" { (hubs::sources(&copy.sources, &prefix)) }
+            details class="gallery-history" {
+                summary { (copy.label) " 이야기와 출처" }
+                p { (hubs::prose(&copy.intro, &prefix)) }
+                div class="mt-3" { (hubs::sources(&copy.sources, &prefix)) }
+            }
             @for (year, memes) in &years {
                 div class="mt-6" {
                     h3 class="text-lg font-bold tabular-nums text-accent-text" { (year) "년" }
-                    ul class="mt-1 divide-y divide-border" {
+                    ul class="gallery-grid" {
                         @for meme in memes { (hubs::line(meme)) }
                     }
                 }
@@ -134,6 +138,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let site = &state.pages.site;
     let head = Head {
         title: TITLE.to_owned(),
+        script: Some("gallery"),
+        stylesheet: Some("gallery"),
         description: Some(DESCRIPTION.to_owned()),
         canonical: Some("/timeline".to_owned()),
         image: Some(ShareImage::site_default(site)),
@@ -145,7 +151,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .map(|copy| (copy.label.clone(), format!("/timeline#{}", copy.key)))
         .collect();
     let main = html! {
-        main class="mx-auto max-w-3xl px-4 pb-16 pt-8" {
+        main data-gallery class="gallery-page mx-auto max-w-site px-4 pb-16" {
             (json_ld::collection_page(site, "한국 밈 연표", Some(DESCRIPTION), "/timeline", items.len(), 0, &items))
             nav aria-label="브레드크럼" class="text-sm text-muted" {
                 a class="hover:text-foreground" href="/" { "홈" }
@@ -153,9 +159,10 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                 a class="hover:text-foreground" href="/collections" { "분류" }
                 " " span aria-hidden="true" { "›" } " 연표"
             }
-            h1 class="page-title mt-3" { (kit::lead(Icon::History, "한국 밈 연표")) }
-            p class="page-lede" { "연대마다 그 시기 밈이 퍼진 환경을 출처와 함께 짧게 적고, 해마다 공개한 밈을 많이 읽힌 순서로 한 줄씩 실었습니다. 이름을 누르면 원본 장면과 출처가 있는 밈 문서로 이어집니다." }
+            div class="gallery-heading" { h1 class="page-title" { "한국 밈 연표" } (hubs::controls()) }
+            p class="page-lede" { "PC통신부터 숏폼까지, 해마다 많이 읽은 밈과 그 시절 이야기를 만나보세요." }
             (view(&years))
+            (hubs::player())
         }
     };
     html_cached(

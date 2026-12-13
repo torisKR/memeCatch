@@ -9,7 +9,6 @@
 //! `ui/card.js`: the fallback and the player dialog.
 
 use maud::{Markup, html};
-use serde::Deserialize;
 use url::Url;
 
 use super::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
@@ -33,19 +32,9 @@ m.origin_year, \
         'manual_video_verified', c.manual_video_verified)), '[]'::json)::text \
    from public.meme_contents c where c.meme_id = m.id) as card_contents";
 
-/// One `meme_contents` row as the card reads it.
-#[derive(Clone, Debug, Default, Deserialize)]
-pub struct CardContent {
-    #[serde(rename = "type")]
-    pub kind: Option<String>,
-    pub thumbnail_url: Option<String>,
-    pub is_representative: Option<bool>,
-    pub url: Option<String>,
-    pub content_id: Option<String>,
-    pub availability: Option<String>,
-    pub moderation_status: Option<String>,
-    pub manual_video_verified: Option<bool>,
-}
+// Keep the platform and the exact content ID when checking a batch against
+// the media ledger. CARD_COLUMNS already selects all PreviewContent fields.
+pub use crate::routes::public::meme_delivery::PreviewContent as CardContent;
 
 /// `MemeCardModel`.
 #[derive(Clone, Debug)]

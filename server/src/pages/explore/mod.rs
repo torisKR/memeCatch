@@ -24,7 +24,7 @@ use maud::Markup;
 
 use self::query::{Filters, Params};
 use super::document::{self, Head, ShareImage};
-use super::meme_card::{CardContent, CardMeme};
+use super::meme_card::CardMeme;
 use super::{DYNAMIC_PAGE_CACHE, html, path_and_query};
 use crate::AppState;
 use crate::routes::public::explore_previews;
@@ -146,20 +146,6 @@ async fn first_window(state: &AppState, filters: &Filters) -> Load {
     }
 }
 
-/// `{ type, thumbnail_url, … }` of a preview, as the card reads it.
-fn card_content(content: &PreviewContent) -> CardContent {
-    CardContent {
-        kind: content.kind.clone(),
-        thumbnail_url: content.thumbnail_url.clone(),
-        is_representative: content.is_representative,
-        url: content.url.clone(),
-        content_id: content.content_id.clone(),
-        availability: content.availability.clone(),
-        moderation_status: content.moderation_status.clone(),
-        manual_video_verified: content.manual_video_verified,
-    }
-}
-
 /// Each item's card: with its reviewed preview from `previews` (one entry
 /// per non-curated item; `None`: the ledger was not read, so none has one),
 /// and the meme's own contents for a curated card.
@@ -171,12 +157,11 @@ pub(crate) fn cards(items: &[Item], previews: Option<&[Vec<PreviewContent>]>) ->
             if item.curated {
                 return super::meme_card::card(&item.meme, None);
             }
-            let preview: Vec<CardContent> = checked
+            let preview = checked
                 .as_mut()
                 .and_then(Iterator::next)
-                .map(|contents| contents.iter().map(card_content).collect())
-                .unwrap_or_default();
-            super::meme_card::card_previewing(&item.meme, None, &preview)
+                .map_or(&[][..], Vec::as_slice);
+            super::meme_card::card_previewing(&item.meme, None, preview)
         })
         .collect()
 }
@@ -241,9 +226,8 @@ async fn image_window(
         if !items.is_empty() {
             let checked = previews(state, &items).await?;
             for (item, contents) in items.into_iter().zip(checked) {
-                let preview: Vec<_> = contents.iter().map(card_content).collect();
                 if let Some(card) =
-                    super::meme_card::card_with_image(&item.meme, &preview, cards.len() < eager)
+                    super::meme_card::card_with_image(&item.meme, &contents, cards.len() < eager)
                 {
                     cards.push(card);
                     load.items.push(item);

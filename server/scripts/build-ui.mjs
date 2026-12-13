@@ -51,6 +51,7 @@ const MODULES = [
 // (assets/pages/<name>.css), linked after site.css by that page alone.
 const PAGE_STYLES = {
   home: ["home"],
+  gallery: ["gallery"],
 };
 const TAILWIND_IMPORT = '@import "tailwindcss";';
 // Pure TypeScript modules the frame script carries.
@@ -111,6 +112,7 @@ const PAGE_FILES = {
   },
   "community-new": { libs: { uploadShared: "server/ui/lib/upload-shared.ts", upload: "server/ui/lib/upload.ts", plan: "lib/db/plan.ts" } },
   explore: {},
+  gallery: {},
   "meme-cards": {},
   my: {
     libs: {

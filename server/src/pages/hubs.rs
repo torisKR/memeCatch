@@ -1,9 +1,6 @@
-//! The category hubs (02-plan §6.4): `/slang` (유행어·줄임말) and
-//! `/collections/{challenge,song,image}`. Each is an editorial introduction
-//! with numbered sources, then every public meme of its categories as a
-//! one-line text list grouped by the decade it first appeared in. No cards,
-//! no pictures: the page stays light. The hubs are `hubs` of
-//! `i18n/collections.json`; `timeline.rs` shares the pieces.
+//! Editorial hubs for phrases, challenges, songs and scenes. Keep the
+//! annotated introduction and every real link in the initial document.
+//! A single ledger pass selects optional stills for the gallery and timeline.
 
 use std::sync::{Arc, LazyLock};
 
@@ -18,6 +15,7 @@ use super::meme_card::{self, CardMeme};
 use super::{html_cached, json_ld};
 use crate::AppState;
 use crate::db::Db;
+use crate::routes::public::{csp_report, explore_previews, meme_delivery};
 
 /// One source of an introduction, cited as `[n]` in its order.
 #[derive(Deserialize)]
@@ -64,13 +62,12 @@ pub const DECADES: [(&str, &str, i32, i32); 4] = [
     ("y2000s", "2000년대", 2000, 2009),
     ("y1990s", "1990년대까지", i32::MIN, 1999),
 ];
-/// The memes a hub lists at most: about 250 bytes a line keeps the page
-/// well under 300 KB (AC-L3-07).
+/// Keep the editorial index bounded. The player is shared and created only on request.
 const LIMIT: usize = 400;
 /// The rows read to find them.
 const SCAN: usize = 5000;
-/// The page's `Cache-Control`: an hour at the CDN.
-const CACHE: &str = "s-maxage=3600, stale-while-revalidate=31532400";
+/// Revalidate the document before reusing a previous release’s asset URLs.
+const CACHE: &str = "public, max-age=0, must-revalidate, s-maxage=300";
 
 impl Hub {
     fn icon(&self) -> Icon {
@@ -128,25 +125,100 @@ pub fn sources(sources: &[Source], prefix: &str) -> Markup {
 /// How much of a summary a line shows: one line on a phone.
 const SUMMARY_CHARS: usize = 60;
 
-/// One meme as a line: its name, its signal (colour and word, never colour
-/// alone), its year and what it means. Lean markup: a hub lists hundreds.
+/// Reduce a cached list to one verified, permitted YouTube scene per meme.
+/// A missing or slow ledger still permits ordinary links to all the articles.
+pub(super) async fn select_scenes(db: &Db, cards: &mut [CardMeme]) {
+    if cards.is_empty() {
+        return;
+    }
+    let ids = cards.iter().map(|item| item.id.clone()).collect();
+    let lookup = explore_previews::gallery_sources(db, ids);
+    let sources = match tokio::time::timeout(std::time::Duration::from_millis(900), lookup).await {
+        Ok(Ok(sources)) => sources,
+        _ => {
+            tracing::warn!("gallery ledger unavailable; retaining article links");
+            for card in cards {
+                card.contents.clear();
+            }
+            return;
+        }
+    };
+    let now = csp_report::now_ms();
+    for card in cards {
+        let reviewed = sources.get(&card.id).map_or(&[][..], Vec::as_slice);
+        let best = card
+            .contents
+            .iter()
+            .filter(|content| {
+                super::content_depth::verified_youtube_id(
+                    content.moderation_status.as_deref(),
+                    content.availability.as_deref(),
+                    content.kind.as_deref(),
+                    content.platform.as_deref(),
+                    content.content_id.as_deref(),
+                    content.url.as_deref(),
+                )
+                .is_some()
+                    && meme_delivery::gallery_video(content, reviewed, now)
+            })
+            .min_by_key(|content| (content.is_representative != Some(true), &content.content_id))
+            .cloned();
+        card.contents = best.into_iter().collect();
+    }
+}
+
+/// The link and the play control are siblings. The image belongs to the
+/// article link, so a blocked player or a script failure never blocks reading.
 pub fn line(meme: &CardMeme) -> Markup {
     let summary: String = meme.summary.chars().take(SUMMARY_CHARS).collect();
+    let video = meme.contents.first().and_then(|c| c.content_id.as_deref());
     html! {
         li {
             a href=(meme.path()) data-dictionary-entry {
-                span {
-                    b { (meme.title) }
+                @if let Some(id) = video {
+                    span class="gallery-still" {
+                        img src=(format!("https://i.ytimg.com/vi/{id}/hqdefault.jpg"))
+                            width="480" height="360" alt="" aria-hidden="true" data-meme-card-art="video"
+                            decoding="async" loading="lazy" referrerpolicy="no-referrer";
+                    }
+                }
+                span class="gallery-meta" {
+                    @if video.is_none() { span class="gallery-note" { "해설" } }
+                    @if let Some(year) = meme.origin_year { time { (year) } }
                     @if let Some(level) = meme.safety_level {
-                        span data-entry-signal class={"rounded-full px-2 text-xs font-semibold " (level.tone())} { (level.label()) }
-                    }
-                    @if let Some(year) = meme.origin_year {
-                        span class="text-xs text-muted" { (year) }
+                        span data-entry-signal class=(level.tone()) { (level.label()) }
                     }
                 }
-                @if !summary.is_empty() {
-                    span data-entry-summary { (summary) }
-                }
+                b { (meme.title) }
+                @if !summary.is_empty() { span data-entry-summary { (summary) } }
+            }
+            @if let Some(id) = video {
+                button type="button" data-scene=(id) aria-haspopup="dialog" aria-label=(format!("{} 영상 보기", meme.title)) hidden {}
+            }
+        }
+    }
+}
+
+pub(super) fn controls() -> Markup {
+    html! {
+        button class="gallery-mode" type="button" data-gallery-mode aria-pressed="false" hidden {
+            (kit::icon(Icon::List, "size-4")) span { "간단히 보기" }
+        }
+    }
+}
+
+pub(super) fn player() -> Markup {
+    html! {
+        dialog class="gallery-dialog" aria-labelledby="scene-title" data-scene-dialog {
+            div class="gallery-bar" {
+                h2 id="scene-title" {}
+                button type="button" data-scene-close aria-label="영상 닫기" autofocus { "×" }
+            }
+            div class="gallery-player" data-scene-player {}
+            p data-scene-summary {}
+            div class="gallery-actions" {
+                a data-scene-original target="_blank" rel="noopener noreferrer" { "YouTube에서 보기 ↗" }
+                a data-scene-article { "밈 해설 보기" (kit::icon(Icon::ChevronRight, "size-4")) }
             }
         }
     }
@@ -185,7 +257,7 @@ fn by_decade(memes: &[CardMeme]) -> Vec<Group<'_>> {
 
 /// The public memes of the hub's categories, newest origin first.
 async fn read(db: &Db, hub: &'static Hub) -> Result<Arc<Vec<CardMeme>>, sqlx::Error> {
-    meme_card::indexable(
+    let mut cards = meme_card::indexable(
         db,
         "m.moderation_status = 'approved' and m.category::text = any(string_to_array($1, ','))",
         "m.origin_year desc nulls last, m.trend_score desc nulls last, m.id desc",
@@ -193,8 +265,11 @@ async fn read(db: &Db, hub: &'static Hub) -> Result<Arc<Vec<CardMeme>>, sqlx::Er
         LIMIT,
         vec![hub.categories.join(",")],
     )
-    .await
-    .map(Arc::new)
+    .await?;
+    select_scenes(db, &mut cards).await;
+    // Lead each era with playable scenes while retaining every article.
+    cards.sort_by_key(|meme| meme.contents.is_empty());
+    Ok(Arc::new(cards))
 }
 
 fn breadcrumb(hub: &Hub) -> Markup {
@@ -232,19 +307,37 @@ fn body(hub: &Hub, memes: &[CardMeme], works: bool) -> Markup {
     let prefix = format!("hub-{}", hub.slug);
     html! {
         (breadcrumb(hub))
-        h1 class="page-title mt-3" { (kit::lead(hub.icon(), &hub.title)) }
-        p class="mt-4 text-base leading-8 text-foreground [word-break:keep-all]" { (prose(&hub.intro, &prefix)) }
+        div class="gallery-heading" {
+            h1 class="page-title" { (hub.title) }
+            span class="gallery-count" { (memes.len()) "개" }
+            @if !groups.is_empty() { (controls()) }
+        }
+        div class="gallery-intro" {
+            p {
+                @match hub.slug.as_str() {
+                    "song" => "한 소절로 다시 뜬 노래, 어느 무대에서 시작됐을까요?",
+                    "challenge" => "다들 따라 하는 그 춤, 어디서 시작됐을까요?",
+                    "image" => "익숙한 짤이 나온 장면과 그때의 맥락을 찾아보세요.",
+                    _ => "한마디가 유행이 된 순간과 지금 쓰는 뜻을 알아보세요.",
+                }
+            }
+            details {
+                summary { (hub.title) "의 유래" }
+                p { (prose(&hub.intro, &prefix)) }
+            }
+        }
         @if groups.len() > 1 {
-            nav aria-label="연대 바로가기" class="mt-6 flex flex-wrap gap-2" {
+            nav aria-label="연대 바로가기" class="gallery-eras" {
                 @for (key, label, memes) in &groups {
-                    a href=(format!("#{key}")) class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-sm font-semibold hover:border-accent hover:text-accent-text" {
-                        (label) span class="text-xs tabular-nums text-muted" { (memes.len()) }
-                    }
+                    a href=(format!("#{key}")) { (label) span { (memes.len()) } }
                 }
             }
         }
+        @if groups.is_empty() {
+            a href="/explore" class="gallery-return" { "다른 밈 둘러보기" }
+        }
         @for (key, label, memes) in &groups {
-            section aria-labelledby=(format!("{key}-title")) id=(key) class="mt-10 scroll-mt-24" {
+            section aria-labelledby=(format!("{key}-title")) id=(key) class="gallery-section" {
                 div class="archive-head" {
                     h2 id=(format!("{key}-title")) class="flex items-baseline gap-2 text-xl font-bold" {
                         (kit::lead(Icon::Calendar, label))
@@ -252,11 +345,12 @@ fn body(hub: &Hub, memes: &[CardMeme], works: bool) -> Markup {
                     }
                     @if memes.len() > 1 { (kit::deck_button("ko")) }
                 }
-                ul class="mt-3 divide-y divide-border" {
+                ul class="gallery-grid" {
                     @for meme in memes { (line(meme)) }
                 }
             }
         }
+        (player())
         section aria-labelledby=(format!("{prefix}-sources")) class="mt-12 border-t border-border pt-6" {
             h2 id=(format!("{prefix}-sources")) class="text-lg font-bold" { (kit::lead(Icon::Link, "출처")) }
             div class="mt-3" { (sources(&hub.sources, &prefix)) }
@@ -288,12 +382,14 @@ pub async fn page(state: &AppState, hub: &'static Hub, target: &str) -> Response
     let head = Head {
         title: format!("{} 밈 모음 — 뜻과 원본 장면", hub.title),
         description: Some(hub.description.clone()),
+        script: Some("gallery"),
+        stylesheet: Some("gallery"),
         canonical: Some(hub.path.clone()),
         image: Some(ShareImage::site_default(site)),
         ..Head::default()
     };
     let main = html! {
-        main class="mx-auto max-w-3xl px-4 pb-16 pt-8" {
+        main data-gallery class="gallery-page mx-auto max-w-site px-4 pb-16" {
             (schema(site, hub, &memes))
             (body(hub, &memes, works))
         }
@@ -445,15 +541,33 @@ mod tests {
     }
 
     #[test]
-    fn a_hub_page_has_no_card_images_nor_empty_copy() {
+    fn an_entry_without_a_reviewed_video_keeps_its_link_without_a_fake_preview() {
         let hub = find("song").unwrap();
         let html = body(hub, &[meme(Some(2020))], false).into_string();
         assert!(!html.contains("<img"));
         assert!(!html.contains("meme-card-art"));
+        assert!(html.contains("data-dictionary-entry"));
+        assert!(!html.contains("data-scene="));
         for empty in ["아직", "준비 중", "곧 열려요"] {
             assert!(!html.contains(empty), "{empty}");
         }
         assert!(html.contains(r#"id="y2020s""#));
+    }
+
+    #[test]
+    fn a_reviewed_scene_has_a_real_link_and_lazy_still_but_no_embedded_player() {
+        let mut entry = meme(Some(2021));
+        entry.contents.push(meme_card::CardContent {
+            content_id: Some("hubTest0001".into()),
+            ..Default::default()
+        });
+        let html = body(find("song").unwrap(), &[entry], false).into_string();
+        assert!(html.contains("https://i.ytimg.com/vi/hubTest0001/hqdefault.jpg"));
+        assert!(html.contains(r#"loading="lazy""#));
+        assert!(html.contains(r#"data-scene="hubTest0001""#));
+        assert!(html.contains("data-dictionary-entry"));
+        assert!(!html.contains("<iframe"));
+        assert!(html.contains("hub-song-source-1"));
     }
 
     #[test]

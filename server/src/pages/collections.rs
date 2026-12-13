@@ -168,7 +168,7 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
                 " " span aria-hidden="true" { "›" } " 분류"
             }
             h1 class="page-title mt-3" { (kit::lead(Icon::Compass, "분류로 찾기")) }
-            p class="page-lede" { "밈을 쓰임새에 따라 네 갈래로 나눴습니다. 분류마다 무엇을 모았는지와 근거가 된 출처를 먼저 적고, 공개한 밈을 처음 나온 연대별로 실었습니다." }
+            p class="page-lede" { "밈을 쓰임새에 따라 네 갈래로 나눴습니다. 연대별로 장면을 둘러보고 각 밈의 유래와 출처를 확인하세요." }
             ul class="mt-8 divide-y divide-border border-y border-border" {
                 @for hub in hubs::all() {
                     li {
@@ -306,7 +306,11 @@ pub async fn list(
                 a class="hover:text-foreground" href="/collections" { "분류" }
             }
             h1 class="mt-2 text-3xl font-extrabold tracking-tight" { (collection.title) }
-            p class="mt-3 max-w-2xl text-base leading-relaxed text-muted" { (collection.intro) }
+            p class="mt-3 max-w-2xl text-base leading-relaxed text-muted" { (collection.description) }
+            details class="mt-3 max-w-2xl" {
+                summary class="inline-flex min-h-11 cursor-pointer items-center font-semibold text-accent-text" { "이 모음의 배경과 선정 기준" (kit::icon(Icon::ChevronRight, "size-4")) }
+                p class="mt-2 leading-7" { (collection.intro) }
+            }
             @if !cards.is_empty() {
                 @if cards.len() > 1 { div class="mt-5" { (kit::deck_button("ko")) } }
                 (meme_card::grid("mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6", cards.iter().enumerate().map(|(index, card)| {

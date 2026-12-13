@@ -205,6 +205,7 @@ fn pick(row: &FeedRow, sources: &[&Source]) -> Option<(&'static str, Option<Stri
         return None;
     }
     let content = CardContent {
+        platform: best.platform.clone(),
         kind: None,
         thumbnail_url: best.thumbnail_url.clone(),
         is_representative: best.is_representative,

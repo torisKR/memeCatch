@@ -40,10 +40,10 @@ export function attachScrollChrome(
 ): () => void {
   let y = target.scrollY;
   let visibility: ChromeVisibility = "shown";
+  let settled: ReturnType<typeof setTimeout> | undefined;
 
   const publish = (next: ChromeVisibility) => {
     visibility = next;
-    y = target.scrollY;
     root.dataset.chrome = next;
     if (typeof document === "undefined") return;
     const inert = next === "hidden";
@@ -52,20 +52,34 @@ export function attachScrollChrome(
     }
   };
 
+  const show = () => {
+    clearTimeout(settled);
+    y = target.scrollY;
+    publish("shown");
+  };
   const apply = () => {
-    if (!enabled()) {
-      publish("shown");
-      return;
+    if (!enabled()) return;
+    const next = reduceScrollChrome(y, visibility, target.scrollY);
+    // Measure from the furthest position in the current direction. Otherwise
+    // a slow upward swipe never crosses DELTA and both bars remain inert.
+    y = next === "hidden" ? Math.max(y, target.scrollY) : Math.min(y, target.scrollY);
+    if (next !== visibility) {
+      y = target.scrollY;
+      publish(next);
     }
-    publish(reduceScrollChrome(y, visibility, target.scrollY));
+    clearTimeout(settled);
+    if (next === "hidden") settled = setTimeout(show, 1100);
   };
 
   target.addEventListener("scroll", apply, { passive: true });
-  target.addEventListener("resize", apply);
-  apply();
+  target.addEventListener("resize", show);
+  if (typeof window !== "undefined") window.addEventListener("pageshow", show);
+  show();
 
   return () => {
     target.removeEventListener("scroll", apply);
-    target.removeEventListener("resize", apply);
+    target.removeEventListener("resize", show);
+    if (typeof window !== "undefined") window.removeEventListener("pageshow", show);
+    clearTimeout(settled);
   };
 }

@@ -76,6 +76,7 @@
   }
 
   let generation = 0;
+  let refreshController;
   let panelOpen = false;
 
   function focusSelector(element) {
@@ -91,14 +92,21 @@
   async function refresh() {
     document.dispatchEvent(new Event("meme-card:stop-preview"));
     const mine = (generation += 1);
+    refreshController?.abort();
+    const controller = new AbortController();
+    refreshController = controller;
+    const timeout = setTimeout(() => controller.abort(), 8000);
     let html;
     try {
-      const response = await fetch(`/_axum/explore/body${location.search}`, { credentials: "same-origin" });
+      const response = await fetch(`/_axum/explore/body${location.search}`, { credentials: "same-origin", signal: controller.signal });
       if (!response.ok) throw new Error(String(response.status));
       html = await response.text();
     } catch {
-      location.reload();
+      if (mine === generation) location.reload();
       return;
+    } finally {
+      clearTimeout(timeout);
+      if (mine === generation) refreshController = undefined;
     }
     if (mine !== generation) return;
     const filtersNow = document.querySelector("[data-explore-filters]");

@@ -73,13 +73,14 @@ use crate::routes::public::rankings::RankingsVisibility;
 const SITE_CSS: &str = include_str!("../../assets/site.css");
 const SITE_JS: &str = include_str!("../../assets/site.js");
 /// The scripts of single pages (`PAGE_FILES` of the same build).
-const PAGE_JS: [(&str, &str); 13] = [
+const PAGE_JS: [(&str, &str); 14] = [
     ("admin", include_str!("../../assets/pages/admin.js")),
     (
         "community-new",
         include_str!("../../assets/pages/community-new.js"),
     ),
     ("explore", include_str!("../../assets/pages/explore.js")),
+    ("gallery", include_str!("../../assets/pages/gallery.js")),
     (
         "meme-cards",
         include_str!("../../assets/pages/meme-cards.js"),
@@ -101,7 +102,10 @@ const PAGE_JS: [(&str, &str); 13] = [
     ("card-deck", include_str!("../../assets/pages/card-deck.js")),
 ];
 /// The stylesheets of single pages (`PAGE_STYLES` of the same build).
-const PAGE_CSS: [(&str, &str); 1] = [("home", include_str!("../../assets/pages/home.css"))];
+const PAGE_CSS: [(&str, &str); 2] = [
+    ("home", include_str!("../../assets/pages/home.css")),
+    ("gallery", include_str!("../../assets/pages/gallery.css")),
+];
 const ASSET_PREFIX: &str = "/_axum/";
 
 // `Cache-Control` of a page rendered on request.

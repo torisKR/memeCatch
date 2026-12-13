@@ -5,12 +5,13 @@
   const APPEAR_DELAY = 120;
   const TRICKLE_INTERVAL = 300;
   let started = false;
-  let timers = [];
+  let tickTimer;
+  let deadline;
   const bar = () => document.querySelector("[data-nav-progress]");
   const reset = () => {
     started = false;
-    timers.forEach(clearTimeout);
-    timers = [];
+    clearTimeout(tickTimer);
+    clearTimeout(deadline);
     const element = bar();
     if (!element) return;
     element.dataset.visible = "false";
@@ -19,7 +20,10 @@
   const start = () => {
     if (started) return;
     started = true;
-    timers.push(setTimeout(() => {
+    // An aborted document navigation never sends pageshow. Do not leave a
+    // progress line ticking forever, or stop subsequent links starting it.
+    deadline = setTimeout(reset, 12000);
+    tickTimer = setTimeout(() => {
       const element = bar();
       if (!element) return;
       let value = 8;
@@ -28,10 +32,10 @@
       const tick = () => {
         value = Math.min(value + (90 - value) * 0.12, 89.5);
         element.firstElementChild.style.width = `${value}%`;
-        timers.push(setTimeout(tick, TRICKLE_INTERVAL));
+        tickTimer = setTimeout(tick, TRICKLE_INTERVAL);
       };
-      timers.push(setTimeout(tick, TRICKLE_INTERVAL));
-    }, APPEAR_DELAY));
+      tickTimer = setTimeout(tick, TRICKLE_INTERVAL);
+    }, APPEAR_DELAY);
   };
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -43,10 +47,12 @@
       const url = new URL(anchor.href, location.href);
       if (url.origin !== location.origin) return;
       if (url.pathname === location.pathname && url.search === location.search) return;
-      start();
+      queueMicrotask(() => { if (!event.defaultPrevented) start(); });
     } catch {
       /* not a URL */
     }
   }, true);
   window.addEventListener("pageshow", (event) => event.persisted && reset());
+  window.addEventListener("pagehide", reset);
+  window.addEventListener("keydown", (event) => { if (event.key === "Escape" && started) reset(); });
 }

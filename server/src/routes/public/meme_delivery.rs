@@ -44,7 +44,7 @@ const AVAILABILITIES: [&str; 4] = ["live", "dead", "region_blocked", "unchecked"
 
 /// One `meme_contents` row as the route selects it. The field order is the
 /// select list, which is the key order of the JSON the route answers with.
-#[derive(Clone, Debug, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 pub struct PreviewContent {
     #[serde(rename = "type")]
     pub kind: Option<String>,
@@ -691,6 +691,27 @@ pub fn preview_index(
         .filter(|index| policies[*index] != Access::LinkOnly)
 }
 
+/// A gallery play button promises a specific embeddable scene. Unlike a
+/// search result, it needs an exact, approved public source, even if the
+/// general delivery policy would accept an item with no ledger history.
+pub(crate) fn gallery_video(
+    content: &PreviewContent,
+    sources: &[ReviewedMediaSource],
+    now_ms: i64,
+) -> bool {
+    let Some(exact) = ExactMatch::of(content) else {
+        return false;
+    };
+    platform_identity(exact.platform) == "youtube"
+        && sources.iter().any(|s| {
+            s.review_state == "approved"
+                && s.public_status.as_deref() == Some("public")
+                && s.embeddable == Some(true)
+                && exact.is_exact(s)
+        })
+        && source_policy(content, sources, now_ms).access == Access::Default
+}
+
 /// `urlKey`: a social link by its platform and id, any other link as a URL.
 pub(crate) fn url_key(url: Option<&str>) -> Option<String> {
     let value = url.map(js::trim).filter(|value| !value.is_empty())?;
@@ -852,6 +873,59 @@ pub fn resolve(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_gallery_needs_the_exact_approved_embeddable_scene() {
+        let content = PreviewContent {
+            platform: Some("youtube".into()),
+            content_id: Some("hubTest0001".into()),
+            url: Some("https://youtu.be/hubTest0001".into()),
+            ..Default::default()
+        };
+        let source = ReviewedMediaSource {
+            review_state: "approved".into(),
+            rights_basis: "official_embed".into(),
+            platform: "youtube".into(),
+            external_id: Some("hubTest0001".into()),
+            canonical_url: "https://www.youtube.com/watch?v=hubTest0001".into(),
+            embeddable: Some(true),
+            public_status: Some("public".into()),
+            removed_at: None,
+            last_checked_at: None,
+        };
+        let allowed = |sources: &[ReviewedMediaSource]| gallery_video(&content, sources, 0);
+        assert!(!allowed(&[]));
+        assert!(allowed(std::slice::from_ref(&source)));
+        for invalid in [
+            ReviewedMediaSource {
+                external_id: Some("hubTest0002".into()),
+                ..source.clone()
+            },
+            ReviewedMediaSource {
+                rights_basis: "link_only".into(),
+                ..source.clone()
+            },
+            ReviewedMediaSource {
+                review_state: "rejected".into(),
+                ..source.clone()
+            },
+            ReviewedMediaSource {
+                embeddable: Some(false),
+                ..source.clone()
+            },
+            ReviewedMediaSource {
+                public_status: Some("private".into()),
+                ..source.clone()
+            },
+        ] {
+            assert!(!allowed(&[invalid]));
+        }
+        let rejected = ReviewedMediaSource {
+            review_state: "rejected".into(),
+            ..source.clone()
+        };
+        assert!(!allowed(&[source, rejected]));
+    }
 
     #[derive(Deserialize)]
     struct Fixture {

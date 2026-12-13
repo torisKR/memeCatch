@@ -124,7 +124,7 @@ body { letter-spacing: -0.015em; }
   [data-chat-prompt] { display: none; }
   [data-chat] #chat-panel { height: min(36rem, 100dvh - 6rem); max-height: none; }
 }
-.home-page + [data-pwa-install-banner] {
+:is(.home-page, main[data-gallery]) + [data-pwa-install-banner] {
   position: static;
   max-width: 36rem;
   margin: 0 auto 1.75rem;
@@ -132,7 +132,7 @@ body { letter-spacing: -0.015em; }
 }
 [data-pwa-install-banner] { pointer-events: none; }
 [data-pwa-install-banner] > div { pointer-events: auto; border-color: var(--rule); box-shadow: var(--raised); }
-.home-page + [data-pwa-install-banner] > div { box-shadow: none; }
+:is(.home-page, main[data-gallery]) + [data-pwa-install-banner] > div { box-shadow: none; }
 [data-pwa-install-banner] [data-install] { border-radius: 0.875rem; }
 @media (max-width: 47.99rem) {
   html[data-chrome="hidden"] body > [data-pwa-install-banner]:not(:focus-within) { visibility: hidden; }

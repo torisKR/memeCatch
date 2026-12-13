@@ -251,11 +251,22 @@ pub(crate) async fn reviewed_media_sources(
     rows.into_iter().map(|row| row.into_source().1).collect()
 }
 
-/// `qualifySearchPreviews` for the cards read: the ledger rows of their
-/// memes, then the preview each one allows.
-fn qualify(cards: Vec<Card>, ledger: Vec<LedgerRow>, now_ms: i64) -> Vec<CardPreview> {
+/// One bounded read per uncached gallery, never a query per thumbnail.
+/// Invalid ledger data suppresses the affected preview, never the entry.
+pub(crate) async fn gallery_sources(
+    db: &Db,
+    ids: Vec<String>,
+) -> Result<HashMap<String, Vec<ReviewedMediaSource>>, sqlx::Error> {
+    let rows = read::<LedgerRow>(db, DbIdentity::service_role(), LEDGER_SQL, ids).await?;
+    let (mut sources, failed) = group_sources(rows);
+    sources.retain(|id, _| !failed.contains(id));
+    Ok(sources)
+}
+
+fn group_sources(
+    ledger: Vec<LedgerRow>,
+) -> (HashMap<String, Vec<ReviewedMediaSource>>, HashSet<String>) {
     let mut sources: HashMap<String, Vec<ReviewedMediaSource>> = HashMap::new();
-    // A meme with a malformed ledger row shows nothing.
     let mut failed = HashSet::new();
     for row in ledger {
         match row.into_source() {
@@ -265,6 +276,13 @@ fn qualify(cards: Vec<Card>, ledger: Vec<LedgerRow>, now_ms: i64) -> Vec<CardPre
             }
         }
     }
+    (sources, failed)
+}
+
+/// `qualifySearchPreviews` for the cards read: the ledger rows of their
+/// memes, then the preview each one allows.
+fn qualify(cards: Vec<Card>, ledger: Vec<LedgerRow>, now_ms: i64) -> Vec<CardPreview> {
+    let (sources, failed) = group_sources(ledger);
     cards
         .into_iter()
         .map(|mut card| {

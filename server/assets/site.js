@@ -255,9 +255,9 @@ function reduceScrollChrome(previousY, previous, nextY) {
 function attachScrollChrome(target, root, enabled = () => true) {
     let y = target.scrollY;
     let visibility = "shown";
+    let settled;
     const publish = (next) => {
         visibility = next;
-        y = target.scrollY;
         root.dataset.chrome = next;
         if (typeof document === "undefined")
             return;
@@ -266,19 +266,35 @@ function attachScrollChrome(target, root, enabled = () => true) {
             element.toggleAttribute("inert", inert);
         }
     };
+    const show = () => {
+        clearTimeout(settled);
+        y = target.scrollY;
+        publish("shown");
+    };
     const apply = () => {
-        if (!enabled()) {
-            publish("shown");
+        if (!enabled())
             return;
+        const next = reduceScrollChrome(y, visibility, target.scrollY);
+        y = next === "hidden" ? Math.max(y, target.scrollY) : Math.min(y, target.scrollY);
+        if (next !== visibility) {
+            y = target.scrollY;
+            publish(next);
         }
-        publish(reduceScrollChrome(y, visibility, target.scrollY));
+        clearTimeout(settled);
+        if (next === "hidden")
+            settled = setTimeout(show, 1100);
     };
     target.addEventListener("scroll", apply, { passive: true });
-    target.addEventListener("resize", apply);
-    apply();
+    target.addEventListener("resize", show);
+    if (typeof window !== "undefined")
+        window.addEventListener("pageshow", show);
+    show();
     return () => {
         target.removeEventListener("scroll", apply);
-        target.removeEventListener("resize", apply);
+        target.removeEventListener("resize", show);
+        if (typeof window !== "undefined")
+            window.removeEventListener("pageshow", show);
+        clearTimeout(settled);
     };
 }
 return { reduceScrollChrome, attachScrollChrome };
@@ -1690,9 +1706,9 @@ document.addEventListener("disclosure", (event) => {
             hide();
         });
         banner.querySelector("[data-dismiss]").addEventListener("click", dismiss);
-        const home = document.querySelector("main.home-page");
-        if (home)
-            home.after(banner);
+        const gallery = document.querySelector("main.home-page, main[data-gallery]");
+        if (gallery)
+            gallery.after(banner);
         else {
             document.body.append(banner);
             setChatHidden(true);
@@ -1725,12 +1741,13 @@ document.addEventListener("disclosure", (event) => {
     const APPEAR_DELAY = 120;
     const TRICKLE_INTERVAL = 300;
     let started = false;
-    let timers = [];
+    let tickTimer;
+    let deadline;
     const bar = () => document.querySelector("[data-nav-progress]");
     const reset = () => {
         started = false;
-        timers.forEach(clearTimeout);
-        timers = [];
+        clearTimeout(tickTimer);
+        clearTimeout(deadline);
         const element = bar();
         if (!element)
             return;
@@ -1741,7 +1758,8 @@ document.addEventListener("disclosure", (event) => {
         if (started)
             return;
         started = true;
-        timers.push(setTimeout(() => {
+        deadline = setTimeout(reset, 12000);
+        tickTimer = setTimeout(() => {
             const element = bar();
             if (!element)
                 return;
@@ -1751,10 +1769,10 @@ document.addEventListener("disclosure", (event) => {
             const tick = () => {
                 value = Math.min(value + (90 - value) * 0.12, 89.5);
                 element.firstElementChild.style.width = `${value}%`;
-                timers.push(setTimeout(tick, TRICKLE_INTERVAL));
+                tickTimer = setTimeout(tick, TRICKLE_INTERVAL);
             };
-            timers.push(setTimeout(tick, TRICKLE_INTERVAL));
-        }, APPEAR_DELAY));
+            tickTimer = setTimeout(tick, TRICKLE_INTERVAL);
+        }, APPEAR_DELAY);
     };
     document.addEventListener("click", (event) => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
@@ -1771,12 +1789,16 @@ document.addEventListener("disclosure", (event) => {
                 return;
             if (url.pathname === location.pathname && url.search === location.search)
                 return;
-            start();
+            queueMicrotask(() => { if (!event.defaultPrevented)
+                start(); });
         }
         catch {
         }
     }, true);
     window.addEventListener("pageshow", (event) => event.persisted && reset());
+    window.addEventListener("pagehide", reset);
+    window.addEventListener("keydown", (event) => { if (event.key === "Escape" && started)
+        reset(); });
 }
 {
     const phone = window.matchMedia?.("(max-width: 767px)");

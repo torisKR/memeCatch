@@ -120,16 +120,7 @@ impl MediaContent {
     }
 
     fn card(&self) -> CardContent {
-        CardContent {
-            kind: self.kind.clone(),
-            thumbnail_url: self.thumbnail_url.clone(),
-            is_representative: self.is_representative,
-            url: self.url.clone(),
-            content_id: self.content_id.clone(),
-            availability: self.availability.clone(),
-            moderation_status: self.moderation_status.clone(),
-            manual_video_verified: self.manual_video_verified,
-        }
+        self.preview()
     }
 
     fn truthy(value: &Option<String>) -> Option<&str> {

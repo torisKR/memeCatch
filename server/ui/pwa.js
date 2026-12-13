@@ -69,10 +69,10 @@
       hide();
     });
     banner.querySelector("[data-dismiss]").addEventListener("click", dismiss);
-    // Put the home offer in the document. A floating banner can cover the
-    // TV controls on a phone. On reading pages it still replaces the chat.
-    const home = document.querySelector("main.home-page");
-    if (home) home.after(banner);
+    // Keep the offer below the page on media-heavy routes. It must not
+    // cover controls when the phone navigation returns.
+    const gallery = document.querySelector("main.home-page, main[data-gallery]");
+    if (gallery) gallery.after(banner);
     else {
       document.body.append(banner);
       setChatHidden(true);

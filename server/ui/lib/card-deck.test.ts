@@ -49,6 +49,14 @@ afterEach(() => {
 });
 
 describe("the optional Three.js viewer", () => {
+  it("releases the modal scroll lock before a page is put in the back-forward cache", () => {
+    openDeck(trigger());
+    expect(dialog().open).toBe(true);
+    window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+    expect(dialog()).toBeNull();
+    expect(disconnect).toHaveBeenCalledOnce();
+  });
+
   it("keeps current order, local links, captions and the safety level for each kind of entry", () => {
     const rows = readSlides(document.body);
     expect(rows.map((s) => [s.title, s.summary, new URL(s.href).pathname])).toEqual([

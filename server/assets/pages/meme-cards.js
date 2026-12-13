@@ -1,6 +1,5 @@
 (() => {
 "use strict";
-const lib = {};
 {
     const root = document.querySelector("main[data-meme-cards]");
     if (root) {

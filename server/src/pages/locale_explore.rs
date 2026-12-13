@@ -174,6 +174,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                             (copy.result_summary.replace("{count}", &items.len().to_string()))
                         }
                     }
+                    @if items.len() > 1 { (super::kit::deck_button(code)) }
                     a href=(localized(code, "/")) class="text-sm font-semibold text-muted underline decoration-border underline-offset-4 hover:text-accent" { (copy.home) }
                 }
                 @if !available {

@@ -24,8 +24,12 @@ pub fn footer(frame: &Frame) -> Markup {
         ("/feed.xml", "RSS"),
     ];
     html! {
-        footer data-frame="footer" class="instrument-grid mt-16 border-t border-border bg-surface-2" {
+        footer data-frame="footer" class="mt-16 border-t border-border bg-surface-2" {
             div class="mx-auto max-w-site px-4 py-8" {
+                div class="archive-signature" {
+                    (super::brand_tile("size-7"))
+                    span { (m.brand) }
+                }
                 nav aria-label=(m.footer_nav) {
                     ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm" {
                         @if locale.is_korean() {

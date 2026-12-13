@@ -12,13 +12,13 @@
       element.style.removeProperty("--tilt-y");
     };
     document.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse") return;
+      if (event.pointerType !== "mouse" || still?.matches) return;
+      cancelAnimationFrame(frame);
       const element = event.target instanceof Element ? event.target.closest("[data-pointer-light]") : null;
       if (active && active !== element) reset(active);
       active = element;
       if (!element) return;
       const { clientX, clientY } = event;
-      cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const rect = element.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return;

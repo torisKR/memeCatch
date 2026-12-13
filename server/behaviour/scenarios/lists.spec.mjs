@@ -1,5 +1,6 @@
 // Batch B2, the list and exploration pages: what their own controls and
 // links do. The frame of each is checked in documents.spec.mjs.
+import { readdirSync, readFileSync } from "node:fs";
 import { desktopOnly, expect, open, test } from "../lib.mjs";
 
 test.describe("the meme directory", () => {
@@ -261,14 +262,24 @@ test.describe("the meme card", () => {
 // edited page with its editor and dates. No ranking of "this week" any more.
 test.describe("the weekly series", () => {
   test("the series page opens the latest issue, which says who wrote it and when", async ({ page }) => {
+    // A scheduled issue becomes public at midnight in Seoul. Compute the
+    // expected edition from the editorial files independently of the page.
+    const directory = new URL("../../../data/editorial/weekly/", import.meta.url);
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date());
+    const [latest] = readdirSync(directory)
+      .filter((file) => file.endsWith(".json"))
+      .map((file) => JSON.parse(readFileSync(new URL(file, directory), "utf8")))
+      .filter((issue) => issue.published <= today)
+      .sort((a, b) => b.number - a.number);
+    expect(latest).toBeDefined();
     await open(page, "/weekly");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("이번 주 밈");
     await expect(page.getByText("집계 중")).toHaveCount(0);
     await page.getByRole("main").getByRole("link", { name: "이번 호 전체 읽기" }).click();
-    await expect(page).toHaveURL(/\/weekly\/2026-w49$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("이번 주 밈 — 2026년 12월 1주 (제1호)");
+    await expect(page).toHaveURL(`/weekly/${latest.slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(`${latest.title} (제${latest.number}호)`);
     await expect(page.getByRole("main").getByRole("link", { name: "토리스" })).toHaveAttribute("href", "/about#editor");
-    await expect(page.getByRole("main").locator('time[datetime="2026-12-01"]').first()).toBeVisible();
+    await expect(page.getByRole("main").locator(`time[datetime="${latest.published}"]`).first()).toBeVisible();
     await page.getByRole("main").getByRole("link", { name: "이번 주 밈", exact: true }).click();
     await expect(page).toHaveURL(/\/weekly$/);
   });

@@ -465,6 +465,23 @@ pub fn card(meme: &CardMeme, href: Option<&str>) -> Markup {
     card_with(meme, href, &meme.contents, TitleSize::Grid, false, "ko")
 }
 
+/// A weekly pick links to the editor's note. Keep the original still
+/// and the text fallback, never a phrase illustration, even on load error.
+pub(super) fn issue_card(meme: &CardMeme, href: &str) -> Markup {
+    let still = video_preview(&meme.contents).map_or(Art::Poster, |src| {
+        Art::Video(src, youtube_hover(&meme.contents))
+    });
+    render_card(
+        meme,
+        Some(href),
+        &meme.contents,
+        TitleSize::Grid,
+        false,
+        "ko",
+        (still, None),
+    )
+}
+
 /// `MemeCard` with its `titleSize`.
 pub fn card_sized(meme: &CardMeme, href: Option<&str>, size: TitleSize) -> Markup {
     card_with(meme, href, &meme.contents, size, false, "ko")
@@ -872,6 +889,41 @@ mod tests {
                 .into_string()
                 .contains("example.com")
         );
+    }
+
+    #[test]
+    fn weekly_pick_links_to_its_note_and_never_falls_back_to_phrase_art() {
+        let phrase = CardContent {
+            kind: Some("image".to_owned()),
+            thumbnail_url: Some("/api/media/meme-card-art/example.webp".to_owned()),
+            availability: Some("live".to_owned()),
+            moderation_status: Some("approved".to_owned()),
+            ..CardContent::default()
+        };
+        let mut meme = CardMeme {
+            id: "fixture".to_owned(),
+            category: "phrase".to_owned(),
+            short_id: "fixture".to_owned(),
+            slug: "fixture".to_owned(),
+            title: "오늘의 말".to_owned(),
+            summary: "이런 뜻".to_owned(),
+            safety_level: None,
+            origin_year: None,
+            trend_score: None,
+            contents: vec![phrase],
+        };
+        let target = "/weekly/2026-w50#item-2";
+        let poster = issue_card(&meme, target).into_string();
+        assert!(poster.contains("오늘의 말"));
+        assert!(poster.contains(&format!(r#"href="{target}""#)));
+        assert!(!poster.contains("meme-card-art/"));
+        meme.contents.push(CardContent {
+            is_representative: Some(true),
+            ..content("https://www.youtube.com/watch?v=abcdefghijk", "abcdefghijk")
+        });
+        let still = issue_card(&meme, target).into_string();
+        assert!(still.contains("https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg"));
+        assert!(!still.contains("meme-card-art/"));
     }
 
     #[test]

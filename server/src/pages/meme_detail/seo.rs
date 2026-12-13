@@ -114,6 +114,30 @@ fn truncate(text: &str, max: usize) -> String {
     format!("{kept}…")
 }
 
+/// An editor's introduction can outgrow the search snippet. Keep whole
+/// sentences when they fit. Only the metadata uses this shorter text.
+pub(in crate::pages) fn intro_excerpt(intro: &str) -> String {
+    if chars(intro) <= DESCRIPTION_MAX_CHARS {
+        return intro.to_owned();
+    }
+    let mut remaining = intro;
+    let mut end = 0;
+    while !remaining.is_empty() {
+        let sentence = first_sentence(remaining);
+        let next = end + sentence.len();
+        if chars(&intro[..next]) > DESCRIPTION_MAX_CHARS {
+            break;
+        }
+        end = next;
+        remaining = &intro[end..];
+    }
+    if chars(&intro[..end]) >= 80 {
+        intro[..end].to_owned()
+    } else {
+        truncate(intro, DESCRIPTION_MAX_CHARS)
+    }
+}
+
 /// The first sentence of the meaning, then the year, the
 /// safety signal and what the page covers. A sentence that does not fit is
 /// dropped; neutral site sentences pad a short result.
@@ -414,6 +438,19 @@ mod tests {
             has_caution: true,
             house_original: false,
         }
+    }
+
+    #[test]
+    fn intro_excerpt_keeps_the_full_sentences_that_fit() {
+        let first = format!("{}. {}!", "가".repeat(70), "나".repeat(48));
+        assert_eq!(intro_excerpt(&first), first);
+        assert_eq!(
+            intro_excerpt(&format!("{first} {}.", "다".repeat(50))),
+            first
+        );
+        let long = intro_excerpt(&"가".repeat(175));
+        assert_eq!(chars(&long), 160);
+        assert!(long.ends_with('…'));
     }
 
     #[test]

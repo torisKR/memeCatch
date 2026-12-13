@@ -204,42 +204,143 @@
 .ga4-line[data-series="4"] .ga4-swatch { border-top-style: dashed; }
 .ga4-line[data-series="2"] .ga4-swatch { border-top-style: dotted; }
 
-/* Explore is a reading grid: photographs and copy never share a layer. */
-[data-explore-list] .meme-card-link {
-  border-radius: .75rem;
-  transform: none;
+/* Keep the original frame intact. On a reading surface the caption belongs
+   below the picture. The compact 410 posters keep their fixed aspect ratio. */
+#content [data-meme-card] {
+  height: 100%;
+  border-radius: 1rem;
   box-shadow: none;
+  translate: none;
   transition: none;
 }
-
-[data-explore-list] .meme-card-frame.meme-card-frame {
+#content [data-meme-card]:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+#content .meme-card-frame {
   display: flex;
   flex-direction: column;
   aspect-ratio: auto;
-  min-height: 9rem;
-  border: 1px solid var(--border);
-  border-radius: inherit;
-  background: var(--surface);
+  border-radius: 0;
+  background: transparent;
   color: var(--foreground);
+  overflow: visible;
   transform: none;
   transition: none;
 }
-
-[data-explore-list] .meme-card-link:hover .meme-card-frame {
-  border-color: var(--accent);
-}
-
-[data-explore-list] .meme-card-art {
+#content .meme-card-art {
   position: relative;
   aspect-ratio: 16 / 9;
+  border-radius: 1rem;
   overflow: hidden;
-  background: #141414;
+  background: var(--surface-2);
   transform: none;
-  transition: none;
+  isolation: isolate;
 }
-
-[data-explore-list] img[data-meme-card-art="video"] {
-  object-fit: contain;
+#content .meme-card-art:has([data-meme-card-art="image"]) { aspect-ratio: 4 / 3; }
+#content .meme-card-art::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(37 26 17 / 0.09);
+}
+#content .meme-card-scrim, #content .meme-card-light, #content .meme-card-edge,
+#content .meme-card-bubble-slot { display: none; }
+#content .meme-card-face {
+  position: static;
+  display: block;
+  container-type: normal;
+}
+#content .meme-card-copy {
+  gap: 0.45rem;
+  justify-content: flex-start;
+  padding: 0.95rem 0.14rem 0.1rem;
+}
+#content .meme-card-title {
+  min-height: 0;
+  max-height: none;
+  color: var(--foreground);
+  font-size: clamp(1.1rem, 6.5cqi, 1.45rem);
+  font-weight: 790;
+  letter-spacing: -0.04em;
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+#content .meme-card-summary {
+  margin: 0;
+  font-size: clamp(0.875rem, 4.9cqi, 1rem);
+  color: var(--muted);
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+#content .meme-card-badges { flex-wrap: wrap; margin-top: 0.25rem; }
+.safety-pulse {
+  animation: none;
+  box-shadow: none;
+}
+#content .meme-card-safety > span, .deck-signal > span {
+  font-size: 0.8125rem;
+  font-weight: 650;
+  padding: 0.28rem 0.58rem;
+  border-radius: 0.55rem;
+}
+#content .meme-card-year {
+  display: inline-flex;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font-weight: 550;
+}
+#content [data-card-preview] { top: 0.5rem; right: 0.5rem; }
+#content [data-meme-card-art="fallback"] {
+  background: radial-gradient(circle, var(--rule) 1px, transparent 1.2px) 50% / 0.875rem 0.875rem, var(--surface-2);
+}
+#content [data-meme-card-art="fallback"]::after {
+  content: "";
+  position: absolute;
+  inset: 21% 0;
+  background: url("/brand/symbol.svg") center / contain no-repeat;
+}
+#content [data-phrase-card] .meme-card-tease { color: var(--foreground); }
+#content [data-phrase-card] .meme-card-cta { background-color: var(--accent-strong); }
+#content [data-phrase-card]:has([data-meme-card-art="fallback"]) :is(.meme-card-tease, .meme-card-cta, .meme-card-kind) { display: none; }
+#content [data-phrase-card]:has([data-meme-card-art="fallback"]) .meme-card-summary { display: -webkit-box; opacity: 1; }
+[data-image-only] [data-explore-item]:has([data-meme-card-art="fallback"]) { display: none; }
+[data-explore-list] .meme-card-art:has([data-meme-card-art="fallback"]) { display: none; }
+#content [data-explore-list] .meme-card-face.meme-card-fallback {
+  border-block-start: 2px solid var(--rule);
+  padding-block: 0.5rem;
+}
+#content [data-meme-card]:is(:hover, :focus-visible) .meme-card-title { color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #content .meme-card-art img { transition: transform 290ms var(--ease-out); }
+  #content [data-meme-card]:hover .meme-card-art img {
+    transform: scale(1.055);
+    transform-origin: var(--px, 50%) var(--py, 50%);
+  }
+}
+@container (max-width: 13rem) {
+  #content .meme-card-copy { padding-top: 0.625rem; }
+  #content .meme-card-title { font-size: 1rem; }
+  #content .meme-card-year { display: none; }
+  #content [data-meme-card] .meme-card-frame { min-height: 0; }
+  #content .meme-card-safety > span > span:last-child {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  #content .meme-card-safety { max-width: 100%; }
 }
 
 /* The hover player and the play mark of every card (DESIGN.md §20). The
@@ -271,8 +372,8 @@
 .meme-card-play {
   position: absolute;
   z-index: 2;
-  top: .5rem;
-  left: .5rem;
+  bottom: .65rem;
+  right: .65rem;
   display: none;
   width: 1.75rem;
   height: 1.75rem;
@@ -303,77 +404,6 @@
   display: grid;
 }
 
-[data-explore-list] .meme-card-art:has([data-meme-card-art="fallback"]),
-[data-explore-list] .meme-card-bubble-slot,
-[data-explore-list] .meme-card-scrim,
-[data-explore-list] .meme-card-light,
-[data-explore-list] .meme-card-edge {
-  display: none;
-}
-
-[data-image-only] [data-explore-item]:has([data-meme-card-art="fallback"]) {
-  display: none;
-}
-
-[data-explore-list] .meme-card-face {
-  display: flex;
-  position: static;
-  flex: 1;
-  container-type: normal;
-}
-
-[data-explore-list] .meme-card-copy {
-  width: 100%;
-  justify-content: flex-start;
-  gap: .375rem;
-  padding: .875rem 1rem;
-}
-
-[data-explore-list] .meme-card-fallback .meme-card-copy {
-  border-block-start: 3px solid var(--card-signal);
-}
-
-[data-explore-list] .meme-card-title {
-  display: block;
-  min-height: 0;
-  max-height: none;
-  color: var(--foreground);
-  font-size: 1.125rem;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-[data-explore-list] .meme-card-summary {
-  display: -webkit-box;
-  color: var(--muted);
-  font-size: .875rem;
-  line-height: 1.5;
-  -webkit-line-clamp: 2;
-  overflow-wrap: anywhere;
-}
-
-[data-explore-list] .meme-card-badges {
-  flex-wrap: wrap;
-  margin-top: .375rem;
-}
-
-[data-explore-list] .meme-card-year {
-  display: inline-flex;
-  padding-inline: .125rem;
-  background: transparent;
-  color: var(--muted);
-  box-shadow: none;
-}
-
-[data-explore-list] [data-card-preview] {
-  position: relative;
-  inset: auto;
-  margin-top: .375rem;
-  border-color: var(--border);
-  background: var(--surface);
-  color: var(--foreground);
-}
-
 /*
  * The frame on a phone (DESIGN.md §18). The header was two rows with its
  * three controls spread across the second; the bottom bar let the page show
@@ -395,7 +425,7 @@
     margin-inline-start: auto;
     gap: .25rem;
   }
-  /* The language control keeps its code and chevron; the flag goes. */
+  /* The language control keeps its code and chevron. */
   [data-site-header] label:has(> [data-locale-select]) {
     min-width: 0;
     grid-template-columns: auto auto;
@@ -422,10 +452,6 @@
   }
   [data-pwa-install-banner] p {
     word-break: keep-all;
-  }
-  /* The home story measures its screens from the header's height. */
-  .home-immersive-story-story {
-    --story-header: 4rem;
   }
 }
 
@@ -529,9 +555,8 @@
 
 /*
  * Moving between pages: the frame stays put and the page cross-fades.
- * Cards rise in as they scroll into view. Both are the browser's own
- * (cross-document view transitions, scroll-driven animations); a browser
- * without them shows the page as before, with nothing hidden.
+ * The reading progress line follows the document. Keep the cards visible
+ * at every scroll position, including the last row and horizontal rails.
  */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
@@ -549,14 +574,6 @@
   }
 
   @supports (animation-timeline: view()) {
-    /* `translate`, not `transform`: the cards' own tilt and press stay theirs. */
-    ul > li:has(> .meme-card-link),
-    [data-explore-item] {
-      animation: card-rise linear both;
-      animation-range: entry 0% entry 55%;
-      animation-timeline: view();
-    }
-
     /* A meme document is long: a line at the top says how far along it is.
        On the page, not the header, which leaves a phone while scrolling. */
     html:has(main[data-meme-id]) body::before {
@@ -576,10 +593,6 @@
       transform-origin: right;
     }
   }
-}
-@keyframes card-rise {
-  from { opacity: 0; translate: 0 1.25rem; }
-  to { opacity: 1; translate: 0 0; }
 }
 @keyframes read-progress {
   from { transform: scaleX(0); }

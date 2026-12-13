@@ -1,14 +1,24 @@
 @import "tailwindcss";
 
+/* A local variable subset keeps Korean headings consistent on Android,
+   Windows and macOS. The full system fallback covers rare syllables. */
+@font-face {
+  font-family: "MC Archive";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+  src: url("/fonts/mc-archive-v1.woff2") format("woff2");
+}
+
 /* ── 밈캐치 디자인 토큰 (라이트/다크 쌍 — 디자인 리뷰 Pass 5/6) ── */
 :root {
-  --background: #fdfcfa;
-  --foreground: #1a1a1f;
+  --background: #fffefa;
+  --foreground: #201f1c;
   --surface: #ffffff;
-  --surface-2: #f4f2ee;
-  --border: #e6e2da;
-  --muted: #6b6860;
-  --accent: #ff5c38; /* 시그니처: 불꽃 오렌지 (보라 그라디언트 금지) */
+  --surface-2: #f5f3ec;
+  --border: #e1ded5;
+  --muted: #666259;
+  --accent: #ff5527; /* 시그니처: 불꽃 오렌지 (보라 그라디언트 금지) */
   --accent-strong: #d63c1b; /* 흰 글자 CTA 배경용 — white 대비 4.64:1 (AA). 브랜드 오렌지는 --accent 유지 */
   --accent-soft: #ffe8e1;
 
@@ -74,9 +84,8 @@
 }
 
 @theme inline {
-  /* 사이트 공용 컨테이너 폭(max-w-site). 페이지·헤더·푸터가 모두 이 값을 쓴다.
-     1440px 화면에서 좌우 48px, 1920px에서 288px 여백. 홈 CSS 모듈의 84rem과 같은 값. */
-  --container-site: 84rem;
+  /* Shared outer measure for the header, wide feeds and footer. */
+  --container-site: 80rem;
   /* 가장 작은 글자는 13px(DESIGN.md §3 caption). Tailwind 기본 text-xs는 12px이다. */
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.4;
@@ -105,7 +114,7 @@
   --color-life-active-text: var(--life-active-text);
   --color-life-cooling-text: var(--life-cooling-text);
   --color-life-archived-text: var(--life-archived-text);
-  --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-sans: "MC Archive", "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 
 html {
@@ -196,9 +205,11 @@ html:lang(zh-Hans) body {
    모든 목록·문서 페이지가 같은 제목 크기와 리드 문단을 쓴다. 제목은 상자에
    넣지 않고, 영문 대문자 라벨을 위에 얹지 않는다. */
 .page-title {
-  font-size: clamp(2rem, 1.35rem + 2.6vw, 3rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+  font-weight: 860;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   line-height: 1.14;
   word-break: keep-all;
 }

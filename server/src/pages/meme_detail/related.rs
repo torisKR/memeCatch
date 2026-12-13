@@ -218,7 +218,10 @@ pub fn section(cards: &[CardMeme]) -> Markup {
     }
     html! {
         section aria-labelledby="related-memes" data-detail-order="related" {
-            h2 id="related-memes" class="text-xl font-bold" { (kit::lead(Icon::Layers, &edition_copy::related("ko").title)) }
+            div class="archive-head" {
+                h2 id="related-memes" class="text-xl font-bold" { (kit::lead(Icon::Layers, &edition_copy::related("ko").title)) }
+                (kit::deck_button("ko"))
+            }
             (meme_card::grid(
                 "meme-rail mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
                 cards.iter().map(|meme| meme_card::card_sized(meme, None, TitleSize::Detail)),
@@ -259,7 +262,10 @@ pub fn similar_in(
     let copy = edition_copy::related(code);
     html! {
         section aria-labelledby="related-memes" data-detail-order="related" class="mt-2" {
-            h2 id="related-memes" class="text-xl font-bold" { (kit::lead(Icon::Layers, &copy.title)) }
+            div class="archive-head" {
+                h2 id="related-memes" class="text-xl font-bold" { (kit::lead(Icon::Layers, &copy.title)) }
+                (kit::deck_button(code))
+            }
             (meme_card::grid(
                 "meme-rail mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
                 cards.iter().map(|(meme, href)| meme_card::card_in(meme, href, TitleSize::Detail, code)),

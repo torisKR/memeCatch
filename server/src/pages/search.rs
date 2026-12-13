@@ -181,7 +181,10 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
         @if !query.is_empty() { (reference_search(query)) }
         @if !query.is_empty() && !results.is_empty() {
             section aria-label="검색 결과" class="mt-8" {
-                p class="text-base text-muted" { "‘" (query) "’ 검색 결과 " span class="stat-mono" { (results.len()) } "개예요." }
+                div class="archive-head" {
+                    p class="text-base text-muted" { "‘" (query) "’ 검색 결과 " span class="stat-mono" { (results.len()) } "개예요." }
+                    @if results.len() > 1 { (crate::pages::kit::deck_button("ko")) }
+                }
                 // `TrackedBlock`: ui/page.js reports the card followed (`track` drops the query).
                 div data-track="search_result_click" {
                     ul class=(GRID) {
@@ -199,7 +202,10 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
         }
         @if needs_fallback && trending.len() >= MIN_LISTING {
             section aria-labelledby="search-trending" class="mt-8" {
-                h2 id="search-trending" class="text-xl font-bold" { "오늘의 급상승" }
+                div class="archive-head" {
+                    h2 id="search-trending" class="text-xl font-bold" { "오늘의 급상승" }
+                    (crate::pages::kit::deck_button("ko"))
+                }
                 ul class=(GRID) {
                     @for card in &cards { li class="min-w-0" { (card) } }
                 }

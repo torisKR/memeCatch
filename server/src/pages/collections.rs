@@ -308,6 +308,7 @@ pub async fn list(
             h1 class="mt-2 text-3xl font-extrabold tracking-tight" { (collection.title) }
             p class="mt-3 max-w-2xl text-base leading-relaxed text-muted" { (collection.intro) }
             @if !cards.is_empty() {
+                @if cards.len() > 1 { div class="mt-5" { (kit::deck_button("ko")) } }
                 (meme_card::grid("mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6", cards.iter().enumerate().map(|(index, card)| {
                     meme_card::card(card, Some(&context_href(collection, &cards, index)))
                 })))

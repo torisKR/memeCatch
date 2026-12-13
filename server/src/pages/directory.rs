@@ -273,11 +273,14 @@ fn main(view: &View<'_>) -> Markup {
                 " "
                 a class="hover:text-foreground" href="/explore" { "밈 탐색" }
             }
-            h1 class="mt-2 text-3xl font-extrabold tracking-tight [word-break:keep-all]" {
-                "밈 전체 목록"
-                @if view.page > 1 {
-                    span class="ml-2 text-xl font-bold text-muted" { (view.page) "쪽" }
+            div class="archive-head mt-3" {
+                h1 class="page-title" {
+                    "밈 전체 목록"
+                    @if view.page > 1 {
+                        span class="ml-2 text-xl font-bold text-muted" { (view.page) "쪽" }
+                    }
                 }
+                @if view.items.len() > 1 { (super::kit::deck_button("ko")) }
             }
             p class="mt-3 max-w-2xl text-base leading-relaxed text-muted [word-break:keep-all]" {
                 "뜻·유래·사용 맥락을 확인한 밈 문서 " (super::about::grouped(view.total)) "개를 가나다순으로 모았어요. 조건으로 거르려면 "
@@ -333,7 +336,7 @@ fn entry(item: &Item) -> Markup {
     .join(" · ");
     html! {
         li class="py-3" {
-            a class="text-base font-bold underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-accent [word-break:keep-all]" href=(meme_path(&item.short_id, &item.slug)) { (item.title) }
+            a data-directory-entry class="text-base font-bold underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-accent [word-break:keep-all]" href=(meme_path(&item.short_id, &item.slug)) { (item.title) }
             @if label.is_some() || year.is_some() {
                 span class="ml-2 text-xs text-muted" { (note) }
             }

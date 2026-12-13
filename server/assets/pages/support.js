@@ -1,6 +1,5 @@
 (() => {
 "use strict";
-const lib = {};
 {
     const form = document.querySelector("form[data-support-form]");
     if (form) {

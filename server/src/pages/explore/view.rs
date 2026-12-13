@@ -27,12 +27,12 @@ const ROUND_BUTTON: &str = "inline-flex min-h-11 items-center rounded-full borde
 
 pub fn page(site: &Site, body: Markup) -> Markup {
     html! {
-        main class="bg-background pb-14 text-foreground" {
+        main data-browse class="bg-background pb-14 text-foreground" {
             div class="mx-auto max-w-site px-4 pt-8" {
                 (json_ld::explore(site))
                 div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 pb-2" {
                     div class="min-w-0" {
-                        h1 class="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl" { "밈 탐색" }
+                        h1 class="page-title" { "밈 탐색" }
                         p class="mt-2 max-w-xl text-base text-muted" { "미리보기 이미지가 있는 밈을 둘러보세요. 이름으로 검색하면 이미지 없는 밈도 찾을 수 있어요." }
                     }
                     div class="flex flex-wrap gap-2" {
@@ -183,6 +183,7 @@ fn toolbar(params: &Params) -> Markup {
                     @if count > 0 { " " (count) }
                     span aria-hidden="true" class="ml-1 transition-transform" { "⌄" }
                 }
+                (kit::deck_button("ko"))
                 @if any_state {
                     button type="button" class="inline-flex min-h-10 items-center px-2 text-sm font-semibold text-muted underline decoration-border underline-offset-4 transition-colors hover:text-accent" data-explore-action="reset" { "초기화" }
                 }

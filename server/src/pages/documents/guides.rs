@@ -226,7 +226,7 @@ fn article_main(site: &Site, guide: &Guide, path: &str, public_memes: &[Item]) -
                 }
                 (json_ld::article(site, path, &guide.title, Some(&guide.updated), Some(guide.revised_on())))
                 p class="page-lede" { (guide.intro) }
-                @for section in &guide.sections {
+                @for (index, section) in guide.sections.iter().enumerate() {
                     @let placement = {
                         let placement = if placements < 3 && chars >= AD_SECTION_CHARS {
                             placements += 1;
@@ -242,7 +242,7 @@ fn article_main(site: &Site, guide: &Guide, path: &str, public_memes: &[Item]) -
                         (ads::slot(site, placement, true))
                     }
                     section class="mt-12" {
-                        h2 class="text-xl font-bold" { (section.heading) }
+                        h2 id=(format!("guide-part-{}", index + 1)) class="text-xl font-bold" { (section.heading) }
                         @for paragraph in &section.paragraphs {
                             p class="mt-3 text-base leading-relaxed" { (paragraph) }
                         }
@@ -260,7 +260,7 @@ fn article_main(site: &Site, guide: &Guide, path: &str, public_memes: &[Item]) -
                 }
                 @if !guide.sources.is_empty() {
                     section class="mt-12" {
-                        h2 class="text-xl font-bold" { "참고한 자료" }
+                        h2 id="guide-references" class="text-xl font-bold" { "참고한 자료" }
                         ul class="mt-3 list-disc space-y-1.5 pl-5 text-base leading-relaxed" {
                             @for source in &guide.sources {
                                 li {

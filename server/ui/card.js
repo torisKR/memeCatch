@@ -23,9 +23,19 @@
   };
   // Delegated, so that cards a list adds later (the explore grid) behave too.
   const ART = "[data-card] img[data-meme-card-art]";
+  // YouTube sometimes decodes a tiny placeholder as a successful image
+  // for a missing hqdefault still. Keep real thumbnails and other hosts.
+  const missingStill = (image) => image.naturalWidth === 120 && image.naturalHeight === 90
+    && /^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/hqdefault\.jpg$/.test(image.src);
   for (const image of document.querySelectorAll(ART)) {
-    if (image.complete && image.naturalWidth === 0) recoverArt(image);
+    if (image.complete && (!image.naturalWidth || missingStill(image))) recoverArt(image);
   }
+  document.addEventListener("load", (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || !missingStill(image)) return;
+    if (image.matches(ART)) recoverArt(image);
+    else if (image.matches(".deck-image")) image.remove();
+  }, true);
   document.addEventListener("error", (event) => {
     if (event.target instanceof HTMLImageElement && event.target.matches(ART)) recoverArt(event.target);
   }, true);

@@ -69,8 +69,14 @@
       hide();
     });
     banner.querySelector("[data-dismiss]").addEventListener("click", dismiss);
-    document.body.append(banner);
-    setChatHidden(true);
+    // Put the home offer in the document. A floating banner can cover the
+    // TV controls on a phone. On reading pages it still replaces the chat.
+    const home = document.querySelector("main.home-page");
+    if (home) home.after(banner);
+    else {
+      document.body.append(banner);
+      setChatHidden(true);
+    }
   };
 
   window.addEventListener("beforeinstallprompt", (event) => {
@@ -96,5 +102,5 @@
     window.addEventListener("online", () => location.reload());
   }
   // A frame in another language brings its chat back: keep it hidden.
-  onFrame(() => banner && setChatHidden(true));
+  onFrame(() => banner?.parentElement === document.body && setChatHidden(true));
 }

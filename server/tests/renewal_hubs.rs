@@ -3,8 +3,8 @@
 //! navigation, over HTTP.
 //!
 //! Needs the test database: `export DATABASE_URL="$(scripts/test-db.sh up)"`.
-//! The tests insert one public meme whose short id is an item of the first
-//! weekly issue (slug `axum-hub-…`), with a reviewed English translation,
+//! The tests insert one public meme whose short id is an item of the
+//! weekly issue under test (slug `axum-hub-…`), with a reviewed English translation,
 //! and delete it again before asserting.
 
 mod common;
@@ -15,6 +15,7 @@ use axum::http::StatusCode;
 use common::session::{AUTH_TABLES, create_user};
 use common::{Reply, config, database_url, get, spawn_app};
 use memecatch_server::db::{Db, DbIdentity, IdentityOptions};
+use memecatch_server::pages::weekly;
 use tokio::sync::{Mutex, MutexGuard};
 
 const SITE_URL: &str = "https://memes.example";
@@ -76,6 +77,11 @@ struct Seed {
 
 impl Seed {
     async fn plant() -> Self {
+        Self::for_item(ITEM).await
+    }
+
+    async fn for_item(item: &str) -> Self {
+        assert!(item.len() == 8 && item.bytes().all(|b| b.is_ascii_alphanumeric()));
         let lock = TABLE.lock().await;
         let db = Db::connect_lazy(&database_url(), 2).expect("database url");
         sqlx::raw_sql(sqlx::AssertSqlSafe(AUTH_TABLES))
@@ -92,28 +98,28 @@ impl Seed {
                 "delete from memes where slug like '{PREFIX}%';
                  insert into memes (short_id, slug, title, summary, description, origin, usage_examples,
                                     category, origin_year, safety_level, moderation_status, published_at, updated_at)
-                 values ('{ITEM}', '{PREFIX}louder', '허브 테스트 밈', '무대 앞 한마디', '{description}', '{origin}',
+                 values ('{item}', '{PREFIX}louder', '허브 테스트 밈', '무대 앞 한마디', '{description}', '{origin}',
                          '{examples}'::jsonb, 'phrase', 2026, 'green', 'approved',
                          '2026-11-20T03:04:05.678Z', '2026-11-21T11:12:13.456Z');
                  insert into meme_sources (meme_id, platform, source_url, title)
                  select id, '기사', url, '출처 제목' from memes,
                         unnest(array['https://news.example.org/a', 'https://news.example.net/b']) as url
-                  where short_id = '{ITEM}';
+                  where short_id = '{item}';
                  -- A YouTube scene: the publication rule (02 §4.2 V) lists nothing without one.
                  insert into meme_contents (meme_id, type, platform, content_id, url, availability, moderation_status)
                  select id, 'video', 'YouTube', 'hubTest0001', 'https://www.youtube.com/watch?v=hubTest0001',
                         'unchecked', 'approved'
-                   from memes where short_id = '{ITEM}';
+                   from memes where short_id = '{item}';
                  insert into meme_market_profiles (meme_id, market_code, language_tag, role, local_title,
                                                    review_state, reviewed_at, reviewed_by)
                  select id, 'KR', 'ko', 'origin', title, 'reviewed', now(), '{user}'
-                   from memes where short_id = '{ITEM}';
+                   from memes where short_id = '{item}';
                  insert into meme_translations (meme_id, locale, localized_slug, title, summary, description, origin,
                                                 status, source_updated_at, provider, model, reviewed_at, reviewed_by)
                  select id, 'en', 'louder-test', 'Louder test', 'A word before the stage',
                         repeat('An English description of the meme. ', 12), 'It came from a music show in November 2026.',
                         'reviewed', updated_at, 'test', 'test', now(), '{user}'
-                   from memes where short_id = '{ITEM}';",
+                   from memes where short_id = '{item}';",
                 user = user.id
             ),
         )
@@ -257,7 +263,6 @@ async fn weekly_db_issue_lists_only_public_items_with_their_sources() {
     let app = app().await;
     let page = get(app, "/weekly/2026-w49").await;
     let series = get(app, "/weekly").await;
-    let home = get(app, "/").await;
     let missing = get(app, "/weekly/2099-w01").await;
     seed.remove().await;
 
@@ -274,9 +279,28 @@ async fn weekly_db_issue_lists_only_public_items_with_their_sources() {
     );
     assert_eq!(series.status, StatusCode::OK);
     assert!(series.body.contains(r#"href="/weekly/2026-w49""#));
-    assert!(home.body.contains(r#"id="home-weekly""#));
-    assert!(home.body.contains("허브 테스트 밈"));
     assert_eq!(missing.status, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn home_db_links_the_newest_published_issue_to_its_public_item() {
+    // The archive check above has a fixed citation. The home moves to the
+    // next issue on its Seoul publication date and deliberately skips empty ones.
+    let latest = weekly::issues()[0];
+    let seed = Seed::for_item(&latest.items[0].short_id).await;
+    let home = get(app().await, "/").await;
+    seed.remove().await;
+    assert_eq!(home.status, StatusCode::OK);
+    let weekly = main_of(&home.body)
+        .split_once(r#"id="home-weekly""#)
+        .expect("latest public picks")
+        .1
+        .split_once("</section>")
+        .expect("end of picks")
+        .0;
+    assert!(weekly.contains("허브 테스트 밈"));
+    assert!(weekly.contains(&format!(r#"href="{}#item-1""#, latest.path())));
+    assert!(!weekly.contains("/api/media/meme-card-art/"));
 }
 
 #[tokio::test]

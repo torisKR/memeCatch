@@ -378,16 +378,35 @@ pub fn page_in(
                 .is_some_and(|robots| robots.contains("noindex"))
         })
         .and_then(|_| ads::loader_client(site));
+    let module = |key: &str| {
+        site.page_js
+            .iter()
+            .find(|(name, _)| *name == key)
+            .map(|(_, href)| href.as_str())
+    };
+    let skip = match locale.code() {
+        "ko" => "본문으로 건너뛰기",
+        "ja" => "本文へ移動",
+        "zh" => "跳至正文",
+        "zh-tw" => "跳至正文",
+        _ => "Skip to content",
+    };
     html! {
         (DOCTYPE)
         html lang=(info.lang) dir=(info.dir) data-ga=[site.ga_id.as_deref()] data-ads=[ads_client] {
             head { (head(site, page_head)) }
-            body class="flex min-h-dvh flex-col max-md:pb-[calc(4.5rem+4rem+1rem)] md:pb-0" {
+            body class="flex min-h-dvh flex-col max-md:pb-[calc(4.5rem+1rem)] md:pb-0"
+                data-tv-module=[(page_head.script == Some("home")).then(|| module("home-scene")).flatten()]
+                data-deck-module=[module("card-deck")] {
+                a href="#content" class="skip-content" { (skip) }
                 (json_ld::organization(site))
                 (overlays::nav_progress())
                 div class="flex min-w-0 flex-1 flex-col" {
                     (header::header(&frame, site.works_public.load(Ordering::Relaxed)))
-                    div class="min-w-0 flex-1" { (main) }
+                    div id="content" tabindex="-1" class="min-w-0 flex-1"
+                        data-section=(path.trim_start_matches('/').split('/').next().unwrap_or_default()) {
+                        (main)
+                    }
                     (footer::footer(&frame))
                 }
                 (footer::bottom_nav(&frame))

@@ -1690,8 +1690,13 @@ document.addEventListener("disclosure", (event) => {
             hide();
         });
         banner.querySelector("[data-dismiss]").addEventListener("click", dismiss);
-        document.body.append(banner);
-        setChatHidden(true);
+        const home = document.querySelector("main.home-page");
+        if (home)
+            home.after(banner);
+        else {
+            document.body.append(banner);
+            setChatHidden(true);
+        }
     };
     window.addEventListener("beforeinstallprompt", (event) => {
         event.preventDefault();
@@ -1714,7 +1719,7 @@ document.addEventListener("disclosure", (event) => {
             window.addEventListener("load", register, { once: true });
         window.addEventListener("online", () => location.reload());
     }
-    onFrame(() => banner && setChatHidden(true));
+    onFrame(() => banner?.parentElement === document.body && setChatHidden(true));
 }
 {
     const APPEAR_DELAY = 120;
@@ -1802,8 +1807,9 @@ document.addEventListener("keydown", (event) => {
             element.style.removeProperty("--tilt-y");
         };
         document.addEventListener("pointermove", (event) => {
-            if (event.pointerType !== "mouse")
+            if (event.pointerType !== "mouse" || still?.matches)
                 return;
+            cancelAnimationFrame(frame);
             const element = event.target instanceof Element ? event.target.closest("[data-pointer-light]") : null;
             if (active && active !== element)
                 reset(active);
@@ -1811,7 +1817,6 @@ document.addEventListener("keydown", (event) => {
             if (!element)
                 return;
             const { clientX, clientY } = event;
-            cancelAnimationFrame(frame);
             frame = requestAnimationFrame(() => {
                 const rect = element.getBoundingClientRect();
                 if (rect.width === 0 || rect.height === 0)
@@ -1965,10 +1970,21 @@ document.addEventListener("keydown", (event) => {
         card.dispatchEvent(new Event("meme-card:art-unavailable", { bubbles: true }));
     };
     const ART = "[data-card] img[data-meme-card-art]";
+    const missingStill = (image) => image.naturalWidth === 120 && image.naturalHeight === 90
+        && /^https:\/\/i\.ytimg\.com\/vi\/[\w-]{11}\/hqdefault\.jpg$/.test(image.src);
     for (const image of document.querySelectorAll(ART)) {
-        if (image.complete && image.naturalWidth === 0)
+        if (image.complete && (!image.naturalWidth || missingStill(image)))
             recoverArt(image);
     }
+    document.addEventListener("load", (event) => {
+        const image = event.target;
+        if (!(image instanceof HTMLImageElement) || !missingStill(image))
+            return;
+        if (image.matches(ART))
+            recoverArt(image);
+        else if (image.matches(".deck-image"))
+            image.remove();
+    }, true);
     document.addEventListener("error", (event) => {
         if (event.target instanceof HTMLImageElement && event.target.matches(ART))
             recoverArt(event.target);
@@ -3562,5 +3578,91 @@ for (const visual of document.querySelectorAll("[data-house-visual]")) {
         if (event.target instanceof HTMLImageElement && event.target.matches(IMAGE))
             toFallback(event.target);
     }, true);
+}
+{
+    const url = document.body.dataset.deckModule;
+    if (url && typeof window.HTMLDialogElement?.prototype.showModal === "function" && typeof ResizeObserver === "function") {
+        root.dataset.decks = "";
+        document.addEventListener("click", async (event) => {
+            const trigger = event.target instanceof Element && event.target.closest("[data-deck-open]");
+            if (!trigger || trigger.hasAttribute("aria-busy"))
+                return;
+            trigger.setAttribute("aria-busy", "true");
+            try {
+                const { openDeck } = await import(url);
+                if (trigger.isConnected && !document.querySelector("dialog[open]"))
+                    openDeck(trigger);
+            }
+            catch {
+                const first = trigger.closest("section, main")?.querySelector("a[data-meme-card], a[data-dictionary-entry], a[data-directory-entry]");
+                first?.focus();
+                delete root.dataset.decks;
+            }
+            finally {
+                trigger.removeAttribute("aria-busy");
+            }
+        });
+    }
+}
+{
+    const intro = document.querySelector([
+        "main[data-meme-id] > article > .answer-card-in",
+        "main > article[lang] > header + nav",
+        '#content[data-section="guides"] article > .page-lede',
+        '#content[data-section="weekly"] main > .page-lede',
+    ].join(","));
+    const weekly = intro?.closest('[data-section="weekly"]');
+    const headings = Array.from(intro?.parentElement.querySelectorAll(weekly
+        ? 'article[id^="item-"]'
+        : ':scope > section h2[id], :scope > div > section h2[id]') ?? []);
+    if (headings.length >= 3) {
+        const nav = document.createElement("nav");
+        nav.className = "reading-index";
+        const labels = { ko: "이 문서에서", ja: "このページの目次", "zh-Hans": "本页目录", "zh-Hant": "本頁目錄" };
+        const lang = intro.closest("article[lang]")?.lang || "ko";
+        nav.setAttribute("aria-label", labels[lang] || "On this page");
+        const list = document.createElement("div");
+        const links = headings.map((heading, index) => {
+            const a = document.createElement("a");
+            a.href = "#" + heading.id;
+            const title = (weekly ? heading.querySelector("h2") : heading).textContent.trim();
+            if (weekly) {
+                a.textContent = String(index + 1).padStart(2, "0");
+                const caption = document.createElement("span");
+                caption.textContent = title;
+                a.append(caption);
+            }
+            else
+                a.textContent = title;
+            list.append(a);
+            return a;
+        });
+        nav.append(list);
+        intro.after(nav);
+        let last = -1;
+        let pending = 0;
+        const update = () => {
+            pending = 0;
+            const edge = Math.min(200, innerHeight * 0.34);
+            let active = 0;
+            headings.forEach((heading, index) => { if (heading.getBoundingClientRect().top <= edge)
+                active = index; });
+            if (last === active)
+                return;
+            links[last]?.removeAttribute("aria-current");
+            links[active].setAttribute("aria-current", "location");
+            if (list.scrollWidth > list.clientWidth && !nav.contains(document.activeElement)) {
+                const link = links[active];
+                const left = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
+                list.scrollLeft = left;
+            }
+            last = active;
+        };
+        const schedule = () => { if (!pending)
+            pending = requestAnimationFrame(update); };
+        addEventListener("scroll", schedule, { passive: true });
+        addEventListener("resize", schedule);
+        update();
+    }
 }
 })();

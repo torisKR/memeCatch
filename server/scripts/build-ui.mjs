@@ -13,7 +13,7 @@
 //   2. The CSS modules in MODULES (server/ui/modules/<name>.module.css), with
 //      `.name` rewritten to `.<module>-<name-in-kebab-case>`, the spelling
 //      the Maud templates use.
-//   3. server/ui/site.css.
+//   3. The frame and public reading layouts.
 //
 // The script: the modules in LIB_MODULES, compiled from TypeScript and
 // each wrapped as `lib.<name>`, then the files of UI_FILES, all in one
@@ -50,7 +50,7 @@ const MODULES = [
 // CSS modules only one page renders, each page's in its own stylesheet
 // (assets/pages/<name>.css), linked after site.css by that page alone.
 const PAGE_STYLES = {
-  home: ["home-web3", "home-immersive-story", "home-story-scene-view", "home-discovery"],
+  home: ["home"],
 };
 const TAILWIND_IMPORT = '@import "tailwindcss";';
 // Pure TypeScript modules the frame script carries.
@@ -88,6 +88,7 @@ const UI_FILES = [
   "house.js",
   "embed.js",
   "thumbnail.js",
+  "reader.js",
 ];
 // Scripts only one page runs, each its own file (assets/pages/<name>.js),
 // loaded after site.js by that page alone: the bundle every page loads
@@ -136,13 +137,15 @@ const PAGE_FILES = {
   },
   submit: { libs: { uploadShared: "server/ui/lib/upload-shared.ts", upload: "server/ui/lib/upload.ts", plan: "lib/db/plan.ts", labels: "server/ui/lib/labels.ts" } },
   support: {},
-  home: { libs: { homeScrollBinding: "server/ui/lib/home-scroll-binding.ts", dailyQuiz: "server/ui/lib/daily-quiz.ts" } },
+  home: {},
   // The home page's three.js scene: an ES module the home script imports
   // when the scene comes into view. `bundle`
   // is a module of the repository bundled with its packages (the versions
   // of the lockfile) by Rolldown, the bundler Vite runs on, minified, its
   // licence comments kept.
-  "home-scene": { bundle: "server/ui/lib/home-scene-renderer.ts" },
+  "home-scene": { bundle: "server/ui/lib/archive-tv.ts" },
+  // DOM-backed Three.js cards. No WebGL or cross-origin texture copies.
+  "card-deck": { bundle: "server/ui/lib/card-deck.ts" },
 };
 const PAGE_SHIMS = {
   analytics: "lib.analytics = { track: (...args) => window.memecatch.track(...args) };",
@@ -179,6 +182,7 @@ async function buildCss() {
     `@import "tailwindcss" source(none);\n@source "../src/pages";\n@source "../ui/*.js";${globals.slice(TAILWIND_IMPORT.length)}`,
     ...MODULES.map(moduleCss),
     readFileSync(resolve(server, "ui/site.css"), "utf8"),
+    readFileSync(resolve(server, "ui/reader.css"), "utf8"),
   ].join("\n");
 
   const compiler = await compile(input, { base: resolve(server, "ui"), onDependency() {} });
@@ -238,7 +242,8 @@ function buildJs() {
     });
     const script = link(compile(readFileSync(resolve(server, "ui", `${name}.js`), "utf8"), `${name}.js`), `${name}.js`);
     const prelude = [...shims].map((module) => PAGE_SHIMS[module]).join("\n");
-    const code = `(() => {\n"use strict";\nconst lib = {};\n${prelude}\n${modules.join("\n")}${script}})();\n`;
+    const registry = shims.size || modules.length ? "const lib = {};" : "";
+    const code = `(() => {\n"use strict";\n${registry}\n${prelude}\n${modules.join("\n")}${script}})();\n`;
     return [pageOutput(name), code.replace(/\n\s*\n+/g, "\n")];
   });
   return { code: code.replace(/\n\s*\n+/g, "\n"), parts, pages };

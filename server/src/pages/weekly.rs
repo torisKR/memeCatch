@@ -323,7 +323,7 @@ pub async fn issue_page(
     let path = issue.path();
     let head = Head {
         title: issue.heading(),
-        description: Some(issue.intro.clone()),
+        description: Some(super::meme_detail::seo::intro_excerpt(&issue.intro)),
         canonical: Some(path.clone()),
         image: Some(ShareImage::site_default(site)),
         article: true,

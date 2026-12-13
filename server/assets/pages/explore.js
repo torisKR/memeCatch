@@ -1,6 +1,5 @@
 (() => {
 "use strict";
-const lib = {};
 {
     const DISPLAY = ["ai-meme", "meme_term", "challenge_dance", "song", "drama_scene", "meme_video"];
     const LEGACY = { phrase: "meme_term", dance: "challenge_dance", song: "song", image: "meme_video", comment: "drama_scene", challenge: "challenge_dance" };

@@ -134,18 +134,18 @@ pub fn line(meme: &CardMeme) -> Markup {
     let summary: String = meme.summary.chars().take(SUMMARY_CHARS).collect();
     html! {
         li {
-            a href=(meme.path()) class="group flex min-h-11 flex-col justify-center py-2" {
-                span class="flex flex-wrap items-center gap-x-2" {
-                    b class="group-hover:text-accent-text" { (meme.title) }
+            a href=(meme.path()) data-dictionary-entry {
+                span {
+                    b { (meme.title) }
                     @if let Some(level) = meme.safety_level {
-                        span class={"rounded-full px-2 text-xs font-semibold " (level.tone())} { (level.label()) }
+                        span data-entry-signal class={"rounded-full px-2 text-xs font-semibold " (level.tone())} { (level.label()) }
                     }
                     @if let Some(year) = meme.origin_year {
                         span class="text-xs text-muted" { (year) }
                     }
                 }
                 @if !summary.is_empty() {
-                    span class="line-clamp-1 text-sm text-muted" { (summary) }
+                    span data-entry-summary { (summary) }
                 }
             }
         }
@@ -245,9 +245,12 @@ fn body(hub: &Hub, memes: &[CardMeme], works: bool) -> Markup {
         }
         @for (key, label, memes) in &groups {
             section aria-labelledby=(format!("{key}-title")) id=(key) class="mt-10 scroll-mt-24" {
-                h2 id=(format!("{key}-title")) class="flex items-baseline gap-2 text-xl font-bold" {
-                    (kit::lead(Icon::Calendar, label))
-                    span class="text-sm font-medium tabular-nums text-muted" { (memes.len()) "개" }
+                div class="archive-head" {
+                    h2 id=(format!("{key}-title")) class="flex items-baseline gap-2 text-xl font-bold" {
+                        (kit::lead(Icon::Calendar, label))
+                        span class="text-sm font-medium tabular-nums text-muted" { (memes.len()) "개" }
+                    }
+                    @if memes.len() > 1 { (kit::deck_button("ko")) }
                 }
                 ul class="mt-3 divide-y divide-border" {
                     @for meme in memes { (line(meme)) }

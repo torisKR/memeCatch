@@ -1,6 +1,6 @@
 //! `GET /`: the home page (02-plan §6.1). Its sections are `front.rs`;
 //! `edition.rs` is the same page in the translated editions. The page has
-//! no script of its own: search is a plain form.
+//! a progressive TV dial. Search and the links work before the scene loads.
 
 pub mod copy;
 pub mod edition;
@@ -101,6 +101,8 @@ fn head(site: &Site, code: &'static str) -> Head {
         alternate_locales: true,
         edition: (!korean).then_some(code),
         ads: korean.then_some(ads::Page::Home),
+        script: Some("home"),
+        stylesheet: Some("home"),
         ..Head::default()
     }
 }
@@ -115,7 +117,7 @@ pub(crate) const LANGUAGE_PATHS: [(&str, &str); 6] = [
 ];
 
 /// The width and spacing of the page's `<main>`.
-const MAIN: &str = "mx-auto w-full max-w-site px-4 pb-16 pt-6 text-foreground";
+const MAIN: &str = "home-page mx-auto w-full max-w-site px-4 pb-10 text-foreground";
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let (data, works) = tokio::join!(load(&state), works::has_public_hub(&state));

@@ -331,14 +331,17 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[&Item]) -> Markup {
                 }
             }
             section aria-labelledby="work-memes" class="space-y-3" {
-                h2 id="work-memes" class="text-xl font-bold" { (kit::lead(Icon::Layers, &heading)) }
+                div class="archive-head" {
+                    h2 id="work-memes" class="text-xl font-bold" { (kit::lead(Icon::Layers, &heading)) }
+                    @if memes.len() > 1 { (kit::deck_button("ko")) }
+                }
                 ul class="grid gap-2 sm:grid-cols-2" {
                     @for meme in memes {
                         li {
-                            a href=(meme_path(&meme.short_id, &meme.slug)) class="block h-full rounded-xl border border-border bg-surface p-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
-                                span class="block text-base font-bold" { (kit::lead(Icon::Play, &meme.title)) }
+                            a href=(meme_path(&meme.short_id, &meme.slug)) data-dictionary-entry class="block h-full rounded-xl border border-border bg-surface p-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
+                                span data-meme-card-title class="block text-base font-bold" { (kit::lead(Icon::Play, &meme.title)) }
                                 @if !meme.summary.is_empty() && meme.summary != meme.title {
-                                    span class="mt-1 block text-base text-muted" { (meme.summary) }
+                                    span data-entry-summary class="mt-1 block text-base text-muted" { (meme.summary) }
                                 }
                             }
                         }

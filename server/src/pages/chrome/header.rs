@@ -37,11 +37,10 @@ pub fn header(frame: &Frame, works: bool) -> Markup {
         header data-site-header data-frame="header" class="sticky top-0 z-10 border-b border-border bg-surface/80 backdrop-blur supports-[backdrop-filter]:bg-surface/70" {
             div class="mx-auto flex min-h-16 max-w-site flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 sm:flex-nowrap sm:px-6 sm:py-0 lg:gap-x-3" {
                 div class="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto" {
-                    a aria-label=(messages.home) class="group flex min-h-11 min-w-11 shrink-0 items-center gap-2 rounded-xl py-1 pr-1 transition-transform active:scale-[0.97]" href=(localized_static_path("/", locale.code())) {
+                    a data-brand aria-label=(messages.home) class="group flex min-h-11 min-w-11 shrink-0 items-center gap-2 rounded-xl py-1 pr-1 transition-transform active:scale-[0.97]" href=(localized_static_path("/", locale.code())) {
                         (brand_tile("size-8"))
                         span class="shrink-0 whitespace-nowrap text-lg font-extrabold leading-none tracking-[-0.045em]" { (messages.brand) }
                     }
-                    (language_selector(frame))
                 }
                 (discovery_links(frame, works))
                 div class="flex w-full flex-wrap items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:shrink-0 sm:flex-nowrap sm:justify-start *:shrink-0" {
@@ -56,6 +55,7 @@ pub fn header(frame: &Frame, works: bool) -> Markup {
                     a aria-label=(messages.search) class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-transparent text-foreground transition-colors hover:border-border hover:bg-surface-2 lg:hidden" href=(search_href) {
                         (search_icon("h-5 w-5"))
                     }
+                    (language_selector(frame))
                     (account(frame))
                     (menu(frame, works))
                 }
@@ -73,11 +73,11 @@ fn language_selector(frame: &Frame) -> Markup {
         !home || option.is_korean() || SEO_CONTENT_LOCALES.contains(&option.code())
     });
     html! {
-        label class="glass-panel relative grid h-11 min-w-[5.25rem] shrink-0 cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-1.5 rounded-full px-3 text-xs font-bold text-foreground transition-shadow hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_55%,transparent)] focus-within:ring-4 focus-within:ring-(--flame-500)/20" {
+        label class="archive-language relative grid h-11 shrink-0 cursor-pointer items-center text-sm font-bold" {
             span class="sr-only" { (locale.messages().language) }
-            span aria-hidden="true" class="relative text-sm leading-none" {
-                (locale.info().flag)
-                span aria-hidden="true" class="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-(--flame-500)" {}
+            svg viewBox="0 0 24 24" aria-hidden="true" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" {
+                circle cx="12" cy="12" r="9.25" {}
+                path d="M3 12h18m-9-9c5.2 5.1 5.2 12.9 0 18-5.2-5.1-5.2-12.9 0-18Z" {}
             }
             span aria-hidden="true" { (locale.info().short) }
             (lucide("chevron-down", "h-3.5 w-3.5 text-muted", "2", CHEVRON_DOWN))

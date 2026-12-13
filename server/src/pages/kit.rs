@@ -175,8 +175,29 @@ pub fn fact(mark: Icon, name: &str, value: &str) -> Markup {
 /// A link as a pill with its icon.
 pub fn chip_link(mark: Icon, href: &str, label: &str) -> Markup {
     html! {
-        a href=(href) class="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
+        a href=(href) class="archive-link inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
             (icon(mark, "size-4 text-accent-text"))
+            (label)
+        }
+    }
+}
+
+/// The ordinary list stays on the page. The client only exposes this
+/// control when the optional, keyboard-accessible card viewer can run.
+pub fn deck_button(code: &str) -> Markup {
+    let label = match code {
+        "ko" => "한 장씩 보기",
+        "ja" => "1枚ずつ見る",
+        "zh" => "逐张浏览",
+        "zh-tw" => "逐張瀏覽",
+        _ => "Browse cards",
+    };
+    html! {
+        button type="button" data-deck-open=(code) class="deck-trigger" aria-haspopup="dialog" title=(label) {
+            svg viewBox="0 0 24 24" class="size-[18px]" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true" {
+                rect x="6" y="4" width="12" height="16" rx="2.5" {}
+                path d="m3.5 6-2 1.1 1.8 10.6m17.2-11.7 2 1.1-1.8 10.6" stroke-linecap="round" {}
+            }
             (label)
         }
     }

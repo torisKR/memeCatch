@@ -73,7 +73,7 @@ use crate::routes::public::rankings::RankingsVisibility;
 const SITE_CSS: &str = include_str!("../../assets/site.css");
 const SITE_JS: &str = include_str!("../../assets/site.js");
 /// The scripts of single pages (`PAGE_FILES` of the same build).
-const PAGE_JS: [(&str, &str); 12] = [
+const PAGE_JS: [(&str, &str); 13] = [
     ("admin", include_str!("../../assets/pages/admin.js")),
     (
         "community-new",
@@ -98,6 +98,7 @@ const PAGE_JS: [(&str, &str); 12] = [
         "home-scene",
         include_str!("../../assets/pages/home-scene.js"),
     ),
+    ("card-deck", include_str!("../../assets/pages/card-deck.js")),
 ];
 /// The stylesheets of single pages (`PAGE_STYLES` of the same build).
 const PAGE_CSS: [(&str, &str); 1] = [("home", include_str!("../../assets/pages/home.css"))];

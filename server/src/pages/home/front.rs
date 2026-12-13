@@ -72,78 +72,135 @@ pub fn recent_mix<T>(items: Vec<T>, meme: impl Fn(&T) -> &CardMeme) -> Vec<T> {
     mixed(allowed, RECENT, |item| meme(item).category.as_str())
 }
 
-fn hero(code: &str, copy: &Copy) -> Markup {
-    let f = &copy.front;
+/// The title stays a single, readable heading. Only the marked words take
+/// the ink colour, so a different translation never needs a forced line break.
+fn title(code: &str, text: &str) -> Markup {
+    let accent = match code {
+        "ko" => "원본 장면",
+        "ja" => "元の場面",
+        "zh" => "原始片段",
+        "zh-tw" => "原始片段",
+        _ => "original scene",
+    };
     html! {
-        section aria-labelledby="home-title" class="pt-2" {
-            h1 id="home-title" class="page-title" { (f.title) }
-            p class="page-lede" { (f.lede) }
-            form role="search" action=(localized(code, "/search")) method="get" class="mt-5 flex max-w-2xl gap-2" {
-                label for="home-search" class="sr-only" { (f.search_label) }
-                input id="home-search" type="search" name="q" maxlength="120" autocomplete="off" placeholder=(f.search_placeholder) class="min-h-12 min-w-0 flex-1 rounded-full border border-border bg-surface px-5 text-base text-foreground placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-                button type="submit" class="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-accent-strong px-5 font-bold text-white transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
-                    (kit::icon(Icon::Search, "size-5"))
-                    (f.search_button)
+        h1 id="home-title" class="home-title" {
+            @if let Some((before, after)) = text.split_once(accent) {
+                span { (before) }
+                span { em { (accent) } (after) }
+            } @else { (text) }
+        }
+    }
+}
+
+fn television(code: &str, copy: &Copy) -> Markup {
+    let (prev, next, tune) = match code {
+        "ko" => ("이전 채널", "다음 채널", "TV 채널 돌리기"),
+        "ja" => ("前のチャンネル", "次のチャンネル", "チャンネルを変える"),
+        "zh" => ("上一频道", "下一频道", "切换频道"),
+        "zh-tw" => ("上一頻道", "下一頻道", "切換頻道"),
+        _ => ("Previous channel", "Next channel", "Change TV channel"),
+    };
+    html! {
+        div class="home-tv" data-tv {
+            div class="home-receiver" data-tv-receiver {
+                img src="/brand/archive-tv.webp" alt="" aria-hidden="true" width="1400" height="980" fetchpriority="high" draggable="false" data-tv-still;
+                button type="button" class="home-tune" data-tv-tune aria-label=(tune) hidden {}
+            }
+            div class="home-dial" data-tv-controls {
+                button type="button" aria-label=(prev) data-tv-step="-1" hidden {
+                    (kit::icon(Icon::ChevronRight, "size-5 rotate-180"))
+                }
+                a href=(localized(code, "/explore")) data-tv-link aria-live="polite" aria-atomic="true" {
+                    span data-tv-number { "CH. 01" }
+                    span data-tv-title { (if code == "ko" { &copy.front.browse } else { &copy.front.recent_all }) }
+                    svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" {
+                        path d="M4 16 16 4M5 4h11v11" {}
+                    }
+                }
+                button type="button" aria-label=(next) data-tv-step="1" hidden {
+                    (kit::icon(Icon::ChevronRight, "size-5"))
                 }
             }
+        }
+    }
+}
+
+fn hero(code: &str, copy: &Copy, weekly: Option<&Weekly>) -> Markup {
+    let f = &copy.front;
+    html! {
+        section aria-labelledby="home-title" class="home-hero" {
+            div class="home-intro" {
+                (title(code, &f.title))
+                p class="home-lede" { (f.lede) }
+                form role="search" action=(localized(code, "/search")) method="get" class="home-search" {
+                    label for="home-search" class="sr-only" { (f.search_label) }
+                    input id="home-search" type="search" name="q" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder=(f.search_placeholder);
+                    button type="submit" {
+                        (kit::icon(Icon::Search, "size-6"))
+                        span class="sr-only" { (f.search_button) }
+                    }
+                }
+                @if let Some((_, items)) = weekly {
+                    div class="home-keywords" {
+                        @for (_, meme) in items.iter().take(3) {
+                            a href=(meme.path()) title=(meme.title) {
+                                span aria-hidden="true" { "#" } (meme.title)
+                            }
+                        }
+                    }
+                } @else if code == "ko" {
+                    div class="home-keywords" {
+                        (kit::chip_link(Icon::Newspaper, "/weekly", "이번 주 밈"))
+                        (kit::chip_link(Icon::Compass, "/memes/random", "아무 밈이나 보기"))
+                    }
+                }
+            }
+            (television(code, copy))
         }
     }
 }
 
 fn weekly_section((issue, items): &Weekly) -> Markup {
     html! {
-        section aria-labelledby="home-weekly" class="min-w-0 rounded-2xl border border-border bg-surface p-5 sm:p-6" {
-            h2 id="home-weekly" class="text-xl font-bold" { (kit::lead(Icon::Newspaper, "이번 주 밈")) }
-            p class="mt-1 text-sm text-muted" {
-                "제" (issue.number) "호 · "
+        section aria-labelledby="home-weekly" class="home-block" {
+            div class="home-heading" {
+                h2 id="home-weekly" { (kit::lead(Icon::Newspaper, "이번 주 밈")) }
+                span class="home-issue" { "제" (issue.number) "호" }
                 time datetime=(issue.published.to_string()) { (weekly::korean_day(issue.published)) }
+                a class="home-more" href=(issue.path()) { "이번 호 전체 읽기" (kit::icon(Icon::ChevronRight, "size-4")) }
             }
-            p class="mt-3 text-base leading-7 [word-break:keep-all]" { (issue.intro) }
-            ol class="mt-4 flex flex-col divide-y divide-border" {
+            ol class="home-picks" data-count=(items.len()) {
                 @for (index, (_, meme)) in items.iter().enumerate() {
-                    li class="flex gap-3 py-3" {
-                        span aria-hidden="true" class="w-6 shrink-0 font-extrabold tabular-nums text-accent-text" { (format!("{:02}", index + 1)) }
-                        div class="min-w-0" {
-                            a href=(format!("{}#item-{}", issue.path(), index + 1)) class="font-bold hover:text-accent-text" { (meme.title) }
-                            @if !meme.summary.is_empty() {
-                                p class="mt-0.5 line-clamp-1 text-sm text-muted" { (meme.summary) }
-                            }
-                            @if let Some(level) = meme.safety_level {
-                                div class="mt-1.5" { (meme_card::safety_badge(level)) }
-                            }
-                        }
+                    li {
+                        span aria-hidden="true" class="home-index" { (format!("{:02}", index + 1)) }
+                        (meme_card::issue_card(meme, &format!("{}#item-{}", issue.path(), index + 1)))
                     }
                 }
             }
-            div class="mt-4" { (kit::chip_link(Icon::Newspaper, &issue.path(), "이번 호 전체 읽기")) }
+            details class="home-note" {
+                summary { (kit::icon(Icon::PenLine, "size-4")) "편집자의 말" (kit::icon(Icon::ChevronRight, "size-4")) }
+                p { (issue.intro) }
+            }
         }
     }
 }
 
-fn recent_section(code: &str, copy: &Copy, cards: &[Markup], beside: bool) -> Markup {
+fn recent_section(code: &str, copy: &Copy, cards: &[Markup]) -> Markup {
     let f = &copy.front;
     let all = if code == "ko" {
         "/explore?sort=recent".to_owned()
     } else {
         localized(code, "/explore")
     };
-    let columns = if beside {
-        "sm:grid-cols-3 lg:grid-cols-2"
-    } else {
-        "sm:grid-cols-3"
-    };
     html! {
-        section aria-labelledby="home-recent" class="min-w-0" {
-            div class="flex items-center justify-between gap-3" {
-                h2 id="home-recent" class="text-xl font-bold" { (kit::lead(Icon::Clock, &f.recent)) }
-                a href=(all) class="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent-text hover:underline" {
-                    (f.recent_all) (kit::icon(Icon::ChevronRight, "size-4"))
-                }
+        section aria-labelledby="home-recent" class="home-block" {
+            div class="home-heading" {
+                h2 id="home-recent" { (kit::lead(Icon::Clock, &f.recent)) }
+                @if cards.len() > 1 { (kit::deck_button(code)) }
+                a href=(all) class="home-more" { (f.recent_all) (kit::icon(Icon::ChevronRight, "size-4")) }
             }
-            ul class={"mt-4 grid snap-x snap-mandatory auto-cols-[72%] grid-flow-col gap-4 overflow-x-auto pb-2 sm:auto-cols-auto sm:grid-flow-row sm:overflow-visible " (columns)} {
-                @for card in cards {
-                    li class="min-w-0 snap-start" { (card) }
-                }
+            ul class="home-recent" {
+                @for card in cards { li { (card) } }
             }
         }
     }
@@ -154,7 +211,7 @@ fn recent_section(code: &str, copy: &Copy, cards: &[Markup], beside: bool) -> Ma
 fn entry(code: &str, copy: &Copy, works_href: Option<&str>) -> Markup {
     let f = &copy.front;
     html! {
-        section aria-labelledby="home-entry" class="mt-12" {
+        section aria-labelledby="home-entry" class="home-block home-categories" {
             h2 id="home-entry" class="text-xl font-bold" { (kit::lead(Icon::Compass, &f.entry)) }
             div class="mt-4 flex flex-wrap gap-2" {
                 @if code == "ko" {
@@ -179,9 +236,9 @@ fn how(copy: &Copy) -> Markup {
         .zip(f.steps.iter().map(String::as_str))
         .collect();
     html! {
-        section aria-labelledby="home-how" class="mt-12 rounded-2xl border border-border bg-surface p-5 sm:p-6" {
+        section aria-labelledby="home-how" class="home-method" {
             h2 id="home-how" class="text-xl font-bold" { (kit::lead(Icon::ShieldCheck, &f.how)) }
-            div class="mt-5 max-w-2xl" { (kit::steps(&f.steps_label, &steps)) }
+            div class="home-steps" { (kit::steps(&f.steps_label, &steps)) }
             div class="mt-5 flex flex-wrap gap-2" {
                 (kit::chip_link(Icon::BookCheck, "/editorial", &f.editorial))
                 (kit::chip_link(Icon::PenLine, editor::URL, &f.editor))
@@ -201,15 +258,10 @@ pub fn view(
 ) -> Markup {
     let weekly = weekly.filter(|(_, items)| !items.is_empty());
     let recent = (!recent.is_empty()).then_some(recent);
-    let both = weekly.is_some() && recent.is_some();
     html! {
-        (hero(code, copy))
-        @if weekly.is_some() || recent.is_some() {
-            div class=(if both { "mt-10 grid items-start gap-10 lg:grid-cols-2" } else { "mt-10" }) {
-                @if let Some(weekly) = weekly { (weekly_section(weekly)) }
-                @if let Some(cards) = recent { (recent_section(code, copy, cards, both)) }
-            }
-        }
+        (hero(code, copy, weekly))
+        @if let Some(weekly) = weekly { (weekly_section(weekly)) }
+        @if let Some(cards) = recent { (recent_section(code, copy, cards)) }
         (ad)
         (entry(code, copy, works_href))
         (how(copy))
@@ -219,6 +271,25 @@ pub fn view(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_receiver_has_a_real_link_and_search_in_every_home_edition() {
+        for code in ["ko", "en", "ja", "zh", "zh-tw"] {
+            let copy = super::super::copy::copy(code);
+            let page = view(code, copy, None, &[], html! {}, None).into_string();
+            let dest = localized(code, "/explore");
+            let search = localized(code, "/search");
+            assert!(page.contains(&format!(r#"href="{dest}" data-tv-link"#)));
+            assert!(page.contains(&format!(r#"action="{search}" method="get""#)));
+            assert!(page.contains(r#"src="/brand/archive-tv.webp""#));
+            assert_eq!(page.matches("data-tv-step").count(), 2);
+            assert!(!page.contains("<canvas"));
+            assert!(!page.contains("data-deck-open"));
+            if code != "ko" {
+                assert_eq!(page.matches(copy.front.browse.as_str()).count(), 1);
+            }
+        }
+    }
 
     #[test]
     fn no_group_runs_three_times() {

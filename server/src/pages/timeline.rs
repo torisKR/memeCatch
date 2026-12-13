@@ -94,7 +94,10 @@ fn decade(copy: &DecadeCopy, years: &[(i32, Vec<CardMeme>)]) -> Markup {
     let prefix = format!("timeline-{}", copy.key);
     html! {
         section aria-labelledby=(format!("{}-title", copy.key)) id=(copy.key) class="mt-12 scroll-mt-24" {
-            h2 id=(format!("{}-title", copy.key)) class="text-2xl font-extrabold tracking-tight" { (kit::lead(Icon::History, &copy.label)) }
+            div class="archive-head" {
+                h2 id=(format!("{}-title", copy.key)) class="text-2xl font-extrabold tracking-tight" { (kit::lead(Icon::History, &copy.label)) }
+                @if years.iter().map(|(_, items)| items.len()).sum::<usize>() > 1 { (kit::deck_button("ko")) }
+            }
             p class="mt-3 text-base leading-8 text-foreground [word-break:keep-all]" { (hubs::prose(&copy.intro, &prefix)) }
             div class="mt-3" { (hubs::sources(&copy.sources, &prefix)) }
             @for (year, memes) in &years {

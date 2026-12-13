@@ -204,7 +204,10 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
     let markup = html! {
         @if !query.is_empty() && !results.is_empty() {
             section aria-label=(copy.result_section) class="mt-8" {
-                p class="text-base text-muted" { (copy.summary(query, results.len())) }
+                div class="archive-head" {
+                    p class="text-base text-muted" { (copy.summary(query, results.len())) }
+                    @if results.len() > 1 { (crate::pages::kit::deck_button(code)) }
+                }
                 // `TrackedBlock`: ui/page.js reports the card followed.
                 div data-track="search_result_click" {
                     ul class=(GRID) {
@@ -239,7 +242,10 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
         }
         @if needs_fallback && trending.len() >= MIN_LISTING {
             section aria-labelledby="search-trending" class="mt-8" {
-                h2 id="search-trending" class="text-xl font-bold" { (copy.trending_title) }
+                div class="archive-head" {
+                    h2 id="search-trending" class="text-xl font-bold" { (copy.trending_title) }
+                    (crate::pages::kit::deck_button(code))
+                }
                 ul class=(GRID) {
                     @for item in trending.iter().take(FALLBACK_CARDS) { (cell(item)) }
                 }

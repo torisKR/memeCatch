@@ -13,16 +13,17 @@ use crate::AppState;
 use crate::config::Config;
 use crate::fallback::FromFallback;
 
-// Mirrors CSP_DIRECTIVES in next.config.ts, production branch (no
-// 'unsafe-eval'). Keep the order and spacing: the value must match byte for byte.
+// From CSP_DIRECTIVES in next.config.ts, production branch (no
+// 'unsafe-eval'), plus Google's consent message (fundingchoicesmessages) and
+// the regional ads ping (www.google.co.kr), which that list blocked.
 const CSP_DIRECTIVES: [&str; 14] = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://www.googleadservices.com https://*.google-analytics.com https://*.adtrafficquality.google",
+    "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://www.googleadservices.com https://*.google-analytics.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://i.ytimg.com https://*.tiktokcdn.com https://*.googlesyndication.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.gstatic.com https://*.google.com https://*.google.co.kr https://*.adtrafficquality.google",
     "font-src 'self' data:",
-    "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.tiktok.com https://www.instagram.com https://www.facebook.com https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google",
-    "connect-src 'self' https://i.ytimg.com https://*.tiktokcdn.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://www.googletagmanager.com https://*.googlesyndication.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.adtrafficquality.google",
+    "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.tiktok.com https://www.instagram.com https://www.facebook.com https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
+    "connect-src 'self' https://i.ytimg.com https://*.tiktokcdn.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://www.googletagmanager.com https://*.googlesyndication.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.co.kr",
     "media-src 'self' https:",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
@@ -168,7 +169,7 @@ mod tests {
     // Copied from the `/(.*)` entry of `.next/routes-manifest.json` produced by
     // `next build` with no CSP_* variables set, which is how the production
     // image is built.
-    const PRODUCTION_CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://www.googleadservices.com https://*.google-analytics.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.tiktokcdn.com https://*.googlesyndication.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.gstatic.com https://*.google.com https://*.google.co.kr https://*.adtrafficquality.google; font-src 'self' data:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.tiktok.com https://www.instagram.com https://www.facebook.com https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google; connect-src 'self' https://i.ytimg.com https://*.tiktokcdn.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://www.googletagmanager.com https://*.googlesyndication.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.adtrafficquality.google; media-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri https://catchmeme.com/api/csp-report; report-to csp-endpoint";
+    const PRODUCTION_CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://www.googleadservices.com https://*.google-analytics.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.tiktokcdn.com https://*.googlesyndication.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.gstatic.com https://*.google.com https://*.google.co.kr https://*.adtrafficquality.google; font-src 'self' data:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.tiktok.com https://www.instagram.com https://www.facebook.com https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; connect-src 'self' https://i.ytimg.com https://*.tiktokcdn.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://www.googletagmanager.com https://*.googlesyndication.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.co.kr; media-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri https://catchmeme.com/api/csp-report; report-to csp-endpoint";
 
     #[test]
     fn default_headers_match_the_production_next_build() {

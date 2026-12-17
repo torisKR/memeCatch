@@ -40,7 +40,7 @@ pub const DIRECTORY_TTL: Duration = Duration::from_secs(300);
 static CANDIDATES: LazyLock<String> = LazyLock::new(|| {
     format!(
         "select m.id::text as id, m.short_id, m.slug, m.title, m.summary, m.category::text as category, \
-                m.origin_year, {DEPTH_COLUMNS} \
+                m.origin_year, m.safety_level::text as safety_level, {DEPTH_COLUMNS} \
            from public.memes m \
           where m.moderation_status in ('approved', 'limited')"
     )
@@ -56,6 +56,8 @@ pub struct Item {
     pub summary: String,
     pub category: String,
     pub origin_year: Option<i32>,
+    /// A red meme is listed, but never recommended on another document.
+    pub red: bool,
 }
 
 /// The directory, and the ids of `loadDiscoveryIndex`
@@ -128,6 +130,7 @@ async fn read(db: &Db) -> Result<Directory, sqlx::Error> {
             slug,
             category: row.try_get("category")?,
             origin_year: row.try_get("origin_year")?,
+            red: row.try_get::<Option<String>, _>("safety_level")?.as_deref() == Some("red"),
         });
     }
     items.sort_by(|a, b| directory_order::compare(&a.title, &a.short_id, &b.title, &b.short_id));

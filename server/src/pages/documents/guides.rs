@@ -315,6 +315,7 @@ mod tests {
             summary: String::new(),
             category: "phrase".to_owned(),
             origin_year: None,
+            red: false,
         }];
         assert_eq!(guide_link("/memes/shortid-a", &[]), None);
         assert_eq!(guide_link("/memes/another-a", &public), None);

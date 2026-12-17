@@ -1,7 +1,8 @@
 //! The blocks after the usage sections (02 §6.2: market passport, sources,
 //! editorial block, related memes) and the reads behind them, run together.
-//! No sign-in invite, no comments and no "이어서 읽을 밈" links: the same
-//! block on every document is a template, not content.
+//! No sign-in invite and no comments: the same block on every document is a
+//! template, not content. A document with no related meme links the nearest
+//! of its category instead (`related::neighbours`), so none is a dead end.
 
 use maud::Markup;
 use time::OffsetDateTime;
@@ -48,6 +49,14 @@ pub async fn blocks(
         &related,
         directory.as_ref().map(|catalog| &catalog.indexable_ids),
     );
+    // No related meme: the nearest documents of the category instead.
+    let related = if listed.len() >= related::MIN_SHOWN {
+        related::section(&listed)
+    } else {
+        related::neighbours_section(&directory.as_deref().map_or_else(Vec::new, |catalog| {
+            related::neighbours(catalog, &meme.id, &meme.category, meme.origin_year)
+        }))
+    };
     // The hub is linked only when the route would serve it.
     let work = works::work_for(&meme.short_id).map(|work| {
         let hub = directory.as_deref().filter(|catalog| {
@@ -67,6 +76,6 @@ pub async fn blocks(
             contributors: &contributors,
             submissions_open: state.config.submissions_open,
         }),
-        related: related::section(&listed),
+        related,
     }
 }

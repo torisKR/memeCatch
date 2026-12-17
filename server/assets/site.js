@@ -1193,13 +1193,8 @@ document.addEventListener("disclosure", (event) => {
         if (!user) {
             nickname = "";
             storage.remove("localStorage", AUTH_HINT_KEY);
-            document.cookie = "mc_plus=; Path=/; Max-Age=0; SameSite=Lax";
         }
         else {
-            if (!storage.get("sessionStorage", "mc_plus_checked")) {
-                storage.set("sessionStorage", "mc_plus_checked", "1");
-                fetch("/api/plus/status", { credentials: "same-origin" }).catch(() => { });
-            }
             const { data } = await selectOne("profiles", ["nickname"], "id", user.id, true);
             nickname = data?.nickname ?? "밈러";
             storage.set("localStorage", AUTH_HINT_KEY, nickname);

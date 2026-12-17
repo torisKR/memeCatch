@@ -4,7 +4,7 @@
 //! | id | request |
 //! |---|---|
 //! | `plus-checkout` | `GET /api/plus/checkout`: a signed-in user's way to Groble's payment window |
-//! | `plus-status` | `GET /api/plus/status`: whether the caller has Plus, and the `mc_plus` hint cookie |
+//! | `plus-status` | `GET /api/plus/status`: whether the caller has Plus |
 //! | `groble-webhook` | `POST /api/webhooks/groble`: Groble's signed events |
 //!
 //! Only an event whose signature verifies starts or ends Plus. The buyer
@@ -45,6 +45,7 @@ const GRACE_DAYS: i32 = 10;
 const HINT_COOKIE_SECS: u32 = 7 * 24 * 3600;
 const REF_VERSION: &str = "v1";
 const NO_STORE: &str = "private, no-store";
+const HINT_COOKIE: &str = "mc_plus";
 
 pub fn router(state: &AppState) -> Router<AppState> {
     Routes::new(state)
@@ -510,9 +511,38 @@ pub fn hint_cookie(state: &AppState, member: bool) -> HeaderValue {
         ("", 0)
     };
     HeaderValue::from_str(&format!(
-        "mc_plus={value}; Path=/; Max-Age={max_age}; SameSite=Lax{secure}"
+        "{HINT_COOKIE}={value}; Path=/; Max-Age={max_age}; SameSite=Lax{secure}"
     ))
     .expect("an ASCII cookie")
+}
+
+/// Brings the browser's hint in line with the Plus of `user_id` on a
+/// response that goes out anyway (`get-session`, once a page). A visitor
+/// without a session costs no query, and a failed one leaves the hint alone.
+pub async fn refresh_hint(
+    state: &AppState,
+    cookies: Option<&str>,
+    user_id: Option<&str>,
+    response: &mut Response,
+) {
+    let hinted = cookies
+        .and_then(|header| crate::auth::cookie_value(header, HINT_COOKIE))
+        .is_some_and(|value| value == "1");
+    let member = match user_id {
+        Some(user_id) => match membership(state, user_id).await {
+            Ok(member) => member.is_some(),
+            Err(error) => {
+                tracing::warn!(%error, "plus status could not be read");
+                return;
+            }
+        },
+        None => false,
+    };
+    if member != hinted {
+        response
+            .headers_mut()
+            .append(SET_COOKIE, hint_cookie(state, member));
+    }
 }
 
 async fn status(State(state): State<AppState>, headers: HeaderMap) -> Response {

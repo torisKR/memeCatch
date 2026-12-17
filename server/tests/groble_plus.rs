@@ -42,6 +42,18 @@ async fn send(request: Request<Body>) -> Got {
     }
 }
 
+/// The `mc_plus` line get-session sets for a browser that sent `cookie`.
+async fn hint(app: SocketAddr, cookie: &str) -> Option<String> {
+    let reply = get(app, "/api/auth/get-session", cookie).await;
+    assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+    reply
+        .headers
+        .get_all("set-cookie")
+        .iter()
+        .map(|line| line.to_str().unwrap().to_owned())
+        .find(|line| line.starts_with("mc_plus="))
+}
+
 async fn get(app: SocketAddr, path: &str, cookie: &str) -> Got {
     let request = Request::builder()
         .uri(format!("http://{app}{path}"))
@@ -195,6 +207,9 @@ async fn only_a_signed_event_of_the_plus_product_starts_and_ends_plus() {
     );
     assert_eq!(plus(app).await, r#"{"plus":false}"#);
 
+    // get-session leaves a browser without Plus alone.
+    assert_eq!(hint(app, &cookie).await, None);
+
     // A cancellation that overtakes its payment is not kept: Groble sends it again.
     let leaving = payload(
         &key("evt-cancel"),
@@ -236,6 +251,14 @@ async fn only_a_signed_event_of_the_plus_product_starts_and_ends_plus() {
     assert!(
         mine.body.contains("Plus 이용 중") && !mine.body.contains(r#"href="/api/plus/checkout""#)
     );
+    // Every page asks get-session: the hint comes with it, once.
+    let set = hint(app, &cookie).await.expect("a hint");
+    assert!(
+        set.starts_with("mc_plus=1; Path=/; Max-Age=604800"),
+        "{set}"
+    );
+    let hinted = format!("{cookie}; mc_plus=1");
+    assert_eq!(hint(app, &hinted).await, None);
     // A member is not sent to pay again.
     assert_eq!(
         get(app, "/api/plus/checkout", &cookie)
@@ -354,6 +377,17 @@ async fn only_a_signed_event_of_the_plus_product_starts_and_ends_plus() {
             .header("set-cookie")
             .unwrap()
             .starts_with("mc_plus=; Path=/; Max-Age=0")
+    );
+    // The hint goes with Plus, and with the session.
+    let removed = hint(app, &hinted).await.expect("a removal");
+    assert!(
+        removed.starts_with("mc_plus=; Path=/; Max-Age=0"),
+        "{removed}"
+    );
+    let signed_out = hint(app, "mc_plus=1").await.expect("a removal");
+    assert!(
+        signed_out.starts_with("mc_plus=; Path=/; Max-Age=0"),
+        "{signed_out}"
     );
 }
 

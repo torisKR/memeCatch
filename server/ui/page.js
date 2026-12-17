@@ -40,8 +40,8 @@ const adsClient = root.dataset.ads;
 const liveHost = location.protocol === "https:" && !location.port
   && (location.hostname === "catchmeme.com" || location.hostname === "www.catchmeme.com");
 // A Plus member's pages carry no ads. The cookie is only a hint that
-// `/api/plus/status` and `/plus` set (routes/plus.rs): forging it hides ads
-// and nothing else.
+// get-session and `/plus` keep in line with the account (routes/plus.rs):
+// forging it hides ads and nothing else.
 const plusMember = /(?:^|;\s*)mc_plus=1(?:;|$)/.test(document.cookie);
 if (plusMember) for (const slot of document.querySelectorAll("main .ad-slot")) slot.remove();
 if (adsClient && liveHost && !plusMember) {

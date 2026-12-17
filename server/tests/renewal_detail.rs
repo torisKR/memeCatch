@@ -291,11 +291,17 @@ async fn related_has_no_trend_fallback() {
     seed.remove().await;
 
     // rl1popul is public, of the same category and the most popular, but
-    // related to nothing: it is never put in to fill the row.
-    for page in [&main, &dup] {
-        assert_eq!(page.status, StatusCode::OK);
-        assert!(!page.body.contains("rl1popul"));
-    }
+    // related to nothing: it is never put in to fill the "관련 밈" row.
+    assert_eq!(main.status, StatusCode::OK);
+    assert!(main.body.contains(r#"id="related-memes""#));
+    assert!(!main.body.contains("rl1popul"));
+    assert!(!main.body.contains(r#"id="category-memes""#));
+    // A document with no related meme lists its category instead, and says so.
+    assert_eq!(dup.status, StatusCode::OK);
+    assert!(!dup.body.contains(r#"id="related-memes""#));
+    assert!(dup.body.contains(r#"id="category-memes""#));
+    assert!(dup.body.contains("/memes/rl1main1-"));
+    assert!(!dup.body.contains("/memes/rl1red01-"));
 }
 
 #[tokio::test]

@@ -484,6 +484,7 @@ mod tests {
                 summary: String::new(),
                 category: "phrase".to_owned(),
                 origin_year: None,
+                red: false,
             })
             .collect();
         let memes: Vec<&Item> = items.iter().collect();

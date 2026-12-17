@@ -10,6 +10,7 @@ use maud::{Markup, html};
 use sqlx::{AssertSqlSafe, Row};
 
 use crate::db::{Db, DbIdentity, IdentityOptions};
+use crate::pages::directory::Item;
 use crate::pages::kit::{self, Icon};
 use crate::pages::meme_card::{self, CardMeme, TitleSize};
 use crate::pages::works;
@@ -23,7 +24,7 @@ pub const LIMIT: usize = 12;
 /// Shown at most.
 const SHOWN: usize = 6;
 /// Fewer than this and the section is not drawn.
-const MIN_SHOWN: usize = 2;
+pub const MIN_SHOWN: usize = 2;
 /// Tags another meme must share with this one to be related by tags.
 const MIN_SHARED_TAGS: i64 = 2;
 const PUBLIC: &str =
@@ -230,6 +231,58 @@ pub fn section(cards: &[CardMeme]) -> Markup {
     }
 }
 
+/// "같은 분류의 밈": for a document with no related meme, the listed
+/// documents of its category nearest to it in time, so that it is not a dead
+/// end. Chosen by year, never by popularity; a red meme is not recommended.
+/// None below two, at most six.
+pub fn neighbours<'a>(
+    catalog: &'a [Item],
+    id: &str,
+    category: &str,
+    year: Option<i32>,
+) -> Vec<&'a Item> {
+    let known = |year: Option<i32>| year.filter(|year| *year != 0);
+    let distance = |item: &Item| match (known(year), known(item.origin_year)) {
+        (Some(a), Some(b)) => a.abs_diff(b),
+        _ => u32::MAX,
+    };
+    let mut near: Vec<&Item> = catalog
+        .iter()
+        .filter(|item| item.id != id && item.category == category && !item.red)
+        .collect();
+    // Stable: documents equally far keep the directory's order.
+    near.sort_by_key(|item| distance(item));
+    near.truncate(SHOWN);
+    if near.len() < MIN_SHOWN {
+        near.clear();
+    }
+    near
+}
+
+pub fn neighbours_section(near: &[&Item]) -> Markup {
+    if near.is_empty() {
+        return html! {};
+    }
+    html! {
+        section aria-labelledby="category-memes" data-detail-order="category" {
+            h2 id="category-memes" class="text-xl font-bold" { (kit::lead(Icon::Layers, "같은 분류의 밈")) }
+            ul class="mt-4 divide-y divide-border border-y border-border" {
+                @for item in near {
+                    li class="py-3" {
+                        a class="text-base font-bold underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-accent [word-break:keep-all]" href=(meme_path(&item.short_id, &item.slug)) { (item.title) }
+                        @if let Some(year) = item.origin_year.filter(|year| *year != 0) {
+                            span class="ml-2 text-xs text-muted" { (year) "년" }
+                        }
+                        @if !item.summary.is_empty() {
+                            p class="mt-0.5 line-clamp-1 text-sm text-muted" { (item.summary) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 /// `selectLocalizedRelatedCards` and `RelatedMemes` in an edition: the
 /// related memes that have a reviewed translation (`translated`, by short
 /// id), as that translation's card, up to six; none below two.
@@ -271,5 +324,41 @@ pub fn similar_in(
                 cards.iter().map(|(meme, href)| meme_card::card_in(meme, href, TitleSize::Detail, code)),
             ))
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn neighbours_are_the_nearest_of_the_category_and_never_red() {
+        let item = |id: &str, category: &str, year: Option<i32>, red: bool| Item {
+            id: id.to_owned(),
+            short_id: id.to_owned(),
+            slug: id.to_owned(),
+            title: id.to_owned(),
+            summary: String::new(),
+            category: category.to_owned(),
+            origin_year: year,
+            red,
+        };
+        let catalog = [
+            item("self", "phrase", Some(2020), false),
+            item("far", "phrase", Some(1999), false),
+            item("red", "phrase", Some(2020), true),
+            item("other", "song", Some(2020), false),
+            item("near", "phrase", Some(2021), false),
+            item("undated", "phrase", None, false),
+        ];
+        let ids = |near: Vec<&Item>| near.iter().map(|item| item.id.clone()).collect::<Vec<_>>();
+        assert_eq!(
+            ids(neighbours(&catalog, "self", "phrase", Some(2020))),
+            ["near", "far", "undated"]
+        );
+        // One neighbour is no section; nor is a category of its own.
+        assert!(neighbours(&catalog[..2], "self", "phrase", Some(2020)).is_empty());
+        assert!(neighbours(&catalog, "other", "song", Some(2020)).is_empty());
+        assert!(neighbours_section(&[]).into_string().is_empty());
     }
 }

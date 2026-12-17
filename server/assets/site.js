@@ -957,7 +957,11 @@ function observeAdSlots() {
 const adsClient = root.dataset.ads;
 const liveHost = location.protocol === "https:" && !location.port
     && (location.hostname === "catchmeme.com" || location.hostname === "www.catchmeme.com");
-if (adsClient && liveHost) {
+const plusMember = /(?:^|;\s*)mc_plus=1(?:;|$)/.test(document.cookie);
+if (plusMember)
+    for (const slot of document.querySelectorAll("main .ad-slot"))
+        slot.remove();
+if (adsClient && liveHost && !plusMember) {
     const startAds = () => {
         const loader = document.createElement("script");
         loader.id = "adsense";
@@ -1189,8 +1193,13 @@ document.addEventListener("disclosure", (event) => {
         if (!user) {
             nickname = "";
             storage.remove("localStorage", AUTH_HINT_KEY);
+            document.cookie = "mc_plus=; Path=/; Max-Age=0; SameSite=Lax";
         }
         else {
+            if (!storage.get("sessionStorage", "mc_plus_checked")) {
+                storage.set("sessionStorage", "mc_plus_checked", "1");
+                fetch("/api/plus/status", { credentials: "same-origin" }).catch(() => { });
+            }
             const { data } = await selectOne("profiles", ["nickname"], "id", user.id, true);
             nickname = data?.nickname ?? "밈러";
             storage.set("localStorage", AUTH_HINT_KEY, nickname);

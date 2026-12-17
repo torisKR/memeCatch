@@ -1,5 +1,7 @@
 # MemeCatch Plus 수익화·결제 계약
 
+> 이 문서의 상품은 2026-11-15에 종료했다(과거 기록). 현행 구독은 [`groble-plus.md`](groble-plus.md)다.
+
 ## 현재 상품
 
 MemeCatch Plus는 **$10 USD / 30일 이용권**이다. Unifi Pay Direct가 발급한 결제 링크에서 Kaia USDT로 결제하며 자동 갱신 구독이 아니다. 조기 재구매는 확인된 기존 잔여 기간 뒤에 30일을 이어 붙인다.

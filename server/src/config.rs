@@ -150,6 +150,30 @@ pub struct Ga4Config {
     pub private_key: Option<Secret>,
 }
 
+/// MemeCatch Plus through Groble (`routes/plus.rs`), as set.
+#[derive(Clone, Debug, Default)]
+pub struct GrobleConfig {
+    /// `GROBLE_WEBHOOK_SECRET`: the key Groble signs its events with.
+    pub webhook_secret: Option<Secret>,
+    /// `GROBLE_PLUS_PRODUCT_ID`: `content.id` of the Plus product. Events of
+    /// the store's other products are ignored.
+    pub product_id: Option<String>,
+    /// `GROBLE_PLUS_PAYMENT_URL`: the product's payment window, on groble.im.
+    pub payment_url: Option<String>,
+    /// `GROBLE_PLUS_PRICE_KRW`: the monthly price `/plus` shows.
+    pub price_krw: Option<u32>,
+}
+
+impl GrobleConfig {
+    /// The payment window, once everything a payment needs is set.
+    pub fn checkout_url(&self) -> Option<&str> {
+        self.webhook_secret.as_ref()?;
+        self.product_id.as_ref()?;
+        self.price_krw?;
+        self.payment_url.as_deref()
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Config {
     /// `DATABASE_URL`. Holds the password, hence `Secret`.
@@ -189,6 +213,7 @@ pub struct Config {
     pub bedrock_studio: BedrockStudioConfig,
     pub openrouter: OpenRouterConfig,
     pub mcp: McpConfig,
+    pub groble: GrobleConfig,
     /// `MEME_SEMANTIC_SEARCH_ENABLED === "true"`.
     pub semantic_search_enabled: bool,
     /// `flags.communityEnabled` of lib/flags.ts: `NEXT_PUBLIC_COMMUNITY_ENABLED`
@@ -557,6 +582,18 @@ impl Config {
             openai_review_base_url: lookup("OPENAI_REVIEW_BASE_URL")
                 .map(|url| url.trim().to_owned())
                 .filter(|url| !url.is_empty()),
+            groble: GrobleConfig {
+                webhook_secret: optional("GROBLE_WEBHOOK_SECRET").map(Secret::new),
+                product_id: optional("GROBLE_PLUS_PRODUCT_ID"),
+                // Only Groble's own address: the checkout redirects there.
+                payment_url: optional("GROBLE_PLUS_PAYMENT_URL").filter(|url| {
+                    url.starts_with("https://groble.im/")
+                        || url.starts_with("https://www.groble.im/")
+                }),
+                price_krw: optional("GROBLE_PLUS_PRICE_KRW")
+                    .and_then(|price| price.parse().ok())
+                    .filter(|price| *price > 0),
+            },
             ga4: Ga4Config {
                 property_id: lookup("GA4_PROPERTY_ID"),
                 email: lookup("GA4_SERVICE_ACCOUNT_EMAIL"),

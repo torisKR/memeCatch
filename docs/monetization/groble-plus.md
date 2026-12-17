@@ -1,0 +1,55 @@
+# MemeCatch Plus (Groble 정기결제)
+
+2026-12-17부터의 유료 구독. 2026-11-15에 종료한 이전 Plus(`memecatch-plus.md`, Unifi·Fairy·Latpeed)와
+코드·테이블을 공유하지 않는다. 기본 기능(사전·검색·커뮤니티)은 계속 무료다.
+
+## 상품
+
+| 항목 | 값 |
+| --- | --- |
+| 혜택 | 광고 없는 화면, 워터마크 없는 밈 카드 내보내기 |
+| 결제 | Groble 결제창, 서비스형 정기결제 1개월 주기 |
+| 가격 | VM `.env`의 `GROBLE_PLUS_PRICE_KRW` — Groble에 등록한 금액과 같아야 한다(판매자 약관 제8조) |
+| 진입 페이지 | `https://catchmeme.com/plus` (누구나 열람) |
+| 결제 후 이동 | `https://catchmeme.com/plus?paid=1` |
+
+## 흐름
+
+1. `/plus`의 구독하기 → `GET /api/plus/checkout`(로그인 필요) → `GROBLE_PLUS_PAYMENT_URL?ref=v1.<회원 id>.<nonce>.<태그>`로 303.
+   태그는 서버 비밀값으로 만든 HMAC이라, 주소의 ref를 바꿔도 다른 계정에 권한을 줄 수 없다.
+2. Groble이 `POST /api/webhooks/groble`로 이벤트를 보낸다. 서버는 원본 바이트의 HMAC-SHA256 서명과 ±5분을 확인하고,
+   `X-Groble-Idempotency-Key`와 본문의 이벤트 `id`(서명 범위 안)로 한 번만 처리하며, `content.id`가 `GROBLE_PLUS_PRODUCT_ID`인 이벤트만 저장한다
+   (같은 스토어의 다른 상품 이벤트는 200 `ignored`).
+3. 권한은 `groble_subscriptions`에서만 읽는다: `status <> 'terminated' and access_until > now()`.
+
+| 이벤트 | 처리 |
+| --- | --- |
+| `subscription_payment.completed` | `active`, `access_until` = 다음 결제일 + 10일(재시도 2일 + 유예 7일 + 여유) |
+| `subscription_payment.failed` | `past_due`(권한 유지) |
+| `subscription.cancel_requested` | `cancel_requested`(권한 유지) |
+| `subscription.terminated` | `terminated`, 즉시 종료 |
+| 그 밖(회차 환불 등) | 기록만. 회차 환불은 Groble 기준으로 해지가 아니다 |
+
+순서가 뒤바뀌어도 `occurredAt`이 더 이른 이벤트는 반영하지 않는다(응답 `stale`). 결제보다 먼저 도착한 해지 요청·결제 실패는
+저장하지 않고 500으로 답해 Groble이 다시 보내게 한다. ref의 태그는 `BETTER_AUTH_SECRET`으로 만들지만, 이 값을 교체해도
+이미 시작된 구독의 갱신·해지는 `groble_subscriptions`에 남은 ref로 회원을 찾는다(교체 전에 발급돼 아직 결제하지 않은 ref만 미연결이 된다).
+
+결제창에서 돌아온 것(`?paid=1`)이나 `mc_plus` 쿠키는 권한 근거가 아니다. 쿠키는 광고 스크립트를 건너뛰는 힌트일 뿐이다.
+웹훅 payload에서 구매자 이름·이메일·전화번호는 저장하지 않는다.
+
+## 설정 (VM `/opt/memecatch/.env`)
+
+`GROBLE_WEBHOOK_SECRET`, `GROBLE_PLUS_PRODUCT_ID`, `GROBLE_PLUS_PAYMENT_URL`, `GROBLE_PLUS_PRICE_KRW`.
+넷이 모두 있어야 `/plus`에 구독 버튼이 나온다. 비밀값이 없으면 웹훅은 503(Groble이 재시도)이다.
+신규 판매를 멈추려면 `GROBLE_PLUS_PAYMENT_URL`만 비우고 앱을 재생성한다. 웹훅은 계속 받아 기존 구독의 갱신·해지를 반영한다.
+
+Groble 쪽: 내 스토어 > 연동에 엔드포인트 `https://catchmeme.com/api/webhooks/groble`를 **추가**(기존 엔드포인트는 다른 상품용이므로 유지)하고
+정기결제 이벤트 5종(`subscription_payment.*`, `subscription.*`)을 켠다. 시크릿 키 재발급 후 24시간은 이전 키 서명도 함께 오므로 무중단으로 바꿀 수 있다.
+
+## 운영
+
+- 미연결 결제: `select * from groble_webhook_events where user_id is null order by received_at desc` — ref 없이 결제창에 직접 들어온 결제다.
+  Groble 판매 관리의 주문자와 대조해 환불하거나, 해당 회원으로 `groble_subscriptions` 행을 직접 넣는다.
+- Groble Pro 멤버십이 만료되면 정기결제 상품이 판매 종료되고 기존 구독도 다음 회차부터 끊긴다(판매자 약관 제11조).
+- 환불은 Groble 판매 관리에서 처리한다. 권한을 즉시 끊으려면 같은 화면에서 해당 정기결제를 해지한다(`subscription.terminated`).
+- 시험: `server/tests/groble_plus.rs`, 단위 시험은 `server/src/routes/plus.rs`.

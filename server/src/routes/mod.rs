@@ -25,6 +25,7 @@ mod og_share;
 pub mod openrouter;
 pub mod ops;
 pub mod origin;
+pub mod plus;
 pub mod public;
 mod publication_guard;
 pub mod request;
@@ -44,7 +45,7 @@ use crate::{AppState, headers};
 
 /// The id of every native route. `Routes::add` takes no other id, so this
 /// list cannot fall behind the routes.
-pub const ROUTE_IDS: [&str; 195] = [
+pub const ROUTE_IDS: [&str; 199] = [
     "page-admin-mpe-candidate",
     "page-admin-mpe",
     "admin-action-mpe-reprocess",
@@ -240,10 +241,14 @@ pub const ROUTE_IDS: [&str; 195] = [
     "meme-embeddings-cron",
     "meme-embeddings-cron-post",
     "auth-tiktok",
+    "page-plus",
+    "plus-checkout",
+    "plus-status",
+    "groble-webhook",
 ];
 
 /// The route ids of the pages.
-pub const PAGE_ROUTE_IDS: [&str; 105] = [
+pub const PAGE_ROUTE_IDS: [&str; 106] = [
     "page-admin-mpe-candidate",
     "page-admin-mpe",
     "admin-action-mpe-reprocess",
@@ -349,6 +354,7 @@ pub const PAGE_ROUTE_IDS: [&str; 105] = [
     "page-community-post",
     "page-community-new",
     "page-submit",
+    "page-plus",
 ];
 
 /// Builds one module's router. Every route has an id (`ROUTE_IDS`).
@@ -455,4 +461,5 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .merge(mcp::router(state))
         .merge(metadata::router(state))
         .merge(embeddings::router(state))
+        .merge(plus::router(state))
 }

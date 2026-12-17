@@ -8,7 +8,8 @@
 //! 4. the meme by its short id (approved or limited, as the user reads it):
 //!    404 `not_found`; with `?locale=` its reviewed, current translation
 //!    with every required field, else 404 `localized_translation_unavailable`;
-//! 5. the card (`og::export_card`), `?template=` and `?format=` read as the
+//! 5. the card (`og::export_card`), without the watermark for a Plus member
+//!    (`routes::plus`), `?template=` and `?format=` read as the
 //!    TypeScript reads them, downloaded as `memecatch-<id>-<template>-<format>.png`.
 //!
 //! Until D1 restored the function and D2-10 drew the card here, every
@@ -95,6 +96,12 @@ pub async fn export(state: State<AppState>, renderer: Renderer, request: Request
     let Some(user) = user else {
         return error(&request, StatusCode::UNAUTHORIZED, "signed_out");
     };
+    // A Plus member's card has no watermark. Without an answer it keeps it.
+    let watermark = crate::routes::plus::membership(&state, &user.id)
+        .await
+        .ok()
+        .flatten()
+        .is_none();
     let identity = DbIdentity::authenticated(user.id);
     let reserved: Result<(), sqlx::Error> = state
         .db
@@ -198,6 +205,7 @@ pub async fn export(state: State<AppState>, renderer: Renderer, request: Request
         locale: locale.clone().unwrap_or_else(|| "ko".to_owned()),
         template,
         format,
+        watermark,
     };
     let Some(Ok(png)) = renderer.export(card).await else {
         return error(&request, StatusCode::SERVICE_UNAVAILABLE, "render_failed");

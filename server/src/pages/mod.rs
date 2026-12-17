@@ -33,6 +33,7 @@ pub mod meme_cards;
 pub mod meme_detail;
 pub mod news;
 pub mod not_found;
+pub mod plus;
 pub mod quiz;
 pub mod rankings;
 pub mod retired;
@@ -262,6 +263,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
             get(home::edition::page),
         )
         .add("page-about", "/about", get(about::page))
+        .add("page-plus", "/plus", get(plus::page))
         .add("page-meme", "/memes/{key}", get(meme_detail::page))
         .add("page-works", works::INDEX_PATH, get(works::index))
         .add("page-work", "/works/{slug}", get(works::page))

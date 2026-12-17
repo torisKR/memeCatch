@@ -957,7 +957,11 @@ function observeAdSlots() {
 const adsClient = root.dataset.ads;
 const liveHost = location.protocol === "https:" && !location.port
     && (location.hostname === "catchmeme.com" || location.hostname === "www.catchmeme.com");
-if (adsClient && liveHost) {
+const plusMember = /(?:^|;\s*)mc_plus=1(?:;|$)/.test(document.cookie);
+if (plusMember)
+    for (const slot of document.querySelectorAll("main .ad-slot"))
+        slot.remove();
+if (adsClient && liveHost && !plusMember) {
     const startAds = () => {
         const loader = document.createElement("script");
         loader.id = "adsense";

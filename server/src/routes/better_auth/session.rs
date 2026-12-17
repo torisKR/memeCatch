@@ -18,6 +18,10 @@
 //!
 //! Any database error: 500 `FAILED_TO_GET_SESSION` (:229-233).
 //!
+//! Not better-auth's: the `mc_plus` hint of MemeCatch Plus is set or removed
+//! when it differs from the user's Plus (`routes::plus::refresh_hint`). Every
+//! page asks this endpoint once, so the hint needs no request of its own.
+//!
 //! `HEAD` is better-call's 404. A query string (`disableRefresh`,
 //! `disableCookieCache`) is not read: the session is answered as without it.
 
@@ -32,6 +36,7 @@ use super::store::{self, SessionRow, UserRow};
 use super::{BetterAuth, answer, api_error};
 use crate::AppState;
 use crate::auth::{cookie_header, cookie_value, now_ms, verify_signed_value};
+use crate::routes::plus;
 
 /// `session.updateAge` default: one day.
 const UPDATE_AGE_MS: i64 = 86_400_000;
@@ -55,8 +60,16 @@ pub async fn get_session(
     }
     let header = cookie_header(request.headers());
     let mut set = SetCookies::default();
-    match respond(&state, &auth, header.as_deref(), &mut set).await {
-        Ok(body) => answer(StatusCode::OK, b"OK", body, set.into_lines(), true),
+    match current(&state, &auth, header.as_deref(), &mut set).await {
+        Ok(found) => {
+            let body = found
+                .as_ref()
+                .map_or_else(|| "null".to_owned(), |(session, user)| body(session, user));
+            let mut response = answer(StatusCode::OK, b"OK", body, set.into_lines(), true);
+            let user_id = found.as_ref().map(|(_, user)| user.id.as_str());
+            plus::refresh_hint(&state, header.as_deref(), user_id, &mut response).await;
+            response
+        }
         Err(Failure::Unauthorized) => failed(StatusCode::UNAUTHORIZED, b"UNAUTHORIZED", set),
         Err(Failure::Database(error)) => {
             tracing::error!(%error, "get-session failed");

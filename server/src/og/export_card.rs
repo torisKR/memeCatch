@@ -112,6 +112,8 @@ pub struct ExportCard {
     pub locale: String,
     pub template: Template,
     pub format: Format,
+    /// `catchmeme.com` at the bottom right. A Plus member's card has none.
+    pub watermark: bool,
 }
 
 /// `SAFETY_LEVELS[level].icon` and `SAFETY_COLOR[level]` (fg, bg).
@@ -360,15 +362,16 @@ impl ExportCard {
             None,
         ));
 
-        // The watermark, at the bottom right.
-        let watermark = line("catchmeme.com", if story { 26.0 } else { 22.0 });
-        let (right, below) = if story { (88.0, 56.0) } else { (72.0, 24.0) };
-        svg.push_str(&watermark.paint(
-            w - right - watermark.width,
-            h - below - watermark.height,
-            colors.sub,
-            Some(0.7),
-        ));
+        if self.watermark {
+            let watermark = line("catchmeme.com", if story { 26.0 } else { 22.0 });
+            let (right, below) = if story { (88.0, 56.0) } else { (72.0, 24.0) };
+            svg.push_str(&watermark.paint(
+                w - right - watermark.width,
+                h - below - watermark.height,
+                colors.sub,
+                Some(0.7),
+            ));
+        }
         svg.push_str("</svg>");
         svg
     }
@@ -388,7 +391,22 @@ mod tests {
             locale: locale.into(),
             template,
             format,
+            watermark: true,
         }
+    }
+
+    #[test]
+    fn a_plus_card_has_no_watermark() {
+        let marked = card(Template::Classic, Format::Card, "ko");
+        let plain = ExportCard {
+            watermark: false,
+            ..card(Template::Classic, Format::Card, "ko")
+        };
+        // Every text is glyph paths: the watermark is the last of them.
+        assert_eq!(
+            marked.svg().matches("<path").count(),
+            plain.svg().matches("<path").count() + 1
+        );
     }
 
     #[test]

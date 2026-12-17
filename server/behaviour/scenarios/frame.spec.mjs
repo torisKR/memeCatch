@@ -159,7 +159,7 @@ for (const path of PAGES) {
       await open(page, path);
       const nav = page.getByRole("navigation", { name: "사이트 정보" });
       await expect(nav.getByRole("link")).toHaveText([
-        "밈 전체 목록", "밈캐치 소개", "편집 원칙", "정정 기록", "가이드", "문의", "개인정보처리방침", "이용약관", "RSS",
+        "밈 전체 목록", "밈캐치 소개", "편집 원칙", "정정 기록", "가이드", "문의", "개인정보처리방침", "이용약관", "MemeCatch Plus", "RSS",
       ]);
       const notice = page.getByText("밈캐치는 한국 밈·유행어의 뜻과 유래를 기록하는 사전 서비스입니다.", { exact: false });
       await expect(notice).toBeVisible();

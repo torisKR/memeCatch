@@ -9,9 +9,9 @@ use maud::{Markup, html};
 use super::{korean_share, respond};
 use crate::AppState;
 
-pub const REVISED_ON: &str = "2026-08-18";
+pub const REVISED_ON: &str = "2026-12-17";
 const TITLE: &str = "이용약관";
-const DESCRIPTION: &str = "밈캐치의 무료 서비스와 광고 운영, 회원의 의무와 금지 행위를 설명합니다. 회원이 제보하거나 게시한 콘텐츠의 권리와 이용 범위, 서비스 책임 제한을 확인하세요.";
+const DESCRIPTION: &str = "밈캐치의 무료 서비스와 광고, 선택형 유료 구독(MemeCatch Plus), 회원의 의무와 금지 행위를 설명합니다. 회원이 제보하거나 게시한 콘텐츠의 권리와 이용 범위, 서비스 책임 제한을 확인하세요.";
 
 /// The terms of service.
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
@@ -44,11 +44,17 @@ fn main() -> Markup {
                     }
                 }
                 section {
-                    h2 class="text-xl font-bold" { "제3조 (무료 이용과 광고)" }
+                    h2 class="text-xl font-bold" { "제3조 (무료 이용, 광고와 MemeCatch Plus)" }
                     ul class="mt-3 list-disc space-y-1.5 pl-5" {
-                        li { "서비스의 모든 기능은 무료이며, 유료 멤버십·구독·결제 기능을 제공하지 않습니다." }
-                        li { "서비스 운영비는 광고로 충당합니다. 광고는 밈의 수록 여부나 안전 등급 판단에 영향을 주지 않습니다." }
-                        li { "종료된 MemeCatch Plus 이용권에 관한 문의는 아래 문의처로 결제 일시와 계정을 알려 주시면 확인 후 안내합니다." }
+                        li { "사전·검색·커뮤니티 등 서비스의 기본 기능은 무료입니다." }
+                        li { "서비스 운영비는 광고와 MemeCatch Plus 구독료로 충당합니다. 광고와 구독은 밈의 수록 여부나 안전 등급 판단에 영향을 주지 않습니다." }
+                        li {
+                            "MemeCatch Plus는 매월 자동 결제되는 선택형 유료 구독입니다. 혜택·가격·결제 주기는 "
+                            a href="/plus" class="text-accent-text underline underline-offset-2" { "MemeCatch Plus 안내" }
+                            "에 표시하며, 결제는 그로블(Groble)의 결제창에서 이루어집니다."
+                        }
+                        li { "구독은 언제든 해지할 수 있고, 해지하면 이미 결제한 이용 기간이 끝날 때까지 혜택이 유지됩니다. 청약철회와 환불은 「전자상거래 등에서의 소비자보호에 관한 법률」과 결제창에 표시된 환불 규정을 따릅니다." }
+                        li { "2026년 11월에 종료된 이전 MemeCatch Plus 이용권에 관한 문의는 아래 문의처로 결제 일시와 계정을 알려 주시면 확인 후 안내합니다." }
                     }
                 }
                 section {

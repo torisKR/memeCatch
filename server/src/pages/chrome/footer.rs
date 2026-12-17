@@ -43,6 +43,9 @@ pub fn footer(frame: &Frame) -> Markup {
                             @if locale.is_korean() && href == "/guides" {
                                 li { a class=(FOOTER_LINK) href="/contact" { "문의" } }
                             }
+                            @if locale.is_korean() && href == "/terms" {
+                                li { a class=(FOOTER_LINK) href="/plus" { "MemeCatch Plus" } }
+                            }
                         }
                     }
                 }

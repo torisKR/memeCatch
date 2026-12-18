@@ -33,6 +33,11 @@ pub(super) fn loader_client(site: &Site) -> Option<&str> {
         .filter(|client| site.ads_loader && *client == CLIENT_ID)
 }
 
+/// Whether pages carry ad slots today: the loader and `ADS_SLOTS`.
+pub(super) fn live(site: &Site) -> bool {
+    site.ads_slots && loader_client(site).is_some()
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Placement {
     DetailAfterMeaning,

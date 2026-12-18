@@ -979,3 +979,169 @@ label[for] {
     transition: none;
   }
 }
+
+/* /plus 비교 (src/pages/plus/compare.rs): 무료와 Plus를 스위치 하나로 오간다.
+   상태는 라디오 두 개가 갖고 아래 :has()가 읽는다. 스크립트(ui/page.js)는
+   하이라이트의 눌림만 켠다: 페이지가 그려질 때는 아무것도 움직이지 않는다. */
+.plus-compare {
+  /* 감쇠 스프링(ζ 0.62)의 궤적. 8%쯤 넘어갔다가 자리를 잡는다. */
+  --plus-spring: linear(0, 0.045, 0.157, 0.303, 0.461, 0.612, 0.747, 0.858, 0.945, 1.008, 1.05, 1.073, 1.083, 1.082, 1.075, 1.063, 1.05, 1.037, 1.026, 1.015, 1.007, 1.001, 0.997, 0.995, 0.993, 0.993, 0.993, 0.994, 1);
+  --plus-dur: 560ms;
+}
+.plus-switch {
+  position: sticky;
+  top: calc(var(--site-header-offset, 4.75rem) + 0.5rem);
+  z-index: 5;
+  display: grid;
+  width: fit-content;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  /* 눌리며 넘어가는 하이라이트는 트랙 벽에서 잘린다. */
+  overflow: clip;
+}
+.plus-switch:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.plus-switch__pill {
+  position: absolute;
+  inset: 0.25rem auto 0.25rem 0.25rem;
+  width: calc(50% - 0.25rem);
+  border-radius: 999px;
+  background: var(--foreground);
+  transition:
+    translate var(--plus-dur) var(--plus-spring),
+    background-color 240ms ease;
+}
+.plus-switch label {
+  color: var(--muted);
+  transition: color 200ms ease;
+}
+.plus-switch label:has(input:checked) {
+  color: var(--background);
+}
+.plus-say {
+  display: grid;
+}
+.plus-say > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 200ms ease,
+    translate 320ms var(--ease-out),
+    filter 200ms ease,
+    visibility 0s;
+}
+.plus-say__plus,
+.plus-compare:has(#plus-view-plus:checked) .plus-say__free {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 0.375rem;
+  filter: blur(4px);
+  transition-delay: 0s, 0s, 0s, 200ms;
+}
+.plus-doc {
+  transition: border-color 300ms ease;
+}
+.plus-ad {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-top: 0.75rem;
+  transition:
+    grid-template-rows var(--plus-dur) var(--ease-out),
+    margin-top var(--plus-dur) var(--ease-out),
+    opacity 240ms ease;
+}
+.plus-ad > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.plus-roll {
+  display: inline-block;
+  height: 1.5em;
+  overflow: hidden;
+  line-height: 1.5;
+  vertical-align: bottom;
+}
+.plus-roll__strip {
+  display: flex;
+  flex-direction: column;
+  transition: translate var(--plus-dur) var(--plus-spring);
+}
+.plus-mark {
+  transition: opacity 320ms ease;
+}
+.plus-table tr > :nth-child(n + 2) {
+  transition: color 200ms ease;
+}
+.plus-table tr > :nth-child(3) {
+  color: var(--muted);
+}
+.plus-compare:has(#plus-view-plus:checked) {
+  .plus-switch__pill {
+    translate: 100% 0;
+    background: var(--accent-strong);
+  }
+  .plus-switch label:has(input:checked) {
+    color: #ffffff;
+  }
+  .plus-say__plus {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+    transition-delay: 80ms, 80ms, 80ms, 0s;
+  }
+  .plus-doc {
+    border-color: var(--accent);
+  }
+  .plus-ad {
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+  }
+  .plus-roll__strip {
+    translate: 0 -50%;
+  }
+  .plus-mark {
+    opacity: 0;
+  }
+  .plus-table tr > :nth-child(2) {
+    color: var(--muted);
+  }
+  .plus-table tr > :nth-child(3) {
+    color: var(--foreground);
+  }
+}
+@media (max-width: 47.99rem) {
+  .plus-switch {
+    top: calc(var(--site-header-offset, 4rem) + 0.5rem);
+  }
+}
+/* 미끄러지는 동안 넓고 낮게 눌렸다 펴진다. 이름이 둘인 것은 방향이 바뀔
+   때마다 다시 재생하려는 것이다. */
+@keyframes plus-squash-a {
+  35% {
+    scale: 1.12 0.9;
+  }
+}
+@keyframes plus-squash-b {
+  35% {
+    scale: 1.12 0.9;
+  }
+}
+[data-plus-compare="used"] .plus-switch__pill {
+  animation: plus-squash-a 420ms var(--ease-out);
+}
+[data-plus-compare="used"]:has(#plus-view-plus:checked) .plus-switch__pill {
+  animation-name: plus-squash-b;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plus-compare * {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}

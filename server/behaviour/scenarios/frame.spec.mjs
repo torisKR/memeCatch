@@ -6,6 +6,7 @@ import { MEME, cookieValue, desktopOnly, expect, focusRing, focused, localStorag
 const PAGES = ["/about", MEME.path];
 // The renewal's menu (03-tasks L3, AC-L3-09): this week, finding memes, the
 // category hubs and the timeline. No community, rankings, news, quiz or studio.
+// MemeCatch Plus comes last: the footer was its only other way in.
 const MENU = [
   ["이번 주 밈", "/weekly"],
   ["밈 찾기", "/explore"],
@@ -15,6 +16,7 @@ const MENU = [
   ["짤·장면", "/collections/image"],
   ["연표", "/timeline"],
   ["아무 밈이나 보기", "/memes/random"],
+  ["MemeCatch Plus", "/plus"],
 ];
 
 for (const path of PAGES) {

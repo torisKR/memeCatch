@@ -118,6 +118,9 @@ fn main(query: &Query) -> Markup {
                         }
                         h1 class="mt-6 text-[1.75rem] font-extrabold leading-tight" data-login-title { (ko(title)) }
                         p class="mt-2 text-muted" data-login-description { (ko(description)) }
+                        @if query.next == "/plus" || query.next.starts_with("/plus?") {
+                            p class="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-sm text-foreground" { "MemeCatch Plus 구독은 로그인한 계정에 연결돼요. 로그인하면 구독 화면으로 돌아갑니다." }
+                        }
                         @if query.callback_error {
                             p role="alert" class="mt-4 rounded-xl bg-safety-red-bg px-4 py-3 text-safety-red" data-i18n="callbackError" { (ko("callbackError")) }
                         }

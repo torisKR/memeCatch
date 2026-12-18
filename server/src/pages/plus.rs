@@ -19,8 +19,8 @@ use crate::routes::plus::{self, Membership};
 
 const TITLE: &str = "MemeCatch Plus — 광고 없이, 워터마크 없이";
 const DESCRIPTION: &str = "밈캐치의 사전·검색·커뮤니티는 계속 무료입니다. MemeCatch Plus는 광고 없는 화면과 워터마크 없는 밈 카드를 원하는 분을 위한 월 구독입니다.";
-/// Groble's "주문 조회" is in the header of its front page.
-const ORDERS_URL: &str = "https://www.groble.im/";
+/// Groble's "주문조회": a buyer's payments, where a subscription is ended.
+const ORDERS_URL: &str = "https://www.groble.im/account/purchases";
 const REFUND_URL: &str = "https://www.groble.im/legal/refund";
 const BUTTON: &str = "inline-flex min-h-11 items-center rounded-full bg-accent-strong px-6 text-sm font-bold text-white transition-transform active:scale-[0.97]";
 const LINK: &str = "text-accent-text underline underline-offset-2";
@@ -125,6 +125,9 @@ fn panel(viewer: &Viewer, price: Option<u32>, returned: bool) -> Markup {
                         (kit::icon(Icon::ShieldCheck, "size-5 text-accent-text"))
                         "Plus " (state)
                     }
+                    @if returned {
+                        p class="mt-2" role="status" { "결제가 확인됐어요. 지금부터 Plus 혜택이 적용됩니다." }
+                    }
                     @if !detail.is_empty() {
                         p class="mt-2 text-muted" { (detail) }
                     }
@@ -140,6 +143,15 @@ fn panel(viewer: &Viewer, price: Option<u32>, returned: bool) -> Markup {
                 p class="mt-2 text-muted" { "결제 준비가 끝나면 이 페이지에서 구독할 수 있어요." }
             }
         },
+        // Back from the payment window without a session (another browser,
+        // or signed out since): the payment belongs to the account that paid.
+        (Viewer::SignedOut, Some(_)) if returned => html! {
+            section class=(PANEL) aria-label="구독" {
+                p class="text-lg font-bold" { "결제를 마치셨나요?" }
+                p class="mt-2 text-muted" { "구독은 결제할 때 로그인했던 계정에 연결돼요. 그 계정으로 로그인하면 바로 확인할 수 있어요." }
+                p class="mt-4" { a class=(BUTTON) href="/login?next=%2Fplus%3Fpaid%3D1" { "로그인하고 확인하기" } }
+            }
+        },
         (Viewer::SignedOut, Some(price)) => html! {
             section class=(PANEL) aria-label="구독" {
                 (price_line(price))
@@ -148,12 +160,18 @@ fn panel(viewer: &Viewer, price: Option<u32>, returned: bool) -> Markup {
             }
         },
         // Back from the payment window before Groble's event: asking to pay
-        // again here would charge twice.
+        // again here would charge twice. `ui/page.js` asks
+        // `/api/plus/status` and draws the page again once Plus is there.
         (Viewer::Free, Some(_)) if returned => html! {
-            section class=(PANEL) aria-label="구독" {
+            section class=(PANEL) aria-label="구독" data-plus-waiting {
                 p class="text-lg font-bold" role="status" { "결제를 확인하고 있어요" }
-                p class="mt-2 text-muted" { "보통 몇 초 안에 끝나요. 결제를 마쳤다면 잠시 뒤 새로 고쳐 주세요." }
+                p class="mt-2 text-muted" { "보통 몇 초 안에 끝나고, 확인되면 이 화면이 바뀝니다." }
                 p class="mt-4" { a class=(BUTTON) href="/plus?paid=1" { "새로 고침" } }
+                p class="mt-3 text-sm text-muted" {
+                    "몇 분이 지나도 그대로라면 "
+                    a class=(LINK) href="/contact" { "문의" }
+                    "로 알려 주세요. 결제를 다시 하지 않아도 됩니다."
+                }
             }
         },
         (Viewer::Free, Some(price)) => html! {
@@ -229,11 +247,17 @@ mod tests {
         assert!(
             waiting.contains("결제를 확인하고 있어요") && !waiting.contains("/api/plus/checkout")
         );
+        assert!(waiting.contains("data-plus-waiting"));
+        // Back without a session: sign in to the account that paid.
+        let back = shown(&Viewer::SignedOut, Some(3900), true);
+        assert!(back.contains("/login?next=%2Fplus%3Fpaid%3D1") && !back.contains("월 3,900원"));
         // Not configured: nothing to pay with.
         let closed = shown(&Viewer::Free, None, false);
         assert!(closed.contains("곧 시작합니다") && !closed.contains("/api/plus/checkout"));
         let active = shown(&member("active", Some("2027-01-17")), Some(3900), true);
         assert!(active.contains("Plus 이용 중") && active.contains("다음 결제일은 2027-01-17"));
+        assert!(active.contains("결제가 확인됐어요"));
+        assert!(active.contains(r#"href="https://www.groble.im/account/purchases""#));
         assert!(!active.contains("/api/plus/checkout"));
         let leaving = shown(&member("cancel_requested", Some("2027-01-17")), None, false);
         assert!(leaving.contains("해지 예정") && leaving.contains("2027-01-17까지"));

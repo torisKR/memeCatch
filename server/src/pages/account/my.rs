@@ -448,6 +448,11 @@ impl View<'_> {
                         (self.nickname_section(&nickname))
                         (self.interests_section())
                         section class="rounded-2xl border border-border bg-surface p-5" {
+                            h2 class="text-lg font-bold" { "MemeCatch Plus" }
+                            p class="mt-2 text-sm leading-relaxed text-muted" { "광고 없는 화면과 워터마크 없는 밈 카드. 구독 상태와 결제·해지 안내는 Plus 페이지에 있어요." }
+                            div class="mt-3" { a class=(LINK) href="/plus" { "구독 안내·내 구독 보기" } }
+                        }
+                        section class="rounded-2xl border border-border bg-surface p-5" {
                             h2 class="text-lg font-bold" { (self.t("accountDelete.title")) }
                             p class="mt-2 text-sm leading-relaxed text-muted" { (self.t("accountDelete.body")) }
                             div class="mt-3 flex flex-col gap-2" {

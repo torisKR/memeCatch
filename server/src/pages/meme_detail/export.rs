@@ -44,7 +44,14 @@ pub fn button(short_id: &str, locale: Locale) -> Markup {
                         button type="button" class=(CHOICE) data-export-format=(format) data-copy-key=(format) {}
                     }
                 }
-                p class="mb-2 text-xs text-text-muted" data-copy-key="watermarkNote" {}
+                // A Plus member's card has no mark: `ui/export.js` drops the note.
+                p class="mb-2 text-xs text-text-muted" data-export-watermark {
+                    span data-copy-key="watermarkNote" {}
+                    @if locale.is_korean() {
+                        " "
+                        a class="font-semibold text-accent-text underline underline-offset-2" href="/plus" { "Plus는 표시 없이 저장" }
+                    }
+                }
                 p class="mb-2 text-xs text-safety-red" data-export-error data-copy-key="failed" {}
                 button type="button" class={(GLOW) " inline-flex h-11 w-full items-center justify-center rounded-full bg-accent-strong px-4 text-sm font-bold text-white transition-transform active:scale-[0.98] disabled:opacity-60"} data-export-download {}
             }

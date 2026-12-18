@@ -201,6 +201,10 @@ fn account(frame: &Frame) -> Markup {
                         div class="my-1 h-px bg-border" {}
                         a href="/my" role="menuitem" class=(ACCOUNT_ITEM) { (messages.my) }
                         a href="/my#saved" role="menuitem" class=(ACCOUNT_ITEM) { (messages.saved_memes) }
+                        // `/plus` is written in Korean only.
+                        @if frame.locale.is_korean() {
+                            a href="/plus" role="menuitem" class=(ACCOUNT_ITEM) { "MemeCatch Plus" }
+                        }
                         div class="my-1 h-px bg-border" {}
                         button type="button" role="menuitem" data-sign-out class="flex h-11 w-full items-center rounded-lg px-3 text-left text-sm text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:bg-surface-2 focus-visible:text-foreground focus-visible:outline-none" { (messages.logout) }
                     }
@@ -258,6 +262,12 @@ fn menu(frame: &Frame, works: bool) -> Markup {
                 a data-random-meme class="hover-glow-flame flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-sm font-medium text-foreground/85 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent" href="/memes/random" {
                     (lucide("dices", "size-[18px] text-muted", "1.8", DICES))
                     (messages.random)
+                }
+                @if locale.is_korean() {
+                    a class="flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-sm font-medium text-foreground/85 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent" href="/plus" {
+                        (kit::icon(Icon::ShieldCheck, "size-[18px] text-muted"))
+                        "MemeCatch Plus"
+                    }
                 }
             }
             }

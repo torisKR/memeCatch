@@ -976,6 +976,21 @@ if (adsClient && liveHost && !plusMember) {
     else
         window.addEventListener("load", startAds, { once: true });
 }
+if (document.querySelector("[data-plus-waiting]")) {
+    const PLUS_CHECK_MS = 3000;
+    const PLUS_CHECKS = 40;
+    let checks = 0;
+    const checkPlus = async () => {
+        const answer = await fetch("/api/plus/status", { cache: "no-store" })
+            .then((response) => (response.ok ? response.json() : null))
+            .catch(() => null);
+        if (answer?.plus)
+            location.replace("/plus?paid=1");
+        else if ((checks += 1) < PLUS_CHECKS)
+            setTimeout(checkPlus, PLUS_CHECK_MS);
+    };
+    setTimeout(checkPlus, PLUS_CHECK_MS);
+}
 const viewedMemeId = main?.dataset.memeId;
 if (viewedMemeId) {
     track("meme_view", { meme_id: viewedMemeId });
@@ -2237,6 +2252,8 @@ document.addEventListener("keydown", (event) => {
         opener.addEventListener("click", () => {
             panel = template.content.firstElementChild.cloneNode(true);
             failure = panel.querySelector("[data-export-error]");
+            if (plusMember)
+                panel.querySelector("[data-export-watermark]")?.remove();
             panel.addEventListener("click", (event) => {
                 const target = event.target instanceof Element ? event.target : null;
                 const choice = target?.closest("[data-export-template], [data-export-format]");

@@ -43,8 +43,18 @@
 넷이 모두 있어야 `/plus`에 구독 버튼이 나온다. 비밀값이 없으면 웹훅은 503(Groble이 재시도)이다.
 신규 판매를 멈추려면 `GROBLE_PLUS_PAYMENT_URL`만 비우고 앱을 재생성한다. 웹훅은 계속 받아 기존 구독의 갱신·해지를 반영한다.
 
-Groble 쪽: 내 스토어 > 연동에 엔드포인트 `https://catchmeme.com/api/webhooks/groble`를 **추가**(기존 엔드포인트는 다른 상품용이므로 유지)하고
-정기결제 이벤트 5종(`subscription_payment.*`, `subscription.*`)을 켠다. 시크릿 키 재발급 후 24시간은 이전 키 서명도 함께 오므로 무중단으로 바꿀 수 있다.
+`GROBLE_PLUS_PRODUCT_ID`는 상품 관리에 보이는 ID(`pceY39`), `GROBLE_PLUS_PAYMENT_URL`은 `https://www.groble.im/payment/<상품 ID>`다.
+`.env`만 바꾼 뒤에는 실행 중인 이미지 그대로 앱을 재생성한다:
+`RELEASE_SHA=<배포 sha> MEMECATCH_SERVER_IMAGE=<실행 중 이미지> docker compose -p memecatch -f docker-compose.yml -f docker-compose.own-caddy.yml up -d --no-deps app`.
+
+Groble 쪽(2026-12-18 설정): 내 스토어 > 연동의 웹훅 엔드포인트는 스토어당 하나뿐이다(추가는 없고 수정만 된다).
+그 하나가 `https://catchmeme.com/api/webhooks/groble`이고, 정기결제 이벤트 5종(`subscription_payment.*`, `subscription.*`)만 켜 두었다.
+일반결제 3종은 꺼 두어 같은 스토어의 다른 상품 구매 정보가 이 서버로 오지 않는다. 다른 정기결제 상품의 이벤트는 오지만 200 `ignored`로 버린다.
+
+- 시크릿 키는 콘솔에서 다시 볼 수 없고 재발급만 된다. 재발급한 키는 발급 직후 한 번만 보이고, 24시간 동안은 다시 재발급할 수 없다.
+  그 24시간은 이전 키 서명도 함께 유효하므로 무중단으로 바꿀 수 있다.
+- 연동 화면의 테스트 발송은 상품 ID가 달라 `200 ignored`가 정상이다. 서명이 틀리면 401, 비밀값이 없으면 503이다.
+- 버린(`ignored`) 이벤트는 저장도 기록도 하지 않는다. 결제했는데 권한이 붙지 않으면 먼저 `GROBLE_PLUS_PRODUCT_ID`가 상품 ID와 같은지 본다.
 
 ## 운영
 

@@ -33,7 +33,7 @@ for (const path of ["/about", MEME.path]) {
         await expect(menu).toBeVisible();
         await expect(button).toHaveAttribute("aria-expanded", "true");
         await expect.poll(() => focused(page)).toBe("menuitem: MY");
-        // The same three entries for an operator: the frame has no operator link.
+        // The same four entries for an operator: the frame has no operator link.
         await expect(menu.getByRole("menuitem")).toHaveText(["MY", "저장한 밈", "로그아웃"]);
         expect(await menu.getByRole("menuitem").evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toEqual(["/my", "/my#saved", null]);
         await expect(menu.getByText(session.nickname, { exact: true })).toBeVisible();

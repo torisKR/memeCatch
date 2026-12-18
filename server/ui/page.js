@@ -58,6 +58,23 @@ if (adsClient && liveHost && !plusMember) {
   else window.addEventListener("load", startAds, { once: true });
 }
 
+// `/plus?paid=1`: back from Groble's payment window before its webhook
+// (pages/plus.rs). Once the account has Plus the page is drawn again; the
+// page's own button stays for a browser where this gives up.
+if (document.querySelector("[data-plus-waiting]")) {
+  const PLUS_CHECK_MS = 3000;
+  const PLUS_CHECKS = 40;
+  let checks = 0;
+  const checkPlus = async () => {
+    const answer = await fetch("/api/plus/status", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    if (answer?.plus) location.replace("/plus?paid=1");
+    else if ((checks += 1) < PLUS_CHECKS) setTimeout(checkPlus, PLUS_CHECK_MS);
+  };
+  setTimeout(checkPlus, PLUS_CHECK_MS);
+}
+
 // app/(default)/memes/[key]/view-tracker.tsx.
 const viewedMemeId = main?.dataset.memeId;
 if (viewedMemeId) {

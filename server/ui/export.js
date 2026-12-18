@@ -77,6 +77,8 @@
     opener.addEventListener("click", () => {
       panel = template.content.firstElementChild.cloneNode(true);
       failure = panel.querySelector("[data-export-error]");
+      // A Plus member's card has no catchmeme.com mark (ui/page.js: plusMember).
+      if (plusMember) panel.querySelector("[data-export-watermark]")?.remove();
       panel.addEventListener("click", (event) => {
         const target = event.target instanceof Element ? event.target : null;
         const choice = target?.closest("[data-export-template], [data-export-format]");

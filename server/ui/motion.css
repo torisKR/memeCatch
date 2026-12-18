@@ -1,0 +1,369 @@
+/* ══ 모션 계층 (DESIGN.md §24, 2026-12-18) ═══════════════════════════
+   프레임과 공용 컨트롤이 움직이는 방식. 부품마다 한 블록이고 ui/motion.js가
+   구동한다. 이미 동작하는 마크업을 꾸밀 뿐이라, 스크립트가 없거나 동작
+   줄이기를 켜도 내용과 상태 표시는 그대로 남는다. */
+:root {
+  /* 감쇠 스프링의 궤적. --spring은 8%쯤 넘어갔다 자리를 잡고(ζ 0.62),
+     --spring-soft는 거의 넘지 않는다(ζ 0.8). */
+  --spring: linear(0, 0.045, 0.157, 0.303, 0.461, 0.612, 0.747, 0.858, 0.945, 1.008, 1.05, 1.073, 1.083, 1.082, 1.075, 1.063, 1.05, 1.037, 1.026, 1.015, 1.007, 1.001, 0.997, 0.995, 0.993, 0.993, 0.993, 0.994, 1);
+  --spring-soft: undefined;
+}
+
+/* 탭 알약: 강조 하나가 항목 사이를 미끄러진다. 가는 쪽 모서리는 빠르고
+   뒤따르는 쪽은 느려서, 늘어났다가 꼬리를 거둔다. */
+[data-pill-group] {
+  position: relative;
+}
+[data-pill-group] > :not(.motion-pill) {
+  position: relative;
+  z-index: 1;
+}
+.motion-pill {
+  position: absolute;
+  z-index: 0;
+  border-radius: 0.7rem;
+  background: var(--accent-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    left 320ms var(--spring-soft),
+    right 320ms var(--spring-soft),
+    opacity 160ms ease;
+}
+.motion-pill[data-dir="right"] {
+  transition-duration: 480ms, 260ms, 160ms;
+}
+.motion-pill[data-dir="left"] {
+  transition-duration: 260ms, 480ms, 160ms;
+}
+.motion-pill[data-on] {
+  opacity: 1;
+}
+[data-site-header] nav[data-pill-group] > a,
+[data-site-header] nav[data-pill-group] > [data-menu] > button {
+  background-color: transparent !important;
+}
+.reading-index [data-pill-group] > a[aria-current] {
+  background: transparent;
+}
+
+/* 하단 탭: 누른 탭으로 막대가 건너가고 아이콘이 눌렸다 튄다. 다음 문서가
+   같은 자리에 막대를 그린다. */
+[data-tab-bar] {
+  transition: translate 460ms var(--spring);
+}
+[data-site-bottom-nav] .motion-pop {
+  animation: motion-pop 460ms var(--spring) both;
+}
+@keyframes motion-pop {
+  30% {
+    scale: 1.2 0.78;
+    translate: 0 2px;
+  }
+}
+
+/* 메뉴 패널: 스프링으로 펼쳐지고 항목이 차례로 올라온다. */
+@keyframes menu-spring {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.92, 0.84);
+  }
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes menu-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-pop {
+    animation: menu-spring 380ms var(--spring) both;
+  }
+  :is(ul, nav, [role="menu"]).menu-pop > * {
+    animation: menu-rise 320ms var(--ease-out) both;
+    animation-delay: calc(40ms + var(--i, 0) * 28ms);
+  }
+  .menu-pop > :nth-child(2) { --i: 1; }
+  .menu-pop > :nth-child(3) { --i: 2; }
+  .menu-pop > :nth-child(4) { --i: 3; }
+  .menu-pop > :nth-child(5) { --i: 4; }
+  .menu-pop > :nth-child(6) { --i: 5; }
+  .menu-pop > :nth-child(7) { --i: 6; }
+  .menu-pop > :nth-child(n + 8) { --i: 7; }
+}
+
+/* 헤더 검색: 넓은 화면에서 초점을 받으면 스프링으로 넓어진다. */
+@media (min-width: 80rem) and (prefers-reduced-motion: no-preference) {
+  #header-search {
+    transition:
+      width 460ms var(--spring),
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+  #header-search:focus {
+    width: 18rem;
+  }
+}
+
+/* 저장: 아이콘 둘레로 점 여덟 개가 퍼졌다 사라진다. */
+.motion-burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.motion-burst::before {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  color: var(--accent);
+  box-shadow:
+    0 -20px, 14px -14px, 20px 0, 14px 14px,
+    0 20px, -14px 14px, -20px 0, -14px -14px;
+  content: "";
+  animation: motion-burst 560ms var(--ease-out) both;
+}
+@keyframes motion-burst {
+  from {
+    scale: 0.2;
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+/* 복사: 아이콘이 돌아 나가고 체크가 그려진다. 글자는 motion.js가 굴린다. */
+[data-copy] > svg:not(.motion-check) {
+  transition:
+    scale 200ms var(--ease-out),
+    rotate 200ms var(--ease-out),
+    opacity 160ms ease;
+}
+[data-copy][data-copied]:has(.motion-check) > svg:not(.motion-check) {
+  scale: 0.4;
+  rotate: -40deg;
+  opacity: 0;
+}
+.motion-check {
+  position: absolute;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: motion-check-pop 420ms var(--spring) both;
+}
+.motion-check path {
+  stroke-dasharray: 24;
+  animation: motion-check-draw 260ms 80ms var(--ease-out) both;
+}
+@keyframes motion-check-pop {
+  from {
+    scale: 0.4;
+  }
+}
+@keyframes motion-check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+.motion-label {
+  display: inline-block;
+}
+
+/* 기다리는 버튼: 라벨 앞에 도는 고리. SubmitButton(auth-forms.js)과 같은 자리. */
+button[aria-busy]:not([aria-busy="false"])::before {
+  flex: none;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.5em;
+  border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  vertical-align: -0.125em;
+  content: "";
+  animation: motion-spin 700ms linear infinite;
+}
+@keyframes motion-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* 스위치: 켜고 끄는 선택. 누르는 동안 손잡이가 갈 쪽으로 늘어나고, 놓으면
+   스프링으로 넘어가 다시 둥글어진다. */
+input.switch {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 1.625rem;
+  border-radius: 999px;
+  background: var(--border);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+input.switch::before {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: 1.25rem;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  content: "";
+  transition:
+    left 420ms var(--spring),
+    width 180ms var(--ease-out);
+}
+input.switch:active::before {
+  width: 1.625rem;
+}
+input.switch:checked {
+  background: var(--accent-strong);
+}
+input.switch:checked::before {
+  left: calc(100% - 1.25rem - 3px);
+}
+input.switch:checked:active::before {
+  left: calc(100% - 1.625rem - 3px);
+}
+input.switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 낱말 굴리기: 글자가 하나씩 위로 나가고 다음 낱말이 아래에서 들어온다.
+   자리의 너비는 motion.js가 스프링으로 맞춘다. */
+[data-word-roll] {
+  display: inline-block;
+  white-space: nowrap;
+}
+[data-word-roll][data-rolling] {
+  clip-path: inset(-0.06em -0.5em);
+}
+[data-word-roll] > span {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* 레일 점: 가로로 넘기는 목록의 위치. 지금 자리의 점이 늘어난다. 높이를
+   차지하지 않아 아래 내용을 밀지 않는다. */
+.motion-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 0;
+  pointer-events: none;
+}
+.motion-dots[hidden] {
+  display: none;
+}
+.motion-dots > i {
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-top: 0.25rem;
+  border-radius: 999px;
+  background: var(--border);
+  transition:
+    width 420ms var(--spring),
+    background-color 200ms ease;
+}
+.motion-dots > i[data-on] {
+  width: 1.125rem;
+  background: var(--accent);
+}
+
+/* 굴러가는 링크(푸터): 글자가 왼쪽부터 하나씩 넘어가고 나머지 링크는 물러난다. */
+.motion-roll {
+  display: inline-block;
+  clip-path: inset(0 -0.25em);
+}
+.motion-roll > span {
+  position: relative;
+  display: inline-block;
+  transition: translate 380ms var(--spring);
+  transition-delay: calc(var(--i) * 22ms);
+}
+.motion-roll > span::after {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--accent-text);
+  content: attr(data-ch);
+}
+a:is(:hover, :focus-visible) > .motion-roll > span {
+  translate: 0 -100%;
+}
+[data-frame="footer"] nav a {
+  transition: opacity 200ms ease;
+}
+[data-frame="footer"] nav:has(.motion-roll):has(a:hover) a:not(:hover) {
+  opacity: 0.55;
+}
+
+/* 주행계: 숫자 자리마다 0부터 굴러 올라오고, 높은 자리는 한 박자 늦다.
+   실제 글자는 문서에 그대로 있고 굴러가는 열은 그 위에 겹친 장식이다. */
+[data-odometer] {
+  font-variant-numeric: tabular-nums;
+}
+[data-odometer][data-rolling] {
+  -webkit-text-fill-color: transparent;
+}
+.motion-odo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  -webkit-text-fill-color: currentColor;
+}
+.motion-odo > i {
+  overflow: clip;
+  font-style: normal;
+}
+.motion-odo > i[data-ch]::before {
+  content: attr(data-ch);
+}
+.motion-odo > i[data-to]::before {
+  display: block;
+  white-space: pre;
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  translate: 0 calc(var(--d, 0) * -10%);
+  transition: translate 900ms var(--spring-soft) var(--wait, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-pill,
+  [data-tab-bar],
+  input.switch::before,
+  .motion-dots > i,
+  .motion-roll > span,
+  [data-copy] > svg {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .motion-pop,
+  .motion-check,
+  .motion-check path {
+    animation: none !important;
+  }
+  .motion-burst {
+    display: none;
+  }
+}

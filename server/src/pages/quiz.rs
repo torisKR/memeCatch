@@ -306,7 +306,7 @@ fn challenge_screen(result: &Result, total: usize, grade: &Grade) -> Markup {
                 (grid())
                 p class="text-sm font-semibold text-accent-strong" { "친구가 보낸 도전장 · " (mode_label(result.mode)) " 모드" }
                 p class="mt-2 text-5xl font-extrabold tabular-nums" {
-                    span class="stat-mono text-(--signal-cyan)" style="filter:drop-shadow(0 0 14px var(--signal-cyan))" { (result.score) }
+                    span class="stat-mono text-(--signal-cyan)" style="filter:drop-shadow(0 0 14px var(--signal-cyan))" data-odometer { (result.score) }
                     span class="text-2xl font-bold text-muted" { "/" (total) }
                 }
                 p class="mt-3 inline-flex items-center rounded-full bg-accent-soft px-4 py-1.5 text-base font-bold text-accent-strong" { (grade.label) }
@@ -395,7 +395,7 @@ fn templates() -> Markup {
                 div class="rounded-3xl border border-border bg-surface p-5 text-center shadow-sm sm:p-8" data-slot="card" {
                     p class="text-sm font-semibold text-muted" { "나의 밈력" }
                     p class="mt-1 text-5xl font-extrabold tabular-nums" {
-                        span class="stat-mono text-(--signal-cyan)" style="filter:drop-shadow(0 0 14px var(--signal-cyan))" data-slot="score" {}
+                        span class="stat-mono text-(--signal-cyan)" style="filter:drop-shadow(0 0 14px var(--signal-cyan))" data-slot="score" data-odometer {}
                         span class="text-2xl font-bold text-muted" data-slot="total" {}
                     }
                     p class="mt-3 inline-flex items-center rounded-full bg-accent-soft px-4 py-1.5 text-base font-bold text-accent-strong" data-slot="grade" {}

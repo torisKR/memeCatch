@@ -90,6 +90,7 @@ const UI_FILES = [
   "embed.js",
   "thumbnail.js",
   "reader.js",
+  "motion.js",
 ];
 // Scripts only one page runs, each its own file (assets/pages/<name>.js),
 // loaded after site.js by that page alone: the bundle every page loads
@@ -185,6 +186,7 @@ async function buildCss() {
     ...MODULES.map(moduleCss),
     readFileSync(resolve(server, "ui/site.css"), "utf8"),
     readFileSync(resolve(server, "ui/reader.css"), "utf8"),
+    readFileSync(resolve(server, "ui/motion.css"), "utf8"),
   ].join("\n");
 
   const compiler = await compile(input, { base: resolve(server, "ui"), onDependency() {} });

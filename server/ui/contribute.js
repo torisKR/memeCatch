@@ -44,6 +44,7 @@
       }
       for (const field of hidden) field.remove();
       submit.disabled = !canSubmit();
+      submit.toggleAttribute("aria-busy", pending);
       submit.textContent = pending ? "보내는 중…" : "검수 요청 보내기";
     };
 

@@ -329,7 +329,7 @@ fn contribute(meme: &MemeDocument, enabled: bool) -> Markup {
                         }
                     }
                     label class="flex min-h-11 items-center gap-2 text-sm" {
-                        input type="checkbox" class="size-4" data-contribute-input="creditPublic";
+                        input type="checkbox" class="switch" data-contribute-input="creditPublic";
                         "반영되면 내 닉네임을 기여자로 표시해 주세요"
                     }
                     button type="submit" disabled class="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-strong px-5 text-base font-semibold text-white disabled:opacity-50" { "검수 요청 보내기" }

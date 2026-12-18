@@ -430,26 +430,38 @@ async fn webhook(State(state): State<AppState>, headers: HeaderMap, body: Bytes)
         return plain(StatusCode::SERVICE_UNAVAILABLE, "not_configured");
     };
     if body.len() > MAX_BODY_BYTES || !authentic(secret.expose(), &headers, &body, now_secs()) {
+        // Anyone can send an unsigned body, so nothing it says is logged.
+        tracing::warn!(bytes = body.len(), "groble webhook refused: signature");
         return plain(StatusCode::UNAUTHORIZED, "invalid_signature");
     }
     let key = headers
         .get("x-groble-idempotency-key")
         .and_then(|value| value.to_str().ok());
     let Some(event) = Event::parse(&body, key) else {
+        tracing::warn!(bytes = body.len(), "groble webhook refused: payload");
         return plain(StatusCode::BAD_REQUEST, "invalid_payload");
     };
     // The store sells other products; their events are not kept here.
     if event.product_id.as_deref() != Some(product_id.as_str()) {
+        tracing::info!(
+            kind = %event.kind,
+            product_id = ?event.product_id,
+            "groble event ignored: another product"
+        );
         return plain(StatusCode::OK, "ignored");
     }
+    let kind = event.kind.clone();
     let user_id = event
         .seller_reference
         .as_deref()
         .and_then(|reference| user_of_ref(state.config.better_auth_secret.expose(), reference));
     match record(&state, event, user_id).await {
-        Ok(outcome) => plain(StatusCode::OK, outcome),
+        Ok(outcome) => {
+            tracing::info!(%kind, outcome, "groble event handled");
+            plain(StatusCode::OK, outcome)
+        }
         Err(error) => {
-            tracing::error!(%error, "groble event was not stored");
+            tracing::error!(%kind, %error, "groble event was not stored");
             plain(StatusCode::INTERNAL_SERVER_ERROR, "store_failed")
         }
     }

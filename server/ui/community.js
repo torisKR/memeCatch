@@ -193,6 +193,7 @@
     const render = () => {
       counter.textContent = `${textarea.value.length.toLocaleString("ko-KR")}/${max.toLocaleString("ko-KR")}자 · 10분에 최대 10개까지 쓸 수 있어요`;
       submit.disabled = pending || !textarea.value.trim();
+      submit.toggleAttribute("aria-busy", pending);
       submit.textContent = pending ? "남기는 중…" : idleLabel;
       form.querySelector("[data-comment-notice]")?.remove();
       if (!notice) return;
@@ -270,6 +271,7 @@
     const render = () => {
       toggle.setAttribute("aria-expanded", String(open));
       submit.disabled = pending || !input.value.trim();
+      submit.toggleAttribute("aria-busy", pending);
       submit.textContent = pending ? "접수 중…" : "신고하기";
       wrapper.replaceChildren(toggle, open ? form : null, notice ? noticeLine(notice, "mt-1 text-sm") : null);
     };

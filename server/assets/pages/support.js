@@ -32,6 +32,7 @@
             setNotice(null);
             pending = true;
             submit.disabled = true;
+            submit.setAttribute("aria-busy", "true");
             submit.textContent = "보내는 중…";
             let result;
             try {
@@ -62,6 +63,7 @@
             }
             pending = false;
             submit.disabled = false;
+            submit.removeAttribute("aria-busy");
             submit.textContent = "문의 보내기";
         });
     }

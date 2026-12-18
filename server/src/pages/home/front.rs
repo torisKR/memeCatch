@@ -82,11 +82,14 @@ fn title(code: &str, text: &str) -> Markup {
         "zh-tw" => "原始片段",
         _ => "original scene",
     };
+    // What the marked word turns through (ui/motion.js): the parts of a
+    // meme document. Korean only, where each reads on with the same ending.
+    let turns = (code == "ko").then_some("뜻|유래|출처");
     html! {
         h1 id="home-title" class="home-title" {
             @if let Some((before, after)) = text.split_once(accent) {
                 span { (before) }
-                span { em { (accent) } (after) }
+                span { em data-word-roll=[turns] { (accent) } (after) }
             } @else { (text) }
         }
     }
@@ -289,6 +292,14 @@ mod tests {
                 assert_eq!(page.matches(copy.front.browse.as_str()).count(), 1);
             }
         }
+    }
+
+    #[test]
+    fn only_the_korean_title_turns_its_marked_word() {
+        let korean = title("ko", "그 밈, 원본 장면부터.").into_string();
+        assert!(korean.contains(r#"<em data-word-roll="뜻|유래|출처">원본 장면</em>부터."#));
+        let english = title("en", "Every meme, from its original scene.").into_string();
+        assert!(english.contains("<em>original scene</em>"));
     }
 
     #[test]

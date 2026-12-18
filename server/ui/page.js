@@ -75,6 +75,16 @@ if (document.querySelector("[data-plus-waiting]")) {
   setTimeout(checkPlus, PLUS_CHECK_MS);
 }
 
+// `/plus`: the highlight of the compare switch squashes only once the switch
+// has been used, so nothing moves while the page is drawn (ui/globals.css).
+document.querySelector("[data-plus-compare]")?.addEventListener(
+  "change",
+  (event) => {
+    event.currentTarget.dataset.plusCompare = "used";
+  },
+  { once: true },
+);
+
 // app/(default)/memes/[key]/view-tracker.tsx.
 const viewedMemeId = main?.dataset.memeId;
 if (viewedMemeId) {

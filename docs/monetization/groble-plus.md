@@ -12,6 +12,7 @@
 | 가격 | VM `.env`의 `GROBLE_PLUS_PRICE_KRW` — Groble에 등록한 금액과 같아야 한다(판매자 약관 제8조) |
 | 진입 페이지 | `https://catchmeme.com/plus` (누구나 열람) |
 | 진입 경로 | 헤더 메뉴·계정 메뉴, 내 계정(`/my`), 밈 카드 저장 패널의 워터마크 안내, 푸터, 이용약관 (한국어 화면만) |
+| 비교 화면 | `/plus`의 "무엇이 달라지나요": 무료↔Plus 스위치로 광고 자리와 카드 워터마크를 보여 준다. 화면별 광고 자리 수는 `server/src/pages/plus/compare.rs`의 `SCREENS`에 적혀 있으므로 `pages/ads.rs`의 배치를 바꾸면 함께 고친다. `ADS_SLOTS`가 꺼져 있으면 "지금은 무료 화면에도 광고가 없다"는 안내가 함께 나온다 |
 | 결제 후 이동 | `https://catchmeme.com/plus?paid=1` — 권한이 아직 없으면 `/api/plus/status`를 3초마다 확인해 화면을 바꾼다 |
 
 ## 흐름

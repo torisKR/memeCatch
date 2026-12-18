@@ -10,6 +10,8 @@ use axum::http::header::SET_COOKIE;
 use axum::response::Response;
 use maud::{Markup, html};
 
+mod compare;
+
 use super::about::grouped;
 use super::document::{Head, ShareImage};
 use super::kit::{self, Icon};
@@ -69,7 +71,12 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         &request,
         "private, no-store",
         head,
-        main(&viewer, price, returned),
+        main(
+            &viewer,
+            price,
+            returned,
+            super::ads::live(&state.pages.site),
+        ),
     );
     if known {
         response
@@ -77,16 +84,6 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
             .insert(SET_COOKIE, plus::hint_cookie(&state, member));
     }
     response
-}
-
-fn benefit(mark: Icon, name: &str, detail: &str) -> Markup {
-    html! {
-        li class="rounded-xl border border-border bg-surface p-4" {
-            (kit::icon(mark, "size-6 text-accent-text"))
-            p class="mt-3 font-bold" { (name) }
-            p class="mt-1 text-sm text-muted" { (detail) }
-        }
-    }
 }
 
 fn price_line(price: u32) -> Markup {
@@ -184,7 +181,8 @@ fn panel(viewer: &Viewer, price: Option<u32>, returned: bool) -> Markup {
     }
 }
 
-fn main(viewer: &Viewer, price: Option<u32>, returned: bool) -> Markup {
+fn main(viewer: &Viewer, price: Option<u32>, returned: bool, ads_live: bool) -> Markup {
+    let member = matches!(viewer, Viewer::Member(_));
     html! {
         main class="mx-auto max-w-site px-4 pb-16 pt-10" {
             div class="max-w-3xl" {
@@ -192,11 +190,7 @@ fn main(viewer: &Viewer, price: Option<u32>, returned: bool) -> Markup {
                 h1 class="page-title" { "광고 없이, 워터마크 없이" }
                 p class="page-lede" { "밈캐치의 사전·검색·커뮤니티는 지금처럼 무료입니다. Plus는 더 깔끔하게 쓰고 싶은 분을 위한 월 구독이고, 구독료는 밈 기록을 이어 가는 데 씁니다." }
                 (panel(viewer, price, returned))
-                ul class="mt-8 grid gap-3 sm:grid-cols-3" {
-                    (benefit(Icon::Eye, "광고 없는 화면", "밈 문서와 주간호에 광고를 불러오지 않습니다."))
-                    (benefit(Icon::Upload, "워터마크 없는 카드", "밈 카드를 catchmeme.com 표시 없이 내려받습니다."))
-                    (benefit(Icon::Heart, "기록 후원", "구독료는 원본 확인과 서버 운영에 씁니다."))
-                }
+                (compare::section(ads_live, member))
                 section class="mt-10 space-y-3" {
                     h2 class="text-xl font-bold" { (kit::lead(Icon::Info, "결제 안내")) }
                     ul class="list-disc space-y-1.5 pl-5 text-base leading-relaxed" {

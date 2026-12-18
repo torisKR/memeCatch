@@ -991,6 +991,9 @@ if (document.querySelector("[data-plus-waiting]")) {
     };
     setTimeout(checkPlus, PLUS_CHECK_MS);
 }
+document.querySelector("[data-plus-compare]")?.addEventListener("change", (event) => {
+    event.currentTarget.dataset.plusCompare = "used";
+}, { once: true });
 const viewedMemeId = main?.dataset.memeId;
 if (viewedMemeId) {
     track("meme_view", { meme_id: viewedMemeId });

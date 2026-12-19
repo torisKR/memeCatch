@@ -696,7 +696,14 @@ function whenGtagReady(callback) {
 let sessionRequest = null;
 function currentUser() {
     sessionRequest ?? (sessionRequest = fetch("/api/auth/get-session", { credentials: "same-origin", cache: "no-store" })
-        .then((response) => (response.ok ? response.json() : null))
+        .then((response) => {
+        if (!response.ok)
+            return null;
+        const plan = response.headers.get("x-memecatch-plan");
+        if (plan === "free" || plan === "plus")
+            root.dataset.plan = plan;
+        return response.json();
+    })
         .then((body) => body?.user ?? null)
         .catch(() => null));
     return sessionRequest;
@@ -973,11 +980,16 @@ function observeAdSlots() {
 const adsClient = root.dataset.ads;
 const liveHost = location.protocol === "https:" && !location.port
     && (location.hostname === "catchmeme.com" || location.hostname === "www.catchmeme.com");
-const plusMember = /(?:^|;\s*)mc_plus=1(?:;|$)/.test(document.cookie);
-if (plusMember)
-    for (const slot of document.querySelectorAll("main .ad-slot"))
-        slot.remove();
-if (adsClient && liveHost && !plusMember) {
+currentUser().then(() => {
+    const plus = root.dataset.plan === "plus" ||
+        (!root.dataset.plan && /(?:^|;\s*)mc_plus=1(?:;|$)/.test(document.cookie));
+    if (plus) {
+        for (const slot of document.querySelectorAll("main .ad-slot"))
+            slot.remove();
+        return;
+    }
+    if (!adsClient || !liveHost)
+        return;
     const startAds = () => {
         const loader = document.createElement("script");
         loader.id = "adsense";
@@ -991,7 +1003,7 @@ if (adsClient && liveHost && !plusMember) {
         startAds();
     else
         window.addEventListener("load", startAds, { once: true });
-}
+});
 if (document.querySelector("[data-plus-waiting]")) {
     const PLUS_CHECK_MS = 3000;
     const PLUS_CHECKS = 40;
@@ -1236,7 +1248,16 @@ document.addEventListener("disclosure", (event) => {
         const button = menu.querySelector("button");
         button.setAttribute("aria-label", `${nick} · ${template.dataset.label}`);
         menu.querySelector("[data-initial]").textContent = Array.from(nick.trim())[0]?.toUpperCase() ?? "?";
-        disclosurePanel(button).querySelector("[data-nickname]").textContent = nick;
+        const panel = disclosurePanel(button);
+        panel.querySelector("[data-nickname]").textContent = nick;
+        const plan = root.dataset.plan;
+        if (plan === "plus")
+            button.setAttribute("aria-label", `${nick} · Plus · ${template.dataset.label}`);
+        const link = panel.querySelector('a[href="/plus"]');
+        if (link && plan) {
+            panel.querySelector("[data-greeting]").textContent = plan === "plus" ? "Plus · 광고와 워터마크 없음" : "일반 · 무료 이용 중";
+            link.textContent = plan === "plus" ? "Plus 구독 관리" : "Plus 혜택 보기";
+        }
         slot.append(menu);
     };
     const load = async () => {
@@ -2288,8 +2309,6 @@ document.addEventListener("keydown", (event) => {
         opener.addEventListener("click", () => {
             panel = template.content.firstElementChild.cloneNode(true);
             failure = panel.querySelector("[data-export-error]");
-            if (plusMember)
-                panel.querySelector("[data-export-watermark]")?.remove();
             panel.addEventListener("click", (event) => {
                 const target = event.target instanceof Element ? event.target : null;
                 const choice = target?.closest("[data-export-template], [data-export-format]");

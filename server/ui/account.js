@@ -19,7 +19,15 @@
     const button = menu.querySelector("button");
     button.setAttribute("aria-label", `${nick} · ${template.dataset.label}`);
     menu.querySelector("[data-initial]").textContent = Array.from(nick.trim())[0]?.toUpperCase() ?? "?";
-    disclosurePanel(button).querySelector("[data-nickname]").textContent = nick;
+    const panel = disclosurePanel(button);
+    panel.querySelector("[data-nickname]").textContent = nick;
+    const plan = root.dataset.plan;
+    if (plan === "plus") button.setAttribute("aria-label", `${nick} · Plus · ${template.dataset.label}`);
+    const link = panel.querySelector('a[href="/plus"]');
+    if (link && plan) {
+      panel.querySelector("[data-greeting]").textContent = plan === "plus" ? "Plus · 광고와 워터마크 없음" : "일반 · 무료 이용 중";
+      link.textContent = plan === "plus" ? "Plus 구독 관리" : "Plus 혜택 보기";
+    }
     slot.append(menu);
   };
 

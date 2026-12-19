@@ -213,6 +213,12 @@ async fn only_a_signed_event_of_the_plus_product_starts_and_ends_plus() {
 
     // get-session leaves a browser without Plus alone.
     assert_eq!(hint(app, &cookie).await, None);
+    assert_eq!(
+        get(app, "/api/auth/get-session", &cookie)
+            .await
+            .header("x-memecatch-plan"),
+        Some("free")
+    );
 
     // A cancellation that overtakes its payment is not kept: Groble sends it again.
     let leaving = payload(
@@ -263,6 +269,12 @@ async fn only_a_signed_event_of_the_plus_product_starts_and_ends_plus() {
     );
     let hinted = format!("{cookie}; mc_plus=1");
     assert_eq!(hint(app, &hinted).await, None);
+    assert_eq!(
+        get(app, "/api/auth/get-session", &cookie)
+            .await
+            .header("x-memecatch-plan"),
+        Some("plus")
+    );
     // A member is not sent to pay again.
     assert_eq!(
         get(app, "/api/plus/checkout", &cookie)

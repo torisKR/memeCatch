@@ -39,12 +39,16 @@ function observeAdSlots() {
 const adsClient = root.dataset.ads;
 const liveHost = location.protocol === "https:" && !location.port
   && (location.hostname === "catchmeme.com" || location.hostname === "www.catchmeme.com");
-// A Plus member's pages carry no ads. The cookie is only a hint that
-// get-session and `/plus` keep in line with the account (routes/plus.rs):
-// forging it hides ads and nothing else.
-const plusMember = /(?:^|;\s*)mc_plus=1(?:;|$)/.test(document.cookie);
-if (plusMember) for (const slot of document.querySelectorAll("main .ad-slot")) slot.remove();
-if (adsClient && liveHost && !plusMember) {
+// Wait for this account before loading ads. A stale hint must not decide
+// the first page after login. On lookup failure, keep the ad-free hint.
+currentUser().then(() => {
+  const plus = root.dataset.plan === "plus" ||
+    (!root.dataset.plan && /(?:^|;\s*)mc_plus=1(?:;|$)/.test(document.cookie));
+  if (plus) {
+    for (const slot of document.querySelectorAll("main .ad-slot")) slot.remove();
+    return;
+  }
+  if (!adsClient || !liveHost) return;
   const startAds = () => {
     const loader = document.createElement("script");
     loader.id = "adsense";
@@ -56,7 +60,7 @@ if (adsClient && liveHost && !plusMember) {
   };
   if (document.readyState === "complete") startAds();
   else window.addEventListener("load", startAds, { once: true });
-}
+});
 
 // `/plus?paid=1`: back from Groble's payment window before its webhook
 // (pages/plus.rs). Once the account has Plus the page is drawn again; the

@@ -191,12 +191,13 @@ fn account(frame: &Frame) -> Markup {
                 div class="relative flex items-center gap-1.5" {
                     button type="button" aria-haspopup="menu" aria-expanded="false" class="hover-glow-flame flex h-11 w-11 items-center justify-center rounded-full bg-accent-strong text-sm font-bold text-white shadow-sm transition-transform active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
                         span aria-hidden="true" data-initial {}
+                        span aria-hidden="true" data-plus-badge class="absolute -bottom-1 rounded-full border-2 border-surface bg-foreground px-1.5 text-[10px] font-bold leading-4 text-surface" { "Plus" }
                     }
                     template data-panel {
                     div role="menu" aria-label=(messages.account_menu) class="menu-pop instrument-grid absolute right-0 top-[calc(100%+8px)] z-[100] w-64 rounded-2xl border border-border bg-surface p-2.5 shadow-lg" style="transform-origin:top right" {
                         div class="px-3 pb-2 pt-1" {
                             p class="truncate text-sm font-semibold text-foreground" data-nickname {}
-                            p class="text-xs text-muted" { (messages.greeting) }
+                            p class="text-xs text-muted" data-greeting { (messages.greeting) }
                         }
                         div class="my-1 h-px bg-border" {}
                         a href="/my" role="menuitem" class=(ACCOUNT_ITEM) { (messages.my) }

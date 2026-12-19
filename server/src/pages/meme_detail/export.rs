@@ -44,7 +44,9 @@ pub fn button(short_id: &str, locale: Locale) -> Markup {
                         button type="button" class=(CHOICE) data-export-format=(format) data-copy-key=(format) {}
                     }
                 }
-                // A Plus member's card has no mark: `ui/export.js` drops the note.
+                @if locale.is_korean() {
+                    p class="mb-2 text-xs font-semibold text-accent-text" data-export-plus { "Plus · 워터마크 없이 저장돼요" }
+                }
                 p class="mb-2 text-xs text-text-muted" data-export-watermark {
                     span data-copy-key="watermarkNote" {}
                     @if locale.is_korean() {

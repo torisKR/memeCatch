@@ -1145,3 +1145,9 @@ label[for] {
     animation: none !important;
   }
 }
+
+/* Match the session even if the export panel was opened before it returned. */
+:root:not([data-plan="plus"]) :is([data-plus-badge], [data-export-plus]),
+:root:not([data-plan="free"]) [data-export-watermark] {
+  display: none;
+}

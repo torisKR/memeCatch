@@ -555,6 +555,11 @@ pub async fn refresh_hint(
         },
         None => false,
     };
+    // The current page needs the result even when the cookie did not change.
+    response.headers_mut().insert(
+        "x-memecatch-plan",
+        HeaderValue::from_static(if member { "plus" } else { "free" }),
+    );
     if member != hinted {
         response
             .headers_mut()

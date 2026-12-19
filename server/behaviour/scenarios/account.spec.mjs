@@ -19,7 +19,7 @@ for (const path of ["/about", MEME.path]) {
         const name = `${session.nickname} · 내 계정`;
         const button = page.getByRole("button", { name });
         await expect(button).toBeVisible();
-        await expect(button).toHaveText(session.nickname[0].toUpperCase());
+        await expect(button).toHaveText(session.nickname[0].toUpperCase(), { useInnerText: true });
         await expect(page.locator("header").getByRole("link", { name: "로그인", exact: true })).toHaveCount(0);
         expect(loading).toContainEqual(expect.objectContaining({ method: "GET", path: "/api/auth/get-session" }));
         expect(asksFor(loading, "/api/db/query", "nickname")).toBe(true);
@@ -34,10 +34,10 @@ for (const path of ["/about", MEME.path]) {
         await expect(button).toHaveAttribute("aria-expanded", "true");
         await expect.poll(() => focused(page)).toBe("menuitem: MY");
         // The same four entries for an operator: the frame has no operator link.
-        await expect(menu.getByRole("menuitem")).toHaveText(["MY", "저장한 밈", "MemeCatch Plus", "로그아웃"]);
+        await expect(menu.getByRole("menuitem")).toHaveText(["MY", "저장한 밈", "Plus 혜택 보기", "로그아웃"]);
         expect(await menu.getByRole("menuitem").evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toEqual(["/my", "/my#saved", "/plus", null]);
         await expect(menu.getByText(session.nickname, { exact: true })).toBeVisible();
-        await expect(menu.getByText("님, 어서 오세요")).toBeVisible();
+        await expect(menu.getByText("일반 · 무료 이용 중")).toBeVisible();
 
         await page.keyboard.press("Escape");
         await expect(menu).toHaveCount(0);
@@ -155,4 +155,28 @@ test.describe("saving a meme", () => {
     await expect(save).toHaveAttribute("aria-pressed", "false");
     await expect(page.getByRole("status").filter({ hasText: "저장을 해제했어요." })).toBeVisible();
   });
+});
+
+test("Plus is visible on first visit and disappears when access expires", async ({ page, signIn }) => {
+  const { userId, nickname } = await signIn("user");
+  const id = sqlText(userId);
+  databaseSql(`insert into public.groble_subscriptions
+    (seller_reference, user_id, status, access_until, last_event_at)
+    values (${id}, ${id}, 'cancel_requested', now() + interval '1 day', now())`);
+  await open(page, MEME.path);
+  const account = page.getByRole("button", { name: `${nickname} · Plus · 내 계정` });
+  await expect(account.getByText("Plus")).toBeVisible();
+  await account.click();
+  await expect(page.getByRole("menuitem", { name: "Plus 구독 관리" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "카드 내보내기" }).click();
+  await expect(page.getByText("Plus · 워터마크 없이 저장돼요")).toBeVisible();
+  await expect(page.getByText("Plus는 표시 없이 저장")).toBeHidden();
+
+  databaseSql(`update public.groble_subscriptions set access_until = now() where user_id = ${id}`);
+  await page.reload();
+  await page.getByRole("button", { name: "카드 내보내기" }).click();
+  await expect(page.getByText("Plus는 표시 없이 저장")).toBeVisible();
+  await expect(page.getByText("Plus · 워터마크 없이 저장돼요")).toBeHidden();
+  await expect(account).toHaveCount(0);
 });

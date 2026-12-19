@@ -139,7 +139,12 @@ function whenGtagReady(callback) {
 let sessionRequest = null;
 function currentUser() {
   sessionRequest ??= fetch("/api/auth/get-session", { credentials: "same-origin", cache: "no-store" })
-    .then((response) => (response.ok ? response.json() : null))
+    .then((response) => {
+      if (!response.ok) return null;
+      const plan = response.headers.get("x-memecatch-plan");
+      if (plan === "free" || plan === "plus") root.dataset.plan = plan;
+      return response.json();
+    })
     .then((body) => body?.user ?? null)
     .catch(() => null);
   return sessionRequest;

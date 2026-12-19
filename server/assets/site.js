@@ -601,6 +601,22 @@ const storage = {
         }
     },
 };
+const KEPT_MS = 24 * 60 * 60 * 1000;
+const kept = {
+    put(key, value) {
+        storage.set("localStorage", key, JSON.stringify({ value, at: Date.now() }));
+    },
+    get(key) {
+        try {
+            const { value, at } = JSON.parse(storage.get("localStorage", key)) ?? {};
+            return typeof value === "string" && Date.now() - at < KEPT_MS ? value : null;
+        }
+        catch {
+            return null;
+        }
+    },
+};
+const SIGNUP_NEXT_KEY = "memecatch:signup-next";
 function analyticsPath(path) {
     return path.startsWith("/quiz/r/") ? "/quiz/r" : path;
 }
@@ -988,8 +1004,25 @@ if (document.querySelector("[data-plus-waiting]")) {
             location.replace("/plus?paid=1");
         else if ((checks += 1) < PLUS_CHECKS)
             setTimeout(checkPlus, PLUS_CHECK_MS);
+        else {
+            document.querySelector("[data-plus-checking]").hidden = true;
+            for (const late of document.querySelectorAll("[data-plus-late]"))
+                late.hidden = false;
+        }
     };
     setTimeout(checkPlus, PLUS_CHECK_MS);
+}
+const PLUS_FROM_KEY = "memecatch:plus-from";
+document.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("[data-plus-from]"))
+        kept.put(PLUS_FROM_KEY, location.pathname);
+});
+const plusBack = document.querySelector("[data-plus-back]");
+const plusFrom = plusBack ? kept.get(PLUS_FROM_KEY) : null;
+if (plusFrom && /^\/memes\/[^/?#\\]+$/.test(plusFrom)) {
+    plusBack.href = plusFrom;
+    plusBack.textContent = "보던 밈으로 돌아가 저장하기";
+    plusBack.addEventListener("click", () => storage.remove("localStorage", PLUS_FROM_KEY));
 }
 document.querySelector("[data-plus-compare]")?.addEventListener("change", (event) => {
     event.currentTarget.dataset.plusCompare = "used";
@@ -3011,8 +3044,13 @@ const bindAuthForm = (() => {
             if (Object.keys(fieldErrors).length > 0)
                 return { fieldErrors, values: { email } };
             const response = await postJson("/api/auth/sign-in/email", { email, password }).catch(() => null);
-            if (!response?.ok)
+            if (!response?.ok) {
+                const code = response?.status === 403 ? (await response.json().catch(() => null))?.code : null;
+                if (code === "EMAIL_NOT_VERIFIED") {
+                    return { formError: "아직 이메일 확인 전이에요. 확인 메일을 다시 보냈으니 메일의 링크를 연 뒤 로그인해 주세요.", values: { email } };
+                }
                 return { formError: "이메일 또는 비밀번호가 맞지 않아요", values: { email } };
+            }
             return { redirect: next };
         },
         messages: [FORM_ERROR],
@@ -3039,8 +3077,11 @@ const bindAuthForm = (() => {
                 return { fieldErrors, values: { email, nickname } };
             await postJson("/api/auth/sign-up/email", { email, password, name: nickname }).catch(() => undefined);
             await postJson("/api/auth/sign-out", {}).catch(() => undefined);
+            const next = sameSitePath(String(data.get("next") ?? "/"));
+            if (next !== "/")
+                kept.put(SIGNUP_NEXT_KEY, next);
             return {
-                notice: "가입 요청을 접수했어요. 가입 가능한 이메일이면 확인 메일을 보내요. 메일의 링크를 열기 전에는 로그인되지 않아요.",
+                notice: "가입 요청을 접수했어요. 가입 가능한 이메일이면 확인 메일을 보내요. 메일의 링크(1시간 동안 유효)를 열면 로그인할 수 있어요.",
                 values: { email, nickname },
             };
         },
@@ -3145,7 +3186,21 @@ const bindAuthForm = (() => {
     if (root) {
         const slot = root.querySelector("[data-login-slot]");
         const notice = root.querySelector("[data-login-notice]");
-        const next = root.dataset.loginNext || "/";
+        let next = root.dataset.loginNext || "/";
+        const signupNext = root.hasAttribute("data-login-verified") && next === "/" ? kept.get(SIGNUP_NEXT_KEY) : null;
+        if (signupNext?.startsWith("/") && !signupNext.startsWith("//")) {
+            next = signupNext;
+            const forms = [root, ...[...document.querySelectorAll("template[data-login-form]")].map((template) => template.content)];
+            for (const form of forms)
+                for (const input of form.querySelectorAll('input[name="next"]'))
+                    input.value = next;
+            const tiktok = root.querySelector('a[href^="/auth/tiktok?next="]');
+            if (tiktok)
+                tiktok.href = `/auth/tiktok?next=${encodeURIComponent(next)}`;
+            const note = root.querySelector("[data-login-plus-note]");
+            if (note)
+                note.hidden = next !== "/api/plus/checkout";
+        }
         const own = document.createElement("template");
         own.dataset.loginForm = root.dataset.login;
         own.content.append(slot.firstElementChild.cloneNode(true));

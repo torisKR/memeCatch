@@ -22,6 +22,7 @@ use crate::pages::chrome::brand_tile;
 use crate::pages::document::Head;
 use crate::routes::better_auth::page_user;
 use crate::routes::next_compat::safe_next;
+use crate::routes::plus::CHECKOUT_PATH;
 use crate::routes::public::js;
 
 const INPUT: &str = "h-12 w-full rounded-xl border border-border bg-surface px-4 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted focus:border-accent focus:ring-4 focus:ring-accent/20";
@@ -40,10 +41,33 @@ enum Mode {
     Signup,
 }
 
+/// `verified=1`: back from the verification mail's link (sign_up.rs), which
+/// adds `error=<code>` when the token was refused.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Verified {
+    No,
+    Done,
+    Failed,
+}
+
 struct Query {
     next: String,
     callback_error: bool,
     mode: Mode,
+    verified: Verified,
+}
+
+/// What signing in leads to when it was asked for on the way to Plus.
+fn plus_note(next: &str) -> Option<&'static str> {
+    if next == CHECKOUT_PATH {
+        Some(
+            "MemeCatch Plus 구독은 로그인한 계정에 연결돼요. 로그인하면 그로블 결제창으로 이어집니다.",
+        )
+    } else if next == "/plus" || next.starts_with("/plus?") {
+        Some("MemeCatch Plus 구독은 로그인한 계정에 연결돼요. 로그인하면 구독 화면으로 돌아갑니다.")
+    } else {
+        None
+    }
 }
 
 /// `searchParams` as the page reads it: a name given twice is an array.
@@ -65,6 +89,11 @@ fn query(raw: Option<&str>) -> Query {
             Mode::Signup
         } else {
             Mode::Login
+        },
+        verified: match (single("verified"), single("error")) {
+            (Some("1"), None) => Verified::Done,
+            (Some("1"), Some(_)) => Verified::Failed,
+            _ => Verified::No,
         },
     }
 }
@@ -111,15 +140,24 @@ fn main(query: &Query) -> Markup {
                     p { "좋아하는 밈을" br; "한곳에 모아보세요." }
                 }
                 div class="instrument-grid lg:p-8" {
-                    div data-login=(mode_name(query.mode)) data-login-next=(query.next) {
+                    div data-login=(mode_name(query.mode)) data-login-next=(query.next) data-login-verified[query.verified == Verified::Done] {
                         div class="flex items-center gap-2" {
                             (brand_tile("size-9"))
                             span class="text-lg font-extrabold tracking-tight" data-i18n="brand" { (ko("brand")) }
                         }
                         h1 class="mt-6 text-[1.75rem] font-extrabold leading-tight" data-login-title { (ko(title)) }
                         p class="mt-2 text-muted" data-login-description { (ko(description)) }
-                        @if query.next == "/plus" || query.next.starts_with("/plus?") {
-                            p class="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-sm text-foreground" { "MemeCatch Plus 구독은 로그인한 계정에 연결돼요. 로그인하면 구독 화면으로 돌아갑니다." }
+                        @match query.verified {
+                            Verified::Done => p role="status" class="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-sm text-foreground font-semibold" data-i18n="verified" { (ko("verified")) },
+                            Verified::Failed => p role="alert" class="mt-4 rounded-xl bg-safety-red-bg px-4 py-3 text-safety-red" data-i18n="verifyFailed" { (ko("verifyFailed")) },
+                            Verified::No => {},
+                        }
+                        @if let Some(note) = plus_note(&query.next) {
+                            p class="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-sm text-foreground" { (note) }
+                        } @else if query.verified == Verified::Done {
+                            // `ui/login.js` shows it when the sign-up was on
+                            // its way to the payment window.
+                            p class="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-sm text-foreground" hidden data-login-plus-note { (plus_note(CHECKOUT_PATH).unwrap_or_default()) }
                         }
                         @if query.callback_error {
                             p role="alert" class="mt-4 rounded-xl bg-safety-red-bg px-4 py-3 text-safety-red" data-i18n="callbackError" { (ko("callbackError")) }
@@ -277,5 +315,26 @@ mod tests {
             ("/".to_owned(), false, false)
         );
         assert_eq!(read("next=%2F%2Fevil"), ("/".to_owned(), false, false));
+    }
+
+    #[test]
+    fn the_verification_link_comes_back_with_its_outcome() {
+        let verified = |raw| query(Some(raw)).verified;
+        assert_eq!(verified("verified=1"), Verified::Done);
+        assert_eq!(verified("verified=1&error=invalid_token"), Verified::Failed);
+        assert_eq!(verified("error=auth"), Verified::No);
+        let done = main(&query(Some("verified=1"))).into_string();
+        assert!(done.contains("data-login-verified") && done.contains("이메일 확인이 끝났어요"));
+        assert!(done.contains("hidden data-login-plus-note"));
+        let failed = main(&query(Some("verified=1&error=token_expired"))).into_string();
+        assert!(!failed.contains("data-login-verified") && failed.contains(r#"role="alert""#));
+    }
+
+    #[test]
+    fn signing_in_on_the_way_to_plus_says_where_it_leads() {
+        let page = |raw| main(&query(Some(raw))).into_string();
+        assert!(page("next=%2Fapi%2Fplus%2Fcheckout").contains("그로블 결제창으로 이어집니다"));
+        assert!(page("next=%2Fplus%3Fpaid%3D1").contains("구독 화면으로 돌아갑니다"));
+        assert!(!page("next=%2Fmy").contains("MemeCatch Plus"));
     }
 }

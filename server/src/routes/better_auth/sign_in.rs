@@ -12,7 +12,8 @@
 //! `PASSWORD_TOO_LONG` (400), then 401 `INVALID_EMAIL_OR_PASSWORD` for an
 //! unknown address, an account without a password and a wrong password
 //! alike (the first two hash the password too, so they take as long), 403
-//! `EMAIL_NOT_VERIFIED` after a right password on an unverified address, and
+//! `EMAIL_NOT_VERIFIED` after a right password on an unverified address
+//! (with the verification mail sent again, as `sendOnSignIn` does), and
 //! otherwise a new session: its cookie and `{redirect, token, user}`.
 
 use std::sync::Arc;
@@ -91,6 +92,10 @@ pub async fn sign_in(
         Verdict::Overloaded => return super::rate_limit::overloaded(),
     }
     if !user.email_verified {
+        // better-auth's `sendOnSignIn`: the mail's link lasts an hour and
+        // nothing else sends it again. Only the right password gets here,
+        // behind this endpoint's rate limit.
+        super::sign_up::send_verification(&auth, &user, now_ms()).await;
         return api_error(
             StatusCode::FORBIDDEN,
             b"FORBIDDEN",

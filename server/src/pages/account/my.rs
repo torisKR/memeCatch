@@ -27,6 +27,7 @@ use crate::AppState;
 use crate::db::{DbIdentity, IdentityOptions};
 use crate::pages::DYNAMIC_PAGE_CACHE;
 use crate::pages::document::Head;
+use crate::pages::kit::{self, Icon};
 use crate::pages::labels::SafetyLevel;
 use crate::routes::better_auth::{PageUser, page_user};
 use crate::routes::public::js;
@@ -356,7 +357,14 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         script: Some("my"),
         ..Head::default()
     };
+    // Unread is shown as no Plus: the card then only links to `/plus`.
+    let plus = crate::routes::plus::membership(&state, &user.id)
+        .await
+        .inspect_err(|error| tracing::warn!(%error, "plus status could not be read"))
+        .ok()
+        .flatten();
     let view = View {
+        plus: plus.as_ref(),
         owner: &user.id,
         ko: copy::my("ko"),
         query: &query,
@@ -373,6 +381,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
 }
 
 struct View<'a> {
+    plus: Option<&'a crate::routes::plus::Membership>,
     owner: &'a str,
     ko: &'static Value,
     query: &'a Query,
@@ -449,8 +458,20 @@ impl View<'_> {
                         (self.interests_section())
                         section class="rounded-2xl border border-border bg-surface p-5" {
                             h2 class="text-lg font-bold" { "MemeCatch Plus" }
-                            p class="mt-2 text-sm leading-relaxed text-muted" { "광고 없는 화면과 워터마크 없는 밈 카드. 구독 상태와 결제·해지 안내는 Plus 페이지에 있어요." }
-                            div class="mt-3" { a class=(LINK) href="/plus" { "구독 안내·내 구독 보기" } }
+                            @if let Some(member) = self.plus {
+                                @let (state, detail) = crate::pages::plus::state_of(member);
+                                p class="mt-2 inline-flex items-center gap-1.5 font-semibold" {
+                                    (kit::icon(Icon::ShieldCheck, "size-4 text-accent-text"))
+                                    "Plus " (state)
+                                }
+                                @if !detail.is_empty() {
+                                    p class="mt-1 text-sm leading-relaxed text-muted" { (detail) }
+                                }
+                                div class="mt-3" { a class=(LINK) href="/plus" { "내 구독 보기·결제 관리" } }
+                            } @else {
+                                p class="mt-2 text-sm leading-relaxed text-muted" { "광고 없는 화면과 워터마크 없는 밈 카드. 월 구독이고 언제든 해지할 수 있어요." }
+                                div class="mt-3" { a class=(LINK) href="/plus" { "구독 안내 보기" } }
+                            }
                         }
                         section class="rounded-2xl border border-border bg-surface p-5" {
                             h2 class="text-lg font-bold" { (self.t("accountDelete.title")) }

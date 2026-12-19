@@ -13,11 +13,14 @@
 | 진입 페이지 | `https://catchmeme.com/plus` (누구나 열람) |
 | 진입 경로 | 헤더 메뉴·계정 메뉴, 내 계정(`/my`), 밈 카드 저장 패널의 워터마크 안내, 푸터, 이용약관 (한국어 화면만) |
 | 비교 화면 | `/plus`의 "무엇이 달라지나요": 무료↔Plus 스위치로 광고 자리와 카드 워터마크를 보여 준다. 화면별 광고 자리 수는 `server/src/pages/plus/compare.rs`의 `SCREENS`에 적혀 있으므로 `pages/ads.rs`의 배치를 바꾸면 함께 고친다. `ADS_SLOTS`가 꺼져 있으면 "지금은 무료 화면에도 광고가 없다"는 안내가 함께 나온다 |
-| 결제 후 이동 | `https://catchmeme.com/plus?paid=1` — 권한이 아직 없으면 `/api/plus/status`를 3초마다 확인해 화면을 바꾼다 |
+| 결제 후 이동 | `https://catchmeme.com/plus?paid=1` — 권한이 아직 없으면 `/api/plus/status`를 3초마다 확인해 화면을 바꾼다. 2분이 지나도 없으면 "아직 확인되지 않았어요"와 결제하지 않은 사람이 돌아갈 링크(`/plus`)를 보여 준다 |
+| 로그인 경유 | 로그아웃 상태의 "로그인하고 구독하기"는 `/login?next=/api/plus/checkout`: 로그인하면 `/plus`를 다시 거치지 않고 결제창으로 이어진다. 이메일로 새로 가입하면 가려던 곳을 그 브라우저에 하루 동안 기억해 두고(`memecatch:signup-next`), 인증 메일의 링크가 돌아오는 `/login?verified=1`에서 되살린다 |
+| 결제 후 복귀 | 밈 카드 저장 패널의 Plus 링크로 들어왔으면 그 밈 주소를 하루 동안 기억해 두고(`memecatch:plus-from`), 결제 확인 화면의 버튼이 그 밈으로 돌아간다. 없으면 "밈 보러 가기"(`/explore`) |
+| 내 계정 | `/my`의 Plus 카드가 구독 상태(이용 중·해지 예정·결제 확인 필요)와 날짜를 보여 준다 |
 
 ## 흐름
 
-1. `/plus`의 구독하기 → `GET /api/plus/checkout`(로그인 필요) → `GROBLE_PLUS_PAYMENT_URL?ref=v1.<회원 id>.<nonce>.<태그>`로 303.
+1. `/plus`의 구독하기(패널과 비교 구역 아래, 두 곳) → `GET /api/plus/checkout`(로그인 필요, 없으면 로그인을 거쳐 다시 여기로) → `GROBLE_PLUS_PAYMENT_URL?ref=v1.<회원 id>.<nonce>.<태그>`로 303.
    태그는 서버 비밀값으로 만든 HMAC이라, 주소의 ref를 바꿔도 다른 계정에 권한을 줄 수 없다.
 2. Groble이 `POST /api/webhooks/groble`로 이벤트를 보낸다. 서버는 원본 바이트의 HMAC-SHA256 서명과 ±5분을 확인하고,
    `X-Groble-Idempotency-Key`와 본문의 이벤트 `id`(서명 범위 안)로 한 번만 처리하며, `content.id`가 `GROBLE_PLUS_PRODUCT_ID`인 이벤트만 저장한다

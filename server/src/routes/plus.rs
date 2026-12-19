@@ -47,9 +47,14 @@ const REF_VERSION: &str = "v1";
 const NO_STORE: &str = "private, no-store";
 const HINT_COOKIE: &str = "mc_plus";
 
+/// Where a signed-in user without Plus starts paying.
+pub(crate) const CHECKOUT_PATH: &str = "/api/plus/checkout";
+/// The same for a visitor: signing in leads on to the payment window.
+pub(crate) const SIGN_IN_TO_CHECKOUT: &str = "/login?next=%2Fapi%2Fplus%2Fcheckout";
+
 pub fn router(state: &AppState) -> Router<AppState> {
     Routes::new(state)
-        .add("plus-checkout", "/api/plus/checkout", get(checkout))
+        .add("plus-checkout", CHECKOUT_PATH, get(checkout))
         .add("plus-status", "/api/plus/status", get(status))
         .add("groble-webhook", "/api/webhooks/groble", post(webhook))
         .build()
@@ -613,7 +618,7 @@ async fn checkout(State(state): State<AppState>, headers: HeaderMap) -> Response
         return plain(StatusCode::SERVICE_UNAVAILABLE, "auth_unavailable");
     };
     let Some(user) = user else {
-        return see_other("/login?next=%2Fplus");
+        return see_other(SIGN_IN_TO_CHECKOUT);
     };
     match membership(&state, &user.id).await {
         Ok(None) => {}

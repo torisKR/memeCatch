@@ -8,7 +8,20 @@
   if (root) {
     const slot = root.querySelector("[data-login-slot]");
     const notice = root.querySelector("[data-login-notice]");
-    const next = root.dataset.loginNext || "/";
+    let next = root.dataset.loginNext || "/";
+    // Back from the verification mail (`/login?verified=1`): the link does
+    // not carry where the sign-up was heading, this browser may. The forms
+    // and the server check the path again before following it.
+    const signupNext = root.hasAttribute("data-login-verified") && next === "/" ? kept.get(SIGNUP_NEXT_KEY) : null;
+    if (signupNext?.startsWith("/") && !signupNext.startsWith("//")) {
+      next = signupNext;
+      const forms = [root, ...[...document.querySelectorAll("template[data-login-form]")].map((template) => template.content)];
+      for (const form of forms) for (const input of form.querySelectorAll('input[name="next"]')) input.value = next;
+      const tiktok = root.querySelector('a[href^="/auth/tiktok?next="]');
+      if (tiktok) tiktok.href = `/auth/tiktok?next=${encodeURIComponent(next)}`;
+      const note = root.querySelector("[data-login-plus-note]");
+      if (note) note.hidden = next !== "/api/plus/checkout";
+    }
     // The active form as rendered, before any input, joins the other's
     // template, so both follow the language switch.
     const own = document.createElement("template");

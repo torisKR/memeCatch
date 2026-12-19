@@ -31,6 +31,25 @@ const storage = {
   },
 };
 
+// A value kept for a day across a sign-in or a payment that leaves the site
+// (the verification mail, the payment window), in this browser only.
+const KEPT_MS = 24 * 60 * 60 * 1000;
+const kept = {
+  put(key, value) {
+    storage.set("localStorage", key, JSON.stringify({ value, at: Date.now() }));
+  },
+  get(key) {
+    try {
+      const { value, at } = JSON.parse(storage.get("localStorage", key)) ?? {};
+      return typeof value === "string" && Date.now() - at < KEPT_MS ? value : null;
+    } catch {
+      return null;
+    }
+  },
+};
+// Where an email sign-up was heading (auth-forms.js keeps it, login.js reads
+// it back after the verification mail's link).
+const SIGNUP_NEXT_KEY = "memecatch:signup-next";
 function analyticsPath(path) {
   return path.startsWith("/quiz/r/") ? "/quiz/r" : path;
 }

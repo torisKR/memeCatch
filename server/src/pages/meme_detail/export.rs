@@ -49,7 +49,7 @@ pub fn button(short_id: &str, locale: Locale) -> Markup {
                     span data-copy-key="watermarkNote" {}
                     @if locale.is_korean() {
                         " "
-                        a class="font-semibold text-accent-text underline underline-offset-2" href="/plus" { "Plus는 표시 없이 저장" }
+                        a class="font-semibold text-accent-text underline underline-offset-2" href="/plus" data-plus-from { "Plus는 표시 없이 저장" }
                     }
                 }
                 p class="mb-2 text-xs text-safety-red" data-export-error data-copy-key="failed" {}

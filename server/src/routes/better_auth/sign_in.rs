@@ -13,10 +13,12 @@
 //! unknown address, an account without a password and a wrong password
 //! alike (the first two hash the password too, so they take as long), 403
 //! `EMAIL_NOT_VERIFIED` after a right password on an unverified address
-//! (with the verification mail sent again, as `sendOnSignIn` does), and
+//! (with the verification mail sent again, as `sendOnSignIn` does, at most
+//! once per account in ten minutes), and
 //! otherwise a new session: its cookie and `{redirect, token, user}`.
 
-use std::sync::Arc;
+use std::collections::BTreeMap;
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use axum::extract::{Request, State};
 use axum::http::header::USER_AGENT;
@@ -36,6 +38,30 @@ use crate::routes::request::header_text;
 
 /// `rememberMe: false`: a session of one day and a cookie without `Max-Age`.
 const DONT_REMEMBER_SECS: i64 = 86_400;
+
+/// How often a sign-in sends the verification mail again to one account.
+/// Whoever signed up with someone else's address knows the password, and the
+/// endpoint's own limit (3 per 10 s per client) would let them fill that
+/// inbox.
+const RESEND_EVERY_MS: i64 = 10 * 60 * 1000;
+
+/// When each unverified account was last sent the mail from here, kept in
+/// this process for `RESEND_EVERY_MS`.
+static RESENT: Mutex<BTreeMap<String, i64>> = Mutex::new(BTreeMap::new());
+
+fn lock(sent: &Mutex<BTreeMap<String, i64>>) -> MutexGuard<'_, BTreeMap<String, i64>> {
+    sent.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// Whether `user_id` is sent the mail now, which it then counts as sent.
+fn resend_is_due(sent: &mut BTreeMap<String, i64>, user_id: &str, now: i64) -> bool {
+    sent.retain(|_, at| now - *at < RESEND_EVERY_MS);
+    if sent.contains_key(user_id) {
+        return false;
+    }
+    sent.insert(user_id.to_owned(), now);
+    true
+}
 
 pub async fn sign_in(
     State(state): State<AppState>,
@@ -93,9 +119,11 @@ pub async fn sign_in(
     }
     if !user.email_verified {
         // better-auth's `sendOnSignIn`: the mail's link lasts an hour and
-        // nothing else sends it again. Only the right password gets here,
-        // behind this endpoint's rate limit.
-        super::sign_up::send_verification(&auth, &user, now_ms()).await;
+        // nothing else sends it again.
+        let now = now_ms();
+        if resend_is_due(&mut lock(&RESENT), &user.id, now) {
+            super::sign_up::send_verification(&auth, &user, now).await;
+        }
         return api_error(
             StatusCode::FORBIDDEN,
             b"FORBIDDEN",
@@ -221,6 +249,18 @@ mod tests {
             Ok(Value::Object(object)) => object,
             _ => panic!("{text}"),
         }
+    }
+
+    #[test]
+    fn the_verification_mail_is_sent_again_once_per_account_in_ten_minutes() {
+        let mut sent = BTreeMap::new();
+        assert!(resend_is_due(&mut sent, "u1", 0));
+        assert!(!resend_is_due(&mut sent, "u1", RESEND_EVERY_MS - 1));
+        assert!(resend_is_due(&mut sent, "u2", RESEND_EVERY_MS - 1));
+        assert!(resend_is_due(&mut sent, "u1", RESEND_EVERY_MS));
+        // Nothing older than the interval is kept.
+        assert!(resend_is_due(&mut sent, "u3", 3 * RESEND_EVERY_MS));
+        assert_eq!(sent.len(), 1);
     }
 
     #[test]

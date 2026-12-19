@@ -3047,7 +3047,7 @@ const bindAuthForm = (() => {
             if (!response?.ok) {
                 const code = response?.status === 403 ? (await response.json().catch(() => null))?.code : null;
                 if (code === "EMAIL_NOT_VERIFIED") {
-                    return { formError: "아직 이메일 확인 전이에요. 확인 메일을 다시 보냈으니 메일의 링크를 연 뒤 로그인해 주세요.", values: { email } };
+                    return { formError: "아직 이메일 확인 전이에요. 확인 메일의 링크를 연 뒤 로그인해 주세요. 메일은 로그인할 때 다시 보내 드려요(10분에 한 번).", values: { email } };
                 }
                 return { formError: "이메일 또는 비밀번호가 맞지 않아요", values: { email } };
             }

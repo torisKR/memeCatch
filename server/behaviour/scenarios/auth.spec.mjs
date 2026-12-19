@@ -349,7 +349,7 @@ test.describe("login", () => {
     await field(page, "이메일").fill(email);
     await field(page, "비밀번호").fill("signuppassword1");
     await page.locator("main").getByRole("button", { name: "로그인", exact: true }).click();
-    await expect(page.locator("main").getByRole("alert")).toHaveText("아직 이메일 확인 전이에요. 확인 메일을 다시 보냈으니 메일의 링크를 연 뒤 로그인해 주세요.");
+    await expect(page.locator("main").getByRole("alert")).toHaveText("아직 이메일 확인 전이에요. 확인 메일의 링크를 연 뒤 로그인해 주세요. 메일은 로그인할 때 다시 보내 드려요(10분에 한 번).");
     expect(databaseSql(`select count(*) from public.session s join public."user" u on u.id = s."userId" where u.email = ${sqlText(email)}`)).toBe("0");
 
     // A place older than a day is not followed, and a refused link says so.

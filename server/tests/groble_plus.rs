@@ -133,10 +133,14 @@ async fn only_a_signed_event_of_the_plus_product_starts_and_ends_plus() {
         async move { get(app, "/api/plus/status", &cookie).await.body }
     };
 
-    // The checkout: sign in first, then Groble's window with this user's reference.
+    // The checkout: sign in first (which leads back here), then Groble's
+    // window with this user's reference.
     let signed_out = get(app, "/api/plus/checkout", "").await;
     assert_eq!(signed_out.status, StatusCode::SEE_OTHER);
-    assert_eq!(signed_out.header("location"), Some("/login?next=%2Fplus"));
+    assert_eq!(
+        signed_out.header("location"),
+        Some("/login?next=%2Fapi%2Fplus%2Fcheckout")
+    );
     let checkout = get(app, "/api/plus/checkout", &cookie).await;
     assert_eq!(checkout.status, StatusCode::SEE_OTHER);
     let location = checkout.header("location").expect("a location").to_owned();

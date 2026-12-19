@@ -144,7 +144,17 @@ const bindAuthForm = (() => {
       if (!password) fieldErrors.password = "비밀번호를 입력해 주세요";
       if (Object.keys(fieldErrors).length > 0) return { fieldErrors, values: { email } };
       const response = await postJson("/api/auth/sign-in/email", { email, password }).catch(() => null);
-      if (!response?.ok) return { formError: "이메일 또는 비밀번호가 맞지 않아요", values: { email } };
+      if (!response?.ok) {
+        // The right password on an address not yet confirmed: the server has
+        // sent the mail again (routes/better_auth/sign_in.rs).
+        const code = response?.status === 403 ? (await response.json().catch(() => null))?.code : null;
+        if (code === "EMAIL_NOT_VERIFIED") {
+          return { formError: "아직 이메일 확인 전이에요. 확인 메일의 링크를 연 뒤 로그인해 주세요. 메일은 로그인할 때 다시 보내 드려요(10분에 한 번).", values: { email } };
+        }
+        return { formError: "이메일 또는 비밀번호가 맞지 않아요", values: { email } };
+      }
+      // The place a sign-up kept has been reached (or replaced).
+      storage.remove("localStorage", SIGNUP_NEXT_KEY);
       return { redirect: next };
     },
     messages: [FORM_ERROR],
@@ -168,8 +178,10 @@ const bindAuthForm = (() => {
       if (Object.keys(fieldErrors).length > 0) return { fieldErrors, values: { email, nickname } };
       await postJson("/api/auth/sign-up/email", { email, password, name: nickname }).catch(() => undefined);
       await postJson("/api/auth/sign-out", {}).catch(() => undefined);
+      const next = sameSitePath(String(data.get("next") ?? "/"));
+      if (next !== "/") kept.put(SIGNUP_NEXT_KEY, next);
       return {
-        notice: "가입 요청을 접수했어요. 가입 가능한 이메일이면 확인 메일을 보내요. 메일의 링크를 열기 전에는 로그인되지 않아요.",
+        notice: "가입 요청을 접수했어요. 가입 가능한 이메일이면 확인 메일을 보내요. 메일의 링크(1시간 동안 유효)를 열면 로그인할 수 있어요.",
         values: { email, nickname },
       };
     },

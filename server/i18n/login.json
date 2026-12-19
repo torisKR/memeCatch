@@ -6,6 +6,8 @@
   "loginDescription": "로그인하면 밈 저장과 제보를 이어서 할 수 있어요.",
   "signupDescription": "가입하면 밈을 저장하고 직접 제보할 수 있어요.",
   "callbackError": "로그인 링크가 만료됐거나 잘못됐어요. 다시 로그인해 주세요.",
+  "verified": "이메일 확인이 끝났어요. 이제 로그인해 주세요.",
+  "verifyFailed": "확인 링크가 만료됐거나 올바르지 않아요. 아래에서 로그인하면 확인 메일을 다시 보내 드려요.",
   "providerNames": {
    "kakao": "카카오",
    "google": "구글"
@@ -41,6 +43,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -76,6 +80,8 @@
   "loginDescription": "ログインすると、ミームの保存や投稿を続けられます。",
   "signupDescription": "アカウントを作成すると、ミームを保存・投稿できます。",
   "callbackError": "ログインリンクが無効か、有効期限が切れています。もう一度ログインしてください。",
+  "verified": "メールアドレスの確認が完了しました。ログインしてください。",
+  "verifyFailed": "確認リンクが無効か、有効期限が切れています。下でログインすると、確認メールを再送します。",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -111,6 +117,8 @@
   "loginDescription": "登录后可继续收藏和投稿迷因。",
   "signupDescription": "创建账户即可收藏和投稿迷因。",
   "callbackError": "登录链接无效或已过期，请重新登录。",
+  "verified": "邮箱已确认，请登录。",
+  "verifyFailed": "确认链接无效或已过期。在下方登录后，我们会重新发送确认邮件。",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -146,6 +154,8 @@
   "loginDescription": "登录后可继续收藏和投稿迷因。",
   "signupDescription": "创建账户即可收藏和投稿迷因。",
   "callbackError": "登录链接无效或已过期，请重新登录。",
+  "verified": "電子郵件已確認，請登入。",
+  "verifyFailed": "確認連結無效或已過期。在下方登入後，我們會重新寄送確認信。",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -181,6 +191,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -216,6 +228,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -251,6 +265,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -286,6 +302,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -321,6 +339,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -356,6 +376,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -391,6 +413,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -426,6 +450,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -461,6 +487,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -496,6 +524,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -531,6 +561,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -566,6 +598,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -601,6 +635,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"
@@ -636,6 +672,8 @@
   "loginDescription": "Log in to keep saving and submitting memes.",
   "signupDescription": "Create an account to save and submit memes.",
   "callbackError": "This login link is invalid or has expired. Please log in again.",
+  "verified": "Your email is confirmed. Log in to continue.",
+  "verifyFailed": "This confirmation link is invalid or has expired. Log in below and we'll send a new one.",
   "providerNames": {
    "kakao": "Kakao",
    "google": "Google"

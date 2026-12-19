@@ -205,7 +205,9 @@ pub(super) async fn create(
         .await
 }
 
-/// The verification mail of a new user, after the commit.
+/// The verification mail of a new user, after the commit. Its link comes
+/// back to the sign-in page, which says the address is confirmed (or that
+/// the link was refused): nobody is signed in by it.
 pub(super) async fn send_verification(auth: &BetterAuth, user: &UserRow, now: i64) {
     let token = email_token::sign(&auth.secret, &user.email, &user.id, now.div_euclid(1000));
     auth.mailer
@@ -213,7 +215,7 @@ pub(super) async fn send_verification(auth: &BetterAuth, user: &UserRow, now: i6
             to: user.email.clone(),
             subject: "Verify your MemeCatch email",
             url: format!(
-                "{}/verify-email?token={token}&callbackURL=%2F",
+                "{}/verify-email?token={token}&callbackURL=%2Flogin%3Fverified%3D1",
                 auth.api_base_url
             ),
             not_delivered: "verification_email_not_delivered",

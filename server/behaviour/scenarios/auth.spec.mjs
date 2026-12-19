@@ -307,7 +307,7 @@ test.describe("login", () => {
     await field(page, "비밀번호").fill("signuppassword1");
     if (!(await page.locator("main").getByRole("checkbox").isChecked())) await page.locator("main").getByRole("checkbox").check();
     const sent = await requestsDuring(page, () => submit.click());
-    const notice = "가입 요청을 접수했어요. 가입 가능한 이메일이면 확인 메일을 보내요. 메일의 링크를 열기 전에는 로그인되지 않아요.";
+    const notice = "가입 요청을 접수했어요. 가입 가능한 이메일이면 확인 메일을 보내요. 메일의 링크(1시간 동안 유효)를 열면 로그인할 수 있어요.";
     await expect(page.locator("main").getByRole("status").filter({ hasText: "가입 요청을" })).toHaveText(notice);
     await expect(field(page, "닉네임")).toHaveValue("새밈러");
     await expect(field(page, "이메일")).toHaveValue(email);
@@ -324,6 +324,40 @@ test.describe("login", () => {
     await submit.click();
     await expect(page.locator("main").getByRole("status").filter({ hasText: "가입 요청을" })).toHaveText(notice);
     expect(databaseSql(`select count(*) from public."user" where email = ${sqlText(email)}`)).toBe("1");
+  });
+
+  test("a sign-up on the way to Plus: the place is kept, the mail's link comes back to it, and an unconfirmed address is told so", async ({ page }) => {
+    await open(page, "/login?tab=signup&next=%2Fapi%2Fplus%2Fcheckout");
+    await expect(page.locator("main").getByText("로그인하면 그로블 결제창으로 이어집니다")).toBeVisible();
+    const email = `b6-plus-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
+    await field(page, "닉네임").fill("플러스밈러");
+    await field(page, "이메일").fill(email);
+    await field(page, "비밀번호").fill("signuppassword1");
+    await page.locator("main").getByRole("checkbox").check();
+    await page.locator("main").getByRole("button", { name: "가입하고 시작하기" }).click();
+    await expect(page.locator("main").getByRole("status").filter({ hasText: "가입 요청을" })).toBeVisible();
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("memecatch:signup-next")).value)).toBe("/api/plus/checkout");
+
+    // The verification mail's link ends here, without the place.
+    await open(page, "/login?verified=1");
+    await expect(page.locator("main").getByRole("status").first()).toHaveText("이메일 확인이 끝났어요. 이제 로그인해 주세요.");
+    await expect(page.locator('main form input[name="next"]')).toHaveValue("/api/plus/checkout");
+    await expect(page.getByRole("link", { name: "TikTok으로 시작하기" })).toHaveAttribute("href", "/auth/tiktok?next=%2Fapi%2Fplus%2Fcheckout");
+    await expect(page.locator("main").getByText("로그인하면 그로블 결제창으로 이어집니다")).toBeVisible();
+
+    // The address is still unconfirmed: the right password is told so.
+    await field(page, "이메일").fill(email);
+    await field(page, "비밀번호").fill("signuppassword1");
+    await page.locator("main").getByRole("button", { name: "로그인", exact: true }).click();
+    await expect(page.locator("main").getByRole("alert")).toHaveText("아직 이메일 확인 전이에요. 확인 메일의 링크를 연 뒤 로그인해 주세요. 메일은 로그인할 때 다시 보내 드려요(10분에 한 번).");
+    expect(databaseSql(`select count(*) from public.session s join public."user" u on u.id = s."userId" where u.email = ${sqlText(email)}`)).toBe("0");
+
+    // A place older than a day is not followed, and a refused link says so.
+    await page.evaluate(() => localStorage.setItem("memecatch:signup-next", JSON.stringify({ value: "/api/plus/checkout", at: Date.now() - 25 * 60 * 60 * 1000 })));
+    await open(page, "/login?verified=1&error=invalid_token");
+    await expect(page.locator("main").getByRole("alert")).toHaveText("확인 링크가 만료됐거나 올바르지 않아요. 아래에서 로그인하면 확인 메일을 다시 보내 드려요.");
+    await open(page, "/login?verified=1");
+    await expect(page.locator('main form input[name="next"]')).toHaveValue("/");
   });
 
   test("tabs, the callback notice, the social buttons and the TikTok link", async ({ page }) => {

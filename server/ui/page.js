@@ -71,8 +71,27 @@ if (document.querySelector("[data-plus-waiting]")) {
       .catch(() => null);
     if (answer?.plus) location.replace("/plus?paid=1");
     else if ((checks += 1) < PLUS_CHECKS) setTimeout(checkPlus, PLUS_CHECK_MS);
+    else {
+      // Given up: say so, and show the way back for who did not pay.
+      document.querySelector("[data-plus-checking]").hidden = true;
+      for (const late of document.querySelectorAll("[data-plus-late]")) late.hidden = false;
+    }
   };
   setTimeout(checkPlus, PLUS_CHECK_MS);
+}
+
+// The meme whose card panel led to `/plus` (`data-plus-from`, in a panel
+// that is mounted later) is where the page sends a new member back to.
+const PLUS_FROM_KEY = "memecatch:plus-from";
+document.addEventListener("click", (event) => {
+  if (event.target instanceof Element && event.target.closest("[data-plus-from]")) kept.put(PLUS_FROM_KEY, location.pathname);
+});
+const plusBack = document.querySelector("[data-plus-back]");
+const plusFrom = plusBack ? kept.get(PLUS_FROM_KEY) : null;
+if (plusFrom && /^\/memes\/[^/?#\\]+$/.test(plusFrom)) {
+  plusBack.href = plusFrom;
+  plusBack.textContent = "보던 밈으로 돌아가 저장하기";
+  plusBack.addEventListener("click", () => storage.remove("localStorage", PLUS_FROM_KEY));
 }
 
 // `/plus`: the highlight of the compare switch squashes only once the switch

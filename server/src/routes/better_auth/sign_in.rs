@@ -121,6 +121,9 @@ pub async fn sign_in(
         // better-auth's `sendOnSignIn`: the mail's link lasts an hour and
         // nothing else sends it again.
         let now = now_ms();
+        // shortcut: a mail the webhook fails to deliver still counts, so the
+        // next one is ten minutes away; have `Mailer::send` report delivery
+        // when that hurts.
         if resend_is_due(&mut lock(&RESENT), &user.id, now) {
             super::sign_up::send_verification(&auth, &user, now).await;
         }

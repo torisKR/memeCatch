@@ -3051,6 +3051,7 @@ const bindAuthForm = (() => {
                 }
                 return { formError: "이메일 또는 비밀번호가 맞지 않아요", values: { email } };
             }
+            storage.remove("localStorage", SIGNUP_NEXT_KEY);
             return { redirect: next };
         },
         messages: [FORM_ERROR],

@@ -211,7 +211,7 @@ fn panel(viewer: &Viewer, price: Option<u32>, returned: bool) -> Markup {
                 }
                 div hidden data-plus-late {
                     p class="text-lg font-bold" role="status" { "아직 결제가 확인되지 않았어요" }
-                    p class="mt-2 text-muted" { "결제를 마쳤다면 조금 뒤에 다시 확인해 주세요. 결제창을 닫았거나 결제하지 않았다면 구독 화면에서 다시 시작할 수 있어요." }
+                    p class="mt-2 text-muted" { "결제를 마쳤다면 다시 결제하지 말고 조금 뒤에 다시 확인해 주세요. 결제창을 닫았거나 결제하지 않았을 때만 구독 화면에서 다시 시작하세요." }
                 }
                 p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2" {
                     a class=(BUTTON) href="/plus?paid=1" { "다시 확인" }

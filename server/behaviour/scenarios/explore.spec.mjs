@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 test.describe("the explore grid", () => {
   test("hides a decoded YouTube placeholder and keeps the neighbouring still", async ({ page }) => {
     await page.route("https://i.ytimg.com/vi/glVideo0001/hqdefault.jpg", (route) => route.fulfill(still(120, 90)));
-    await open(page, "/explore");
+    await open(page, "/explore?sort=trending");
     const missing = page.locator('[data-explore-item][data-key="short:pggl0001"]');
     await expect(missing.locator('[data-meme-card-art="fallback"]')).toHaveCount(1);
     await expect(missing).toBeHidden();
@@ -125,18 +125,18 @@ test.describe("the explore filters", () => {
   test("sort, source and reset", async ({ page }) => {
     await open(page, "/explore");
     const firstTitle = () => cards(page).first().locator("[data-meme-card-title]").getAttribute("title");
-    const trending = await firstTitle();
-    await page.getByLabel("정렬 방식").selectOption("recent");
-    await expect(page).toHaveURL(/\/explore\?sort=recent$/);
+    const recent = await firstTitle();
+    await page.getByLabel("정렬 방식").selectOption("trending");
+    await expect(page).toHaveURL(/\/explore\?sort=trending$/);
     await expect(page.getByRole("button", { name: "초기화", exact: true })).toBeVisible();
     await page.getByLabel("원본 플랫폼").selectOption("youtube");
-    await expect(page).toHaveURL(/\/explore\?sort=recent&platform=youtube$/);
+    await expect(page).toHaveURL(/\/explore\?sort=trending&platform=youtube$/);
     await expect(page.getByRole("button", { name: "YouTube 필터 해제" })).toBeVisible();
     await page.getByRole("button", { name: "초기화", exact: true }).click();
     await expect(page).toHaveURL(/\/explore$/);
-    await expect(page.getByLabel("정렬 방식")).toHaveValue("trending");
+    await expect(page.getByLabel("정렬 방식")).toHaveValue("recent");
     await expect(page.getByRole("button", { name: "초기화", exact: true })).toHaveCount(0);
-    expect(await firstTitle()).toBe(trending);
+    expect(await firstTitle()).toBe(recent);
   });
 
   test("search, clear, and the back button", async ({ page }) => {

@@ -75,6 +75,8 @@ pub const SORTS: [(&str, &str); 4] = [
     ("popular", "인기"),
     ("controversial", "논쟁 중"),
 ];
+/// Newly published memes have no views yet, so `trending` hides them.
+pub const DEFAULT_SORT: &str = "recent";
 
 /// The query string as `URLSearchParams` reads it.
 pub struct Params(Vec<(String, String)>);
@@ -188,7 +190,7 @@ impl From<&Params> for Filters {
                 "platform",
                 PLATFORMS[1..].iter().map(|(key, _)| *key),
             ),
-            sort: one(params, "sort", SORTS.map(|(key, _)| key)).unwrap_or("trending"),
+            sort: one(params, "sort", SORTS.map(|(key, _)| key)).unwrap_or(DEFAULT_SORT),
             q: params
                 .first("q")
                 .map(js::trim)
@@ -473,7 +475,7 @@ mod tests {
         assert_eq!(f.difficulty, None);
         assert_eq!(f.year, Some((2010, 2019)));
         assert_eq!(f.platform, None);
-        assert_eq!(f.sort, "trending");
+        assert_eq!(f.sort, "recent");
         assert_eq!(f.q.as_deref(), Some("한"));
 
         let f = filters("category=ai-meme&category=image&sort=recent&platform=youtube_shorts&q=+");
@@ -486,7 +488,7 @@ mod tests {
 
     #[test]
     fn a_search_reads_the_search_function_without_the_moderation_filter() {
-        let sql = window_sql(&filters("q=a&category=ai-meme"), &[], 24, 24);
+        let sql = window_sql(&filters("q=a&category=ai-meme&sort=trending"), &[], 24, 24);
         assert!(
             sql.text
                 .contains("from public.search_ai_memes(p_query => $1, p_limit => $2) m")

@@ -7,8 +7,8 @@ use serde_json::json;
 
 use super::Load;
 use super::query::{
-    DIFFICULTIES, DISPLAY_CATEGORIES, Filters, MEDIA, PLATFORMS, Params, SORTS, YEARS,
-    display_tokens,
+    DEFAULT_SORT, DIFFICULTIES, DISPLAY_CATEGORIES, Filters, MEDIA, PLATFORMS, Params, SORTS,
+    YEARS, display_tokens,
 };
 use crate::pages::document::Site;
 use crate::pages::json_ld;
@@ -112,7 +112,7 @@ fn label<'a>(table: &[(&'static str, &'static str)], key: &'a str) -> &'a str {
 fn toolbar(params: &Params) -> Markup {
     let raw = Raw {
         display: display_tokens(params.all("category")),
-        sort: params.first("sort").unwrap_or("trending"),
+        sort: params.first("sort").unwrap_or(DEFAULT_SORT),
         platform: params.first("platform").unwrap_or_default(),
         difficulty: params.first("difficulty").unwrap_or_default(),
         year: params.first("year").unwrap_or_default(),
@@ -121,7 +121,7 @@ fn toolbar(params: &Params) -> Markup {
     };
     let singles = [raw.difficulty, raw.year, raw.media, raw.platform];
     let count = raw.display.len() + singles.iter().filter(|value| !value.is_empty()).count();
-    let any_state = count > 0 || !raw.query.is_empty() || raw.sort != "trending";
+    let any_state = count > 0 || !raw.query.is_empty() || raw.sort != DEFAULT_SORT;
     let years: Vec<(&str, &str)> = YEARS
         .iter()
         .map(|(key, label, ..)| (*key, *label))

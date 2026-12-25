@@ -72,6 +72,8 @@ const CANONICAL_ALIASES: [(&str, &str); 2] = [("cssqxwmb", "gnact78h"), ("9ajbp6
 pub(super) const SHARE_CARD_SUFFIX: &str = "opengraph-image-k2cx9c";
 // lib/usage-examples.ts.
 const MAX_USAGE_EXAMPLES: usize = 3;
+const MAX_USAGE_RECORDS: usize = 10;
+const KOREA_AHEAD: time::Duration = time::Duration::hours(9);
 const MAX_SITUATION_LENGTH: usize = 120;
 const MAX_EXAMPLE_TEXT_LENGTH: usize = 500;
 pub(super) const NOINDEX_FOLLOW: &str = "noindex, follow";
@@ -244,6 +246,37 @@ pub struct UsageExample {
     pub situation: String,
     pub text: String,
     pub dialogue: Vec<DialogueLine>,
+    /// Where it was really used; `None` for an invented sentence.
+    pub record: Option<UsageRecord>,
+}
+
+/// The public post or article an example was seen in.
+#[derive(Debug, PartialEq, Eq)]
+pub struct UsageRecord {
+    pub url: String,
+    /// `YYYY-MM-DD`.
+    pub observed_on: String,
+    pub place: String,
+}
+
+/// Needs a public link and a day that has come in Korea: without both a
+/// reader cannot check it.
+fn usage_record(object: &serde_json::Map<String, Value>) -> Option<UsageRecord> {
+    let field = |name: &str| object.get(name).and_then(Value::as_str).map(js::trim);
+    let url = public_source_url(field("source_url"))?;
+    let day = dates::evidence_timestamp(
+        field("observed_on"),
+        OffsetDateTime::now_utc() + KOREA_AHEAD,
+    )?;
+    let place = match field("place").filter(|place| !place.is_empty()) {
+        Some(place) => place.to_owned(),
+        None => sources::domain(&url)?,
+    };
+    Some(UsageRecord {
+        observed_on: day[..10].to_owned(),
+        place,
+        url,
+    })
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -285,6 +318,7 @@ pub fn parse_usage_examples(value: &Value) -> Vec<UsageExample> {
     let string = |object: &serde_json::Map<String, Value>, name: &str| {
         object.get(name).and_then(Value::as_str).map(str::to_owned)
     };
+    let (mut records, mut invented) = (0, 0);
     items
         .iter()
         .filter_map(|item| {
@@ -324,13 +358,26 @@ pub fn parse_usage_examples(value: &Value) -> Vec<UsageExample> {
             if text.is_empty() || js::utf16_len(&text) > MAX_EXAMPLE_TEXT_LENGTH {
                 return None;
             }
+            let record = usage_record(object);
+            // It names a source, so it is not an invented sentence either.
+            if record.is_none() && object.contains_key("source_url") {
+                return None;
+            }
             Some(UsageExample {
                 situation: js::trim(&situation).to_owned(),
                 text,
                 dialogue,
+                record,
             })
         })
-        .take(MAX_USAGE_EXAMPLES)
+        .filter(|example| {
+            let (count, max) = match example.record {
+                Some(_) => (&mut records, MAX_USAGE_RECORDS),
+                None => (&mut invented, MAX_USAGE_EXAMPLES),
+            };
+            *count += 1;
+            *count <= max
+        })
         .collect()
 }
 
@@ -743,7 +790,10 @@ fn deliver(
                         title: &meme.title,
                         representative: representative.and_then(|c| c.is_representative).unwrap_or(true),
                         category: Some(&meme.category),
-                        origin_year: meme.origin_year,
+                        origin_year: sources::definite_year(
+                            meme.origin_year,
+                            &meme.year_precision,
+                        ),
                         locale: "ko",
                         short_id: Some(&meme.short_id),
                     }))
@@ -832,7 +882,10 @@ fn render(
             origin_year: meme.origin_year,
             year_precision: &meme.year_precision,
             safety_level: &meme.safety_level,
-            usage_example_count: meme.usage_examples.as_array().map_or(0, Vec::len),
+            usage_example_count: parse_usage_examples(&meme.usage_examples)
+                .iter()
+                .filter(|example| example.record.is_none())
+                .count(),
             has_origin: !js::trim(&meme.origin).is_empty(),
             has_caution: meme
                 .caution
@@ -975,7 +1028,53 @@ mod tests {
         assert_eq!(parsed[1].dialogue.len(), 2);
         assert_eq!(parsed[2].situation, "셋째");
         assert!(parse_usage_examples(&json!({"situation": "객체"})).is_empty());
+        assert!(parsed.iter().all(|example| example.record.is_none()));
         assert!(parse_usage_examples(&Value::Null).is_empty());
+    }
+
+    #[test]
+    fn a_usage_record_needs_a_public_link_and_a_real_day() {
+        let entry = |url: &str, day: &str, place: &str| {
+            json!({"situation": "제목", "text": "아직 배고프다", "source_url": url,
+                   "observed_on": day, "place": place})
+        };
+        let today = (OffsetDateTime::now_utc() + KOREA_AHEAD).date().to_string();
+        let parsed = parse_usage_examples(&json!([
+            entry(
+                "https://www.osen.co.kr/article/G1",
+                "2025-05-08",
+                " OSEN 야구 기사 "
+            ),
+            entry("https://arca.live/b/x/1", "2026-11-04", ""),
+            // Today in Korea, which may still be tomorrow in UTC.
+            entry("https://arca.live/b/x/2", &today, ""),
+        ]));
+        assert_eq!(parsed.len(), 3);
+        let record = parsed[0].record.as_ref().expect("a record");
+        assert_eq!(record.url, "https://www.osen.co.kr/article/G1");
+        assert_eq!(record.observed_on, "2025-05-08");
+        assert_eq!(record.place, "OSEN 야구 기사");
+        // Without a place, the site's own name.
+        assert_eq!(parsed[1].record.as_ref().unwrap().place, "arca.live");
+
+        // A named source that cannot be checked is neither a record nor an
+        // invented example.
+        for bad in [
+            entry("javascript:alert(1)", "2025-05-08", ""),
+            entry("http://localhost/1", "2025-05-08", ""),
+            entry("https://arca.live/b/x/1", "2025-13-40", ""),
+            entry("https://arca.live/b/x/1", "2999-01-01", ""),
+            entry("https://arca.live/b/x/1", "", ""),
+        ] {
+            assert!(parse_usage_examples(&json!([bad])).is_empty(), "{bad}");
+        }
+
+        // Records do not use up the places of the invented ones.
+        let mut many = vec![entry("https://arca.live/b/x/1", "2026-11-04", ""); 12];
+        many.extend(vec![json!({"situation": "예", "text": "예"}); 5]);
+        let parsed = parse_usage_examples(&json!(many));
+        assert_eq!(parsed.iter().filter(|e| e.record.is_some()).count(), 10);
+        assert_eq!(parsed.iter().filter(|e| e.record.is_none()).count(), 3);
     }
 
     #[test]

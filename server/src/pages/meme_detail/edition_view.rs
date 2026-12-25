@@ -42,7 +42,7 @@ fn prose(id: &str, heading: &str, text: &str, extra: Markup) -> Markup {
 
 /// The context chips, in this language; nothing unless the contexts differ.
 fn contexts(copy: &Detail, value: &serde_json::Value) -> Markup {
-    let rows = appendix::signals(value);
+    let rows = appendix::signals(value, false);
     html! {
         @if !rows.is_empty() {
             div class="mt-5 border-t border-border pt-4" {
@@ -51,7 +51,7 @@ fn contexts(copy: &Detail, value: &serde_json::Value) -> Markup {
                     @for (key, _, level) in &rows {
                         div class="flex items-center justify-between gap-3 rounded-xl bg-surface-2 px-3 py-2 text-sm" data-context-signal=(key) {
                             dt { (copy.contexts.get(*key).map_or(*key, String::as_str)) }
-                            dd class="font-semibold" { (copy.safety.get(level.token()).map_or("", String::as_str)) }
+                            dd class="font-semibold" { (level.and_then(|level| copy.safety.get(level.token())).map_or("", String::as_str)) }
                         }
                     }
                 }
@@ -156,7 +156,7 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
                     _ => "Also known as",
                 }, &translation.aliases))
                 p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted" {
-                    @if let Some(year) = meme.origin_year.filter(|year| *year != 0) {
+                    @if let Some(year) = super::sources::definite_year(meme.origin_year, &meme.year_precision) {
                         span { (copy.born.replace("{year}", &year.to_string())) }
                     }
                     @if let Some((text, day)) = &published {

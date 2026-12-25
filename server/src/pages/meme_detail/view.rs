@@ -1,8 +1,9 @@
 //! The body of the Korean meme page (02 §6.2): one column of 768px, in this
-//! order — breadcrumb, answer card, original scene, other scenes, meaning,
-//! slot D1, origin, usage, caution, context signals, market passport,
-//! sources, editorial block, slot D2 — then the related memes at the site's
-//! width. A block without data is not drawn.
+//! order — breadcrumb, answer card, original scene, meaning, slot D1,
+//! origin, its work, usage, caution, context signals, other scenes, market
+//! passport, sources, editorial block, slot D2 — then the related memes at
+//! the site's width. What is read comes before more videos. A block without
+//! data is not drawn.
 
 use maud::{Markup, html};
 
@@ -108,18 +109,15 @@ pub fn main(view: &DetailView<'_>) -> Markup {
     let origin = (!meme.origin.trim().is_empty()
         && !origin_repeats_meaning(&meme.origin, &meme.description))
     .then_some(meme.origin.as_str());
+    let records = recorded(view.usage_examples).count();
     html! {
         main class="mx-auto max-w-site px-4 py-5 pb-14" data-meme-id=(meme.id) {
             (view.json_ld)
             article class="mx-auto max-w-3xl space-y-6" {
                 (breadcrumb(meme))
                 (view.context_nav)
-                (answer_card(meme, view.path, view.blocks.work.as_ref().map(|(work, _)| *work)))
+                (answer_card(meme, view.path, view.blocks.work.as_ref().map(|(work, _)| *work), records))
                 (view.scene)
-                (view.other_scenes)
-                @if let Some((work, hub)) = &view.blocks.work {
-                    (works::work_block(work, hub.as_deref()))
-                }
                 @if !meme.description.is_empty() {
                     section aria-labelledby="meme-meaning" data-detail-order="meaning" {
                         h2 id="meme-meaning" class=(HEADING) { (kit::lead(Icon::BookOpen, "뜻")) }
@@ -140,12 +138,16 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                         }
                     }
                 }
+                @if let Some((work, hub)) = &view.blocks.work {
+                    (works::work_block(work, hub.as_deref()))
+                }
                 @if usage_note.is_some() || !view.usage_examples.is_empty() {
                     section aria-labelledby="meme-usage" data-detail-order="usage" class="space-y-3" {
                         h2 id="meme-usage" class=(HEADING) { (kit::lead(Icon::MessageCircle, "이렇게 써요")) }
                         @if let Some(note) = usage_note {
                             p data-korean-body class=(BODY) { (note) }
                         }
+                        (usage_records(view.usage_examples))
                         (usage_examples(view.usage_examples))
                     }
                 }
@@ -155,8 +157,9 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                         p data-korean-body class=(BODY) { (caution) }
                     }
                 }
-                (appendix::context_signals(meme))
+                (appendix::context_signals(meme, records > 0))
                 (dictionary_citation::section(&meme.short_id))
+                (view.other_scenes)
                 (view.blocks.passport)
                 (view.blocks.sources)
                 (view.blocks.editorial)
@@ -189,7 +192,12 @@ fn breadcrumb(meme: &MemeDocument) -> Markup {
 /// `components/answer-card.tsx`: name, one-line meaning, kind and year,
 /// the signal and what can be done with it. The entrance and
 /// the glow are CSS animations (`ui/site.css`).
-fn answer_card(meme: &MemeDocument, path: &str, work: Option<&works::Work>) -> Markup {
+fn answer_card(
+    meme: &MemeDocument,
+    path: &str,
+    work: Option<&works::Work>,
+    records: usize,
+) -> Markup {
     let safety = SafetyLevel::parse(&meme.safety_level);
     html! {
         section aria-label="정답 카드" class="answer-card-in rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-8" {
@@ -227,6 +235,7 @@ fn answer_card(meme: &MemeDocument, path: &str, work: Option<&works::Work>) -> M
                         span class="text-sm font-medium opacity-80" { "사용 안전 신호" }
                         span class="text-xl font-bold leading-tight" { (safety.label()) }
                     }
+                    (signal_basis(records))
                 }
             }
             div class="mt-5 flex flex-wrap items-start gap-2 border-t border-border pt-4" {
@@ -234,6 +243,27 @@ fn answer_card(meme: &MemeDocument, path: &str, work: Option<&works::Work>) -> M
                 (share_button(path, &meme.title, "공유", None))
                 (export::button(&meme.short_id, Locale::korean()))
             }
+        }
+    }
+}
+
+/// What the signal rests on: the usage records further down, or only the
+/// meaning and origin, which the editorial policy explains.
+fn signal_basis(records: usize) -> Markup {
+    let (mark, href, label) = if records > 0 {
+        (Icon::Eye, "#meme-usage", format!("사용 기록 {records}건"))
+    } else {
+        (
+            Icon::BookOpen,
+            "/editorial#signal",
+            "뜻·유래로 판단".to_owned(),
+        )
+    };
+    html! {
+        a href=(href) data-signal-basis class="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" {
+            (kit::icon(mark, "size-4"))
+            span class="sr-only" { "판정 근거: " }
+            (label)
         }
     }
 }
@@ -302,18 +332,64 @@ pub(in crate::pages) fn analytics_controls_fixture(site: &crate::pages::document
     )
 }
 
-/// `components/usage-examples.tsx`: each example's situation, then its
-/// sentence (or the conversation it was said in) with a copy button.
-fn usage_examples(examples: &[UsageExample]) -> Markup {
+fn recorded(
+    examples: &[UsageExample],
+) -> impl Iterator<Item = (&UsageExample, &super::UsageRecord)> {
+    examples
+        .iter()
+        .filter_map(|example| Some((example, example.record.as_ref()?)))
+}
+
+/// The uses that were seen: what was written and how it was meant, then the
+/// day and the page it can be checked on.
+fn usage_records(examples: &[UsageExample]) -> Markup {
     html! {
-        @if !examples.is_empty() {
+        @if recorded(examples).next().is_some() {
+            ul class="divide-y divide-border rounded-xl border border-border px-4" data-usage-records {
+                @for (example, record) in recorded(examples) {
+                    li class="py-3" {
+                        p class="font-medium" { (example.text) }
+                        div class="flex flex-wrap items-center gap-x-3 text-sm text-muted" {
+                            span class="inline-flex items-center gap-1.5 font-semibold text-foreground" {
+                                span aria-hidden="true" class="size-1.5 rounded-full bg-accent" {}
+                                span class="sr-only" { "쓰임: " }
+                                (example.situation)
+                            }
+                            span class="inline-flex items-center gap-1.5" {
+                                (kit::icon(Icon::Calendar, "size-3.5"))
+                                time datetime=(record.observed_on) { (record.observed_on.replace('-', ".")) }
+                            }
+                            a href=(record.url) target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1.5 underline decoration-border underline-offset-2 hover:text-foreground hover:decoration-accent" {
+                                (kit::icon(Icon::Link, "size-3.5"))
+                                (record.place)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// `components/usage-examples.tsx`: each invented example's situation, then
+/// its sentence (or the conversation it was said in) with a copy button.
+fn usage_examples(examples: &[UsageExample]) -> Markup {
+    let invented: Vec<&UsageExample> = examples.iter().filter(|e| e.record.is_none()).collect();
+    html! {
+        @if !invented.is_empty() {
             ul class="space-y-3" {
-                @for example in examples {
+                @for example in invented {
                     li class="rounded-xl border border-border/80 bg-surface-2/60 p-4 sm:p-5" {
-                        span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-foreground" {
-                            span aria-hidden="true" class="size-1.5 rounded-full bg-accent" {}
-                            span class="sr-only" { "상황: " }
-                            (example.situation)
+                        div class="flex items-center justify-between gap-3" {
+                            span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-foreground" {
+                                span aria-hidden="true" class="size-1.5 rounded-full bg-accent" {}
+                                span class="sr-only" { "상황: " }
+                                (example.situation)
+                            }
+                            span class="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-muted" {
+                                (kit::icon(Icon::PenLine, "size-3.5"))
+                                "예문"
+                            }
                         }
                         div class="mt-3 space-y-3" {
                             @if example.dialogue.is_empty() {
@@ -346,6 +422,32 @@ fn usage_examples(examples: &[UsageExample]) -> Markup {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_seen_use_links_to_its_page_and_an_invented_one_says_so() {
+        let example = |record| UsageExample {
+            situation: "야구".to_owned(),
+            text: "아직 배고프다".to_owned(),
+            dialogue: Vec::new(),
+            record,
+        };
+        let seen = [example(Some(super::super::UsageRecord {
+            url: "https://news.example/1".to_owned(),
+            observed_on: "2025-05-08".to_owned(),
+            place: "테스트 신문".to_owned(),
+        }))];
+        let html = usage_records(&seen).into_string();
+        assert!(html.contains(r#"href="https://news.example/1""#));
+        assert!(html.contains(r#"<time datetime="2025-05-08">2025.05.08</time>"#));
+        assert!(usage_examples(&seen).into_string().is_empty());
+
+        let invented = [example(None)];
+        assert!(usage_records(&invented).into_string().is_empty());
+        assert!(usage_examples(&invented).into_string().contains("예문"));
+
+        assert!(signal_basis(1).into_string().contains("사용 기록 1건"));
+        assert!(signal_basis(0).into_string().contains("뜻·유래로 판단"));
+    }
 
     #[test]
     fn an_origin_that_only_repeats_the_meaning_is_left_out() {

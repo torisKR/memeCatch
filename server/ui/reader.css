@@ -525,13 +525,13 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
   border-radius: 0.95rem;
   background-image: none;
 }
-#content .answer-card-in .safety-pulse > span:last-child {
+#content .answer-card-in .safety-pulse > span:last-of-type {
   flex-direction: row;
   flex-wrap: wrap;
   gap: 0.2rem 0.8rem;
   align-items: baseline;
 }
-#content .answer-card-in .safety-pulse > span:last-child > span:first-child { font-weight: 600; opacity: 1; }
+#content .answer-card-in .safety-pulse > span:last-of-type > span:first-child { font-weight: 600; opacity: 1; }
 #content .answer-card-in [data-save-meme] { border: 0; }
 #content [data-save-meme][aria-pressed="false"] {
   background: var(--foreground);
@@ -642,8 +642,8 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
   #content .answer-card-in h1 { font-size: clamp(1.66rem, 7vw, 2.25rem); }
   #content .answer-card-in [data-copy] { padding-inline: 0.625rem; }
   #content .answer-card-in .safety-pulse { padding: 0.625rem 0.75rem; gap: 0.6rem; }
-  #content .answer-card-in .safety-pulse > span:last-child { gap: 0.25rem 0.55rem; }
-  #content .answer-card-in .safety-pulse > span:last-child > span:last-child { font-size: 1.125rem; }
+  #content .answer-card-in .safety-pulse > span:last-of-type { gap: 0.25rem 0.55rem; }
+  #content .answer-card-in .safety-pulse > span:last-of-type > span:last-child { font-size: 1.125rem; }
   #content .answer-card-in > div:last-child {
     display: grid;
     grid-template-columns: minmax(5rem, 0.8fr) minmax(7rem, 1.2fr);
@@ -659,7 +659,7 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 23rem) {
   #content .answer-card-in { padding: 1rem 0.8rem; }
-  #content .answer-card-in .safety-pulse > span:last-child > span:first-child { font-size: 0.8125rem; }
+  #content .answer-card-in .safety-pulse > span:last-of-type > span:first-child { font-size: 0.8125rem; }
 }
 
 /* Issue numbers run from the front page to the complete editorial note. */

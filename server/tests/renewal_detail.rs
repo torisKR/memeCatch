@@ -247,6 +247,14 @@ async fn blocks_render_only_with_data() {
         main_of(&dup.body).matches("data-context-signal=").count(),
         0
     );
+    // The signal says what it rests on, and a use that was seen has its link.
+    assert!(main.body.contains("사용 기록 1건"));
+    assert!(
+        main.body
+            .contains(r#"href="https://news.example.org/usage-1""#)
+    );
+    assert!(dup.body.contains("뜻·유래로 판단"));
+    assert!(!dup.body.contains("data-usage-records"));
     // An origin that only repeats the meaning is not drawn.
     assert!(main.body.contains(r#"id="meme-origin""#));
     assert!(!dup.body.contains(r#"id="meme-origin""#));

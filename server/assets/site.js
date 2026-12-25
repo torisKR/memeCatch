@@ -3647,43 +3647,6 @@ for (const visual of document.querySelectorAll("[data-house-visual]")) {
         if (image.complete)
             checkStill(image);
     }
-    const BATCH = 4;
-    for (const details of document.querySelectorAll("details[data-related-extra]")) {
-        const region = details.querySelector("#related-videos-extra");
-        const embeds = [...details.querySelector("template[data-related-embeds]").content.children];
-        const links = [...region.querySelectorAll("[data-related-index]")];
-        let mounted = 0;
-        const more = document.createElement("button");
-        more.type = "button";
-        more.setAttribute("aria-controls", "related-videos-extra");
-        more.className = "min-h-11 rounded-lg border border-accent/40 bg-surface px-4 py-3 text-sm font-bold text-accent-text hover:border-accent";
-        const render = () => {
-            region.replaceChildren();
-            for (const embed of embeds.slice(0, mounted)) {
-                const node = embed.firstElementChild.cloneNode(true);
-                region.append(node);
-                for (const box of node.querySelectorAll("[data-social]"))
-                    watch(box);
-            }
-            for (const link of links) {
-                if (Number(link.dataset.relatedIndex) >= mounted)
-                    region.append(link);
-            }
-            const next = Math.min(BATCH, embeds.length - mounted);
-            if (details.open && next > 0) {
-                more.textContent = `관련 영상 ${next}개 더 재생하기`;
-                region.append(more);
-            }
-        };
-        more.addEventListener("click", () => {
-            mounted = Math.min(mounted + BATCH, embeds.length);
-            render();
-        });
-        details.addEventListener("toggle", () => {
-            mounted = details.open ? BATCH : 0;
-            render();
-        });
-    }
 }
 {
     const IMAGE = 'img[data-thumbnail-state="image"]';

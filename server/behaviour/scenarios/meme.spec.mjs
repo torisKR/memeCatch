@@ -328,8 +328,8 @@ test.describe("the media", () => {
     await open(page, "/memes/pgvid012-parity-video");
     const others = page.getByRole("region", { name: "다른 장면" });
     const stills = others.getByRole("button", { name: "패리티 영상 장면 재생" });
-    // Four at first (embed.rs INITIAL_RELATED); the fifth waits behind its toggle.
-    await expect(stills).toHaveCount(4);
+    // Three of the five (embed.rs MAX_OTHER_SCENES).
+    await expect(stills).toHaveCount(3);
     await expect(others.locator("iframe")).toHaveCount(0);
     await stills.first().click();
     await expect(others.locator("iframe")).toHaveCount(1);

@@ -48,8 +48,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     )
 }
 
-pub const REVISED_ON: &str = "2026-12-01";
-const DESCRIPTION: &str = "밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다. 공식 영상과 출처를 대조해 뜻·유래를 기록하고, 실제 용례를 바탕으로 사용 안전 신호를 정합니다.";
+pub const REVISED_ON: &str = "2026-12-26";
+const DESCRIPTION: &str = "밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다. 공식 영상과 출처를 대조해 뜻·유래를 기록하고, 사용 안전 신호에는 판단 근거를 함께 표시합니다.";
 const LINK: &str = "text-accent-text underline underline-offset-2";
 const SECTION: &str = "space-y-3";
 const HEADING: &str = "text-xl font-bold";
@@ -70,7 +70,7 @@ fn main(count: Option<usize>) -> Markup {
                     section id="editor" class="scroll-mt-24 space-y-3 rounded-xl border border-border bg-surface p-5" {
                         h2 class=(HEADING) { (editor::NAME) }
                         p class="text-sm font-semibold text-muted" { (editor::ROLE) " · 1인 운영자" }
-                        p { "온라인 커뮤니티와 인터넷 방송 문화를 오래 지켜본 개인 개발자입니다. 공식 영상을 확인하고, 출처를 대조하고, 실제 용례를 바탕으로 사용 안전 신호를 정합니다. 오류 제보도 직접 확인합니다." }
+                        p { "온라인 커뮤니티와 인터넷 방송 문화를 오래 지켜본 개인 개발자입니다. 공식 영상을 확인하고, 출처를 대조하고, 사용 안전 신호를 정합니다. 오류 제보도 직접 확인합니다." }
                         p { a class=(LINK) href=(editor::GITHUB) { "GitHub 프로필" } }
                     }
                     section class=(SECTION) {
@@ -87,7 +87,7 @@ fn main(count: Option<usize>) -> Markup {
                             li { "실제 쓰임을 살펴 밈 후보를 고릅니다." }
                             li { "공식 채널에서 원본 장면과 화질을 확인합니다." }
                             li { "독립된 출처 두 곳 이상을 대조합니다." }
-                            li { "뜻과 유래를 쓰고 실제 용례로 사용 안전 신호를 정합니다." }
+                            li { "뜻과 유래를 쓰고 사용 안전 신호와 그 근거를 표시합니다." }
                             li { "설명과 출처, 영상이 공개 조건을 충족하면 공개합니다. 검토 기록이 있는 문서에는 검토일을 표시합니다." }
                         }
                     }

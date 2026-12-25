@@ -55,14 +55,14 @@ pub fn source_links(
         .collect()
 }
 
-/// `formatOriginYear`.
+/// The year a meme appeared, when it was checked. A guessed year mixes the
+/// year of the work with the year of the trend, so it is not shown.
+pub fn definite_year(year: Option<i32>, precision: &str) -> Option<i32> {
+    year.filter(|_| DEFINITE_YEAR_PRECISIONS.contains(&precision))
+}
+
 pub fn origin_year_label(year: Option<i32>, precision: &str) -> Option<String> {
-    let year = year?;
-    Some(if DEFINITE_YEAR_PRECISIONS.contains(&precision) {
-        format!("{year}년생 밈")
-    } else {
-        format!("{year}년생 밈 (추정)")
-    })
+    definite_year(year, precision).map(|year| format!("{year}년생 밈"))
 }
 
 /// The host of a link without `www.`: what a source is called when no
@@ -430,8 +430,9 @@ mod tests {
     #[test]
     fn the_year_is_an_estimate_unless_its_precision_says_otherwise() {
         assert_eq!(
-            origin_year_label(Some(2022), "unknown").as_deref(),
-            Some("2022년생 밈 (추정)")
+            origin_year_label(Some(2022), "unknown"),
+            None,
+            "a guessed year is not shown"
         );
         assert_eq!(
             origin_year_label(Some(2019), "exact").as_deref(),

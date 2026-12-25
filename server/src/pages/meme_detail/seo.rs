@@ -4,6 +4,7 @@
 //! Lengths are counted in code points, as `[...text].length` does.
 //! A house original has its own wording.
 
+use super::sources::definite_year;
 use crate::pages::labels::SafetyLevel;
 use crate::routes::public::js;
 
@@ -12,8 +13,6 @@ const DESCRIPTION_MIN_CHARS: usize = 110;
 const DESCRIPTION_MAX_CHARS: usize = 160;
 // What the `%s | 밈캐치` template adds after the page title.
 const BRAND_SUFFIX: &str = " | 밈캐치";
-// DEFINITE_YEAR_PRECISIONS in lib/labels.ts.
-const DEFINITE_YEAR_PRECISIONS: [&str; 2] = ["exact", "year"];
 const FILLERS: [&str; 2] = [
     "상황별 사용 맥락과 출처도 함께 확인하세요.",
     "밈캐치 한국 밈 사전 문서예요.",
@@ -143,17 +142,10 @@ pub(in crate::pages) fn intro_excerpt(intro: &str) -> String {
 /// dropped; neutral site sentences pad a short result.
 pub fn description(input: &DescriptionInput<'_>) -> String {
     let mut rest = Vec::new();
-    if let Some(year) = input.origin_year {
-        let estimate = if DEFINITE_YEAR_PRECISIONS.contains(&input.year_precision) {
-            ""
-        } else {
-            "(추정)"
-        };
-        rest.push(if input.house_original {
-            format!("제작 연도 {year}년.")
-        } else {
-            format!("유행 시작 {year}년{estimate}.")
-        });
+    if input.house_original {
+        rest.extend(input.origin_year.map(|year| format!("제작 연도 {year}년.")));
+    } else if let Some(year) = definite_year(input.origin_year, input.year_precision) {
+        rest.push(format!("처음 나온 해는 {year}년."));
     }
     if let Some(level) = SafetyLevel::parse_known(input.safety_level) {
         rest.push(format!(
@@ -465,7 +457,7 @@ mod tests {
                 "패리티 리치",
                 "검증용으로 만든 충실한 문서로, 뜻과 유래와 예문과 출처를 모두 갖춘 밈이에요",
             )),
-            "패리티 리치 뜻: 검증용으로 만든 충실한 문서로, 뜻과 유래와 예문과 출처를 모두 갖춘 밈이에요. 유행 시작 2022년(추정). 지금 써도 될까? 사용 신호는 '써도 됨'이에요. 유래·예문 2개·쓰면 안 되는 상황까지 정리했어요."
+            "패리티 리치 뜻: 검증용으로 만든 충실한 문서로, 뜻과 유래와 예문과 출처를 모두 갖춘 밈이에요. 지금 써도 될까? 사용 신호는 '써도 됨'이에요. 유래·예문 2개·쓰면 안 되는 상황까지 정리했어요."
         );
     }
 
@@ -560,7 +552,7 @@ mod tests {
             year_precision: "year",
             ..input("밈", "  ")
         };
-        assert!(description(&no_summary).starts_with("유행 시작 2022년. 지금 써도 될까?"));
+        assert!(description(&no_summary).starts_with("처음 나온 해는 2022년. 지금 써도 될까?"));
     }
 
     #[test]
@@ -571,7 +563,10 @@ mod tests {
         assert!(text.ends_with("가나다…"), "{text}");
         // A sentence that would pass 160 characters is dropped, not cut.
         let fits = "가".repeat(120);
-        let text = description(&input("밈", &fits));
-        assert!(text.ends_with("유행 시작 2022년(추정)."), "{text}");
+        let text = description(&DescriptionInput {
+            year_precision: "year",
+            ..input("밈", &fits)
+        });
+        assert!(text.ends_with("처음 나온 해는 2022년."), "{text}");
     }
 }

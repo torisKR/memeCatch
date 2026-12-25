@@ -25,7 +25,8 @@ const HERO_IMAGE: &str =
     "aspect-[4/3] w-full rounded-[16px] object-cover lg:aspect-auto lg:h-[420px] lg:max-h-[420px]";
 const LINK_BUTTON: &str = "mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-surface px-4 text-base font-semibold text-foreground transition-colors hover:border-accent hover:text-accent";
 const ART_WIDTHS: [u32; 3] = [600, 900, 1200];
-const INITIAL_RELATED: usize = 4;
+/// A page is for reading: more players than this would outweigh its text.
+const MAX_OTHER_SCENES: usize = 3;
 
 #[cfg(test)]
 mod tests {
@@ -423,7 +424,7 @@ fn playback_note(art: Option<&str>, view: &Embed<'_>, body: Markup) -> Markup {
                         span class="inline-flex items-center rounded-full border border-current/30 px-2.5 py-1 text-xs font-bold tracking-tight" { (category) }
                     }
                     @if let Some(year) = view.origin_year {
-                        span class="inline-flex items-center rounded-full border border-current/30 px-2.5 py-1 text-xs font-bold tracking-tight" { (year) "년 무렵" }
+                        span class="inline-flex items-center rounded-full border border-current/30 px-2.5 py-1 text-xs font-bold tracking-tight" { (year) "년" }
                     }
                 }
             }
@@ -731,26 +732,12 @@ fn related_source_url(content: &MediaContent) -> Option<String> {
     }
 }
 
-/// `SOURCE_PLATFORM_META[platform].label`.
-fn platform_label(platform: Option<&str>) -> &'static str {
-    match platform {
-        Some("youtube") => "YouTube",
-        Some("youtube_shorts") => "YouTube Shorts",
-        Some("tiktok") => "TikTok",
-        Some("instagram") => "Instagram",
-        Some("community") => "커뮤니티",
-        Some(_) => "기타",
-        None => "영상",
-    }
-}
-
 /// The other scenes of a Korean document: `selectRelatedVideos` happens in
-/// the caller. The first four are stills; the rest are links until opened.
+/// the caller. Stills until pressed.
 pub fn related_videos(contents: &[&MediaContent], title: &str, short_id: &str) -> Markup {
     if contents.is_empty() {
         return html! {};
     }
-    let (initial, extra) = contents.split_at(contents.len().min(INITIAL_RELATED));
     let embed_of = |content: &MediaContent| {
         embed(&Embed {
             content: Some(content),
@@ -769,28 +756,7 @@ pub fn related_videos(contents: &[&MediaContent], title: &str, short_id: &str) -
         section aria-labelledby="related-social-embeds" data-detail-order="other-scenes" class="space-y-3" {
             h2 id="related-social-embeds" class="text-lg font-bold" { (kit::lead(Icon::Film, &edition_copy::player("ko").other_scenes)) }
             div class="grid gap-4" {
-                @for content in initial { (embed_of(content)) }
-            }
-            @if !extra.is_empty() {
-                details class="group rounded-xl border border-border bg-surface-2" data-related-extra {
-                    summary aria-controls="related-videos-extra" class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden" {
-                        span { "관련 영상 " (crate::pages::about::grouped(extra.len())) "개 더 보기" }
-                        span aria-hidden="true" class="text-muted transition-transform group-open:rotate-180" { "▾" }
-                    }
-                    div id="related-videos-extra" class="grid gap-4 border-t border-border p-4" {
-                        @for (index, content) in extra.iter().enumerate() {
-                            @if let Some(url) = related_source_url(content) {
-                                a href=(url) target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3 text-sm font-semibold hover:border-accent/50 hover:text-accent-text" data-related-index=(index) {
-                                    span { (platform_label(source_platform(content.platform.as_deref(), content.url.as_deref()))) " 관련 영상 " (index + INITIAL_RELATED + 1) }
-                                    span aria-hidden="true" { "↗" }
-                                }
-                            }
-                        }
-                    }
-                    template data-related-embeds {
-                        @for content in extra { div data-related-embed { (embed_of(content)) } }
-                    }
-                }
+                @for content in contents.iter().take(MAX_OTHER_SCENES) { (embed_of(content)) }
             }
         }
     }

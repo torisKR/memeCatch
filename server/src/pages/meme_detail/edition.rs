@@ -433,7 +433,7 @@ fn head(
                 title: translation.title(),
                 summary: translation.summary(),
                 meaning: translation.description(),
-                origin_year: meme.origin_year,
+                origin_year: super::sources::definite_year(meme.origin_year, &meme.year_precision),
                 safety_level: &meme.safety_level,
                 usage_example_count: translation.usage_examples.as_array().map_or(0, Vec::len),
                 has_caution: caution,

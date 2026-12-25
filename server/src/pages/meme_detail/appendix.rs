@@ -1,7 +1,8 @@
 //! The signal of each usage context (02 §6.2 "상황별 신호"): drawn only when
 //! the contexts do not all share one level, as a row of chips — the context
 //! and its signal, no sentence. The same verdict for every context says
-//! nothing the answer card's signal does not already say.
+//! nothing the answer card's signal does not already say. A document judged
+//! by usage records also shows the contexts it found none for, on hold.
 
 use maud::{Markup, html};
 use serde_json::Value;
@@ -19,25 +20,33 @@ const CONTEXTS: [(&str, &str); 4] = [
     ("sns", "공개 SNS"),
 ];
 
-/// The contexts that hold a known level, in `CONTEXTS` order: key, Korean
-/// name, level. Empty unless at least two of them differ.
-pub fn signals(context: &Value) -> Vec<(&'static str, &'static str, SafetyLevel)> {
+/// The contexts in `CONTEXTS` order: key, Korean name, level. Empty unless at
+/// least two of them differ. A context without a known level is left out, or
+/// kept as `None` when the document is judged by usage records (`recorded`).
+pub fn signals(
+    context: &Value,
+    recorded: bool,
+) -> Vec<(&'static str, &'static str, Option<SafetyLevel>)> {
     let Some(object) = context.as_object() else {
         return Vec::new();
     };
-    let rows: Vec<(&str, &str, SafetyLevel)> = CONTEXTS
+    let rows: Vec<(&str, &str, Option<SafetyLevel>)> = CONTEXTS
         .iter()
-        .filter_map(|(key, label)| {
-            let level = SafetyLevel::parse_known(object.get(*key)?.as_str()?)?;
-            Some((*key, *label, level))
+        .map(|(key, label)| {
+            let level = object
+                .get(*key)
+                .and_then(Value::as_str)
+                .and_then(SafetyLevel::parse_known);
+            (*key, *label, level)
         })
+        .filter(|(_, _, level)| recorded || level.is_some())
         .collect();
     let varied = rows.iter().any(|(_, _, level)| *level != rows[0].2);
     if varied { rows } else { Vec::new() }
 }
 
-pub fn context_signals(meme: &MemeDocument) -> Markup {
-    let rows = signals(&meme.usage_context);
+pub fn context_signals(meme: &MemeDocument, recorded: bool) -> Markup {
+    let rows = signals(&meme.usage_context, recorded);
     if rows.is_empty() {
         return html! {};
     }
@@ -48,7 +57,15 @@ pub fn context_signals(meme: &MemeDocument) -> Markup {
                 @for (key, label, level) in &rows {
                     li class="flex min-h-11 flex-col items-start gap-1.5 rounded-xl bg-surface-2 px-3 py-2.5" data-context-signal=(key) {
                         span class="text-sm font-semibold" { (label) }
-                        (safety_badge(*level))
+                        @match level {
+                            Some(level) => { (safety_badge(*level)) }
+                            None => {
+                                span class="inline-flex items-center gap-1 rounded-full border border-dashed border-border px-2.5 py-1 text-sm font-semibold text-muted" {
+                                    (kit::icon(Icon::Clock, "size-4"))
+                                    "판정 보류"
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -63,22 +80,29 @@ mod tests {
 
     #[test]
     fn chips_only_when_the_contexts_differ() {
-        assert!(
-            signals(
-                &json!({"work": "green", "friends": "green", "family": "green", "sns": "green"})
-            )
-            .is_empty()
-        );
-        assert!(signals(&json!({"work": "yellow"})).is_empty());
-        assert!(signals(&json!([])).is_empty());
+        let same = json!({"work": "green", "friends": "green", "family": "green", "sns": "green"});
+        assert!(signals(&same, false).is_empty());
+        assert!(signals(&same, true).is_empty());
+        assert!(signals(&json!({"work": "yellow"}), false).is_empty());
+        assert!(signals(&json!([]), true).is_empty());
         let rows = signals(
             &json!({"sns": "red", "work": "yellow", "friends": "green", "family": "green", "x": "blue"}),
+            false,
         );
         assert_eq!(
             rows.iter().map(|(key, _, _)| *key).collect::<Vec<_>>(),
             ["work", "friends", "family", "sns"]
         );
         // An unknown level is left out, and what remains must still differ.
-        assert!(signals(&json!({"work": "green", "sns": "blue"})).is_empty());
+        assert!(signals(&json!({"work": "green", "sns": "blue"}), false).is_empty());
+    }
+
+    #[test]
+    fn a_context_without_a_record_is_on_hold() {
+        // Judged by records: the contexts nobody was seen using it in stay open.
+        let rows = signals(&json!({"sns": "green"}), true);
+        let held = rows.iter().filter(|(_, _, level)| level.is_none()).count();
+        assert_eq!((rows.len(), held), (4, 3));
+        assert!(signals(&json!({}), true).is_empty());
     }
 }

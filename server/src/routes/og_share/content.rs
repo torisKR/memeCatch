@@ -239,6 +239,9 @@ async fn reviewed_sources(db: &Db, meme_id: &str) -> Option<Vec<ReviewedMediaSou
                 external_id: source.external_id,
                 canonical_url: source.canonical_url,
                 embeddable: source.embeddable,
+                // Only used for sharing, never for ad eligibility.
+                made_for_kids: None,
+                review_dated: false,
                 public_status: source.public_status,
                 removed_at: source.removed_at,
                 last_checked_at: source.last_checked_at,
@@ -382,7 +385,9 @@ pub async fn korean(db: &Db, key: &str, hosts: &SiteHosts, now_ms: i64) -> Optio
             let card = card_from_fields(
                 Locale::Ko,
                 &row.title,
-                row.summary.as_deref(),
+                row.summary
+                    .as_deref()
+                    .map(|s| crate::pages::meme_detail::revisions::summary(target, s)),
                 row.origin_year,
                 row.category.as_deref(),
             )?;

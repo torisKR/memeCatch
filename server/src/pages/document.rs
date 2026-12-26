@@ -11,7 +11,6 @@ use maud::{DOCTYPE, Markup, html};
 use super::chrome::{Frame, chat, footer, header, overlays};
 use super::i18n::Locale;
 use super::{ads, json_ld};
-use crate::routes::public::js;
 
 const BRAND: &str = "밈캐치";
 // `SHARED_ROOT_METADATA.verification` in app/_root/metadata.ts.
@@ -413,9 +412,6 @@ pub fn page_in(
                 (chat::chat(&frame))
                 (overlays::login_gate(&frame))
                 (overlays::install_prompt())
-                @if let Some(id) = &site.ga_id {
-                    script async src=(format!("https://www.googletagmanager.com/gtag/js?id={}", js::encode_uri_component(id))) {}
-                }
                 script defer src=(site.js_href) {}
                 @if let Some((_, href)) = page_head.script.and_then(|name| site.page_js.iter().find(|(page, _)| *page == name)) {
                     script defer src=(href) {}

@@ -3,7 +3,7 @@
 // the server's markup of the idle state; a click asks POST
 // /api/memes/semantic-search, a second click cancels. `reset(query)` is a
 // new query: React mounts a fresh component for it.
-const FALLBACK_MESSAGE = "의미 검색이 준비되지 않아 이름·별칭 검색 결과를 보여드려요.";
+const FALLBACK_MESSAGE = "이름과 별칭을 먼저 찾고, 일치하는 글이 없으면 대화 예문을 검색해요.";
 const REASONS = new Set(["disabled", "model_unavailable", "index_empty", "rpc_unavailable"]);
 const SHORT_ID = /^[a-zA-Z0-9]{1,32}$/;
 

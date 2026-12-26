@@ -25,6 +25,7 @@ const SITE_URL: &str = "https://memes.example";
 const REVIEWER: &str = include_str!("fixtures/r1_reviewer.sql");
 const SEED: &str = include_str!("fixtures/renewal_l1_seed.sql");
 const CLEAN: &str = "delete from public.memes where slug like 'renewal-l1-%';
+                     delete from public.media_sources where external_id = 'rl1ads00001';
                      delete from public.tags where name like 'renewal-l1-%';";
 
 const MAIN: &str = "/memes/rl1main1-renewal-l1-main";
@@ -499,6 +500,27 @@ async fn merged_loser_redirects_301_once() {
 }
 
 #[tokio::test]
+async fn retired_term_goes_to_its_exact_public_guide_section() {
+    let app = app(&[]).await;
+    let old = get(app, "/memes/tkcznr2m-old?ref=share&n=1").await;
+    assert_eq!(old.status, StatusCode::FOUND);
+    assert_eq!(
+        old.header("location"),
+        Some("/guides/names-inside-communities?ref=share&n=1#guide-part-1")
+    );
+    let guide = get(app, "/guides/names-inside-communities?ref=share&n=1").await;
+    assert_eq!(guide.status, StatusCode::OK);
+    assert!(guide.body.contains("id=\"guide-part-1\""));
+    assert!(guide.body.contains("탈덕과 휴덕"));
+    assert!(guide.body.contains("밈캐치 예문과 풀이"));
+    assert!(!guide.body.contains("tkcznr2m"));
+    assert_eq!(
+        get(app, "/memes/n0tthere").await.status,
+        StatusCode::NOT_FOUND
+    );
+}
+
+#[tokio::test]
 async fn public_detail_never_shows_card_art() {
     let seed = Seed::plant().await.with_records().await;
     let app = app(&[]).await;
@@ -620,6 +642,26 @@ async fn ad_slots_follow_eligibility() {
     let unrecorded = get(app, SOLO).await;
     let list = get(app, "/memes").await;
     let sitemap = get(app, "/sitemap.xml").await;
+    // Use a private fixture id so a test never grants rights to a real video.
+    as_service_role(&seed.db, r#"
+      update public.meme_contents set content_id='rl1ads00001', url='https://www.youtube.com/watch?v=rl1ads00001'
+       where meme_id=(select id from public.memes where short_id='rl1main1') and content_id='M7lc1UVf-VE';
+      with s as (
+       insert into public.media_sources (platform, external_id, canonical_url, embeddable, made_for_kids, public_status, last_checked_at)
+       values ('youtube','rl1ads00001','https://www.youtube.com/watch?v=rl1ads00001',true,false,'public',now())
+       returning id
+      )
+      insert into public.meme_media (meme_id, source_id, rights_basis, review_state, reviewed_at)
+      select m.id, s.id, 'creator_permission', 'approved', now() from s, public.memes m where m.short_id='rl1main1';
+    "#.to_owned()).await;
+    let cleared = get(app, MAIN).await;
+    as_service_role(
+        &seed.db,
+        "update public.media_sources set made_for_kids=true where external_id='rl1ads00001';"
+            .to_owned(),
+    )
+    .await;
+    let children = get(app, MAIN).await;
     seed.remove().await;
 
     // Without three real uses a document is read on the site, not indexed.
@@ -634,13 +676,15 @@ async fn ad_slots_follow_eligibility() {
     assert!(list.body.contains(SOLO));
     assert!(!main.body.contains(noindex) && listed(MAIN));
 
-    // A green, public document with a long meaning may carry ads; a red
-    // one and one that is not public may not (02 §4.7). The slot cut-offs
-    // (meaning 150, prose 600) are held by the unit test in meme_detail.
-    assert!(main.body.contains(r#"data-ads="ca-pub-3004906966180197""#));
-    for page in [&red, &private, &unrecorded] {
+    // This video has no document-specific permission record. Its article
+    // stays indexed and playable, but even explicit slot flags must not
+    // send an ad request. Explicit approval opens the gate until a safety change.
+    assert!(main.body.contains("M7lc1UVf-VE"));
+    for page in [&main, &red, &private, &unrecorded, &children] {
         assert!(!page.body.contains("data-ads="));
         assert!(!page.body.contains("adsbygoogle"));
     }
-    assert!(main_of(&main.body).matches("adsbygoogle").count() <= 2);
+    assert!(cleared.body.contains("data-ads="));
+    assert!((1..=2).contains(&main_of(&cleared.body).matches("adsbygoogle").count()));
+    assert!(children.body.contains("rl1ads00001"));
 }

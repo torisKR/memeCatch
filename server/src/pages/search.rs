@@ -22,7 +22,8 @@ use super::document::{self, Head, ShareImage};
 use super::explore::{self, Item};
 use super::labels::category_tag;
 use super::meme_card::{self, CARD_COLUMNS, MIN_LISTING};
-use super::{DYNAMIC_PAGE_CACHE, html, path_and_query};
+use super::records::situation;
+use super::{DYNAMIC_PAGE_CACHE, directory, html, path_and_query};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::pages::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
@@ -30,7 +31,8 @@ use crate::routes::public::explore_previews;
 use crate::routes::search;
 use sqlx::Row;
 
-const DESCRIPTION: &str = "밈 이름, 초성, 별칭으로 무슨 밈인지 바로 찾아보세요.";
+const DESCRIPTION: &str =
+    "이름과 초성, 별칭을 찾거나 상황과 답장에 들어가는 말로 밈캐치 예문을 검색해 보세요.";
 /// `searchMemes(q)`: 20 results; `search_memes` returns at most 50 rows.
 const LIMIT: usize = 20;
 const ROWS: usize = 50;
@@ -157,7 +159,8 @@ struct Body {
     markup: Markup,
 }
 
-async fn body(db: &Db, query: &str) -> Option<Body> {
+async fn body(state: &AppState, query: &str) -> Option<Body> {
+    let db = &state.db;
     let results = if query.is_empty() {
         Vec::new()
     } else {
@@ -169,7 +172,15 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
             }
         }
     };
-    let needs_fallback = query.is_empty() || results.is_empty();
+    let catalog = if results.is_empty() && (2..=120).contains(&query.encode_utf16().count()) {
+        directory::load(&state.pages, db).await
+    } else {
+        None
+    };
+    let scenes = catalog
+        .as_deref()
+        .map_or_else(Vec::new, |items| situation::find(items, query, 6));
+    let needs_fallback = results.is_empty() && scenes.is_empty();
     let trending = trending(db).await;
     let shown: &[Item] = if needs_fallback {
         &trending[..trending.len().min(FALLBACK_CARDS)]
@@ -178,7 +189,11 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
     };
     let cards = render_cards(db, shown).await;
     let markup = html! {
-        @if !query.is_empty() { (reference_search(query)) }
+        @if !scenes.is_empty() {
+            (situation::results(&scenes))
+        } @else if !query.is_empty() {
+            (reference_search(query))
+        }
         @if !query.is_empty() && !results.is_empty() {
             section aria-label="검색 결과" class="mt-8" {
                 div class="archive-head" {
@@ -193,9 +208,18 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
                 }
             }
         }
-        @if !query.is_empty() && results.is_empty() { (not_caught(query)) }
+        @if !query.is_empty() && needs_fallback { (not_caught(query)) }
         @if query.is_empty() {
             section aria-labelledby="search-themes" class="mt-7" {
+                div class="mb-6" {
+                    h2 class="text-lg font-bold" { "밈 이름이 생각나지 않을 때" }
+                    div class="context-links" {
+                        @for prompt in ["약속 늦을 때", "십 분 뒤 도착해", "친구 칭찬"] {
+                            a href=(format!("/search?q={}", crate::routes::public::js::encode_uri_component(prompt))) { (prompt) }
+                        }
+                        a href="/records#usage-library" { "상황별 예문 →" }
+                    }
+                }
                 h2 id="search-themes" class="text-lg font-bold" { "분류로 찾기" }
                 div class="mt-3" { (super::weekly::hub_links()) }
             }
@@ -213,7 +237,7 @@ async fn body(db: &Db, query: &str) -> Option<Body> {
         }
     };
     Some(Body {
-        results: results.len(),
+        results: results.len() + scenes.len(),
         trending_titles: trending
             .iter()
             .map(|card| card.meme.title.clone())
@@ -349,7 +373,7 @@ pub(crate) fn input(query: &str, popular: &[String], copy: Option<&serde_json::V
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let query = query_of(request.uri().query());
-    let Some(body) = body(&state.db, &query).await else {
+    let Some(body) = body(&state, &query).await else {
         return super::error::response(&state.pages.site, super::path_and_query(&request));
     };
     let site = &state.pages.site;
@@ -365,7 +389,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let main = html! {
         main class="mx-auto max-w-site px-4 pb-14 pt-6" data-search-page=(json!({ "query": query, "results": body.results })) {
             h1 class="page-title" { "밈 검색" }
-            p class="page-lede" { "이름·초성·별칭으로 바로 찾아보세요." }
+            p class="page-lede" { "밈 이름이나 초성, 답장할 상황을 적어 보세요." }
             (input(&query, &body.trending_titles, None))
             (body.markup)
         }
@@ -380,7 +404,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
 /// the result count the outcome events report.
 pub async fn body_fragment(State(state): State<AppState>, request: Request) -> Response {
     let query = query_of(request.uri().query());
-    match body(&state.db, &query).await {
+    match body(&state, &query).await {
         Some(body) => fragment(body.results, body.markup),
         None => StatusCode::SERVICE_UNAVAILABLE.into_response(),
     }

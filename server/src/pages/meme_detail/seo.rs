@@ -141,6 +141,18 @@ pub(in crate::pages) fn intro_excerpt(intro: &str) -> String {
 /// safety signal and what the page covers. A sentence that does not fit is
 /// dropped; neutral site sentences pad a short result.
 pub fn description(input: &DescriptionInput<'_>) -> String {
+    if input.safety_level == "red" {
+        let meaning = first_paragraph(input.meaning);
+        let lead = if meaning.is_empty() {
+            input.summary
+        } else {
+            &meaning
+        };
+        return intro_excerpt(&format!(
+            "{} 사건의 경위와 인용할 때 주의할 점을 살펴봅니다.",
+            sentence(lead, '.')
+        ));
+    }
     let mut rest = Vec::new();
     if input.house_original {
         rest.extend(input.origin_year.map(|year| format!("제작 연도 {year}년.")));
@@ -430,6 +442,17 @@ mod tests {
             has_caution: true,
             house_original: false,
         }
+    }
+
+    #[test]
+    fn sensitive_topics_are_not_promoted_as_replies() {
+        let text = description(&DescriptionInput {
+            safety_level: "red",
+            ..input("경기 논란", "중계 이후 별도 조사가 이뤄졌다.")
+        });
+        assert!(text.contains("별도 조사"));
+        assert!(!text.contains("써도 될까"));
+        assert!(!text.contains("예문"));
     }
 
     #[test]

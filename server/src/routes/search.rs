@@ -192,23 +192,40 @@ pub(crate) async fn keyword_search(
     query: &str,
     limit: usize,
 ) -> Result<Vec<Reference>, sqlx::Error> {
-    Ok(
-        crate::pages::search::search_memes(&state.db, js::trim(query))
-            .await?
-            .into_iter()
-            .take(limit)
-            .map(|item| {
-                let card = item.meme;
-                Reference {
-                    id: card.id,
-                    short_id: card.short_id,
-                    slug: card.slug,
-                    title: card.title,
-                    summary: card.summary,
-                }
-            })
-            .collect(),
-    )
+    let query = js::trim(query);
+    let matches = crate::pages::search::search_memes(&state.db, query).await?;
+    if matches.is_empty()
+        && let Some(catalog) = crate::pages::directory::load(&state.pages, &state.db).await
+    {
+        // Match the same possible situations as the HTML search. Return the
+        // real dictionary summary, never the imagined dialogue as evidence.
+        return Ok(
+            crate::pages::records::situation::find(&catalog, query, limit)
+                .into_iter()
+                .map(|(item, _)| Reference {
+                    id: item.id.clone(),
+                    short_id: item.short_id.clone(),
+                    slug: item.slug.clone(),
+                    title: item.title.clone(),
+                    summary: item.summary.clone(),
+                })
+                .collect(),
+        );
+    }
+    Ok(matches
+        .into_iter()
+        .take(limit)
+        .map(|item| {
+            let card = item.meme;
+            Reference {
+                id: card.id,
+                short_id: card.short_id,
+                slug: card.slug,
+                title: card.title,
+                summary: card.summary,
+            }
+        })
+        .collect())
 }
 
 /// `CURATED_CATALOG_EQUIVALENTS` of lib/search-presentation.ts.

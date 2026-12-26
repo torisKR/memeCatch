@@ -124,11 +124,14 @@ async fn read(db: &Db) -> Result<Directory, sqlx::Error> {
         let summary: Option<String> = row.try_get("summary")?;
         items.push(Item {
             title: directory_order::listed_title(title.as_deref(), &slug).to_owned(),
-            summary: summary
-                .as_deref()
-                .map(crate::routes::public::js::trim)
-                .unwrap_or_default()
-                .to_owned(),
+            summary: super::meme_detail::revisions::summary(
+                &short_id,
+                summary
+                    .as_deref()
+                    .map(crate::routes::public::js::trim)
+                    .unwrap_or_default(),
+            )
+            .to_owned(),
             id,
             recorded: Recorded::read(&short_id, depth.usage()),
             short_id,

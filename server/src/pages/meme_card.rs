@@ -62,13 +62,19 @@ impl CardMeme {
         let safety: Option<String> = row.try_get("safety_level")?;
         let title: Option<String> = row.try_get("title")?;
         let summary: Option<String> = row.try_get("summary")?;
+        let short_id: String = row.try_get("short_id")?;
+        let summary = super::meme_detail::revisions::summary(
+            &short_id,
+            summary.as_deref().unwrap_or_default(),
+        )
+        .to_owned();
         Ok(Self {
             id: row.try_get("id")?,
             category: row.try_get("category")?,
-            short_id: row.try_get("short_id")?,
+            short_id,
             slug: row.try_get("slug")?,
             title: title.unwrap_or_default(),
-            summary: summary.unwrap_or_default(),
+            summary,
             safety_level: safety.as_deref().and_then(SafetyLevel::parse_known),
             origin_year: row.try_get("origin_year")?,
             definite_year: row.try_get("definite_year")?,

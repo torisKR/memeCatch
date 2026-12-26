@@ -50,6 +50,48 @@ const kept = {
 // Where an email sign-up was heading (auth-forms.js keeps it, login.js reads
 // it back after the verification mail's link).
 const SIGNUP_NEXT_KEY = "memecatch:signup-next";
+// A local, reversible opt-out for optional first-party events and GA.
+const MEASUREMENT_OFF = "mc:measurement:off";
+let measureVisits = storage.get("localStorage", MEASUREMENT_OFF) !== "1";
+const preferences = document.querySelector("[data-measurement-prefs]");
+function stopMeasurement() {
+  measureVisits = false;
+  if (root.dataset.ga) window[`ga-disable-${root.dataset.ga}`] = true;
+  storage.remove("localStorage", "mc:attr:first");
+  storage.remove("sessionStorage", "mc:attr:session");
+}
+if (!measureVisits) stopMeasurement();
+window.addEventListener("storage", (event) => {
+  if (event.key !== MEASUREMENT_OFF || event.newValue !== "1") return;
+  stopMeasurement();
+  if (preferences) location.reload();
+});
+if (preferences) {
+  const button = preferences.querySelector("[data-measurement-toggle]");
+  const status = preferences.querySelector('[role="status"]');
+  const renderChoice = () => {
+    button.textContent = measureVisits ? "이용 통계 끄기" : "이용 통계 켜기";
+    status.textContent = measureVisits ? "현재 이 브라우저에서 이용 통계가 켜져 있습니다." : "현재 이 브라우저에서 이용 통계가 꺼져 있습니다.";
+  };
+  preferences.hidden = false;
+  renderChoice();
+  button.addEventListener("click", () => {
+    if (measureVisits) {
+      storage.set("localStorage", MEASUREMENT_OFF, "1");
+      stopMeasurement();
+      renderChoice();
+      if (storage.get("localStorage", MEASUREMENT_OFF) !== "1") {
+        status.textContent = "이 페이지에서 통계를 껐습니다. 브라우저 저장소가 차단되어 다른 페이지에는 적용되지 않습니다.";
+      }
+    } else {
+      storage.remove("localStorage", MEASUREMENT_OFF);
+      if (storage.get("localStorage", MEASUREMENT_OFF) === "1") {
+        status.textContent = "브라우저 설정을 저장할 수 없어 통계를 끈 상태로 유지합니다.";
+      } else location.reload();
+    }
+  });
+}
+
 function analyticsPath(path) {
   return path.startsWith("/quiz/r/") ? "/quiz/r" : path;
 }
@@ -59,7 +101,7 @@ const measuredPath = analyticsPath(location.pathname);
 // Every Axum page loads a new document. Set safe defaults before config can
 // send page_view or enhanced-measurement events; never pass through the result URL.
 // The result response also limits the browser's Referer on outgoing requests.
-if (root.dataset.ga) {
+if (root.dataset.ga && measureVisits) {
   // Only the production host reports: local and test servers carry the same
   // measurement ID and would otherwise count as visitors. gtag's own opt-out
   // flag stops the hits and keeps the dataLayer as it is.
@@ -68,18 +110,34 @@ if (root.dataset.ga) {
   window.gtag = function gtag() {
     window.dataLayer.push(arguments);
   };
+  // The certified CMP can update these regional defaults. A delay, an
+  // unavailable CMP or a hidden advertising slot never grants consent.
+  window.gtag("consent", "default", {
+    region: ["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU",
+      "IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    analytics_storage: "denied", wait_for_update: 500,
+  });
   window.gtag("js", new Date());
   const referrer = document.referrer && new URL(document.referrer);
-  const params = {};
-  if (measuredPath === "/quiz/r") {
-    params.page_location = `${location.origin}${measuredPath}`;
-    params.page_title = "밈력고사 친구 도전";
+  // Query parameters, fragments and individual quiz results do not belong
+  // in measurement. Keep the acquisition channel separately.
+  const params = {
+    page_location: `${location.origin}${measuredPath}`,
+    page_referrer: referrer ? `${referrer.origin}${analyticsPath(referrer.pathname)}` : "",
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  };
+  if (measuredPath === "/quiz/r") params.page_title = "밈력고사 친구 도전";
+  if (/(?:^|\/)search$/.test(measuredPath)) params.page_title = "밈 검색";
+  window.gtag("config", root.dataset.ga, params);
+  if (location.hostname === "catchmeme.com" && location.protocol === "https:") {
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.referrerPolicy = "origin";
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(root.dataset.ga);
+    document.head.append(tag);
   }
-  if (referrer && analyticsPath(referrer.pathname) === "/quiz/r") {
-    params.page_referrer = `${referrer.origin}/quiz/r`;
-  }
-  if (params.page_location || params.page_referrer) window.gtag("config", root.dataset.ga, params);
-  else window.gtag("config", root.dataset.ga);
 }
 
 // lib/analytics.ts: GA4, and the events the server keeps for itself.
@@ -89,7 +147,7 @@ const DURABLE_EVENTS = new Set([
 ]);
 
 function sendDurable(event, params) {
-  if (!DURABLE_EVENTS.has(event)) return;
+  if (!measureVisits || !DURABLE_EVENTS.has(event)) return;
   try {
     const payload = JSON.stringify({ eventName: event, path: measuredPath, params });
     if (navigator.sendBeacon?.("/api/analytics/events", new Blob([payload], { type: "application/json" }))) return;
@@ -106,6 +164,7 @@ function sendDurable(event, params) {
 
 /** `track()`: `destination` is "both", "ga" or "durable". */
 function track(event, params, destination = "both") {
+  if (!measureVisits) return;
   const eventParams = { ...(params ?? {}) };
   delete eventParams.query;
   try {

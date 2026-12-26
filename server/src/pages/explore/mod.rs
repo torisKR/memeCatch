@@ -281,7 +281,15 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         script: Some("explore"),
         ..Head::default()
     };
-    let main = view::page(site, body(&state, &params).await);
+    let (body, catalog) = tokio::join!(
+        body(&state, &params),
+        super::directory::load(&state.pages, &state.db)
+    );
+    let suggestions = catalog
+        .as_deref()
+        .map(|items| super::records::explore_section(items))
+        .unwrap_or_default();
+    let main = view::page(site, body, suggestions);
     html(
         StatusCode::OK,
         document::page(site, &head, path_and_query(&request), main),

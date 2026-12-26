@@ -99,8 +99,9 @@ async fn a_work_hub_lists_three_memes_that_pass_the_publication_gate() {
         assert!(friend.body.contains(title));
     }
     assert!(!friend.body.contains("비공개 작품 밈"));
-    // A public hub may load ads; its slot needs six memes.
-    assert!(friend.body.contains(r#"data-ads="ca-pub-"#));
+    // A public hub without a matched original comparison stays ad-free.
+    assert!(!friend.body.contains("data-ads="));
+    assert!(!friend.body.contains("data-work-practice"));
     assert!(!friend.body.contains("work-after-list"));
 
     // The list of hubs, which the frame links once a hub is public.

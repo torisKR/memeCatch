@@ -10,7 +10,7 @@ use super::{korean_share, respond};
 use crate::AppState;
 use crate::pages::document::Head;
 
-pub const REVISED_ON: &str = "2026-12-17";
+pub const REVISED_ON: &str = "2026-12-27";
 const TITLE: &str = "개인정보처리방침 — 수집 항목·보관 기간·이용자 권리";
 const DESCRIPTION: &str = "밈캐치 가입·로그인과 서비스 이용 중 수집하는 개인정보의 항목, 이용 목적, 보관 기간을 확인하세요. 정보 열람·정정·삭제 등 이용자 권리와 행사 방법도 안내합니다.";
 
@@ -53,7 +53,7 @@ fn main() -> Markup {
                         }
                         li {
                             strong { "서비스 이용 중 생성" }
-                            ": 제보·댓글·좋아요·저장 활동 기록, 관심 카테고리, 가명 세션 식별자와 조회·공유·퀴즈·유입 이벤트"
+                            ": 제보·댓글·좋아요·저장 활동 기록, 관심 카테고리, 가명 세션 식별자와 조회·복사·공유·퀴즈·유입 이벤트"
                         }
                         li {
                             strong { "MemeCatch Plus 구독(선택)" }
@@ -65,7 +65,7 @@ fn main() -> Markup {
                         }
                         li {
                             strong { "자동 수집" }
-                            ": 접속 로그, 쿠키(로그인 세션 유지 목적) — 서비스 서버(Oracle Cloud)에서 자체 처리"
+                            ": 접속 로그, 로그인 세션 쿠키, 선택적 이용 통계용 방문 식별 쿠키와 이용 기록을 서비스 서버(Oracle Cloud)에서 처리합니다."
                         }
                     }
                 }
@@ -146,7 +146,16 @@ fn main() -> Markup {
                     p class="mt-3" {
                         "본 서비스는 이용 통계 분석을 위해 "
                         strong { "Google 애널리틱스" }
-                        "를 사용합니다. 방문 페이지, 유입 경로, 기기 유형과 문서 내 링크 이용을 집계합니다. 원본 장면 재생 이벤트(meme_video_play)에는 밈의 짧은 문서 ID(short_id)만 전송합니다. 이벤트의 사용자 지정 항목에 이메일이나 이름 같은 개인정보를 넣지 않습니다."
+                        "를 사용합니다. 방문 페이지, 유입 경로, 기기 유형과 문서 내 링크 이용을 집계합니다. 예문 복사 시 문서 식별자, 버튼이 있는 화면과 선택한 말투를 집계합니다. 복사한 문장과 기기의 클립보드 내용은 수집하지 않습니다. 원본 장면 재생 이벤트(meme_video_play)에는 밈의 짧은 문서 ID(short_id)만 전송합니다. 이벤트의 사용자 지정 항목에 이메일이나 이름 같은 개인정보를 넣지 않습니다."
+                    }
+                    div class="my-5 rounded-xl border border-border bg-surface p-4" id="usage-stats" {
+                        h3 class="text-lg font-bold" { "이 브라우저의 이용 통계" }
+                        p class="mt-2" { "어떤 글을 함께 읽고 어떤 예문을 복사하는지 집계합니다. 방문을 구분하는 밈캐치 쿠키(mc_growth_session)는 최대 30일간 유지됩니다. 첫 유입 경로는 브라우저에, 이번 방문의 유입 경로는 해당 탭에 저장합니다. 검색어와 복사한 문장은 통계로 보내지 않습니다." }
+                        p class="mt-2" { "통계를 끄면 이 브라우저에서 Google 애널리틱스와 밈캐치의 선택적 이용 통계 전송을 멈추고 저장한 유입 경로를 지웁니다. 이미 집계한 기록, 로그인·결제·보안에 필요한 처리, Google 광고 동의 설정은 별도로 관리합니다. 사이트 데이터를 지우면 이 선택도 초기화됩니다." }
+                        div hidden data-measurement-prefs class="mt-3" {
+                            button type="button" data-measurement-toggle class="inline-flex min-h-11 items-center rounded-xl border border-border bg-surface-2 px-4 font-bold text-foreground" {}
+                            p role="status" class="mt-2 text-sm text-muted" {}
+                        }
                     }
                     p class="mt-3" {
                         "본 서비스는 광고 게재를 위해 "
@@ -166,7 +175,7 @@ fn main() -> Markup {
                         }
                     }
                     p class="mt-3" { "MemeCatch Plus 회원의 브라우저에는 광고를 불러오지 않도록 표시하는 쿠키(mc_plus)를 저장합니다. 이 쿠키에는 개인을 식별하는 정보가 없습니다." }
-                    p class="mt-3" { "광고가 활성화된 경우 유럽 경제 지역(EEA)·영국·스위스 방문자에게 Google의 동의 메시지가 표시됩니다. 동의 설정은 메시지에서 선택하고 언제든 다시 열어 바꿀 수 있습니다." }
+                    p class="mt-3" { "광고가 활성화된 경우 유럽 경제 지역(EEA)·영국·스위스에서 Google의 동의 메시지가 적용됩니다. 동의 설정은 메시지에서 선택하고 언제든 다시 열어 바꿀 수 있습니다. Google이 이 브라우저에서 동의 기능을 제공할 때 광고가 적용되는 글 하단의 ‘광고·쿠키 설정’을 누르면 선택을 철회하거나 변경할 수 있습니다." }
                     p class="mt-3" { "밈캐치는 일반 대중을 대상으로 운영하며 아동 대상 서비스로 지정하지 않습니다." }
                 }
                 section {

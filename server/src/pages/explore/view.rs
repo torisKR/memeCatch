@@ -25,7 +25,7 @@ const CHIP_ON: &str = "border-(--flame-500) bg-accent-soft font-semibold text-ac
 const SELECT: &str = "rounded-sm bg-transparent font-semibold text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const ROUND_BUTTON: &str = "inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-base font-semibold transition-colors hover:border-accent hover:text-accent active:scale-[0.97]";
 
-pub fn page(site: &Site, body: Markup) -> Markup {
+pub fn page(site: &Site, body: Markup, suggestions: Markup) -> Markup {
     html! {
         main data-browse class="bg-background pb-14 text-foreground" {
             div class="mx-auto max-w-site px-4 pt-8" {
@@ -33,13 +33,14 @@ pub fn page(site: &Site, body: Markup) -> Markup {
                 div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 pb-2" {
                     div class="min-w-0" {
                         h1 class="page-title" { "밈 탐색" }
-                        p class="mt-2 max-w-xl text-base text-muted" { "미리보기 이미지가 있는 밈을 둘러보세요. 이름으로 검색하면 이미지 없는 밈도 찾을 수 있어요." }
+                        p class="mt-2 max-w-xl text-base text-muted" { "최근 밈을 사진으로 훑어보거나, 이름과 뜻으로 검색해 보세요." }
                     }
                     div class="flex flex-wrap gap-2" {
                         (kit::chip_link(Icon::Layers, "/collections", "테마별 모음 보기"))
                         (kit::chip_link(Icon::List, "/memes", "가나다순 전체 목록"))
                     }
                 }
+                (suggestions)
                 (body)
             }
         }

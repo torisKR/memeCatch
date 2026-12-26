@@ -43,7 +43,7 @@ const GLOBAL_LIMIT: usize = 1_200;
 const CLIENT_LIMIT: usize = 120;
 
 // What lib/db/execute.ts compiles for the two reads, sent unprepared.
-const LEDGER_SQL: &str = r#"WITH __q AS (SELECT r1."meme_id", r1."review_state", r1."rights_basis", (SELECT row_to_json(e) FROM (SELECT r2."platform", r2."external_id", r2."canonical_url", r2."embeddable", r2."public_status", r2."removed_at", r2."last_checked_at" FROM public."media_sources" r2 WHERE r2."id" = r1."source_id" AND TRUE) e) AS "media_sources" FROM public."meme_media" r1 WHERE r1."meme_id" = ANY($1::uuid[]) AND EXISTS (SELECT 1 FROM public."media_sources" r3 WHERE r3."id" = r1."source_id" AND TRUE)) SELECT row_to_json(__q)::text FROM __q"#;
+const LEDGER_SQL: &str = r#"WITH __q AS (SELECT r1."meme_id", r1."review_state", r1."rights_basis", COALESCE(r1."reviewed_at" <= now(), FALSE) AS "review_dated", (SELECT row_to_json(e) FROM (SELECT r2."platform", r2."external_id", r2."canonical_url", r2."embeddable", r2."made_for_kids", r2."public_status", r2."removed_at", r2."last_checked_at" FROM public."media_sources" r2 WHERE r2."id" = r1."source_id" AND TRUE) e) AS "media_sources" FROM public."meme_media" r1 WHERE r1."meme_id" = ANY($1::uuid[]) AND EXISTS (SELECT 1 FROM public."media_sources" r3 WHERE r3."id" = r1."source_id" AND TRUE)) SELECT row_to_json(__q)::text FROM __q"#;
 
 /// What the route keeps between requests: its two rate limits and how many
 /// requests are reading. One per server.
@@ -166,6 +166,8 @@ struct LedgerRow {
     meme_id: String,
     review_state: String,
     rights_basis: String,
+    #[serde(default)]
+    review_dated: bool,
     media_sources: Option<LedgerSource>,
 }
 
@@ -175,6 +177,7 @@ struct LedgerSource {
     external_id: Option<String>,
     canonical_url: String,
     embeddable: Option<bool>,
+    made_for_kids: Option<bool>,
     public_status: Option<String>,
     removed_at: Option<String>,
     last_checked_at: Option<String>,
@@ -186,10 +189,12 @@ impl LedgerRow {
         let source = self.media_sources.map(|source| ReviewedMediaSource {
             review_state: self.review_state,
             rights_basis: self.rights_basis,
+            review_dated: self.review_dated,
             platform: source.platform,
             external_id: source.external_id,
             canonical_url: source.canonical_url,
             embeddable: source.embeddable,
+            made_for_kids: source.made_for_kids,
             public_status: source.public_status,
             removed_at: source.removed_at,
             last_checked_at: source.last_checked_at,

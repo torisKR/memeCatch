@@ -8,8 +8,8 @@
 //!    winner's canonical path, with the query string kept, before the
 //!    loser's row is read;
 //! 2. no public row for the short id: the editorial article when the key is
-//!    one of the eight editorial memes (`curated.rs`), else 404 with the "no
-//!    such meme" document;
+//!    one of the eight editorial memes (`curated.rs`), a directly relevant
+//!    guide section for retired links with new answers, otherwise 404;
 //! 3. the key is not the canonical one (a bare short id, a stale slug,
 //!    lowercase percent-encoding, an alias): 308 to the canonical path, with
 //!    the query string kept;
@@ -31,6 +31,7 @@ mod house;
 pub mod merge;
 mod passport;
 mod related;
+pub(crate) mod revisions;
 mod sections;
 pub(super) mod seo;
 mod sources;
@@ -59,7 +60,7 @@ use super::content_depth::{
 };
 use super::document::{self, Head, ShareImage};
 use super::json_ld::{self, MemeTerm};
-use super::{dates, html as html_response, labels, not_found};
+use super::{dates, html as html_response, labels, not_found, records};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::headers::AnsweredBeforeRouting;
@@ -227,9 +228,35 @@ impl MemeDocument {
         )
     }
 
-    /// `isHouseOriginal(origin_kind)`: made by 밈캐치 itself.
+    /// Legacy production rows also include externally filmed clips. The
+    /// immutable workflow flag alone cannot establish original authorship.
+    pub fn is_curated_clip(&self) -> bool {
+        self.origin_kind == "house_original"
+            && self.sources.iter().any(|source| {
+                is_public_display_source(source)
+                    && source
+                        .source_url
+                        .as_deref()
+                        .and_then(|s| url::Url::parse(s).ok())
+                        .is_some_and(|url| {
+                            !matches!(url.host_str(), Some("catchmeme.com" | "www.catchmeme.com"))
+                        })
+            })
+    }
+
     pub fn is_house_original(&self) -> bool {
         self.origin_kind == "house_original"
+            && !self.is_curated_clip()
+            && self.sources.iter().any(|s| {
+                is_public_display_source(s)
+                    && s.platform.as_deref() == Some("catchmeme")
+                    && s.source_url
+                        .as_deref()
+                        .and_then(|s| url::Url::parse(s).ok())
+                        .is_some_and(|url| {
+                            matches!(url.host_str(), Some("catchmeme.com" | "www.catchmeme.com"))
+                        })
+            })
     }
 
     /// `isAdsenseContentEligible`: approved, a title and a summary that
@@ -520,7 +547,10 @@ fn redirect_in(
     language: &'static str,
 ) -> Response {
     let target = match query {
-        Some(query) => format!("{path}?{query}"),
+        Some(query) => match path.split_once('#') {
+            Some((page, anchor)) => format!("{page}?{query}#{anchor}"),
+            None => format!("{path}?{query}"),
+        },
         None => path.to_owned(),
     };
     let header = |value: String| HeaderValue::from_str(&value).ok();
@@ -579,6 +609,11 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         // editorial memes itself (an alias of one is not), which has its
         // own article at any key.
         Ok(None) => {
+            if let Some(path) = super::documents::guides::context_for(&requested_short_id) {
+                // This mapping is reversible. Never redirect an arbitrary
+                // missing article or make a later publication unreachable.
+                return redirect_in(StatusCode::FOUND, &path, query.as_deref(), "ko");
+            }
             let curated = match curated::find(&requested_short_id) {
                 Some(candidate) => {
                     match catalog_contains(&state.db, target_short_id.to_owned()).await {
@@ -629,6 +664,7 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         site_host(&state.pages.site.url),
         publishable,
     );
+    revisions::apply(&mut meme);
     let original = translations::Original {
         id: &meme.id,
         short_id: &meme.short_id,
@@ -658,6 +694,7 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
 
 /// What `resolveMemeDelivery` decides for the document, drawn.
 struct Media {
+    ad_permission: bool,
     usage_video: Option<&'static super::records::Video>,
     /// `delivery.publicSources`.
     public_sources: Vec<SourceRow>,
@@ -755,7 +792,25 @@ fn deliver(
         // Without an embeddable video (a ledger that refuses it) there is
         // no scene rather than a stand-in.
         let video = embed::scene_video(&embeddable, representative);
+        let others = video
+            .map(|v| embed::other_scenes(&embeddable, v))
+            .unwrap_or_default();
+        let now_ms = crate::routes::public::csp_report::now_ms();
+        let ad_permission = video.is_some()
+            && ledger.is_some_and(|sources| {
+                video
+                    .into_iter()
+                    .chain(others.iter().copied())
+                    .all(|content| {
+                        crate::routes::public::meme_delivery::video_with_ad_permission(
+                            &content.preview(),
+                            sources,
+                            now_ms,
+                        )
+                    })
+            });
         return Media {
+            ad_permission,
             usage_video: super::records::video(&meme.short_id).filter(|v| {
                 lookup_ok
                     && embeddable
@@ -780,18 +835,17 @@ fn deliver(
                     locale: "ko",
                 })
             }),
-            other_scenes: video.map_or_else(maud::Markup::default, |video| {
-                embed::related_videos(
-                    &embed::other_scenes(&embeddable, video),
-                    &meme.title,
-                    &meme.short_id,
-                )
-            }),
+            other_scenes: embed::related_videos(&others, &meme.title, &meme.short_id),
             public_sources,
         };
     }
     let fallback = preferred_source_url(&source_links);
-    let shown = house || (!meme.media_unavailable && !delivery.ambiguous);
+    // A historical clip is a citation, not a promise that a player works.
+    let archived = revisions::get(meme).is_some_and(|r| r.archive_source);
+    let shown = house
+        || (!meme.media_unavailable
+            && !delivery.ambiguous
+            && (!archived || representative.is_some()));
     let slot = maud::html! {
         @if meme.media_unavailable {
             p role="status" class="text-sm text-muted" { "영상과 출처를 일시적으로 불러오지 못했어요." }
@@ -821,6 +875,7 @@ fn deliver(
         }
     };
     Media {
+        ad_permission: false,
         usage_video: None,
         photo: embed::share_photo(
             representative,
@@ -890,10 +945,27 @@ fn render(
     let site = &state.pages.site;
     let path = meme.path();
     let depth = meme.depth();
-    let (after_meaning, before_related) = meme.ad_eligibility(&depth, indexed);
+    let (after_meaning, before_related) =
+        meme.ad_eligibility(&depth, indexed && media.ad_permission);
 
+    let usage_examples = parse_usage_examples(&meme.usage_examples);
+    let review = records::Recorded::from_examples(&meme.short_id, &usage_examples);
+    let conversation = records::article_conversation(
+        &meme.short_id,
+        &meme.title,
+        meme.safety_level == "red",
+        review.is_some(),
+    );
     let head = Head {
-        title: seo::title(&meme.title, meme.is_house_original()),
+        title: if meme.safety_level == "red" {
+            format!("{} — 경위와 주의점", meme.title)
+        } else if meme.is_curated_clip() {
+            format!("{} — 클립의 맥락과 출처", meme.title)
+        } else if meme.doc_class == "event" {
+            format!("{} — 배경과 기록", meme.title)
+        } else {
+            seo::title(&meme.title, meme.is_house_original())
+        },
         description: Some(seo::description(&seo::DescriptionInput {
             title: &meme.title,
             summary: &meme.summary,
@@ -901,10 +973,14 @@ fn render(
             origin_year: meme.origin_year,
             year_precision: &meme.year_precision,
             safety_level: &meme.safety_level,
-            usage_example_count: parse_usage_examples(&meme.usage_examples)
-                .iter()
-                .filter(|example| example.record.is_none())
-                .count(),
+            usage_example_count: if conversation.is_some() {
+                1
+            } else {
+                usage_examples
+                    .iter()
+                    .filter(|example| example.record.is_none())
+                    .count()
+            },
             has_origin: !js::trim(&meme.origin).is_empty(),
             has_caution: meme
                 .caution
@@ -946,8 +1022,8 @@ fn render(
         path: &path,
         category: &meme.category,
         published_at: meme.published_at.as_deref(),
-        // The content review date, not `updated_at` (02 §4.8).
-        updated_at: meme.reviewed_at(),
+        // Only visible editorial changes, never an unrelated operational update.
+        updated_at: records::latest_revision(meme.reviewed_at(), conversation),
         sources: &media.public_sources,
         edition: None,
     };
@@ -960,9 +1036,10 @@ fn render(
         }
         (json_ld::meme_breadcrumb(site, &term))
     };
-    let usage_examples = parse_usage_examples(&meme.usage_examples);
     let main = view::main(&view::DetailView {
         meme,
+        conversation,
+        review,
         path: &path,
         usage_examples: &usage_examples,
         usage_video: media.usage_video,
@@ -1173,6 +1250,20 @@ mod tests {
             content_reviewed_at: None,
             tags: Vec::new(),
         }
+    }
+
+    #[test]
+    fn production_provenance_does_not_turn_a_curated_clip_into_house_art() {
+        let mut meme = document();
+        meme.origin_kind = "house_original".into();
+        assert!(meme.is_curated_clip());
+        assert!(!meme.is_house_original());
+        meme.sources[0].source_url = Some("https://catchmeme.com/memes/example".into());
+        meme.sources[0].platform = Some("catchmeme".into());
+        assert!(meme.is_house_original());
+        meme.sources[0].hidden_from_public = Some(true);
+        assert!(!meme.is_house_original());
+        assert!(!meme.is_curated_clip());
     }
 
     #[test]

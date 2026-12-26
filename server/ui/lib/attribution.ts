@@ -228,7 +228,9 @@ const CLICK_IDS: ReadonlyArray<[param: string, source: string, medium: string]> 
 function clean(value: string | null | undefined): string | undefined {
   if (!value) return undefined;
   const trimmed = value.trim().slice(0, MAX_PARAM_LENGTH);
-  return trimmed ? trimmed.toLowerCase() : undefined;
+  // Accept campaign labels, not e-mail addresses, phone numbers or URLs.
+  if (!trimmed || /@|:\/\/|(?:\d[ .()+-]*){9}/.test(trimmed)) return undefined;
+  return trimmed.toLowerCase();
 }
 
 /**

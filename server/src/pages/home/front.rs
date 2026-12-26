@@ -253,14 +253,13 @@ fn how(copy: &Copy) -> Markup {
     }
 }
 
-/// Keep the usage picker next to search and the ad after recent entries.
+/// Keep the usage picker next to search.
 pub fn view(
     code: &str,
     copy: &Copy,
     weekly: Option<&Weekly>,
     recent: &[Markup],
     replies: Markup,
-    after_recent: Markup,
     works_href: Option<&str>,
 ) -> Markup {
     let weekly = weekly.filter(|(_, items)| !items.is_empty());
@@ -270,7 +269,6 @@ pub fn view(
         (replies)
         @if let Some(weekly) = weekly { (weekly_section(weekly)) }
         @if let Some(cards) = recent { (recent_section(code, copy, cards)) }
-        (after_recent)
         (entry(code, copy, works_href))
         (how(copy))
     }
@@ -284,7 +282,7 @@ mod tests {
     fn the_receiver_has_a_real_link_and_search_in_every_home_edition() {
         for code in ["ko", "en", "ja", "zh", "zh-tw"] {
             let copy = super::super::copy::copy(code);
-            let page = view(code, copy, None, &[], html! {}, html! {}, None).into_string();
+            let page = view(code, copy, None, &[], html! {}, None).into_string();
             let dest = localized(code, "/explore");
             let search = localized(code, "/search");
             assert!(page.contains(&format!(r#"href="{dest}" data-tv-link"#)));
@@ -349,7 +347,7 @@ mod tests {
     #[test]
     fn a_page_without_issue_or_memes_says_nothing_about_them() {
         let copy = super::super::copy::copy("ko");
-        let html = view("ko", copy, None, &[], html! {}, html! {}, None).into_string();
+        let html = view("ko", copy, None, &[], html! {}, None).into_string();
         assert!(!html.contains("home-weekly"));
         assert!(!html.contains("home-recent"));
         for empty in [

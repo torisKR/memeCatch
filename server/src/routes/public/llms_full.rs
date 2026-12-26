@@ -75,12 +75,25 @@ fn meme_block(meme: &ExportRow, site: &str) -> String {
         ("한 줄 뜻", Some(meme.summary.as_str())),
         ("설명", Some(meme.description.as_str())),
         ("유래", Some(meme.origin.as_str())),
-        ("사용법·주의", meme.usage_note.as_deref()),
     ] {
         let text = one_line(value);
         if !text.is_empty() {
             lines.push(format!("- {label}: {text}"));
         }
+    }
+    // The public app recognises one usage field. Keep distinct warnings
+    // on that same line instead of replacing or losing them in the parser.
+    let usage = one_line(meme.usage_note.as_deref());
+    let caution = one_line(meme.caution.as_deref());
+    let advice = if usage.is_empty() {
+        caution
+    } else if caution.is_empty() || usage == caution {
+        usage
+    } else {
+        format!("{usage} [주의] {caution}")
+    };
+    if !advice.is_empty() {
+        lines.push(format!("- 사용법·주의: {advice}"));
     }
     lines.join("\n")
 }
@@ -174,6 +187,39 @@ mod tests {
             meme_block(&full, "https://memes.example"),
             "### 제목\n- URL: https://memes.example/memes/r1aaaa01-slug\n- 사용 안전도: ✕ 쓰면 위험\n- 시기: 2022\n- 별칭: 별칭 하나, 두 줄\n- 한 줄 뜻: 요약 둘\n- 설명: 설명\n- 유래: 유래\n- 사용법·주의: 사용법"
         );
+    }
+
+    #[test]
+    fn public_app_receives_cautions_even_without_usage_and_without_duplicate_lines() {
+        for (note, caution, expected) in [
+            (
+                Some("뜻을 먼저 설명한다."),
+                "이름을 가린다.",
+                "뜻을 먼저 설명한다. [주의] 이름을 가린다.",
+            ),
+            (
+                None,
+                "실명은 가린다.\n상대에게 먼저 묻는다.",
+                "실명은 가린다. 상대에게 먼저 묻는다.",
+            ),
+            (
+                Some("이름을 가린다."),
+                "  이름을  가린다.",
+                "이름을 가린다.",
+            ),
+        ] {
+            let block = meme_block(
+                &meme(serde_json::json!({
+                    "usage_note": note, "caution": caution
+                })),
+                "https://memes.example",
+            );
+            let usage: Vec<_> = block
+                .lines()
+                .filter_map(|line| line.strip_prefix("- 사용법·주의: "))
+                .collect();
+            assert_eq!(usage, [expected]);
+        }
     }
 
     #[test]

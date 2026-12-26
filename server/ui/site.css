@@ -478,16 +478,6 @@
   transform: translateX(-50%);
 }
 
-/* From a tablet up the install banner takes the chat launcher's corner (the
-   launcher is away while it shows): centred, it lay on the home search. */
-@media (min-width: 768px) {
-  [data-pwa-install-banner] {
-    right: 1.5rem;
-    left: auto;
-    padding-inline: 0;
-  }
-}
-
 /* The chat hint says hello once and then waits for hover or focus. */
 .meme-chatbot-launcher-prompt {
   opacity: 0;

@@ -610,11 +610,9 @@ async fn about_renders_without_the_catalog_and_links_assets_that_never_change() 
             .contains("밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다.")
     );
     assert!(!about.body.contains("건의 밈을 기록하고 있습니다."));
-    assert!(
-        about
-            .body
-            .contains(r#"<script async src="https://www.googletagmanager.com/gtag/js?id=G-TEST">"#)
-    );
+    // The browser checks local privacy preferences before it can load GA.
+    assert!(about.body.contains(r#"data-ga="G-TEST""#));
+    assert!(!about.body.contains("www.googletagmanager.com/gtag/js"));
 
     let asset = |marker: &str| {
         let (_, rest) = about.body.split_once(marker).expect("an asset link");

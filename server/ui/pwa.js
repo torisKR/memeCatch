@@ -1,5 +1,5 @@
 // components/pwa-install.tsx: from the second visit (or the second saved
-// meme), an install banner in the chat launcher's place; on an iPhone, a
+// meme), an install banner after the main content. On an iPhone, a
 // sheet with the steps. Dismissed, it stays away for 14 days.
 {
   const KEY_VISITS = "mc:visits";
@@ -29,16 +29,10 @@
   let banner = null;
   let sheet = null;
   let deferredPrompt = null;
-  // The chatbot renders nothing while the banner is there.
-  const setChatHidden = (hidden) => {
-    const box = document.querySelector("[data-chat]");
-    if (box) box.hidden = hidden;
-  };
   const hide = () => {
     sheet?.close();
     banner?.remove();
     banner = null;
-    setChatHidden(false);
   };
   const dismiss = () => {
     storage.set("localStorage", KEY_DISMISSED_AT, String(Date.now()));
@@ -69,14 +63,9 @@
       hide();
     });
     banner.querySelector("[data-dismiss]").addEventListener("click", dismiss);
-    // Keep the offer below the page on media-heavy routes. It must not
-    // cover controls when the phone navigation returns.
-    const gallery = document.querySelector("main.home-page, main[data-gallery]");
-    if (gallery) gallery.after(banner);
-    else {
-      document.body.append(banner);
-      setChatHidden(true);
-    }
+    // Keep replies, consent actions and chat usable on a repeat visit.
+    if (main) main.after(banner);
+    else document.body.append(banner);
   };
 
   window.addEventListener("beforeinstallprompt", (event) => {
@@ -101,6 +90,4 @@
     else window.addEventListener("load", register, { once: true });
     window.addEventListener("online", () => location.reload());
   }
-  // A frame in another language brings its chat back: keep it hidden.
-  onFrame(() => banner?.parentElement === document.body && setChatHidden(true));
 }

@@ -128,7 +128,9 @@ function clean(value) {
     if (!value)
         return undefined;
     const trimmed = value.trim().slice(0, MAX_PARAM_LENGTH);
-    return trimmed ? trimmed.toLowerCase() : undefined;
+    if (!trimmed || /@|:\/\/|(?:\d[ .()+-]*){9}/.test(trimmed))
+        return undefined;
+    return trimmed.toLowerCase();
 }
 function parseUtm(search) {
     const params = typeof search === "string" ? new URLSearchParams(search) : search;
@@ -617,38 +619,97 @@ const kept = {
     },
 };
 const SIGNUP_NEXT_KEY = "memecatch:signup-next";
+const MEASUREMENT_OFF = "mc:measurement:off";
+let measureVisits = storage.get("localStorage", MEASUREMENT_OFF) !== "1";
+const preferences = document.querySelector("[data-measurement-prefs]");
+function stopMeasurement() {
+    measureVisits = false;
+    if (root.dataset.ga)
+        window[`ga-disable-${root.dataset.ga}`] = true;
+    storage.remove("localStorage", "mc:attr:first");
+    storage.remove("sessionStorage", "mc:attr:session");
+}
+if (!measureVisits)
+    stopMeasurement();
+window.addEventListener("storage", (event) => {
+    if (event.key !== MEASUREMENT_OFF || event.newValue !== "1")
+        return;
+    stopMeasurement();
+    if (preferences)
+        location.reload();
+});
+if (preferences) {
+    const button = preferences.querySelector("[data-measurement-toggle]");
+    const status = preferences.querySelector('[role="status"]');
+    const renderChoice = () => {
+        button.textContent = measureVisits ? "이용 통계 끄기" : "이용 통계 켜기";
+        status.textContent = measureVisits ? "현재 이 브라우저에서 이용 통계가 켜져 있습니다." : "현재 이 브라우저에서 이용 통계가 꺼져 있습니다.";
+    };
+    preferences.hidden = false;
+    renderChoice();
+    button.addEventListener("click", () => {
+        if (measureVisits) {
+            storage.set("localStorage", MEASUREMENT_OFF, "1");
+            stopMeasurement();
+            renderChoice();
+            if (storage.get("localStorage", MEASUREMENT_OFF) !== "1") {
+                status.textContent = "이 페이지에서 통계를 껐습니다. 브라우저 저장소가 차단되어 다른 페이지에는 적용되지 않습니다.";
+            }
+        }
+        else {
+            storage.remove("localStorage", MEASUREMENT_OFF);
+            if (storage.get("localStorage", MEASUREMENT_OFF) === "1") {
+                status.textContent = "브라우저 설정을 저장할 수 없어 통계를 끈 상태로 유지합니다.";
+            }
+            else
+                location.reload();
+        }
+    });
+}
 function analyticsPath(path) {
     return path.startsWith("/quiz/r/") ? "/quiz/r" : path;
 }
 const measuredPath = analyticsPath(location.pathname);
-if (root.dataset.ga) {
+if (root.dataset.ga && measureVisits) {
     if (location.hostname !== "catchmeme.com")
         window[`ga-disable-${root.dataset.ga}`] = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() {
         window.dataLayer.push(arguments);
     };
+    window.gtag("consent", "default", {
+        region: ["AT", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU",
+            "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MT", "NL", "NO", "PL", "PT", "RO", "SE", "SI", "SK"],
+        ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+        analytics_storage: "denied", wait_for_update: 500,
+    });
     window.gtag("js", new Date());
     const referrer = document.referrer && new URL(document.referrer);
-    const params = {};
-    if (measuredPath === "/quiz/r") {
-        params.page_location = `${location.origin}${measuredPath}`;
+    const params = {
+        page_location: `${location.origin}${measuredPath}`,
+        page_referrer: referrer ? `${referrer.origin}${analyticsPath(referrer.pathname)}` : "",
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+    };
+    if (measuredPath === "/quiz/r")
         params.page_title = "밈력고사 친구 도전";
+    if (/(?:^|\/)search$/.test(measuredPath))
+        params.page_title = "밈 검색";
+    window.gtag("config", root.dataset.ga, params);
+    if (location.hostname === "catchmeme.com" && location.protocol === "https:") {
+        const tag = document.createElement("script");
+        tag.async = true;
+        tag.referrerPolicy = "origin";
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(root.dataset.ga);
+        document.head.append(tag);
     }
-    if (referrer && analyticsPath(referrer.pathname) === "/quiz/r") {
-        params.page_referrer = `${referrer.origin}/quiz/r`;
-    }
-    if (params.page_location || params.page_referrer)
-        window.gtag("config", root.dataset.ga, params);
-    else
-        window.gtag("config", root.dataset.ga);
 }
 const DURABLE_EVENTS = new Set([
     "meme_view", "follow_click", "copy", "paywall_view", "share_click", "quiz_start",
     "quiz_complete", "traffic_source", "plus_weekly_brief_opened", "plus_weekly_brief_clicked",
 ]);
 function sendDurable(event, params) {
-    if (!DURABLE_EVENTS.has(event))
+    if (!measureVisits || !DURABLE_EVENTS.has(event))
         return;
     try {
         const payload = JSON.stringify({ eventName: event, path: measuredPath, params });
@@ -665,6 +726,8 @@ function sendDurable(event, params) {
     }
 }
 function track(event, params, destination = "both") {
+    if (!measureVisits)
+        return;
     const eventParams = { ...(params ?? {}) };
     delete eventParams.query;
     try {
@@ -940,7 +1003,6 @@ function frameChanged() {
         task();
 }
 window.memecatch = Object.freeze({ track });
-const COPIED_MS = 2000;
 function observeAdSlots() {
     const slots = [...document.querySelectorAll("main .ad-slot > ins.adsbygoogle")];
     if (!slots.length || !("IntersectionObserver" in window))
@@ -963,7 +1025,7 @@ function observeAdSlots() {
             status.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
             (window.adsbygoogle || (window.adsbygoogle = [])).push({});
         }
-    }, { rootMargin: "200px 0px" });
+    }, { rootMargin: "0px" });
     for (const ins of slots)
         observer.observe(ins);
     document.addEventListener("visibilitychange", () => {
@@ -977,20 +1039,64 @@ function observeAdSlots() {
         }
     });
 }
+function connectConsentSettings() {
+    const item = document.querySelector("[data-consent-link]");
+    const button = item?.querySelector("button");
+    if (!button)
+        return;
+    const fc = (window.googlefc || (window.googlefc = {}));
+    (fc.callbackQueue || (fc.callbackQueue = [])).push({
+        CONSENT_API_READY: () => {
+            if (typeof window.__tcfapi !== "function")
+                return;
+            window.__tcfapi("addEventListener", 0, (tc, ok) => {
+                item.hidden = !(ok && tc?.gdprApplies === true &&
+                    typeof window.googlefc?.showRevocationMessage === "function");
+            });
+        },
+    });
+    button.addEventListener("click", () => {
+        if (!item.hidden)
+            window.googlefc?.showRevocationMessage?.();
+    });
+}
 const adsClient = root.dataset.ads;
-const liveHost = location.protocol === "https:" && !location.port
-    && (location.hostname === "catchmeme.com" || location.hostname === "www.catchmeme.com");
+const liveHost = location.protocol === "https:" && !location.port &&
+    (location.hostname === "catchmeme.com" || location.hostname === "www.catchmeme.com");
+function adContextAllowed() {
+    if (!adsClient || !liveHost || root.dataset.plan !== "free" || window.top !== window.self)
+        return false;
+    if (location.search || (location.hash && !/^#(?:guide-part-\d+|guide-references|item-\d+|weekly-sources|work-(?:question|intro|memes)|meme-[a-z-]+)$/.test(location.hash)))
+        return false;
+    if (document.referrer) {
+        try {
+            const ref = new URL(document.referrer);
+            if (ref.search || ref.hash || ref.pathname.startsWith("/quiz/r/"))
+                return false;
+        }
+        catch {
+            return false;
+        }
+    }
+    return true;
+}
 currentUser().then(() => {
-    const plus = root.dataset.plan === "plus" ||
-        (!root.dataset.plan && /(?:^|;\s*)mc_plus=1(?:;|$)/.test(document.cookie));
-    if (plus) {
+    const skip = () => {
         for (const slot of document.querySelectorAll("main .ad-slot"))
             slot.remove();
-        return;
-    }
-    if (!adsClient || !liveHost)
-        return;
+    };
+    if (!adContextAllowed())
+        return skip();
     const startAds = () => {
+        if (!adContextAllowed())
+            return skip();
+        if (document.visibilityState !== "visible") {
+            document.addEventListener("visibilitychange", startAds, { once: true });
+            return;
+        }
+        if (document.getElementById("adsense"))
+            return;
+        connectConsentSettings();
         const loader = document.createElement("script");
         loader.id = "adsense";
         loader.async = true;
@@ -1004,6 +1110,7 @@ currentUser().then(() => {
     else
         window.addEventListener("load", startAds, { once: true });
 });
+const COPIED_MS = 2000;
 if (document.querySelector("[data-plus-waiting]")) {
     const PLUS_CHECK_MS = 3000;
     const PLUS_CHECKS = 40;
@@ -1040,7 +1147,7 @@ document.querySelector("[data-plus-compare]")?.addEventListener("change", (event
     event.currentTarget.dataset.plusCompare = "used";
 }, { once: true });
 const viewedMemeId = main?.dataset.memeId;
-if (viewedMemeId) {
+if (viewedMemeId && measureVisits) {
     track("meme_view", { meme_id: viewedMemeId });
     fetch("/api/memes/view", {
         method: "POST",
@@ -1048,6 +1155,8 @@ if (viewedMemeId) {
         body: JSON.stringify({ memeId: viewedMemeId }),
         keepalive: true,
     }).catch(() => { });
+}
+if (viewedMemeId) {
     try {
         const recent = JSON.parse(storage.get("localStorage", "mc_recent_memes") || "[]");
         storage.set("localStorage", "mc_recent_memes", JSON.stringify([viewedMemeId, ...recent.filter((id) => id !== viewedMemeId)].slice(0, 6)));
@@ -1066,17 +1175,23 @@ document.addEventListener("click", async (event) => {
         event.preventDefault();
         try {
             await navigator.clipboard.writeText(copy.dataset.copy);
-            const feedback = copy.closest(".reply-exchange")?.querySelector("[data-reply-status]");
+            const feedback = copy.closest("[data-reply-id]")?.querySelector("[data-reply-status]");
             if (feedback) {
                 feedback.classList.add("sr-only");
-                feedback.textContent = "답장을 복사했어요.";
+                feedback.textContent = copy.dataset.replyFormat === "plain" ? "평소 말투를 복사했어요." : "밈 답장을 복사했어요.";
             }
-            track("copy", { meme_id: viewedMemeId, method: "clipboard" });
+            const reply = copy.closest("[data-reply-id]");
+            track("copy", reply ? {
+                meme_id: reply.dataset.replyId,
+                method: "clipboard",
+                surface: reply.closest("[data-reply-picker]") ? "reply_picker" : "reply_article",
+                format: copy.dataset.replyFormat,
+            } : { meme_id: viewedMemeId, method: "clipboard" });
             navigator.vibrate?.(15);
             flash(copy, "data-copied");
         }
         catch {
-            const feedback = copy.closest(".reply-exchange")?.querySelector("[data-reply-status]");
+            const feedback = copy.closest("[data-reply-id]")?.querySelector("[data-reply-status]");
             if (feedback) {
                 feedback.classList.remove("sr-only");
                 feedback.textContent = "복사할 수 없어요. 문장을 직접 선택해 주세요.";
@@ -1120,7 +1235,7 @@ document.addEventListener("click", async (event) => {
         });
     }
 });
-{
+if (measureVisits) {
     const FIRST_TOUCH_KEY = "mc:attr:first";
     const SESSION_TOUCH_KEY = "mc:attr:session";
     const readTouch = (area, key) => {
@@ -1157,6 +1272,8 @@ document.addEventListener("click", async (event) => {
     if (sessionExpired)
         track("traffic_source", acquisition, "durable");
     whenGtagReady(() => {
+        if (!measureVisits)
+            return;
         try {
             if (sessionTouch.source !== DIRECT_SOURCE) {
                 window.gtag("set", {
@@ -1748,16 +1865,10 @@ document.addEventListener("disclosure", (event) => {
     let banner = null;
     let sheet = null;
     let deferredPrompt = null;
-    const setChatHidden = (hidden) => {
-        const box = document.querySelector("[data-chat]");
-        if (box)
-            box.hidden = hidden;
-    };
     const hide = () => {
         sheet?.close();
         banner?.remove();
         banner = null;
-        setChatHidden(false);
     };
     const dismiss = () => {
         storage.set("localStorage", KEY_DISMISSED_AT, String(Date.now()));
@@ -1792,13 +1903,10 @@ document.addEventListener("disclosure", (event) => {
             hide();
         });
         banner.querySelector("[data-dismiss]").addEventListener("click", dismiss);
-        const gallery = document.querySelector("main.home-page, main[data-gallery]");
-        if (gallery)
-            gallery.after(banner);
-        else {
+        if (main)
+            main.after(banner);
+        else
             document.body.append(banner);
-            setChatHidden(true);
-        }
     };
     window.addEventListener("beforeinstallprompt", (event) => {
         event.preventDefault();
@@ -1821,7 +1929,6 @@ document.addEventListener("disclosure", (event) => {
             window.addEventListener("load", register, { once: true });
         window.addEventListener("online", () => location.reload());
     }
-    onFrame(() => banner?.parentElement === document.body && setChatHidden(true));
 }
 {
     const APPEAR_DELAY = 120;
@@ -3762,6 +3869,19 @@ for (const visual of document.querySelectorAll("[data-house-visual]")) {
         update();
     }
 }
+for (const row of document.querySelectorAll("[data-browse-replies]")) {
+    const items = [...row.querySelectorAll("[data-browse-example]")];
+    const next = row.querySelector("[data-browse-next]");
+    if (!next || items.length < 2)
+        continue;
+    let index = 0;
+    next.hidden = false;
+    next.addEventListener("click", () => {
+        items[index].hidden = true;
+        index = (index + 1) % items.length;
+        items[index].hidden = false;
+    });
+}
 for (const picker of document.querySelectorAll("[data-reply-picker]")) {
     const tabs = [...picker.querySelectorAll("[data-scene]")];
     const examples = [...picker.querySelectorAll("[data-reply]")];
@@ -3777,7 +3897,7 @@ for (const picker of document.querySelectorAll("[data-reply-picker]")) {
         if (!choices.length)
             return;
         active = scene;
-        const index = ((positions.get(scene) || 0) + advance) % choices.length;
+        const index = ((positions.get(scene) || 0) + advance + choices.length) % choices.length;
         positions.set(scene, index);
         for (const tab of tabs)
             tab.setAttribute("aria-pressed", String(tab.dataset.scene === scene));
@@ -3786,18 +3906,39 @@ for (const picker of document.querySelectorAll("[data-reply-picker]")) {
         position.textContent = (index + 1) + " / " + choices.length;
         foot.hidden = choices.length < 2;
     };
+    const select = (scene, delta) => {
+        show(scene, delta);
+        const key = examples.find((el) => !el.hidden)?.dataset.replyKey;
+        if (key && picker.id === "replies" && location.pathname === "/records") {
+            history.replaceState(history.state, "", "#reply-" + key);
+        }
+    };
+    const fromAddress = () => {
+        const target = examples.find((el) => el.dataset.replyKey && location.hash === "#reply-" + el.dataset.replyKey);
+        if (!target)
+            return;
+        const scene = target.dataset.reply;
+        positions.set(scene, examples.filter((el) => el.dataset.reply === scene).indexOf(target));
+        show(scene);
+        picker.scrollIntoView?.({ block: "start" });
+    };
     for (const tab of tabs)
-        tab.addEventListener("click", () => show(tab.dataset.scene));
-    next.addEventListener("click", () => show(active, 1));
+        tab.addEventListener("click", () => select(tab.dataset.scene));
+    next.addEventListener("click", () => select(active, 1));
+    picker.querySelector("[data-prev-reply]")?.addEventListener("click", () => select(active, -1));
     show(active);
+    fromAddress();
+    addEventListener("hashchange", fromAddress);
     picker.querySelector(".reply-tabs").hidden = false;
 }
 for (const library of document.querySelectorAll("#usage-library")) {
     const tools = library.querySelector(".usage-tools");
     const input = tools.querySelector("input");
-    const types = tools.querySelector("select");
+    const types = tools.querySelector("[data-usage-type]");
+    const scenes = tools.querySelector("[data-usage-scene]");
     const status = library.querySelector("[data-match-count]");
-    const normalize = (value) => value.normalize("NFC").toLowerCase().replace(/\s+/g, "");
+    const normalize = (value) => value.normalize("NFKC").toLowerCase()
+        .replace(/[^\p{L}\p{N}]/gu, "").replace(/[었았]을/g, "을").replace(/했을/g, "할");
     const years = [...library.querySelectorAll("[data-usage-year]")].map((year) => ({
         year,
         count: year.querySelector("[data-year-count]"),
@@ -3805,8 +3946,9 @@ for (const library of document.querySelectorAll("#usage-library")) {
     }));
     let wasFiltering = false;
     const apply = () => {
-        const query = normalize(input.value);
-        const filtering = Boolean(query || types.value !== "all");
+        const words = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+        const query = words.join("");
+        const filtering = Boolean(query || types.value !== "all" || scenes.value);
         let total = 0;
         for (const group of years) {
             const { year, entries, count } = group;
@@ -3814,8 +3956,12 @@ for (const library of document.querySelectorAll("#usage-library")) {
                 group.expanded = year.open;
             let visible = 0;
             for (const { el, text } of entries) {
-                const matches = types.value === "all" || (types.value === "example" ? el.hasAttribute("data-example") : el.hasAttribute("data-mixed"));
-                el.hidden = !matches || !text.includes(query);
+                const typeMatches = types.value === "all" || (types.value === "mixed") === el.hasAttribute("data-mixed");
+                const sceneMatches = !scenes.value || el.dataset.use === scenes.value;
+                el.hidden = !typeMatches || !sceneMatches || !(text.includes(query) || words.every((word) => text.includes(word)));
+                const pair = el.querySelector(".usage-match");
+                if (pair)
+                    pair.hidden = el.hidden || !(query || scenes.value);
                 if (!el.hidden)
                     visible++;
             }
@@ -3824,14 +3970,16 @@ for (const library of document.querySelectorAll("#usage-library")) {
             year.open = filtering ? visible > 0 : group.expanded;
             total += visible;
         }
-        status.textContent = !filtering ? "" : total ? "검색 결과 " + total + "편" : "맞는 기록이 없어요. 검색어를 줄이거나 자료 유형을 바꿔 보세요.";
+        status.textContent = !filtering ? "" : total ? "검색 결과 " + total + "편" : "맞는 기록이 없어요. 검색어를 줄이거나 필터를 초기화해 보세요.";
         wasFiltering = filtering;
     };
     input.addEventListener("input", apply);
     types.addEventListener("change", apply);
+    scenes.addEventListener("change", apply);
     tools.querySelector("[data-reset-usage]").addEventListener("click", () => {
         input.value = "";
         types.value = "all";
+        scenes.value = "";
         apply();
         input.focus();
     });

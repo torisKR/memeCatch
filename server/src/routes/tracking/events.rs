@@ -220,7 +220,7 @@ impl EventFields {
         let format = param("format", 80);
         let locale = param("locale", 12);
         let path = bounded(property(body, "path"), 300);
-        let identity = meme_id
+        let mut identity = meme_id
             .as_ref()
             .map(|meme_id| meme_id.encode_utf16().collect())
             .or_else(|| brief_identity(params))
@@ -228,6 +228,18 @@ impl EventFields {
             .or_else(|| surface.clone())
             .or_else(|| path.clone())
             .unwrap_or_else(|| "event".encode_utf16().collect());
+        // Two versions of the same answer are separate choices. Preserve
+        // the per-minute dedupe boundary for repeat taps and legacy events.
+        let text = |units: Option<Vec<u16>>| units.map(|units| String::from_utf16_lossy(&units));
+        let surface = text(surface);
+        let format = text(format);
+        if event_name == "copy"
+            && meme_id.is_some()
+            && let Some(place @ ("reply_picker" | "reply_article")) = surface.as_deref()
+            && let Some(tone @ ("meme" | "plain")) = format.as_deref()
+        {
+            identity.extend(format!(":{place}:{tone}").encode_utf16());
+        }
         let mut dedupe_key: Vec<u16> = format!("client:{session_id}:{event_name}:")
             .encode_utf16()
             .collect();
@@ -235,11 +247,10 @@ impl EventFields {
         dedupe_key.extend(format!(":{minute}").encode_utf16());
         dedupe_key.truncate(MAX_DEDUPE_KEY_UNITS);
 
-        let text = |units: Option<Vec<u16>>| units.map(|units| String::from_utf16_lossy(&units));
         Some(Self {
             meme_id,
-            surface: text(surface),
-            format: text(format),
+            surface,
+            format,
             locale: text(locale),
             path: text(path),
             dedupe_key: String::from_utf16_lossy(&dedupe_key),
@@ -519,6 +530,22 @@ mod tests {
                 "{body}"
             );
         }
+    }
+
+    #[test]
+    fn each_reply_tone_has_one_key_per_article_surface_and_minute() {
+        let key = |place: &str, tone: &str| {
+            dedupe_key(&format!(
+                r#"{{"params":{{"meme_id":"{MEME}","surface":"{place}","format":"{tone}"}}}}"#
+            ))
+        };
+        assert_eq!(
+            key("reply_picker", "meme"),
+            format!("client:{SESSION}:copy:{MEME}:reply_picker:meme:29924000")
+        );
+        assert_ne!(key("reply_picker", "plain"), key("reply_picker", "meme"));
+        assert_ne!(key("reply_article", "plain"), key("reply_picker", "plain"));
+        assert_eq!(key("reply_picker", "other"), key("legacy", "plain"));
     }
 
     #[test]

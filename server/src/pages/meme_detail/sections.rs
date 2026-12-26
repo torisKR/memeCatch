@@ -22,6 +22,7 @@ pub struct Blocks {
     pub sources: Markup,
     pub editorial: Markup,
     pub related: Markup,
+    pub next_example: Markup,
 }
 
 /// `public_sources` is `delivery.publicSources`; `reviewed` the content
@@ -66,8 +67,21 @@ pub async fn blocks(
         });
         (work, hub.map(|_| format!("/works/{}", work.slug)))
     });
+    let next_example = directory
+        .as_deref()
+        .filter(|_| meme.safety_level != "red" && meme.doc_class != "event")
+        .map(|catalog| {
+            crate::pages::records::next_example(
+                catalog,
+                &meme.short_id,
+                &meme.category,
+                meme.origin_year,
+            )
+        })
+        .unwrap_or_default();
     Blocks {
         work,
+        next_example,
         passport: passport::section(passport.as_ref(), "ko"),
         sources: sources::list(meme, public_sources, OffsetDateTime::now_utc()),
         editorial: sources::editorial(&sources::Editorial {

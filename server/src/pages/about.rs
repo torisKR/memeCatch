@@ -48,7 +48,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     )
 }
 
-pub const REVISED_ON: &str = "2026-12-26";
+pub const REVISED_ON: &str = "2026-12-27";
 const DESCRIPTION: &str = "밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다. 공식 영상과 출처를 대조해 뜻·유래를 기록하고, 사용 안전 신호에는 판단 근거를 함께 표시합니다.";
 const LINK: &str = "text-accent-text underline underline-offset-2";
 const SECTION: &str = "space-y-3";
@@ -85,15 +85,15 @@ fn main(count: Option<usize>) -> Markup {
                         h2 class=(HEADING) { "어떻게 만드나" }
                         ol class="list-decimal space-y-1.5 pl-5" {
                             li { "실제 쓰임을 살펴 밈 후보를 고릅니다." }
-                            li { "공식 채널에서 원본 장면과 화질을 확인합니다." }
-                            li { "독립된 출처 두 곳 이상을 대조합니다." }
+                            li { "원본 장면을 찾고, 다른 영상으로 소개할 때는 어떤 장면인지 설명합니다." }
+                            li { "원 게시물과 보도 자료를 대조하고 확인하지 못한 부분을 구분합니다." }
                             li { "뜻과 유래를 쓰고 사용 안전 신호와 그 근거를 표시합니다." }
-                            li { "설명과 출처, 영상이 공개 조건을 충족하면 공개합니다. 검토 기록이 있는 문서에는 검토일을 표시합니다." }
+                            li { "확인된 내용과 출처를 공개합니다. 대화 예문은 실제 사용 기록과 구분하고 검토 기록이 있는 문서는 검토일을 표시합니다." }
                         }
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "AI를 어디에 쓰나" }
-                        p { "자료 검색과 글·번역 초안에 AI를 활용합니다. 확인된 오류는 원문을 대조해 고치고 정정 기록에 남깁니다." }
+                        p { "자료 검색과 글·번역·대화 예문 초안에 AI를 활용합니다. 확인된 오류는 원문을 대조해 고치고 정정 기록에 남깁니다." }
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "외부 자료" }

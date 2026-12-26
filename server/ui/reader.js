@@ -84,6 +84,20 @@
   }
 }
 
+// The explore shortcuts stay outside the replaceable grid and never reorder it.
+for (const row of document.querySelectorAll("[data-browse-replies]")) {
+  const items = [...row.querySelectorAll("[data-browse-example]")];
+  const next = row.querySelector("[data-browse-next]");
+  if (!next || items.length < 2) continue;
+  let index = 0;
+  next.hidden = false;
+  next.addEventListener("click", () => {
+    items[index].hidden = true;
+    index = (index + 1) % items.length;
+    items[index].hidden = false;
+  });
+}
+
 // Switch only between complete, published conversations. Without JS the
 // first example, the article links and every year of the archive still work.
 for (const picker of document.querySelectorAll("[data-reply-picker]")) {
@@ -99,16 +113,34 @@ for (const picker of document.querySelectorAll("[data-reply-picker]")) {
     const choices = examples.filter((el) => el.dataset.reply === scene);
     if (!choices.length) return;
     active = scene;
-    const index = ((positions.get(scene) || 0) + advance) % choices.length;
+    const index = ((positions.get(scene) || 0) + advance + choices.length) % choices.length;
     positions.set(scene, index);
     for (const tab of tabs) tab.setAttribute("aria-pressed", String(tab.dataset.scene === scene));
     for (const el of examples) el.hidden = el !== choices[index];
     position.textContent = (index + 1) + " / " + choices.length;
     foot.hidden = choices.length < 2;
   };
-  for (const tab of tabs) tab.addEventListener("click", () => show(tab.dataset.scene));
-  next.addEventListener("click", () => show(active, 1));
+  const select = (scene, delta) => {
+    show(scene, delta);
+    const key = examples.find((el) => !el.hidden)?.dataset.replyKey;
+    if (key && picker.id === "replies" && location.pathname === "/records") {
+      history.replaceState(history.state, "", "#reply-" + key);
+    }
+  };
+  const fromAddress = () => {
+    const target = examples.find((el) => el.dataset.replyKey && location.hash === "#reply-" + el.dataset.replyKey);
+    if (!target) return;
+    const scene = target.dataset.reply;
+    positions.set(scene, examples.filter((el) => el.dataset.reply === scene).indexOf(target));
+    show(scene);
+    picker.scrollIntoView?.({ block: "start" });
+  };
+  for (const tab of tabs) tab.addEventListener("click", () => select(tab.dataset.scene));
+  next.addEventListener("click", () => select(active, 1));
+  picker.querySelector("[data-prev-reply]")?.addEventListener("click", () => select(active, -1));
   show(active);
+  fromAddress();
+  addEventListener("hashchange", fromAddress);
   picker.querySelector(".reply-tabs").hidden = false;
 }
 
@@ -117,9 +149,12 @@ for (const picker of document.querySelectorAll("[data-reply-picker]")) {
 for (const library of document.querySelectorAll("#usage-library")) {
   const tools = library.querySelector(".usage-tools");
   const input = tools.querySelector("input");
-  const types = tools.querySelector("select");
+  const types = tools.querySelector("[data-usage-type]");
+  const scenes = tools.querySelector("[data-usage-scene]");
   const status = library.querySelector("[data-match-count]");
-  const normalize = (value) => value.normalize("NFC").toLowerCase().replace(/\s+/g, "");
+  // Match common past-tense forms as in records/situation.rs.
+  const normalize = (value) => value.normalize("NFKC").toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, "").replace(/[었았]을/g, "을").replace(/했을/g, "할");
   const years = [...library.querySelectorAll("[data-usage-year]")].map((year) => ({
     year,
     count: year.querySelector("[data-year-count]"),
@@ -127,16 +162,20 @@ for (const library of document.querySelectorAll("#usage-library")) {
   }));
   let wasFiltering = false;
   const apply = () => {
-    const query = normalize(input.value);
-    const filtering = Boolean(query || types.value !== "all");
+    const words = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    const query = words.join("");
+    const filtering = Boolean(query || types.value !== "all" || scenes.value);
     let total = 0;
     for (const group of years) {
       const { year, entries, count } = group;
       if (!wasFiltering) group.expanded = year.open;
       let visible = 0;
       for (const { el, text } of entries) {
-        const matches = types.value === "all" || (types.value === "example" ? el.hasAttribute("data-example") : el.hasAttribute("data-mixed"));
-        el.hidden = !matches || !text.includes(query);
+        const typeMatches = types.value === "all" || (types.value === "mixed") === el.hasAttribute("data-mixed");
+        const sceneMatches = !scenes.value || el.dataset.use === scenes.value;
+        el.hidden = !typeMatches || !sceneMatches || !(text.includes(query) || words.every((word) => text.includes(word)));
+        const pair = el.querySelector(".usage-match");
+        if (pair) pair.hidden = el.hidden || !(query || scenes.value);
         if (!el.hidden) visible++;
       }
       count.textContent = String(visible);
@@ -144,14 +183,16 @@ for (const library of document.querySelectorAll("#usage-library")) {
       year.open = filtering ? visible > 0 : group.expanded;
       total += visible;
     }
-    status.textContent = !filtering ? "" : total ? "검색 결과 " + total + "편" : "맞는 기록이 없어요. 검색어를 줄이거나 자료 유형을 바꿔 보세요.";
+    status.textContent = !filtering ? "" : total ? "검색 결과 " + total + "편" : "맞는 기록이 없어요. 검색어를 줄이거나 필터를 초기화해 보세요.";
     wasFiltering = filtering;
   };
   input.addEventListener("input", apply);
   types.addEventListener("change", apply);
+  scenes.addEventListener("change", apply);
   tools.querySelector("[data-reset-usage]").addEventListener("click", () => {
     input.value = "";
     types.value = "all";
+    scenes.value = "";
     apply();
     input.focus();
   });

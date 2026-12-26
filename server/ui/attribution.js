@@ -1,6 +1,6 @@
 // components/attribution-tracker.tsx: once per session, where the visitor
 // came from. The rules are lib/attribution.ts itself (lib.attribution).
-{
+if (measureVisits) {
   const FIRST_TOUCH_KEY = "mc:attr:first";
   const SESSION_TOUCH_KEY = "mc:attr:session";
   const readTouch = (area, key) => {
@@ -34,6 +34,7 @@
   };
   if (sessionExpired) track("traffic_source", acquisition, "durable");
   whenGtagReady(() => {
+    if (!measureVisits) return;
     try {
       if (sessionTouch.source !== DIRECT_SOURCE) {
         window.gtag("set", {

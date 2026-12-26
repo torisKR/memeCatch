@@ -63,8 +63,14 @@ test.describe("install prompt on an iPhone", () => {
       const banner = page.getByRole("region", { name: "앱 설치 안내" });
       await expect(banner).toBeVisible();
       await expect(banner).toContainText("밈캐치를 홈 화면에");
-      // The banner takes the chat launcher's place.
-      await expect(page.getByRole("button", { name: "밈캐치 챗봇 열기" })).toHaveCount(0);
+      // The offer follows the article in normal flow. It cannot cover
+      // text, playback or consent controls, and chat remains available.
+      await expect(banner).toHaveCSS("position", "static");
+      expect(await banner.evaluate((el) =>
+        el.previousElementSibling?.matches("main") &&
+        el.getBoundingClientRect().top >= el.previousElementSibling.getBoundingClientRect().bottom - 1
+      )).toBe(true);
+      await expect(page.getByRole("button", { name: "밈캐치 챗봇 열기" })).toBeVisible();
 
       await banner.getByRole("button", { name: "방법 보기" }).click();
       const sheet = page.getByRole("dialog", { name: "홈 화면에 추가하는 방법" });

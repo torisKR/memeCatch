@@ -79,8 +79,8 @@ pub fn login_gate(frame: &Frame) -> Markup {
 pub fn install_prompt() -> Markup {
     html! {
         template data-pwa-banner {
-            div role="region" data-pwa-install-banner aria-label="앱 설치 안내" class="fixed inset-x-0 bottom-16 z-50 px-4 md:bottom-4" style="padding-bottom:env(safe-area-inset-bottom)" {
-                div class="glass-panel hover-glow-flame mx-auto flex max-w-lg items-center gap-3 rounded-2xl p-3 shadow-lg" {
+            div role="region" data-pwa-install-banner aria-label="앱 설치 안내" class="mx-auto w-full px-4" {
+                div class="glass-panel mx-auto flex max-w-lg items-center gap-3 rounded-2xl p-3" {
                     span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent" { (svg("h-6 w-6", DOWNLOAD)) }
                     p class="min-w-0 flex-1 text-base leading-snug" {
                         strong class="font-semibold" { "밈캐치를 홈 화면에" }

@@ -65,6 +65,7 @@ const LIB_MODULES = {
 // core.js defines what the others share.
 const UI_FILES = [
   "core.js",
+  "ads.js",
   "page.js",
   "attribution.js",
   "menu.js",

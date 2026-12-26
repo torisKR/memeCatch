@@ -6,6 +6,9 @@
 //! data is not drawn.
 
 use maud::{Markup, html};
+use serde::Deserialize;
+use std::collections::HashMap;
+use std::sync::LazyLock;
 
 use super::sources::{HOUSE_ORIGINAL_LABEL, origin_year_label};
 use super::{MemeDocument, UsageExample};
@@ -64,6 +67,8 @@ pub struct DetailView<'a> {
     pub path: &'a str,
     pub usage_video: Option<&'static records::Video>,
     pub usage_examples: &'a [UsageExample],
+    pub review: Option<Recorded>,
+    pub conversation: Option<&'static records::Conversation>,
     /// JSON-LD blocks, in page order.
     pub json_ld: Markup,
     /// `ContextNav`, from the request's query.
@@ -98,6 +103,37 @@ pub fn origin_repeats_meaning(origin: &str, description: &str) -> bool {
                 .eq(description.chars().take(ORIGIN_PREFIX_CHARS)))
 }
 
+#[derive(Deserialize)]
+struct CautionReading {
+    title: String,
+    question: String,
+    reading: String,
+    label: String,
+    href: String,
+}
+
+static CAUTION_READINGS: LazyLock<HashMap<String, CautionReading>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!(
+        "../../../../data/editorial/caution-readings.json"
+    ))
+    .expect("valid caution readings")
+});
+
+fn caution_reading(id: &str, title: &str) -> Markup {
+    let Some(note) = CAUTION_READINGS.get(id).filter(|n| n.title == title) else {
+        return html! {};
+    };
+    html! {
+        aside class="usage-reading" data-caution-reading {
+            h3 { (kit::lead(Icon::BookOpen, &note.question)) }
+            p data-korean-body class=(BODY) { (note.reading) }
+            a class="font-semibold text-accent-text underline underline-offset-4" href=(note.href) target="_blank" rel="noopener noreferrer" {
+                (note.label) " ↗"
+            }
+        }
+    }
+}
+
 pub fn main(view: &DetailView<'_>) -> Markup {
     let meme = view.meme;
     let usage_note = meme
@@ -111,9 +147,11 @@ pub fn main(view: &DetailView<'_>) -> Markup {
     let origin = (!meme.origin.trim().is_empty()
         && !origin_repeats_meaning(&meme.origin, &meme.description))
     .then_some(meme.origin.as_str());
+    let sensitive = meme.safety_level == "red";
     let records = recorded(view.usage_examples).count();
-    let review = Recorded::from_examples(&meme.short_id, view.usage_examples);
-    let recommended = review.is_some() && meme.safety_level != "red";
+    let show_examples = !sensitive && view.usage_examples.iter().any(|e| e.record.is_none());
+    let review = &view.review;
+    let conversation = view.conversation;
     html! {
         main class="mx-auto max-w-site px-4 py-5 pb-14" data-meme-id=(meme.id) {
             (view.json_ld)
@@ -136,6 +174,10 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                         }
                         @if meme.is_house_original() {
                             p class="mt-1.5 text-sm font-semibold text-foreground" { (HOUSE_ORIGINAL_LABEL) }
+                        } @else if meme.is_curated_clip() {
+                            p class="mt-1.5 text-sm font-semibold text-foreground" data-clip-credit {
+                                "클립 선정·해설은 밈캐치가 맡았습니다. 출처에 적힌 채널은 영상을 게시한 곳이며 최초 촬영자는 확인하지 못했습니다."
+                            }
                         }
                         @if let Some(origin) = origin {
                             p data-korean-body class=(BODY) { (origin) }
@@ -145,19 +187,32 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                 @if let Some((work, hub)) = &view.blocks.work {
                     (works::work_block(work, hub.as_deref()))
                 }
-                @if usage_note.is_some() || !view.usage_examples.is_empty() {
+                @if conversation.is_some() || usage_note.is_some() || records > 0 || show_examples {
                     section aria-labelledby="meme-usage" data-detail-order="usage" class="space-y-3" {
-                        h2 id="meme-usage" class=(HEADING) { (kit::lead(Icon::MessageCircle, if records > 0 && review.is_none() { "관련 기록" } else { "이렇게 써요" })) }
-                        @if recommended { (records::detail_example(&meme.short_id)) }
-                        @if let Some(feature) = &review {
+                        h2 id="meme-usage" class=(HEADING) { (kit::lead(Icon::MessageCircle, if sensitive { "사건을 전할 때" } else if conversation.is_some() { "이렇게 써요" } else if records > 0 && review.is_none() { "관련 기록" } else { "쓰임과 맥락" })) }
+                        @if sensitive { (caution_reading(&meme.short_id, &meme.title)) }
+                        @if let Some(c) = conversation { (records::detail_example(&meme.id, c)) }
+                        @if conversation.is_some() && review.is_none() && records > 0 {
+                            h3 class="font-bold" { "관련 기록" }
+                        }
+                        @if let Some(feature) = review {
                             div class="usage-reading" {
                                 h3 { (kit::lead(Icon::Quote, "다른 자리에서 이렇게 쓰였어요")) }
                                 p { (feature.reading) }
-                                @if let Some((example, record)) = recorded(view.usage_examples).find(|(_,r)| r.url == feature.source) {
+                                @let example = &view.usage_examples[feature.featured_index];
+                                @if let Some(record) = &example.record {
                                     blockquote cite=(record.url) { (example.text) }
                                     a href=(record.url) target="_blank" rel="noopener noreferrer" {
                                         (kit::icon(Icon::Link, "size-4"))
                                         (record.place) " · " (record.observed_on.replace('-', "."))
+                                    }
+                                    @if let Some(link) = records::reprint(&meme.short_id, &record.url) {
+                                        div {
+                                            a href=(link.url) target="_blank" rel="noopener noreferrer" data-reprint {
+                                                (kit::icon(Icon::Link, "size-4"))
+                                                (link.label)
+                                            }
+                                        }
                                     }
                                 }
                                 @if let Some(video) = view.usage_video {
@@ -172,22 +227,29 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                         @if records > 0 {
                             p class="flex items-center gap-1.5 text-sm font-semibold text-muted" data-usage-basis {
                                 (kit::icon(Icon::Eye, "size-4"))
-                                "공개 기록 " (records) "건 · 긴 제목은 일부만 인용"
+                                span {
+                                    @if let Some(feature) = review {
+                                        "출처 " (feature.count) "개 · "
+                                    }
+                                    "공개 기록 " (records) "건 · 긴 제목은 일부만 인용"
+                                }
                             }
                         }
                         @if let Some(note) = usage_note {
                             p data-korean-body class=(BODY) { (note) }
                         }
-                        @if let Some(feature) = &review {
+                        @if let Some(feature) = review {
                             details class="usage-background" {
                                 summary { "나머지 공개 기록 보기" }
-                                (usage_records(view.usage_examples, Some(&feature.source)))
+                                (usage_records(view.usage_examples, Some(feature.featured_index)))
                             }
                         } @else {
                             (usage_records(view.usage_examples, None))
                         }
-                        (usage_examples(view.usage_examples))
-                        @if recommended {
+                        @if show_examples && conversation.is_none() {
+                            (usage_examples(view.usage_examples))
+                        }
+                        @if review.is_some() && !sensitive {
                             (kit::chip_link(Icon::BookCheck, records::PATH, "상황별 예문과 다른 밈의 기록"))
                         }
                     }
@@ -205,6 +267,7 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                 (view.blocks.sources)
                 (view.blocks.editorial)
                 (view.slots.1)
+                (view.blocks.next_example)
             }
             div class="mt-10" { (view.blocks.related) }
         }
@@ -245,7 +308,9 @@ fn answer_card(
         section aria-label="정답 카드" class="answer-card-in rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-8" {
             div class="flex items-start justify-between gap-3" {
                 h1 class="meme-detail-title-title min-w-0 flex-1 whitespace-normal text-3xl font-extrabold leading-[1.15] tracking-[-0.03em] md:text-5xl" { (meme.title) }
-                (copy_button(&format!("{}: {}", meme.title, meme.summary), "밈 명칭 및 요약 복사", CopyStyle::Pill))
+                @if meme.safety_level != "red" {
+                    (copy_button(&format!("{}: {}", meme.title, meme.summary), "밈 명칭 및 요약 복사", CopyStyle::Pill))
+                }
             }
             p id="meme-summary" data-korean-lead class="mt-1.5 text-lg leading-relaxed text-foreground [word-break:keep-all]" { (meme.summary) }
             (alias_line("별칭", &meme.aliases))
@@ -395,11 +460,13 @@ fn recorded(
 
 /// The uses that were seen: what was written and how it was meant, then the
 /// day and the page it can be checked on.
-fn usage_records(examples: &[UsageExample], featured: Option<&str>) -> Markup {
+fn usage_records(examples: &[UsageExample], featured: Option<usize>) -> Markup {
     html! {
         @if recorded(examples).next().is_some() {
             ul class="divide-y divide-border rounded-xl border border-border px-4" data-usage-records {
-                @for (example, record) in recorded(examples).filter(|(_,r)| Some(r.url.as_str()) != featured) {
+                @for (example, record) in examples.iter().enumerate().filter_map(|(i, e)| {
+                    (Some(i) != featured).then_some((e, e.record.as_ref()?))
+                }) {
                     li class="py-3" {
                         p class="font-medium" { (example.text) }
                         div class="flex flex-wrap items-center gap-x-3 text-sm text-muted" {
@@ -509,6 +576,51 @@ mod tests {
                 .into_string()
                 .contains("뜻·유래로 판단")
         );
+    }
+
+    #[test]
+    fn incident_guidance_is_sourced_and_never_a_copyable_recommendation() {
+        assert_eq!(CAUTION_READINGS.len(), 5);
+        for (id, item) in CAUTION_READINGS.iter() {
+            let body = caution_reading(id, &item.title).into_string();
+            assert!(body.contains("data-caution-reading"));
+            assert!(body.contains(&item.question) && body.contains(&item.reading));
+            assert!(item.href.starts_with("https://"));
+            assert!(!body.contains("data-copy"));
+            assert!(caution_reading(id, "renamed").into_string().is_empty());
+        }
+    }
+
+    #[test]
+    fn a_featured_use_does_not_hide_its_siblings_on_the_same_page() {
+        let mut examples = vec![UsageExample {
+            situation: "직접 작성".to_owned(),
+            text: "예문".to_owned(),
+            dialogue: vec![],
+            record: None,
+        }];
+        examples.extend((0..7).map(|index| UsageExample {
+            situation: format!("상황{index}"),
+            text: format!("사례{index}"),
+            dialogue: vec![],
+            record: Some(super::super::UsageRecord {
+                url: format!("https://news.example/{}", index % 3),
+                observed_on: "2025-05-08".to_owned(),
+                place: "신문".to_owned(),
+                reuse_note: (index == 3).then(|| "다른 사진을 넣어 장면을 바꿨다.".to_owned()),
+            }),
+        }));
+        let feature = Recorded::from_examples("test", &examples).unwrap();
+        assert_eq!(
+            (feature.count, feature.cases, feature.featured_index),
+            (3, 7, 4)
+        );
+        let rest = usage_records(&examples, Some(feature.featured_index)).into_string();
+        assert_eq!(rest.matches("<li ").count(), 6);
+        for i in 0..7 {
+            assert_eq!(rest.contains(&format!("사례{i}")), i != 3);
+        }
+        assert!(!rest.contains("예문"));
     }
 
     #[test]

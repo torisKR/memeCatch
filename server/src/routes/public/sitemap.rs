@@ -249,11 +249,34 @@ async fn build(state: &AppState) -> (Arc<Snapshot>, bool) {
         for (index, locale) in SEO_CONTENT_LOCALES.iter().enumerate() {
             entries[1 + index].last_modified = localized.modified.get(locale).copied();
         }
-        add_work_hubs(&site, &mut entries, &localized.work_memes);
-        if let Some(catalog) = directory::load(&state.pages, &state.db).await
-            && !records::recorded(&catalog).is_empty()
-        {
-            entries.push(Entry::new(site.absolute(records::PATH), "weekly", "0.7"));
+        let catalog = directory::load(&state.pages, &state.db).await;
+        add_work_hubs(
+            &site,
+            &mut entries,
+            &localized.work_memes,
+            catalog.as_deref(),
+            now,
+        );
+        if let Some(catalog) = catalog {
+            let recorded = records::recorded(&catalog);
+            if !recorded.is_empty() {
+                let last_modified = recorded
+                    .iter()
+                    .filter_map(|(item, _)| {
+                        let example = records::article_conversation(
+                            &item.short_id,
+                            &item.title,
+                            item.red,
+                            true,
+                        )?;
+                        valid_text_date(example.revised.as_deref()?, now)
+                    })
+                    .max();
+                entries.push(Entry {
+                    last_modified,
+                    ..Entry::new(site.absolute(records::PATH), "weekly", "0.7")
+                });
+            }
         }
         add_localized_explore(&site, &mut entries, explore_index, &localized);
     } else {
@@ -271,7 +294,13 @@ async fn build(state: &AppState) -> (Arc<Snapshot>, bool) {
 
 /// The work hubs the route serves: `works::is_public_hub` over the memes this
 /// sitemap lists.
-fn add_work_hubs(site: &Site<'_>, entries: &mut Vec<Entry>, listed: &HashSet<String>) {
+fn add_work_hubs(
+    site: &Site<'_>,
+    entries: &mut Vec<Entry>,
+    listed: &HashSet<String>,
+    catalog: Option<&directory::Catalog>,
+    now: i64,
+) {
     let hubs: Vec<&str> = works::hub_slugs()
         .filter(|slug| works::is_public_hub(slug, |id| listed.contains(id)))
         .collect();
@@ -283,11 +312,13 @@ fn add_work_hubs(site: &Site<'_>, entries: &mut Vec<Entry>, listed: &HashSet<Str
         ));
     }
     for slug in hubs {
-        entries.push(Entry::new(
-            site.absolute(&format!("/works/{slug}")),
-            "weekly",
-            "0.6",
-        ));
+        let last_modified = catalog
+            .and_then(|items| works::comparison_date(items, slug))
+            .and_then(|date| valid_text_date(date, now));
+        entries.push(Entry {
+            last_modified,
+            ..Entry::new(site.absolute(&format!("/works/{slug}")), "weekly", "0.6")
+        });
     }
 }
 
@@ -337,7 +368,7 @@ fn add_localized_explore(
 // published first and then by id (the tie-breaker of the TypeScript).
 fn page_sql() -> String {
     format!(
-        "select m.short_id, m.slug,
+        "select m.short_id, m.slug, m.title, m.safety_level::text = 'red' as red,
                 floor(extract(epoch from m.updated_at) * 1000)::bigint as updated_ms,
                 floor(extract(epoch from m.published_at) * 1000)::bigint as published_ms,
                 floor(extract(epoch from m.content_reviewed_at) * 1000)::bigint as reviewed_ms,
@@ -454,8 +485,18 @@ impl Memes<'_> {
             return Ok(());
         }
         if entries.len() < MAX_SITEMAP_URLS {
+            let example_date = records::article_conversation(
+                &short_id,
+                row.try_get("title")?,
+                row.try_get("red")?,
+                true,
+            )
+            .and_then(|example| example.revised.as_deref())
+            .and_then(|stamp| lastmod(js_date::parse_ms(stamp)));
             entries.push(Entry {
-                last_modified: lastmod(reviewed_ms).or_else(|| valid_ms(published_ms, self.now)),
+                last_modified: lastmod(reviewed_ms)
+                    .max(example_date)
+                    .or_else(|| valid_ms(published_ms, self.now)),
                 languages: languages.clone(),
                 ..Entry::new(self.site.absolute(&korean_path), "weekly", "0.8")
             });

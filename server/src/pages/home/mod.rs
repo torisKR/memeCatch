@@ -13,7 +13,6 @@ use axum::http::StatusCode;
 use axum::response::Response;
 use maud::{Markup, html};
 
-use super::ads::{self, Placement};
 use super::document::{self, Head, ShareImage, Site};
 use super::meme_card::CardMeme;
 use super::{directory, explore, html_cached, json_ld, path_and_query, records, weekly, works};
@@ -100,7 +99,9 @@ fn head(site: &Site, code: &'static str) -> Head {
         }),
         alternate_locales: true,
         edition: (!korean).then_some(code),
-        ads: korean.then_some(ads::Page::Home),
+        // The changing gallery contains external media. The account
+        // verification meta tag is independent of ad inventory.
+        ads: None,
         script: Some("home"),
         stylesheet: Some("home"),
         ..Head::default()
@@ -135,14 +136,11 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .flatten()
         .map(|(_, card)| card.clone())
         .collect();
-    let after_recent = html! {
-        (ads::slot(site, Placement::HomeAfterRecent, !cards.is_empty()))
-    };
     let main = html! {
         main class=(MAIN) {
             (json_ld::home_website(site, "", &seo.site_name, "ko", "/search"))
             (json_ld::home_glossary(site, "", json_ld::GLOSSARY_NAME, &seo.glossary_description, "ko"))
-            (front::view("ko", copy, data.weekly.as_ref(), &cards, records::home_section(catalog), after_recent, works_href))
+            (front::view("ko", copy, data.weekly.as_ref(), &cards, records::home_section(catalog), works_href))
         }
     };
     html_cached(

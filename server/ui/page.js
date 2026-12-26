@@ -2,66 +2,6 @@
 // block names the React component whose browser behaviour it replaces.
 const COPIED_MS = 2000;
 
-function observeAdSlots() {
-  const slots = [...document.querySelectorAll("main .ad-slot > ins.adsbygoogle")];
-  if (!slots.length || !("IntersectionObserver" in window)) return;
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting || document.visibilityState !== "visible") continue;
-      const ins = entry.target;
-      const slot = ins.parentElement;
-      observer.unobserve(ins);
-      ins.dataset.adRequested = "";
-      const status = new MutationObserver(() => {
-        // Keep the reserved height for a slot already in or above the viewport.
-        // Removing it there would move content the reader can see.
-        if (ins.dataset.adStatus === "unfilled" && slot.getBoundingClientRect().top >= window.innerHeight) {
-          slot.dataset.adCollapsed = "";
-        }
-        if (ins.dataset.adStatus === "filled") delete slot.dataset.adCollapsed;
-      });
-      status.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
-      (window.adsbygoogle ||= []).push({});
-    }
-  }, { rootMargin: "200px 0px" });
-  for (const ins of slots) observer.observe(ins);
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "visible") return;
-    for (const ins of slots) {
-      if (ins.dataset.adRequested !== undefined) continue;
-      observer.unobserve(ins);
-      observer.observe(ins);
-    }
-  });
-}
-
-// The document marks eligible pages. Staging and development never fetch ads.
-const adsClient = root.dataset.ads;
-const liveHost = location.protocol === "https:" && !location.port
-  && (location.hostname === "catchmeme.com" || location.hostname === "www.catchmeme.com");
-// Wait for this account before loading ads. A stale hint must not decide
-// the first page after login. On lookup failure, keep the ad-free hint.
-currentUser().then(() => {
-  const plus = root.dataset.plan === "plus" ||
-    (!root.dataset.plan && /(?:^|;\s*)mc_plus=1(?:;|$)/.test(document.cookie));
-  if (plus) {
-    for (const slot of document.querySelectorAll("main .ad-slot")) slot.remove();
-    return;
-  }
-  if (!adsClient || !liveHost) return;
-  const startAds = () => {
-    const loader = document.createElement("script");
-    loader.id = "adsense";
-    loader.async = true;
-    loader.crossOrigin = "anonymous";
-    loader.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsClient)}`;
-    loader.addEventListener("load", observeAdSlots, { once: true });
-    document.head.append(loader);
-  };
-  if (document.readyState === "complete") startAds();
-  else window.addEventListener("load", startAds, { once: true });
-});
-
 // `/plus?paid=1`: back from Groble's payment window before its webhook
 // (pages/plus.rs). Once the account has Plus the page is drawn again; the
 // page's own button stays for a browser where this gives up.
@@ -110,7 +50,7 @@ document.querySelector("[data-plus-compare]")?.addEventListener(
 
 // app/(default)/memes/[key]/view-tracker.tsx.
 const viewedMemeId = main?.dataset.memeId;
-if (viewedMemeId) {
+if (viewedMemeId && measureVisits) {
   track("meme_view", { meme_id: viewedMemeId });
   fetch("/api/memes/view", {
     method: "POST",
@@ -118,6 +58,8 @@ if (viewedMemeId) {
     body: JSON.stringify({ memeId: viewedMemeId }),
     keepalive: true,
   }).catch(() => {});
+}
+if (viewedMemeId) {
   try {
     const recent = JSON.parse(storage.get("localStorage", "mc_recent_memes") || "[]");
     storage.set("localStorage", "mc_recent_memes", JSON.stringify(
@@ -142,16 +84,22 @@ document.addEventListener("click", async (event) => {
     event.preventDefault();
     try {
       await navigator.clipboard.writeText(copy.dataset.copy);
-      const feedback = copy.closest(".reply-exchange")?.querySelector("[data-reply-status]");
+      const feedback = copy.closest("[data-reply-id]")?.querySelector("[data-reply-status]");
       if (feedback) {
         feedback.classList.add("sr-only");
-        feedback.textContent = "답장을 복사했어요.";
+        feedback.textContent = copy.dataset.replyFormat === "plain" ? "평소 말투를 복사했어요." : "밈 답장을 복사했어요.";
       }
-      track("copy", { meme_id: viewedMemeId, method: "clipboard" });
+      const reply = copy.closest("[data-reply-id]");
+      track("copy", reply ? {
+        meme_id: reply.dataset.replyId,
+        method: "clipboard",
+        surface: reply.closest("[data-reply-picker]") ? "reply_picker" : "reply_article",
+        format: copy.dataset.replyFormat,
+      } : { meme_id: viewedMemeId, method: "clipboard" });
       navigator.vibrate?.(15);
       flash(copy, "data-copied");
     } catch {
-      const feedback = copy.closest(".reply-exchange")?.querySelector("[data-reply-status]");
+      const feedback = copy.closest("[data-reply-id]")?.querySelector("[data-reply-status]");
       if (feedback) {
         feedback.classList.remove("sr-only");
         feedback.textContent = "복사할 수 없어요. 문장을 직접 선택해 주세요.";

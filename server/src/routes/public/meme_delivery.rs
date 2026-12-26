@@ -63,10 +63,13 @@ pub struct PreviewContent {
 pub struct ReviewedMediaSource {
     pub review_state: String,
     pub rights_basis: String,
+    #[serde(default)]
+    pub review_dated: bool,
     pub platform: String,
     pub external_id: Option<String>,
     pub canonical_url: String,
     pub embeddable: Option<bool>,
+    pub made_for_kids: Option<bool>,
     pub public_status: Option<String>,
     pub removed_at: Option<String>,
     pub last_checked_at: Option<String>,
@@ -712,6 +715,29 @@ pub(crate) fn gallery_video(
         && source_policy(content, sources, now_ms).access == Access::Default
 }
 
+/// The site's narrower ad policy is independent of playback. Permission
+/// must be recorded against this particular asset on this particular page.
+/// An embed-only record, unknown audience or conflicting review is a hold.
+pub(crate) fn video_with_ad_permission(
+    content: &PreviewContent,
+    sources: &[ReviewedMediaSource],
+    now_ms: i64,
+) -> bool {
+    let Some(exact) = ExactMatch::of(content) else {
+        return false;
+    };
+    gallery_video(content, sources, now_ms)
+        && sources.iter().filter(|s| exact.is_exact(s)).all(|s| {
+            s.review_dated
+                && s.made_for_kids == Some(false)
+                && s.rights_basis == "creator_permission"
+                && s.review_state == "approved"
+                && s.public_status.as_deref() == Some("public")
+                && s.embeddable == Some(true)
+                && s.removed_at.is_none()
+        })
+}
+
 /// `urlKey`: a social link by its platform and id, any other link as a URL.
 pub(crate) fn url_key(url: Option<&str>) -> Option<String> {
     let value = url.map(js::trim).filter(|value| !value.is_empty())?;
@@ -885,10 +911,12 @@ mod tests {
         let source = ReviewedMediaSource {
             review_state: "approved".into(),
             rights_basis: "official_embed".into(),
+            review_dated: true,
             platform: "youtube".into(),
             external_id: Some("hubTest0001".into()),
             canonical_url: "https://www.youtube.com/watch?v=hubTest0001".into(),
             embeddable: Some(true),
+            made_for_kids: Some(false),
             public_status: Some("public".into()),
             removed_at: None,
             last_checked_at: None,
@@ -896,6 +924,45 @@ mod tests {
         let allowed = |sources: &[ReviewedMediaSource]| gallery_video(&content, sources, 0);
         assert!(!allowed(&[]));
         assert!(allowed(std::slice::from_ref(&source)));
+        let ads = |rows: &[ReviewedMediaSource]| video_with_ad_permission(&content, rows, 0);
+        let permission = ReviewedMediaSource {
+            rights_basis: "creator_permission".into(),
+            ..source.clone()
+        };
+        assert!(!ads(&[]));
+        assert!(!ads(std::slice::from_ref(&source)));
+        assert!(ads(std::slice::from_ref(&permission)));
+        for denied in [
+            ReviewedMediaSource {
+                review_dated: false,
+                ..permission.clone()
+            },
+            ReviewedMediaSource {
+                made_for_kids: None,
+                ..permission.clone()
+            },
+            ReviewedMediaSource {
+                made_for_kids: Some(true),
+                ..permission.clone()
+            },
+            ReviewedMediaSource {
+                external_id: Some("hubTest0002".into()),
+                ..permission.clone()
+            },
+            ReviewedMediaSource {
+                removed_at: Some("2026-01-01".into()),
+                ..permission.clone()
+            },
+        ] {
+            assert!(!ads(std::slice::from_ref(&denied)));
+        }
+        assert!(!ads(&[
+            permission.clone(),
+            ReviewedMediaSource {
+                made_for_kids: Some(true),
+                ..permission
+            }
+        ]));
         for invalid in [
             ReviewedMediaSource {
                 external_id: Some("hubTest0002".into()),

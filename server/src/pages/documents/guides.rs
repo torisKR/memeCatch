@@ -1,4 +1,4 @@
-//! `GET /guides` and `GET /guides/{slug}` (`app/(default)/guides/`): five
+//! `GET /guides` and `GET /guides/{slug}` (`app/(default)/guides/`):
 //! articles with editorial additions and links checked against the public catalog.
 //! An unknown slug is the not-found document.
 
@@ -22,10 +22,10 @@ use crate::routes::public::labels::meme_path;
 
 const GUIDES_JSON: &str = include_str!("../../../i18n/guides.json");
 const REVISED_ON: &str = "2026-12-01";
-pub const LIST_REVISED_ON: &str = REVISED_ON;
+pub const LIST_REVISED_ON: &str = "2026-12-27";
 const AD_SECTION_CHARS: usize = 1_000;
 const LIST_TITLE: &str = "밈 가이드 — 안전한 쓰임과 원본 출처 확인";
-const LIST_DESCRIPTION: &str = "밈을 쓰기 전에 알아 두면 좋은 것들 — 사용 신호 읽는 법, 단톡방 점검, 한국 밈의 시대 변화, 출처 확인, 숏폼 챌린지의 권리 문제를 정리한 밈캐치 가이드입니다. 실제 밈 문서와 함께 읽어 보세요.";
+const LIST_DESCRIPTION: &str = "친구의 별명, 팬덤 용어, 짤에 붙일 문구를 상황별로 비교해 보세요. 같은 농담도 친구와 직장 동료가 다르게 받아들이는 이유를 예문으로 풀고, 영상의 원래 출처와 숏폼 챌린지의 권리도 살펴봅니다.";
 const LINK: &str = "text-accent-text underline underline-offset-2";
 
 #[derive(Deserialize)]
@@ -45,6 +45,16 @@ struct Section {
     heading: String,
     paragraphs: Vec<String>,
     links: Option<Vec<GuideLink>>,
+    practice: Option<Practice>,
+}
+
+#[derive(Deserialize)]
+struct Practice {
+    former_id: String,
+    question: String,
+    reply: String,
+    reason: String,
+    reference: Source,
 }
 
 #[derive(Deserialize)]
@@ -91,8 +101,28 @@ static GUIDES: LazyLock<Vec<Guide>> = LazyLock::new(|| {
     for guide in &mut guides {
         apply_edits(guide);
     }
-    guides
+    let mut context: Vec<Guide> = serde_json::from_str(include_str!(
+        "../../../../data/editorial/context-guides.json"
+    ))
+    .expect("context guides parse");
+    context.extend(guides);
+    context
 });
+
+/// Only explicit, independently written answers have a destination here.
+/// Read no fields from a withdrawn article. The ordinary public row wins
+/// if an editor later republishes the topic.
+pub(crate) fn context_for(former_id: &str) -> Option<String> {
+    GUIDES.iter().find_map(|guide| {
+        let index = guide.sections.iter().position(|section| {
+            section
+                .practice
+                .as_ref()
+                .is_some_and(|p| p.former_id == former_id)
+        })?;
+        Some(format!("/guides/{}#guide-part-{}", guide.slug, index + 1))
+    })
+}
 
 fn apply_edits(guide: &mut Guide) {
     for paragraph in guide
@@ -108,7 +138,7 @@ fn apply_edits(guide: &mut Guide) {
         } else if paragraph.contains("‘이 판정의 근거’") {
             "친한 친구 사이에서 통하는 표현도 직장에서는 다르게 들릴 수 있습니다. 상세 문서에는 판정이 다른 상황의 신호를 표시합니다. 같은 표현이라도 상대와 대화의 목적을 함께 살펴보세요."
         } else if paragraph.contains("‘출처 확인 중’ 표시") {
-            "밈캐치는 공식 장면과 독립된 출처 두 곳 이상을 확인한 문서만 공개합니다. 원본을 알고 있거나 출처 오류를 발견했다면 문의 페이지의 정정 제보로 알려 주세요."
+            "밈캐치는 원본 장면과 나중에 따라 한 장면을 구분하고, 문서마다 확인한 자료를 표시합니다. 원본을 알고 있거나 출처 오류를 발견했다면 문의 페이지의 정정 제보로 알려 주세요."
         } else {
             continue;
         };
@@ -138,6 +168,7 @@ fn apply_edits(guide: &mut Guide) {
             heading: (*heading).to_owned(),
             paragraphs: vec![(*paragraph).to_owned()],
             links: None,
+            practice: None,
         }));
 }
 
@@ -154,7 +185,7 @@ pub async fn list(State(state): State<AppState>, request: Request) -> Response {
         main class="mx-auto max-w-site px-4 pb-16 pt-10" {
             div class="max-w-3xl" {
                 h1 class="page-title" { "밈캐치 가이드" }
-                p class="page-lede" { "밈의 원본 출처를 확인하고, 대화에서 표현을 쓰기 전에 점검하는 방법을 정리했습니다." }
+                p class="page-lede" { "친구에게 건넬 말을 직접 골라 보세요. 밈캐치가 쓴 예문과 표현이 실제로 쓰인 자료를 함께 읽을 수 있습니다." }
                 p class="mt-2 text-sm text-muted" { (revision_date(LIST_REVISED_ON)) }
                 ul class="mt-10 space-y-6" {
                     @for guide in GUIDES.iter() {
@@ -163,6 +194,17 @@ pub async fn list(State(state): State<AppState>, request: Request) -> Response {
                                 a class="underline decoration-transparent underline-offset-4 hover:decoration-current" href=(format!("/guides/{}", guide.slug)) { (guide.title) }
                             }
                             p class="mt-1.5 text-base leading-relaxed text-muted" { (guide.description) }
+                            @if guide.sections.iter().any(|s| s.practice.is_some()) {
+                                ul class="context-links" {
+                                    @for (i, section) in guide.sections.iter().enumerate() {
+                                        li {
+                                            a href=(format!("/guides/{}#guide-part-{}", guide.slug, i + 1)) {
+                                                (section.heading.split([',', '—']).next().unwrap_or(&section.heading).trim())
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -246,6 +288,22 @@ fn article_main(site: &Site, guide: &Guide, path: &str, public_memes: &[Item]) -
                         @for paragraph in &section.paragraphs {
                             p class="mt-3 text-base leading-relaxed" { (paragraph) }
                         }
+                        @if let Some(task) = &section.practice {
+                            div class="context-practice" {
+                                p { (task.question) }
+                                details {
+                                    summary { "밈캐치 예문과 풀이" }
+                                    p class="context-reply" { (task.reply) }
+                                    p { (task.reason) }
+                                }
+                            }
+                            p class="context-source" {
+                                (task.reference.publisher) " · "
+                                a class=(LINK) href=(task.reference.url) target="_blank" rel="noopener noreferrer" {
+                                    (task.reference.title)
+                                }
+                            }
+                        }
                         @let links: Vec<_> = section.links.iter().flatten()
                             .filter_map(|link| guide_link(&link.href, public_memes).map(|href| (href, &link.label)))
                             .collect();
@@ -304,8 +362,29 @@ mod tests {
     use super::*;
 
     #[test]
+    fn each_former_address_lands_on_one_sourced_example() {
+        let mut seen = std::collections::HashSet::new();
+        for guide in GUIDES.iter() {
+            for (i, section) in guide.sections.iter().enumerate() {
+                let Some(p) = &section.practice else {
+                    continue;
+                };
+                assert!(seen.insert(&p.former_id));
+                assert!(p.reference.url.starts_with("https://"));
+                assert!(!p.reply.is_empty() && !p.reason.is_empty());
+                assert_eq!(
+                    context_for(&p.former_id),
+                    Some(format!("/guides/{}#guide-part-{}", guide.slug, i + 1))
+                );
+            }
+        }
+        assert_eq!(seen.len(), 13);
+        assert!(context_for("unknown1").is_none());
+    }
+
+    #[test]
     fn guides_only_emit_meme_links_with_a_public_catalog_match() {
-        assert_eq!(GUIDES.len(), 5);
+        assert_eq!(GUIDES.len(), 8);
         assert!(GUIDES.iter().all(|guide| !guide.sections.is_empty()));
         let public = [Item {
             id: "fixture".to_owned(),

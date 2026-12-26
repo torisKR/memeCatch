@@ -4,7 +4,7 @@ use super::dates;
 
 pub const NAME: &str = "토리스";
 pub const URL: &str = "/about#editor";
-pub const GITHUB: &str = "https://github.com/toris-dev";
+pub const GITHUB: &str = "https://github.com/torisKR";
 pub const ROLE: &str = "밈캐치 편집자";
 
 pub fn byline(published: Option<&str>, reviewed: Option<&str>) -> Markup {

@@ -139,20 +139,36 @@ fn cited_with<'a>(
 /// publisher and when it was collected. Nothing without a source.
 pub fn list(meme: &MemeDocument, sources: &[SourceRow], now: OffsetDateTime) -> Markup {
     let items = cited(sources, now);
+    let revision = super::revisions::get(meme).filter(|r| r.reference.is_some());
     if items.is_empty() {
         return html! {};
     }
     html! {
         section aria-labelledby="meme-sources" data-detail-order="sources" {
             h2 id="meme-sources" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::Link, "출처")) }
+            @if let Some(reference) = revision.and_then(|r| r.reference.as_ref()) {
+                div class="mt-3" data-review-reference {
+                    a href=(reference.href) class="font-semibold text-accent-text underline underline-offset-4" target="_blank" rel="noopener noreferrer" {
+                        (reference.title) " ↗"
+                    }
+                    p class="mt-1 text-sm text-muted" { (reference.publisher) " · 맥락 확인 자료" }
+                }
+            }
             ol class="mt-2 divide-y divide-border" {
                 @for (index, item) in items.iter().enumerate() {
                     li class="flex gap-3 py-2" {
                         span aria-hidden="true" class="stat-mono shrink-0 pt-3 text-xs text-muted" { (format!("{:02}", index + 1)) }
                         div class="min-w-0 flex-1" data-track="meme_source_opened" data-track-short-id=(meme.short_id) data-track-platform=(source_platform(None, Some(item.url)).unwrap_or("other")) {
-                            a href=(item.url) target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1 font-medium underline decoration-border underline-offset-2 [overflow-wrap:anywhere] hover:decoration-accent" {
-                                (item.title)
-                                span aria-hidden="true" class="text-xs" { "↗" }
+                            @if revision.is_some_and(|r| r.archive_source && r.source == item.url) {
+                                p class="mt-2 font-medium" { (item.title) }
+                                p class="text-sm text-muted" data-archived-clip { "처음 수집한 쇼츠 · 2026년 12월 27일에 공개 정보를 다시 확인할 수 없어 링크를 뺐습니다." }
+                            } @else if meme.is_house_original() && item.url.ends_with(&meme.path()) {
+                                p class="mt-2 font-medium" { "밈캐치 제작 카드 · 문구와 그림은 이 글에서 확인할 수 있어요." }
+                            } @else {
+                                a href=(item.url) target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1 font-medium underline decoration-border underline-offset-2 [overflow-wrap:anywhere] hover:decoration-accent" {
+                                    (item.title)
+                                    span aria-hidden="true" class="text-xs" { "↗" }
+                                }
                             }
                             p class="flex flex-wrap items-center gap-x-2 text-sm text-muted" {
                                 span { (item.publisher) }

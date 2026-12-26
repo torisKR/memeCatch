@@ -1,5 +1,7 @@
 //! Editorial work facts and verified short-id associations shipped with the app.
 
+mod readings;
+
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
@@ -196,6 +198,11 @@ fn public_memes<'a>(catalog: &'a [Item], slug: &str) -> Vec<&'a Item> {
         .collect()
 }
 
+/// Only an actual, currently visible comparison has an editorial update date.
+pub fn comparison_date(catalog: &[Item], slug: &str) -> Option<&'static str> {
+    readings::comparison(slug, &public_memes(catalog, slug)).map(|_| readings::UPDATED)
+}
+
 /// Whether the directory makes any work hub public.
 pub fn any_public_hub(catalog: &[Item]) -> bool {
     let listed: HashSet<&str> = catalog.iter().map(|item| item.short_id.as_str()).collect();
@@ -249,10 +256,15 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
             ul class="grid gap-2 sm:grid-cols-2" {
                 @for (work, count) in &hubs {
                     li {
+                        @let members = public_memes(&catalog, &work.slug);
+                        @let comparison = readings::comparison(&work.slug, &members);
                         a href=(format!("/works/{}", work.slug)) class="block h-full rounded-xl border border-border bg-surface p-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
                             span class="block text-base font-bold" { (kit::lead(Icon::Film, &work.title)) }
                             span class="mt-1 block text-sm text-muted" {
                                 (work.kind.label()) " · " (work.years) " · 밈 " (count) "개"
+                            }
+                            @if let Some(guide) = comparison {
+                                span class="mt-3 block text-base font-semibold text-accent-text" { (guide.question()) " →" }
                             }
                         }
                     }
@@ -291,16 +303,18 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[&Item]) -> Markup {
     let path = format!("/works/{}", work.slug);
     let title = format!("{}에서 나온 밈", work.title);
     let heading = format!("이 작품의 밈 {}개", memes.len());
+    let comparison = readings::comparison(&work.slug, memes);
+    let revised = comparison.as_ref().map(|_| readings::UPDATED);
     let head = Head {
         title: format!("{title} — 명대사·장면 모음"),
-        description: Some(format!(
+        description: Some(comparison.as_ref().map_or_else(|| format!(
             "{}에서 나온 밈 {}개를 작품 정보와 함께 정리했습니다. 작품의 제작 정보와 그 근거를 확인하고, 각 밈 해설에서 원본 장면과 표현이 쓰이는 상황을 살펴보세요.",
             work.title,
             memes.len()
-        )),
+        ), |guide| guide.description().to_owned())),
         canonical: Some(path.clone()),
         article: true,
-        ads: Some(ads::Page::Work),
+        ads: comparison.as_ref().map(|_| ads::Page::Work),
         ..Head::default()
     };
     let main = html! {
@@ -308,17 +322,24 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[&Item]) -> Markup {
             @if work.kind == WorkKind::Film {
                 (json_ld::movie(site, &path, work))
             }
-            (json_ld::article(site, &path, &title, None, None))
+            (json_ld::article(site, &path, &title, None, revised))
             header class="space-y-3 rounded-2xl border border-border bg-surface p-4 sm:p-6" {
                 h1 class="page-title" { (title) }
                 @for title in work.original_title.iter().chain(&work.english_title) {
                     p class="text-base text-muted" { (title) }
                 }
-                // works.json records no writing or review date of the hub.
-                (editor::byline(None, None))
+                (editor::byline(None, revised))
                 (facts(work))
                 (attribution(work))
+                @if comparison.is_some() {
+                    nav class="context-links" aria-label="작품 안에서 이동" {
+                        a href="#work-question" { "세 장면 비교" }
+                        a href="#work-intro" { "배경과 출처" }
+                        a href="#work-memes" { (heading) }
+                    }
+                }
             }
+            @if let Some(guide) = &comparison { (guide.render()) }
             section aria-labelledby="work-intro" class="space-y-2" {
                 h2 id="work-intro" class="text-xl font-bold" { (kit::lead(Icon::BookOpen, "작품과 밈의 연결")) }
                 p class="text-base leading-relaxed" { (work.intro) }
@@ -348,7 +369,7 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[&Item]) -> Markup {
                     }
                 }
             }
-            (ads::slot(site, Placement::WorkAfterList, memes.len() >= MIN_AD_MEMES))
+            (ads::slot(site, Placement::WorkAfterList, comparison.is_some() && memes.len() >= MIN_AD_MEMES))
         }
     };
     document::page(site, &head, target, main)
@@ -473,9 +494,9 @@ mod tests {
     }
 
     #[test]
-    fn the_hub_slot_needs_six_memes() {
-        let work = lookup("friend-2001").unwrap();
-        let items: Vec<Item> = (0..MIN_AD_MEMES)
+    fn the_hub_slot_needs_a_comparison_and_six_memes() {
+        let work = lookup("gag-concert").unwrap();
+        let mut items: Vec<Item> = (0..MIN_AD_MEMES)
             .map(|n| Item {
                 id: format!("id-{n}"),
                 short_id: format!("short{n:03}"),
@@ -488,10 +509,21 @@ mod tests {
                 recorded: None,
             })
             .collect();
-        let memes: Vec<&Item> = items.iter().collect();
         let site = site(true);
+        let unreviewed: Vec<&Item> = items.iter().collect();
+        let no_comparison = hub(&site, "/works/gag-concert", work, &unreviewed).into_string();
+        assert!(!no_comparison.contains("work-after-list") && !no_comparison.contains("data-ads="));
+        for (item, (id, title)) in items.iter_mut().zip([
+            ("3z347zyd", "소는 누가 키울 거야"),
+            ("ymaywg3g", "생활의 발견 '여기서 이러시면 안됩니다'"),
+            ("3pedrmwc", "개그콘서트 달인"),
+        ]) {
+            item.short_id = id.to_owned();
+            item.title = title.to_owned();
+        }
+        let memes: Vec<&Item> = items.iter().collect();
         let page =
-            |count: usize| hub(&site, "/works/friend-2001", work, &memes[..count]).into_string();
+            |count: usize| hub(&site, "/works/gag-concert", work, &memes[..count]).into_string();
         assert!(page(MIN_AD_MEMES).contains(r#"data-ad-placement="work-after-list""#));
         assert!(!page(MIN_AD_MEMES - 1).contains("work-after-list"));
         assert!(page(MIN_HUB_MEMES).contains(r#"data-ads="ca-pub-"#));

@@ -124,18 +124,14 @@ body { letter-spacing: -0.015em; }
   [data-chat-prompt] { display: none; }
   [data-chat] #chat-panel { height: min(36rem, 100dvh - 6rem); max-height: none; }
 }
-:is(.home-page, main[data-gallery]) + [data-pwa-install-banner] {
-  position: static;
+[data-pwa-install-banner] {
   max-width: 36rem;
   margin: 0 auto 1.75rem;
   padding-inline: var(--page-gutter);
 }
-[data-pwa-install-banner] { pointer-events: none; }
-[data-pwa-install-banner] > div { pointer-events: auto; border-color: var(--rule); box-shadow: var(--raised); }
-:is(.home-page, main[data-gallery]) + [data-pwa-install-banner] > div { box-shadow: none; }
+[data-pwa-install-banner] > div { border-color: var(--rule); box-shadow: none; }
 [data-pwa-install-banner] [data-install] { border-radius: 0.875rem; }
 @media (max-width: 47.99rem) {
-  html[data-chrome="hidden"] body > [data-pwa-install-banner]:not(:focus-within) { visibility: hidden; }
   [data-pwa-install-banner] > div { gap: 0.35rem; padding: 0.35rem 0.35rem 0.35rem 0.8rem; }
   [data-pwa-install-banner] p, [data-pwa-install-banner] [data-install] { font-size: 0.9rem; }
   [data-pwa-install-banner] [data-install] { padding-inline: 0.75rem; }
@@ -917,6 +913,39 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 
 /* The reply on the left and a literal alternative beside it share one page.
    Only the invented exchange uses speech bubbles. Evidence sits in plain type. */
+.browse-replies, .other-reply {
+  display: flex; gap: .35rem 1.4rem; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  border-block: 1px solid var(--rule); padding-block: .65rem; overflow-wrap: anywhere;
+}
+.browse-replies { margin-top: .9rem; line-height: 1.5; }
+.browse-replies > div:first-child, .other-reply a:first-child { flex: 1 1 25rem; }
+.browse-replies :is(a,button,span:first-child), .browse-actions, .other-reply :is(a:nth-child(2),span) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .45rem; font-weight: 680;
+}
+.browse-replies [hidden] { display: none; }
+.browse-replies :is(a,button), .other-reply a:nth-child(2) { min-height: 2.75rem; }
+.browse-replies a[data-browse-example] { gap: .3rem .95rem; }
+.browse-replies span:first-child, .other-reply span {
+  font-size: .87rem; color: var(--accent-text); letter-spacing: -.012em;
+}
+.browse-replies span:nth-child(2), .other-reply p { font-size: .94rem; color: var(--muted); font-weight: 520; }
+.browse-replies strong, .other-reply strong { line-height: 1.55; letter-spacing: -.02em; font-weight: 770; }
+.browse-replies strong svg, .other-reply strong svg { display: inline-block; vertical-align: -.16em; }
+.browse-actions { gap: 1rem; }
+.browse-actions, .other-reply a:nth-child(2) { font-size: .91rem; }
+.browse-actions button { color: var(--muted); cursor: pointer; }
+.other-reply a:first-child { min-width: 0; }
+.other-reply strong { display: block; font-size: 1.1rem; margin-block: .22rem; }
+.browse-actions :is(a,button):hover, .browse-replies a:hover strong,
+.other-reply a:first-child:hover strong, .other-reply a:nth-child(2):hover {
+  text-decoration: underline; text-underline-offset: .22em; color: var(--accent-text);
+}
+@media (max-width: 44rem) {
+  .browse-replies { padding-block: .75rem 0; margin-top: .5rem; }
+  .browse-replies a[data-browse-example] { align-items: flex-start; flex-direction: column; }
+  .browse-actions { width: 100%; justify-content: space-between; }
+}
+
 #replies, #usage-library, .reply-detail, .usage-reading {
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -966,15 +995,21 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
   color: var(--control-ink); background: var(--control-tint);
   font-weight: 760; font-size: clamp(1.05rem, 1.4vw, 1.23rem); line-height: 1.5;
 }
-.reply-bubble button {
+.reply-example button {
   display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; min-height: 2.75rem;
   padding: .5rem; min-width: 2.75rem; gap: .3rem; border-radius: .7rem; font-size: .825rem; cursor: pointer;
 }
-.reply-bubble button:hover { background: rgb(255 255 255 / .44); }
-.reply-bubble button:focus-visible { outline-color: currentColor; }
+#content .reply-bubble button { color: var(--control-ink); background: rgb(255 255 255 / .74); }
+#content .reply-bubble button:hover, #content .reply-bubble button:focus-visible { background: white; outline-color: var(--control-ink); }
+.reply-example button:focus-visible { outline-color: currentColor; }
 .reply-advice h4 { font-size: .94rem; color: var(--accent-text); font-weight: 780; margin-bottom: .35rem; }
-.reply-advice h4 + p { font-size: 1.08rem; font-weight: 625; }
-.reply-advice p + p { margin-top: .65rem; }
+.reply-plain { display: flex; align-items: center; justify-content: space-between; gap: .55rem; }
+.reply-plain p { font-size: 1.08rem; font-weight: 625; }
+.reply-plain button { color: var(--accent-text); border: 1px solid var(--rule); }
+.reply-plain button:hover { background: var(--surface); }
+.reply-example [data-reply-status] { grid-column: 1/-1; }
+.reply-tip { margin-top: .65rem; line-height: 1.7; }
+.reply-example p, .usage-list :is(p, span) { overflow-wrap: anywhere; }
 .reply-foot { margin-top: 1.15rem; padding-top: .4rem; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .reply-foot button { color: var(--foreground); }
 .reply-detail .reply-example { grid-template-columns: 1fr; gap: 1.2rem; margin: 1rem 0 0; }
@@ -998,6 +1033,10 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 .usage-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(1.75rem,4vw,4rem); }
 .usage-list li { border-top: 1px solid var(--rule); }
 .usage-list a { display: flex; flex-direction: column; gap: .55rem; padding-block: 1.3rem; height: 100%; }
+.usage-prompt { font-weight: 660; }
+.usage-match { background: var(--surface-2); padding: .7rem 1rem; border-radius: .6rem; }
+.usage-match span { display: block; color: var(--accent-text); font-size: .83rem; font-weight: 730; }
+.usage-match span + span { margin-top: .5rem; }
 .usage-list strong { font-weight: 780; font-size: 1.2rem; letter-spacing: -.027em; }
 .usage-list a:hover strong { color: var(--accent-text); text-decoration: underline; text-underline-offset: .22em; }
 .usage-list .has-example { color: var(--accent-text); margin-inline-start: .55rem; font-weight: 680; font-size: .86rem; }
@@ -1006,7 +1045,9 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 @media (max-width: 44rem) {
   .reply-example, .usage-list { grid-template-columns: minmax(0,1fr); gap: 0; }
   .reply-advice { margin-top: 1.1rem; }
-  .reply-bubble button > span { display: none; }
+  .reply-example button > span { display: none; }
+  .usage-tools { gap: .5rem; }
+  .usage-tools select { flex: 1; min-width: 7rem; padding-inline: .45rem; font-size: .94rem; }
   .reply-tabs { column-gap: .85rem; }
   .reply-tabs button { font-size: .95rem; }
   .reply-sheet { padding-block: .65rem; }
@@ -1014,6 +1055,36 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
   .reply-detail .reply-example { gap: 0; }
   .usage-tools { gap: .6rem; }
   .usage-tools select { flex: 1; }
+}
+.context-links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+.context-links a, .context-source a {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  color: var(--accent-text); text-decoration: underline; text-underline-offset: .23em;
+}
+.context-practice {
+  margin-block: 1.4rem .45rem; padding: 1.1rem clamp(1rem, 4vw, 1.55rem);
+  border-inline-start: .2rem solid var(--accent);
+  background: var(--surface-2); border-radius: 0 .8rem .8rem 0;
+}
+.context-practice > p { font-weight: 700; }
+.context-practice summary { cursor: pointer; padding-block: .7rem; color: var(--accent-text); font-weight: 700; }
+.context-practice .context-reply { padding: .85rem 1rem; border-radius: .8rem; background: var(--surface); margin-bottom: .7rem; }
+.context-source { color: var(--muted); font-size: .925rem; }
+.work-comparison h2 { margin-top: .3rem; }
+.work-comparison ol { margin-top: 1.25rem; }
+.work-comparison li {
+  display: grid; grid-template-columns: 2rem minmax(0, 1fr);
+  gap: .8rem; padding: 1.2rem 0 .5rem; border-top: 1px solid var(--border);
+}
+.work-comparison li > span {
+  color: var(--accent-text); font-size: 1rem; padding-top: .13rem; font-weight: 750;
+}
+.work-comparison details { border-top: 1px solid var(--border); }
+.work-comparison .context-practice > p:last-of-type { font-weight: 400; margin-bottom: .7rem; }
+.work-comparison summary { min-height: 2.75rem; line-height: 1.65; }
+.work-comparison .context-links a { font-weight: 650; }
+@media (max-width: 420px) {
+  .work-comparison li { grid-template-columns: 1.4rem minmax(0, 1fr); gap: .6rem; }
 }
 [data-reply-status]:empty { display: none; }
 [data-reply-status]:not(.sr-only) { font-size: .9rem; color: var(--accent-text); }

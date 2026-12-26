@@ -726,12 +726,12 @@ fn preview_dialog(title: &str, preview: &SocialPreview, locale: &str) -> Markup 
     let (button, heading) = if korean {
         (
             format!("{provider} 영상 미리보기"),
-            format!("{provider} 공식 영상 미리보기"),
+            format!("{provider} 게시물 미리보기"),
         )
     } else {
         (
             format!("Preview {provider} video"),
-            format!("Official {provider} video preview"),
+            format!("{provider} post preview"),
         )
     };
     let (privacy, unavailable, close, source) = if korean {

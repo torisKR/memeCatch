@@ -14,8 +14,8 @@
         "how": "이렇게 만듭니다",
         "stepsLabel": "밈 문서를 만드는 순서",
         "steps": [
-          "공식 영상 확인",
-          "출처 2곳 대조",
+          "공개 자료 확인",
+          "출처 대조",
           "쓰임 판정",
           "정정 기록"
         ],
@@ -85,8 +85,8 @@
         "how": "How each page is made",
         "stepsLabel": "How a meme page is made",
         "steps": [
-          "Official video checked",
-          "Two sources compared",
+          "Find public sources",
+          "Compare accounts",
           "Usage rated",
           "Corrections logged"
         ],
@@ -140,6 +140,22 @@
           "comment": "Drama scenes",
           "challenge": "Challenge dances"
         }
+      },
+      "saved": {
+        "heading": "Did you save it, or did you love it?",
+        "scene": "A friend sends a few puppy photos and asks which one to print. You love the one of the pup asleep in a mixing bowl. How would you reply to that photo?",
+        "hint": "Both replies use the Korean word for “save”. Open them to see what each one tells your friend.",
+        "choices": [
+          {
+            "gloss": "Saved in my heart!",
+            "reason": "You’re telling your friend which picture won you over. The playful bit is where you saved it. A heart makes a much less practical photo album than a phone."
+          },
+          {
+            "gloss": "I saved the photo.",
+            "reason": "This answers a different question. If your friend wants a backup before deleting the file, this is the reassurance they need. It leaves them guessing which picture you liked best."
+          }
+        ],
+        "link": "Read the meaning and origin"
       }
     },
     "ja": {
@@ -156,8 +172,8 @@
         "how": "ページのつくり方",
         "stepsLabel": "ミームページができるまで",
         "steps": [
-          "公式動画を確認",
-          "出典を2つ照合",
+          "公開資料を確認",
+          "出典を照合",
           "使い方を判定",
           "訂正を記録"
         ],
@@ -211,6 +227,22 @@
           "comment": "ドラマシーン",
           "challenge": "チャレンジダンス"
         }
+      },
+      "saved": {
+        "heading": "「保存したよ」で、好きって伝わる？",
+        "scene": "友だちが子犬の写真を何枚も送ってきて「どれをプリントしよう？」。ボウルの中で眠る一枚にひと目ぼれ。なんて返す？",
+        "hint": "どちらも「保存」という言葉を使った返事です。例文を開いて、相手がどう受け取るか比べてみましょう。",
+        "choices": [
+          {
+            "gloss": "私の心に保存！",
+            "reason": "保存先をスマホから心に変えるだけで、「この一枚が大好き！」というおどけた返事に。お気に入りの写真に直接返信すると、どれを選んだのかも伝わります。"
+          },
+          {
+            "gloss": "写真、保存したよ。",
+            "reason": "これで伝わるのは、データを手元に残したこと。「元のファイル、もう消していい？」と聞かれたときにはぴったりですが、どの写真が好きかは伝わりません。"
+          }
+        ],
+        "link": "言葉の由来と使い方を読む"
       }
     },
     "zh": {
@@ -227,8 +259,8 @@
         "how": "我们如何编写",
         "stepsLabel": "梗页面的编写步骤",
         "steps": [
-          "核对官方视频",
-          "比对两个出处",
+          "查阅公开资料",
+          "比对出处",
           "判断用法",
           "记录更正"
         ],
@@ -282,6 +314,22 @@
           "comment": "电视剧场景",
           "challenge": "舞蹈挑战"
         }
+      },
+      "saved": {
+        "heading": "说“存好了”，能听出你喜欢哪张吗？",
+        "scene": "朋友发来几张小狗的照片，问你该洗哪一张。你一眼就相中了小狗窝在盆里睡着的那张。点开那张照片，你会怎么回？",
+        "hint": "两句韩语里都有“保存”的意思。点开例句，看看朋友从每句话里能读出什么。",
+        "choices": [
+          {
+            "gloss": "存进我心里了！",
+            "reason": "把存照片的地方从手机换成了心里，听起来就像在撒娇，说这张照片太招人喜欢了。直接回复那张图，朋友也就知道你选了哪张。"
+          },
+          {
+            "gloss": "照片我存好了。",
+            "reason": "这句话说的是你已经留了备份。如果朋友问能不能删原图，这样回答很合适。可要是朋友想听你选片，光说存好了，还是没说出你最喜欢哪张。"
+          }
+        ],
+        "link": "了解这句话的出处和用法"
       }
     },
     "zh-tw": {
@@ -298,8 +346,8 @@
         "how": "我們如何編寫",
         "stepsLabel": "迷因頁面的編寫步驟",
         "steps": [
-          "核對官方影片",
-          "比對兩個出處",
+          "查閱公開資料",
+          "比對出處",
           "判斷用法",
           "記錄更正"
         ],
@@ -353,6 +401,22 @@
           "comment": "電視劇場景",
           "challenge": "舞蹈挑戰"
         }
+      },
+      "saved": {
+        "heading": "「存好了」聽得出你最愛哪一張嗎？",
+        "scene": "朋友傳來幾張小狗的照片，問你想洗哪一張。你一眼就愛上小狗窩在攪拌盆裡睡著的那張。點選那張照片，你會怎麼回？",
+        "hint": "這兩句韓文都有「儲存」的意思。打開兩則回覆，比較朋友讀到時的感受。",
+        "choices": [
+          {
+            "gloss": "收藏在我心裡！",
+            "reason": "把照片從手機存進心裡，俏皮地說出你有多喜歡這張照片。直接引用那張照片回覆，朋友就知道你心目中的第一名是哪一張。"
+          },
+          {
+            "gloss": "照片我存好了。",
+            "reason": "這句話讓朋友知道你有留一份檔案。對方如果問「可以刪掉原圖了嗎？」就很適合這樣回答。可是朋友在挑照片，還是得再問一次你喜歡哪張。"
+          }
+        ],
+        "link": "了解這句話的由來和用法"
       }
     }
   }

@@ -9,6 +9,7 @@ use maud::{Markup, html};
 use super::copy::Copy;
 use super::localized;
 use crate::pages::editor;
+use crate::pages::i18n::Locale;
 use crate::pages::kit::{self, Icon};
 use crate::pages::labels::{self, SafetyLevel};
 use crate::pages::meme_card::{self, CardMeme};
@@ -234,6 +235,24 @@ fn entry(code: &str, copy: &Copy, works_href: Option<&str>) -> Markup {
     }
 }
 
+/// Real links complement the language preference control and remain
+/// usable before its script loads. Keep them out of the TV category dial.
+fn editions() -> Markup {
+    html! {
+        nav aria-labelledby="home-editions" class="mt-5 flex flex-wrap items-center gap-x-5 text-sm" {
+            h3 id="home-editions" class="font-bold text-muted" { "다른 언어로 읽기" }
+            div class="context-links" {
+                @for code in super::edition::EDITIONS {
+                    @let info = Locale::get(code).expect("known edition").info();
+                    a href=(localized(code, "/")) lang=(info.lang) hreflang=(info.lang) {
+                        (info.name)
+                    }
+                }
+            }
+        }
+    }
+}
+
 fn how(copy: &Copy) -> Markup {
     let f = &copy.front;
     let marks = [Icon::Film, Icon::Link, Icon::Scale, Icon::History];
@@ -270,6 +289,7 @@ pub fn view(
         @if let Some(weekly) = weekly { (weekly_section(weekly)) }
         @if let Some(cards) = recent { (recent_section(code, copy, cards)) }
         (entry(code, copy, works_href))
+        @if code == "ko" { (editions()) }
         (how(copy))
     }
 }
@@ -294,6 +314,27 @@ mod tests {
             if code != "ko" {
                 assert_eq!(page.matches(copy.front.browse.as_str()).count(), 1);
             }
+        }
+    }
+
+    #[test]
+    fn each_language_home_is_one_link_away_without_javascript() {
+        let korean = view(
+            "ko",
+            super::super::copy::copy("ko"),
+            None,
+            &[],
+            html! {},
+            None,
+        )
+        .into_string();
+        for code in super::super::edition::EDITIONS {
+            let info = Locale::get(code).unwrap().info();
+            let lang = &info.lang;
+            assert!(korean.contains(&format!(
+                r#"<a href="/{code}" lang="{lang}" hreflang="{lang}">{}<"#,
+                info.name
+            )));
         }
     }
 

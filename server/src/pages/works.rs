@@ -65,7 +65,7 @@ pub struct Work {
     pub facts_source: FactsSource,
     pub kmdb_id: Option<String>,
     pub intro: String,
-    pub intro_sources: Vec<String>,
+    pub intro_sources: Vec<FactsSource>,
     #[serde(default)]
     pub original_title: Option<String>,
     #[serde(default)]
@@ -84,7 +84,7 @@ struct Catalog {
 
 static CATALOG: LazyLock<Catalog> = LazyLock::new(|| {
     let catalog: Catalog = serde_json::from_str(FILE).expect("valid works.json");
-    assert_eq!(catalog.version, 1, "supported works catalog version");
+    assert_eq!(catalog.version, 2, "supported works catalog version");
     catalog
 });
 
@@ -344,9 +344,9 @@ fn hub(site: &Site, target: &str, work: &Work, memes: &[&Item]) -> Markup {
                 h2 id="work-intro" class="text-xl font-bold" { (kit::lead(Icon::BookOpen, "작품과 밈의 연결")) }
                 p class="text-base leading-relaxed" { (work.intro) }
                 ol aria-label="편집 소개 출처" class="list-decimal space-y-1 pl-5 text-sm text-muted" {
-                    @for (index, source) in work.intro_sources.iter().enumerate() {
+                    @for source in &work.intro_sources {
                         li {
-                            a href=(source) class="underline underline-offset-4 hover:text-foreground" { "편집 소개 출처 " (index + 1) }
+                            a href=(source.url) class="inline-block py-2 underline underline-offset-4 hover:text-foreground" { (source.label) }
                         }
                     }
                 }
@@ -433,8 +433,10 @@ mod tests {
                 );
                 assert!(!work.intro_sources.is_empty(), "{}", work.slug);
             }
-            for url in &work.intro_sources {
-                assert_eq!(url::Url::parse(url).unwrap().scheme(), "https");
+            let mut labels = HashSet::new();
+            for source in &work.intro_sources {
+                assert_eq!(url::Url::parse(&source.url).unwrap().scheme(), "https");
+                assert!(source.label.chars().count() >= 12 && labels.insert(&source.label));
             }
         }
         assert!(hub_slugs().count() >= 8);

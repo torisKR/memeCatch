@@ -19,6 +19,7 @@ use crate::pages::cache::Freshness;
 use crate::pages::cache::Keyed;
 use crate::pages::document::{self, Site};
 use crate::pages::i18n::Locale;
+use crate::pages::labels::SafetyLevel;
 use crate::pages::{html_in, meme_card, path_and_query};
 use crate::routes::public::js_date;
 use crate::routes::public::labels::meme_path;
@@ -86,6 +87,47 @@ fn deck(code: &'static str, available: &[LocalizedMeme]) -> Vec<Markup> {
         .collect()
 }
 
+/// Retire the example with its reviewed entry. The link follows the
+/// translated slug, including a future correction to it.
+fn practice(code: &'static str, available: &[LocalizedMeme]) -> Markup {
+    let lesson = copy::copy(code).saved.as_ref();
+    let entry = available.iter().find(|m| {
+        m.short_id == "t4n9can6"
+            && m.original_title == "내 마음속에 저장"
+            && m.card.safety_level == Some(SafetyLevel::Green)
+    });
+    match (lesson, entry) {
+        (Some(lesson), Some(entry)) => saved_exercise(
+            lesson,
+            &localized(code, &meme_path(&entry.short_id, &entry.slug)),
+        ),
+        _ => html! {},
+    }
+}
+
+fn saved_exercise(lesson: &copy::SavedExercise, href: &str) -> Markup {
+    let replies = ["내 마음속에 저장!", "사진 저장했어."];
+    html! {
+        section class="home-block work-comparison" aria-labelledby="home-practice" {
+            h2 id="home-practice" { (lesson.heading) }
+            p class="mt-3 max-w-3xl leading-relaxed" { (lesson.scene) }
+            div class="context-practice" data-edition-practice {
+                p class="text-sm text-muted" { (lesson.hint) }
+                @for (reply, choice) in replies.iter().zip(&lesson.choices) {
+                    details {
+                        summary {
+                            span lang="ko" { (reply) }
+                            " · " (choice.gloss)
+                        }
+                        p class="context-reply leading-relaxed" { (choice.reason) }
+                    }
+                }
+            }
+            div class="context-links" { a href=(href) { (lesson.link) " →" } }
+        }
+    }
+}
+
 /// The page's `@graph`: the edition's `WebSite` and its glossary.
 fn json_ld(site: &Site, code: &str) -> Markup {
     let seo = &copy::copy(code).seo;
@@ -144,7 +186,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let main = html! {
         main lang=(language) dir="ltr" class=(MAIN) {
             (json_ld(site, code))
-            (front::view(code, copy::copy(code), None, &deck(code, &available), html! {}, None))
+            (front::view(code, copy::copy(code), None, &deck(code, &available), practice(code, &available), None))
         }
     };
     html_in(
@@ -170,6 +212,27 @@ mod tests {
         // The curated Korean memes have no page under an edition's path.
         for code in EDITIONS {
             assert!(deck(code, &[]).is_empty());
+            assert!(practice(code, &[]).0.is_empty());
+        }
+    }
+
+    #[test]
+    fn editions_explain_the_tone_of_both_replies_in_their_own_language() {
+        assert!(copy::copy("ko").saved.is_none());
+        let mut headings = std::collections::HashSet::new();
+        for code in EDITIONS {
+            let saved = copy::copy(code).saved.as_ref().unwrap();
+            assert!(headings.insert(&saved.heading));
+            let href = format!("/{code}/memes/t4n9can6-local");
+            let body = saved_exercise(saved, &href).into_string();
+            assert!(body.contains(&format!("href=\"{href}\"")));
+            assert_eq!(body.matches("<details>").count(), 2);
+            assert_eq!(body.matches("lang=\"ko\"").count(), 2);
+            assert_ne!(saved.choices[0].reason, saved.choices[1].reason);
+            for choice in &saved.choices {
+                assert!(choice.reason.chars().count() >= 30);
+                assert!(body.contains(&choice.gloss));
+            }
         }
     }
 }

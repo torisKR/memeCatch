@@ -139,6 +139,7 @@ async fn about_and_editorial_have_no_stale_claims() {
             "편집자 검수를 거쳐 공개",
             "유행 단계를",
             "편집자가 최근에 확인한 용례",
+            "공식 영상과 출처를 대조해",
         ] {
             assert!(!response.body.contains(stale), "{path} contains {stale}");
         }
@@ -155,6 +156,28 @@ async fn about_and_editorial_have_no_stale_claims() {
         }
     }
     assert_eq!(editorial::corrections_for("nonexistent"), 0);
+    for short_id in ["up3myuuk", "repzdxn4", "fwrmfavf", "fwtxbkva", "u5gw45cb"] {
+        assert!(editorial::corrections_for(short_id) > 0);
+    }
+    for path in [
+        "/",
+        "/slang",
+        "/collections/challenge",
+        "/collections/image",
+        "/collections/song",
+    ] {
+        let response = get(app, path).await;
+        assert_eq!(response.status, StatusCode::OK);
+        for stale in [
+            "출처 2곳 대조",
+            "공식 영상과 출처 두 곳",
+            "공식 채널에서 확인할 수 있는 챌린지만",
+            "공식 채널 영상으로 확인할 수 있는 곡만",
+            "공식 영상으로 확인할 수 있는 짤만",
+        ] {
+            assert!(!response.body.contains(stale), "{path} contains {stale}");
+        }
+    }
     let contact = get(app, "/contact").await;
     assert!(contact.body.contains("id=\"correction\""));
     assert!(contact.body.contains("정정 제보"));

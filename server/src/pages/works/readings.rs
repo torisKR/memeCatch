@@ -33,7 +33,7 @@ static READINGS: LazyLock<HashMap<String, Reading>> = LazyLock::new(|| {
     .expect("valid work readings")
 });
 
-pub(super) const UPDATED: &str = "2026-12-27T05:27:00+09:00";
+pub(super) const UPDATED: &str = "2026-12-27T06:30:00+09:00";
 
 pub(super) struct Comparison<'a> {
     reading: &'static Reading,

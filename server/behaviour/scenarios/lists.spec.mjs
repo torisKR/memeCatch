@@ -212,11 +212,11 @@ test.describe("the meme card", () => {
     const button = page.getByRole("button", { name: "틱톡 챌린지 밈 · TikTok 영상 미리보기" });
     await expect(button).toHaveAttribute("aria-haspopup", "dialog");
     await button.click();
-    const dialog = page.getByRole("dialog", { name: "TikTok 공식 영상 미리보기" });
+    const dialog = page.getByRole("dialog", { name: "TikTok 게시물 미리보기" });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText("선택한 공식 플레이어에서 재생할 수 있어요.")).toBeVisible();
     const player = dialog.locator("iframe");
-    await expect(player).toHaveAttribute("title", "틱톡 챌린지 밈 — TikTok 공식 영상 미리보기");
+    await expect(player).toHaveAttribute("title", "틱톡 챌린지 밈 — TikTok 게시물 미리보기");
     await expect(player).toHaveAttribute("src", "https://www.tiktok.com/player/v1/7300000000000000001?description=1&music_info=1");
     const source = dialog.getByRole("link", { name: /TikTok에서 원본 열기/ });
     await expect(source).toHaveAttribute("href", "https://www.tiktok.com/@memecatch/video/7300000000000000001");
@@ -237,7 +237,7 @@ test.describe("the meme card", () => {
     await stubOutside(page, { tiktok: TIKTOK_ERROR_PLAYER });
     await open(page, "/search?q=%ED%8B%B1%ED%86%A1");
     await page.getByRole("button", { name: "틱톡 챌린지 밈 · TikTok 영상 미리보기" }).click();
-    const dialog = page.getByRole("dialog", { name: "TikTok 공식 영상 미리보기" });
+    const dialog = page.getByRole("dialog", { name: "TikTok 게시물 미리보기" });
     await expect(dialog.getByRole("alert")).toHaveText("이 영상은 현재 재생할 수 없어요.");
     await expect(dialog.locator("iframe")).toHaveCount(0);
   });
@@ -246,7 +246,7 @@ test.describe("the meme card", () => {
     await stubOutside(page);
     await open(page, "/search?q=%EC%9D%B8%EC%8A%A4%ED%83%80");
     await page.getByRole("button", { name: "인스타 릴스 밈 · Instagram 영상 미리보기" }).click();
-    const dialog = page.getByRole("dialog", { name: "Instagram 공식 영상 미리보기" });
+    const dialog = page.getByRole("dialog", { name: "Instagram 게시물 미리보기" });
     await expect(dialog.locator("iframe")).toHaveAttribute("src", "https://www.instagram.com/reel/B2reelCode1/embed/captioned/");
     await page.keyboard.press("Escape");
 

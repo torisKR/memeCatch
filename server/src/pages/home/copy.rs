@@ -51,10 +51,26 @@ pub struct SeoCopy {
     pub categories: HashMap<String, String>,
 }
 
+#[derive(Deserialize)]
+pub struct Reply {
+    pub gloss: String,
+    pub reason: String,
+}
+
+#[derive(Deserialize)]
+pub struct SavedExercise {
+    pub heading: String,
+    pub scene: String,
+    pub hint: String,
+    pub choices: [Reply; 2],
+    pub link: String,
+}
+
 /// Everything the home page says in one language.
 #[derive(Deserialize)]
 pub struct Copy {
     pub front: Front,
+    pub saved: Option<SavedExercise>,
     pub signals: SignalsCopy,
     pub seo: SeoCopy,
 }

@@ -49,7 +49,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
 }
 
 pub const REVISED_ON: &str = "2026-12-27";
-const DESCRIPTION: &str = "밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다. 공식 영상과 출처를 대조해 뜻·유래를 기록하고, 사용 안전 신호에는 판단 근거를 함께 표시합니다.";
+const DESCRIPTION: &str = "밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다. 원 게시물과 방송·보도 자료를 대조해 뜻과 유래를 기록합니다. 사용 안전 신호 옆에는 판단 근거를 함께 표시합니다.";
 const LINK: &str = "text-accent-text underline underline-offset-2";
 const SECTION: &str = "space-y-3";
 const HEADING: &str = "text-xl font-bold";
@@ -70,7 +70,7 @@ fn main(count: Option<usize>) -> Markup {
                     section id="editor" class="scroll-mt-24 space-y-3 rounded-xl border border-border bg-surface p-5" {
                         h2 class=(HEADING) { (editor::NAME) }
                         p class="text-sm font-semibold text-muted" { (editor::ROLE) " · 1인 운영자" }
-                        p { "온라인 커뮤니티와 인터넷 방송 문화를 오래 지켜본 개인 개발자입니다. 공식 영상을 확인하고, 출처를 대조하고, 사용 안전 신호를 정합니다. 오류 제보도 직접 확인합니다." }
+                        p { "온라인 커뮤니티와 인터넷 방송 문화를 오래 지켜본 개인 개발자입니다. 영상과 글에서 처음 쓰인 맥락을 찾고, 지금 누구에게 어떤 뜻으로 쓰이는지 살펴 사용 안전 신호를 정합니다. 오류 제보도 직접 확인합니다." }
                         p { a class=(LINK) href=(editor::GITHUB) { "GitHub 프로필" } }
                     }
                     section class=(SECTION) {

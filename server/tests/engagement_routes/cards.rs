@@ -32,7 +32,7 @@ async fn seed_cards(db: &Db) {
     execute(
         db,
         "insert into public.memes (id, short_id, slug, title, summary, category, origin_year,
-                                   safety_level, moderation_status, published_at)
+                                   year_precision, safety_level, moderation_status, published_at)
          select ('00000000-0000-4000-a000-' || lpad(n::text, 12, '0'))::uuid,
                 'r2' || lpad(n::text, 6, '0'),
                 case n when 1 then 'axum-r2-밈 1/a?' else 'axum-r2-card-' || n end,
@@ -40,7 +40,8 @@ async fn seed_cards(db: &Db) {
                        when 3 then 'underXscore 밈' else '카드 밈 ' || n end,
                 n || '번 카드의 밈을 설명하는 요약이에요.',
                 (array['phrase','dance','song','image','comment','challenge'])[n % 6 + 1]::meme_category,
-                case when n % 5 = 0 then null else 1995 + n end,
+                1995 + n,
+                case when n % 5 = 0 then 'approximate' else 'year' end,
                 (case when n = 29 then 'yellow' else 'green' end)::safety_level,
                 (case when n = 28 then 'limited' else 'approved' end)::moderation_status,
                 case when n = 30 then null else now() end

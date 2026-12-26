@@ -145,6 +145,12 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                 @if usage_note.is_some() || !view.usage_examples.is_empty() {
                     section aria-labelledby="meme-usage" data-detail-order="usage" class="space-y-3" {
                         h2 id="meme-usage" class=(HEADING) { (kit::lead(Icon::MessageCircle, "이렇게 써요")) }
+                        @if records > 0 {
+                            p class="flex items-center gap-1.5 text-sm font-semibold text-muted" data-usage-basis {
+                                (kit::icon(Icon::Eye, "size-4"))
+                                "원문을 열어 확인한 공개 기록 " (records) "건 · 긴 제목은 일부만 옮김"
+                            }
+                        }
                         @if let Some(note) = usage_note {
                             p data-korean-body class=(BODY) { (note) }
                         }

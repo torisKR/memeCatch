@@ -269,6 +269,7 @@ async fn blocks_render_only_with_data() {
     );
     // The signal says what it rests on, and a use that was seen has its link.
     assert!(main.body.contains("사용 기록 1건"));
+    assert!(main.body.contains("원문을 열어 확인한 공개 기록 1건"));
     assert!(
         main.body
             .contains(r#"href="https://news.example.org/usage-1""#)

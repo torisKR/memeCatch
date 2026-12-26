@@ -316,6 +316,7 @@ mod tests {
             category: "phrase".to_owned(),
             origin_year: None,
             red: false,
+            recorded: None,
         }];
         assert_eq!(guide_link("/memes/shortid-a", &[]), None);
         assert_eq!(guide_link("/memes/another-a", &public), None);

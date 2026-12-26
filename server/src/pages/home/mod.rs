@@ -16,7 +16,7 @@ use maud::{Markup, html};
 use super::ads::{self, Placement};
 use super::document::{self, Head, ShareImage, Site};
 use super::meme_card::CardMeme;
-use super::{explore, html_cached, json_ld, path_and_query, weekly, works};
+use super::{directory, explore, html_cached, json_ld, path_and_query, records, weekly, works};
 use crate::AppState;
 
 /// The page's `Cache-Control`: an hour at the CDN.
@@ -120,8 +120,12 @@ pub(crate) const LANGUAGE_PATHS: [(&str, &str); 6] = [
 const MAIN: &str = "home-page mx-auto w-full max-w-site px-4 pb-10 text-foreground";
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
-    let (data, works) = tokio::join!(load(&state), works::has_public_hub(&state));
-    let works_href = works.then_some(works::INDEX_PATH);
+    let (data, catalog) = tokio::join!(load(&state), directory::load(&state.pages, &state.db));
+    let catalog = catalog
+        .as_deref()
+        .map(|catalog| &**catalog)
+        .unwrap_or_default();
+    let works_href = works::any_public_hub(catalog).then_some(works::INDEX_PATH);
     let site = &state.pages.site;
     let copy = copy::copy("ko");
     let seo = &copy.seo;
@@ -131,11 +135,15 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .flatten()
         .map(|(_, card)| card.clone())
         .collect();
+    let after_recent = html! {
+        (records::home_section(catalog))
+        (ads::slot(site, Placement::HomeAfterRecent, !cards.is_empty()))
+    };
     let main = html! {
         main class=(MAIN) {
             (json_ld::home_website(site, "", &seo.site_name, "ko", "/search"))
             (json_ld::home_glossary(site, "", json_ld::GLOSSARY_NAME, &seo.glossary_description, "ko"))
-            (front::view("ko", copy, data.weekly.as_ref(), &cards, ads::slot(site, Placement::HomeAfterRecent, !cards.is_empty()), works_href))
+            (front::view("ko", copy, data.weekly.as_ref(), &cards, after_recent, works_href))
         }
     };
     html_cached(

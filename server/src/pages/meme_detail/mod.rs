@@ -34,6 +34,7 @@ mod related;
 mod sections;
 pub(super) mod seo;
 mod sources;
+pub(crate) use sources::definite_year;
 mod translations;
 mod view;
 
@@ -54,7 +55,7 @@ use time::OffsetDateTime;
 use super::ads::{self, Placement};
 use super::content_depth::{
     ContentDepth, ContentRow, DepthInput, SourceRow, content_depth, is_context_source_url,
-    is_public_display_source, is_publishable, public_source_url,
+    is_indexed, is_public_display_source, is_publishable, public_source_url,
 };
 use super::document::{self, Head, ShareImage};
 use super::json_ld::{self, MemeTerm};
@@ -187,10 +188,15 @@ impl MemeDocument {
     }
 
     /// 02 §4.1: a verified video, two independent sources and the index
-    /// test. Only such a document is indexed, carries the structured data
-    /// of a finished entry, and opens with its video.
+    /// test. Only such a document is listed and opens with its video.
     pub fn publishable(&self) -> bool {
         is_publishable(&self.depth_input())
+    }
+
+    /// Whether it is indexed, carries the structured data of a finished
+    /// entry and may carry ads: public, with its real uses collected.
+    pub fn indexed(&self) -> bool {
+        is_indexed(&self.depth_input())
     }
 
     /// The content review date (02 §4.8): `content_reviewed_at`, unless it
@@ -207,12 +213,12 @@ impl MemeDocument {
     }
 
     /// Whether slots D1 and D2 may be filled (02 §4.7, §9.2): the old
-    /// AdSense test, the publication rule, a signal that is not red and a
+    /// AdSense test, the indexing rule, a signal that is not red and a
     /// meaning of 150 characters; D2 also needs 600 characters of prose.
-    fn ad_eligibility(&self, depth: &ContentDepth, publishable: bool) -> (bool, bool) {
+    fn ad_eligibility(&self, depth: &ContentDepth, indexed: bool) -> (bool, bool) {
         let meaning = js::utf16_len(js::trim(&self.description));
         let eligible = self.may_carry_ads(depth)
-            && publishable
+            && indexed
             && self.safety_level != "red"
             && meaning >= AD_MEANING_MIN_CHARS;
         (
@@ -609,7 +615,7 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         meme.sources.clear();
         meme.media_unavailable = true;
     }
-    let publishable = meme.publishable();
+    let (publishable, indexed) = (meme.publishable(), meme.indexed());
     // `getReviewedMemeMediaSources`: without it no source is shown at all.
     let ledger = explore_previews::reviewed_media_sources(&state.db, &meme.id).await;
     let media = deliver(
@@ -625,6 +631,7 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         updated_at: meme.updated_at.as_deref(),
         indexable: meme.depth().is_indexable(),
         publishable,
+        indexed,
     };
     let (blocks, versions) = tokio::join!(
         sections::blocks(&state, &meme, &media.public_sources, meme.reviewed_at()),
@@ -641,15 +648,7 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         .into_iter()
         .filter(|version| version.indexed)
         .collect();
-    render(
-        &state,
-        &meme,
-        &target,
-        media,
-        &versions,
-        blocks,
-        publishable,
-    )
+    render(&state, &meme, &target, media, &versions, blocks, indexed)
 }
 
 /// What `resolveMemeDelivery` decides for the document, drawn.
@@ -856,8 +855,8 @@ fn query_pairs_of(target: &str) -> Vec<(String, String)> {
 }
 
 /// `target` is the request's path and query, as received; `versions` the
-/// translations that pass the edition gate; `publishable` the publication
-/// rule (02 §4.1), which alone decides indexing here.
+/// translations that pass the edition gate; `indexed` the indexing rule
+/// (`MemeDocument::indexed`).
 fn render(
     state: &AppState,
     meme: &MemeDocument,
@@ -865,13 +864,12 @@ fn render(
     media: Media,
     versions: &[translations::Version],
     blocks: sections::Blocks,
-    publishable: bool,
+    indexed: bool,
 ) -> Response {
     let site = &state.pages.site;
     let path = meme.path();
     let depth = meme.depth();
-    let indexable = publishable;
-    let (after_meaning, before_related) = meme.ad_eligibility(&depth, publishable);
+    let (after_meaning, before_related) = meme.ad_eligibility(&depth, indexed);
 
     let head = Head {
         title: seo::title(&meme.title, meme.is_house_original()),
@@ -893,7 +891,7 @@ fn render(
                 .is_some_and(|caution| !js::trim(caution).is_empty()),
             house_original: meme.is_house_original(),
         })),
-        robots: (!indexable).then_some(NOINDEX_FOLLOW),
+        robots: (!indexed).then_some(NOINDEX_FOLLOW),
         // Korean, the translations that pass the edition gate in the order
         // they were read, and `x-default`: the Korean original (02 §8.4).
         languages: std::iter::once(("ko".to_owned(), path.clone()))
@@ -933,9 +931,9 @@ fn render(
         edition: None,
     };
     let json_ld = html! {
-        // A document that is not public does not present itself as a
+        // A document that is not indexed does not present itself as a
         // finished dictionary entry in structured data either.
-        @if indexable {
+        @if indexed {
             (json_ld::meme_web_page(site, &term, OffsetDateTime::now_utc()))
             (json_ld::meme_defined_term(site, &term))
         }

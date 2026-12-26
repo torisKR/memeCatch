@@ -255,3 +255,6 @@ select id, 'en', 'axum-r1-en-gen-' || right(slug, 2), 'Generated ' || right(slug
   'a1000000-0000-4000-8000-00000000ffff', '2026-05-01T00:00:00+00',
   timestamptz '2026-05-05T00:00:00+00' + right(slug, 2)::int * interval '1 second'
 from public.memes where slug like 'axum-r1-gen-%' and right(slug, 2)::int <= 20 order by slug;
+
+-- The recorded bodies print these years, and only a confirmed year is printed.
+update public.memes set year_precision = 'year' where slug like 'axum-r1-%';

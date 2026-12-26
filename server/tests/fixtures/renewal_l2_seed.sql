@@ -48,6 +48,13 @@ update public.memes set moderation_status = 'approved', house_rights_attested_at
 
 update public.memes set description = '짧음', origin = '' where short_id = 'l2gate17';
 
+-- Three real uses each: only a document that keeps its uses is indexed.
+update public.memes set usage_examples = (
+  select jsonb_agg(jsonb_build_object('situation', '기사', 'text', '예' || n, 'place', '예시 신문',
+           'source_url', 'https://news.example.org/' || short_id || '/' || n, 'observed_on', '2026-01-0' || n))
+    from generate_series(1, 3) n)
+ where slug like 'renewal-l2-%';
+
 insert into public.meme_contents (meme_id, platform, type, availability, url, thumbnail_url, content_id, is_representative)
 select id, case when short_id = 'l2gate02' then 'TikTok' else 'YouTube' end,
        'embed', (case when short_id = 'l2gate03' then 'dead' else 'live' end)::public.availability_status,

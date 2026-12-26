@@ -184,7 +184,7 @@ pub fn line(meme: &CardMeme) -> Markup {
                 }
                 span class="gallery-meta" {
                     @if video.is_none() { span class="gallery-note" { "해설" } }
-                    @if let Some(year) = meme.origin_year { time { (year) } }
+                    @if let Some(year) = meme.definite_year { time { (year) } }
                     @if let Some(level) = meme.safety_level {
                         span data-entry-signal class=(level.tone()) { (level.label()) }
                     }
@@ -465,6 +465,7 @@ mod tests {
             summary: "한 줄 뜻".to_owned(),
             safety_level: None,
             origin_year: year,
+            definite_year: year,
             trend_score: None,
             contents: Vec::new(),
         }

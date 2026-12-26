@@ -18,6 +18,7 @@ use sqlx::postgres::PgRow;
 use crate::AppState;
 use crate::auth::SessionUser;
 use crate::pages::content_depth;
+use crate::pages::records::Recorded;
 use crate::routes::admin::translations::{is_locale, same_instant};
 use crate::routes::public::{js, labels};
 
@@ -80,7 +81,7 @@ pub fn schedule(state: &AppState, actor: &SessionUser, meme_id: &str) {
     });
 }
 
-/// `indexNowUrlsForMeme`: the Korean page unless it is public and thin, and
+/// `indexNowUrlsForMeme`: the Korean page unless it is public and not indexed, and
 /// while public the reviewed, current translations the proxy serves.
 fn urls_for_meme(row: &PgRow) -> Result<Vec<String>, sqlx::Error> {
     let short_id: String = row.try_get("short_id")?;
@@ -91,7 +92,11 @@ fn urls_for_meme(row: &PgRow) -> Result<Vec<String>, sqlx::Error> {
     let status: Option<String> = row.try_get("status")?;
     let updated_at: String = row.try_get("updated_at")?;
     let public = matches!(status.as_deref(), Some("approved" | "limited"));
-    let indexable = content_depth::row_depth(row)?.is_indexable();
+    let depth = content_depth::RowDepthInput::read(row)?;
+    // An approved document already has its video and sources (publication_guard);
+    // the real uses are what `content_depth::is_indexed` asks beyond that.
+    let indexable = content_depth::content_depth(&depth.input()).is_indexable()
+        && Recorded::read(depth.usage()).is_some();
     let mut urls = Vec::new();
     if !public || indexable {
         urls.push(format!("{ORIGIN}{}", labels::meme_path(&short_id, &slug)));

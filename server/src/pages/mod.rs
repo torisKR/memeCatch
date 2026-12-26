@@ -36,6 +36,7 @@ pub mod not_found;
 pub mod plus;
 pub mod quiz;
 pub mod rankings;
+pub mod records;
 pub mod retired;
 pub mod search;
 pub mod slang;
@@ -277,6 +278,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .add("page-weekly", "/weekly", get(weekly::page))
         .add("page-weekly", "/weekly/{slug}", get(weekly::issue_page))
         .add("page-timeline", "/timeline", get(timeline::page))
+        .add("page-records", records::PATH, get(records::page))
         .add("page-slang", "/slang", get(slang::page))
         .add("page-explore", "/explore", get(explore::page))
         .add_all(

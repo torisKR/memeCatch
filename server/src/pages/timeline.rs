@@ -26,6 +26,8 @@ const TITLE: &str = "한국 밈 연표 — 1990년대부터 지금까지";
 const DESCRIPTION: &str = "PC통신과 텔레비전 유행어부터 커뮤니티 짤방, 메신저와 인터넷 방송, 숏폼 챌린지까지 — 연대별 소개와 출처, 해마다 공개한 밈을 한 줄씩 정리한 한국 밈 연표.";
 /// The memes a year lists at most, the most read first.
 const PER_YEAR: usize = 8;
+/// The memes a decade lists at most without a checked year.
+const UNCHECKED_PER_DECADE: usize = 24;
 /// The rows read to fill the years.
 const SCAN: usize = 5000;
 const TAKE: usize = 2500;
@@ -53,8 +55,15 @@ static COPY: LazyLock<Copy> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../i18n/timeline.json")).expect("i18n/timeline.json")
 });
 
-/// Each year's memes, oldest year first.
-pub type Timeline = Arc<Vec<(i32, Vec<CardMeme>)>>;
+/// Each checked year's memes, oldest year first, and the memes of each
+/// decade (in `COPY` order) whose exact year is not checked.
+#[derive(Default)]
+pub struct Years {
+    checked: Vec<(i32, Vec<CardMeme>)>,
+    unchecked: Vec<Vec<CardMeme>>,
+}
+
+pub type Timeline = Arc<Years>;
 
 async fn read(db: &Db) -> Result<Timeline, sqlx::Error> {
     let mut rows = meme_card::indexable(
@@ -70,11 +79,22 @@ async fn read(db: &Db) -> Result<Timeline, sqlx::Error> {
     Ok(Arc::new(by_year(rows)))
 }
 
-/// `memes` (most read first) by year, oldest year first, `PER_YEAR` each.
-fn by_year(memes: Vec<CardMeme>) -> Vec<(i32, Vec<CardMeme>)> {
+/// `memes` (most read first) by checked year, oldest year first, `PER_YEAR`
+/// each, and up to `UNCHECKED_PER_DECADE` of the others by decade.
+fn by_year(memes: Vec<CardMeme>) -> Years {
     let mut years: Vec<(i32, Vec<CardMeme>)> = Vec::new();
+    let mut unchecked: Vec<Vec<CardMeme>> = COPY.decades.iter().map(|_| Vec::new()).collect();
     for meme in memes {
-        let Some(year) = meme.origin_year else {
+        let Some(year) = meme.definite_year else {
+            let decade = COPY.decades.iter().position(|decade| {
+                meme.origin_year
+                    .is_some_and(|year| (decade.from..=decade.to).contains(&year))
+            });
+            if let Some(list) = decade.map(|index| &mut unchecked[index])
+                && list.len() < UNCHECKED_PER_DECADE
+            {
+                list.push(meme);
+            }
             continue;
         };
         match years.iter_mut().find(|(known, _)| *known == year) {
@@ -84,10 +104,13 @@ fn by_year(memes: Vec<CardMeme>) -> Vec<(i32, Vec<CardMeme>)> {
         }
     }
     years.sort_by_key(|(year, _)| *year);
-    years
+    Years {
+        checked: years,
+        unchecked,
+    }
 }
 
-fn decade(copy: &DecadeCopy, years: &[(i32, Vec<CardMeme>)]) -> Markup {
+fn decade(copy: &DecadeCopy, years: &[(i32, Vec<CardMeme>)], unchecked: &[CardMeme]) -> Markup {
     let years: Vec<&(i32, Vec<CardMeme>)> = years
         .iter()
         .filter(|(year, _)| (copy.from..=copy.to).contains(year))
@@ -97,7 +120,7 @@ fn decade(copy: &DecadeCopy, years: &[(i32, Vec<CardMeme>)]) -> Markup {
         section aria-labelledby=(format!("{}-title", copy.key)) id=(copy.key) class="mt-12 scroll-mt-24" {
             div class="archive-head" {
                 h2 id=(format!("{}-title", copy.key)) class="text-2xl font-extrabold tracking-tight" { (kit::lead(Icon::History, &copy.label)) }
-                @if years.iter().map(|(_, items)| items.len()).sum::<usize>() > 1 { (kit::deck_button("ko")) }
+                @if years.iter().map(|(_, items)| items.len()).sum::<usize>() + unchecked.len() > 1 { (kit::deck_button("ko")) }
             }
             details class="gallery-history" {
                 summary { (copy.label) " 이야기와 출처" }
@@ -112,18 +135,28 @@ fn decade(copy: &DecadeCopy, years: &[(i32, Vec<CardMeme>)]) -> Markup {
                     }
                 }
             }
+            @if !unchecked.is_empty() {
+                div class="mt-6" {
+                    h3 class="text-lg font-bold text-muted" { (copy.label) " · 정확한 해 확인 전" }
+                    ul class="gallery-grid" {
+                        @for meme in unchecked { (hubs::line(meme)) }
+                    }
+                }
+            }
         }
     }
 }
 
-fn view(years: &[(i32, Vec<CardMeme>)]) -> Markup {
+fn view(years: &Years) -> Markup {
     html! {
         nav aria-label="연대 바로가기" class="mt-6 flex flex-wrap gap-2" {
             @for copy in &COPY.decades {
                 a href=(format!("#{}", copy.key)) class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 text-sm font-semibold hover:border-accent hover:text-accent-text" { (copy.label) }
             }
         }
-        @for copy in &COPY.decades { (decade(copy, years)) }
+        @for (index, copy) in COPY.decades.iter().enumerate() {
+            (decade(copy, &years.checked, years.unchecked.get(index).map_or(&[], Vec::as_slice)))
+        }
     }
 }
 
@@ -186,6 +219,7 @@ mod tests {
             summary: "한 줄 뜻을 조금 길게 적은 요약 문장입니다".to_owned(),
             safety_level: Some(crate::pages::labels::SafetyLevel::Green),
             origin_year: Some(year),
+            definite_year: Some(year),
             trend_score: None,
             contents: Vec::new(),
         }
@@ -215,11 +249,23 @@ mod tests {
             .collect();
         let years = by_year(memes);
         assert_eq!(
-            years.iter().map(|(y, _)| *y).collect::<Vec<_>>(),
+            years.checked.iter().map(|(y, _)| *y).collect::<Vec<_>>(),
             [1999, 2021]
         );
-        assert_eq!(years[1].1.len(), PER_YEAR);
-        assert_eq!(years[1].1[0].title, "0");
+        assert_eq!(years.checked[1].1.len(), PER_YEAR);
+        assert_eq!(years.checked[1].1[0].title, "0");
+    }
+
+    #[test]
+    fn a_guessed_year_is_listed_by_decade_and_never_printed() {
+        let guessed = CardMeme {
+            definite_year: None,
+            ..meme(2013, "추정한 밈")
+        };
+        let html = view(&by_year(vec![guessed, meme(2015, "확인한 밈")])).into_string();
+        assert!(html.contains("2010년대 · 정확한 해 확인 전"));
+        assert!(html.contains("추정한 밈") && html.contains("2015년"));
+        assert!(!html.contains("2013"));
     }
 
     #[test]

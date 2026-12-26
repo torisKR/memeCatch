@@ -383,6 +383,7 @@ mod tests {
                 summary: String::new(),
                 safety_level: None,
                 origin_year: None,
+                definite_year: None,
                 trend_score: None,
                 contents: Vec::new(),
             },

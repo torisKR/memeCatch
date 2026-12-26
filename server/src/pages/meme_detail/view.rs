@@ -13,6 +13,7 @@ use super::{appendix, dictionary_citation, export, sections};
 use crate::pages::i18n::Locale;
 use crate::pages::kit::{self, Icon};
 use crate::pages::labels::{self, SafetyLevel};
+use crate::pages::records::{self, MIN_RECORDS};
 use crate::pages::works;
 
 const SAVED_CLASS: &str = "border-accent bg-accent-soft text-accent shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_22%,transparent),0_8px_32px_-8px_color-mix(in_srgb,var(--flame-500)_42%,transparent)]";
@@ -144,11 +145,20 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                 @if usage_note.is_some() || !view.usage_examples.is_empty() {
                     section aria-labelledby="meme-usage" data-detail-order="usage" class="space-y-3" {
                         h2 id="meme-usage" class=(HEADING) { (kit::lead(Icon::MessageCircle, "이렇게 써요")) }
+                        @if records > 0 {
+                            p class="flex items-center gap-1.5 text-sm font-semibold text-muted" data-usage-basis {
+                                (kit::icon(Icon::Eye, "size-4"))
+                                "원문을 열어 확인한 공개 기록 " (records) "건 · 긴 제목은 일부만 옮김"
+                            }
+                        }
                         @if let Some(note) = usage_note {
                             p data-korean-body class=(BODY) { (note) }
                         }
                         (usage_records(view.usage_examples))
                         (usage_examples(view.usage_examples))
+                        @if records >= MIN_RECORDS && meme.safety_level != "red" {
+                            (kit::chip_link(Icon::BookCheck, records::PATH, "다른 밈의 사용 기록"))
+                        }
                     }
                 }
                 @if let Some(caution) = caution {

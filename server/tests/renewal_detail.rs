@@ -32,6 +32,7 @@ const DUP: &str = "/memes/rl1dup01-renewal-l1-dup";
 const EARLY: &str = "/memes/rl1early-renewal-l1-early";
 const ART: &str = "/memes/rl1art01-renewal-l1-art";
 const ART_PRIVATE: &str = "/memes/rl1art02-renewal-l1-art-private";
+const SOLO: &str = "/memes/rl1solo1-renewal-l1-solo";
 const RED: &str = "/memes/rl1red01-renewal-l1-red";
 
 /// The tests of this binary share the seed's rows.
@@ -71,6 +72,25 @@ impl Seed {
             .expect("insert the reviewer");
         as_service_role(&db, format!("{CLEAN}\n{SEED}")).await;
         Self { db, _lock: lock }
+    }
+
+    /// Three real uses more for every meme but `rl1solo1`: what the indexing
+    /// rule asks for.
+    async fn with_records(self) -> Self {
+        as_service_role(
+            &self.db,
+            "update public.memes set usage_examples = usage_examples || (
+               select jsonb_agg(jsonb_build_object('situation', '기사', 'text', title || ' 쓰임 ' || n,
+                        'place', '테스트 신문', 'source_url', 'https://news.example.org/' || short_id || '/' || n,
+                        'observed_on', '2026-05-0' || n))
+                 from generate_series(1, 3) n)
+              where slug like 'renewal-l1-%' and short_id <> 'rl1solo1';
+             update public.meme_translations t set status = 'reviewed', source_updated_at = m.updated_at
+               from public.memes m where m.id = t.meme_id and m.short_id = 'rl1main1'"
+                .to_owned(),
+        )
+        .await;
+        self
     }
 
     /// Call before the assertions, so that a failing one leaves nothing behind.
@@ -249,6 +269,7 @@ async fn blocks_render_only_with_data() {
     );
     // The signal says what it rests on, and a use that was seen has its link.
     assert!(main.body.contains("사용 기록 1건"));
+    assert!(main.body.contains("원문을 열어 확인한 공개 기록 1건"));
     assert!(
         main.body
             .contains(r#"href="https://news.example.org/usage-1""#)
@@ -290,6 +311,58 @@ async fn blocks_render_only_with_data() {
     assert!(main.body.contains("내용 검토 <time"));
 }
 
+/// `/records` and its links exist only once a meme has three real uses.
+#[tokio::test]
+async fn records_list_only_memes_with_three_real_uses() {
+    let seed = Seed::plant().await;
+    let before = app(&[]).await;
+    let (missing, plain_home) = (get(before, "/records").await, get(before, "/").await);
+    let used = |day: &str| {
+        format!(
+            r#"{{"situation": "기사 제목", "text": "이른밈 한마디", "place": "테스트 신문",
+                "source_url": "https://news.example.org/{day}", "observed_on": "{day}"}}"#
+        )
+    };
+    let records = ["2021-03-04", "2023-05-06", "2026-07-08"]
+        .map(used)
+        .join(",");
+    as_service_role(
+        &seed.db,
+        format!(
+            "update public.memes set usage_examples = '[{records}]'::jsonb, usage_note = '세 기록 모두 인사로 쓰였다.'
+              where short_id = 'rl1early'"
+        ),
+    )
+    .await;
+    let after = app(&[]).await;
+    let list = get(after, "/records").await;
+    let home = get(after, "/").await;
+    let sitemap = get(after, "/sitemap.xml").await;
+    let detail = get(after, EARLY).await;
+    seed.remove().await;
+
+    assert_eq!(missing.status, StatusCode::NOT_FOUND);
+    assert!(!plain_home.body.contains(r#"href="/records""#));
+    assert_eq!(list.status, StatusCode::OK);
+    let main = main_of(&list.body);
+    assert_eq!(main.matches("data-recorded-meme").count(), 1);
+    assert!(main.contains(&format!(r#"href="{EARLY}#meme-usage""#)));
+    for text in [
+        "기록 3건",
+        "2021.03 – 2026.07",
+        "세 기록 모두 인사로 쓰였다.",
+    ] {
+        assert!(main.contains(text), "{text}");
+    }
+    assert!(home.body.contains(r#"href="/records""#));
+    assert!(detail.body.contains(r#"href="/records""#));
+    assert!(
+        sitemap
+            .body
+            .contains(&format!("<loc>{SITE_URL}/records</loc>"))
+    );
+}
+
 #[tokio::test]
 async fn related_has_no_trend_fallback() {
     let seed = Seed::plant().await;
@@ -314,7 +387,7 @@ async fn related_has_no_trend_fallback() {
 
 #[tokio::test]
 async fn date_modified_follows_content_reviewed_at() {
-    let seed = Seed::plant().await;
+    let seed = Seed::plant().await.with_records().await;
     let app = app(&[]).await;
     let main = get(app, MAIN).await;
     let dup = get(app, DUP).await;
@@ -407,7 +480,7 @@ async fn merged_loser_redirects_301_once() {
 
 #[tokio::test]
 async fn public_detail_never_shows_card_art() {
-    let seed = Seed::plant().await;
+    let seed = Seed::plant().await.with_records().await;
     let app = app(&[]).await;
     let public = get(app, ART).await;
     let private = get(app, ART_PRIVATE).await;
@@ -479,7 +552,7 @@ async fn edition_has_no_unconfirmed_or_korean_labels() {
 
 #[tokio::test]
 async fn edition_noindex_below_localized_gate() {
-    let seed = Seed::plant().await;
+    let seed = Seed::plant().await.with_records().await;
     let app = app(&[]).await;
     let korean = get(app, MAIN).await;
     let japanese = get(app, "/ja/memes/rl1main1-tesuto-mimu").await;
@@ -510,7 +583,7 @@ async fn edition_noindex_below_localized_gate() {
 
 #[tokio::test]
 async fn ad_slots_follow_eligibility() {
-    let seed = Seed::plant().await;
+    let seed = Seed::plant().await.with_records().await;
     let app = app(&[
         ("ADS_LOADER", "on"),
         ("ADS_SLOTS", "on"),
@@ -524,13 +597,28 @@ async fn ad_slots_follow_eligibility() {
     let main = get(app, MAIN).await;
     let red = get(app, RED).await;
     let private = get(app, ART_PRIVATE).await;
+    let unrecorded = get(app, SOLO).await;
+    let list = get(app, "/memes").await;
+    let sitemap = get(app, "/sitemap.xml").await;
     seed.remove().await;
+
+    // Without three real uses a document is read on the site, not indexed.
+    let noindex = r#"<meta name="robots" content="noindex, follow""#;
+    let listed = |path: &str| {
+        sitemap
+            .body
+            .contains(&format!("<loc>{SITE_URL}{path}</loc>"))
+    };
+    assert_eq!(unrecorded.status, StatusCode::OK);
+    assert!(unrecorded.body.contains(noindex) && !listed(SOLO));
+    assert!(list.body.contains(SOLO));
+    assert!(!main.body.contains(noindex) && listed(MAIN));
 
     // A green, public document with a long meaning may carry ads; a red
     // one and one that is not public may not (02 §4.7). The slot cut-offs
     // (meaning 150, prose 600) are held by the unit test in meme_detail.
     assert!(main.body.contains(r#"data-ads="ca-pub-3004906966180197""#));
-    for page in [&red, &private] {
+    for page in [&red, &private, &unrecorded] {
         assert!(!page.body.contains("data-ads="));
         assert!(!page.body.contains("adsbygoogle"));
     }

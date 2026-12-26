@@ -219,7 +219,7 @@ fn item_block(index: usize, item: &Item, meme: &CardMeme, sources: &[&str]) -> M
                 @if let Some(level) = meme.safety_level {
                     div { dt class="sr-only" { "사용 신호" } dd { (meme_card::safety_badge(level)) } }
                 }
-                @if let Some(year) = meme.origin_year {
+                @if let Some(year) = meme.definite_year {
                     (kit::fact(Icon::Calendar, "처음 나온 해", &format!("{year}년")))
                 }
             }
@@ -440,6 +440,7 @@ mod tests {
             summary: String::new(),
             safety_level: level,
             origin_year: Some(2026),
+            definite_year: Some(2026),
             trend_score: None,
             contents: Vec::new(),
         }

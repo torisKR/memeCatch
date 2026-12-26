@@ -9,7 +9,7 @@
 //!    such meme" document (Korean in every header too);
 //! 2. the key is not the canonical one (the translation's slug): 308;
 //! 3. otherwise the document. It is indexed only when it passes the edition
-//!    gate (02 §4.6: the Korean document is publishable, the translation has
+//!    gate (02 §4.6: the Korean document is indexed, the translation has
 //!    250 characters of prose) and the discovery index lists the meme (or
 //!    cannot be read); otherwise `noindex, follow`. It links Korean, the
 //!    translations that pass the gate and `x-default` (Korean).
@@ -177,7 +177,7 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         slug: &meme.slug,
         updated_at: meme.updated_at.as_deref(),
         indexable: meme.depth().is_indexable(),
-        publishable: meme.publishable(),
+        publishable: meme.indexed(),
     };
     // `localizedDocumentSlug` (proxy.ts) and `getLocalizedMemeByShortId`.
     let Some(translation) = rows

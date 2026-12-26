@@ -59,7 +59,8 @@ pub struct Original<'a> {
     /// The Korean document passes the index test: without it no
     /// translation is served.
     pub indexable: bool,
-    /// The Korean document passes the publication rule (02 §4.1).
+    /// The Korean document passes the indexing rule, or, for the target of a
+    /// merged one, the publication rule (02 §4.1).
     pub publishable: bool,
 }
 

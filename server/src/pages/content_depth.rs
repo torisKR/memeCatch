@@ -14,6 +14,7 @@ use serde::Deserialize;
 use serde_json::Value;
 use url::Url;
 
+use super::records::Recorded;
 use crate::routes::public::{js, meme_delivery::is_youtube_id};
 
 // CONTENT_DEPTH_THRESHOLDS.
@@ -347,6 +348,13 @@ pub fn is_publishable(input: &DepthInput<'_>) -> bool {
     has_verified_video(input.contents)
         && has_two_sources(input.sources)
         && content_depth(input).is_indexable()
+}
+
+/// The indexing rule: a public document that rests on real uses, each kept
+/// with its day and link (`/records`). The rest is read on the site, but not
+/// offered to search engines and without ads until its uses are collected.
+pub fn is_indexed(input: &DepthInput<'_>) -> bool {
+    Recorded::read((input.usage_examples, input.usage_note)).is_some() && is_publishable(input)
 }
 
 /// Length of translated prose in UTF-16 code units, including complete examples.

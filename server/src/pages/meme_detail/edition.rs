@@ -9,10 +9,11 @@
 //!    such meme" document (Korean in every header too);
 //! 2. the key is not the canonical one (the translation's slug): 308;
 //! 3. otherwise the document. It is indexed only when it passes the edition
-//!    gate (02 §4.6: the Korean document is indexed, the translation has
-//!    250 characters of prose) and the discovery index lists the meme (or
-//!    cannot be read); otherwise `noindex, follow`. It links Korean, the
-//!    translations that pass the gate and `x-default` (Korean).
+//!    gate (02 §4.6: the Korean document is publishable, the translation has
+//!    250 characters of prose), the Korean document is indexed and the
+//!    discovery index lists the meme (or cannot be read); otherwise
+//!    `noindex, follow`. It links Korean, the translations that pass the
+//!    gate and `x-default` (Korean).
 //!
 //! Before all this, a merged loser (`merge.rs`) is sent with a 301 to its
 //! winner: the winner's translation in this language when that passes the
@@ -118,13 +119,14 @@ async fn merged_target(state: &AppState, code: &str, winner: &str) -> Option<Str
         slug: &winner.slug,
         updated_at: winner.updated_at.as_deref(),
         indexable: winner.depth().is_indexable(),
-        publishable: winner.publishable(),
+        publishable: true,
+        indexed: winner.indexed(),
     };
     Some(
         rows.iter()
             .filter(|row| row.locale == code)
             .filter_map(|row| translations::version(&original, row))
-            .find(|version| version.indexed)
+            .find(|version| version.linked)
             .map_or_else(|| winner.path(), |version| version.path),
     )
 }
@@ -177,7 +179,8 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         slug: &meme.slug,
         updated_at: meme.updated_at.as_deref(),
         indexable: meme.depth().is_indexable(),
-        publishable: meme.indexed(),
+        publishable: meme.publishable(),
+        indexed: meme.indexed(),
     };
     // `localizedDocumentSlug` (proxy.ts) and `getLocalizedMemeByShortId`.
     let Some(translation) = rows
@@ -319,7 +322,7 @@ async fn render(
     // The language links name the translations that pass the gate, and this one.
     let versions: Vec<Version> = versions
         .into_iter()
-        .filter(|version| version.indexed || version.code == code)
+        .filter(|version| version.linked || version.code == code)
         .collect();
     let document = EditionDocument {
         code,

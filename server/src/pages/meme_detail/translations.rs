@@ -45,8 +45,10 @@ pub struct Version {
     pub path: String,
     /// It passes the edition gate (02 §4.6): the Korean document is
     /// publishable and the translation has enough prose. Only such a
-    /// translation is indexed and paired with hreflang; another is served
-    /// with `noindex, follow`.
+    /// translation is linked from the others.
+    pub linked: bool,
+    /// Linked, and the Korean document passes the indexing rule: indexed and
+    /// paired with hreflang. Another is served with `noindex, follow`.
     pub indexed: bool,
 }
 
@@ -59,9 +61,10 @@ pub struct Original<'a> {
     /// The Korean document passes the index test: without it no
     /// translation is served.
     pub indexable: bool,
-    /// The Korean document passes the indexing rule, or, for the target of a
-    /// merged one, the publication rule (02 §4.1).
+    /// The Korean document passes the publication rule (02 §4.1).
     pub publishable: bool,
+    /// It passes the indexing rule (`MemeDocument::indexed`).
+    pub indexed: bool,
 }
 
 /// One reviewed `meme_translations` row.
@@ -121,6 +124,7 @@ pub fn version(original: &Original<'_>, row: &Stored) -> Option<Version> {
     if !current {
         return None;
     }
+    let linked = original.publishable && row.prose_chars() >= LOCALIZED_MIN_PROSE_CHARS;
     Some(Version {
         code,
         hreflang,
@@ -130,7 +134,8 @@ pub fn version(original: &Original<'_>, row: &Stored) -> Option<Version> {
             row.locale,
             meme_path(original.short_id, row.slug(original.slug))
         ),
-        indexed: original.publishable && row.prose_chars() >= LOCALIZED_MIN_PROSE_CHARS,
+        linked,
+        indexed: linked && original.indexed,
     })
 }
 
@@ -223,6 +228,7 @@ mod tests {
             updated_at: Some("2026-07-02T00:00:00+00:00"),
             indexable: true,
             publishable: true,
+            indexed: true,
         };
         assert_eq!(
             version(
@@ -234,7 +240,8 @@ mod tests {
                 hreflang: "zh-Hant",
                 open_graph: "zh_TW",
                 path: "/zh-tw/memes/pgpas006-passport".to_owned(),
-                // Two characters of prose: served, not indexed.
+                // Two characters of prose: served, not linked.
+                linked: false,
                 indexed: false,
             })
         );
@@ -269,21 +276,27 @@ mod tests {
             updated_at: Some("2026-07-02T00:00:00+00:00"),
             indexable: true,
             publishable: true,
+            indexed: true,
         };
         let with_prose = |chars: usize| Stored {
             usage_note: Some("n".repeat(chars - 2)),
             ..row("en", "2026-07-02T00:00:00+00:00", "o")
         };
         // "d" and "o" are the other two characters.
-        let indexed = |original: &Original<'_>, chars| {
-            version(original, &with_prose(chars)).map(|version| version.indexed)
+        let gate = |original: &Original<'_>, chars| {
+            version(original, &with_prose(chars)).map(|version| (version.linked, version.indexed))
         };
-        assert_eq!(indexed(&original, 249), Some(false));
-        assert_eq!(indexed(&original, 250), Some(true));
+        assert_eq!(gate(&original, 249), Some((false, false)));
+        assert_eq!(gate(&original, 250), Some((true, true)));
+        let unrecorded = Original {
+            indexed: false,
+            ..original
+        };
+        assert_eq!(gate(&unrecorded, 250), Some((true, false)));
         let unpublished = Original {
             publishable: false,
             ..original
         };
-        assert_eq!(indexed(&unpublished, 400), Some(false));
+        assert_eq!(gate(&unpublished, 400), Some((false, false)));
     }
 }

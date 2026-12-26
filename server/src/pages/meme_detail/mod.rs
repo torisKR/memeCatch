@@ -630,7 +630,8 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         slug: &meme.slug,
         updated_at: meme.updated_at.as_deref(),
         indexable: meme.depth().is_indexable(),
-        publishable: indexed,
+        publishable,
+        indexed,
     };
     let (blocks, versions) = tokio::join!(
         sections::blocks(&state, &meme, &media.public_sources, meme.reviewed_at()),

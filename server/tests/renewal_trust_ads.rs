@@ -259,6 +259,8 @@ async fn loader_only_on_whitelisted_pages() {
         ),
         ("/weekly", Page::WeeklyIssue, None),
         ("/guides/a/b", Page::Guide, None),
+        ("/guides/game-chat-boundaries", Page::Guide, None),
+        ("/guides/unreviewed", Page::Guide, None),
     ] {
         let head = Head {
             ads: Some(kind),
@@ -385,4 +387,10 @@ async fn slots_off_by_default_and_capped() {
     let response = get(enabled_app, GUIDE).await;
     let count = response.body.matches("class=\"adsbygoogle\"").count();
     assert!((1..=3).contains(&count), "guide slots: {count}");
+    let held = get(enabled_app, "/guides/game-chat-boundaries").await;
+    assert_eq!(held.status, StatusCode::OK);
+    assert!(held.body.contains("사이버범죄 신고시스템"));
+    assert!(!held.body.contains("data-ads="));
+    assert!(!held.body.contains("data-ad-placement="));
+    assert!(!held.body.contains("class=\"adsbygoogle\""));
 }

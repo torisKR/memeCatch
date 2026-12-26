@@ -172,7 +172,11 @@ async fn body(state: &AppState, query: &str) -> Option<Body> {
             }
         }
     };
-    let catalog = if results.is_empty() && (2..=120).contains(&query.encode_utf16().count()) {
+    let guide = super::documents::guides::answer(query);
+    let catalog = if results.is_empty()
+        && guide.is_none()
+        && (2..=120).contains(&query.encode_utf16().count())
+    {
         directory::load(&state.pages, db).await
     } else {
         None
@@ -180,7 +184,7 @@ async fn body(state: &AppState, query: &str) -> Option<Body> {
     let scenes = catalog
         .as_deref()
         .map_or_else(Vec::new, |items| situation::find(items, query, 6));
-    let needs_fallback = results.is_empty() && scenes.is_empty();
+    let needs_fallback = results.is_empty() && scenes.is_empty() && guide.is_none();
     let trending = trending(db).await;
     let shown: &[Item] = if needs_fallback {
         &trending[..trending.len().min(FALLBACK_CARDS)]
@@ -189,7 +193,9 @@ async fn body(state: &AppState, query: &str) -> Option<Body> {
     };
     let cards = render_cards(db, shown).await;
     let markup = html! {
-        @if !scenes.is_empty() {
+        @if let Some(answer) = &guide {
+            (answer)
+        } @else if !scenes.is_empty() {
             (situation::results(&scenes))
         } @else if !query.is_empty() {
             (reference_search(query))
@@ -237,7 +243,7 @@ async fn body(state: &AppState, query: &str) -> Option<Body> {
         }
     };
     Some(Body {
-        results: results.len() + scenes.len(),
+        results: results.len() + scenes.len() + usize::from(guide.is_some()),
         trending_titles: trending
             .iter()
             .map(|card| card.meme.title.clone())

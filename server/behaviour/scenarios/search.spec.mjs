@@ -115,7 +115,7 @@ test.describe("the search page", () => {
     await open(page, "/search?q=%EC%A4%91%EA%BA%BE%EB%A7%88");
     const section = page.getByRole("region", { name: "상황에 맞는 밈" });
     await section.getByRole("button", { name: "상황·의미로 찾기" }).click();
-    await expect(section.getByRole("status")).toContainText("의미 검색이 준비되지 않아 이름·별칭 검색 결과를 보여드려요.");
+    await expect(section.getByRole("status")).toContainText("이름과 별칭을 먼저 찾고, 일치하는 글이 없으면 대화 예문을 검색해요.");
     await expect(section.getByRole("link").first()).toHaveAttribute("href", /^\/memes\//);
 
     await page.route("**/api/memes/semantic-search", async (route) => {

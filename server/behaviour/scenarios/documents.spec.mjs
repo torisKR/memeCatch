@@ -50,8 +50,10 @@ for (const [path, heading] of PAGES) {
 
 test("guides: the list opens an article, which links back to the list", async ({ page }) => {
   await open(page, "/guides");
-  const links = page.getByRole("main").getByRole("link");
-  await expect(links).toHaveCount(5);
+  const main = page.getByRole("main");
+  const links = main.getByRole("heading", { level: 2 }).getByRole("link");
+  await expect(links).toHaveCount(9);
+  await expect(main.locator('a[href*="#guide-part-"]')).toHaveCount(18);
   await links.filter({ hasText: "밈의 원본 출처를 찾고 판단하는 법" }).click();
   await expect(page).toHaveURL(/\/guides\/checking-meme-sources$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("밈의 원본 출처를 찾고 판단하는 법");
@@ -60,6 +62,20 @@ test("guides: the list opens an article, which links back to the list", async ({
   await expect(source).toHaveAttribute("rel", "noopener noreferrer");
   await page.getByRole("main").getByRole("link", { name: "가이드", exact: true }).click();
   await expect(page).toHaveURL(/\/guides$/);
+});
+
+test("a guide answer takes a search straight to its example without offering an ad", async ({ page }) => {
+  await open(page, "/search?q=" + encodeURIComponent("리니지 현피 뜻"));
+  const answer = page.locator("[data-guide-answer]");
+  await expect(answer).toContainText("온라인에서 다투던 사람");
+  await answer.getByRole("link", { name: "가이드에서 예문과 출처 보기" }).click();
+  await expect(page).toHaveURL(/\/guides\/game-chat-boundaries#guide-part-2$/);
+  const heading = page.locator("#guide-part-2");
+  await expect(heading).toBeInViewport();
+  const section = page.locator("section").filter({ has: heading });
+  await section.locator("summary").click();
+  await expect(section.locator("details[open]")).toContainText("개인 정보는 이 방에 올리지 마세요");
+  await expect(page.locator("[data-ads], [data-ad-placement], #adsense")).toHaveCount(0);
 });
 
 test("contact: the address is a mail link, and the policy link goes to its page", async ({ page }) => {

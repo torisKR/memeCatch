@@ -19,7 +19,21 @@ impl Page {
             Self::Home => return path == "/",
             Self::Detail => "/memes/",
             Self::WeeklyIssue => "/weekly/",
-            Self::Guide => "/guides/",
+            // New guides need their own review. A single rule controls
+            // both the document loader and the in-article placements.
+            Self::Guide => {
+                return matches!(
+                    path,
+                    "/guides/usage-signals"
+                        | "/guides/before-sending-at-work"
+                        | "/guides/korean-meme-eras"
+                        | "/guides/checking-meme-sources"
+                        | "/guides/short-form-challenge-rights"
+                        | "/guides/speaking-about-people"
+                        | "/guides/names-inside-communities"
+                        | "/guides/remixing-a-caption"
+                );
+            }
             Self::Work => "/works/",
         };
         path.strip_prefix(prefix)

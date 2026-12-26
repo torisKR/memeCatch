@@ -521,6 +521,78 @@ async fn retired_term_goes_to_its_exact_public_guide_section() {
 }
 
 #[tokio::test]
+async fn former_search_results_have_their_own_explanation_or_an_exact_synonym() {
+    let app = app(&[]).await;
+    for (term, guide, section, text, source) in [
+        (
+            "zgtzp2n9",
+            "game-chat-boundaries",
+            1,
+            "리니지에서 ‘쟁’",
+            "https://game.donga.com/101040/",
+        ),
+        (
+            "qrmxn8u4",
+            "game-chat-boundaries",
+            2,
+            "리니지 현피",
+            "https://www.etnews.com/201205030309",
+        ),
+        (
+            "xcbzdeau",
+            "remixing-a-caption",
+            6,
+            "이게 물로 보이니",
+            "https://www.mk.co.kr/news/all/2329885",
+        ),
+    ] {
+        let old = get(app, &format!("/memes/{term}-old?ref=keep")).await;
+        assert_eq!(old.status, StatusCode::FOUND);
+        let anchor = format!("guide-part-{section}");
+        assert_eq!(
+            old.header("location"),
+            Some(&*format!("/guides/{guide}?ref=keep#{anchor}"))
+        );
+        let page = get(app, &format!("/guides/{guide}")).await;
+        assert_eq!(page.status, StatusCode::OK);
+        let (_, part) = main_of(&page.body)
+            .split_once(&format!("id=\"{anchor}\""))
+            .unwrap();
+        let (part, _) = part.split_once("</section>").unwrap();
+        assert!(part.contains(text) && part.contains(source) && part.contains("<details>"));
+        assert!(!page.body.contains(term));
+    }
+    assert_eq!(
+        meme_detail::merge::merges().winner("8srtgp2b"),
+        Some("nxt5edxz")
+    );
+}
+
+#[tokio::test]
+async fn guide_terms_have_a_real_result_on_the_page_and_while_typing() {
+    let app = app(&[]).await;
+    for (query, expected) in [
+        ("리니지 현피 뜻", "game-chat-boundaries#guide-part-2"),
+        ("쟁", "game-chat-boundaries#guide-part-1"),
+        ("쟁중", "game-chat-boundaries#guide-part-1"),
+        ("넌 내가 물로 보이니?", "remixing-a-caption#guide-part-6"),
+        ("2% 부족할 때", "remixing-a-caption#guide-part-6"),
+        ("메린이", "names-inside-communities#guide-part-2"),
+        ("노베이스", "speaking-about-people#guide-part-4"),
+    ] {
+        let query = url::form_urlencoded::byte_serialize(query.as_bytes()).collect::<String>();
+        for prefix in ["/search", "/_axum/search/body"] {
+            let page = get(app, &format!("{prefix}?q={query}")).await;
+            assert_eq!(page.status, StatusCode::OK);
+            assert!(page.body.contains("data-guide-answer"));
+            assert!(page.body.contains(&format!("/guides/{expected}")));
+            assert!(!page.body.contains("아직 미포착"));
+            assert!(!page.body.contains("data-ads="));
+        }
+    }
+}
+
+#[tokio::test]
 async fn public_detail_never_shows_card_art() {
     let seed = Seed::plant().await.with_records().await;
     let app = app(&[]).await;

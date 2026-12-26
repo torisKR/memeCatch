@@ -9,6 +9,7 @@ use axum::http::StatusCode;
 use axum::response::Response;
 use maud::{Markup, html};
 use serde::Deserialize;
+use unicode_normalization::UnicodeNormalization;
 
 use super::{korean_share, respond, revision_date};
 use crate::AppState;
@@ -50,6 +51,7 @@ struct Section {
 
 #[derive(Deserialize)]
 struct Practice {
+    terms: Vec<String>,
     former_id: String,
     question: String,
     reply: String,
@@ -121,6 +123,43 @@ pub(crate) fn context_for(former_id: &str) -> Option<String> {
                 .is_some_and(|p| p.former_id == former_id)
         })?;
         Some(format!("/guides/{}#guide-part-{}", guide.slug, index + 1))
+    })
+}
+
+fn search_key(value: &str) -> String {
+    value
+        .nfkc()
+        .filter(|c| c.is_alphanumeric() || *c == '%')
+        .collect()
+}
+
+/// Search only names the editor supplied, never an old row or a substring
+/// in the body. In particular, a search for 전쟁 must not match 쟁.
+pub(crate) fn answer(query: &str) -> Option<Markup> {
+    if query.is_empty() || query.chars().count() > 64 {
+        return None;
+    }
+    let key = search_key(query);
+    let term = key.strip_suffix("뜻").unwrap_or(&key);
+    if term.is_empty() {
+        return None;
+    }
+    GUIDES.iter().find_map(|guide| {
+        let (index, section) = guide.sections.iter().enumerate().find(|(_, section)| {
+            section.practice.as_ref().is_some_and(|practice| {
+                practice.terms.iter().any(|t| search_key(t) == term)
+            })
+        })?;
+        let intro = section.paragraphs.first()?;
+        Some(html! {
+            section class="mt-7" aria-labelledby="guide-answer" data-guide-answer {
+                h2 class="text-lg font-bold" id="guide-answer" { (section.heading) }
+                p class="mt-2 leading-relaxed" { (intro) }
+                div class="context-links" {
+                    a href=(format!("/guides/{}#guide-part-{}", guide.slug, index + 1)) { "가이드에서 예문과 출처 보기 →" }
+                }
+            }
+        })
     })
 }
 
@@ -281,7 +320,7 @@ fn article_main(site: &Site, guide: &Guide, path: &str, public_memes: &[Item]) -
                         placement
                     };
                     @if let Some(placement) = placement {
-                        (ads::slot(site, placement, true))
+                        (ads::slot(site, placement, Page::Guide.allows(path)))
                     }
                     section class="mt-12" {
                         h2 id=(format!("guide-part-{}", index + 1)) class="text-xl font-bold" { (section.heading) }
@@ -364,12 +403,20 @@ mod tests {
     #[test]
     fn each_former_address_lands_on_one_sourced_example() {
         let mut seen = std::collections::HashSet::new();
+        let mut names = std::collections::HashSet::new();
         for guide in GUIDES.iter() {
             for (i, section) in guide.sections.iter().enumerate() {
                 let Some(p) = &section.practice else {
                     continue;
                 };
                 assert!(seen.insert(&p.former_id));
+                assert!(!p.terms.is_empty());
+                for term in &p.terms {
+                    assert!(names.insert(search_key(term)), "duplicate term {term}");
+                    let answer = answer(term).unwrap().into_string();
+                    assert!(answer.contains(&context_for(&p.former_id).unwrap()));
+                    assert!(!answer.contains(&p.former_id));
+                }
                 assert!(p.reference.url.starts_with("https://"));
                 assert!(!p.reply.is_empty() && !p.reason.is_empty());
                 assert_eq!(
@@ -378,13 +425,16 @@ mod tests {
                 );
             }
         }
-        assert_eq!(seen.len(), 13);
+        assert_eq!(seen.len(), 16);
         assert!(context_for("unknown1").is_none());
+        for unrelated in ["", "뜻", "전쟁", "피", "쟁이", "메린이 지구정복"] {
+            assert!(answer(unrelated).is_none());
+        }
     }
 
     #[test]
     fn guides_only_emit_meme_links_with_a_public_catalog_match() {
-        assert_eq!(GUIDES.len(), 8);
+        assert_eq!(GUIDES.len(), 9);
         assert!(GUIDES.iter().all(|guide| !guide.sections.is_empty()));
         let public = [Item {
             id: "fixture".to_owned(),

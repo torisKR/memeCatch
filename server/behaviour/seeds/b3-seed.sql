@@ -112,6 +112,8 @@ insert into meme_variant_links (source_meme_id, target_meme_id, relation_kind, r
 -- operator's attested publish leaves them; the guard trigger allows only
 -- that path, so it is skipped for this throwaway seed. pgown009 has its
 -- making story; pgown010 none, so the origin section shows only its label.
+-- The real in-house record points to its catchmeme production note. An
+-- external credit never establishes authorship, even with this workflow flag.
 delete from memes where short_id in ('pgown009', 'pgown010');
 set local session_replication_role = replica;
 insert into memes (
@@ -142,8 +144,8 @@ insert into meme_tags_map (meme_id, tag_id) values
   ('00000000-0000-4000-8000-000000000009', '00000000-0000-4000-8000-0000000000a1'),
   ('00000000-0000-4000-8000-000000000010', '00000000-0000-4000-8000-0000000000a1');
 insert into meme_sources (meme_id, platform, source_url, title, hidden_from_public, captured_at) values
-  ('00000000-0000-4000-8000-000000000009', '밈캐치', 'https://notes.example.net/parity-original', '제작 노트', false, '2026-09-01T00:00:00Z'),
-  ('00000000-0000-4000-8000-000000000010', '밈캐치', 'https://notes.example.net/parity-original-2', '제작 노트 둘', false, '2026-09-03T00:00:00Z');
+  ('00000000-0000-4000-8000-000000000009', 'catchmeme', 'https://catchmeme.com/memes/pgown009-parity-original', '제작 노트', false, '2026-09-01T00:00:00Z'),
+  ('00000000-0000-4000-8000-000000000010', 'catchmeme', 'https://catchmeme.com/memes/pgown010-parity-original-plain', '제작 노트 둘', false, '2026-09-03T00:00:00Z');
 set local session_replication_role = origin;
 
 -- An editorial meme with a database row and no tag: the row is the

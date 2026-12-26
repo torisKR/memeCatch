@@ -1056,6 +1056,7 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
   .usage-tools { gap: .6rem; }
   .usage-tools select { flex: 1; }
 }
+#content :is(#guide-answer, h2[id^="guide-part-"]) { text-wrap: balance; }
 .context-links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
 .context-links a, .context-source a {
   display: inline-flex; align-items: center; min-height: 2.75rem;
@@ -1070,7 +1071,7 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 .context-practice summary { cursor: pointer; padding-block: .7rem; color: var(--accent-text); font-weight: 700; }
 .context-practice .context-reply { padding: .85rem 1rem; border-radius: .8rem; background: var(--surface); margin-bottom: .7rem; }
 .context-source { color: var(--muted); font-size: .925rem; }
-.work-comparison h2 { margin-top: .3rem; }
+.work-comparison h2 { margin-top: .3rem; scroll-margin-block-start: 7.75rem; }
 .work-comparison ol { margin-top: 1.25rem; }
 .work-comparison li {
   display: grid; grid-template-columns: 2rem minmax(0, 1fr);

@@ -136,14 +136,13 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .map(|(_, card)| card.clone())
         .collect();
     let after_recent = html! {
-        (records::home_section(catalog))
         (ads::slot(site, Placement::HomeAfterRecent, !cards.is_empty()))
     };
     let main = html! {
         main class=(MAIN) {
             (json_ld::home_website(site, "", &seo.site_name, "ko", "/search"))
             (json_ld::home_glossary(site, "", json_ld::GLOSSARY_NAME, &seo.glossary_description, "ko"))
-            (front::view("ko", copy, data.weekly.as_ref(), &cards, after_recent, works_href))
+            (front::view("ko", copy, data.weekly.as_ref(), &cards, records::home_section(catalog), after_recent, works_href))
         }
     };
     html_cached(

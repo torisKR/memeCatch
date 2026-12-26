@@ -144,7 +144,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let main = html! {
         main lang=(language) dir="ltr" class=(MAIN) {
             (json_ld(site, code))
-            (front::view(code, copy::copy(code), None, &deck(code, &available), html! {}, None))
+            (front::view(code, copy::copy(code), None, &deck(code, &available), html! {}, html! {}, None))
         }
     };
     html_in(

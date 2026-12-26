@@ -128,7 +128,7 @@ fn television(code: &str, copy: &Copy) -> Markup {
     }
 }
 
-fn hero(code: &str, copy: &Copy, weekly: Option<&Weekly>) -> Markup {
+fn hero(code: &str, copy: &Copy, weekly: Option<&Weekly>, has_replies: bool) -> Markup {
     let f = &copy.front;
     html! {
         section aria-labelledby="home-title" class="home-hero" {
@@ -145,7 +145,10 @@ fn hero(code: &str, copy: &Copy, weekly: Option<&Weekly>) -> Markup {
                 }
                 @if let Some((_, items)) = weekly {
                     div class="home-keywords" {
-                        @for (_, meme) in items.iter().take(3) {
+                        @if has_replies {
+                            a href="/records" class="gap-1" { (kit::icon(Icon::MessagesSquare, "size-4 text-accent-text")) "상황별 밈 사용법" }
+                        }
+                        @for (_, meme) in items.iter().take(if has_replies { 2 } else { 3 }) {
                             a href=(meme.path()) title=(meme.title) {
                                 span aria-hidden="true" { "#" } (meme.title)
                             }
@@ -250,20 +253,21 @@ fn how(copy: &Copy) -> Markup {
     }
 }
 
-/// The page below the frame. `after_recent` follows the recent memes: the
-/// usage records and the ad slot.
+/// Keep the usage picker next to search and the ad after recent entries.
 pub fn view(
     code: &str,
     copy: &Copy,
     weekly: Option<&Weekly>,
     recent: &[Markup],
+    replies: Markup,
     after_recent: Markup,
     works_href: Option<&str>,
 ) -> Markup {
     let weekly = weekly.filter(|(_, items)| !items.is_empty());
     let recent = (!recent.is_empty()).then_some(recent);
     html! {
-        (hero(code, copy, weekly))
+        (hero(code, copy, weekly, !replies.0.is_empty()))
+        (replies)
         @if let Some(weekly) = weekly { (weekly_section(weekly)) }
         @if let Some(cards) = recent { (recent_section(code, copy, cards)) }
         (after_recent)
@@ -280,7 +284,7 @@ mod tests {
     fn the_receiver_has_a_real_link_and_search_in_every_home_edition() {
         for code in ["ko", "en", "ja", "zh", "zh-tw"] {
             let copy = super::super::copy::copy(code);
-            let page = view(code, copy, None, &[], html! {}, None).into_string();
+            let page = view(code, copy, None, &[], html! {}, html! {}, None).into_string();
             let dest = localized(code, "/explore");
             let search = localized(code, "/search");
             assert!(page.contains(&format!(r#"href="{dest}" data-tv-link"#)));
@@ -345,7 +349,7 @@ mod tests {
     #[test]
     fn a_page_without_issue_or_memes_says_nothing_about_them() {
         let copy = super::super::copy::copy("ko");
-        let html = view("ko", copy, None, &[], html! {}, None).into_string();
+        let html = view("ko", copy, None, &[], html! {}, html! {}, None).into_string();
         assert!(!html.contains("home-weekly"));
         assert!(!html.contains("home-recent"));
         for empty in [

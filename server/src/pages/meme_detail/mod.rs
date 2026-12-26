@@ -196,7 +196,7 @@ impl MemeDocument {
     /// Whether it is indexed, carries the structured data of a finished
     /// entry and may carry ads: public, with its real uses collected.
     pub fn indexed(&self) -> bool {
-        is_indexed(&self.depth_input())
+        is_indexed(&self.short_id, &self.depth_input())
     }
 
     /// The content review date (02 §4.8): `content_reviewed_at`, unless it
@@ -263,6 +263,8 @@ pub struct UsageRecord {
     /// `YYYY-MM-DD`.
     pub observed_on: String,
     pub place: String,
+    /// A new editorial entry can carry its own reading alongside its source.
+    pub reuse_note: Option<String>,
 }
 
 /// Needs a public link and a day that has come in Korea: without both a
@@ -280,6 +282,9 @@ fn usage_record(object: &serde_json::Map<String, Value>) -> Option<UsageRecord> 
     };
     Some(UsageRecord {
         observed_on: day[..10].to_owned(),
+        reuse_note: field("reuse_note")
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned),
         place,
         url,
     })
@@ -653,6 +658,7 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
 
 /// What `resolveMemeDelivery` decides for the document, drawn.
 struct Media {
+    usage_video: Option<&'static super::records::Video>,
     /// `delivery.publicSources`.
     public_sources: Vec<SourceRow>,
     /// The original scene, or for a document that is not public the media
@@ -750,6 +756,20 @@ fn deliver(
         // no scene rather than a stand-in.
         let video = embed::scene_video(&embeddable, representative);
         return Media {
+            usage_video: super::records::video(&meme.short_id).filter(|v| {
+                lookup_ok
+                    && embeddable
+                        .iter()
+                        .any(|c| c.content_id.as_ref() == Some(&v.id))
+                    && ledger.is_some_and(|entries| {
+                        entries.iter().any(|entry| {
+                            entry.external_id.as_ref() == Some(&v.id)
+                                && entry.review_state == "approved"
+                                && entry.removed_at.is_none()
+                                && entry.public_status.as_deref() == Some("public")
+                        })
+                    })
+            }),
             photo: embed::share_photo(video, delivery.embedding_allowed, lookup_ok, &site_host),
             scene: video.map_or_else(maud::Markup::default, |video| {
                 embed::scene(&embed::Scene {
@@ -801,6 +821,7 @@ fn deliver(
         }
     };
     Media {
+        usage_video: None,
         photo: embed::share_photo(
             representative,
             delivery.embedding_allowed,
@@ -944,6 +965,7 @@ fn render(
         meme,
         path: &path,
         usage_examples: &usage_examples,
+        usage_video: media.usage_video,
         json_ld,
         context_nav: context_nav::nav(&query_pairs_of(target)),
         scene: media.scene,

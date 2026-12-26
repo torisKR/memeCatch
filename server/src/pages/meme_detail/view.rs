@@ -13,7 +13,7 @@ use super::{appendix, dictionary_citation, export, sections};
 use crate::pages::i18n::Locale;
 use crate::pages::kit::{self, Icon};
 use crate::pages::labels::{self, SafetyLevel};
-use crate::pages::records::{self, MIN_RECORDS};
+use crate::pages::records::{self, Recorded};
 use crate::pages::works;
 
 const SAVED_CLASS: &str = "border-accent bg-accent-soft text-accent shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_22%,transparent),0_8px_32px_-8px_color-mix(in_srgb,var(--flame-500)_42%,transparent)]";
@@ -62,6 +62,7 @@ pub struct DetailView<'a> {
     pub meme: &'a MemeDocument,
     /// `memePathFrom(short_id, slug)`.
     pub path: &'a str,
+    pub usage_video: Option<&'static records::Video>,
     pub usage_examples: &'a [UsageExample],
     /// JSON-LD blocks, in page order.
     pub json_ld: Markup,
@@ -111,13 +112,15 @@ pub fn main(view: &DetailView<'_>) -> Markup {
         && !origin_repeats_meaning(&meme.origin, &meme.description))
     .then_some(meme.origin.as_str());
     let records = recorded(view.usage_examples).count();
+    let review = Recorded::from_examples(&meme.short_id, view.usage_examples);
+    let recommended = review.is_some() && meme.safety_level != "red";
     html! {
         main class="mx-auto max-w-site px-4 py-5 pb-14" data-meme-id=(meme.id) {
             (view.json_ld)
             article class="mx-auto max-w-3xl space-y-6" {
                 (breadcrumb(meme))
                 (view.context_nav)
-                (answer_card(meme, view.path, view.blocks.work.as_ref().map(|(work, _)| *work), records))
+                (answer_card(meme, view.path, view.blocks.work.as_ref().map(|(work, _)| *work), records, review.is_some()))
                 (view.scene)
                 @if !meme.description.is_empty() {
                     section aria-labelledby="meme-meaning" data-detail-order="meaning" {
@@ -144,20 +147,48 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                 }
                 @if usage_note.is_some() || !view.usage_examples.is_empty() {
                     section aria-labelledby="meme-usage" data-detail-order="usage" class="space-y-3" {
-                        h2 id="meme-usage" class=(HEADING) { (kit::lead(Icon::MessageCircle, "이렇게 써요")) }
+                        h2 id="meme-usage" class=(HEADING) { (kit::lead(Icon::MessageCircle, if records > 0 && review.is_none() { "관련 기록" } else { "이렇게 써요" })) }
+                        @if recommended { (records::detail_example(&meme.short_id)) }
+                        @if let Some(feature) = &review {
+                            div class="usage-reading" {
+                                h3 { (kit::lead(Icon::Quote, "다른 자리에서 이렇게 쓰였어요")) }
+                                p { (feature.reading) }
+                                @if let Some((example, record)) = recorded(view.usage_examples).find(|(_,r)| r.url == feature.source) {
+                                    blockquote cite=(record.url) { (example.text) }
+                                    a href=(record.url) target="_blank" rel="noopener noreferrer" {
+                                        (kit::icon(Icon::Link, "size-4"))
+                                        (record.place) " · " (record.observed_on.replace('-', "."))
+                                    }
+                                }
+                                @if let Some(video) = view.usage_video {
+                                    p data-video-reading { (video.note) }
+                                    a href=(format!("https://www.youtube.com/watch?v={}", video.id)) target="_blank" rel="noopener noreferrer" {
+                                        (kit::icon(Icon::Play, "size-4"))
+                                        (video.channel) " 영상 제목 · " (video.day.replace('-', "."))
+                                    }
+                                }
+                            }
+                        }
                         @if records > 0 {
                             p class="flex items-center gap-1.5 text-sm font-semibold text-muted" data-usage-basis {
                                 (kit::icon(Icon::Eye, "size-4"))
-                                "원문을 열어 확인한 공개 기록 " (records) "건 · 긴 제목은 일부만 옮김"
+                                "공개 기록 " (records) "건 · 긴 제목은 일부만 인용"
                             }
                         }
                         @if let Some(note) = usage_note {
                             p data-korean-body class=(BODY) { (note) }
                         }
-                        (usage_records(view.usage_examples))
+                        @if let Some(feature) = &review {
+                            details class="usage-background" {
+                                summary { "나머지 공개 기록 보기" }
+                                (usage_records(view.usage_examples, Some(&feature.source)))
+                            }
+                        } @else {
+                            (usage_records(view.usage_examples, None))
+                        }
                         (usage_examples(view.usage_examples))
-                        @if records >= MIN_RECORDS && meme.safety_level != "red" {
-                            (kit::chip_link(Icon::BookCheck, records::PATH, "다른 밈의 사용 기록"))
+                        @if recommended {
+                            (kit::chip_link(Icon::BookCheck, records::PATH, "상황별 예문과 다른 밈의 기록"))
                         }
                     }
                 }
@@ -207,6 +238,7 @@ fn answer_card(
     path: &str,
     work: Option<&works::Work>,
     records: usize,
+    reviewed: bool,
 ) -> Markup {
     let safety = SafetyLevel::parse(&meme.safety_level);
     html! {
@@ -245,7 +277,7 @@ fn answer_card(
                         span class="text-sm font-medium opacity-80" { "사용 안전 신호" }
                         span class="text-xl font-bold leading-tight" { (safety.label()) }
                     }
-                    (signal_basis(records))
+                    (signal_basis(records, reviewed))
                 }
             }
             div class="mt-5 flex flex-wrap items-start gap-2 border-t border-border pt-4" {
@@ -259,9 +291,20 @@ fn answer_card(
 
 /// What the signal rests on: the usage records further down, or only the
 /// meaning and origin, which the editorial policy explains.
-fn signal_basis(records: usize) -> Markup {
+fn signal_basis(records: usize, reviewed: bool) -> Markup {
     let (mark, href, label) = if records > 0 {
-        (Icon::Eye, "#meme-usage", format!("사용 기록 {records}건"))
+        (
+            Icon::Eye,
+            "#meme-usage",
+            format!(
+                "{} {records}건",
+                if reviewed {
+                    "사용 기록"
+                } else {
+                    "관련 자료"
+                }
+            ),
+        )
     } else {
         (
             Icon::BookOpen,
@@ -352,11 +395,11 @@ fn recorded(
 
 /// The uses that were seen: what was written and how it was meant, then the
 /// day and the page it can be checked on.
-fn usage_records(examples: &[UsageExample]) -> Markup {
+fn usage_records(examples: &[UsageExample], featured: Option<&str>) -> Markup {
     html! {
         @if recorded(examples).next().is_some() {
             ul class="divide-y divide-border rounded-xl border border-border px-4" data-usage-records {
-                @for (example, record) in recorded(examples) {
+                @for (example, record) in recorded(examples).filter(|(_,r)| Some(r.url.as_str()) != featured) {
                     li class="py-3" {
                         p class="font-medium" { (example.text) }
                         div class="flex flex-wrap items-center gap-x-3 text-sm text-muted" {
@@ -445,18 +488,27 @@ mod tests {
             url: "https://news.example/1".to_owned(),
             observed_on: "2025-05-08".to_owned(),
             place: "테스트 신문".to_owned(),
+            reuse_note: None,
         }))];
-        let html = usage_records(&seen).into_string();
+        let html = usage_records(&seen, None).into_string();
         assert!(html.contains(r#"href="https://news.example/1""#));
         assert!(html.contains(r#"<time datetime="2025-05-08">2025.05.08</time>"#));
         assert!(usage_examples(&seen).into_string().is_empty());
 
         let invented = [example(None)];
-        assert!(usage_records(&invented).into_string().is_empty());
+        assert!(usage_records(&invented, None).into_string().is_empty());
         assert!(usage_examples(&invented).into_string().contains("예문"));
 
-        assert!(signal_basis(1).into_string().contains("사용 기록 1건"));
-        assert!(signal_basis(0).into_string().contains("뜻·유래로 판단"));
+        assert!(
+            signal_basis(1, true)
+                .into_string()
+                .contains("사용 기록 1건")
+        );
+        assert!(
+            signal_basis(0, false)
+                .into_string()
+                .contains("뜻·유래로 판단")
+        );
     }
 
     #[test]

@@ -60,3 +60,53 @@ describe("article index", () => {
     expect(links()).toHaveLength(3);
   });
 });
+
+describe("reply picker and usage archive", () => {
+  it("cycles within a scene and remembers a previous choice", () => {
+    document.body.innerHTML = `<section data-reply-picker>
+      <div class="reply-tabs" hidden><button data-scene="응원"></button><button data-scene="칭찬"></button></div>
+      <div data-reply="응원">A</div><div data-reply="응원" hidden>B</div><div data-reply="칭찬" hidden>C</div>
+      <div class="reply-foot" hidden><span data-position></span><button data-next-reply></button></div>
+    </section>`;
+    start(document.documentElement);
+    const click = (selector: string) => document.querySelector<HTMLButtonElement>(selector)!.click();
+    const shown = () => [...document.querySelectorAll("[data-reply]:not([hidden])")].map(el => el.textContent);
+    expect(shown()).toEqual(["A"]);
+    click("[data-next-reply]");
+    expect(shown()).toEqual(["B"]);
+    click('[data-scene="칭찬"]');
+    expect(shown()).toEqual(["C"]);
+    expect(document.querySelector('.reply-foot[hidden]')).toBeTruthy();
+    expect(document.querySelector('[aria-pressed="true"]')?.getAttribute("data-scene")).toBe("칭찬");
+    click('[data-scene="응원"]');
+    expect(shown()).toEqual(["B"]);
+    click("[data-next-reply]");
+    expect(shown()).toEqual(["A"]);
+  });
+
+  it("filters headings and copy, handles no results and restores folded years", () => {
+    document.body.innerHTML = `<section id="usage-library"><div class="usage-tools" hidden>
+      <input type="search"><select><option value="all"></option><option value="example"></option><option value="mixed"></option></select>
+      <button data-reset-usage></button></div><p data-match-count></p>
+      <details data-usage-year open><summary data-year-count></summary><div data-entry data-mixed>연말정산</div></details>
+      <details data-usage-year><summary data-year-count></summary><div data-entry data-example>SKY 캐슬</div></details></section>`;
+    start(document.documentElement);
+    const years = [...document.querySelectorAll("details")];
+    const input = document.querySelector("input")!;
+    const select = document.querySelector("select")!;
+    input.value = "sky캐슬";
+    input.dispatchEvent(new Event("input"));
+    expect(years.map(el => el.hidden)).toEqual([true, false]);
+    expect(years[1].open).toBe(true);
+    select.value = "mixed";
+    select.dispatchEvent(new Event("change"));
+    expect(document.querySelector("[data-match-count]")?.textContent).toContain("없어요");
+    select.value = "example";
+    select.dispatchEvent(new Event("change"));
+    expect(document.querySelector("[data-match-count]")?.textContent).toContain("1편");
+    document.querySelector<HTMLButtonElement>("[data-reset-usage]")!.click();
+    expect(years.map(el => el.open)).toEqual([true, false]);
+    expect(years.every(el => !el.hidden)).toBe(true);
+    expect(document.activeElement).toBe(input);
+  });
+});

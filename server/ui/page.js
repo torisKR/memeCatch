@@ -142,11 +142,20 @@ document.addEventListener("click", async (event) => {
     event.preventDefault();
     try {
       await navigator.clipboard.writeText(copy.dataset.copy);
+      const feedback = copy.closest(".reply-exchange")?.querySelector("[data-reply-status]");
+      if (feedback) {
+        feedback.classList.add("sr-only");
+        feedback.textContent = "답장을 복사했어요.";
+      }
       track("copy", { meme_id: viewedMemeId, method: "clipboard" });
       navigator.vibrate?.(15);
       flash(copy, "data-copied");
     } catch {
-      /* no clipboard access */
+      const feedback = copy.closest(".reply-exchange")?.querySelector("[data-reply-status]");
+      if (feedback) {
+        feedback.classList.remove("sr-only");
+        feedback.textContent = "복사할 수 없어요. 문장을 직접 선택해 주세요.";
+      }
     }
     return;
   }

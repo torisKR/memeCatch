@@ -50,7 +50,7 @@ update public.memes set description = '짧음', origin = '' where short_id = 'l2
 
 -- Three real uses each: only a document that keeps its uses is indexed.
 update public.memes set usage_examples = (
-  select jsonb_agg(jsonb_build_object('situation', '기사', 'text', '예' || n, 'place', '예시 신문',
+  select jsonb_agg(jsonb_build_object('situation', '기사', 'text', '예' || n, 'place', '예시 신문', 'reuse_note', '배역의 호칭을 선수의 별명으로 바꿨다.',
            'source_url', 'https://news.example.org/' || short_id || '/' || n, 'observed_on', '2026-01-0' || n))
     from generate_series(1, 3) n)
  where slug like 'renewal-l2-%';

@@ -96,7 +96,7 @@ fn urls_for_meme(row: &PgRow) -> Result<Vec<String>, sqlx::Error> {
     // An approved document already has its video and sources (publication_guard);
     // the real uses are what `content_depth::is_indexed` asks beyond that.
     let indexable = content_depth::content_depth(&depth.input()).is_indexable()
-        && Recorded::read(depth.usage()).is_some();
+        && Recorded::read(&short_id, depth.usage()).is_some();
     let mut urls = Vec::new();
     if !public || indexable {
         urls.push(format!("{ORIGIN}{}", labels::meme_path(&short_id, &slug)));

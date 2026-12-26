@@ -133,7 +133,7 @@ impl TestMemes {
         let description = "가".repeat(400);
         let origin = "2022년 가을 한 커뮤니티의 게시글에서 처음 쓰였고, 이후 여러 대화방으로 퍼지면서 지금의 뜻으로 굳어졌습니다.";
         // Three real uses: a document without them is not indexed.
-        let examples = r#"[{"situation": "회의", "text": "예문 하나", "place": "예시 신문", "source_url": "https://news.example.org/1", "observed_on": "2026-01-01"},
+        let examples = r#"[{"situation": "회의", "text": "예문 하나", "place": "예시 신문", "reuse_note": "가수의 인사를 회사 회의에서 썼다.", "source_url": "https://news.example.org/1", "observed_on": "2026-01-01"},
             {"situation": "단톡", "text": "예문 둘", "place": "예시 신문", "source_url": "https://news.example.org/2", "observed_on": "2026-01-02"},
             {"situation": "발표", "text": "예문 셋", "place": "예시 신문", "source_url": "https://news.example.org/3", "observed_on": "2026-01-03"}]"#;
         let rich = |short_id: &str, slug: &str| {

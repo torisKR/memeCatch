@@ -350,11 +350,11 @@ pub fn is_publishable(input: &DepthInput<'_>) -> bool {
         && content_depth(input).is_indexable()
 }
 
-/// The indexing rule: a public document that rests on real uses, each kept
+/// The indexing rule: a public document with an interpreted reuse, kept
 /// with its day and link (`/records`). The rest is read on the site, but not
 /// offered to search engines and without ads until its uses are collected.
-pub fn is_indexed(input: &DepthInput<'_>) -> bool {
-    Recorded::read((input.usage_examples, input.usage_note)).is_some() && is_publishable(input)
+pub fn is_indexed(short_id: &str, input: &DepthInput<'_>) -> bool {
+    Recorded::read(short_id, input.usage_examples).is_some() && is_publishable(input)
 }
 
 /// Length of translated prose in UTF-16 code units, including complete examples.
@@ -457,8 +457,8 @@ impl RowDepthInput {
     }
 
     /// What the usage records of `/records` are read from.
-    pub(crate) fn usage(&self) -> (&Value, Option<&str>) {
-        (&self.usage_examples, self.usage_note.as_deref())
+    pub(crate) fn usage(&self) -> &Value {
+        &self.usage_examples
     }
 
     pub(crate) fn input(&self) -> DepthInput<'_> {

@@ -450,7 +450,7 @@ impl Memes<'_> {
             }
         }
         // The hubs above count every public meme; only an indexed one is listed.
-        if !is_indexed(&depth.input()) {
+        if !is_indexed(&short_id, &depth.input()) {
             return Ok(());
         }
         if entries.len() < MAX_SITEMAP_URLS {

@@ -914,3 +914,106 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 @media (hover:hover) and (pointer:fine) {
   .reading-index > div { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 }
+
+/* The reply on the left and a literal alternative beside it share one page.
+   Only the invented exchange uses speech bubbles. Evidence sits in plain type. */
+#replies, #usage-library, .reply-detail, .usage-reading {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+#replies { margin-block: clamp(2rem, 4vw, 3.25rem); }
+.reply-header, .reply-foot, .reply-sheet h3, .usage-meta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
+}
+.reply-header h2, #usage-heading {
+  font-size: clamp(1.45rem, 2.3vw, 2rem); font-weight: 840; line-height: 1.25;
+}
+.reply-header h2 svg, .usage-reading h3 svg, .reply-detail h3 svg { color: var(--accent-text); }
+.reply-header a, .reply-sheet a, .reply-foot button, .usage-reading a, .usage-tools button {
+  display: inline-flex; align-items: center; gap: .32rem; min-height: 2.75rem;
+  font-weight: 700; cursor: pointer; font-size: .95rem;
+}
+.reply-header a:hover, .reply-sheet a:hover, .reply-foot button:hover, .usage-tools button:hover {
+  color: var(--accent-text); text-decoration: underline; text-underline-offset: .25em;
+}
+.reply-tabs { display: flex; flex-wrap: wrap; column-gap: clamp(.8rem, 2.2vw, 2rem); margin-block: .65rem 0; }
+.reply-tabs button {
+  min-height: 2.85rem; cursor: pointer; position: relative; font-weight: 680; color: var(--muted);
+  padding: .3rem .12rem; line-height: 1.35;
+}
+.reply-tabs button:hover, .reply-tabs button[aria-pressed="true"] { color: var(--accent-text); }
+.reply-tabs button[aria-pressed="true"]::after {
+  content: ""; position: absolute; inset: auto 0 0; height: .22rem; background: currentColor; border-radius: .2rem;
+}
+.reply-sheet, .reply-detail {
+  padding: 1rem clamp(1rem, 2.5vw, 2rem);
+  border-radius: 0 0 1rem 1rem; background: var(--surface-2); border-top: 1px solid var(--rule);
+}
+.reply-detail { border: 0; border-radius: 1rem; padding-bottom: 1.4rem; }
+.reply-sheet h3 a, .reply-detail h3, .usage-reading h3 {
+  font-size: 1.14rem; font-weight: 800; letter-spacing: -.025em;
+}
+.reply-sheet h3 span, .reply-foot, .reply-tip { color: var(--muted); font-size: .925rem; }
+.reply-sheet h3 a svg, .usage-reading a svg, .usage-meta svg { flex-shrink: 0; }
+.reply-example { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-block: .65rem; }
+.reply-exchange { display: grid; gap: .8rem; }
+.reply-situation, .reply-bubble { width: fit-content; max-width: 94%; padding: .85rem 1.1rem; }
+.reply-situation { border-radius: .18rem 1.15rem 1.15rem; background: var(--surface); font-weight: 550; }
+.reply-bubble {
+  display: flex; align-items: center; gap: .65rem; justify-self: end;
+  border-radius: 1.15rem 1.15rem .18rem; padding-block: .65rem; padding-right: .5rem;
+  color: var(--control-ink); background: var(--control-tint);
+  font-weight: 760; font-size: clamp(1.05rem, 1.4vw, 1.23rem); line-height: 1.5;
+}
+.reply-bubble button {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; min-height: 2.75rem;
+  padding: .5rem; min-width: 2.75rem; gap: .3rem; border-radius: .7rem; font-size: .825rem; cursor: pointer;
+}
+.reply-bubble button:hover { background: rgb(255 255 255 / .44); }
+.reply-bubble button:focus-visible { outline-color: currentColor; }
+.reply-advice h4 { font-size: .94rem; color: var(--accent-text); font-weight: 780; margin-bottom: .35rem; }
+.reply-advice h4 + p { font-size: 1.08rem; font-weight: 625; }
+.reply-advice p + p { margin-top: .65rem; }
+.reply-foot { margin-top: 1.15rem; padding-top: .4rem; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.reply-foot button { color: var(--foreground); }
+.reply-detail .reply-example { grid-template-columns: 1fr; gap: 1.2rem; margin: 1rem 0 0; }
+.usage-reading { padding-block: 1rem .5rem; }
+.usage-reading p { margin-top: .55rem; font-size: 1.075rem; line-height: 1.8; }
+.usage-reading blockquote { margin-top: .9rem; font-weight: 670; }
+.usage-reading a { text-decoration: underline; text-underline-offset: .22em; color: var(--accent-text); }
+.usage-background summary { padding-block: .68rem; cursor: pointer; font-weight: 700; }
+.usage-tools { display: flex; gap: .9rem; align-items: center; margin: 1.4rem 0 .6rem; flex-wrap: wrap; }
+.usage-tools label, .usage-tools select {
+  display: flex; align-items: center; min-height: 3rem; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: .75rem; padding-inline: .9rem;
+}
+.usage-tools label { flex: 1 0 min(16rem, 100%); gap: .55rem; }
+.usage-tools label:focus-within { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.usage-tools input { flex: 1; min-width: 0; min-height: 2.85rem; outline: none; }
+.usage-tools input::placeholder { color: var(--muted); }
+.usage-tools select { max-width: 100%; font-size: 1rem; }
+.usage-tools button { min-width: 3rem; justify-content: center; }
+[data-match-count]:not(:empty) { padding-block: .7rem; font-weight: 700; }
+.usage-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(1.75rem,4vw,4rem); }
+.usage-list li { border-top: 1px solid var(--rule); }
+.usage-list a { display: flex; flex-direction: column; gap: .55rem; padding-block: 1.3rem; height: 100%; }
+.usage-list strong { font-weight: 780; font-size: 1.2rem; letter-spacing: -.027em; }
+.usage-list a:hover strong { color: var(--accent-text); text-decoration: underline; text-underline-offset: .22em; }
+.usage-list .has-example { color: var(--accent-text); margin-inline-start: .55rem; font-weight: 680; font-size: .86rem; }
+.usage-meta { color: var(--muted); font-size: .875rem; margin-top: auto; font-variant-numeric: tabular-nums; }
+:is(#replies,#usage-library) [hidden] { display: none; }
+@media (max-width: 44rem) {
+  .reply-example, .usage-list { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .reply-advice { margin-top: 1.1rem; }
+  .reply-bubble button > span { display: none; }
+  .reply-tabs { column-gap: .85rem; }
+  .reply-tabs button { font-size: .95rem; }
+  .reply-sheet { padding-block: .65rem; }
+  .reply-sheet h3 { gap: .2rem .6rem; }
+  .reply-detail .reply-example { gap: 0; }
+  .usage-tools { gap: .6rem; }
+  .usage-tools select { flex: 1; }
+}
+[data-reply-status]:empty { display: none; }
+[data-reply-status]:not(.sr-only) { font-size: .9rem; color: var(--accent-text); }

@@ -130,12 +130,12 @@ async fn read(db: &Db) -> Result<Directory, sqlx::Error> {
                 .unwrap_or_default()
                 .to_owned(),
             id,
+            recorded: Recorded::read(&short_id, depth.usage()),
             short_id,
             slug,
             category: row.try_get("category")?,
             origin_year: row.try_get("origin_year")?,
             red: row.try_get::<Option<String>, _>("safety_level")?.as_deref() == Some("red"),
-            recorded: Recorded::read(depth.usage()),
         });
     }
     items.sort_by(|a, b| directory_order::compare(&a.title, &a.short_id, &b.title, &b.short_id));

@@ -1066,11 +1066,21 @@ document.addEventListener("click", async (event) => {
         event.preventDefault();
         try {
             await navigator.clipboard.writeText(copy.dataset.copy);
+            const feedback = copy.closest(".reply-exchange")?.querySelector("[data-reply-status]");
+            if (feedback) {
+                feedback.classList.add("sr-only");
+                feedback.textContent = "답장을 복사했어요.";
+            }
             track("copy", { meme_id: viewedMemeId, method: "clipboard" });
             navigator.vibrate?.(15);
             flash(copy, "data-copied");
         }
         catch {
+            const feedback = copy.closest(".reply-exchange")?.querySelector("[data-reply-status]");
+            if (feedback) {
+                feedback.classList.remove("sr-only");
+                feedback.textContent = "복사할 수 없어요. 문장을 직접 선택해 주세요.";
+            }
         }
         return;
     }
@@ -3751,6 +3761,82 @@ for (const visual of document.querySelectorAll("[data-house-visual]")) {
         addEventListener("resize", schedule);
         update();
     }
+}
+for (const picker of document.querySelectorAll("[data-reply-picker]")) {
+    const tabs = [...picker.querySelectorAll("[data-scene]")];
+    const examples = [...picker.querySelectorAll("[data-reply]")];
+    const next = picker.querySelector("[data-next-reply]");
+    const position = picker.querySelector("[data-position]");
+    const foot = picker.querySelector(".reply-foot");
+    if (!tabs.length || !examples.length || !next || !position || !foot)
+        continue;
+    const positions = new Map();
+    let active = examples[0].dataset.reply;
+    const show = (scene, advance = 0) => {
+        const choices = examples.filter((el) => el.dataset.reply === scene);
+        if (!choices.length)
+            return;
+        active = scene;
+        const index = ((positions.get(scene) || 0) + advance) % choices.length;
+        positions.set(scene, index);
+        for (const tab of tabs)
+            tab.setAttribute("aria-pressed", String(tab.dataset.scene === scene));
+        for (const el of examples)
+            el.hidden = el !== choices[index];
+        position.textContent = (index + 1) + " / " + choices.length;
+        foot.hidden = choices.length < 2;
+    };
+    for (const tab of tabs)
+        tab.addEventListener("click", () => show(tab.dataset.scene));
+    next.addEventListener("click", () => show(active, 1));
+    show(active);
+    picker.querySelector(".reply-tabs").hidden = false;
+}
+for (const library of document.querySelectorAll("#usage-library")) {
+    const tools = library.querySelector(".usage-tools");
+    const input = tools.querySelector("input");
+    const types = tools.querySelector("select");
+    const status = library.querySelector("[data-match-count]");
+    const normalize = (value) => value.normalize("NFC").toLowerCase().replace(/\s+/g, "");
+    const years = [...library.querySelectorAll("[data-usage-year]")].map((year) => ({
+        year,
+        count: year.querySelector("[data-year-count]"),
+        entries: [...year.querySelectorAll("[data-entry]")].map((el) => ({ el, text: normalize(el.textContent) })),
+    }));
+    let wasFiltering = false;
+    const apply = () => {
+        const query = normalize(input.value);
+        const filtering = Boolean(query || types.value !== "all");
+        let total = 0;
+        for (const group of years) {
+            const { year, entries, count } = group;
+            if (!wasFiltering)
+                group.expanded = year.open;
+            let visible = 0;
+            for (const { el, text } of entries) {
+                const matches = types.value === "all" || (types.value === "example" ? el.hasAttribute("data-example") : el.hasAttribute("data-mixed"));
+                el.hidden = !matches || !text.includes(query);
+                if (!el.hidden)
+                    visible++;
+            }
+            count.textContent = String(visible);
+            year.hidden = visible === 0;
+            year.open = filtering ? visible > 0 : group.expanded;
+            total += visible;
+        }
+        status.textContent = !filtering ? "" : total ? "검색 결과 " + total + "편" : "맞는 기록이 없어요. 검색어를 줄이거나 자료 유형을 바꿔 보세요.";
+        wasFiltering = filtering;
+    };
+    input.addEventListener("input", apply);
+    types.addEventListener("change", apply);
+    tools.querySelector("[data-reset-usage]").addEventListener("click", () => {
+        input.value = "";
+        types.value = "all";
+        apply();
+        input.focus();
+    });
+    tools.hidden = false;
+    apply();
 }
 {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");

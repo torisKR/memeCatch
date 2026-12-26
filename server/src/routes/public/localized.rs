@@ -131,6 +131,7 @@ struct SourceMeme {
     category: String,
     safety_level: Option<String>,
     origin_year: Option<i32>,
+    year_precision: String,
     trend_score: Option<f64>,
     meme_sources: Vec<SourceRow>,
     meme_contents: Vec<ContentRow>,
@@ -292,6 +293,10 @@ impl TranslationRow {
                     .as_deref()
                     .and_then(SafetyLevel::parse_known),
                 origin_year: self.memes.origin_year,
+                definite_year: crate::pages::meme_detail::definite_year(
+                    self.memes.origin_year,
+                    &self.memes.year_precision,
+                ),
                 trend_score: self.memes.trend_score,
                 contents: Vec::new(),
             },
@@ -604,6 +609,7 @@ mod tests {
                 "id": "m1", "short_id": "r1aaaa01", "slug": "ko-slug", "title": "제목",
                 "description": "가".repeat(400), "origin": "나".repeat(60),
                 "usage_note": null, "caution": null, "usage_examples": null,
+                "year_precision": "year",
                 "updated_at": "2026-03-04T05:06:07.654999+00:00",
                 "meme_sources": [
                     {"source_url": "https://example.org/a"},

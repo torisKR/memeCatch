@@ -19,7 +19,7 @@ use crate::next_rules;
 use crate::pages::cache::Freshness;
 use crate::pages::cache::Timed;
 use crate::pages::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
-use crate::pages::{collections, documents, home, weekly, works};
+use crate::pages::{collections, directory, documents, home, records, weekly, works};
 use crate::routes::ops::radar_text::iso_string;
 
 const CACHE_TTL: Duration = Duration::from_secs(60 * 60);
@@ -248,6 +248,11 @@ async fn build(state: &AppState) -> (Arc<Snapshot>, bool) {
             entries[1 + index].last_modified = localized.modified.get(locale).copied();
         }
         add_work_hubs(&site, &mut entries, &localized.work_memes);
+        if let Some(catalog) = directory::load(&state.pages, &state.db).await
+            && !records::recorded(&catalog).is_empty()
+        {
+            entries.push(Entry::new(site.absolute(records::PATH), "weekly", "0.7"));
+        }
         add_localized_explore(&site, &mut entries, explore_index, &localized);
     } else {
         entries.truncate(static_count);

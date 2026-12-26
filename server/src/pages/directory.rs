@@ -19,8 +19,9 @@ use axum::response::Response;
 use maud::{Markup, html};
 use sqlx::{AssertSqlSafe, Row};
 
-use super::content_depth::{DEPTH_COLUMNS, is_listing_alias, row_is_publishable};
+use super::content_depth::{DEPTH_COLUMNS, RowDepthInput, is_listing_alias, is_publishable};
 use super::document::{self, Head, ShareImage, Site};
+use super::records::Recorded;
 use super::{Pages, directory_order, json_ld, labels, path_and_query, works};
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
@@ -40,7 +41,7 @@ pub const DIRECTORY_TTL: Duration = Duration::from_secs(300);
 static CANDIDATES: LazyLock<String> = LazyLock::new(|| {
     format!(
         "select m.id::text as id, m.short_id, m.slug, m.title, m.summary, m.category::text as category, \
-                m.origin_year, m.safety_level::text as safety_level, {DEPTH_COLUMNS} \
+                case when m.year_precision in ('exact', 'year') then m.origin_year end as origin_year, m.safety_level::text as safety_level, {DEPTH_COLUMNS} \
            from public.memes m \
           where m.moderation_status in ('approved', 'limited')"
     )
@@ -58,6 +59,8 @@ pub struct Item {
     pub origin_year: Option<i32>,
     /// A red meme is listed, but never recommended on another document.
     pub red: bool,
+    /// Its real uses, when enough were collected (`/records`).
+    pub recorded: Option<Recorded>,
 }
 
 /// The directory, and the ids of `loadDiscoveryIndex`
@@ -111,7 +114,8 @@ async fn read(db: &Db) -> Result<Directory, sqlx::Error> {
     for row in rows {
         let id: String = row.try_get("id")?;
         let short_id: String = row.try_get("short_id")?;
-        if is_listing_alias(&short_id) || !row_is_publishable(&row)? {
+        let depth = RowDepthInput::read(&row)?;
+        if is_listing_alias(&short_id) || !is_publishable(&depth.input()) {
             continue;
         }
         indexable_ids.insert(id.clone());
@@ -131,6 +135,7 @@ async fn read(db: &Db) -> Result<Directory, sqlx::Error> {
             category: row.try_get("category")?,
             origin_year: row.try_get("origin_year")?,
             red: row.try_get::<Option<String>, _>("safety_level")?.as_deref() == Some("red"),
+            recorded: Recorded::read(depth.usage()),
         });
     }
     items.sort_by(|a, b| directory_order::compare(&a.title, &a.short_id, &b.title, &b.short_id));

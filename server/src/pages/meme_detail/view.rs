@@ -13,6 +13,7 @@ use super::{appendix, dictionary_citation, export, sections};
 use crate::pages::i18n::Locale;
 use crate::pages::kit::{self, Icon};
 use crate::pages::labels::{self, SafetyLevel};
+use crate::pages::records::{self, MIN_RECORDS};
 use crate::pages::works;
 
 const SAVED_CLASS: &str = "border-accent bg-accent-soft text-accent shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_22%,transparent),0_8px_32px_-8px_color-mix(in_srgb,var(--flame-500)_42%,transparent)]";
@@ -149,6 +150,9 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                         }
                         (usage_records(view.usage_examples))
                         (usage_examples(view.usage_examples))
+                        @if records >= MIN_RECORDS && meme.safety_level != "red" {
+                            (kit::chip_link(Icon::BookCheck, records::PATH, "다른 밈의 사용 기록"))
+                        }
                     }
                 }
                 @if let Some(caution) = caution {

@@ -35,7 +35,8 @@ macro_rules! eligible {
 
 const ELIGIBLE_CARDS: &str = eligible!(
     "c.id, c.card_no, c.edition, c.art_seed, m.id::text, m.short_id, m.title, m.slug, \
-     m.category::text, m.origin_year",
+     m.category::text, \
+     case when m.year_precision in ('exact', 'year') then m.origin_year end",
     " order by c.card_no asc limit $4 offset $5"
 );
 const ELIGIBLE_IDENTITIES: &str = eligible!(

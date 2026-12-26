@@ -25,7 +25,7 @@ use crate::routes::public::meme_delivery::{Normalized, normalize_source_url};
 pub const CARD_COLUMNS: &str = "\
 m.id::text as id, m.short_id, m.slug, m.title, m.summary, m.category::text as category, \
 m.safety_level::text as safety_level, m.trend_score, \
-m.origin_year, \
+m.origin_year, case when m.year_precision in ('exact', 'year') then m.origin_year end as definite_year, \
 (select coalesce(json_agg(json_build_object('type', c.type, 'thumbnail_url', c.thumbnail_url, \
         'is_representative', c.is_representative, 'platform', c.platform, 'url', c.url, 'content_id', c.content_id, \
         'availability', c.availability, 'moderation_status', c.moderation_status, \
@@ -46,7 +46,10 @@ pub struct CardMeme {
     pub title: String,
     pub summary: String,
     pub safety_level: Option<SafetyLevel>,
+    /// A guess unless `definite_year` has it too: group by it, never print it.
     pub origin_year: Option<i32>,
+    /// The checked year (`sources::definite_year`), the only one to print.
+    pub definite_year: Option<i32>,
     pub trend_score: Option<f64>,
     pub contents: Vec<CardContent>,
 }
@@ -68,6 +71,7 @@ impl CardMeme {
             summary: summary.unwrap_or_default(),
             safety_level: safety.as_deref().and_then(SafetyLevel::parse_known),
             origin_year: row.try_get("origin_year")?,
+            definite_year: row.try_get("definite_year")?,
             trend_score: row.try_get("trend_score")?,
             contents: serde_json::from_str(&contents)
                 .map_err(|error| sqlx::Error::Decode(Box::new(error)))?,
@@ -563,7 +567,7 @@ fn render_card(
         title: &meme.title,
         summary: &meme.summary,
         safety: meme.safety_level,
-        year: meme.origin_year,
+        year: meme.definite_year,
     };
     html! {
         div class="isolate relative min-w-0" data-card {
@@ -850,6 +854,7 @@ mod tests {
             summary: String::new(),
             safety_level: None,
             origin_year: None,
+            definite_year: None,
             trend_score: None,
             contents: vec![illustration],
         };
@@ -898,6 +903,7 @@ mod tests {
             summary: "이런 뜻".to_owned(),
             safety_level: None,
             origin_year: None,
+            definite_year: None,
             trend_score: None,
             contents: vec![phrase],
         };
@@ -926,6 +932,7 @@ mod tests {
             summary: String::new(),
             safety_level: None,
             origin_year: None,
+            definite_year: None,
             trend_score: None,
             contents: Vec::new(),
         };

@@ -290,6 +290,58 @@ async fn blocks_render_only_with_data() {
     assert!(main.body.contains("내용 검토 <time"));
 }
 
+/// `/records` and its links exist only once a meme has three real uses.
+#[tokio::test]
+async fn records_list_only_memes_with_three_real_uses() {
+    let seed = Seed::plant().await;
+    let before = app(&[]).await;
+    let (missing, plain_home) = (get(before, "/records").await, get(before, "/").await);
+    let used = |day: &str| {
+        format!(
+            r#"{{"situation": "기사 제목", "text": "이른밈 한마디", "place": "테스트 신문",
+                "source_url": "https://news.example.org/{day}", "observed_on": "{day}"}}"#
+        )
+    };
+    let records = ["2021-03-04", "2023-05-06", "2026-07-08"]
+        .map(used)
+        .join(",");
+    as_service_role(
+        &seed.db,
+        format!(
+            "update public.memes set usage_examples = '[{records}]'::jsonb, usage_note = '세 기록 모두 인사로 쓰였다.'
+              where short_id = 'rl1early'"
+        ),
+    )
+    .await;
+    let after = app(&[]).await;
+    let list = get(after, "/records").await;
+    let home = get(after, "/").await;
+    let sitemap = get(after, "/sitemap.xml").await;
+    let detail = get(after, EARLY).await;
+    seed.remove().await;
+
+    assert_eq!(missing.status, StatusCode::NOT_FOUND);
+    assert!(!plain_home.body.contains(r#"href="/records""#));
+    assert_eq!(list.status, StatusCode::OK);
+    let main = main_of(&list.body);
+    assert_eq!(main.matches("data-recorded-meme").count(), 1);
+    assert!(main.contains(&format!(r#"href="{EARLY}#meme-usage""#)));
+    for text in [
+        "기록 3건",
+        "2021.03 – 2026.07",
+        "세 기록 모두 인사로 쓰였다.",
+    ] {
+        assert!(main.contains(text), "{text}");
+    }
+    assert!(home.body.contains(r#"href="/records""#));
+    assert!(detail.body.contains(r#"href="/records""#));
+    assert!(
+        sitemap
+            .body
+            .contains(&format!("<loc>{SITE_URL}/records</loc>"))
+    );
+}
+
 #[tokio::test]
 async fn related_has_no_trend_fallback() {
     let seed = Seed::plant().await;

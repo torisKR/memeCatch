@@ -34,6 +34,7 @@ mod related;
 mod sections;
 pub(super) mod seo;
 mod sources;
+pub(crate) use sources::definite_year;
 mod translations;
 mod view;
 

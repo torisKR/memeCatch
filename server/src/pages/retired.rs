@@ -262,7 +262,8 @@ async fn load_cards(db: &Db) -> Result<Vec<Card>, sqlx::Error> {
 macro_rules! card_columns {
     () => {
         "m.id::text as id, m.short_id, m.slug, m.title, m.summary, \
-     m.safety_level::text as safety_level, m.origin_year, \
+     m.safety_level::text as safety_level, \
+     case when m.year_precision in ('exact', 'year') then m.origin_year end as origin_year, \
      (select coalesce(json_agg(json_build_object('thumbnail_url', c.thumbnail_url, \
              'is_representative', c.is_representative)), '[]'::json)::text \
         from public.meme_contents c where c.meme_id = m.id) as preview_contents"

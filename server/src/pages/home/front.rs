@@ -250,13 +250,14 @@ fn how(copy: &Copy) -> Markup {
     }
 }
 
-/// The page below the frame. `ad` is the slot after the recent memes.
+/// The page below the frame. `after_recent` follows the recent memes: the
+/// usage records and the ad slot.
 pub fn view(
     code: &str,
     copy: &Copy,
     weekly: Option<&Weekly>,
     recent: &[Markup],
-    ad: Markup,
+    after_recent: Markup,
     works_href: Option<&str>,
 ) -> Markup {
     let weekly = weekly.filter(|(_, items)| !items.is_empty());
@@ -265,7 +266,7 @@ pub fn view(
         (hero(code, copy, weekly))
         @if let Some(weekly) = weekly { (weekly_section(weekly)) }
         @if let Some(cards) = recent { (recent_section(code, copy, cards)) }
-        (ad)
+        (after_recent)
         (entry(code, copy, works_href))
         (how(copy))
     }

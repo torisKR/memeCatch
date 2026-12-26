@@ -448,6 +448,11 @@ impl RowDepthInput {
         })
     }
 
+    /// What the usage records of `/records` are read from.
+    pub(crate) fn usage(&self) -> (&Value, Option<&str>) {
+        (&self.usage_examples, self.usage_note.as_deref())
+    }
+
     pub(crate) fn input(&self) -> DepthInput<'_> {
         DepthInput {
             description: self.description.as_deref().unwrap_or_default(),

@@ -342,6 +342,7 @@ mod tests {
             category: category.to_owned(),
             origin_year: year,
             red,
+            recorded: None,
         };
         let catalog = [
             item("self", "phrase", Some(2020), false),

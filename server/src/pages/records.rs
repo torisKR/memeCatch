@@ -95,6 +95,22 @@ pub fn list(items: &[(&Item, &Recorded)]) -> Markup {
     }
 }
 
+/// The list by the year of the latest use, the newest year open.
+fn by_year(items: &[(&Item, &Recorded)]) -> Markup {
+    html! {
+        @for (index, year) in items.chunk_by(|(_, a), (_, b)| a.to[..4] == b.to[..4]).enumerate() {
+            details class="group mt-4" open[index == 0] {
+                summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-semibold text-foreground [&::-webkit-details-marker]:hidden" {
+                    (kit::icon(Icon::Calendar, "size-4 text-accent-text"))
+                    (year[0].1.to[..4]) "년까지 쓰임 · 밈 " (year.len()) "편"
+                    (kit::icon(Icon::ChevronRight, "size-4 text-muted transition-transform group-open:rotate-90"))
+                }
+                div class="mt-2" { (list(year)) }
+            }
+        }
+    }
+}
+
 /// The home page's part: the latest few, and the way to the rest.
 pub fn home_section(catalog: &[Item]) -> Markup {
     let items = recorded(catalog);
@@ -144,7 +160,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                 (kit::fact(Icon::BookCheck, "기록", &format!("기록 {count}건")))
                 @if let Some(year) = first { (kit::fact(Icon::History, "가장 이른 기록", &format!("{year}년부터"))) }
             }
-            div class="mt-6" { (list(&items)) }
+            div class="mt-6" { (by_year(&items)) }
             div class="mt-8" { (kit::chip_link(Icon::ShieldCheck, "/editorial#signal", "신호를 정하는 방법")) }
         }
     };
@@ -205,5 +221,9 @@ mod tests {
             .map(|(item, _)| item.title.as_str())
             .collect();
         assert_eq!(order, ["new", "old"]);
+        let years = by_year(&recorded(&catalog)).into_string();
+        assert_eq!(years.matches("<details").count(), 2);
+        assert_eq!(years.matches(" open>").count(), 1);
+        assert!(years.find("2026년까지") < years.find("2021년까지"));
     }
 }

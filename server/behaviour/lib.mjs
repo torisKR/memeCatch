@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, test as base } from "@playwright/test";
-import { guardBrowser } from "../../scripts/qa-browser.mjs";
+import { guardLocalBrowser, localProxy } from "./local-proxy.mjs";
 
 export { expect };
 
@@ -175,11 +175,20 @@ const b7Seed = readFileSync(resolve(here, "seeds/b7-seed.sql"), "utf8");
 export const TRANSLATION_STATE = b7Seed.slice(b7Seed.indexOf("-- b7-translations:start"), b7Seed.indexOf("-- b7-translations:end"));
 
 export const test = base.extend({
+  proxy: async ({ baseURL }, provide) => {
+    const transport = await localProxy(baseURL);
+    try {
+      await provide(transport.proxy);
+      transport.check();
+    } finally {
+      transport.close();
+    }
+  },
   // A beacon's body is opaque to the driver. With sendBeacon reporting
   // failure the page uses its fetch fallback (lib/analytics.ts), which
   // carries the same JSON and can be read.
-  context: async ({ context, baseURL, offline, serviceWorkers }, provide) => {
-    await guardBrowser(context, baseURL, { offline, serviceWorkers });
+  context: async ({ context, baseURL, proxy, serviceWorkers }, provide) => {
+    await guardLocalBrowser(context, baseURL, { proxy, serviceWorkers });
     // One visitor per scenario, as Caddy reports them: the server's per-IP limits
     // (180 planner queries and the session lookups a minute) otherwise count
     // the whole suite as one visitor from 127.0.0.1 and answer 429.

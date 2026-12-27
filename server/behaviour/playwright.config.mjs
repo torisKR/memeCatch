@@ -14,7 +14,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, devices } from "@playwright/test";
-import { localOrigin, offlineOptions } from "../../scripts/qa-browser.mjs";
+import { localOrigin } from "../../scripts/qa-browser.mjs";
+import { launchOptions } from "./local-proxy.mjs";
 
 const checkout = createHash("sha256").update(dirname(fileURLToPath(import.meta.url))).digest("hex").slice(0, 12);
 
@@ -36,6 +37,6 @@ export default defineConfig({
   timeout: 45_000,
   expect: { timeout: 7_000 },
   reporter: [["list"]],
-  use: { ...offlineOptions, locale: "ko-KR", timezoneId: "Asia/Seoul", trace: "off" },
+  use: { launchOptions, serviceWorkers: "block", locale: "ko-KR", timezoneId: "Asia/Seoul", trace: "off" },
   projects: Object.entries(sizes).map(([name, device]) => ({ name, use: { ...device, baseURL } })),
 });

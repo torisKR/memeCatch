@@ -123,6 +123,7 @@ case "${1:-}" in
   up) up; print_env ;;
   down) down ;;
   *)
+    node --test server/behaviour/local-proxy.test.mjs
     trap down EXIT
     up
     DATABASE_URL="$(cat "$state/database-url")" AXUM_URL="http://127.0.0.1:$port" \

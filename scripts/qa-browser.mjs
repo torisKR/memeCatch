@@ -19,6 +19,16 @@ export function localUrl(baseURL, path) {
   return url.href;
 }
 
+export function fixtureUrl(origin, url) {
+  const target = new URL(localUrl(origin, url));
+  if (/\/(?:pagead|adsbygoogle\.js|gampad)(?:\/|$)/i.test(target.pathname)) throw new Error("QA ad path blocked.");
+  return target;
+}
+
+export function hasAdMarkup(html) {
+  return /<(?:html|ins|script)\b[^>]*(?:\bdata-ads\b|\bdata-ad-client\b|adsbygoogle\.js)/i.test(html);
+}
+
 export async function guardBrowser(context, baseURL, options) {
   const origin = localOrigin(baseURL);
   if (options.offline !== true || options.serviceWorkers !== "block") {
@@ -28,8 +38,7 @@ export async function guardBrowser(context, baseURL, options) {
   await context.route("**/*", async route => {
     const url = route.request().url();
     try {
-      const target = new URL(localUrl(origin, url));
-      if (/\/(?:pagead|adsbygoogle\.js|gampad)(?:\/|$)/i.test(target.pathname)) return route.abort("blockedbyclient");
+      fixtureUrl(origin, url);
     } catch {
       return route.abort("blockedbyclient");
     }
@@ -38,7 +47,7 @@ export async function guardBrowser(context, baseURL, options) {
       const headers = response.headers();
       if (headers.location) {
         try {
-          localUrl(origin, new URL(headers.location, url));
+          fixtureUrl(origin, new URL(headers.location, url));
         } catch {
           await route.abort("blockedbyclient");
           return;
@@ -46,7 +55,7 @@ export async function guardBrowser(context, baseURL, options) {
       }
       if (/^(?:text\/html|application\/xhtml\+xml)/i.test(headers["content-type"] ?? "")) {
         const html = await response.text();
-        if (/<(?:html|ins|script)\b[^>]*(?:\bdata-ads\b|\bdata-ad-client\b|adsbygoogle\.js)/i.test(html)) {
+        if (hasAdMarkup(html)) {
           await route.abort("blockedbyclient");
           throw new Error("Refusing an ad-enabled QA page. Disable ad loaders and use inert local fixtures.");
         }

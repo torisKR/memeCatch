@@ -34,7 +34,14 @@ keeps over plain HTTP only on loopback hosts. It has the secrets production
 has (without `MEMECATCH_SIGNING_SECRET` the analytics and view routes answer
 503), a GA id for local event assertions, disabled ad loaders and slots, the OpenAI stub as `OPENAI_REVIEW_BASE_URL` for the operator's GPT
 drafts, and the community on (production's `build.env` has it off; the
-comment and post scenarios need it). The browser stays offline with service workers and WebSockets blocked. The runner checks requests one hop at a time against the local origin and rejects pages with active ad markup before rendering. Use local inert fixtures for external content. Do not point tests at a deployed site. CI runs the
+comment and post scenarios need it). Each browser context has its own loopback-only HTTP
+proxy. It forwards only to the runner's fixed IPv4 loopback origin and rejects
+other origins, tunnels, upgrades, ad paths and active ad markup. Chromium
+follows native redirects outside Playwright's route handler, so the proxy
+checks every hop. The browser also blocks service workers and WebSockets.
+Use inert fixtures for external content. Do not point tests at a deployed
+site. The runner verifies isolation and form redirects on two disposable
+loopback ports before starting the scenarios. CI runs the
 same script (`behaviour` in `.github/workflows/ci.yml`).
 
 Signed-in scenarios make a fresh user and session on that database

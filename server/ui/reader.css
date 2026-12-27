@@ -1042,6 +1042,18 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 .usage-list .has-example { color: var(--accent-text); margin-inline-start: .55rem; font-weight: 680; font-size: .86rem; }
 .usage-meta { color: var(--muted); font-size: .875rem; margin-top: auto; font-variant-numeric: tabular-nums; }
 :is(#replies,#usage-library) [hidden] { display: none; }
+/* Preflight hides [hidden] with !important in the base layer. Let the
+   pending controls reserve their wrapped height before reader.js runs. */
+@layer base {
+  @media (scripting: enabled) {
+    #replies .reply-tabs[hidden],
+    #replies:has(> .reply-tabs[hidden]) .reply-foot[hidden],
+    #usage-library .usage-tools[hidden] {
+      visibility: hidden;
+      display: flex !important;
+    }
+  }
+}
 @media (max-width: 44rem) {
   .reply-example, .usage-list { grid-template-columns: minmax(0,1fr); gap: 0; }
   .reply-advice { margin-top: 1.1rem; }

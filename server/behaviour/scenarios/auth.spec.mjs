@@ -3,6 +3,7 @@
 // endpoint better-auth's client would call. Either is accepted by name, and
 // the rows must be the same.
 import { request as http } from "@playwright/test";
+import { localOrigin } from "../../../scripts/qa-browser.mjs";
 import { databaseSql, expect, mintUser, open, requestsDuring, sqlText, test } from "../lib.mjs";
 
 const posted = (requests, paths) => requests.filter((request) => request.method === "POST" && paths.includes(request.path));
@@ -21,7 +22,7 @@ const signsIn = async (page, email, password) => {
   // One address of its own: better-auth on Next counts by a single
   // forwarded address, and without one every check shares one bucket.
   const visitor = `203.0.113.${1 + Math.floor(Math.random() * 254)}`;
-  const context = await http.newContext({ baseURL: new URL(page.url()).origin, extraHTTPHeaders: { "x-forwarded-for": visitor } });
+  const context = await http.newContext({ baseURL: localOrigin(new URL(page.url()).origin), maxRedirects: 0, extraHTTPHeaders: { "x-forwarded-for": visitor } });
   try {
     const response = await context.post("/api/auth/sign-in/email", { data: { email, password } });
     return response.status();
@@ -33,7 +34,7 @@ const signsIn = async (page, email, password) => {
 // A known password for a minted user, through better-auth's own reset.
 const setPassword = async (baseURL, userId, password) => {
   const token = resetToken(userId);
-  const context = await http.newContext({ baseURL, extraHTTPHeaders: { "x-forwarded-for": `203.0.113.${1 + Math.floor(Math.random() * 254)}` } });
+  const context = await http.newContext({ baseURL: localOrigin(baseURL), maxRedirects: 0, extraHTTPHeaders: { "x-forwarded-for": `203.0.113.${1 + Math.floor(Math.random() * 254)}` } });
   try {
     const response = await context.post("/api/auth/reset-password", { data: { newPassword: password, token } });
     expect(response.status()).toBe(200);

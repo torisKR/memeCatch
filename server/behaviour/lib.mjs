@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, test as base } from "@playwright/test";
+import { guardBrowser } from "../../scripts/qa-browser.mjs";
 
 export { expect };
 
@@ -177,16 +178,13 @@ export const test = base.extend({
   // A beacon's body is opaque to the driver. With sendBeacon reporting
   // failure the page uses its fetch fallback (lib/analytics.ts), which
   // carries the same JSON and can be read.
-  context: async ({ context }, provide) => {
+  context: async ({ context, baseURL, offline, serviceWorkers }, provide) => {
+    await guardBrowser(context, baseURL, { offline, serviceWorkers });
     // One visitor per scenario, as Caddy reports them: the server's per-IP limits
     // (180 planner queries and the session lookups a minute) otherwise count
     // the whole suite as one visitor from 127.0.0.1 and answer 429.
     const visitor = `198.51.100.${1 + Math.floor(Math.random() * 254)}, 203.0.113.${1 + Math.floor(Math.random() * 254)}`;
     await context.setExtraHTTPHeaders({ "x-forwarded-for": visitor });
-    // Google's tag, when the servers have NEXT_PUBLIC_GA_ID: nothing leaves
-    // the machine, and a page waiting for it never reaches network idle.
-    // The `gtag` queue the page pushes events to works without it.
-    await context.route("https://www.googletagmanager.com/**", (route) => route.abort());
     await context.addInitScript(() => {
       navigator.sendBeacon = () => false;
     });

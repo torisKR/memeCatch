@@ -192,7 +192,7 @@ for (const path of PAGES) {
         let hold = false;
         await page.route(/\/timeline(\?.*)?$/, async (route) => {
           if (hold) await new Promise((resolve) => setTimeout(resolve, 3000));
-          await route.continue();
+          await route.fallback();
         });
         // Watched from inside the page, which reports through the console: a
         // page that is leaving (a navigation of the whole document, as on a

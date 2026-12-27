@@ -91,7 +91,8 @@ up() {
   # post scenarios need, though production's build.env has it off.
   (
     cd server
-    env -u NEXT_PUBLIC_COMMUNITY_ENABLED DATABASE_URL="$(cat "$state/database-url")" \
+    env -u NEXT_PUBLIC_COMMUNITY_ENABLED -u NEXT_PUBLIC_ADSENSE_CLIENT -u ADSENSE_SLOT_INARTICLE -u ADSENSE_SLOT_DISPLAY \
+      ADS_LOADER=off ADS_SLOTS=off DATABASE_URL="$(cat "$state/database-url")" \
       PORT="$port" NODE_ENV=production NEXT_PUBLIC_SITE_URL="http://127.0.0.1:$port" \
       BETTER_AUTH_SECRET="$BETTER_AUTH_SECRET" NEXT_PUBLIC_GA_ID=G-BEHAVIOUR \
       MEMECATCH_SIGNING_SECRET=behaviour-signing-0123456789abcdef CRON_SECRET="$CRON_SECRET" \

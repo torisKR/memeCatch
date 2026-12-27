@@ -945,8 +945,13 @@ fn render(
     let site = &state.pages.site;
     let path = meme.path();
     let depth = meme.depth();
-    let (after_meaning, before_related) =
-        meme.ad_eligibility(&depth, indexed && media.ad_permission);
+    let essay = blocks.essay;
+    // Editorial review never grants an ad placement. Keep the same exclusion
+    // when a source changes and the page briefly falls back to the archive.
+    let (after_meaning, before_related) = meme.ad_eligibility(
+        &depth,
+        indexed && media.ad_permission && super::essays::find(&meme.short_id).is_none(),
+    );
 
     let usage_examples = parse_usage_examples(&meme.usage_examples);
     let review = records::Recorded::from_examples(&meme.short_id, &usage_examples);
@@ -956,8 +961,13 @@ fn render(
         meme.safety_level == "red",
         review.is_some(),
     );
+    let reviewed = essay
+        .map(|e| e.reviewed.as_str())
+        .or_else(|| meme.reviewed_at());
     let head = Head {
-        title: if meme.safety_level == "red" {
+        title: if let Some(e) = essay {
+            format!("{} 뜻과 유래 — {}", e.title, e.headline)
+        } else if meme.safety_level == "red" {
             format!("{} — 경위와 주의점", meme.title)
         } else if meme.is_curated_clip() {
             format!("{} — 클립의 맥락과 출처", meme.title)
@@ -966,27 +976,29 @@ fn render(
         } else {
             seo::title(&meme.title, meme.is_house_original())
         },
-        description: Some(seo::description(&seo::DescriptionInput {
-            title: &meme.title,
-            summary: &meme.summary,
-            meaning: &meme.description,
-            origin_year: meme.origin_year,
-            year_precision: &meme.year_precision,
-            safety_level: &meme.safety_level,
-            usage_example_count: if conversation.is_some() {
-                1
-            } else {
-                usage_examples
-                    .iter()
-                    .filter(|example| example.record.is_none())
-                    .count()
-            },
-            has_origin: !js::trim(&meme.origin).is_empty(),
-            has_caution: meme
-                .caution
-                .as_deref()
-                .is_some_and(|caution| !js::trim(caution).is_empty()),
-            house_original: meme.is_house_original(),
+        description: Some(essay.map(|e| e.lead.clone()).unwrap_or_else(|| {
+            seo::description(&seo::DescriptionInput {
+                title: &meme.title,
+                summary: &meme.summary,
+                meaning: &meme.description,
+                origin_year: meme.origin_year,
+                year_precision: &meme.year_precision,
+                safety_level: &meme.safety_level,
+                usage_example_count: if conversation.is_some() {
+                    1
+                } else {
+                    usage_examples
+                        .iter()
+                        .filter(|example| example.record.is_none())
+                        .count()
+                },
+                has_origin: !js::trim(&meme.origin).is_empty(),
+                has_caution: meme
+                    .caution
+                    .as_deref()
+                    .is_some_and(|caution| !js::trim(caution).is_empty()),
+                house_original: meme.is_house_original(),
+            })
         })),
         robots: (!indexed).then_some(NOINDEX_FOLLOW),
         // Korean, the translations that pass the edition gate in the order
@@ -1000,13 +1012,17 @@ fn render(
             .chain([("x-default".to_owned(), path.clone())])
             .collect(),
         og_alternates: versions.iter().map(|version| version.open_graph).collect(),
-        image: Some(ShareImage {
-            url: site.absolute(&format!(
-                "{path}/{SHARE_CARD_SUFFIX}?v={}",
-                share_version(meme, media.photo.as_ref())
-            )),
-            mime: None,
-            alt: meme.title.clone(),
+        image: Some(if essay.is_some() {
+            ShareImage::site_default(site)
+        } else {
+            ShareImage {
+                url: site.absolute(&format!(
+                    "{path}/{SHARE_CARD_SUFFIX}?v={}",
+                    share_version(meme, media.photo.as_ref())
+                )),
+                mime: None,
+                alt: meme.title.clone(),
+            }
         }),
         canonical: Some(path.clone()),
         // The loader comes with the first slot's eligibility (02 §9, L4 table).
@@ -1017,13 +1033,13 @@ fn render(
     let term = MemeTerm {
         name: &meme.title,
         aliases: &meme.aliases,
-        summary: &meme.summary,
-        description: &meme.description,
+        summary: essay.map_or(&meme.summary, |e| &e.lead),
+        description: essay.map_or(&meme.description, |e| &e.lead),
         path: &path,
         category: &meme.category,
         published_at: meme.published_at.as_deref(),
         // Only visible editorial changes, never an unrelated operational update.
-        updated_at: records::latest_revision(meme.reviewed_at(), conversation),
+        updated_at: records::latest_revision(reviewed, conversation),
         sources: &media.public_sources,
         edition: None,
     };

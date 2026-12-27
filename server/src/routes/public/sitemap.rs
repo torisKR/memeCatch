@@ -21,6 +21,7 @@ use crate::pages::cache::Timed;
 use crate::pages::content_depth::{
     DEPTH_COLUMNS, RowDepthInput, is_indexed, is_listing_alias, is_publishable,
 };
+use crate::pages::essays::{self, COLUMNS as ESSAY_COLUMNS};
 use crate::pages::{collections, directory, documents, home, records, weekly, works};
 use crate::routes::ops::radar_text::iso_string;
 
@@ -372,7 +373,7 @@ fn page_sql() -> String {
                 floor(extract(epoch from m.updated_at) * 1000)::bigint as updated_ms,
                 floor(extract(epoch from m.published_at) * 1000)::bigint as published_ms,
                 floor(extract(epoch from m.content_reviewed_at) * 1000)::bigint as reviewed_ms,
-                {DEPTH_COLUMNS}, {TRANSLATION_COLUMNS}
+                {ESSAY_COLUMNS}, {DEPTH_COLUMNS}, {TRANSLATION_COLUMNS}
            from public.memes m \
           where m.moderation_status in ('approved', 'limited') \
           order by m.published_at desc nulls last, m.id desc \
@@ -485,6 +486,8 @@ impl Memes<'_> {
             return Ok(());
         }
         if entries.len() < MAX_SITEMAP_URLS {
+            let edition_date = essays::from_row(row, &short_id, &depth)?
+                .and_then(|story| lastmod(js_date::parse_ms(&story.reviewed)));
             let example_date = records::article_conversation(
                 &short_id,
                 row.try_get("title")?,
@@ -496,6 +499,7 @@ impl Memes<'_> {
             entries.push(Entry {
                 last_modified: lastmod(reviewed_ms)
                     .max(example_date)
+                    .max(edition_date)
                     .or_else(|| valid_ms(published_ms, self.now)),
                 languages: languages.clone(),
                 ..Entry::new(self.site.absolute(&korean_path), "weekly", "0.8")

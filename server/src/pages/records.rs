@@ -725,6 +725,7 @@ mod tests {
             category: "phrase".to_owned(),
             origin_year: None,
             red,
+            essay: None,
             recorded: Some(Recorded {
                 count: 3,
                 cases: 3,

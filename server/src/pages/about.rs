@@ -34,7 +34,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let count = indexable_meme_count(&state).await;
     let site = &state.pages.site;
     let head = Head {
-        title: "밈캐치 소개 — 원본 장면과 출처를 확인하는 편집 과정".to_owned(),
+        title: "밈캐치 소개 — 밈의 유래와 쓰임을 확인하는 편집 과정".to_owned(),
         description: Some(DESCRIPTION.to_owned()),
         robots: None,
         canonical: Some("/about".to_owned()),
@@ -49,7 +49,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
 }
 
 pub const REVISED_ON: &str = "2026-12-27";
-const DESCRIPTION: &str = "밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다. 원 게시물과 방송·보도 자료를 대조해 뜻과 유래를 기록합니다. 사용 안전 신호 옆에는 판단 근거를 함께 표시합니다.";
+const DESCRIPTION: &str = "밈캐치는 한국 밈과 인터넷 문화를 해설합니다. 원 게시물과 방송·보도 자료를 대조해 유래를 찾고, 실제 쓰인 기록과 직접 만든 예문을 구분해 소개합니다.";
 const LINK: &str = "text-accent-text underline underline-offset-2";
 const SECTION: &str = "space-y-3";
 const HEADING: &str = "text-xl font-bold";
@@ -67,6 +67,11 @@ fn main(count: Option<usize>) -> Markup {
                     (super::documents::revision_date(REVISED_ON))
                 }
                 div class="mt-10 space-y-10 text-base leading-relaxed" {
+                    section class=(SECTION) {
+                        h2 class=(HEADING) { "해설을 읽는 법" }
+                        p { "같은 대사도 누가 누구에게 하느냐에 따라 다르게 들립니다. 밈 해설에서는 원래 장면과 다른 곳에서 쓴 기록을 나란히 읽고, 편집자가 쓴 두 가지 예문으로 그 차이를 보여 드립니다." }
+                        p { "공식 대본을 찾지 못했거나 자료마다 표현이 다르면 확인한 범위를 밝힙니다. 글에 붙인 출처와 날짜로 근거를 확인할 수 있어요." }
+                    }
                     section id="editor" class="scroll-mt-24 space-y-3 rounded-xl border border-border bg-surface p-5" {
                         h2 class=(HEADING) { (editor::NAME) }
                         p class="text-sm font-semibold text-muted" { (editor::ROLE) " · 1인 운영자" }

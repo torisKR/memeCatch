@@ -760,3 +760,71 @@ async fn ad_slots_follow_eligibility() {
     assert!((1..=2).contains(&main_of(&cleared.body).matches("adsbygoogle").count()));
     assert!(children.body.contains("rl1ads00001"));
 }
+/// A reviewed text edition keeps the existing canonical path and source
+/// controls. A withdrawn citation must retire the feature on all surfaces.
+#[tokio::test]
+async fn editorial_edition_requires_its_live_source_and_never_renders_a_player() {
+    let seed = Seed::plant().await;
+    let path = "/memes/m9qmrhxz-renewal-l1-early";
+    as_service_role(&seed.db, r#"
+      update public.memes set short_id='m9qmrhxz', title='대장금 홍시',
+             published_at='2025-02-01', content_reviewed_at='2026-10-01',
+             usage_examples='[
+               {"situation":"답례로 보낸 귤 상자에 다른 것이 들었느냐는 의혹 제기를 비판함","text":"쓰임 하나","source_url":"https://news.tf.co.kr/read/ptoday/1737942.htm","observed_on":"2018-11-12"},
+               {"situation":"억울한 추궁의 예로 들며 은행권을 향한 독과점 비판에 반박함","text":"쓰임 둘","source_url":"https://www.ajunews.com/view/20240216085722252","observed_on":"2024-02-19"},
+               {"situation":"세 번째 인용","text":"쓰임 셋","source_url":"https://news.example.org/third","observed_on":"2023-01-15"}
+             ]'::jsonb
+       where short_id='rl1early';
+      insert into public.meme_sources(meme_id,platform,source_url,title)
+      select id,'Web','https://www.khan.co.kr/article/200511231537301','음식 기사'
+        from public.memes where slug='renewal-l1-early';
+    "#.into()).await;
+    let current = app(&[]).await;
+    let detail = get(current, path).await;
+    let home = get(current, "/").await;
+    let results = get(current, "/search?q=%ED%99%8D%EC%8B%9C").await;
+    let map = get(current, "/sitemap.xml").await;
+    as_service_role(&seed.db, "update public.meme_sources set hidden_from_public=true
+        where meme_id=(select id from public.memes where slug='renewal-l1-early') and source_url='https://www.khan.co.kr/article/200511231537301';".into()).await;
+    let changed = app(&[]).await;
+    let fallback = get(changed, path).await;
+    let changed_home = get(changed, "/").await;
+    seed.remove().await;
+
+    assert_eq!(detail.status, StatusCode::OK);
+    assert!(
+        detail
+            .body
+            .contains(&format!(r#"rel="canonical" href="{SITE_URL}{path}""#))
+    );
+    let main = main_of(&detail.body);
+    for part in [
+        r#"data-essay="m9qmrhxz""#,
+        "data-essay-compare",
+        "id=\"meme-sources\"",
+        "id=\"meme-usage\"",
+        "data-save-meme",
+        "data-share=",
+        "https://www.ajunews.com/view/20240216085722252",
+    ] {
+        assert!(main.contains(part), "expected {part}");
+    }
+    for blocked in [
+        "data-ad-placement",
+        "data-ads=",
+        "<iframe",
+        "data-detail-order=\"scene\"",
+        "data-embed=",
+        "<video",
+    ] {
+        assert!(!detail.body.contains(blocked), "unexpected {blocked}");
+    }
+    for page in [&home, &results] {
+        assert!(page.body.contains(&format!(r#"href="{path}""#)));
+        assert!(page.body.contains("장금이는 맛을 말했는데"));
+    }
+    assert!(map.body.contains(&format!("<loc>{SITE_URL}{path}</loc>")));
+    assert_eq!(fallback.status, StatusCode::OK);
+    assert!(!fallback.body.contains("data-essay="));
+    assert!(!changed_home.body.contains("장금이는 맛을 말했는데"));
+}

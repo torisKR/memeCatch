@@ -18,6 +18,7 @@ pub mod document;
 pub mod documents;
 pub mod editor;
 pub mod error;
+pub(crate) mod essays;
 pub mod explore;
 pub mod global;
 pub mod home;

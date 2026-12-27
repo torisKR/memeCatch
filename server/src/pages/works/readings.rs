@@ -121,6 +121,7 @@ mod tests {
                 category: "phrase".to_owned(),
                 origin_year: None,
                 red: false,
+                essay: None,
                 recorded: None,
             })
             .collect()

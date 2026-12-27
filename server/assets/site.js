@@ -3811,6 +3811,7 @@ for (const visual of document.querySelectorAll("[data-house-visual]")) {
 {
     const intro = document.querySelector([
         "main[data-meme-id] > article > .answer-card-in",
+        "main[data-meme-id] > article > .essay-intro",
         "main > article[lang] > header + nav",
         '#content[data-section="guides"] article > .page-lede',
         '#content[data-section="weekly"] main > .page-lede',
@@ -3829,7 +3830,7 @@ for (const visual of document.querySelectorAll("[data-house-visual]")) {
         const links = headings.map((heading, index) => {
             const a = document.createElement("a");
             a.href = "#" + heading.id;
-            const title = (weekly ? heading.querySelector("h2") : heading).textContent.trim();
+            const title = heading.dataset.indexTitle || (weekly ? heading.querySelector("h2") : heading).textContent.trim();
             if (weekly) {
                 a.textContent = String(index + 1).padStart(2, "0");
                 const caption = document.createElement("span");
@@ -3985,6 +3986,42 @@ for (const library of document.querySelectorAll("#usage-library")) {
     });
     tools.hidden = false;
     apply();
+}
+{
+    const essay = document.querySelector("article[data-essay]");
+    const comparison = essay?.querySelector("[data-essay-compare]");
+    if (comparison && typeof IntersectionObserver === "function" && typeof window.gtag === "function") {
+        const params = { short_id: essay.dataset.essay };
+        let visible = false;
+        let started = false;
+        let timer;
+        const update = () => {
+            clearTimeout(timer);
+            if (document.visibilityState !== "visible")
+                return;
+            if (!started) {
+                track("essay_open", params, "ga");
+                started = true;
+            }
+            if (!visible)
+                return;
+            timer = setTimeout(() => {
+                if (document.visibilityState !== "visible")
+                    return;
+                observer.disconnect();
+                document.removeEventListener("visibilitychange", update);
+                track("essay_compare", params, "ga");
+            }, 2000);
+        };
+        const observer = new IntersectionObserver(entries => {
+            const entry = entries.at(-1);
+            visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+            update();
+        }, { threshold: 0.5 });
+        observer.observe(comparison);
+        document.addEventListener("visibilitychange", update);
+        update();
+    }
 }
 {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");

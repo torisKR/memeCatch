@@ -173,18 +173,21 @@ async fn body(state: &AppState, query: &str) -> Option<Body> {
         }
     };
     let guide = super::documents::guides::answer(query);
-    let catalog = if results.is_empty()
-        && guide.is_none()
-        && (2..=120).contains(&query.encode_utf16().count())
-    {
+    let feature = super::essays::matching(query);
+    let fallback =
+        results.is_empty() && guide.is_none() && (2..=120).contains(&query.encode_utf16().count());
+    let catalog = if fallback || feature.is_some() {
         directory::load(&state.pages, db).await
     } else {
         None
     };
+    let essay = feature.and_then(|e| super::essays::answer(catalog.as_deref()?, e));
     let scenes = catalog
         .as_deref()
+        .filter(|_| fallback && essay.is_none())
         .map_or_else(Vec::new, |items| situation::find(items, query, 6));
-    let needs_fallback = results.is_empty() && scenes.is_empty() && guide.is_none();
+    let needs_fallback =
+        results.is_empty() && scenes.is_empty() && guide.is_none() && essay.is_none();
     let trending = trending(db).await;
     let shown: &[Item] = if needs_fallback {
         &trending[..trending.len().min(FALLBACK_CARDS)]
@@ -193,7 +196,9 @@ async fn body(state: &AppState, query: &str) -> Option<Body> {
     };
     let cards = render_cards(db, shown).await;
     let markup = html! {
-        @if let Some(answer) = &guide {
+        @if let Some(answer) = &essay {
+            (answer)
+        } @else if let Some(answer) = &guide {
             (answer)
         } @else if !scenes.is_empty() {
             (situation::results(&scenes))

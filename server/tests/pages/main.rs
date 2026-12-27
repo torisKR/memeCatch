@@ -259,7 +259,7 @@ async fn about_db_counts_the_memes_that_pass_the_index_gate() {
     );
     assert!(
         after.body.contains(
-            "<title>밈캐치 소개 — 원본 장면과 출처를 확인하는 편집 과정 | 밈캐치</title>"
+            "<title>밈캐치 소개 — 밈의 유래와 쓰임을 확인하는 편집 과정 | 밈캐치</title>"
         )
     );
     assert!(
@@ -607,7 +607,7 @@ async fn about_renders_without_the_catalog_and_links_assets_that_never_change() 
     assert!(
         about
             .body
-            .contains("밈캐치는 원본 장면으로 이해하는 한국 밈 해설 아카이브입니다.")
+            .contains("밈캐치는 한국 밈과 인터넷 문화를 해설합니다.")
     );
     assert!(!about.body.contains("건의 밈을 기록하고 있습니다."));
     // The browser checks local privacy preferences before it can load GA.

@@ -77,7 +77,7 @@ pub fn recent_mix<T>(items: Vec<T>, meme: impl Fn(&T) -> &CardMeme) -> Vec<T> {
 /// the ink colour, so a different translation never needs a forced line break.
 fn title(code: &str, text: &str) -> Markup {
     let accent = match code {
-        "ko" => "원본 장면",
+        "ko" => "왜 웃길까",
         "ja" => "元の場面",
         "zh" => "原始片段",
         "zh-tw" => "原始片段",
@@ -85,7 +85,7 @@ fn title(code: &str, text: &str) -> Markup {
     };
     // What the marked word turns through (ui/motion.js): the parts of a
     // meme document. Korean only, where each reads on with the same ending.
-    let turns = (code == "ko").then_some("뜻|유래|출처");
+    let turns = (code == "ko").then_some("무슨 뜻일까|언제 쓸까|왜 유행할까");
     html! {
         h1 id="home-title" class="home-title" {
             @if let Some((before, after)) = text.split_once(accent) {
@@ -129,11 +129,18 @@ fn television(code: &str, copy: &Copy) -> Markup {
     }
 }
 
-fn hero(code: &str, copy: &Copy, weekly: Option<&Weekly>, has_replies: bool) -> Markup {
+fn hero(
+    code: &str,
+    copy: &Copy,
+    weekly: Option<&Weekly>,
+    has_replies: bool,
+    has_essays: bool,
+) -> Markup {
     let f = &copy.front;
     html! {
         section aria-labelledby="home-title" class="home-hero" {
             div class="home-intro" {
+                @if code == "ko" { p class="essay-eyebrow" { "한국 밈과 인터넷 문화" } }
                 (title(code, &f.title))
                 p class="home-lede" { (f.lede) }
                 form role="search" action=(localized(code, "/search")) method="get" class="home-search" {
@@ -144,7 +151,15 @@ fn hero(code: &str, copy: &Copy, weekly: Option<&Weekly>, has_replies: bool) -> 
                         span class="sr-only" { (f.search_button) }
                     }
                 }
-                @if let Some((_, items)) = weekly {
+                @if has_essays {
+                    div class="home-keywords" {
+                        (kit::chip_link(Icon::BookOpen, "#essay-front-title", "밈 해설 읽기"))
+                        @if has_replies {
+                            (kit::chip_link(Icon::MessagesSquare, "/records", "상황별 밈 사용법"))
+                        }
+                        (kit::chip_link(Icon::Newspaper, "/weekly", "이번 주 밈"))
+                    }
+                } @else if let Some((_, items)) = weekly {
                     div class="home-keywords" {
                         @if has_replies {
                             a href="/records" class="gap-1" { (kit::icon(Icon::MessagesSquare, "size-4 text-accent-text")) "상황별 밈 사용법" }
@@ -272,19 +287,21 @@ fn how(copy: &Copy) -> Markup {
     }
 }
 
-/// Keep the usage picker next to search.
+/// Lead with the reviewed stories, then the existing usage picker.
 pub fn view(
     code: &str,
     copy: &Copy,
     weekly: Option<&Weekly>,
     recent: &[Markup],
+    essays: Markup,
     replies: Markup,
     works_href: Option<&str>,
 ) -> Markup {
     let weekly = weekly.filter(|(_, items)| !items.is_empty());
     let recent = (!recent.is_empty()).then_some(recent);
     html! {
-        (hero(code, copy, weekly, !replies.0.is_empty()))
+        (hero(code, copy, weekly, !replies.0.is_empty(), !essays.0.is_empty()))
+        (essays)
         (replies)
         @if let Some(weekly) = weekly { (weekly_section(weekly)) }
         @if let Some(cards) = recent { (recent_section(code, copy, cards)) }
@@ -302,7 +319,7 @@ mod tests {
     fn the_receiver_has_a_real_link_and_search_in_every_home_edition() {
         for code in ["ko", "en", "ja", "zh", "zh-tw"] {
             let copy = super::super::copy::copy(code);
-            let page = view(code, copy, None, &[], html! {}, None).into_string();
+            let page = view(code, copy, None, &[], html! {}, html! {}, None).into_string();
             let dest = localized(code, "/explore");
             let search = localized(code, "/search");
             assert!(page.contains(&format!(r#"href="{dest}" data-tv-link"#)));
@@ -325,6 +342,7 @@ mod tests {
             None,
             &[],
             html! {},
+            html! {},
             None,
         )
         .into_string();
@@ -340,8 +358,12 @@ mod tests {
 
     #[test]
     fn only_the_korean_title_turns_its_marked_word() {
-        let korean = title("ko", "그 밈, 원본 장면부터.").into_string();
-        assert!(korean.contains(r#"<em data-word-roll="뜻|유래|출처">원본 장면</em>부터."#));
+        let korean = title("ko", &super::super::copy::copy("ko").front.title).into_string();
+        assert!(
+            korean.contains(
+                r#"<em data-word-roll="무슨 뜻일까|언제 쓸까|왜 유행할까">왜 웃길까</em>?"#
+            )
+        );
         let english = title("en", "Every meme, from its original scene.").into_string();
         assert!(english.contains("<em>original scene</em>"));
     }
@@ -388,7 +410,7 @@ mod tests {
     #[test]
     fn a_page_without_issue_or_memes_says_nothing_about_them() {
         let copy = super::super::copy::copy("ko");
-        let html = view("ko", copy, None, &[], html! {}, None).into_string();
+        let html = view("ko", copy, None, &[], html! {}, html! {}, None).into_string();
         assert!(!html.contains("home-weekly"));
         assert!(!html.contains("home-recent"));
         for empty in [

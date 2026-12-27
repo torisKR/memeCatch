@@ -134,7 +134,12 @@ fn caution_reading(id: &str, title: &str) -> Markup {
     }
 }
 
+mod essay;
+
 pub fn main(view: &DetailView<'_>) -> Markup {
+    if let Some(feature) = view.blocks.essay {
+        return essay::article(view, feature);
+    }
     let meme = view.meme;
     let usage_note = meme
         .usage_note

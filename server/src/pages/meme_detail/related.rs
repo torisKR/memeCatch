@@ -342,6 +342,7 @@ mod tests {
             category: category.to_owned(),
             origin_year: year,
             red,
+            essay: None,
             recorded: None,
         };
         let catalog = [

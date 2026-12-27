@@ -445,6 +445,7 @@ mod tests {
             category: "phrase".to_owned(),
             origin_year: None,
             red: false,
+            essay: None,
             recorded: None,
         }];
         assert_eq!(guide_link("/memes/shortid-a", &[]), None);

@@ -12,9 +12,10 @@ use super::related::{self, Current};
 use super::{passport, sources};
 use crate::AppState;
 use crate::pages::content_depth::SourceRow;
-use crate::pages::{directory, works};
+use crate::pages::{directory, essays, works};
 
 pub struct Blocks {
+    pub essay: Option<&'static essays::Essay>,
     /// "이 밈이 나온 작품" and the answer card's work chip: the work
     /// `works.json` links this meme to, with its hub when the hub is public.
     pub work: Option<(&'static works::Work, Option<String>)>,
@@ -33,6 +34,7 @@ pub async fn blocks(
     public_sources: &[SourceRow],
     reviewed: Option<&str>,
 ) -> Blocks {
+    let essay = essays::for_document(meme, public_sources);
     let tag_ids: Vec<String> = meme.tags.iter().map(|tag| tag.tag_id.clone()).collect();
     let current = Current {
         id: &meme.id,
@@ -40,7 +42,14 @@ pub async fn blocks(
         tag_ids: &tag_ids,
     };
     let (related, directory, contributors, passport) = tokio::join!(
-        related::related_memes(&state.db, state.config.semantic_search_enabled, &current),
+        async {
+            if essay.is_some() {
+                Vec::new()
+            } else {
+                related::related_memes(&state.db, state.config.semantic_search_enabled, &current)
+                    .await
+            }
+        },
         directory::load(&state.pages, &state.db),
         sources::contributors(&state.db, &meme.id),
         passport::load(&state.db, &meme.id),
@@ -51,7 +60,12 @@ pub async fn blocks(
         directory.as_ref().map(|catalog| &catalog.indexable_ids),
     );
     // No related meme: the nearest documents of the category instead.
-    let related = if listed.len() >= related::MIN_SHOWN {
+    let related = if let Some(feature) = essay {
+        directory
+            .as_deref()
+            .map(|items| essays::next(items, feature))
+            .unwrap_or_default()
+    } else if listed.len() >= related::MIN_SHOWN {
         related::section(&listed)
     } else {
         related::neighbours_section(&directory.as_deref().map_or_else(Vec::new, |catalog| {
@@ -80,13 +94,14 @@ pub async fn blocks(
         })
         .unwrap_or_default();
     Blocks {
+        essay,
         work,
         next_example,
         passport: passport::section(passport.as_ref(), "ko"),
         sources: sources::list(meme, public_sources, OffsetDateTime::now_utc()),
         editorial: sources::editorial(&sources::Editorial {
             meme,
-            reviewed,
+            reviewed: essay.map(|e| e.reviewed.as_str()).or(reviewed),
             contributors: &contributors,
             submissions_open: state.config.submissions_open,
         }),

@@ -140,7 +140,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         main class=(MAIN) {
             (json_ld::home_website(site, "", &seo.site_name, "ko", "/search"))
             (json_ld::home_glossary(site, "", json_ld::GLOSSARY_NAME, &seo.glossary_description, "ko"))
-            (front::view("ko", copy, data.weekly.as_ref(), &cards, records::home_section(catalog), works_href))
+            (front::view("ko", copy, data.weekly.as_ref(), &cards, super::essays::front(catalog), records::home_section(catalog), works_href))
         }
     };
     html_cached(

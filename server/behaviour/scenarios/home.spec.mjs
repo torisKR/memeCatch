@@ -39,7 +39,7 @@ test.describe("the home frame", () => {
   test("heading, menu, chat and the language switch to an edition", async ({ page }) => {
     await open(page, "/");
     // The marked word turns through the parts of a meme document (ui/motion.js).
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^그 밈, (원본 장면|뜻|유래|출처)부터\.$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^그 밈, (왜 웃길까|무슨 뜻일까|언제 쓸까|왜 유행할까)\?$/);
     const menu = page.getByRole("button", { name: "메뉴", exact: true });
     await menu.click();
     await expect(page.getByRole("navigation", { name: "메뉴", exact: true })).toBeVisible();

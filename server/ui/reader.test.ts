@@ -158,3 +158,61 @@ describe("reply picker and usage archive", () => {
     expect(document.activeElement).toBe(input);
   });
 });
+describe("editorial reading", () => {
+  it("uses concise labels for section links while preserving the full heading", () => {
+    document.body.innerHTML = `<main data-meme-id="m"><article data-essay="test">
+      <header class="essay-intro"></header><section><h2 id="origin" data-index-title="뜻과 유래">어디에서 온 말일까?</h2></section>
+      ${headings[1]}${headings[2]}
+    </article></main>`;
+    start(document.documentElement);
+    expect(links().map(a => a.textContent)).toEqual(["뜻과 유래", "뜻", "출처"]);
+    expect(links()[0].hash).toBe("#origin");
+    expect(document.getElementById("origin")?.textContent).toBe("어디에서 온 말일까?");
+  });
+
+  it("requires two continuous visible seconds and only reports the public key", () => {
+    vi.useFakeTimers();
+    const track = vi.fn();
+    const disconnect = vi.fn();
+    let sample!: (ratio: number) => void;
+    const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("visible");
+    try {
+      vi.stubGlobal("gtag", vi.fn());
+      vi.stubGlobal("track", track);
+      vi.stubGlobal("IntersectionObserver", class {
+        constructor(cb: (samples: object[]) => void) {
+          sample = ratio => cb([{ isIntersecting: ratio > 0, intersectionRatio: ratio }]);
+        }
+        observe() {}
+        disconnect = disconnect;
+      });
+      document.body.innerHTML = '<article data-essay="m9qmrhxz"><div data-essay-compare>본문</div></article>';
+      start(document.documentElement);
+      sample(0.49);
+      vi.advanceTimersByTime(3000);
+      sample(0.6);
+      vi.advanceTimersByTime(1700);
+      state.mockReturnValue("hidden");
+      document.dispatchEvent(new Event("visibilitychange"));
+      vi.advanceTimersByTime(4000);
+      state.mockReturnValue("visible");
+      document.dispatchEvent(new Event("visibilitychange"));
+      vi.advanceTimersByTime(1700);
+      sample(0);
+      vi.advanceTimersByTime(2100);
+      expect(track).toHaveBeenCalledTimes(1);
+      sample(0.5);
+      vi.advanceTimersByTime(2000);
+      document.dispatchEvent(new Event("visibilitychange"));
+      vi.advanceTimersByTime(3000);
+      expect(disconnect).toHaveBeenCalledOnce();
+      expect(track.mock.calls).toEqual([
+        ["essay_open", { short_id: "m9qmrhxz" }, "ga"],
+        ["essay_compare", { short_id: "m9qmrhxz" }, "ga"],
+      ]);
+    } finally {
+      state.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+});

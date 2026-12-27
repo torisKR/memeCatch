@@ -151,7 +151,7 @@ pub fn organization(site: &Site) -> Markup {
         (
             "description",
             text(
-                "원본 장면으로 이해하는 한국 밈 해설 아카이브. 뜻과 유래, 사용 안전 신호를 출처와 함께 정리합니다.",
+                "한국 밈과 인터넷 문화를 해설하는 밈캐치. 원래 장면과 실제 쓰임을 대조해 뜻과 유래를 설명합니다.",
             ),
         ),
         ("email", text(CONTACT_EMAIL)),

@@ -21,6 +21,7 @@ use sqlx::{AssertSqlSafe, Row};
 
 use super::content_depth::{DEPTH_COLUMNS, RowDepthInput, is_listing_alias, is_publishable};
 use super::document::{self, Head, ShareImage, Site};
+use super::essays::{self, COLUMNS as ESSAY_COLUMNS};
 use super::records::Recorded;
 use super::{Pages, directory_order, json_ld, labels, path_and_query, works};
 use crate::AppState;
@@ -41,7 +42,7 @@ pub const DIRECTORY_TTL: Duration = Duration::from_secs(300);
 static CANDIDATES: LazyLock<String> = LazyLock::new(|| {
     format!(
         "select m.id::text as id, m.short_id, m.slug, m.title, m.summary, m.category::text as category, \
-                case when m.year_precision in ('exact', 'year') then m.origin_year end as origin_year, m.safety_level::text as safety_level, {DEPTH_COLUMNS} \
+                case when m.year_precision in ('exact', 'year') then m.origin_year end as origin_year, m.safety_level::text as safety_level, {ESSAY_COLUMNS}, {DEPTH_COLUMNS} \
            from public.memes m \
           where m.moderation_status in ('approved', 'limited')"
     )
@@ -61,6 +62,7 @@ pub struct Item {
     pub red: bool,
     /// Its real uses, when enough were collected (`/records`).
     pub recorded: Option<Recorded>,
+    pub(crate) essay: Option<&'static essays::Essay>,
 }
 
 /// The directory, and the ids of `loadDiscoveryIndex`
@@ -134,6 +136,7 @@ async fn read(db: &Db) -> Result<Directory, sqlx::Error> {
             .to_owned(),
             id,
             recorded: Recorded::read(&short_id, depth.usage()),
+            essay: essays::from_row(&row, &short_id, &depth)?,
             short_id,
             slug,
             category: row.try_get("category")?,

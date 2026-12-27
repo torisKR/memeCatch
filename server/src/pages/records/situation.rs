@@ -143,6 +143,7 @@ mod tests {
             category: "phrase".into(),
             origin_year: None,
             red: false,
+            essay: None,
             recorded: Some(Recorded {
                 count: 3,
                 cases: 3,

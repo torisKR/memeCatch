@@ -85,6 +85,10 @@ If that Caddy is not already behind Cloudflare, add the same `trusted_proxies` a
 - DNS: `A` record for `catchmeme.com` to the VM's public IP, proxied (orange cloud).
 - SSL/TLS mode: **Full (strict)**. Caddy presents a public certificate. Flexible would loop or hide certificate errors.
 - Cache rule: cache `/_axum/*` (the server's content-hashed stylesheet and scripts) and other fingerprinted assets. Do not cache HTML, `/api/*`, or `/login`.
+- Plan: Enterprise Website (from 2026-12-28). Bot Management bot scores, Argo and Cache Reserve are not in it (the API refuses them).
+- WAF custom rule (the zone's only one): known bots (`cf.client.bot`) and `HeadlessChrome` get 403 on `/api/memes/view`, `/api/memes/{id}/view` and `/api/analytics/events`, so view counts and rankings reflect people. In the week before, 31% of view beacons came from verified bots (AdSense, link previews). Pages are not affected. A headless browser test against production sees these 403s. To remove it: `cf rulesets entrypoint update http_request_firewall_custom -z catchmeme.com --rules '[]'`.
+- 0-RTT is on (Cloudflare accepts it only for GET requests without a query string).
+- Analytics showing 504s with `requestSource: earlyHintsCache` are Cloudflare's internal Early Hints lookups, not visitor errors. Count visitor errors with `requestSource: "eyeball"`.
 
 ### Authenticated Origin Pulls (own Caddy)
 

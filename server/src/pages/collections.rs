@@ -28,10 +28,9 @@ const COLLECTIONS_JSON: &str = include_str!("../../i18n/collections.json");
 const INDEX_TITLE: &str = "밈 분류 — 유행어·챌린지·밈송·짤";
 const WORKS_TITLE: &str = "작품에서 나온 밈";
 const INDEX_DESCRIPTION: &str = "유행어·줄임말, 챌린지, 밈송, 짤·장면 네 분류와 연도별 연표로 밈캐치의 공개 밈을 찾아보세요. 분류마다 편집 소개와 출처, 연대별 목록이 있습니다.";
-/// The `Cache-Control` of the index.
-const INDEX_CACHE: &str = "s-maxage=3600, stale-while-revalidate=31532400";
-/// The `Cache-Control` of a list: a day at the CDN.
-const LIST_CACHE: &str = "s-maxage=86400, stale-while-revalidate=31449600";
+/// The `Cache-Control`: the browser checks every visit, so HTML kept from before a deploy never links CSS the deploy removed.
+const INDEX_CACHE: &str = "public, max-age=0, must-revalidate, s-maxage=300";
+const LIST_CACHE: &str = INDEX_CACHE;
 /// `LIMIT`: the indexable memes a list links.
 const LIMIT: usize = 48;
 /// A list stays with an introduction this long and this many memes.

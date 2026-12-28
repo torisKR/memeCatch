@@ -18,8 +18,8 @@ use super::meme_card::CardMeme;
 use super::{directory, explore, html_cached, json_ld, path_and_query, records, weekly, works};
 use crate::AppState;
 
-/// The page's `Cache-Control`: an hour at the CDN.
-const CACHE: &str = "s-maxage=3600, stale-while-revalidate=31532400";
+/// The `Cache-Control`: the browser checks every visit, so HTML kept from before a deploy never links CSS the deploy removed.
+const CACHE: &str = "public, max-age=0, must-revalidate, s-maxage=300";
 /// How long the recent memes and the issue are kept; a catalogue edit
 /// drops them at once (`pages::expire_catalog`).
 pub const HOME_TTL: Duration = Duration::from_secs(300);

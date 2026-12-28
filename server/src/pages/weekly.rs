@@ -122,8 +122,8 @@ pub fn korean_day(date: Date) -> String {
 
 /// The series as the pages say it, in one paragraph.
 pub const ABOUT: &str = "매주 한 번, 그 주에 실제로 많이 쓰인 밈을 3~5개 골라 왜 지금 퍼졌는지 정리합니다. 자동으로 모은 순위가 아니라, 편집자가 기사와 공식 게시물 같은 원문을 직접 열어 확인한 사실만 씁니다. 항목마다 원문 링크를 달고, 밈 문서에는 원본 장면과 뜻·유래·쓰임을 따로 정리해 두었습니다.";
-/// The page's `Cache-Control`: an hour at the CDN.
-const CACHE: &str = "s-maxage=3600, stale-while-revalidate=31532400";
+/// The `Cache-Control`: the browser checks every visit, so HTML kept from before a deploy never links CSS the deploy removed.
+const CACHE: &str = "public, max-age=0, must-revalidate, s-maxage=300";
 const SCAN: usize = 20;
 /// The ad slots of an issue: after the second item, and after the fourth
 /// when there are four or more.

@@ -127,8 +127,33 @@ impl Outbound {
         timeout: Duration,
         limit: usize,
     ) -> Result<(StatusCode, Vec<u8>), OutboundError> {
+        self.read(Method::POST, url, headers, body, timeout, limit)
+            .await
+    }
+
+    /// GETs `url` and reads the answer, as `post_read`.
+    pub async fn get_read(
+        &self,
+        url: &url::Url,
+        headers: &[(HeaderName, HeaderValue)],
+        timeout: Duration,
+        limit: usize,
+    ) -> Result<(StatusCode, Vec<u8>), OutboundError> {
+        self.read(Method::GET, url, headers, String::new(), timeout, limit)
+            .await
+    }
+
+    async fn read(
+        &self,
+        method: Method,
+        url: &url::Url,
+        headers: &[(HeaderName, HeaderValue)],
+        body: String,
+        timeout: Duration,
+        limit: usize,
+    ) -> Result<(StatusCode, Vec<u8>), OutboundError> {
         let uri: Uri = url.as_str().parse().map_err(|_| OutboundError::Failed)?;
-        let mut request = Request::builder().method(Method::POST).uri(uri);
+        let mut request = Request::builder().method(method).uri(uri);
         for (name, value) in headers {
             request = request.header(name, value);
         }

@@ -2,6 +2,7 @@
 //!
 //! | Route id | Path | Method | TypeScript |
 //! | --- | --- | --- | --- |
+//! | `goods-refresh` | `/api/cron/goods-refresh` | `GET` | none (밈 상품, `crate::goods`) |
 //! | `growth-baseline` | `/api/cron/growth-baseline` | `GET` | `app/api/cron/growth-baseline/route.ts` |
 //! | `saved-state-emails` | `/api/cron/saved-state-emails` | `GET` | `app/api/cron/saved-state-emails/route.ts` |
 //! | `source-refresh` | `/api/cron/source-refresh` | `POST` | `app/api/cron/source-refresh/route.ts` |
@@ -16,6 +17,7 @@
 
 mod cache_expiry;
 pub(crate) mod content_audit;
+mod goods_refresh;
 mod growth_baseline;
 mod radar;
 mod radar_approved;
@@ -52,6 +54,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
             "growth-baseline",
             "/api/cron/growth-baseline",
             get(growth_baseline::capture),
+        )
+        .add(
+            "goods-refresh",
+            "/api/cron/goods-refresh",
+            get(goods_refresh::run),
         )
         .add_each(
             "/api/cron/source-refresh",

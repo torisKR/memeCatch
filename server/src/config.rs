@@ -334,6 +334,26 @@ pub struct Config {
     /// that receives the oEmbed and YouTube Data API requests
     /// (`src/oembed`), under `/<host><path>`.
     pub oembed_test_origin: Option<String>,
+    /// `COUPANG_ACCESS_KEY`, `COUPANG_SECRET_KEY` and `COUPANG_SUB_ID`, all
+    /// three or `None`: 밈 상품 (`goods.rs`) is not refreshed without them.
+    pub coupang: Option<CoupangKeys>,
+}
+
+/// Coupang Partners Open API keys and the channel id registered for this site.
+#[derive(Clone, Debug)]
+pub struct CoupangKeys {
+    pub access_key: Secret,
+    pub secret_key: Secret,
+    pub sub_id: String,
+}
+
+fn coupang_keys(lookup: &impl Fn(&str) -> Option<String>) -> Option<CoupangKeys> {
+    let set = |name: &str| lookup(name).filter(|value| !value.is_empty());
+    Some(CoupangKeys {
+        access_key: Secret::new(set("COUPANG_ACCESS_KEY")?),
+        secret_key: Secret::new(set("COUPANG_SECRET_KEY")?),
+        sub_id: set("COUPANG_SUB_ID")?,
+    })
 }
 
 /// An OAuth client of a provider.
@@ -649,6 +669,7 @@ impl Config {
                 .filter(|key| !key.is_empty())
                 .map(Secret::new),
             oembed_test_origin,
+            coupang: coupang_keys(&lookup),
         })
     }
 }

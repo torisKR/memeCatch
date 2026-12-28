@@ -5,7 +5,7 @@
 //! - `Locale` (`app/[locale]/not-found.tsx`), for a path shaped like a
 //!   locale home (`/nope`): `pages::not_found`, the same panel in the site
 //!   frame, as the missing meme page. `prerendered` gives it
-//!   `s-maxage=3600, ...`.
+//!   `max-age=0, must-revalidate, ...`.
 //!
 //! The site's `Cache-Control` for the path wins over the prerendered one
 //! (`/nope.png`, `/icons`).
@@ -27,7 +27,8 @@ const DESCRIPTION: &str = "요청한 밈캐치 페이지를 찾을 수 없습니
 // `app/opengraph-image.tsx` with the hash its URL carries.
 const ROOT_SHARE_IMAGE: &str = "/opengraph-image?6d5c08465b269db5";
 const NO_STORE: &str = "private, no-cache, no-store, max-age=0, must-revalidate";
-const PRERENDERED: &str = "s-maxage=3600, stale-while-revalidate=31532400";
+// Revalidated every visit, as the pages: a kept 404 would outlive the page that replaces it.
+const PRERENDERED: &str = "public, max-age=0, must-revalidate, s-maxage=300";
 const PAGE_VARY: &str = "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding";
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

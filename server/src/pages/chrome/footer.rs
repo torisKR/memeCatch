@@ -50,6 +50,7 @@ pub fn footer(frame: &Frame) -> Markup {
                             }
                             @if locale.is_korean() && href == "/terms" {
                                 li { a class=(FOOTER_LINK) href="/plus" { "MemeCatch Plus" } }
+                                li { a class=(FOOTER_LINK) href="/goods" { "밈 상품" } }
                             }
                         }
                     }

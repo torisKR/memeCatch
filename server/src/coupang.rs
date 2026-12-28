@@ -36,6 +36,9 @@ pub struct Product {
     pub image: String,
     pub url: String,
     pub rocket: bool,
+    /// This site's copy of `image` (`goods/thumb.rs`), when it was made.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thumb: Option<String>,
     /// In today's Goldbox.
     #[serde(default)]
     pub deal: bool,
@@ -96,7 +99,7 @@ async fn get(
             HeaderValue::from_static("application/json"),
         ),
     ];
-    let (status, body) = outbound
+    let (status, _, body) = outbound
         .get_read(
             &url,
             &headers as &[(HeaderName, HeaderValue)],
@@ -173,6 +176,7 @@ fn product(row: &Value) -> Option<Product> {
             .get("isRocket")
             .and_then(Value::as_bool)
             .unwrap_or(false),
+        thumb: None,
         deal: false,
     };
     let valid = product.price > 0
@@ -184,7 +188,7 @@ fn product(row: &Value) -> Option<Product> {
 }
 
 /// The hosts the CSP's img-src allows (`headers.rs`).
-fn is_coupang_image(image: &str) -> bool {
+pub(crate) fn is_coupang_image(image: &str) -> bool {
     url::Url::parse(image).is_ok_and(|url| {
         url.scheme() == "https"
             && url.host_str().is_some_and(|host| {

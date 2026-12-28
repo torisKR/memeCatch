@@ -3,7 +3,7 @@
 //! (`/api/cron/goods-refresh`). Pages read the rows; only the refresh calls
 //! Coupang, so a page view never spends the API's call limit.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
@@ -13,6 +13,8 @@ use sqlx::Row;
 use crate::AppState;
 use crate::coupang::{self, Product};
 use crate::db::{Db, DbIdentity, IdentityOptions};
+
+mod thumb;
 
 /// Products a meme keeps, cheapest first.
 pub const KEPT: usize = 4;
@@ -99,12 +101,17 @@ pub async fn refresh(state: &AppState) -> Option<Report> {
         }
         Err(coupang::Error::Failed) => Vec::new(),
     };
+    let mut pictures = kept_pictures(&state.db).await.unwrap_or_else(|error| {
+        tracing::warn!(%error, "meme_goods pictures unread");
+        HashMap::new()
+    });
     let mut updated = 0;
     for entry in ENTRIES.iter() {
         tokio::time::sleep(PAUSE).await;
         match coupang::search(&state.outbound, keys, &entry.keyword).await {
             Ok((found, landing)) => {
                 let products = pick(found, &deals, &entry.must);
+                let products = with_pictures(state, products, &mut pictures).await;
                 match save(&state.db, entry, landing, &products).await {
                     Ok(()) => updated += 1,
                     Err(error) => {
@@ -169,6 +176,52 @@ async fn save(
 }
 
 /// Rows of memes taken out of the list go.
+/// The pictures the kept rows already have, by product id.
+async fn kept_pictures(db: &Db) -> Result<HashMap<i64, String>, sqlx::Error> {
+    let rows = db
+        .with_identity(
+            &DbIdentity::service_role(),
+            IdentityOptions::default(),
+            |tx| {
+                Box::pin(async move {
+                    sqlx::query("select products::text as products from public.meme_goods")
+                        .fetch_all(tx)
+                        .await
+                })
+            },
+        )
+        .await?;
+    Ok(rows
+        .iter()
+        .filter_map(|row| serde_json::from_str::<Vec<Product>>(row.get("products")).ok())
+        .flatten()
+        .filter_map(|product| product.thumb.map(|thumb| (product.id, thumb)))
+        .collect())
+}
+
+/// `products`, each with this site's picture: one it has, or one made now
+/// (`thumb.rs`). A product whose picture fails keeps Coupang's link only.
+async fn with_pictures(
+    state: &AppState,
+    products: Vec<Product>,
+    pictures: &mut HashMap<i64, String>,
+) -> Vec<Product> {
+    let mut pictured = Vec::with_capacity(products.len());
+    for product in products {
+        let thumb = match pictures.get(&product.id) {
+            Some(path) => Some(path.clone()),
+            None => thumb::store(state, &product)
+                .await
+                .then(|| thumb::path(product.id)),
+        };
+        if let Some(path) = &thumb {
+            pictures.insert(product.id, path.clone());
+        }
+        pictured.push(Product { thumb, ..product });
+    }
+    pictured
+}
+
 async fn prune(db: &Db, curated: Vec<String>) -> Result<(), sqlx::Error> {
     db.with_identity(
         &DbIdentity::service_role(),
@@ -237,6 +290,7 @@ mod tests {
             image: "https://ads-partners.coupang.com/i.jpg".to_owned(),
             url: format!("https://link.coupang.com/re/{id}"),
             rocket: false,
+            thumb: None,
             deal: false,
         }
     }

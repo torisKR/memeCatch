@@ -62,8 +62,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
             @if catalog.is_empty() {
                 p class="mt-10 text-muted" { "아직 상품이 없어요." }
             }
-            @for group in catalog.iter() {
-                (section(group))
+            @for (index, group) in catalog.iter().enumerate() {
+                (section(group, index == 0))
             }
         }
     };
@@ -74,7 +74,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     )
 }
 
-fn section(group: &Group) -> Markup {
+/// `first`: the group above the fold, whose pictures load at once.
+fn section(group: &Group, first: bool) -> Markup {
     let heading = format!("goods-{}", group.short_id);
     html! {
         section id=(group.short_id) aria-labelledby=(heading) class="mt-10 scroll-mt-20" {
@@ -88,19 +89,20 @@ fn section(group: &Group) -> Markup {
                     }
                 }
             }
-            (grid(&group.products, "grid-cols-2 sm:grid-cols-4"))
+            (grid(&group.products, "grid-cols-2 sm:grid-cols-4", first))
         }
     }
 }
 
-/// Product cards; the first, the cheapest, is marked so.
-fn grid(products: &[Product], columns: &str) -> Markup {
+/// Product cards; the first, the cheapest, is marked so. Pictures are this
+/// site's copies when there are (`goods/thumb.rs`).
+fn grid(products: &[Product], columns: &str, eager: bool) -> Markup {
     html! {
         ul class=(format!("mt-3 grid gap-3 {columns}")) {
             @for (index, product) in products.iter().enumerate() {
                 li {
                     a class="block h-full rounded-xl border border-border bg-surface p-2 hover:border-accent" href=(product.url) target="_blank" rel=(SPONSORED) {
-                        img class="aspect-square w-full rounded-lg bg-white object-contain" src=(product.image) alt="" width="230" height="230" loading="lazy" decoding="async" referrerpolicy="no-referrer";
+                        img class="aspect-square w-full rounded-lg bg-white object-contain" src=(product.thumb.as_deref().unwrap_or(&product.image)) alt="" width="400" height="400" loading=(if eager { "eager" } else { "lazy" }) fetchpriority=[eager.then_some("high")] decoding="async" referrerpolicy="no-referrer";
                         p class="mt-2 line-clamp-2 text-sm [word-break:keep-all]" { (product.name) }
                         p class="mt-1 font-bold" { (won(product.price)) }
                         div class="mt-1 flex flex-wrap gap-1 text-xs" {
@@ -137,7 +139,7 @@ pub async fn block(state: &AppState, short_id: &str) -> Markup {
     html! {
         section aria-labelledby="meme-goods" data-detail-order="goods" {
             h2 id="meme-goods" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::ShoppingBag, "이 밈 상품")) }
-            (grid(shown, "grid-cols-3"))
+            (grid(shown, "grid-cols-3", false))
             p class="mt-2 text-xs text-muted" {
                 (DISCLOSURE) " "
                 a class="underline underline-offset-2 hover:text-foreground" href=(format!("{PATH}#{short_id}")) { "밈 상품 더 보기" }
@@ -158,6 +160,7 @@ mod tests {
             image: "https://ads-partners.coupang.com/i.jpg".to_owned(),
             url: format!("https://link.coupang.com/re/{id}"),
             rocket,
+            thumb: None,
             deal,
         }
     }
@@ -177,12 +180,15 @@ mod tests {
             path: "/memes/jyz7pmvf-butter".to_owned(),
             landing: Some("https://link.coupang.com/re/search".to_owned()),
             products: vec![
-                product(1, 9_430, true, false),
+                Product {
+                    thumb: Some("/api/media/meme-thumbs/goods/1.jpg".to_owned()),
+                    ..product(1, 9_430, true, false)
+                },
                 product(2, 12_000, false, true),
             ],
             fetched: "12.28 15:00".to_owned(),
         };
-        let html = section(&group).into_string();
+        let html = section(&group, true).into_string();
         assert!(html.contains(r#"href="/memes/jyz7pmvf-butter""#));
         assert_eq!(
             html.matches(r#"rel="sponsored nofollow noopener""#).count(),
@@ -191,5 +197,11 @@ mod tests {
         assert_eq!(html.matches("최저가").count(), 1);
         assert!(html.contains("오늘 특가") && html.contains("로켓배송"));
         assert!(html.find("9,430원") < html.find("12,000원"));
+        // This site's copy when there is one, Coupang's link otherwise.
+        assert!(html.contains(r#"src="/api/media/meme-thumbs/goods/1.jpg""#));
+        assert!(html.contains(r#"src="https://ads-partners.coupang.com/i.jpg""#));
+        assert_eq!(html.matches(r#"loading="eager""#).count(), 2);
+        let later = section(&group, false).into_string();
+        assert!(!later.contains("eager") && !later.contains("fetchpriority"));
     }
 }

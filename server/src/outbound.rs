@@ -17,7 +17,7 @@ use std::time::Duration;
 
 use axum::body::Body;
 use axum::http::header::{HeaderName, HeaderValue};
-use axum::http::{Method, Request, StatusCode, Uri};
+use axum::http::{HeaderMap, Method, Request, StatusCode, Uri};
 use hyper_rustls::{HttpsConnector, HttpsConnectorBuilder};
 use hyper_util::client::legacy::Client;
 use hyper_util::client::legacy::connect::HttpConnector;
@@ -129,16 +129,18 @@ impl Outbound {
     ) -> Result<(StatusCode, Vec<u8>), OutboundError> {
         self.read(Method::POST, url, headers, body, timeout, limit)
             .await
+            .map(|(status, _, bytes)| (status, bytes))
     }
 
-    /// GETs `url` and reads the answer, as `post_read`.
+    /// GETs `url` and reads the answer, as `post_read`, with its headers (a
+    /// redirect is not followed: its `location` is there).
     pub async fn get_read(
         &self,
         url: &url::Url,
         headers: &[(HeaderName, HeaderValue)],
         timeout: Duration,
         limit: usize,
-    ) -> Result<(StatusCode, Vec<u8>), OutboundError> {
+    ) -> Result<(StatusCode, HeaderMap, Vec<u8>), OutboundError> {
         self.read(Method::GET, url, headers, String::new(), timeout, limit)
             .await
     }
@@ -151,7 +153,7 @@ impl Outbound {
         body: String,
         timeout: Duration,
         limit: usize,
-    ) -> Result<(StatusCode, Vec<u8>), OutboundError> {
+    ) -> Result<(StatusCode, HeaderMap, Vec<u8>), OutboundError> {
         let uri: Uri = url.as_str().parse().map_err(|_| OutboundError::Failed)?;
         let mut request = Request::builder().method(method).uri(uri);
         for (name, value) in headers {
@@ -166,10 +168,11 @@ impl Outbound {
                 OutboundError::Failed
             })?;
             let status = response.status();
+            let answer_headers = response.headers().clone();
             let bytes = axum::body::to_bytes(Body::new(response.into_body()), limit)
                 .await
                 .map_err(|_| OutboundError::Failed)?;
-            Ok((status, bytes.to_vec()))
+            Ok((status, answer_headers, bytes.to_vec()))
         };
         tokio::time::timeout(timeout, exchange)
             .await

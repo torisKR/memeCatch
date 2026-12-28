@@ -20,6 +20,7 @@ use serde_json::json;
 
 use super::document::{self, Head, ShareImage};
 use super::explore::{self, Item};
+use super::kit::{self, Icon};
 use super::labels::category_tag;
 use super::meme_card::{self, CARD_COLUMNS, MIN_LISTING};
 use super::records::situation;
@@ -264,7 +265,7 @@ fn reference_search(query: &str) -> Markup {
     html! {
         section aria-label="상황에 맞는 밈" class="mt-4 rounded-2xl border border-border bg-surface p-4" data-search-reference {
             button type="button" disabled[!(2..=120).contains(&units)] class="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50" { "상황·의미로 찾기" }
-            p class="mt-2 text-xs text-muted" { "참고 자료이며 재사용 권한은 별도로 확인해 주세요." }
+            p class="mt-2 text-xs text-muted" { (kit::lead(Icon::Scale, "재사용 권한은 따로 확인")) }
             div role="status" aria-live="polite" class="mt-3 text-sm text-muted" {}
         }
     }
@@ -280,7 +281,8 @@ pub(crate) enum Tone {
 
 /// `StatusPanel` (components/status-panel.tsx) with `role="status"` and
 /// `className="mt-6"`: the tone's illustration when `art`, the signal and
-/// its label, the title, the description and the actions.
+/// its label, the title, the description and the actions. An empty `label`
+/// or `description` is left out.
 pub(crate) fn status_panel(
     tone: Tone,
     art: bool,
@@ -310,12 +312,16 @@ pub(crate) fn status_panel(
                 @if art {
                     img src=(image) alt="" aria-hidden="true" width="1024" height="768" loading="lazy" decoding="async" class="mx-auto mb-3 w-44 mix-blend-screen [mask-image:radial-gradient(closest-side,#000_55%,transparent_98%)] sm:w-48";
                 }
-                div class="inline-flex min-h-8 items-center gap-2 rounded-full bg-ink px-3 text-xs font-semibold text-white" {
-                    span aria-hidden="true" class="flex items-center gap-1" { (dot(0)) (dot(1)) (dot(2)) }
-                    (label)
+                @if !label.is_empty() {
+                    div class="inline-flex min-h-8 items-center gap-2 rounded-full bg-ink px-3 text-xs font-semibold text-white" {
+                        span aria-hidden="true" class="flex items-center gap-1" { (dot(0)) (dot(1)) (dot(2)) }
+                        (label)
+                    }
                 }
                 p class="mt-4 text-xl font-extrabold tracking-tight" { (title) }
-                p class="mt-1.5 text-base text-muted" { (description) }
+                @if !description.is_empty() {
+                    p class="mt-1.5 text-base text-muted" { (description) }
+                }
                 div class="mt-5 flex flex-wrap items-center justify-center gap-2.5" { (actions) }
             }
         }
@@ -338,9 +344,9 @@ fn not_caught(query: &str) -> Markup {
     status_panel(
         Tone::Missing,
         true,
-        "아직 미포착",
+        "",
         "이 밈, 저희도 아직 몰라요",
-        "제보해 주시면 뜻과 유래를 정리해서 알려드려요.",
+        "",
         submit_link(query, &format!("‘{query}’ 제보하기")),
     )
 }
@@ -400,7 +406,6 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let main = html! {
         main class="mx-auto max-w-site px-4 pb-14 pt-6" data-search-page=(json!({ "query": query, "results": body.results })) {
             h1 class="page-title" { "밈 검색" }
-            p class="page-lede" { "밈 이름이나 초성, 답장할 상황을 적어 보세요." }
             (input(&query, &body.trending_titles, None))
             (body.markup)
         }

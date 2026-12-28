@@ -84,8 +84,8 @@ fn section(group: &Group, first: bool) -> Markup {
                     a class="hover:underline" href=(group.path) { (group.title) }
                 }
                 @if let Some(landing) = &group.landing {
-                    a class="shrink-0 text-sm text-muted hover:text-foreground" href=(landing) target="_blank" rel=(SPONSORED) {
-                        "쿠팡에서 더 보기"
+                    a class="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm text-muted hover:text-foreground" href=(landing) target="_blank" rel=(SPONSORED) aria-label=(format!("{} 쿠팡에서 더 보기", group.title)) {
+                        (kit::icon(Icon::ShoppingBag, "size-4")) "쿠팡"
                     }
                 }
             }
@@ -94,19 +94,18 @@ fn section(group: &Group, first: bool) -> Markup {
     }
 }
 
-/// Product cards; the first, the cheapest, is marked so. Pictures are this
-/// site's copies when there are (`goods/thumb.rs`).
+/// Product cards, cheapest first. Pictures are this site's copies when
+/// there are (`goods/thumb.rs`).
 fn grid(products: &[Product], columns: &str, eager: bool) -> Markup {
     html! {
         ul class=(format!("mt-3 grid gap-3 {columns}")) {
-            @for (index, product) in products.iter().enumerate() {
+            @for product in products {
                 li {
                     a class="block h-full rounded-xl border border-border bg-surface p-2 hover:border-accent" href=(product.url) target="_blank" rel=(SPONSORED) {
                         img class="aspect-square w-full rounded-lg bg-white object-contain" src=(product.thumb.as_deref().unwrap_or(&product.image)) alt="" width="400" height="400" loading=(if eager { "eager" } else { "lazy" }) fetchpriority=[eager.then_some("high")] decoding="async" referrerpolicy="no-referrer";
                         p class="mt-2 line-clamp-2 text-sm [word-break:keep-all]" { (product.name) }
                         p class="mt-1 font-bold" { (won(product.price)) }
                         div class="mt-1 flex flex-wrap gap-1 text-xs" {
-                            @if index == 0 { span class="rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-accent-text" { "최저가" } }
                             @if product.deal { span class="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5" { (kit::icon(Icon::Tag, "size-3")) "오늘 특가" } }
                             @if product.rocket { span class="rounded-full bg-surface-2 px-2 py-0.5" { "로켓배송" } }
                         }
@@ -194,7 +193,8 @@ mod tests {
             html.matches(r#"rel="sponsored nofollow noopener""#).count(),
             3
         );
-        assert_eq!(html.matches("최저가").count(), 1);
+        assert_eq!(html.matches("최저가").count(), 0);
+        assert!(html.contains(r#"aria-label="버터떡 쿠팡에서 더 보기""#));
         assert!(html.contains("오늘 특가") && html.contains("로켓배송"));
         assert!(html.find("9,430원") < html.find("12,000원"));
         // This site's copy when there is one, Coupang's link otherwise.

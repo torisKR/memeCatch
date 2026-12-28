@@ -70,7 +70,7 @@ const SCAN: usize = 5000;
 const CACHE: &str = "public, max-age=0, must-revalidate, s-maxage=300";
 
 impl Hub {
-    fn icon(&self) -> Icon {
+    pub(crate) fn icon(&self) -> Icon {
         match self.icon.as_str() {
             "activity" => Icon::Activity,
             "play" => Icon::Play,
@@ -124,6 +124,25 @@ pub fn sources(sources: &[Source], prefix: &str) -> Markup {
 
 /// How much of a summary a line shows: one line on a phone.
 const SUMMARY_CHARS: usize = 60;
+/// The memes a decade shows before the rest fold under "N개 더 보기".
+const SHOWN: usize = 12;
+
+/// `text` up to `SUMMARY_CHARS`; a longer one is cut at its last word break
+/// (or at the limit, when it has none) and marked with "…".
+fn clip(text: &str) -> String {
+    let Some((end, _)) = text.char_indices().nth(SUMMARY_CHARS) else {
+        return text.to_owned();
+    };
+    let head = &text[..end];
+    let cut = if text[end..].starts_with(char::is_whitespace) {
+        head
+    } else {
+        head.rfind(char::is_whitespace)
+            .filter(|&space| space > 0)
+            .map_or(head, |space| &head[..space])
+    };
+    format!("{}…", cut.trim_end())
+}
 
 /// Reduce a cached list to one verified, permitted YouTube scene per meme.
 /// A missing or slow ledger still permits ordinary links to all the articles.
@@ -169,8 +188,9 @@ pub(super) async fn select_scenes(db: &Db, cards: &mut [CardMeme]) {
 
 /// The link and the play control are siblings. The image belongs to the
 /// article link, so a blocked player or a script failure never blocks reading.
-pub fn line(meme: &CardMeme) -> Markup {
-    let summary: String = meme.summary.chars().take(SUMMARY_CHARS).collect();
+/// `show_year` is false under a heading that already names the year.
+pub fn line(meme: &CardMeme, show_year: bool) -> Markup {
+    let summary = clip(&meme.summary);
     let video = meme.contents.first().and_then(|c| c.content_id.as_deref());
     html! {
         li {
@@ -183,8 +203,7 @@ pub fn line(meme: &CardMeme) -> Markup {
                     }
                 }
                 span class="gallery-meta" {
-                    @if video.is_none() { span class="gallery-note" { "해설" } }
-                    @if let Some(year) = meme.definite_year { time { (year) } }
+                    @if let Some(year) = meme.definite_year && show_year { time { (year) } }
                     @if let Some(level) = meme.safety_level {
                         span data-entry-signal class=(level.tone()) { (level.label()) }
                     }
@@ -313,14 +332,6 @@ fn body(hub: &Hub, memes: &[CardMeme], works: bool) -> Markup {
             @if !groups.is_empty() { (controls()) }
         }
         div class="gallery-intro" {
-            p {
-                @match hub.slug.as_str() {
-                    "song" => "한 소절로 다시 뜬 노래, 어느 무대에서 시작됐을까요?",
-                    "challenge" => "다들 따라 하는 그 춤, 어디서 시작됐을까요?",
-                    "image" => "익숙한 짤이 나온 장면과 그때의 맥락을 찾아보세요.",
-                    _ => "한마디가 유행이 된 순간과 지금 쓰는 뜻을 알아보세요.",
-                }
-            }
             details {
                 summary { (hub.title) "의 유래" }
                 p { (prose(&hub.intro, &prefix)) }
@@ -328,8 +339,8 @@ fn body(hub: &Hub, memes: &[CardMeme], works: bool) -> Markup {
         }
         @if groups.len() > 1 {
             nav aria-label="연대 바로가기" class="gallery-eras" {
-                @for (key, label, memes) in &groups {
-                    a href=(format!("#{key}")) { (label) span { (memes.len()) } }
+                @for (key, label, _) in &groups {
+                    a href=(format!("#{key}")) { (label) }
                 }
             }
         }
@@ -346,7 +357,15 @@ fn body(hub: &Hub, memes: &[CardMeme], works: bool) -> Markup {
                     @if memes.len() > 1 { (kit::deck_button("ko")) }
                 }
                 ul class="gallery-grid" {
-                    @for meme in memes { (line(meme)) }
+                    @for meme in memes.iter().take(SHOWN) { (line(meme, true)) }
+                }
+                @if memes.len() > SHOWN {
+                    details class="gallery-more" {
+                        summary { (kit::icon(Icon::ChevronRight, "size-4")) (memes.len() - SHOWN) "개 더 보기" }
+                        ul class="gallery-grid" {
+                            @for meme in memes.iter().skip(SHOWN) { (line(meme, true)) }
+                        }
+                    }
                 }
             }
         }
@@ -584,5 +603,29 @@ mod tests {
         }
         let html = body(hub, &memes, false).into_string();
         assert!(html.len() < 280 * 1024, "{} bytes", html.len());
+    }
+
+    #[test]
+    fn a_long_summary_is_cut_at_a_word_and_marked() {
+        let short = "가".repeat(SUMMARY_CHARS);
+        assert_eq!(clip(&short), short);
+        let long = format!("{}가나다라마바사", "가나다 ".repeat(14));
+        assert_eq!(clip(&long), format!("{}가나다…", "가나다 ".repeat(13)));
+        let unbroken = "가".repeat(SUMMARY_CHARS + 5);
+        assert_eq!(clip(&unbroken), format!("{short}…"));
+    }
+
+    #[test]
+    fn a_long_decade_folds_its_rest_but_keeps_every_link() {
+        let memes: Vec<CardMeme> = (0..SHOWN + 3)
+            .map(|n| CardMeme {
+                short_id: format!("aaaa{n:04}"),
+                ..meme(Some(2021))
+            })
+            .collect();
+        let html = body(find("phrase").unwrap(), &memes, false).into_string();
+        assert!(html.contains("3개 더 보기"));
+        assert_eq!(html.matches("data-dictionary-entry").count(), SHOWN + 3);
+        assert!(!html.contains("gallery-note"));
     }
 }

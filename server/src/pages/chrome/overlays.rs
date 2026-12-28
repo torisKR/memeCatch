@@ -52,7 +52,6 @@ pub fn login_gate(frame: &Frame) -> Markup {
                         span aria-hidden="true" class="signal-live size-1.5 shrink-0 rounded-full bg-(--signal-cyan)" {}
                     }
                     h2 id="login-gate-title" class="mt-3 text-xl font-extrabold leading-snug" data-title { "로그인하면 저장할 수 있어요" }
-                    p class="mt-1.5 text-muted" { "몇 초면 시작해요. 보던 화면으로 바로 돌아올게요." }
                     div class="mt-5 flex flex-col gap-2.5" {
                         button type="button" data-oauth="kakao" data-label="카카오" class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FEE500] px-4 text-base font-semibold text-[#191600] transition-transform active:scale-[0.98] disabled:opacity-60" {
                             svg viewBox="0 0 24 24" class="h-5 w-5" fill="#191600" aria-hidden="true" { (PreEscaped(KAKAO)) }
@@ -84,8 +83,6 @@ pub fn install_prompt() -> Markup {
                     span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent" { (svg("h-6 w-6", DOWNLOAD)) }
                     p class="min-w-0 flex-1 text-base leading-snug" {
                         strong class="font-semibold" { "밈캐치를 홈 화면에" }
-                        br;
-                        span class="text-muted" { "앱처럼 빠르게 열어보세요" }
                     }
                     button type="button" data-install data-ios-label="방법 보기" class="min-h-11 shrink-0 rounded-xl bg-accent-strong px-4 text-base font-semibold text-white" { "설치하기" }
                     button type="button" data-dismiss aria-label="설치 안내 닫기" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-muted" { (svg("h-5 w-5", BANNER_CLOSE)) }

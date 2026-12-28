@@ -164,7 +164,7 @@ for (const path of PAGES) {
       await expect(nav.getByRole("link")).toHaveText([
         "밈 전체 목록", "밈캐치 소개", "편집 원칙", "정정 기록", "가이드", "문의", "개인정보처리방침", "이용약관", "MemeCatch Plus", "밈 상품", "RSS",
       ]);
-      const notice = page.getByText("밈캐치는 한국 밈·유행어의 뜻과 유래를 기록하는 사전 서비스입니다.", { exact: false });
+      const notice = page.getByText("각 콘텐츠의 저작권은 원저작자에게 있습니다", { exact: false });
       await expect(notice).toBeVisible();
       await expect(page.locator("footer").getByRole("link", { name: "toris@toris.kr" })).toHaveAttribute("href", "mailto:toris@toris.kr");
       const summary = page.getByText("운영·저작권 안내", { exact: true });

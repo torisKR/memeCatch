@@ -167,27 +167,23 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
                 " " span aria-hidden="true" { "›" } " 분류"
             }
             h1 class="page-title mt-3" { (kit::lead(Icon::Compass, "분류로 찾기")) }
-            p class="page-lede" { "밈을 쓰임새에 따라 네 갈래로 나눴습니다. 연대별로 장면을 둘러보고 각 밈의 유래와 출처를 확인하세요." }
             ul class="mt-8 divide-y divide-border border-y border-border" {
                 @for hub in hubs::all() {
                     li {
                         a href=(hub.path) class="group flex min-h-20 flex-col justify-center gap-1 py-4" {
-                            span class="text-lg font-bold group-hover:text-accent-text" { (hub.title) }
-                            span class="text-sm leading-6 text-muted" { (hub.description) }
+                            span class="text-lg font-bold group-hover:text-accent-text" { (kit::lead(hub.icon(), &hub.title)) }
                         }
                     }
                 }
                 li {
                     a href="/timeline" class="group flex min-h-20 flex-col justify-center gap-1 py-4" {
-                        span class="text-lg font-bold group-hover:text-accent-text" { "한국 밈 연표" }
-                        span class="text-sm leading-6 text-muted" { "1990년대 PC통신부터 2020년대 숏폼까지, 연대 소개와 해마다 공개한 밈을 한 줄씩 정리했습니다." }
+                        span class="text-lg font-bold group-hover:text-accent-text" { (kit::lead(Icon::History, "한국 밈 연표")) }
                     }
                 }
                 @if works {
                     li {
                         a href=(super::works::INDEX_PATH) class="group flex min-h-20 flex-col justify-center gap-1 py-4" {
-                            span class="text-lg font-bold group-hover:text-accent-text" { (WORKS_TITLE) }
-                            span class="text-sm leading-6 text-muted" { "영화·드라마·예능마다 작품 정보와 거기서 나온 밈을 모았습니다." }
+                            span class="text-lg font-bold group-hover:text-accent-text" { (kit::lead(Icon::Film, WORKS_TITLE)) }
                         }
                     }
                 }

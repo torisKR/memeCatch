@@ -1,6 +1,6 @@
-//! `GET /records`: the memes whose real uses were collected, with what the
-//! records showed. Read from the directory's cache; each record itself is on
-//! its meme's page (`#meme-usage`). Without a recorded meme there is no page.
+//! `GET /records`: the memes whose real uses were collected, with how many
+//! and when. Read from the directory's cache; each record and its reading are
+//! on the meme's page (`#meme-usage`). Without a recorded meme there is no page.
 
 pub(crate) mod situation;
 
@@ -271,12 +271,11 @@ fn conversation_body(id: &str, c: &Conversation) -> Markup {
                 }
             }
             div class="reply-advice" {
-                h4 { "평소 말투로는" }
+                h4 { (kit::lead(Icon::MessageCircle, "평소 말투")) }
                 div class="reply-plain" {
                     p { (c.plain) }
                     (copy_reply(&c.plain, "plain", "평소 말투 복사"))
                 }
-                p class="reply-tip" { (c.tip) }
             }
             span role="status" data-reply-status {}
         }
@@ -286,7 +285,7 @@ fn conversation_body(id: &str, c: &Conversation) -> Markup {
 pub fn detail_example(id: &str, example: &Conversation) -> Markup {
     html! {
         div class="reply-detail" {
-            h3 { (kit::lead(Icon::PenLine, "밈캐치가 만든 예문")) }
+            h3 { (kit::lead(Icon::PenLine, "밈캐치 예문")) }
             (conversation_body(id, example))
             @if let Some(stamp) = example.revised.as_deref()
                 && let Some(date) = super::dates::parse(stamp) {
@@ -310,6 +309,10 @@ fn picker(items: &[(&Item, &Recorded)], home: bool) -> Markup {
         })
         .collect();
     choices.sort_by_key(|(_, c, scene)| (SCENES.iter().position(|s| s == scene), c.order));
+    // The home shows one example per scene; /records keeps them all.
+    if home {
+        choices.dedup_by_key(|(_, _, scene)| *scene);
+    }
     let Some((_, _, first)) = choices.first() else {
         return html! {};
     };
@@ -322,7 +325,7 @@ fn picker(items: &[(&Item, &Recorded)], home: bool) -> Markup {
             div class="reply-header" {
                 h2 id="reply-title" { (kit::lead(Icon::MessagesSquare, "이럴 땐 뭐라고 답할까?")) }
                 @if home {
-                    a href=(PATH) { "밈 사용법 전체 보기" (kit::icon(Icon::ChevronRight,"size-4")) }
+                    a href=(PATH) aria-label="밈 사용법 전체 보기" { "전체 보기" (kit::icon(Icon::ChevronRight,"size-4")) }
                 } @else {
                     a href="#usage-library" { "실제 기록 찾기" (kit::icon(Icon::ChevronRight,"size-4 rotate-90")) }
                 }
@@ -356,8 +359,8 @@ fn picker(items: &[(&Item, &Recorded)], home: bool) -> Markup {
     }
 }
 
-/// Compact reading list. The record that motivated the reading remains next
-/// to the interpretation on the linked document.
+/// Compact list of recorded memes. The reading and the record behind it are
+/// on the linked document.
 pub fn list(items: &[(&Item, &Recorded)]) -> Markup {
     html! {
         ul class="usage-list" {
@@ -377,10 +380,13 @@ pub fn list(items: &[(&Item, &Recorded)]) -> Markup {
                                 span { "평소 말투" } " " (c.plain)
                             }
                         }
-                        p { (record.reading) }
                         span class="usage-meta" {
-                            (if record.headlines_only { "기사 제목" } else { "공개 자료" })
-                            " · 출처 " (record.count) "개 · 기록 " (record.cases) "건 · " (record.period())
+                            span class="inline-flex items-center gap-1.5" {
+                                (kit::icon(if record.headlines_only { Icon::Newspaper } else { Icon::Link }, "size-4"))
+                                (if record.headlines_only { "기사 제목" } else { "공개 자료" })
+                                @if record.count != record.cases { " · 출처 " (record.count) "개" }
+                                " · 기록 " (record.cases) "건 · " (record.period())
+                            }
                             (kit::icon(Icon::ChevronRight, "size-4"))
                         }
                     }
@@ -449,7 +455,7 @@ pub fn next_example(catalog: &[Item], id: &str, category: &str, year: Option<i32
         .iter()
         .find(|item| item.short_id == id && item.recorded.is_some())
         .and_then(|_| conversation(id)?.scene.as_deref());
-    let Some((item, c)) = catalog
+    let Some((item, _)) = catalog
         .iter()
         .filter(|i| i.short_id != id && !i.red && i.recorded.is_some())
         .filter_map(|i| Some((i, conversation(&i.short_id)?)))
@@ -478,7 +484,6 @@ pub fn next_example(catalog: &[Item], id: &str, category: &str, year: Option<i32
             a href=(format!("{}#meme-usage",meme_path(&item.short_id, &item.slug))) data-next-example {
                 span { (kit::icon(Icon::MessagesSquare,"size-4")) (topic) " · 다른 밈의 예문" }
                 strong { (item.title) (kit::icon(Icon::ChevronRight, "size-4")) }
-                p { (c.situation) }
             }
             @if scene.is_none() {
                 a href="/records#usage-library" { "상황별로 찾기" (kit::icon(Icon::ChevronRight, "size-4")) }
@@ -506,7 +511,6 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     if items.is_empty() {
         return not_found::response(site, target);
     }
-    let count: usize = items.iter().map(|(_, record)| record.count).sum();
     let cases: usize = items.iter().map(|(_, record)| record.cases).sum();
 
     let head = Head {
@@ -524,12 +528,15 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         main class="mx-auto max-w-site px-4 pb-16 pt-8 [word-break:keep-all]" {
             (json_ld::collection_page(site, TITLE, Some(DESCRIPTION), PATH, links.len(), 0, &links))
             h1 class="page-title" { (kit::lead(Icon::BookCheck, TITLE)) }
-            p class="page-lede" { "대화 예문은 밈캐치가 직접 지었습니다. 실제로 쓰인 말은 아래 기록에서 날짜와 출처를 확인할 수 있어요." }
+            // The cards carry no reading, so the invented examples are named here once.
+            p class="page-lede" { (kit::lead(Icon::PenLine, "상황과 예문은 밈캐치가 지었어요")) }
             (picker(&items, false))
             section id="usage-library" aria-labelledby="usage-heading" {
-                h2 id="usage-heading" { "상황별 예문과 실제 기록" }
-                p class="mt-2 text-muted" { "밈 " (items.len()) "편 · 출처 " (count) "개 · 사용 기록 " (cases) "건" }
-                p class="mt-1 text-sm text-muted" { "한 밈에 같은 출처가 여러 번 나오면 출처는 한 번만, 쓰인 사례는 각각 세었어요. 마지막으로 쓰인 기록이 최근인 순서예요." }
+                h2 id="usage-heading" { (kit::lead(Icon::BookCheck, "예문과 실제 기록")) }
+                div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1" {
+                    p class="text-muted" { "밈 " (items.len()) "편 · 기록 " (cases) "건" }
+                    (kit::chip_link(Icon::Info, "/editorial#signal", "세는 방법"))
+                }
                 div class="usage-tools" hidden {
                     label {
                         (kit::icon(Icon::Search, "size-5"))
@@ -553,7 +560,6 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                 p role="status" data-match-count {}
                 (by_year(&items))
             }
-            div class="mt-8" { (kit::chip_link(Icon::ShieldCheck, "/editorial#signal", "신호를 정하는 방법")) }
         }
     };
     html_response(StatusCode::OK, document::page(site, &head, target, main))
@@ -712,6 +718,46 @@ mod tests {
         let read = Recorded::read("test", &three).unwrap();
         assert_eq!(read.count, 3);
         assert_eq!(read.period(), "2005.11 – 2024.02");
+    }
+
+    #[test]
+    fn the_home_picker_keeps_one_example_per_scene() {
+        let ordered: Vec<_> = CONVERSATIONS.iter().filter(|(_, c)| c.order > 0).collect();
+        let catalog: Vec<Item> = ordered
+            .iter()
+            .map(|&(id, _)| Item {
+                id: id.clone(),
+                short_id: id.clone(),
+                slug: id.clone(),
+                title: id.clone(),
+                summary: String::new(),
+                category: "phrase".to_owned(),
+                origin_year: None,
+                red: false,
+                essay: None,
+                recorded: Some(Recorded {
+                    count: 3,
+                    cases: 3,
+                    from: "2020-01-01".to_owned(),
+                    to: "2024-01-01".to_owned(),
+                    reading: String::new(),
+                    featured_index: 0,
+                    headlines_only: false,
+                }),
+            })
+            .collect();
+        let scenes: HashSet<_> = ordered
+            .iter()
+            .filter_map(|(_, c)| c.scene.as_deref())
+            .collect();
+        let shown = |home| {
+            picker(&recorded(&catalog), home)
+                .into_string()
+                .matches("data-reply-key=")
+                .count()
+        };
+        assert_eq!(shown(true), scenes.len());
+        assert_eq!(shown(false), ordered.len());
     }
 
     #[test]

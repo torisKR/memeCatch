@@ -181,7 +181,7 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                             p class="mt-1.5 text-sm font-semibold text-foreground" { (HOUSE_ORIGINAL_LABEL) }
                         } @else if meme.is_curated_clip() {
                             p class="mt-1.5 text-sm font-semibold text-foreground" data-clip-credit {
-                                "클립 선정·해설은 밈캐치가 맡았습니다. 출처에 적힌 채널은 영상을 게시한 곳이며 최초 촬영자는 확인하지 못했습니다."
+                                (kit::lead(Icon::Info, "밈캐치 선정 · 촬영자 미확인"))
                             }
                         }
                         @if let Some(origin) = origin {
@@ -202,7 +202,7 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                         }
                         @if let Some(feature) = review {
                             div class="usage-reading" {
-                                h3 { (kit::lead(Icon::Quote, "다른 자리에서 이렇게 쓰였어요")) }
+                                h3 { (kit::lead(Icon::Quote, "실제 쓰임")) }
                                 p { (feature.reading) }
                                 @let example = &view.usage_examples[feature.featured_index];
                                 @if let Some(record) = &example.record {
@@ -232,30 +232,28 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                         @if records > 0 {
                             p class="flex items-center gap-1.5 text-sm font-semibold text-muted" data-usage-basis {
                                 (kit::icon(Icon::Eye, "size-4"))
-                                span {
-                                    @if let Some(feature) = review {
-                                        "출처 " (feature.count) "개 · "
-                                    }
-                                    "공개 기록 " (records) "건 · 긴 제목은 일부만 인용"
-                                }
+                                span { "공개 기록 " (records) "건" }
                             }
-                        }
-                        @if let Some(note) = usage_note {
-                            p data-korean-body class=(BODY) { (note) }
                         }
                         @if let Some(feature) = review {
                             details class="usage-background" {
-                                summary { "나머지 공개 기록 보기" }
+                                summary { @if usage_note.is_some() { "쓰임 설명과 나머지 기록" } @else { "나머지 공개 기록 보기" } }
+                                @if let Some(note) = usage_note {
+                                    p data-korean-body class=(BODY) { (note) }
+                                }
                                 (usage_records(view.usage_examples, Some(feature.featured_index)))
                             }
                         } @else {
+                            @if let Some(note) = usage_note {
+                                p data-korean-body class=(BODY) { (note) }
+                            }
                             (usage_records(view.usage_examples, None))
                         }
                         @if show_examples && conversation.is_none() {
                             (usage_examples(view.usage_examples))
                         }
                         @if review.is_some() && !sensitive {
-                            (kit::chip_link(Icon::BookCheck, records::PATH, "상황별 예문과 다른 밈의 기록"))
+                            (kit::chip_link(Icon::BookCheck, records::PATH, "밈 사용법"))
                         }
                     }
                 }

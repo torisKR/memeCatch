@@ -152,7 +152,6 @@ pub(crate) fn front(catalog: &[Item]) -> Markup {
         section class="essay-front" aria-labelledby="essay-front-title" {
             div class="essay-mast" {
                 h2 id="essay-front-title" { "밈 해설" }
-                span { "대사에서 일상으로" }
             }
             div class="essay-edition" {
                 a class="essay-cover" href=(meme_path(&item.short_id, &item.slug)) {

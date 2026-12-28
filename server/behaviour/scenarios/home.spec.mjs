@@ -131,7 +131,7 @@ test.describe("the recent memes", () => {
 test.describe("the ways in", () => {
   test("the category hubs and the timeline, and no closed page", async ({ page }) => {
     await open(page, "/");
-    const entry = page.getByRole("region", { name: "어떤 밈을 찾나요?" });
+    const entry = page.getByRole("region", { name: "분류", exact: true });
     const links = entry.getByRole("link");
     await expect(links).toHaveText(HUBS.map(([label]) => label));
     expect(await links.evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toEqual(HUBS.map(([, href]) => href));

@@ -371,10 +371,13 @@ async fn records_require_three_sources_and_an_interpreted_reuse() {
     for text in [
         "기록 3건",
         "2021.03 – 2026.07",
-        "첫 인사를 행사명으로 바꿨다.",
+        "상황과 예문은 밈캐치가 지었어요",
     ] {
         assert!(main.contains(text), "{text}");
     }
+    // The reading is on the meme's page, not on the list.
+    assert!(!main.contains("첫 인사를 행사명으로 바꿨다."));
+    assert!(main_of(&detail.body).contains("첫 인사를 행사명으로 바꿨다."));
     assert!(home.body.contains(r#"href="/records""#));
     assert!(detail.body.contains(r#"href="/records""#));
     assert!(

@@ -184,7 +184,7 @@ for (const library of document.querySelectorAll("#usage-library")) {
       year.open = filtering ? visible > 0 : group.expanded;
       total += visible;
     }
-    status.textContent = !filtering ? "" : total ? "검색 결과 " + total + "편" : "맞는 기록이 없어요. 검색어를 줄이거나 필터를 초기화해 보세요.";
+    status.textContent = !filtering ? "" : total ? "검색 결과 " + total + "편" : "맞는 기록이 없어요.";
     wasFiltering = filtering;
   };
   input.addEventListener("input", apply);

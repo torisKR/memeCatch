@@ -11,6 +11,9 @@ use serde::Deserialize;
 
 use super::{korean_share, respond};
 use crate::AppState;
+use crate::pages::kit::{self, Icon};
+use crate::pages::labels::SafetyLevel;
+use crate::pages::meme_card::safety_badge;
 
 const TITLE: &str = "편집 원칙 — 수록 기준·출처 확인·정정 기록";
 const DESCRIPTION: &str = "밈캐치가 밈을 수록하는 기준과 사용 안전 신호를 매기는 근거를 공개합니다. 출처 확인과 저작권 검수 절차, 오류 정정 요청 방법과 실제 정정 기록도 확인할 수 있습니다.";
@@ -30,15 +33,18 @@ enum Kind {
 }
 
 impl Kind {
-    fn label(&self) -> &'static str {
+    fn label(&self) -> (Icon, &'static str) {
         match self {
-            Self::Fact => "내용 수정",
-            Self::Merge => "문서 통합",
-            Self::Unpublish => "비공개",
-            Self::Source => "출처 정정",
+            Self::Fact => (Icon::PenLine, "내용 수정"),
+            Self::Merge => (Icon::Layers, "문서 통합"),
+            Self::Unpublish => (Icon::TriangleAlert, "비공개"),
+            Self::Source => (Icon::Link, "출처 정정"),
         }
     }
 }
+
+/// The newest corrections stay in view; the older ones fold away.
+const RECENT_CORRECTIONS: usize = 10;
 
 #[derive(Deserialize)]
 struct Correction {
@@ -57,6 +63,20 @@ static CORRECTIONS: LazyLock<Vec<Correction>> = LazyLock::new(|| {
     entries
 });
 
+/// The anchor a meme page links to: the meme's newest row, which may sit in the fold
+/// (a fragment inside a closed `details` opens it).
+pub fn correction_anchor(short_id: &str) -> String {
+    format!("correction-{short_id}")
+}
+
+fn anchor(entry: &Correction) -> Option<String> {
+    let id = entry.meme_short_id.as_deref()?;
+    let newest = CORRECTIONS
+        .iter()
+        .find(|e| e.meme_short_id.as_deref() == Some(id))?;
+    std::ptr::eq(newest, entry).then(|| correction_anchor(id))
+}
+
 pub fn corrections_for(short_id: &str) -> usize {
     CORRECTIONS
         .iter()
@@ -69,10 +89,26 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     respond(&state, &request, head, main())
 }
 
-fn correction_table() -> Markup {
+fn corrections() -> Markup {
+    let split = RECENT_CORRECTIONS.min(CORRECTIONS.len());
+    let (recent, older) = CORRECTIONS.split_at(split);
+    html! {
+        (correction_table("정정 기록", recent))
+        @if !older.is_empty() {
+            details {
+                summary class="cursor-pointer py-2 font-semibold" {
+                    (kit::lead(Icon::History, &format!("이전 정정 {}건", older.len())))
+                }
+                (correction_table("이전 정정 기록", older))
+            }
+        }
+    }
+}
+
+fn correction_table(caption: &str, entries: &[Correction]) -> Markup {
     html! {
         table class="w-full border-collapse text-left text-sm [overflow-wrap:anywhere]" {
-            caption class="sr-only" { "정정 기록" }
+            caption class="sr-only" { (caption) }
             thead class="border-b border-border" {
                 tr {
                     th scope="col" class="py-2 pr-2" { "날짜" }
@@ -81,12 +117,13 @@ fn correction_table() -> Markup {
                 }
             }
             tbody {
-                @for entry in CORRECTIONS.iter() {
-                    tr class="border-b border-border align-top" {
+                @for entry in entries {
+                    @let (mark, label) = entry.kind.label();
+                    tr id=[anchor(entry)] class="border-b border-border align-top" {
                         td class="py-3 pr-2" {
                             time datetime=(entry.date) { (entry.date) }
                         }
-                        td class="py-3 pr-2" { (entry.kind.label()) }
+                        td class="py-3 pr-2" { (kit::lead(mark, label)) }
                         td class="space-y-1 py-3" {
                             p { (entry.what) }
                             p class="text-muted" { (entry.why) }
@@ -106,7 +143,11 @@ fn main() -> Markup {
                 p class="mt-2 text-sm text-muted" {
                     (super::revision_date(REVISED_ON))
                 }
-                p class="page-lede" { "밈을 공개하는 기준과, 틀린 내용을 고치는 방법을 공개합니다." }
+                nav aria-label="문서 바로가기" class="mt-4 flex flex-wrap gap-2" {
+                    (kit::chip_link(Icon::ShieldCheck, "#signal", "사용 안전 신호"))
+                    (kit::chip_link(Icon::Scale, "#external-materials", "외부 자료와 라이선스"))
+                    (kit::chip_link(Icon::History, "#corrections", "정정 기록"))
+                }
                 div class="mt-10 space-y-10 text-base leading-relaxed" {
                     section class=(SECTION) {
                         h2 class=(HEADING) { "무엇을 수록하나" }
@@ -119,7 +160,7 @@ fn main() -> Markup {
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "출처 기준" }
-                        p { "유래를 확인할 때는 원 게시물이나 원 보도를 우선 보고, 서로 독립된 자료와 대조합니다. 문서 끝의 번호가 붙은 출처 목록에는 확인한 자료를, 쓰임을 보여 주는 예시 옆에는 해당 원문 링크를 둡니다. 문서마다 확인한 출처 수가 다릅니다. 같은 행사를 촬영한 다른 영상, 같은 표현이 쓰인 별개 사례는 맥락을 살피는 자료로 안내합니다. 자료 공개가 중단되면 무엇을 참고했는지 알 수 있도록 수집 당시 제목과 게시처를 남길 수 있습니다." }
+                        p { "유래를 확인할 때는 원 게시물이나 원 보도를 우선 보고, 서로 독립된 자료와 대조합니다. 문서 끝의 번호가 붙은 출처 목록에는 확인한 자료를, 쓰임을 보여 주는 예시 옆에는 해당 원문 링크를 둡니다. 문서마다 확인한 출처 수가 다릅니다. 같은 행사를 촬영한 다른 영상, 같은 표현이 쓰인 별개 사례는 맥락을 살피는 자료로 안내합니다. 자료 공개가 중단되면 무엇을 참고했는지 알 수 있도록 수집 당시 제목과 게시처를 남길 수 있습니다. 긴 기사 제목은 일부만 인용합니다." }
                     }
                     section id="signal" class={(SECTION) " scroll-mt-24"} {
                         h2 class=(HEADING) { "사용 안전 신호" }
@@ -130,12 +171,11 @@ fn main() -> Markup {
                             li { strong { "출처와 기록" } " · 같은 글에서 세 가지 사례를 확인했다면 출처 1개, 기록 3건으로 셉니다. 사용법 목록은 밈별로 센 수를 합합니다." }
                             li { strong { "예문" } " · 대화에서 어떻게 들리는지 비교하도록 밈캐치가 쓴 문장입니다. 공개 기록 건수에서 제외합니다." }
                         }
-                        p { "신호는 네 가지입니다." }
                         ul class="list-disc space-y-1.5 pl-5" {
-                            li { strong { "써도 됨" } " · 널리 이해되고 대체로 무리 없이 쓰입니다." }
-                            li { strong { "맥락 주의" } " · 관계나 대화의 성격에 따라 받아들이는 방식이 달라집니다." }
-                            li { strong { "이미 늦음" } " · 새로 쓰면 유행이 지난 표현으로 받아들여질 수 있습니다." }
-                            li { strong { "쓰면 위험" } " · 비하나 조롱으로 받아들여질 가능성이 커 사용을 피하는 편이 좋습니다. 추천과 광고에서도 제외합니다." }
+                            li { (safety_badge(SafetyLevel::Green)) " · 널리 이해되고 대체로 무리 없이 쓰입니다." }
+                            li { (safety_badge(SafetyLevel::Yellow)) " · 관계나 대화의 성격에 따라 받아들이는 방식이 달라집니다." }
+                            li { (safety_badge(SafetyLevel::Gray)) " · 새로 쓰면 유행이 지난 표현으로 받아들여질 수 있습니다." }
+                            li { (safety_badge(SafetyLevel::Red)) " · 비하나 조롱으로 받아들여질 가능성이 커 사용을 피하는 편이 좋습니다. 추천과 광고에서도 제외합니다." }
                         }
                     }
                     section class=(SECTION) {
@@ -149,7 +189,7 @@ fn main() -> Markup {
                     section id="external-materials" class="scroll-mt-24 space-y-3" {
                         h2 class=(HEADING) { "외부 자료와 라이선스" }
                         p {
-                            "제3자 영상·사진 파일은 내려받아 서비스에 저장하지 않습니다. 공식 임베드와 출처 링크로 연결합니다. 이용 허락을 확인한 공공 저작물은 아래 제작용 소재 기준에 따라 사용합니다."
+                            "제3자 영상은 내려받아 저장하지 않고 공식 임베드와 출처 링크로 연결합니다. 쿠팡 파트너스 상품 사진은 표시용 축소본(400px)만 보관합니다. 이용 허락을 확인한 공공 저작물은 아래 제작용 소재 기준에 따라 사용합니다."
                         }
                         ul class="list-disc space-y-2 pl-5" {
                             li {
@@ -163,9 +203,9 @@ fn main() -> Markup {
                                 "는 영화의 작품명·공개 연도·제작진 등 사실 항목의 출처로 씁니다. 드라마와 예능은 방송사·OTT의 공식 프로그램 페이지를 같은 용도로 씁니다. 작품마다 출처 링크를 함께 보여 주고, 스틸과 포스터는 사용하지 않습니다."
                             }
                         }
-                        div id="materials" class="scroll-mt-24 space-y-3" {
-                            h3 class="pt-2 font-bold" { "제작용 소재" }
-                            p { "「고전짤 만들기」에서 자막을 넣을 수 있는 그림은 아래 조건을 모두 만족하는 것만 씁니다." }
+                        details class="space-y-3" {
+                            summary class="cursor-pointer pt-2 font-bold" { (kit::lead(Icon::Scale, "제작용 소재 기준")) }
+                            p id="materials" class="scroll-mt-24" { "「고전짤 만들기」에서 자막을 넣을 수 있는 그림은 아래 조건을 모두 만족하는 것만 씁니다." }
                             ul class="list-disc space-y-2 pl-5" {
                                 li {
                                     strong { "이용 허락" }
@@ -201,7 +241,7 @@ fn main() -> Markup {
                             a class=(LINK) href="/contact#correction" { "정정 제보" }
                             "로 문서 주소와 고칠 부분, 근거 링크를 보내 주세요. 편집자가 확인하고 영업일 3일 안에 회신합니다."
                         }
-                        (correction_table())
+                        (corrections())
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "광고와 편집의 분리" }
@@ -221,5 +261,28 @@ fn repository_corrections_parse_as_typed_editorial_entries() {
         assert!(!correction.date.trim().is_empty());
         assert!(!correction.what.trim().is_empty());
         assert!(!correction.why.trim().is_empty());
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn only_the_newest_corrections_stay_open() {
+    let html = corrections().into_string();
+    let (open, folded) = html.split_once("<details").expect("older corrections fold");
+    assert_eq!(open.matches("align-top\"").count(), RECENT_CORRECTIONS);
+    assert_eq!(
+        folded.matches("align-top\"").count(),
+        CORRECTIONS.len() - RECENT_CORRECTIONS
+    );
+    assert!(folded.contains(&format!(
+        "이전 정정 {}건",
+        CORRECTIONS.len() - RECENT_CORRECTIONS
+    )));
+    for id in CORRECTIONS
+        .iter()
+        .filter_map(|e| e.meme_short_id.as_deref())
+    {
+        let anchor = format!(r#"id="{}""#, correction_anchor(id));
+        assert_eq!(html.matches(&anchor).count(), 1, "{id} has one anchor");
     }
 }

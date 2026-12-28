@@ -8,6 +8,7 @@ use unicode_normalization::UnicodeNormalization;
 
 use super::{CONVERSATIONS, Conversation, NOTES, article_conversation};
 use crate::pages::directory::Item;
+use crate::pages::kit::{self, Icon};
 use crate::routes::public::labels::meme_path;
 
 struct Words {
@@ -34,7 +35,7 @@ static WORDS: LazyLock<std::collections::HashMap<&'static str, Words>> = LazyLoc
         .chain(NOTES.iter().map(|(id, note)| (id, &note.example)))
         .map(|(id, c)| {
             let situation = normalize(&c.situation);
-            let phrasing = [&c.reply, &c.plain, &c.tip]
+            let phrasing = [&c.reply, &c.plain]
                 .into_iter()
                 .map(|s| normalize(s))
                 .chain(c.scene.as_deref().map(normalize))
@@ -108,8 +109,10 @@ pub(crate) fn find<'a>(catalog: &'a [Item], query: &str, limit: usize) -> Vec<Ma
 pub(crate) fn results(hits: &[Match<'_>]) -> Markup {
     html! {
         section aria-labelledby="situation-heading" class="mt-7" data-situation-results {
-            h2 class="text-lg font-bold" id="situation-heading" { "이럴 때 쓸 수 있는 답장" }
-            p class="mt-1 text-sm text-muted" { "검색한 말이 들어간 밈캐치 예문이에요. 글을 열면 평소 말투와 비교할 수 있어요." }
+            div class="flex flex-wrap items-baseline gap-x-2" {
+                h2 class="text-lg font-bold" id="situation-heading" { (kit::lead(Icon::MessagesSquare, "이럴 때 쓸 수 있는 답장")) }
+                span class="text-sm text-muted" { "밈캐치 예문" }
+            }
             ul class="mt-4 space-y-3" {
                 @for (item,c) in hits {
                     li {
@@ -117,12 +120,12 @@ pub(crate) fn results(hits: &[Match<'_>]) -> Markup {
                             class="block rounded-2xl border border-border bg-surface p-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
                             p class="text-sm text-muted" { (c.situation) }
                             p class="mt-2 text-lg font-semibold" { (c.reply) }
-                            span class="mt-2 block font-bold text-accent-text" { (item.title) " 비교하기 →" }
+                            span class="mt-2 flex items-center gap-1 font-bold text-accent-text" { (item.title) (kit::icon(Icon::ChevronRight, "size-4")) }
                         }
                     }
                 }
             }
-            div class="context-links" { a href="/records#usage-library" { "상황별 예문 전체 보기 →" } }
+            div class="context-links" { a href="/records#usage-library" { "상황별 예문 전체 보기" (kit::icon(Icon::ChevronRight, "size-4")) } }
         }
     }
 }

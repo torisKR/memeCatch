@@ -252,19 +252,13 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
     let main = html! {
         main class="mx-auto max-w-3xl space-y-6 px-4 pb-14 pt-8 [word-break:keep-all]" {
             h1 class="page-title" { (kit::lead(Icon::Film, INDEX_TITLE)) }
-            p class="page-lede" { "온라인에서 따로 퍼진 대사나 장면이 어느 작품에서 나왔는지 찾을 수 있는 목록입니다. 드라마는 방영 당시의 대사와 이후 퍼진 표현을, 예능은 코너 속 상황과 그 장면을 따온 용례를 구분해 볼 수 있습니다. 작품을 열면 방영 시기와 제작 정보를 먼저 확인하고, 같은 작품에서 나온 밈을 비교할 수 있습니다. 작품마다 제작 정보의 출처를 밝히고, 각 밈의 원본 장면과 용례는 개별 해설에 연결합니다." }
             ul class="grid gap-2 sm:grid-cols-2" {
                 @for (work, count) in &hubs {
                     li {
-                        @let members = public_memes(&catalog, &work.slug);
-                        @let comparison = readings::comparison(&work.slug, &members);
                         a href=(format!("/works/{}", work.slug)) class="block h-full rounded-xl border border-border bg-surface p-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
                             span class="block text-base font-bold" { (kit::lead(Icon::Film, &work.title)) }
                             span class="mt-1 block text-sm text-muted" {
                                 (work.kind.label()) " · " (work.years) " · 밈 " (count) "개"
-                            }
-                            @if let Some(guide) = comparison {
-                                span class="mt-3 block text-base font-semibold text-accent-text" { (guide.question()) " →" }
                             }
                         }
                     }

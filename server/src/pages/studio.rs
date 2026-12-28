@@ -135,7 +135,7 @@ fn ideas() -> Markup {
                 // `MemeReferenceSearch variant="studio"` with no topic.
                 section aria-label="제작 참고 밈" class="mt-4 rounded-2xl border border-border bg-surface p-4" data-studio-reference {
                     button type="button" disabled class="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50" { "제작 참고 밈 찾기" }
-                    p class="mt-2 text-xs text-muted" { "참고 자료이며 재사용 권한은 별도로 확인해 주세요." }
+                    p class="mt-2 text-xs text-muted" { (kit::lead(Icon::Scale, "재사용 권한은 따로 확인")) }
                     div role="status" aria-live="polite" class="mt-3 text-sm text-muted" {}
                 }
             }

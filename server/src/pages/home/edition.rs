@@ -112,7 +112,6 @@ fn saved_exercise(lesson: &copy::SavedExercise, href: &str) -> Markup {
             h2 id="home-practice" { (lesson.heading) }
             p class="mt-3 max-w-3xl leading-relaxed" { (lesson.scene) }
             div class="context-practice" data-edition-practice {
-                p class="text-sm text-muted" { (lesson.hint) }
                 @for (reply, choice) in replies.iter().zip(&lesson.choices) {
                     details {
                         summary {

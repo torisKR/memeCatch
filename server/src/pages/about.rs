@@ -6,6 +6,7 @@ use axum::response::Response;
 use maud::{Markup, html};
 
 use super::document::{self, Head, ShareImage};
+use super::kit::{self, Icon};
 use super::{directory, editor, html as html_response};
 use crate::AppState;
 
@@ -88,13 +89,24 @@ fn main(count: Option<usize>) -> Markup {
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "어떻게 만드나" }
-                        ol class="list-decimal space-y-1.5 pl-5" {
-                            li { "실제 쓰임을 살펴 밈 후보를 고릅니다." }
-                            li { "원본 장면을 찾고, 다른 영상으로 소개할 때는 어떤 장면인지 설명합니다." }
-                            li { "원 게시물과 보도 자료를 대조하고 확인하지 못한 부분을 구분합니다." }
-                            li { "뜻과 유래를 쓰고 사용 안전 신호와 그 근거를 표시합니다." }
-                            li { "확인된 내용과 출처를 공개합니다. 대화 예문은 실제 사용 기록과 구분하고 검토 기록이 있는 문서는 검토일을 표시합니다." }
+                        (kit::steps("만드는 순서", &[
+                            (Icon::Search, "쓰임 확인"),
+                            (Icon::Film, "원본 장면"),
+                            (Icon::Scale, "자료 대조"),
+                            (Icon::ShieldCheck, "신호 표시"),
+                            (Icon::BookCheck, "출처 공개"),
+                        ]))
+                        details {
+                            summary class="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-accent-text" { "자세히" }
+                            ol class="list-decimal space-y-1.5 pl-5" {
+                                li { "실제 쓰임을 살펴 밈 후보를 고릅니다." }
+                                li { "원본 장면을 찾고, 다른 영상으로 소개할 때는 어떤 장면인지 설명합니다." }
+                                li { "원 게시물과 보도 자료를 대조하고 확인하지 못한 부분을 구분합니다." }
+                                li { "뜻과 유래를 쓰고 사용 안전 신호와 그 근거를 표시합니다." }
+                                li { "확인된 내용과 출처를 공개합니다. 대화 예문은 실제 사용 기록과 구분하고 검토 기록이 있는 문서는 검토일을 표시합니다." }
+                            }
                         }
+                        (kit::chip_link(Icon::PenLine, "/originals", "밈캐치 오리지널 밈"))
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "AI를 어디에 쓰나" }
@@ -102,15 +114,8 @@ fn main(count: Option<usize>) -> Markup {
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "외부 자료" }
-                        p {
-                            "우리말샘을 인용할 때는 뜻풀이 원문과 링크, CC BY-SA 2.0 KR을 표시합니다. KMDb에서 확인한 작품 정보는 사실 항목과 출처 링크로 정리합니다. 제작용 소재와 라이선스의 기준은 "
-                            a class=(LINK) href="/editorial#external-materials" { "외부 자료와 라이선스" }
-                            "에 공개합니다."
-                        }
-                    }
-                    section class=(SECTION) {
-                        h2 class=(HEADING) { "자체 제작" }
-                        p { a class=(LINK) href="/originals" { "밈캐치가 그린 오리지널 밈 보기" } }
+                        p { "우리말샘(CC BY-SA 2.0 KR)·KMDb 인용은 출처와 함께 표시합니다." }
+                        (kit::chip_link(Icon::Scale, "/editorial#external-materials", "외부 자료와 라이선스"))
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "수익과 독립성" }
@@ -118,12 +123,9 @@ fn main(count: Option<usize>) -> Markup {
                     }
                     section class=(SECTION) {
                         h2 class=(HEADING) { "연락과 정정" }
-                        p {
-                            "오류와 권리 침해는 "
-                            a class=(LINK) href="/contact" { "문의" }
-                            "에서 알려 주세요. 고친 내용은 "
-                            a class=(LINK) href="/editorial#corrections" { "정정 기록" }
-                            "에 남깁니다."
+                        div class="flex flex-wrap gap-2" {
+                            (kit::chip_link(Icon::MessageCircle, "/contact", "오류·권리 침해 제보"))
+                            (kit::chip_link(Icon::History, "/editorial#corrections", "정정 기록"))
                         }
                     }
                 }

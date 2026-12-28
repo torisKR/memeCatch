@@ -30,7 +30,7 @@ fn comparison(e: &Essay, id: &str) -> Markup {
         section aria-labelledby="meme-usage" data-detail-order="usage" class="essay-comparison" {
             h2 id="meme-usage" data-index-title="말투 비교" { "같은 상황, 다른 말투" }
             p class="essay-setup" { (e.compare) }
-            p class="essay-credit" { "밈캐치가 쓴 예문" }
+            p class="essay-credit" { "밈캐치 예문" }
             div class="essay-pair" data-essay-compare data-reply-id=(id) {
                 @for [when, line, why] in &e.answers {
                     div {

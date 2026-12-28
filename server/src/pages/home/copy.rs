@@ -61,7 +61,6 @@ pub struct Reply {
 pub struct SavedExercise {
     pub heading: String,
     pub scene: String,
-    pub hint: String,
     pub choices: [Reply; 2],
     pub link: String,
 }

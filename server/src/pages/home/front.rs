@@ -142,7 +142,7 @@ fn hero(
             div class="home-intro" {
                 @if code == "ko" { p class="essay-eyebrow" { "한국 밈과 인터넷 문화" } }
                 (title(code, &f.title))
-                p class="home-lede" { (f.lede) }
+                @if !f.lede.is_empty() { p class="home-lede" { (f.lede) } }
                 form role="search" action=(localized(code, "/search")) method="get" class="home-search" {
                     label for="home-search" class="sr-only" { (f.search_label) }
                     input id="home-search" type="search" name="q" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder=(f.search_placeholder);
@@ -152,17 +152,15 @@ fn hero(
                     }
                 }
                 @if has_essays {
-                    div class="home-keywords" {
-                        (kit::chip_link(Icon::BookOpen, "#essay-front-title", "밈 해설 읽기"))
-                        @if has_replies {
-                            (kit::chip_link(Icon::MessagesSquare, "/records", "상황별 밈 사용법"))
+                    @if has_replies {
+                        div class="home-keywords" {
+                            (kit::chip_link(Icon::MessagesSquare, "/records", "밈 사용법"))
                         }
-                        (kit::chip_link(Icon::Newspaper, "/weekly", "이번 주 밈"))
                     }
                 } @else if let Some((_, items)) = weekly {
                     div class="home-keywords" {
                         @if has_replies {
-                            a href="/records" class="gap-1" { (kit::icon(Icon::MessagesSquare, "size-4 text-accent-text")) "상황별 밈 사용법" }
+                            a href="/records" class="gap-1" { (kit::icon(Icon::MessagesSquare, "size-4 text-accent-text")) "밈 사용법" }
                         }
                         @for (_, meme) in items.iter().take(if has_replies { 2 } else { 3 }) {
                             a href=(meme.path()) title=(meme.title) {
@@ -189,7 +187,7 @@ fn weekly_section((issue, items): &Weekly) -> Markup {
                 h2 id="home-weekly" { (kit::lead(Icon::Newspaper, "이번 주 밈")) }
                 span class="home-issue" { "제" (issue.number) "호" }
                 time datetime=(issue.published.to_string()) { (weekly::korean_day(issue.published)) }
-                a class="home-more" href=(issue.path()) { "이번 호 전체 읽기" (kit::icon(Icon::ChevronRight, "size-4")) }
+                a class="home-more" href=(issue.path()) aria-label="이번 호 전체 읽기" { "전체 읽기" (kit::icon(Icon::ChevronRight, "size-4")) }
             }
             ol class="home-picks" data-count=(items.len()) {
                 @for (index, (_, meme)) in items.iter().enumerate() {
@@ -255,7 +253,7 @@ fn entry(code: &str, copy: &Copy, works_href: Option<&str>) -> Markup {
 fn editions() -> Markup {
     html! {
         nav aria-labelledby="home-editions" class="mt-5 flex flex-wrap items-center gap-x-5 text-sm" {
-            h3 id="home-editions" class="font-bold text-muted" { "다른 언어로 읽기" }
+            h3 id="home-editions" class="font-bold text-muted" { "다른 언어" }
             div class="context-links" {
                 @for code in super::edition::EDITIONS {
                     @let info = Locale::get(code).expect("known edition").info();

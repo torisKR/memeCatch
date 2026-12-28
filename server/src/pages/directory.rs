@@ -22,6 +22,7 @@ use sqlx::{AssertSqlSafe, Row};
 use super::content_depth::{DEPTH_COLUMNS, RowDepthInput, is_listing_alias, is_publishable};
 use super::document::{self, Head, ShareImage, Site};
 use super::essays::{self, COLUMNS as ESSAY_COLUMNS};
+use super::kit::{self, Icon};
 use super::records::Recorded;
 use super::{Pages, directory_order, json_ld, labels, path_and_query, works};
 use crate::AppState;
@@ -294,14 +295,12 @@ fn main(view: &View<'_>) -> Markup {
                         span class="ml-2 text-xl font-bold text-muted" { (view.page) "쪽" }
                     }
                 }
-                @if view.items.len() > 1 { (super::kit::deck_button("ko")) }
+                @if view.items.len() > 1 { (kit::deck_button("ko")) }
             }
-            p class="mt-3 max-w-2xl text-base leading-relaxed text-muted [word-break:keep-all]" {
-                "뜻·유래·사용 맥락을 확인한 밈 문서 " (super::about::grouped(view.total)) "개를 가나다순으로 모았어요. 조건으로 거르려면 "
-                a class="underline underline-offset-2" href="/explore" { "밈 탐색" }
-                ", 주제로 보려면 "
-                a class="underline underline-offset-2" href="/collections" { "테마별 모음" }
-                "을 쓰세요."
+            div class="mt-3 flex flex-wrap items-center gap-2" {
+                dl { (kit::fact(Icon::List, "밈 문서", &format!("문서 {}개", super::about::grouped(view.total)))) }
+                (kit::chip_link(Icon::Compass, "/explore", "밈 탐색"))
+                (kit::chip_link(Icon::Layers, "/collections", "분류"))
             }
             ol start=(view.start + 1) class="mt-8 divide-y divide-border border-y border-border" {
                 @for item in view.items {

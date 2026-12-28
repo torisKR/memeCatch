@@ -20,7 +20,7 @@ use crate::auth::resolve_session;
 use crate::routes::plus::{self, CHECKOUT_PATH, Membership, SIGN_IN_TO_CHECKOUT};
 
 const TITLE: &str = "MemeCatch Plus — 광고 없이, 워터마크 없이";
-const DESCRIPTION: &str = "밈캐치의 사전·검색·커뮤니티는 계속 무료입니다. MemeCatch Plus는 광고 없는 화면과 워터마크 없는 밈 카드를 원하는 분을 위한 월 구독입니다.";
+const DESCRIPTION: &str = "밈캐치의 사전·검색은 계속 무료입니다. MemeCatch Plus는 광고 없는 화면과 워터마크 없는 밈 카드를 원하는 분을 위한 월 구독입니다.";
 /// Groble's "주문조회": a buyer's payments, where a subscription is ended.
 const ORDERS_URL: &str = "https://www.groble.im/account/purchases";
 const REFUND_URL: &str = "https://www.groble.im/legal/refund";
@@ -136,10 +136,7 @@ fn again(viewer: &Viewer, price: Option<u32>, returned: bool) -> Markup {
     };
     html! {
         div class="mt-8 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-xl bg-surface-2 px-5 py-4" {
-            p class="font-bold" {
-                "월 " (grouped(price as usize)) "원"
-                span class="ml-2 text-sm font-medium text-muted" { "언제든 해지" }
-            }
+            p class="font-bold" { "월 " (grouped(price as usize)) "원" }
             a class=(BUTTON) href=(href) rel="nofollow" { (label) }
         }
     }
@@ -192,7 +189,7 @@ fn panel(viewer: &Viewer, price: Option<u32>, returned: bool) -> Markup {
             section class=(PANEL) aria-label="구독" {
                 (price_line(price))
                 p class="mt-4" { a class=(BUTTON) href=(SIGN_IN_TO_CHECKOUT) rel="nofollow" { "로그인하고 구독하기" } }
-                p class="mt-3 text-sm text-muted" { "구독은 로그인한 계정에 연결됩니다. 로그인하면 그로블 결제창으로 이어져요." }
+                p class="mt-3 text-sm text-muted" { "로그인 후 그로블 결제창으로 이어져요." }
             }
         },
         // Back from the payment window before Groble's event: asking to pay
@@ -241,7 +238,7 @@ fn main(viewer: &Viewer, price: Option<u32>, returned: bool, ads_live: bool) -> 
             div class="max-w-3xl" {
                 p class="text-sm font-semibold text-accent-text" { "MemeCatch Plus" }
                 h1 class="page-title" { "광고 없이, 워터마크 없이" }
-                p class="page-lede" { "밈캐치의 사전·검색·커뮤니티는 지금처럼 무료입니다. Plus는 더 깔끔하게 쓰고 싶은 분을 위한 월 구독이고, 구독료는 밈 기록을 이어 가는 데 씁니다." }
+                p class="page-lede" { "사전과 검색은 계속 무료예요." }
                 (panel(viewer, price, returned))
                 (compare::section(ads_live, member))
                 (again(viewer, price, returned))

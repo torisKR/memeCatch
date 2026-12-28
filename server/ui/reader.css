@@ -928,7 +928,7 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 .browse-replies span:first-child, .other-reply span {
   font-size: .87rem; color: var(--accent-text); letter-spacing: -.012em;
 }
-.browse-replies span:nth-child(2), .other-reply p { font-size: .94rem; color: var(--muted); font-weight: 520; }
+.browse-replies span:nth-child(2) { font-size: .94rem; color: var(--muted); font-weight: 520; }
 .browse-replies strong, .other-reply strong { line-height: 1.55; letter-spacing: -.02em; font-weight: 770; }
 .browse-replies strong svg, .other-reply strong svg { display: inline-block; vertical-align: -.16em; }
 .browse-actions { gap: 1rem; }
@@ -983,7 +983,7 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 .reply-sheet h3 a, .reply-detail h3, .usage-reading h3 {
   font-size: 1.14rem; font-weight: 800; letter-spacing: -.025em;
 }
-.reply-sheet h3 span, .reply-foot, .reply-tip { color: var(--muted); font-size: .925rem; }
+.reply-sheet h3 span, .reply-foot { color: var(--muted); font-size: .925rem; }
 .reply-sheet h3 a svg, .usage-reading a svg, .usage-meta svg { flex-shrink: 0; }
 .reply-example { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-block: .65rem; }
 .reply-exchange { display: grid; gap: .8rem; }
@@ -1008,7 +1008,6 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 .reply-plain button { color: var(--accent-text); border: 1px solid var(--rule); }
 .reply-plain button:hover { background: var(--surface); }
 .reply-example [data-reply-status] { grid-column: 1/-1; }
-.reply-tip { margin-top: .65rem; line-height: 1.7; }
 .reply-example p, .usage-list :is(p, span) { overflow-wrap: anywhere; }
 .reply-foot { margin-top: 1.15rem; padding-top: .4rem; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .reply-foot button { color: var(--foreground); }
@@ -1093,7 +1092,6 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
   color: var(--accent-text); font-size: 1rem; padding-top: .13rem; font-weight: 750;
 }
 .work-comparison details { border-top: 1px solid var(--border); }
-.work-comparison .context-practice > p:last-of-type { font-weight: 400; margin-bottom: .7rem; }
 .work-comparison summary { min-height: 2.75rem; line-height: 1.65; }
 .work-comparison .context-links a { font-weight: 650; }
 @media (max-width: 420px) {
@@ -1127,11 +1125,6 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
   font-size: clamp(1.5rem, 2.15vw, 1.875rem);
   letter-spacing: -0.055em;
   line-height: 1.3;
-}
-.essay-mast > span {
-  font-size: 0.9375rem;
-  font-weight: 550;
-  color: var(--muted);
 }
 .essay-edition {
   display: grid;

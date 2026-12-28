@@ -1,7 +1,7 @@
 //! What Plus changes, drawn for `/plus`: one switch between a reader
 //! without Plus and one with it. A meme document loses the ad slots of
 //! `pages::ads`, the export card of `og::export_card` loses its watermark,
-//! and a table says the same screen by screen.
+//! and a folded table says the same screen by screen.
 //!
 //! The two radio buttons hold the state and `ui/globals.css` (`.plus-compare`)
 //! reads it, so the switch works before the script has run.
@@ -24,7 +24,6 @@ const SCREENS: &[(&str, &str, &str)] = &[
     ("작품별 밈 모음", "목록 아래 1곳", "광고 없음"),
     ("찾기·분류·연표 등", "광고 없음", "광고 없음"),
     ("저장한 밈 카드", "catchmeme.com 표시", "표시 없음"),
-    ("뜻 보기·저장·제보", "무료", "무료"),
 ];
 
 const BAR: &str = "h-1.5 rounded-full bg-border";
@@ -154,7 +153,7 @@ pub(super) fn section(ads_live: bool, member: bool) -> Markup {
             @if !ads_live {
                 p class="mt-3 flex items-start gap-2 rounded-xl bg-surface-2 px-4 py-3 text-sm" {
                     (kit::icon(Icon::Info, "mt-0.5 size-4 text-muted"))
-                    span { "지금은 광고 자리를 꺼 두어서 무료 화면에도 광고가 없어요. 광고를 켜면 아래 자리에 들어가고, Plus는 그때도 광고 없이 봅니다." }
+                    span { "지금은 무료 화면에도 광고가 없어요. 아래는 광고를 켰을 때예요." }
                 }
             }
             div class="plus-switch mt-5" role="radiogroup" aria-label="무료와 Plus 바꿔 보기" {
@@ -163,8 +162,8 @@ pub(super) fn section(ads_live: bool, member: bool) -> Markup {
                 (option("plus-view-plus", "Plus", member))
             }
             div class="plus-say mt-4 max-w-xl break-keep text-base" {
-                p class="plus-say__free" { "무료로 보면 밈 문서 한 장에 광고가 최대 두 곳 들어가고, 저장한 카드에 catchmeme.com 표시가 남아요." }
-                p class="plus-say__plus" { "Plus로 보면 광고 자리가 사라지고 광고 스크립트도 불러오지 않아요. 카드는 표시 없이 저장돼요." }
+                p class="plus-say__free" { "광고 최대 2곳 · 카드에 catchmeme.com 표시" }
+                p class="plus-say__plus" { "광고·광고 스크립트 없음 · 카드 표시 없음" }
             }
             div class="mt-6 grid items-start gap-8 sm:grid-cols-[minmax(0,17rem)_minmax(0,20rem)]" {
                 figure class="max-w-[17rem]" {
@@ -182,21 +181,23 @@ pub(super) fn section(ads_live: bool, member: bool) -> Markup {
                     (card(base, mark))
                 }
             }
-            h3 class="mt-10 font-bold" { "화면별로 보면" }
-            table class="plus-table mt-3 w-full break-keep text-left text-sm" {
-                thead {
-                    tr {
-                        th scope="col" class="w-[32%] py-2 pr-3 font-semibold text-muted" { "화면" }
-                        th scope="col" class="py-2 pr-3 font-semibold" { "무료" }
-                        th scope="col" class="w-[24%] py-2 font-semibold" { "Plus" }
+            details class="mt-10" {
+                summary class="min-h-11 cursor-pointer py-2 font-bold" { "화면별로 보면" }
+                table class="plus-table mt-3 w-full break-keep text-left text-sm" {
+                    thead {
+                        tr {
+                            th scope="col" class="w-[32%] py-2 pr-3 font-semibold text-muted" { "화면" }
+                            th scope="col" class="py-2 pr-3 font-semibold" { "무료" }
+                            th scope="col" class="w-[24%] py-2 font-semibold" { "Plus" }
+                        }
                     }
-                }
-                tbody {
-                    @for (screen, free, plus) in SCREENS {
-                        tr class="border-t border-border align-top" {
-                            th scope="row" class="py-2.5 pr-3 font-semibold" { (screen) }
-                            td class="py-2.5 pr-3" { (free) }
-                            td class="py-2.5" { (plus) }
+                    tbody {
+                        @for (screen, free, plus) in SCREENS {
+                            tr class="border-t border-border align-top" {
+                                th scope="row" class="py-2.5 pr-3 font-semibold" { (screen) }
+                                td class="py-2.5 pr-3" { (free) }
+                                td class="py-2.5" { (plus) }
+                            }
                         }
                     }
                 }
@@ -225,11 +226,11 @@ mod tests {
     #[test]
     fn the_section_says_when_ads_are_off_and_starts_on_the_viewers_side() {
         let off = section(false, false).into_string();
-        assert!(off.contains("광고 자리를 꺼 두어서"));
+        assert!(off.contains("무료 화면에도 광고가 없어요"));
         assert!(off.contains(r#"id="plus-view-free" class="sr-only" checked"#));
         assert!(off.contains(r##"href="#plus-card-mark""##) && off.contains("화면별로 보면"));
         let member = section(true, true).into_string();
-        assert!(!member.contains("광고 자리를 꺼 두어서"));
+        assert!(!member.contains("무료 화면에도 광고가 없어요"));
         assert!(member.contains(r#"id="plus-view-plus" class="sr-only" checked"#));
     }
 }

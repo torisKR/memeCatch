@@ -59,10 +59,6 @@ pub(super) fn comparison<'a>(slug: &str, memes: &[&'a Item]) -> Option<Compariso
 }
 
 impl Comparison<'_> {
-    pub(super) fn question(&self) -> &str {
-        &self.reading.question
-    }
-
     pub(super) fn description(&self) -> &str {
         &self.reading.description
     }
@@ -71,7 +67,6 @@ impl Comparison<'_> {
         let r = self.reading;
         html! {
             section aria-labelledby="work-question" class="work-comparison" {
-                p class="text-sm font-bold text-accent-text" { "세 장면 비교" }
                 h2 id="work-question" class="text-xl font-bold" { (r.question) }
                 p class="mt-3 leading-relaxed" { (r.lead) }
                 ol {
@@ -89,9 +84,8 @@ impl Comparison<'_> {
                     }
                 }
                 div class="context-practice" data-work-practice {
-                    h3 class="text-sm font-bold text-muted" { "내가 보낼 말 고르기 · 밈캐치가 만든 예문" }
+                    h3 class="text-sm font-bold text-muted" { (kit::lead(Icon::MessagesSquare, "밈캐치 예문")) }
                     p class="mt-2 leading-relaxed" { (r.prompt) }
-                    p class="mt-2 text-sm text-muted" { "두 문장을 각각 열어 상대에게 어떻게 들릴지 비교해 보세요." }
                     @for choice in &r.choices {
                         details {
                             summary { (choice.reply) }

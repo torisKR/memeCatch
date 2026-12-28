@@ -734,16 +734,14 @@ fn preview_dialog(title: &str, preview: &SocialPreview, locale: &str) -> Markup 
             format!("{provider} post preview"),
         )
     };
-    let (privacy, unavailable, close, source) = if korean {
+    let (unavailable, close, source) = if korean {
         (
-            "선택한 공식 플레이어에서 재생할 수 있어요.",
             "이 영상은 현재 재생할 수 없어요.",
             "미리보기 닫기",
             format!("{provider}에서 원본 열기"),
         )
     } else {
         (
-            "Play the post in the official embedded player.",
             "This video cannot be played right now.",
             "Close preview",
             format!("Open original on {provider}"),
@@ -765,11 +763,8 @@ fn preview_dialog(title: &str, preview: &SocialPreview, locale: &str) -> Markup 
         dialog class="m-auto w-[min(94vw,620px)] max-w-none rounded-2xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/70" data-card-dialog {}
         template data-card-dialog-content data-embed=(preview.embed_url) data-tiktok[preview.is_tiktok] {
             div class="space-y-3 p-4 sm:p-5" {
-                div class="flex items-start justify-between gap-3" {
-                    div {
-                        h2 class="text-lg font-extrabold" data-card-dialog-title { (heading) }
-                        p class="mt-1 text-sm text-muted" { (privacy) }
-                    }
+                div class="flex items-center justify-between gap-3" {
+                    h2 class="text-lg font-extrabold" data-card-dialog-title { (heading) }
                     button type="button" aria-label=(close) class="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface-2 text-xl font-bold hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" data-card-dialog-close {
                         span aria-hidden="true" { "×" }
                     }

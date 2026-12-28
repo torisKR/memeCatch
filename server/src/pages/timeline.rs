@@ -123,7 +123,7 @@ fn decade(copy: &DecadeCopy, years: &[(i32, Vec<CardMeme>)], unchecked: &[CardMe
                 @if years.iter().map(|(_, items)| items.len()).sum::<usize>() + unchecked.len() > 1 { (kit::deck_button("ko")) }
             }
             details class="gallery-history" {
-                summary { (copy.label) " 이야기와 출처" }
+                summary { (kit::lead(Icon::BookOpen, "이야기와 출처")) }
                 p { (hubs::prose(&copy.intro, &prefix)) }
                 div class="mt-3" { (hubs::sources(&copy.sources, &prefix)) }
             }
@@ -131,15 +131,15 @@ fn decade(copy: &DecadeCopy, years: &[(i32, Vec<CardMeme>)], unchecked: &[CardMe
                 div class="mt-6" {
                     h3 class="text-lg font-bold tabular-nums text-accent-text" { (year) "년" }
                     ul class="gallery-grid" {
-                        @for meme in memes { (hubs::line(meme)) }
+                        @for meme in memes { (hubs::line(meme, false)) }
                     }
                 }
             }
             @if !unchecked.is_empty() {
-                div class="mt-6" {
-                    h3 class="text-lg font-bold text-muted" { (copy.label) " · 정확한 해 확인 전" }
+                details class="gallery-history mt-6" {
+                    summary { (kit::lead(Icon::Calendar, "연도 미확인")) " " (unchecked.len()) "개" }
                     ul class="gallery-grid" {
-                        @for meme in unchecked { (hubs::line(meme)) }
+                        @for meme in unchecked { (hubs::line(meme, false)) }
                     }
                 }
             }
@@ -193,7 +193,6 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                 " " span aria-hidden="true" { "›" } " 연표"
             }
             div class="gallery-heading" { h1 class="page-title" { "한국 밈 연표" } (hubs::controls()) }
-            p class="page-lede" { "PC통신부터 숏폼까지, 해마다 많이 읽은 밈과 그 시절 이야기를 만나보세요." }
             (view(&years))
             (hubs::player())
         }
@@ -263,9 +262,11 @@ mod tests {
             ..meme(2013, "추정한 밈")
         };
         let html = view(&by_year(vec![guessed, meme(2015, "확인한 밈")])).into_string();
-        assert!(html.contains("2010년대 · 정확한 해 확인 전"));
+        assert!(html.contains("연도 미확인"));
         assert!(html.contains("추정한 밈") && html.contains("2015년"));
         assert!(!html.contains("2013"));
+        // The year heading names the year once; its cards do not repeat it.
+        assert!(!html.contains("<time>"));
     }
 
     #[test]

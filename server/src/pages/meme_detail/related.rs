@@ -273,9 +273,6 @@ pub fn neighbours_section(near: &[&Item]) -> Markup {
                         @if let Some(year) = item.origin_year.filter(|year| *year != 0) {
                             span class="ml-2 text-xs text-muted" { (year) "년" }
                         }
-                        @if !item.summary.is_empty() {
-                            p class="mt-0.5 line-clamp-1 text-sm text-muted" { (item.summary) }
-                        }
                     }
                 }
             }

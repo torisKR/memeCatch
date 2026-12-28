@@ -66,6 +66,27 @@ mod tests {
         assert!(rendered.contains("공식 제목</span>"));
         assert!(rendered.contains("방송사</span>"));
         assert!(rendered.contains("hqdefault.jpg 480w"));
+
+        // A caption that opens with the channel names the channel once.
+        let named = MediaContent {
+            caption: Some("방송사 무대 장면".into()),
+            ..alternate.clone()
+        };
+        let scene = scene_video_with(&[&named], Some(&named), &audit).unwrap();
+        let rendered = scene_with(
+            &Scene {
+                content: scene,
+                title: "밈",
+                short_id: "q2meme01",
+                channel: None,
+                locale: "ko",
+            },
+            &audit,
+        )
+        .into_string();
+        assert!(rendered.contains("방송사 무대 장면</span>"));
+        assert_eq!(rendered.matches("방송사").count(), 1);
+        assert!(!rendered.contains(r#"<span aria-hidden="true">·</span>"#));
     }
 }
 
@@ -588,9 +609,11 @@ fn scene_with(view: &Scene<'_>, audit: &Audit) -> Markup {
         .map(js::trim)
         .filter(|caption| !caption.is_empty())
         .or_else(|| metadata.map(|details| details.title.as_str()));
+    // A caption that already opens with the channel names it once.
     let channel = metadata
         .map(|details| details.channel.as_str())
-        .or(view.channel);
+        .or(view.channel)
+        .filter(|channel| !caption.is_some_and(|caption| caption.starts_with(channel)));
     html! {
         section aria-labelledby="meme-scene" data-detail-order="scene" class="space-y-3" {
             h2 id="meme-scene" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::Play, &copy.scene)) }

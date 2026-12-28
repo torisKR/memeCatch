@@ -91,7 +91,6 @@ pub fn chat(frame: &Frame) -> Markup {
                     span data-chat-face { (character("idle", 54)) }
                     div class="min-w-0 flex-1" {
                         h2 id="chat-title" class="text-base font-bold" { (copy.title) }
-                        p class="mt-0.5 text-xs text-muted" { (copy.subtitle) }
                     }
                     button type="button" data-chat-close aria-label=(copy.close) class="flex min-h-11 min-w-11 items-center justify-center rounded-full text-muted hover:bg-background focus-visible:outline-2 focus-visible:outline-accent" {
                         svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" { (PreEscaped(CLOSE_ICON)) }
@@ -109,13 +108,12 @@ pub fn chat(frame: &Frame) -> Markup {
                                     button type="button" data-chat-suggestion class="meme-chatbot-suggestion" { (suggestion) span aria-hidden="true" { "↗" } }
                                 }
                             }
-                            p class="mt-3 text-center text-xs leading-relaxed text-muted" { (copy.privacy) }
                         }
                     }
                     div data-chat-pending-slot {}
                 }
                 form data-chat-form aria-label=(copy.question) class="shrink-0 border-t border-border px-4 pb-3 pt-3" {
-                    p class="mb-2 text-xs leading-relaxed text-muted" { (copy.disclosure) }
+                    p class="mb-2 text-xs leading-relaxed text-muted" { (copy.disclosure) " " (copy.privacy) }
                     p role="alert" data-chat-error hidden class="mb-2 text-sm leading-relaxed text-accent-text" {}
                     label for="chat-input" class="sr-only" { (copy.question) }
                     textarea id="chat-input" aria-describedby="chat-input-hint" rows="2" maxlength="120" placeholder=(copy.placeholder) class="block w-full resize-none rounded-2xl border border-border bg-background px-3 py-2 text-sm leading-relaxed text-foreground placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-60" {}

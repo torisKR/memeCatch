@@ -149,6 +149,8 @@ async fn about_and_editorial_have_no_stale_claims() {
             assert!(response.body.contains("CC BY-SA 2.0 KR"));
             assert!(response.body.contains("KMDb"));
             assert!(response.body.contains("문서 끝의 번호가 붙은 출처 목록"));
+            // The quoting rule the meme page no longer repeats under each use.
+            assert!(response.body.contains("긴 기사 제목은 일부만 인용합니다."));
             assert!(response.body.contains("720p 이상"));
             assert!(response.body.contains("검토일이 있는 문서"));
         } else {

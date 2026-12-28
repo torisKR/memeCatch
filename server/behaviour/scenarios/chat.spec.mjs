@@ -48,7 +48,7 @@ for (const path of ["/about", MEME.path]) {
       const openLauncher = page.getByRole("button", { name: "채팅 닫기", expanded: true });
       await expect(openLauncher).toHaveAttribute("aria-controls", await dialog.getAttribute("id"));
       await expect.poll(() => focused(page)).toBe("textarea: 밈에 관한 질문");
-      await expect(dialog.getByText("어떤 밈을 찾고 있나요? 상황이나 궁금한 표현을 알려주세요.")).toBeVisible();
+      await expect(dialog.getByText("어떤 밈이 궁금해요?")).toBeVisible();
       const send = dialog.getByRole("button", { name: "보내기" });
       await expect(send).toBeDisabled();
 
@@ -84,7 +84,7 @@ for (const path of ["/about", MEME.path]) {
       await expect(dialog.getByText(ANSWER)).toBeVisible();
       await dialog.getByRole("button", { name: "대화 지우기" }).click();
       await expect(dialog.getByText(ANSWER)).toHaveCount(0);
-      await expect(dialog.getByText("어떤 밈을 찾고 있나요? 상황이나 궁금한 표현을 알려주세요.")).toBeVisible();
+      await expect(dialog.getByText("어떤 밈이 궁금해요?")).toBeVisible();
       await dialog.getByRole("button", { name: "채팅 닫기" }).click();
       await expect(page.getByRole("dialog")).toHaveCount(0);
       expect(await focused(page)).toBe("button: 밈캐치 챗봇 열기");

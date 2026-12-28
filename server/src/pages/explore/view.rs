@@ -33,10 +33,9 @@ pub fn page(site: &Site, body: Markup, suggestions: Markup) -> Markup {
                 div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 pb-2" {
                     div class="min-w-0" {
                         h1 class="page-title" { "밈 탐색" }
-                        p class="mt-2 max-w-xl text-base text-muted" { "최근 밈을 사진으로 훑어보거나, 이름과 뜻으로 검색해 보세요." }
                     }
                     div class="flex flex-wrap gap-2" {
-                        (kit::chip_link(Icon::Layers, "/collections", "테마별 모음 보기"))
+                        (kit::chip_link(Icon::Layers, "/collections", "분류"))
                         (kit::chip_link(Icon::List, "/memes", "가나다순 전체 목록"))
                     }
                 }
@@ -273,7 +272,6 @@ fn searching() -> Markup {
             (grid_texture())
             div class="relative" {
                 p class="text-xl font-bold" data-explore-searching-title { "다음 공개 밈을 계속 찾고 있어요" }
-                p class="mt-1.5 text-base text-foreground" { "앞선 문서는 공개 목록 기준을 충족하지 않아 건너뛰었어요." }
                 button type="button" class={(ROUND_BUTTON) " mt-5 disabled:cursor-wait disabled:opacity-60"} data-explore-action="more" { "계속 찾기" }
             }
         }
@@ -296,7 +294,6 @@ fn empty(q: Option<&str>) -> Markup {
             div class="relative" {
                 img src="/brand/state-empty-search.webp" alt="" aria-hidden="true" width="1024" height="768" loading="lazy" decoding="async" class="mx-auto mb-2 w-48 mix-blend-screen [mask-image:radial-gradient(closest-side,#000_55%,transparent_98%)] sm:w-56";
                 p class="text-xl font-bold" { "조건에 맞는 밈이 아직 없어요" }
-                p class="mt-1.5 text-base text-foreground" { "필터를 초기화하거나, 알고 있는 밈을 제보해 주세요." }
                 div class="mt-5 flex flex-wrap items-center justify-center gap-2" {
                     form action="/explore" method="get" {
                         button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-full border border-border bg-surface px-5 text-base font-semibold transition-colors hover:border-accent hover:text-accent active:scale-[0.97]" { "필터 초기화" }
@@ -319,7 +316,6 @@ fn grid(load: &Load, cards: &[Markup], preview_failed: bool, q: Option<&str>) ->
                 (grid_texture())
                 div class="relative" {
                     p class="text-xl font-bold" { "밈 목록을 불러오지 못했어요" }
-                    p class="mt-1.5 text-base text-foreground" { "사전 연결이 잠시 막혀 있어요. 출처 숫자는 남아 있어도, 이 목록은 연결이 돌아와야 보여요." }
                     button type="button" class={(ROUND_BUTTON) " mt-5"} data-explore-action="reload" { "다시 시도" }
                 }
             }

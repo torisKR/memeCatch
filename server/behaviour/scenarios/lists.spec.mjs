@@ -214,7 +214,6 @@ test.describe("the meme card", () => {
     await button.click();
     const dialog = page.getByRole("dialog", { name: "TikTok 게시물 미리보기" });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByText("선택한 공식 플레이어에서 재생할 수 있어요.")).toBeVisible();
     const player = dialog.locator("iframe");
     await expect(player).toHaveAttribute("title", "틱톡 챌린지 밈 — TikTok 게시물 미리보기");
     await expect(player).toHaveAttribute("src", "https://www.tiktok.com/player/v1/7300000000000000001?description=1&music_info=1");

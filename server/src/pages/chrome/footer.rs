@@ -64,7 +64,6 @@ pub fn footer(frame: &Frame) -> Markup {
                             }
                         }
                         div class="space-y-1.5 pb-2 leading-normal sm:pb-0" {
-                            p class="break-keep leading-normal" { (m.legal1) }
                             p class="break-keep leading-normal" {
                                 (m.legal2) " "
                                 a href=(format!("mailto:{CONTACT_EMAIL}")) class="underline underline-offset-2 hover:text-foreground" { (CONTACT_EMAIL) }
@@ -202,6 +201,11 @@ mod tests {
     fn only_the_korean_footer_lists_every_meme_and_the_contact_page() {
         let korean = footer(&frame("ko", "/about")).into_string();
         assert!(korean.contains(r#"href="/memes""#) && korean.contains("운영·저작권 안내"));
+        // Since the goods photos are kept, the notice says only videos are not.
+        assert!(
+            korean.contains("상품 사진은 표시용 축소본만 보관")
+                && !korean.contains("영상·이미지는 저장하지")
+        );
         let english = footer(&frame("en", "/about")).into_string();
         assert!(!english.contains(r#"href="/memes""#));
         assert!(english.contains("mailto:toris@toris.kr"));

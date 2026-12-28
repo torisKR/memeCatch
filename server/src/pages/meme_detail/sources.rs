@@ -6,7 +6,7 @@
 
 use maud::{Markup, html};
 use sqlx::Row;
-use time::OffsetDateTime;
+use time::{OffsetDateTime, UtcOffset};
 use url::Url;
 
 use super::MemeDocument;
@@ -14,8 +14,8 @@ use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::pages::content_depth::{
     SourceRow, is_public_display_source, public_source_url, source_document_key,
 };
-use crate::pages::dates::{self, korean_date};
-use crate::pages::documents::editorial::corrections_for;
+use crate::pages::dates;
+use crate::pages::documents::editorial::{correction_anchor, corrections_for};
 use crate::pages::kit::{self, Icon};
 use crate::pages::{editor, weekly};
 use crate::routes::public::js;
@@ -84,6 +84,17 @@ pub(super) fn bare_youtube_title(title: &str, domain: &str) -> bool {
         || ["youtube.com", "www.youtube.com", "youtu.be"]
             .iter()
             .any(|host| title.eq_ignore_ascii_case(host))
+}
+
+/// `2026.03.04`, in Seoul: the day a source was collected.
+fn dotted_date(at: OffsetDateTime) -> String {
+    let day = at.to_offset(UtcOffset::from_hms(9, 0, 0).unwrap_or(UtcOffset::UTC));
+    format!(
+        "{}.{:02}.{:02}",
+        day.year(),
+        u8::from(day.month()),
+        day.day()
+    )
 }
 
 /// One entry of the list: link, title, publisher, when it was collected.
@@ -170,11 +181,18 @@ pub fn list(meme: &MemeDocument, sources: &[SourceRow], now: OffsetDateTime) -> 
                                     span aria-hidden="true" class="text-xs" { "↗" }
                                 }
                             }
-                            p class="flex flex-wrap items-center gap-x-2 text-sm text-muted" {
-                                span { (item.publisher) }
-                                @if let Some((text, time)) = item.captured.and_then(|text| dates::parse(text).map(|time| (text, time))) {
-                                    span aria-hidden="true" { "·" }
-                                    span { "수집 " time datetime=(text) { (korean_date(time)) } }
+                            // Both fall back to the domain when nothing names the source: say it once.
+                            @let publisher = (item.publisher != item.title).then_some(item.publisher.as_str());
+                            @let captured = item.captured.and_then(|text| dates::parse(text).map(|at| (text, at)));
+                            @if publisher.is_some() || captured.is_some() {
+                                p class="flex flex-wrap items-center gap-x-2 text-sm text-muted" {
+                                    @if let Some(publisher) = publisher {
+                                        span { (publisher) }
+                                    }
+                                    @if let Some((text, at)) = captured {
+                                        @if publisher.is_some() { span aria-hidden="true" { "·" } }
+                                        span { "수집 " time datetime=(text) { (dotted_date(at)) } }
+                                    }
                                 }
                             }
                         }
@@ -291,7 +309,7 @@ pub fn editorial(view: &Editorial<'_>) -> Markup {
                     (kit::chip_link(Icon::Newspaper, &format!("/weekly/{}", issue.slug), &format!("이번 주 밈 제{}호", issue.number)))
                 }
                 @if corrections > 0 {
-                    (kit::chip_link(Icon::History, "/editorial#corrections", &format!("정정 기록 {corrections}건")))
+                    (kit::chip_link(Icon::History, &format!("/editorial#{}", correction_anchor(&meme.short_id)), &format!("정정 기록 {corrections}건")))
                 }
                 div data-track="correction_report_started" data-track-from="editorial" data-track-short-id=(meme.short_id) {
                     (kit::chip_link(Icon::TriangleAlert, &report_href, report_label))
@@ -313,8 +331,7 @@ fn contribute(meme: &MemeDocument, enabled: bool) -> Markup {
                     (kit::icon(Icon::Plus, "size-4 text-accent-text"))
                     "출처·예문 보태기"
                 }
-                form class="space-y-3 px-4 pb-4" aria-describedby="contribute-help" {
-                    p id="contribute-help" class="text-sm text-muted" { "이 밈을 처음 본 곳의 링크나 실제로 써 본 문장을 알려 주세요. 검수를 거쳐 이 문서에 붙어요." }
+                form class="space-y-3 px-4 pb-4" {
                     fieldset class="flex flex-wrap gap-2" {
                         legend class="sr-only" { "무엇을 보탤까요" }
                         label class={"flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-base " (KIND_SELECTED)} {
@@ -441,6 +458,9 @@ mod tests {
             ("youtube.com", "공식 채널")
         );
         assert_eq!(cited[1].captured, Some("2026-03-04T05:06:07+00:00"));
+        // The day is Seoul's: late UTC evening is the next morning there.
+        let late = dates::parse("2026-03-04T20:06:07+00:00").unwrap();
+        assert_eq!(dotted_date(late), "2026.03.05");
     }
 
     #[test]

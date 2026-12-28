@@ -46,25 +46,37 @@ pub fn signals(
 }
 
 pub fn context_signals(meme: &MemeDocument, recorded: bool) -> Markup {
-    let rows = signals(&meme.usage_context, recorded);
+    chips(&signals(&meme.usage_context, recorded))
+}
+
+/// One chip per judged context; the contexts on hold share a single chip.
+fn chips(rows: &[(&str, &str, Option<SafetyLevel>)]) -> Markup {
     if rows.is_empty() {
         return html! {};
     }
+    let held: Vec<&str> = rows
+        .iter()
+        .filter(|(_, _, level)| level.is_none())
+        .map(|(_, label, _)| *label)
+        .collect();
     html! {
         section aria-labelledby="meme-contexts" data-detail-order="contexts" {
             h2 id="meme-contexts" class="text-lg font-bold [word-break:keep-all]" { (kit::lead(Icon::Users, "상황별 신호")) }
             ul class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4" {
-                @for (key, label, level) in &rows {
-                    li class="flex min-h-11 flex-col items-start gap-1.5 rounded-xl bg-surface-2 px-3 py-2.5" data-context-signal=(key) {
-                        span class="text-sm font-semibold" { (label) }
-                        @match level {
-                            Some(level) => { (safety_badge(*level)) }
-                            None => {
-                                span class="inline-flex items-center gap-1 rounded-full border border-dashed border-border px-2.5 py-1 text-sm font-semibold text-muted" {
-                                    (kit::icon(Icon::Clock, "size-4"))
-                                    "판정 보류"
-                                }
-                            }
+                @for (key, label, level) in rows {
+                    @if let Some(level) = level {
+                        li class="flex min-h-11 flex-col items-start gap-1.5 rounded-xl bg-surface-2 px-3 py-2.5" data-context-signal=(key) {
+                            span class="text-sm font-semibold" { (label) }
+                            (safety_badge(*level))
+                        }
+                    }
+                }
+                @if !held.is_empty() {
+                    li class="flex min-h-11 flex-col items-start gap-1.5 rounded-xl bg-surface-2 px-3 py-2.5" data-context-signal="held" {
+                        span class="text-sm font-semibold" { (held.join("·")) }
+                        span class="inline-flex items-center gap-1 rounded-full border border-dashed border-border px-2.5 py-1 text-sm font-semibold text-muted" {
+                            (kit::icon(Icon::Clock, "size-4"))
+                            "판정 보류"
                         }
                     }
                 }
@@ -104,5 +116,11 @@ mod tests {
         let held = rows.iter().filter(|(_, _, level)| level.is_none()).count();
         assert_eq!((rows.len(), held), (4, 3));
         assert!(signals(&json!({}), true).is_empty());
+        // The three held contexts share one chip beside the judged one.
+        let html = chips(&rows).into_string();
+        assert_eq!(html.matches("data-context-signal=").count(), 2);
+        assert!(html.contains(r#"data-context-signal="sns""#));
+        assert!(html.contains("직장·친구·가족</span>"));
+        assert_eq!(html.matches("판정 보류").count(), 1);
     }
 }

@@ -3,13 +3,13 @@
     "ko": {
       "front": {
         "title": "그 밈, 왜 웃길까?",
-        "lede": "처음 나온 장면과 지금 쓰이는 말투를 함께 읽어 보세요.",
+        "lede": "",
         "searchLabel": "밈 찾기",
         "searchPlaceholder": "밈 이름이나 대사로 찾기",
         "searchButton": "찾기",
         "recent": "최근 정리한 밈",
         "recentAll": "전체 보기",
-        "entry": "어떤 밈을 찾나요?",
+        "entry": "분류",
         "browse": "밈 전체 보기",
         "how": "이렇게 만듭니다",
         "stepsLabel": "밈 문서를 만드는 순서",
@@ -144,7 +144,6 @@
       "saved": {
         "heading": "Did you save it, or did you love it?",
         "scene": "A friend sends a few puppy photos and asks which one to print. You love the one of the pup asleep in a mixing bowl. How would you reply to that photo?",
-        "hint": "Both replies use the Korean word for “save”. Open them to see what each one tells your friend.",
         "choices": [
           {
             "gloss": "Saved in my heart!",
@@ -231,7 +230,6 @@
       "saved": {
         "heading": "「保存したよ」で、好きって伝わる？",
         "scene": "友だちが子犬の写真を何枚も送ってきて「どれをプリントしよう？」。ボウルの中で眠る一枚にひと目ぼれ。なんて返す？",
-        "hint": "どちらも「保存」という言葉を使った返事です。例文を開いて、相手がどう受け取るか比べてみましょう。",
         "choices": [
           {
             "gloss": "私の心に保存！",
@@ -318,7 +316,6 @@
       "saved": {
         "heading": "说“存好了”，能听出你喜欢哪张吗？",
         "scene": "朋友发来几张小狗的照片，问你该洗哪一张。你一眼就相中了小狗窝在盆里睡着的那张。点开那张照片，你会怎么回？",
-        "hint": "两句韩语里都有“保存”的意思。点开例句，看看朋友从每句话里能读出什么。",
         "choices": [
           {
             "gloss": "存进我心里了！",
@@ -405,7 +402,6 @@
       "saved": {
         "heading": "「存好了」聽得出你最愛哪一張嗎？",
         "scene": "朋友傳來幾張小狗的照片，問你想洗哪一張。你一眼就愛上小狗窩在攪拌盆裡睡著的那張。點選那張照片，你會怎麼回？",
-        "hint": "這兩句韓文都有「儲存」的意思。打開兩則回覆，比較朋友讀到時的感受。",
         "choices": [
           {
             "gloss": "收藏在我心裡！",

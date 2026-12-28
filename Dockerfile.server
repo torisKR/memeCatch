@@ -18,6 +18,7 @@ COPY server/src ./src
 # committed, so this image needs no Node.
 COPY server/assets ./assets
 COPY data/works/works.json /data/works/works.json
+COPY data/goods/memes.json /data/goods/memes.json
 COPY server/i18n ./i18n
 COPY server/build.rs ./
 COPY data/editorial /data/editorial

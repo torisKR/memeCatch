@@ -6,8 +6,7 @@
 // POST /api/db/query plan, 30 s cache), or shows recent and popular terms.
 // The page carries lib/search-suggestions.ts and ui/reference-search.js
 // (scripts/build-ui.mjs, PAGE_FILES). /{locale}/search uses it too, with its
-// copy and body route in the page's data; a suggestion still opens the
-// Korean meme page, as search-input.tsx does.
+// copy and routes in the page’s data.
 import { createSearchSuggestionCache } from "@/server/ui/lib/search-suggestions";
 import { track } from "@/server/ui/lib/analytics";
 import { referenceSearch } from "@/server/ui/reference-search";
@@ -42,6 +41,7 @@ import { referenceSearch } from "@/server/ui/reference-search";
     const { popular } = config;
     const initial = JSON.parse(main.dataset.searchPage);
     const BODY = initial.body ?? "/_axum/search/body";
+    const SUGGESTIONS = initial.suggestions ?? "/_axum/search/suggestions";
     const input = box.querySelector("#search-q");
     const form = box.querySelector("form");
     const tags = box.querySelector("template[data-search-tags]").content;
@@ -216,7 +216,7 @@ import { referenceSearch } from "@/server/ui/reference-search";
     }
 
     async function fetchSuggestions(query, signal) {
-      const response = await fetch(`/_axum/search/suggestions?q=${encodeURIComponent(query)}`, { signal });
+      const response = await fetch(`${SUGGESTIONS}?q=${encodeURIComponent(query)}`, { signal });
       if (!response.ok) throw new Error(String(response.status));
       const items = await response.json();
       if (!Array.isArray(items)) throw new Error("search suggestions");

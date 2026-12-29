@@ -6,6 +6,7 @@
 {
   const root = document.querySelector("[data-login]");
   if (root) {
+    if (root.dataset.loginCopy) document.pageCopy = JSON.parse(root.dataset.loginCopy);
     const slot = root.querySelector("[data-login-slot]");
     const notice = root.querySelector("[data-login-notice]");
     let next = root.dataset.loginNext || "/";

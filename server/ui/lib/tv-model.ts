@@ -111,24 +111,27 @@ export function buildTelevision(scene: THREE.Scene, picture: THREE.Texture) {
   const like = sticker(props, heart, candy, -2.66, -0.73, 1.05, 0.76, 0.29);
   like.rotation.y = 0.62;
 
-  // A pair of freestanding Hangul consonants, not a font or an image.
   const laugh = new THREE.Group();
+  laugh.name = "LOL";
   props.add(laugh);
-  const letter = new THREE.Shape();
-  for (const [i, [x, y]] of [
-    [-0.37, 0.3], [0.35, 0.3], [0.35, -0.36], [0.193, -0.36],
-    [0.193, -0.083], [-0.36, -0.083], [-0.36, 0.062], [0.193, 0.062],
-    [0.193, 0.158], [-0.37, 0.158],
-  ].entries()) {
-    if (i) letter.lineTo(x, y);
-    else letter.moveTo(x, y);
-  }
-  letter.closePath();
-  for (let i = 0; i < 2; i++) {
-    const mesh = sticker(laugh, letter, i ? yellow : orange, i * 0.848, i * 0.44, 0, 1.015 - i * 0.13, -0.27 + i * 0.15, 0.035);
-    mesh.rotation.y = -0.36;
-  }
-  laugh.position.set(2.14, 1.51, 0.5);
+  const ell = new THREE.Shape();
+  ell.moveTo(-0.23, 0.33);
+  ell.lineTo(-0.23, -0.33);
+  ell.lineTo(0.23, -0.33);
+  ell.lineTo(0.23, -0.17);
+  ell.lineTo(-0.05, -0.17);
+  ell.lineTo(-0.05, 0.33);
+  ell.closePath();
+  const oh = new THREE.Shape();
+  oh.absellipse(0, 0, 0.3, 0.34, 0, Math.PI * 2, false, 0);
+  const hole = new THREE.Path();
+  hole.absellipse(0, 0, 0.138, 0.19, 0, Math.PI * 2, true, 0);
+  oh.holes.push(hole);
+  sticker(laugh, ell, orange, -0.66, 0, 0, 0.95, 0.055, 0.035);
+  sticker(laugh, oh, yellow, 0, 0.035, 0.06, 1, 0, 0.035);
+  sticker(laugh, ell, orange, 0.65, -0.015, 0, 0.92, -0.09, 0.035);
+  laugh.position.set(2.48, 1.79, 0.5);
+  laugh.rotation.z = 0.22;
   return { cabinet, dials, like, star, props };
 }
 

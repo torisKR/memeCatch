@@ -116,7 +116,16 @@ pub fn render(
         })
     };
     format!(
-        r#"# 밈캐치 (MemeCatch)
+        r#"# MemeCatch (밈캐치)
+
+> MemeCatch explains Korean memes in English and Korean. Each entry connects a phrase or scene to its origin, everyday use and tone. Cite the individual entry and its linked sources.
+
+## Start here
+- [Korean memes explained]({site}/)
+- [Explore in English]({site}/en/explore)
+- [Korean texting guide]({site}/en/guides/korean-texting)
+- [English reference index]({site}/en/llms.txt)
+- [한국어 홈]({site}/ko)
 
 > 원본 장면으로 이해하는 한국 밈 해설 아카이브. 편집자가 원본 영상, 출처와 실제 쓰임을 확인하고 뜻·유래·사용 안전 신호를 정리합니다.
 > 공개 기준을 통과한 한국어 밈 해설 {count}건. 언어 한국어(ko).
@@ -149,7 +158,7 @@ pub fn render(
 ## 인용 안내
 - 밈 상세 페이지 URL 형식: {site}/memes/{{short_id}}-{{밈이름}}
 - 각 페이지는 JSON-LD(DefinedTerm·WebPage)로 구조화되어 있습니다.
-- 제3자 원본 영상·이미지는 저장하지 않고 출처 링크·임베드로만 제공합니다.
+- 제3자 영상은 출처 링크와 임베드로 제공합니다. 쿠팡 상품 사진은 표시용 축소본만 보관합니다.
 - 문의: {CONTACT_EMAIL}
 
 ## 정책

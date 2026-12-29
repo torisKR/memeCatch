@@ -282,7 +282,7 @@ fn main(view: &View<'_>) -> Markup {
         main class="mx-auto max-w-site px-4 pb-14 pt-8" {
             (json_ld::collection_page(view.site, &title(view.page, view.page_count), None, &page_path(view.page), view.items.len(), view.start, &first_ten))
             nav aria-label="브레드크럼" class="text-sm text-muted" {
-                a class="hover:text-foreground" href="/" { "밈캐치" }
+                a class="hover:text-foreground" href="/ko" { "밈캐치" }
                 " "
                 span aria-hidden="true" { "›" }
                 " "

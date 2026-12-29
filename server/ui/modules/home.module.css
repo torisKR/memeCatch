@@ -350,6 +350,8 @@
   .search { margin-top: 1.375rem; border-width: 2px; }
   .keywords { gap: 0 0.8rem; }
   .keywords a { font-size: 0.8125rem; }
+  .keywords:lang(en) { gap: 0.5rem; margin-top: 0.875rem; }
+  .keywords:lang(en) a { padding-inline: 0.625rem; font-size: 0.8125rem; gap: 0.3rem; }
   .picks[data-count="4"] { grid-template-columns: none; grid-auto-columns: 30%; grid-auto-flow: column; }
   .method { display: block; }
   .steps { margin-top: 1.5rem; }

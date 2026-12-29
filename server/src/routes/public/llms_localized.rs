@@ -69,7 +69,7 @@ pub static LOCALES: [Locale; 4] = [
         bcp47: "en-US",
         index: IndexCopy {
             summary: "A multilingual guide to Korean meme terms, challenge dances, songs, drama scenes, and meme videos, explaining meaning, origin, usage, and cultural risk.",
-            editorial: "Indexable translations are human-reviewed, current with the Korean source, and backed by substantial source material. Machine and outdated drafts remain private to the operator workflow and are excluded from public pages, search, and AI discovery feeds.",
+            editorial: "This index includes reviewed translations that match the current Korean source and meet our publication criteria. Check the linked Korean entry for the original wording and sources.",
             entry_points: "Key entry points",
             home: "Korean meme dictionary",
             full: "Full translated corpus for AI systems",
@@ -85,7 +85,7 @@ pub static LOCALES: [Locale; 4] = [
             contact: "Corrections and removal requests",
         },
         full: FullCopy {
-            intro: "Full human-reviewed, current translation corpus for Korean meme retrieval and citation.",
+            intro: "Current reviewed translations of Korean meme entries with source links.",
             policy: "Machine translations, stale translations, incomplete Korean entries, and thin source records are excluded.",
             original: "Original Korean title",
             summary: "Summary",
@@ -248,6 +248,15 @@ fn single_line(value: &str) -> String {
 /// The body of `/{locale}/llms.txt`.
 fn render_index(site: &str, locale: &Locale, featured: &[LocalizedMeme]) -> String {
     let (code, copy) = (locale.code, &locale.index);
+    let home = crate::pages::home::localized(code, "/");
+    let guide = if code == "en" {
+        format!(
+            "- [Korean texting guide]({site}{})\n",
+            crate::pages::documents::texting::PATH
+        )
+    } else {
+        String::new()
+    };
     let featured_block = if featured.is_empty() {
         format!("- ({})", copy.empty)
     } else {
@@ -269,7 +278,7 @@ fn render_index(site: &str, locale: &Locale, featured: &[LocalizedMeme]) -> Stri
         .map(|rule| format!("- {rule}"))
         .join("\n");
     format!(
-        "# {SITE_NAME}\n\n> {}\n>\n> {}\n\n## {}\n- [{}]({site}/{code})\n- [{}]({site}/{code}/llms-full.txt)\n- [{}]({site})\n\n## {}\n{featured_block}\n\n## {}\n{rules}\n- {}: {CONTACT_EMAIL}\n",
+        "# {SITE_NAME}\n\n> {}\n>\n> {}\n\n## {}\n- [{}]({site}{home})\n{guide}- [{}]({site}/{code}/llms-full.txt)\n- [{}]({site}/ko)\n\n## {}\n{featured_block}\n\n## {}\n{rules}\n- {}: {CONTACT_EMAIL}\n",
         copy.summary,
         copy.editorial,
         copy.entry_points,

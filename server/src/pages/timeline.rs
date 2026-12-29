@@ -187,7 +187,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         main data-gallery class="gallery-page mx-auto max-w-site px-4 pb-16" {
             (json_ld::collection_page(site, "한국 밈 연표", Some(DESCRIPTION), "/timeline", items.len(), 0, &items))
             nav aria-label="브레드크럼" class="text-sm text-muted" {
-                a class="hover:text-foreground" href="/" { "홈" }
+                a class="hover:text-foreground" href="/ko" { "홈" }
                 " " span aria-hidden="true" { "›" } " "
                 a class="hover:text-foreground" href="/collections" { "분류" }
                 " " span aria-hidden="true" { "›" } " 연표"

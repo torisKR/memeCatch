@@ -131,7 +131,7 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
         article lang=(locale.info().lang) dir="ltr" class="mx-auto max-w-3xl px-4 py-8 pb-16 text-foreground" {
             (doc.json_ld)
             nav aria-label="Breadcrumb" class="mb-6 text-sm text-muted" {
-                a href=(format!("/{code}")) class="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-foreground hover:underline" { (copy.home) }
+                a href=(crate::pages::home::localized(code, "/")) class="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-foreground hover:underline" { (copy.home) }
                 span aria-hidden="true" class="mx-2" { "/" }
                 span aria-current="page" { (translation.title()) }
             }
@@ -158,6 +158,10 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
                 p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted" {
                     @if let Some(year) = super::sources::definite_year(meme.origin_year, &meme.year_precision) {
                         span { (copy.born.replace("{year}", &year.to_string())) }
+                    }
+                    @if code == "en" {
+                        a href=(crate::pages::editor::URL) class="underline underline-offset-4" { "Editor · Toris" }
+                        a href="/editorial" class="underline underline-offset-4" { "Editorial policy (Korean)" }
                     }
                     @if let Some((text, day)) = &published {
                         span { (copy.published) ": " time datetime=(text) { (day) } }

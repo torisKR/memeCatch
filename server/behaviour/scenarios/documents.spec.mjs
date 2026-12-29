@@ -120,7 +120,7 @@ test("retired products in English: the English copy and home", async ({ page, is
   const response = await page.goto("/en/retired-products", { waitUntil: "load" });
   expect(response?.status()).toBe(410);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("link", { name: "MemeCatch home" })).toHaveAttribute("href", "/en");
+  await expect(page.getByRole("link", { name: "MemeCatch home" })).toHaveAttribute("href", "/");
   // The bottom navigation exists at phone width only.
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   if (isMobile) await expect(nav.getByRole("link")).toHaveText(["Home", "Latest", "Community", "Submit", "My"]);

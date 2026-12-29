@@ -22,7 +22,7 @@ const ICON: &[u8] = include_bytes!("../../assets/app/icon.svg");
 const APPLE_ICON: &[u8] = include_bytes!("../../assets/app/apple-icon.png");
 
 /// `JSON.stringify(manifest())`.
-const MANIFEST: &str = r##"{"name":"밈캐치 — 그 밈, 3초 안에 알려드려요","short_name":"밈캐치","description":"요즘 유행하는 밈·유행어·챌린지의 뜻과 유래, 그리고 지금 써도 되는지까지 알려드려요.","lang":"ko","dir":"ltr","start_url":"/","scope":"/","display":"standalone","orientation":"portrait","theme_color":"#ff5c38","background_color":"#fdfcfa","categories":["entertainment","education","social"],"icons":[{"src":"/icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"/icons/icon-maskable-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},{"src":"/icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}"##;
+const MANIFEST: &str = r##"{"name":"MemeCatch — Korean Memes Explained","short_name":"MemeCatch","description":"Explore Korean memes, slang and challenges in English, from their origins to how people use them.","lang":"en","dir":"ltr","start_url":"/","scope":"/","display":"standalone","orientation":"portrait","theme_color":"#ff5c38","background_color":"#fdfcfa","categories":["entertainment","education","social"],"icons":[{"src":"/icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"/icons/icon-maskable-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},{"src":"/icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}"##;
 
 fn icon(path: &'static str, content_type: &'static str, bytes: &'static [u8]) -> impl IntoResponse {
     let cache = next_rules::config_cache_control(path).expect("an image extension");
@@ -73,5 +73,7 @@ mod tests {
     fn the_manifest_is_valid_json() {
         let value: serde_json::Value = serde_json::from_str(MANIFEST).unwrap();
         assert_eq!(value["start_url"], "/");
+        assert_eq!(value["lang"], "en");
+        assert_eq!(value["short_name"], "MemeCatch");
     }
 }

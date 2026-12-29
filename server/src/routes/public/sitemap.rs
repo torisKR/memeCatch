@@ -110,15 +110,6 @@ fn href_lang(locale: &str) -> &str {
     }
 }
 
-/// `localizedPath(path, locale)`: no prefix for Korean, `/en` for `/`.
-fn localized_path(path: &str, locale: &str) -> String {
-    match (locale, path) {
-        ("ko", _) => path.to_owned(),
-        (_, "/") => format!("/{locale}"),
-        _ => format!("/{locale}{path}"),
-    }
-}
-
 struct Entry {
     url: String,
     languages: Vec<(String, String)>,
@@ -142,13 +133,8 @@ impl Entry {
 struct Site<'a>(&'a str);
 
 impl Site<'_> {
-    /// `absolute`: the site URL, and nothing more for `/`.
     fn absolute(&self, path: &str) -> String {
-        if path == "/" {
-            self.0.to_owned()
-        } else {
-            format!("{}{path}", self.0)
-        }
+        format!("{}{path}", self.0)
     }
 
     fn home_languages(&self) -> Vec<(String, String)> {
@@ -174,12 +160,16 @@ fn valid_ms(ms: Option<i64>, now: i64) -> Option<i64> {
 fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
     let mut entries = vec![Entry {
         languages: site.home_languages(),
-        ..Entry::new(site.0.to_owned(), "hourly", "1")
+        ..Entry::new(site.absolute("/ko"), "hourly", "0.8")
     }];
     for locale in SEO_CONTENT_LOCALES {
         entries.push(Entry {
             languages: site.home_languages(),
-            ..Entry::new(site.absolute(&localized_path("/", locale)), "daily", "0.8")
+            ..Entry::new(
+                site.absolute(&home::localized(locale, "/")),
+                "daily",
+                if locale == "en" { "1" } else { "0.8" },
+            )
         });
     }
     entries.push(Entry::new(site.absolute("/collections"), "daily", "0.75"));
@@ -211,6 +201,10 @@ fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
     entries.push(Entry {
         last_modified: static_document_lastmod("/guides", now),
         ..Entry::new(site.absolute("/guides"), "monthly", "0.6")
+    });
+    entries.push(Entry {
+        last_modified: static_document_lastmod(documents::texting::PATH, now),
+        ..Entry::new(site.absolute(documents::texting::PATH), "monthly", "0.7")
     });
     for slug in documents::guides::slugs() {
         let path = format!("/guides/{slug}");
@@ -343,7 +337,7 @@ fn add_localized_explore(
     }
     let mut languages = vec![("ko".to_owned(), site.absolute("/explore"))];
     for locale in &active {
-        let url = site.absolute(&localized_path("/explore", locale));
+        let url = site.absolute(&home::localized(locale, "/explore"));
         languages.push((href_lang(locale).to_owned(), url));
     }
     let default = languages
@@ -357,7 +351,7 @@ fn add_localized_explore(
             last_modified: localized.modified.get(locale).copied(),
             languages: languages.clone(),
             ..Entry::new(
-                site.absolute(&localized_path("/explore", locale)),
+                site.absolute(&home::localized(locale, "/explore")),
                 "daily",
                 "0.65",
             )
@@ -458,7 +452,7 @@ impl Memes<'_> {
         let korean_path = meme_path(&short_id, &slug);
         let localized_url = |locale: &str, translation: &Translation| {
             let path = meme_path(&short_id, translation.slug(&slug));
-            self.site.absolute(&localized_path(&path, locale))
+            self.site.absolute(&home::localized(locale, &path))
         };
         let mut languages = vec![("ko".to_owned(), self.site.absolute(&korean_path))];
         for (locale, translation) in &translations {
@@ -555,20 +549,17 @@ mod tests {
 
     #[test]
     fn paths_and_languages_follow_i18n_routing() {
-        assert_eq!(localized_path("/", "en"), "/en");
-        assert_eq!(localized_path("/explore", "zh-tw"), "/zh-tw/explore");
-        assert_eq!(localized_path("/memes/a-b", "ko"), "/memes/a-b");
+        assert_eq!(home::localized("en", "/"), "/");
+        assert_eq!(home::localized("zh-tw", "/explore"), "/zh-tw/explore");
+        assert_eq!(home::localized("ko", "/memes/a-b"), "/memes/a-b");
         assert_eq!(href_lang("zh"), "zh-Hans");
         let site = Site("https://catchmeme.com");
-        assert_eq!(site.absolute("/"), "https://catchmeme.com");
+        assert_eq!(site.absolute("/"), "https://catchmeme.com/");
         let languages = site.home_languages();
-        assert_eq!(languages[0].1, "https://catchmeme.com");
+        assert_eq!(languages[0].1, "https://catchmeme.com/ko");
         assert_eq!(
             languages.last().unwrap(),
-            &(
-                "x-default".to_owned(),
-                "https://catchmeme.com/en".to_owned()
-            )
+            &("x-default".to_owned(), "https://catchmeme.com/".to_owned())
         );
     }
 

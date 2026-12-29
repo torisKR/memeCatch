@@ -39,6 +39,13 @@
     document.querySelector("[data-locale-select]")?.focus();
   };
 
+  // Explicit English links must win over the saved home redirect at /.
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest('a[hreflang|="en"][href="/"]')) {
+      persist("en", "/");
+    }
+  });
+
   document.addEventListener("change", (event) => {
     const select = event.target instanceof Element ? event.target.closest("[data-locale-select]") : null;
     if (!select) return;

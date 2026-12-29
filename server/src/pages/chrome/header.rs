@@ -11,7 +11,7 @@ use crate::pages::i18n::routing::{
 use crate::pages::kit::{self, Icon};
 use crate::routes::public::js;
 
-const SEARCH_ICON: &str =
+pub(super) const SEARCH_ICON: &str =
     r#"<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>"#;
 const CHEVRON_DOWN: &str = r#"<path d="m6 9 6 6 6-6"></path>"#;
 const GRID: &str = r#"<path d="M12 3v18"></path><path d="M3 12h18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect>"#;
@@ -232,6 +232,12 @@ fn menu(frame: &Frame, works: bool) -> Markup {
     if locale.is_korean() {
         items.insert(0, ("/weekly".to_owned(), "이번 주 밈", Icon::Newspaper));
         items.extend(hubs(works).map(|(href, label, mark)| (href.to_owned(), label, mark)));
+    } else if locale.code() == "en" {
+        items.push((
+            "/#starter".to_owned(),
+            "Try three phrases",
+            Icon::MessagesSquare,
+        ));
     } else {
         items.push((
             "/timeline".to_owned(),
@@ -263,6 +269,7 @@ fn menu(frame: &Frame, works: bool) -> Markup {
                 a data-random-meme class="hover-glow-flame flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-sm font-medium text-foreground/85 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent" href="/memes/random" {
                     (lucide("dices", "size-[18px] text-muted", "1.8", DICES))
                     (messages.random)
+                    @if locale.code() == "en" { " (in Korean)" }
                 }
                 @if locale.is_korean() {
                     a class="flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-sm font-medium text-foreground/85 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent" href="/goods" {
@@ -339,7 +346,7 @@ mod tests {
         ] {
             assert!(korean.contains(&format!(r#"href="{hub}""#)), "{hub}");
         }
-        let english = render("en", "/en");
+        let english = render("en", "/");
         assert!(!english.contains(r#"href="/community""#));
         assert!(english.contains(r#"href="/en/explore""#));
     }

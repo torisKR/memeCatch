@@ -212,6 +212,7 @@ async fn hubs_db_have_no_empty_or_loading_copy() {
     let mut replies = Vec::new();
     for path in [
         "/",
+        "/ko",
         "/weekly",
         "/weekly/2026-w49",
         "/slang",
@@ -220,7 +221,6 @@ async fn hubs_db_have_no_empty_or_loading_copy() {
         "/collections/song",
         "/collections/image",
         "/timeline",
-        "/en",
         "/ja",
         "/zh",
         "/zh-tw",
@@ -239,7 +239,7 @@ async fn hubs_db_have_no_empty_or_loading_copy() {
         let hub = ["/weekly", "/slang", "/collections", "/timeline"]
             .iter()
             .any(|prefix| path.starts_with(prefix))
-            || path == "/";
+            || matches!(path, "/" | "/ko");
         if hub {
             assert!(
                 !main_of(&reply.body).contains(TEXT_CARD),
@@ -288,7 +288,7 @@ async fn home_db_links_the_newest_published_issue_to_its_public_item() {
     // next issue on its Seoul publication date and deliberately skips empty ones.
     let latest = weekly::issues()[0];
     let seed = Seed::for_item(&latest.items[0].short_id).await;
-    let home = get(app().await, "/").await;
+    let home = get(app().await, "/ko").await;
     seed.remove().await;
     assert_eq!(home.status, StatusCode::OK);
     let weekly = main_of(&home.body)
@@ -353,7 +353,7 @@ async fn closed_pages_db_are_noindex_and_unlinked() {
     ] {
         assert!(!noindex(&get(app, path).await), "{path} stays indexable");
     }
-    for path in ["/", "/about", "/slang", "/en"] {
+    for path in ["/", "/ko", "/about", "/slang"] {
         let reply = get(app, path).await;
         for closed in CLOSED {
             assert!(!links_to(&reply.body, closed), "{path} links {closed}");
@@ -381,7 +381,7 @@ async fn edition_home_db_links_resolve_and_say_nothing_in_korean() {
     let mut checked = 0;
     let mut failures = Vec::new();
     for code in ["en", "ja", "zh", "zh-tw"] {
-        let home = get(app, &format!("/{code}")).await;
+        let home = get(app, &memecatch_server::pages::home::localized(code, "/")).await;
         assert_eq!(home.status, StatusCode::OK, "/{code}");
         let run = longest_korean_run(&visible_text(&home.body));
         if run >= 10 {
@@ -405,7 +405,7 @@ async fn edition_home_db_links_resolve_and_say_nothing_in_korean() {
     assert!(failures.is_empty(), "{failures:?}");
     assert!(
         checked >= 1,
-        "the seeded English translation is linked from /en"
+        "the seeded English translation is linked from /"
     );
 }
 

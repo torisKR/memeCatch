@@ -1,5 +1,5 @@
 //! `GET /{locale}/search` (`app/[locale]/search/page.tsx`): the Korean
-//! search (`searchMemes`, this year's trending memes) shown in an edition.
+//! search plus title and alias matches in the English edition.
 //! A result with a reviewed translation (`getLocalizedSearchMemesResult`)
 //! is that translation's card; any other is the Korean card, marked as the
 //! Korean original. Never indexed.
@@ -129,18 +129,23 @@ struct Body {
     markup: Markup,
 }
 
-/// One card of a grid: the translation's when there is one, else the Korean
-/// card under the "Korean original" label, in Korean.
-fn cell(code: &str, copy: &Copy, item: &Item, translation: Option<&LocalizedMeme>) -> Markup {
-    let card = match translation {
-        Some(meme) => meme_card::card_priority(
+fn destination<'a>(
+    code: &str,
+    item: &'a Item,
+    translation: Option<&'a LocalizedMeme>,
+) -> (&'a meme_card::CardMeme, String) {
+    match translation {
+        Some(meme) => (
             &meme.card,
-            Some(&localized(code, &meme_path(&meme.short_id, &meme.slug))),
-            false,
-            code,
+            localized(code, &meme_path(&meme.short_id, &meme.slug)),
         ),
-        None => meme_card::card_priority(&item.meme, Some(&item.meme.path()), false, code),
-    };
+        None => (&item.meme, item.meme.path()),
+    }
+}
+
+fn cell(code: &str, copy: &Copy, item: &Item, translation: Option<&LocalizedMeme>) -> Markup {
+    let (meme, href) = destination(code, item, translation);
+    let card = meme_card::card_priority(meme, Some(&href), false, code);
     html! {
         li class="min-w-0" {
             div lang=[translation.is_none().then_some("ko")] class="flex h-full flex-col gap-2" {
@@ -174,8 +179,13 @@ async fn translations(
         .ok()
 }
 
-async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body> {
-    let results = if query.is_empty() {
+async fn lookup(
+    state: &AppState,
+    code: &'static str,
+    query: &str,
+    trending: &[Item],
+) -> Option<(Vec<Item>, Option<HashMap<String, LocalizedMeme>>)> {
+    let mut originals = if query.is_empty() {
         Vec::new()
     } else {
         match search::search_memes(&state.db, query).await {
@@ -186,9 +196,59 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
             }
         }
     };
-    let trending = search::trending(&state.db).await;
-    let all: Vec<&Item> = results.iter().chain(&trending).collect();
+    let mut results = if code == "en" && !query.is_empty() && query.encode_utf16().count() <= 120 {
+        search::english_matches(&state.db, query)
+            .await
+            .inspect_err(|error| tracing::warn!(%error, "English title lookup failed"))
+            .unwrap_or_default()
+    } else {
+        Vec::new()
+    };
+    let all: Vec<&Item> = results.iter().chain(&originals).chain(trending).collect();
     let translated = translations(state, code, &all).await;
+    // A rejected translation must never cause its original to appear for an English-only match.
+    let reviewed = |item: &Item| {
+        translated
+            .as_ref()
+            .is_some_and(|map| map.contains_key(&item.meme.short_id))
+    };
+    results.retain(reviewed);
+    if code == "en" {
+        originals.sort_by_key(|item| !reviewed(item));
+    }
+    results.extend(originals);
+    let mut seen = std::collections::HashSet::new();
+    results.retain(|item| seen.insert(item.key()));
+    results.truncate(search::LIMIT);
+    Some((results, translated))
+}
+
+pub async fn english_suggestions(State(state): State<AppState>, request: Request) -> Response {
+    let query = search::query_of(request.uri().query());
+    if query.is_empty() || query.encode_utf16().count() > 64 {
+        return axum::Json(json!([])).into_response();
+    }
+    let Some((results, translations)) = lookup(&state, "en", &query, &[]).await else {
+        return StatusCode::SERVICE_UNAVAILABLE.into_response();
+    };
+    let items = results
+        .iter()
+        .take(6)
+        .map(|item| {
+            let translation = translations
+                .as_ref()
+                .and_then(|map| map.get(&item.meme.short_id));
+            let (meme, href) = destination("en", item, translation);
+            json!({ "short_id": meme.short_id, "title": meme.title, "summary": meme.summary,
+                "category": meme.category, "href": href })
+        })
+        .collect::<Vec<_>>();
+    axum::Json(items).into_response()
+}
+
+async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body> {
+    let trending = search::trending(&state.db).await;
+    let (results, translated) = lookup(state, code, query, &trending).await?;
     let empty = HashMap::new();
     let by_id = translated.as_ref().unwrap_or(&empty);
     let localized_results = translated.as_ref().map(|items| {
@@ -256,7 +316,12 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
         results: results.len(),
         trending_titles: trending
             .iter()
-            .map(|item| item.meme.title.clone())
+            .map(|item| {
+                by_id
+                    .get(&item.meme.short_id)
+                    .map_or(&item.meme.title, |m| &m.title)
+                    .clone()
+            })
             .collect(),
         markup,
     })
@@ -290,6 +355,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         "query": query,
         "results": body.results,
         "body": format!("/_axum/{code}/search/body"),
+        "suggestions": (code == "en").then_some("/_axum/en/search/suggestions"),
     });
     let main = html! {
         main class="mx-auto max-w-site px-4 pb-14 pt-6" data-search-page=(config) {

@@ -73,15 +73,14 @@ fn strip_share_prefix(value: &str) -> String {
     format!("{stripped}{suffix}")
 }
 
-/// `localizePath`: Korean unprefixed, any other language as the first segment.
+/// The English home is the root. Korean deep links keep their original paths.
 fn localize_path(value: &str, code: &str) -> String {
     let unprefixed = strip_share_prefix(&strip_locale_path(value));
     let (pathname, suffix) = split_path(&unprefixed);
-    if code == DEFAULT_LOCALE {
-        return format!("{pathname}{suffix}");
-    }
     if pathname == "/" {
-        format!("/{code}{suffix}")
+        format!("{}{suffix}", crate::pages::home::localized(code, "/"))
+    } else if code == DEFAULT_LOCALE {
+        format!("{pathname}{suffix}")
     } else {
         format!("/{code}{pathname}{suffix}")
     }
@@ -95,7 +94,7 @@ fn is_localized_static_path(value: &str) -> bool {
 /// `localizedStaticPath`: a prefix only where that page exists in the language.
 pub fn localized_static_path(value: &str, code: &str) -> String {
     let unprefixed = strip_locale_path(value);
-    if is_seo_content_locale(code) && is_localized_static_path(&unprefixed) {
+    if is_seo_route_locale(code) && is_localized_static_path(&unprefixed) {
         localize_path(&unprefixed, code)
     } else {
         unprefixed
@@ -160,6 +159,10 @@ fn rankings_destination(value: &str, code: &str) -> Option<String> {
 /// `None` when the frame changes language in place.
 pub fn locale_destination(path_and_query: &str, code: &str) -> Option<String> {
     let without_lang = without_lang_query(path_and_query);
+    // The login form can change language in place without losing the return path.
+    if without_lang.split(['?', '#']).next() == Some("/login") && matches!(code, "en" | "ko") {
+        return None;
+    }
     if let Some(rankings) = rankings_destination(&without_lang, code) {
         return Some(rankings);
     }
@@ -168,7 +171,10 @@ pub fn locale_destination(path_and_query: &str, code: &str) -> Option<String> {
         return (had_prefix || without_lang != path_and_query).then_some(pathname);
     }
     if code == DEFAULT_LOCALE {
-        return Some(pathname);
+        if without_lang.split(['?', '#']).next() == Some(crate::pages::documents::texting::PATH) {
+            return Some("/guides".into());
+        }
+        return Some(localized_static_path(&without_lang, code));
     }
     if is_localized_static_path(&pathname) {
         return Some(localized_static_path(&pathname, code));
@@ -186,10 +192,7 @@ mod tests {
 
     #[test]
     fn sends_a_global_switch_to_the_guaranteed_home() {
-        assert_eq!(
-            dest("/memes/abc-original-slug", "en").as_deref(),
-            Some("/en")
-        );
+        assert_eq!(dest("/memes/abc-original-slug", "en").as_deref(), Some("/"));
         assert_eq!(
             dest("/en/memes/abc-translated-slug", "ja").as_deref(),
             Some("/ja")
@@ -202,7 +205,7 @@ mod tests {
             dest("/en/memes/abc-translated-slug", "ko").as_deref(),
             Some("/memes/abc-translated-slug")
         );
-        assert_eq!(dest("/pricing", "en").as_deref(), Some("/en"));
+        assert_eq!(dest("/pricing", "en").as_deref(), Some("/"));
     }
 
     #[test]
@@ -215,10 +218,10 @@ mod tests {
             dest("/search?q=%EC%9B%90%EC%98%81", "en").as_deref(),
             Some("/en/search?q=%EC%9B%90%EC%98%81")
         );
-        assert_eq!(dest("/?lang=ko", "en").as_deref(), Some("/en"));
+        assert_eq!(dest("/?lang=ko", "en").as_deref(), Some("/"));
         assert_eq!(
             dest("/?campaign=fall&lang=ko&q=memes", "en").as_deref(),
-            Some("/en?campaign=fall&q=memes")
+            Some("/?campaign=fall&q=memes")
         );
         assert_eq!(
             dest("/products?tab=saved&lang=ko", "th").as_deref(),
@@ -228,9 +231,13 @@ mod tests {
 
     #[test]
     fn homes_static_pages_and_ui_only_languages() {
-        assert_eq!(dest("/", "en").as_deref(), Some("/en"));
+        assert_eq!(dest("/login?next=%2Fen", "ko"), None);
+        assert_eq!(dest("/login?next=%2Fko", "en"), None);
+        assert_eq!(dest("/?from=a", "ko").as_deref(), Some("/ko?from=a"));
+        assert_eq!(dest("/ko", "en").as_deref(), Some("/"));
+        assert_eq!(dest("/", "en").as_deref(), Some("/"));
         assert_eq!(dest("/ja", "zh").as_deref(), Some("/zh"));
-        assert_eq!(dest("/zh-tw", "ko").as_deref(), Some("/"));
+        assert_eq!(dest("/zh-tw", "ko").as_deref(), Some("/ko"));
         assert_eq!(dest("/explore", "ko").as_deref(), Some("/explore"));
         assert_eq!(dest("/meme-cards", "en").as_deref(), Some("/en/meme-cards"));
         assert_eq!(dest("/en/meme-cards", "ko").as_deref(), Some("/meme-cards"));
@@ -273,7 +280,7 @@ mod tests {
 
     #[test]
     fn static_paths_and_homes() {
-        assert_eq!(localized_static_path("/", "en"), "/en");
+        assert_eq!(localized_static_path("/", "en"), "/");
         assert_eq!(localized_static_path("/search", "ja"), "/ja/search");
         assert_eq!(localized_static_path("/search", "ar"), "/search");
         assert_eq!(

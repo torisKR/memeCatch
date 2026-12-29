@@ -262,7 +262,7 @@ fn content_hash(content: &str) -> String {
 
 pub fn router(state: &AppState) -> Router<AppState> {
     let pages = admin::routes(Routes::new(state))
-        .add("page-home", "/", get(home::page))
+        .add("page-home", "/ko", get(home::page))
         .add_all(
             "page-locale-home",
             &home::edition::PATHS.map(str::to_owned),
@@ -330,6 +330,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
             "page-editorial",
             "/editorial",
             get(documents::editorial::page),
+        )
+        .add(
+            "page-guide",
+            documents::texting::PATH,
+            get(documents::texting::page),
         )
         .add("page-guides", "/guides", get(documents::guides::list))
         .add(
@@ -415,6 +420,11 @@ pub fn router(state: &AppState) -> Router<AppState> {
             "page-search",
             "/_axum/search/suggestions",
             get(search::suggestions),
+        )
+        .add(
+            "page-locale-search",
+            "/_axum/en/search/suggestions",
+            get(locale_search::english_suggestions),
         )
         .add_all(
             "page-locale-search",

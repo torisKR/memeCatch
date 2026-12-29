@@ -163,7 +163,7 @@ pub async fn index(State(state): State<AppState>, request: Request) -> Response 
         main class="mx-auto max-w-3xl px-4 pb-16 pt-8" {
             (json_ld::collection_page(site, INDEX_TITLE, Some(INDEX_DESCRIPTION), "/collections", items.len(), 0, &items))
             nav aria-label="브레드크럼" class="text-sm text-muted" {
-                a class="hover:text-foreground" href="/" { "홈" }
+                a class="hover:text-foreground" href="/ko" { "홈" }
                 " " span aria-hidden="true" { "›" } " 분류"
             }
             h1 class="page-title mt-3" { (kit::lead(Icon::Compass, "분류로 찾기")) }
@@ -296,7 +296,7 @@ pub async fn list(
                 (json_ld::collection_page(site, &collection.title, Some(&collection.description), &path, cards.len(), 0, &items))
             }
             nav aria-label="브레드크럼" class="text-sm text-muted" {
-                a class="hover:text-foreground" href="/" { "홈" }
+                a class="hover:text-foreground" href="/ko" { "홈" }
                 " " span aria-hidden="true" { "›" } " "
                 a class="hover:text-foreground" href="/collections" { "분류" }
             }

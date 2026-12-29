@@ -21,7 +21,7 @@ test.use({ serviceWorkers: "block" });
 test.describe("the home frame", () => {
   test("the tablet chat button leaves the menu and the reading area clear", async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
-    await open(page, "/");
+    await open(page, "/ko");
     const menu = page.getByRole("button", { name: "메뉴", exact: true });
     const chat = page.getByRole("button", { name: "밈캐치 챗봇 열기" });
     await expect(chat).toBeInViewport();
@@ -37,7 +37,7 @@ test.describe("the home frame", () => {
   });
 
   test("heading, menu, chat and the language switch to an edition", async ({ page }) => {
-    await open(page, "/");
+    await open(page, "/ko");
     // The marked word turns through the parts of a meme document (ui/motion.js).
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^그 밈, (왜 웃길까|무슨 뜻일까|언제 쓸까|왜 유행할까)\?$/);
     const menu = page.getByRole("button", { name: "메뉴", exact: true });
@@ -60,7 +60,7 @@ test.describe("the home frame", () => {
 
 test.describe("the home search", () => {
   test("searches what is typed", async ({ page }) => {
-    await open(page, "/");
+    await open(page, "/ko");
     const box = main(page).getByRole("searchbox", { name: "밈 찾기" });
     await expect(box).toHaveAttribute("placeholder", "밈 이름이나 대사로 찾기");
     await box.fill("패리티");
@@ -72,7 +72,7 @@ test.describe("the home search", () => {
 test.describe("the TV and card viewer", () => {
   test("the dial follows the category links even with motion reduced", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await open(page, "/");
+    await open(page, "/ko");
     const dial = main(page).locator("[data-tv]");
     const link = dial.getByRole("link");
     await expect(dial.locator("canvas")).toHaveCount(0);
@@ -91,7 +91,7 @@ test.describe("the TV and card viewer", () => {
   });
 
   test("the viewer follows the actual recent list and gives focus back on close", async ({ page }) => {
-    await open(page, "/");
+    await open(page, "/ko");
     const links = recent(page).locator("a[data-meme-card]");
     const trigger = recent(page).getByRole("button", { name: "한 장씩 보기" });
     const next = links.nth(1);
@@ -111,7 +111,7 @@ test.describe("the TV and card viewer", () => {
 
 test.describe("the recent memes", () => {
   test("six cards at most, each opening its document, and the whole list one link away", async ({ page }) => {
-    await open(page, "/");
+    await open(page, "/ko");
     const cards = recent(page).locator("a[data-meme-card]");
     const count = await cards.count();
     expect(count).toBeGreaterThan(0);
@@ -130,7 +130,7 @@ test.describe("the recent memes", () => {
 
 test.describe("the ways in", () => {
   test("the category hubs and the timeline, and no closed page", async ({ page }) => {
-    await open(page, "/");
+    await open(page, "/ko");
     const entry = page.getByRole("region", { name: "분류", exact: true });
     const links = entry.getByRole("link");
     await expect(links).toHaveText(HUBS.map(([label]) => label));
@@ -144,7 +144,7 @@ test.describe("the ways in", () => {
   });
 
   test("how the site is made links the editorial policy and the editor", async ({ page }) => {
-    await open(page, "/");
+    await open(page, "/ko");
     const how = page.getByRole("region", { name: "이렇게 만듭니다" });
     await expect(how.getByRole("link", { name: "편집 원칙" })).toHaveAttribute("href", "/editorial");
     await how.getByRole("link", { name: "편집자 소개" }).click();
@@ -153,13 +153,17 @@ test.describe("the ways in", () => {
 });
 
 test.describe("the edition hint", () => {
-  test("a saved language with a home of its own goes there; Korean stays", async ({ page, context, baseURL }) => {
+  test("a saved home language wins over the English default", async ({ page, context, baseURL }) => {
     await context.addCookies([{ name: "memecatch_locale", value: "ja", url: baseURL }]);
     await page.goto("/?utm_source=x", { waitUntil: "commit" });
     await expect(page).toHaveURL(/\/ja\?utm_source=x$/);
     await context.addCookies([{ name: "memecatch_locale", value: "ko", url: baseURL }]);
     await open(page, "/");
+    await expect(page).toHaveURL(/\/ko$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+    await main(page).locator('a[hreflang|="en"][href="/"]').click();
     await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await context.addCookies([{ name: "memecatch_locale", value: "fr", url: baseURL }]);
     await open(page, "/");
     await expect(page).toHaveURL(/\/$/);
@@ -167,10 +171,12 @@ test.describe("the edition hint", () => {
 });
 
 test.describe("an edition's home", () => {
-  test("says nothing in Korean, searches in its language and links its translations", async ({ page }) => {
-    await open(page, "/en");
+  test("opens in English, explains Korean phrases and searches its translations", async ({ page }) => {
+    await open(page, "/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Korean memes, from the original scene.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Korean memes, explained.");
+    await main(page).getByText("Bring it on!", { exact: false }).first().click();
+    await expect(main(page).getByText("deuruwa")).toBeVisible();
     // No run of Korean in the page's own text (AC-L3-06).
     expect(await main(page).evaluate((element) => /[가-힣]{10}/.test(element.innerText))).toBe(false);
     await expect(main(page).getByRole("link", { name: "All translated memes" })).toHaveAttribute("href", "/en/explore");

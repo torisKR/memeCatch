@@ -115,7 +115,7 @@ for (const path of PAGES) {
       await expect(nav).toBeVisible();
       await expect(nav.getByRole("link")).toHaveText(["홈", "이번 주", "찾기", "MY"]);
       expect(await nav.getByRole("link").evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toEqual([
-        "/", "/weekly", "/explore", "/my",
+        "/ko", "/weekly", "/explore", "/my",
       ]);
       await expect(nav.locator('[aria-current="page"]')).toHaveCount(0);
     });

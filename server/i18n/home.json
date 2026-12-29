@@ -73,10 +73,10 @@
     },
     "en": {
       "front": {
-        "title": "Korean memes, from the original scene.",
-        "lede": "What a meme means, where it came from and whether it is still fine to use, checked against its sources.",
+        "title": "Korean memes, explained.",
+        "lede": "Get the joke behind a K-pop clip, a drama quote or a Korean comment. See where it started and when to use it.",
         "searchLabel": "Search memes",
-        "searchPlaceholder": "Meme name or phrase",
+        "searchPlaceholder": "Search in English or Korean",
         "searchButton": "Search",
         "recent": "Recently explained memes",
         "recentAll": "See all",
@@ -128,7 +128,7 @@
         "siteName": "MemeCatch",
         "defaultTitle": "MemeCatch — Korean Memes Explained",
         "titleTemplate": "%s | MemeCatch",
-        "description": "Understand Korean memes, slang, and challenges: what they mean, where they came from, and whether they are still safe to use.",
+        "description": "Explore K-memes in English. Learn what Korean slang, K-pop challenges and drama quotes mean, where they started and how people use them.",
         "homeName": "MemeCatch",
         "glossaryName": "MemeCatch Korean Meme Dictionary",
         "glossaryDescription": "A glossary of Korean memes, slang, and challenges from the 1990s to today.",

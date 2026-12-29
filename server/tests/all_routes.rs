@@ -65,8 +65,8 @@ async fn css_name() -> String {
 /// One request per route id that the route answers itself.
 fn samples(css_name: &str) -> Vec<(&'static str, &'static str, String)> {
     let fixed = [
-        ("page-home", "GET", "/"),
-        ("page-locale-home", "GET", "/en"),
+        ("page-home", "GET", "/ko"),
+        ("page-locale-home", "GET", "/"),
         ("page-locale-explore", "GET", "/en/explore"),
         ("page-locale-search", "GET", "/en/search"),
         ("page-locale-meme", "GET", "/en/memes/zzzzzzzz-no-such-meme"),

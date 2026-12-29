@@ -186,7 +186,7 @@ async fn sitemap_pages_have_unique_metadata_and_accessible_images() {
             }
         }
 
-        if matches!(path, "" | "/en" | "/ja" | "/zh" | "/zh-tw") {
+        if matches!(path, "/ko" | "/" | "/ja" | "/zh" | "/zh-tw") {
             home_count += 1;
             let prefix = "hreflang=\"";
             let alternates = |markup: &str| -> Vec<String> {
@@ -198,12 +198,12 @@ async fn sitemap_pages_have_unique_metadata_and_accessible_images() {
                     .collect()
             };
             let expected = [
-                ("ko", ""),
-                ("en", "/en"),
+                ("ko", "/ko"),
+                ("en", "/"),
                 ("ja", "/ja"),
                 ("zh-Hans", "/zh"),
                 ("zh-Hant", "/zh-tw"),
-                ("x-default", "/en"),
+                ("x-default", "/"),
             ]
             .map(|(lang, localized)| format!("{lang}\" href=\"{SITE}{localized}\""));
             assert_eq!(alternates(head), expected, "HTML on {path}");
@@ -254,7 +254,7 @@ async fn sitemap_pages_have_unique_metadata_and_accessible_images() {
     );
     assert_eq!(webpage["author"]["@type"], "Person");
 
-    let home = document_schemas(&get(app, "/").await.body);
+    let home = document_schemas(&get(app, "/ko").await.body);
     let website = home
         .iter()
         .find(|schema| schema["@type"] == "WebSite")
@@ -264,7 +264,7 @@ async fn sitemap_pages_have_unique_metadata_and_accessible_images() {
         .find(|schema| schema["@type"] == "Organization")
         .unwrap();
     assert_eq!(website["name"], "밈캐치");
-    assert_eq!(website["url"], SITE);
+    assert_eq!(website["url"], format!("{SITE}/ko"));
     assert_eq!(organization["name"], "밈캐치");
     assert_eq!(organization["url"], SITE);
     assert_eq!(organization["logo"], format!("{SITE}/icons/icon-512.png"));
@@ -283,7 +283,7 @@ async fn lists_and_sitemap_show_only_publishable() {
     seed().await;
     let app = app(&[]).await;
 
-    for path in ["/sitemap.xml", "/memes", "/explore?sort=recent", "/"] {
+    for path in ["/sitemap.xml", "/memes", "/explore?sort=recent", "/ko"] {
         let reply = get(app, path).await;
         assert_eq!(reply.status, StatusCode::OK, "{path}");
         for n in [1, 2, 3, 4, 5, 6, 7, 8, 12, 13, 14, 17] {
@@ -292,7 +292,7 @@ async fn lists_and_sitemap_show_only_publishable() {
                 "{path} exposed l2gate{n:02}"
             );
         }
-        if path == "/" {
+        if path == "/ko" {
             // Home recommendations exclude red and take at most two of one
             // category in a row (AC-L3-02): the seed's phrases share one.
             assert!(
@@ -921,7 +921,7 @@ async fn red_meme_is_never_recommended_on_locale_home_or_related() {
           cross join public.tags t where m.short_id in ('l2gate09','l2gate10','l2gate11','l2gate18')
           and t.name in ('Q1 related a','Q1 related b');", reviewer.id)).await;
     let app = app(&[]).await;
-    let home = get(app, "/en").await;
+    let home = get(app, "/").await;
     assert!(home.body.contains("/en/memes/l2gate10-"));
     assert!(!home.body.contains("/en/memes/l2gate09-"));
     let related = get(app, "/memes/l2gate10-renewal-l2-10").await;
@@ -1158,4 +1158,132 @@ async fn accepting_a_new_public_source_stamps_the_content_review_date() {
         "delete from public.media_sources where id='{source}';"
     ))
     .await;
+}
+
+#[tokio::test]
+async fn english_landing_preserves_explicit_editions_and_saved_korean() {
+    let _db = DB.lock().await;
+    let app = app(&[]).await;
+    let home = get(app, "/?from=test").await;
+    assert_eq!(home.status, StatusCode::OK);
+    assert_eq!(home.header("content-language"), Some("en"));
+    assert!(home.header("cache-control").unwrap().contains("no-store"));
+    for marker in [
+        r#"<html lang="en""#,
+        r#"<link rel="canonical" href="https://memes.example/""#,
+        r#"value="ko" data-dest="/ko?from=test""#,
+        r#"action="/en/search""#,
+        r#"href="/en/explore""#,
+        r#"id="starter""#,
+        "ohiryeo joa",
+        "Bring it on!",
+    ] {
+        assert!(home.body.contains(marker), "missing {marker}");
+    }
+    for code in ["ko", "ja", "zh", "zh-tw"] {
+        let cookie = format!("memecatch_locale={code}");
+        let response = send(
+            app,
+            "GET",
+            "/?from=test",
+            &[("cookie", &cookie)],
+            Body::empty(),
+        )
+        .await;
+        assert_eq!(response.status, StatusCode::FOUND);
+        assert_eq!(
+            response.header("location").unwrap(),
+            format!("/{code}?from=test")
+        );
+        assert!(
+            response
+                .header("cache-control")
+                .unwrap()
+                .contains("no-store")
+        );
+    }
+    assert!(home.body.contains(r#"href="/login?next=%2F""#));
+    let login = get(app, "/login?next=%2Fen%2Fexplore").await;
+    assert_eq!(login.header("content-language"), Some("en"));
+    assert!(login.body.contains("Welcome back"));
+    assert!(login.body.contains(r#"name="next" value="/en/explore""#));
+    assert!(login.body.contains("data-login-copy"));
+    let signup = get(app, "/login?tab=signup&next=%2F").await;
+    assert!(signup.body.contains("Welcome to MemeCatch"));
+    assert!(
+        signup
+            .body
+            .contains("12+ characters with a letter and a number")
+    );
+    assert!(signup.body.contains("Enter your email address."));
+    let guide = get(app, "/en/guides/korean-texting").await;
+    assert_eq!(guide.status, StatusCode::OK);
+    assert_eq!(guide.header("content-language"), Some("en"));
+    for marker in [
+        r#"href="https://memes.example/en/guides/korean-texting""#,
+        r#""@type":"Article""#,
+        r#""inLanguage":"en""#,
+        "What do ㅋㅋ and ㅎㅎ mean in Korean texts?",
+        "Sources and editing",
+        r#"href="/about#editor""#,
+    ] {
+        assert!(guide.body.contains(marker), "missing {marker}");
+    }
+    assert!(!guide.body.contains("adsbygoogle"));
+    let sitemap = get(app, "/sitemap.xml").await;
+    assert!(
+        sitemap
+            .body
+            .contains("<loc>https://memes.example/en/guides/korean-texting</loc>")
+    );
+    assert!(!sitemap.body.contains("<loc>https://memes.example/en</loc>"));
+    let legacy = get(app, "/en?ref=test").await;
+    assert_eq!(legacy.status, StatusCode::PERMANENT_REDIRECT);
+    assert_eq!(legacy.header("location"), Some("/?ref=test"));
+    assert!(!home.body.contains(r#"href="/en""#));
+    let english = send(
+        app,
+        "GET",
+        "/",
+        &[("cookie", "memecatch_locale=en")],
+        Body::empty(),
+    )
+    .await;
+    assert_eq!(english.header("content-language"), Some("en"));
+    let korean = send(
+        app,
+        "GET",
+        "/ko",
+        &[("cookie", "memecatch_locale=en")],
+        Body::empty(),
+    )
+    .await;
+    assert_eq!(korean.header("content-language"), Some("ko"));
+    assert!(korean.body.contains(r#"value="en" data-dest="/""#));
+    assert!(korean.body.contains(r#"action="/search""#));
+}
+
+#[tokio::test]
+async fn english_names_and_aliases_use_only_public_translations() {
+    let _db = DB.lock().await;
+    seed().await;
+    exec("update public.meme_translations set title='Even Better', aliases=array['Ohiryeo Joa'], description=repeat('a',249)
+          where meme_id = (select id from public.memes where short_id='l2gate10');").await;
+    let app = app(&[]).await;
+    let target = "/en/memes/l2gate10-renewal-l2-10-en";
+    let first = get(app, "/en/search?q=EVEN+better").await;
+    assert!(first.body.contains(target), "title search");
+    let typed = get(app, "/_axum/en/search/body?q=ohiryeo").await;
+    assert_eq!(body(&typed)["results"], 1);
+    assert!(body(&typed)["html"].as_str().unwrap().contains(target));
+    let suggestions = get(app, "/_axum/en/search/suggestions?q=ohiryeo").await;
+    assert_eq!(body(&suggestions)[0]["href"], target);
+    assert_eq!(body(&suggestions)[0]["title"], "Even Better");
+    assert_eq!(get(app, target).await.status, StatusCode::OK);
+    exec("update public.meme_translations set status='stale' where meme_id = (select id from public.memes where short_id='l2gate10');").await;
+    let hidden = get(app, "/_axum/en/search/suggestions?q=ohiryeo").await;
+    assert_eq!(body(&hidden), json!([]));
+    let hidden = get(app, "/_axum/en/search/body?q=ohiryeo").await;
+    assert_eq!(body(&hidden)["results"], 0);
+    cleanup().await;
 }

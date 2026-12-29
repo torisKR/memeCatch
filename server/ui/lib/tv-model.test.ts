@@ -35,6 +35,9 @@ describe("the receiver", () => {
     expect(dials[1].parent?.name).toBe("volume");
     dials[0].rotation.z += 0.45;
     expect(dials[1].rotation.z).toBe(0);
+    const laugh = props.getObjectByName("LOL")!;
+    expect(laugh.children).toHaveLength(3);
+    expect((laugh.children[1] as Mesh).geometry.attributes.position.array.every(Number.isFinite)).toBe(true);
     expect(props.parent).toBe(scene);
     expect(cabinet.parent).toBe(scene);
     scene.traverse((node) => {

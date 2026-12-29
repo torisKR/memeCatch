@@ -105,7 +105,7 @@ const bindAuthForm = (() => {
     }));
 
   // The login page's copy in the language the frame shows (login.js keeps
-  // it current); Korean until the language changes.
+  // it current).
   const loginCopy = () => document.pageCopy ?? {
     loginSubmit: "로그인", loginPending: "로그인 중…", signupSubmit: "가입하고 시작하기", signupPending: "가입 중…",
   };
@@ -139,9 +139,9 @@ const bindAuthForm = (() => {
       const password = String(data.get("password") ?? "");
       const next = sameSitePath(String(data.get("next") ?? "/"));
       const fieldErrors = {};
-      if (!email) fieldErrors.email = "이메일을 입력해 주세요";
-      else if (!EMAIL_RE.test(email)) fieldErrors.email = "이메일 형식이 맞지 않아요";
-      if (!password) fieldErrors.password = "비밀번호를 입력해 주세요";
+      if (!email) fieldErrors.email = loginCopy().emailRequired ?? "이메일을 입력해 주세요";
+      else if (!EMAIL_RE.test(email)) fieldErrors.email = loginCopy().emailInvalid ?? "이메일 형식이 맞지 않아요";
+      if (!password) fieldErrors.password = loginCopy().passwordRequired ?? "비밀번호를 입력해 주세요";
       if (Object.keys(fieldErrors).length > 0) return { fieldErrors, values: { email } };
       const response = await postJson("/api/auth/sign-in/email", { email, password }).catch(() => null);
       if (!response?.ok) {
@@ -149,9 +149,9 @@ const bindAuthForm = (() => {
         // sent the mail again (routes/better_auth/sign_in.rs).
         const code = response?.status === 403 ? (await response.json().catch(() => null))?.code : null;
         if (code === "EMAIL_NOT_VERIFIED") {
-          return { formError: "아직 이메일 확인 전이에요. 확인 메일의 링크를 연 뒤 로그인해 주세요. 메일은 로그인할 때 다시 보내 드려요(10분에 한 번).", values: { email } };
+          return { formError: loginCopy().emailUnverified ?? "아직 이메일 확인 전이에요. 확인 메일의 링크를 연 뒤 로그인해 주세요. 메일은 로그인할 때 다시 보내 드려요(10분에 한 번).", values: { email } };
         }
-        return { formError: "이메일 또는 비밀번호가 맞지 않아요", values: { email } };
+        return { formError: loginCopy().loginFailed ?? "이메일 또는 비밀번호가 맞지 않아요", values: { email } };
       }
       // The place a sign-up kept has been reached (or replaced).
       storage.remove("localStorage", SIGNUP_NEXT_KEY);
@@ -170,18 +170,18 @@ const bindAuthForm = (() => {
       const email = String(data.get("email") ?? "").trim();
       const password = String(data.get("password") ?? "");
       const fieldErrors = {};
-      if (nickname.length < 2 || nickname.length > 20) fieldErrors.nickname = "닉네임은 2~20자로 지어 주세요";
-      if (!email) fieldErrors.email = "이메일을 입력해 주세요";
-      else if (!EMAIL_RE.test(email)) fieldErrors.email = "이메일 형식이 맞지 않아요";
-      else if (blockedPublicEmail(email)) fieldErrors.email = "가입할 수 없는 이메일 도메인이에요";
-      if (!STRONG_PASSWORD_RE.test(password)) fieldErrors.password = WEAK_PASSWORD;
+      if (nickname.length < 2 || nickname.length > 20) fieldErrors.nickname = loginCopy().nicknameInvalid ?? "닉네임은 2~20자로 지어 주세요";
+      if (!email) fieldErrors.email = loginCopy().emailRequired ?? "이메일을 입력해 주세요";
+      else if (!EMAIL_RE.test(email)) fieldErrors.email = loginCopy().emailInvalid ?? "이메일 형식이 맞지 않아요";
+      else if (blockedPublicEmail(email)) fieldErrors.email = loginCopy().emailBlocked ?? "가입할 수 없는 이메일 도메인이에요";
+      if (!STRONG_PASSWORD_RE.test(password)) fieldErrors.password = loginCopy().passwordWeak ?? WEAK_PASSWORD;
       if (Object.keys(fieldErrors).length > 0) return { fieldErrors, values: { email, nickname } };
       await postJson("/api/auth/sign-up/email", { email, password, name: nickname }).catch(() => undefined);
       await postJson("/api/auth/sign-out", {}).catch(() => undefined);
       const next = sameSitePath(String(data.get("next") ?? "/"));
       if (next !== "/") kept.put(SIGNUP_NEXT_KEY, next);
       return {
-        notice: "가입 요청을 접수했어요. 가입 가능한 이메일이면 확인 메일을 보내요. 메일의 링크(1시간 동안 유효)를 열면 로그인할 수 있어요.",
+        notice: loginCopy().signupNotice ?? "가입 요청을 접수했어요. 가입 가능한 이메일이면 확인 메일을 보내요. 메일의 링크(1시간 동안 유효)를 열면 로그인할 수 있어요.",
         values: { email, nickname },
       };
     },

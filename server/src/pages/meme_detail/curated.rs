@@ -128,7 +128,7 @@ impl Curated {
         html! {
             article class="mx-auto w-full max-w-3xl px-4 py-10 text-foreground" {
                 nav class="text-sm" {
-                    a class="underline-offset-4 hover:underline" href="/" { "밈캐치" }
+                    a class="underline-offset-4 hover:underline" href="/ko" { "밈캐치" }
                 }
                 header class="mt-6 border-b border-border pb-8" {
                     p class="text-sm font-bold text-accent-text" { (safety.label()) " · " (self.origin_year) }

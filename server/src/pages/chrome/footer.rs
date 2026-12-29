@@ -138,13 +138,23 @@ fn tabs(frame: &Frame) -> [Tab; 4] {
             false,
             current_path == "/" || current_path == "/index",
         ),
-        tab(
-            "/weekly".to_owned(),
-            week,
-            NEWSPAPER_ICON,
-            false,
-            target_active("/weekly"),
-        ),
+        if code == "en" {
+            tab(
+                "/en/search".to_owned(),
+                "Search",
+                super::header::SEARCH_ICON,
+                false,
+                target_active("/search"),
+            )
+        } else {
+            tab(
+                "/weekly".to_owned(),
+                week,
+                NEWSPAPER_ICON,
+                false,
+                target_active("/weekly"),
+            )
+        },
         tab(
             explore.clone(),
             find,

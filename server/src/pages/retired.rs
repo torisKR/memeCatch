@@ -151,7 +151,7 @@ pub(crate) fn decision(pathname: &str) -> Option<Decision> {
     }
     let route = prefix.unwrap_or("ko");
     Some(match (route, product) {
-        ("en", true) => Decision::Redirect("/en"),
+        ("en", true) => Decision::Redirect("/"),
         ("en", false) => Decision::Gone {
             locale: "en",
             route: "en",
@@ -193,7 +193,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     // before routing (`standalone::redirects`); a file name is not a page.
     let before_proxy = (pathname.len() > 1 && pathname.ends_with('/'))
         || crate::next_rules::has_skipped_ending(&pathname)
-        || decision(&pathname) == Some(Decision::Redirect("/en"));
+        || decision(&pathname) == Some(Decision::Redirect("/"));
     let Some(decision) = decision(&pathname).filter(|_| !before_proxy) else {
         return crate::fallback::not_found(&state, &request);
     };
@@ -569,7 +569,7 @@ mod tests {
         assert_eq!(decision("/products"), gone("ko", "ko"));
         assert_eq!(decision("/products/abc/"), gone("ko", "ko"));
         assert_eq!(decision("/go/products/x"), gone("ko", "ko"));
-        assert_eq!(decision("/en/products/x"), Some(Decision::Redirect("/en")));
+        assert_eq!(decision("/en/products/x"), Some(Decision::Redirect("/")));
         assert_eq!(decision("/en/go/products"), gone("en", "en"));
         assert_eq!(decision("/zh-tw/products"), gone("ko", "zh-tw"));
         assert_eq!(decision("/zh/go/products/a"), gone("ko", "zh"));

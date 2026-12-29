@@ -1,4 +1,4 @@
-//! `GET /{locale}`: a translated edition's home. The same page as `/` in
+//! `GET /` defaults to English. Each edition mirrors `/ko` in
 //! the edition's language (02-plan §6.1), with the newest reviewed
 //! translations (`getLocalizedFeaturedMemes`) in place of the Korean-only
 //! weekly issue and category hubs. It links only those translations: a
@@ -27,7 +27,7 @@ use crate::routes::public::localized::{LocalizedMeme, featured};
 
 /// `SEO_CONTENT_LOCALES`, and the path of each edition's home.
 pub const EDITIONS: [&str; 4] = ["en", "ja", "zh", "zh-tw"];
-pub const PATHS: [&str; 4] = ["/en", "/ja", "/zh", "/zh-tw"];
+pub const PATHS: [&str; 4] = ["/", "/ja", "/zh", "/zh-tw"];
 /// `getLocalizedFeaturedMemes(locale, 24)`, of which the newest six.
 const AVAILABLE: usize = 24;
 const SHOWN: usize = 6;
@@ -56,7 +56,7 @@ fn bcp47(code: &str) -> &'static str {
     }
 }
 
-/// The six whose translation changed last, newest first (a stable sort, as
+/// The entries whose translation changed last, newest first (a stable sort, as
 /// `Array.prototype.sort`; an unreadable date compares equal, as `NaN`).
 fn newest(available: &[LocalizedMeme]) -> Vec<&LocalizedMeme> {
     let mut sorted: Vec<&LocalizedMeme> = available.iter().collect();
@@ -69,7 +69,6 @@ fn newest(available: &[LocalizedMeme]) -> Vec<&LocalizedMeme> {
             _ => Ordering::Equal,
         }
     });
-    sorted.truncate(SHOWN);
     sorted
 }
 
@@ -84,6 +83,7 @@ fn deck(code: &'static str, available: &[LocalizedMeme]) -> Vec<Markup> {
             meme_card::card_priority(&meme.card, Some(&href), index < 2, code)
         })
         .filter(|card| !front::is_phrase_card(card))
+        .take(SHOWN)
         .collect()
 }
 
@@ -130,7 +130,7 @@ fn saved_exercise(lesson: &copy::SavedExercise, href: &str) -> Markup {
 /// The page's `@graph`: the edition's `WebSite` and its glossary.
 fn json_ld(site: &Site, code: &str) -> Markup {
     let seo = &copy::copy(code).seo;
-    let home = site.absolute(&format!("/{code}"));
+    let home = site.absolute(&localized(code, "/"));
     let data = json!({
         "@context": "https://schema.org",
         "@graph": [
@@ -158,10 +158,13 @@ fn json_ld(site: &Site, code: &str) -> Markup {
 }
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
-    let Some(code) = EDITIONS
-        .into_iter()
-        .find(|code| request.uri().path().strip_prefix('/') == Some(*code))
-    else {
+    let path = request.uri().path();
+    let edition = if path == "/" {
+        "en"
+    } else {
+        path.trim_start_matches('/')
+    };
+    let Some(code) = EDITIONS.into_iter().find(|code| *code == edition) else {
         return crate::pages::not_found::locale_response(
             &state.pages.site,
             crate::pages::path_and_query(&request),
@@ -190,7 +193,12 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     };
     html_in(
         StatusCode::OK,
-        CACHE,
+        // The root also honors the saved language before routing.
+        if path == "/" {
+            "private, no-store"
+        } else {
+            CACHE
+        },
         language,
         document::page_in(
             site,

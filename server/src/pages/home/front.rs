@@ -1,7 +1,7 @@
 //! The home page's sections (02-plan §6.1): search, 「이번 주 밈」 when an
 //! issue is out, the memes explained most recently, the ways into the
 //! categories, and how a meme page is made. A section with nothing to show
-//! is not drawn. Editions (`/en`, …) have the same page in their language,
+//! is not drawn. Editions (`/`, `/ja`, …) have the same page in their language,
 //! without the Korean-only issue and category hubs.
 
 use maud::{Markup, html};
@@ -81,7 +81,7 @@ fn title(code: &str, text: &str) -> Markup {
         "ja" => "元の場面",
         "zh" => "原始片段",
         "zh-tw" => "原始片段",
-        _ => "original scene",
+        _ => "explained",
     };
     // What the marked word turns through (ui/motion.js): the parts of a
     // meme document. Korean only, where each reads on with the same ending.
@@ -107,7 +107,7 @@ fn television(code: &str, copy: &Copy) -> Markup {
     html! {
         div class="home-tv" data-tv {
             div class="home-receiver" data-tv-receiver {
-                img src="/brand/archive-tv.webp" alt="" aria-hidden="true" width="1400" height="980" fetchpriority="high" draggable="false" data-tv-still;
+                img src="/brand/archive-tv.webp?v=lol" alt="" aria-hidden="true" width="1400" height="980" fetchpriority="high" draggable="false" data-tv-still;
                 button type="button" class="home-tune" data-tv-tune aria-label=(tune) hidden {}
             }
             div class="home-dial" data-tv-controls {
@@ -151,7 +151,12 @@ fn hero(
                         span class="sr-only" { (f.search_button) }
                     }
                 }
-                @if has_essays {
+                @if code == "en" {
+                    div class="home-keywords" {
+                        (kit::chip_link(Icon::Compass, "/en/explore", "Browse K-memes"))
+                        (kit::chip_link(Icon::MessagesSquare, "#starter", "Try three phrases"))
+                    }
+                } @else if has_essays {
                     @if has_replies {
                         div class="home-keywords" {
                             (kit::chip_link(Icon::MessagesSquare, "/records", "밈 사용법"))
@@ -176,6 +181,55 @@ fn hero(
                 }
             }
             (television(code, copy))
+        }
+    }
+}
+
+fn starter() -> Markup {
+    let examples = [
+        (
+            "오히려 좋아",
+            "ohiryeo joa",
+            "Even better!",
+            "“The café’s closed.” “Even better! Let’s get street food.”",
+            "You’re putting a funny spin on your own setback. It can sound dismissive if someone else is upset.",
+        ),
+        (
+            "드루와",
+            "deuruwa",
+            "Bring it on!",
+            "Your friend wants a rematch. You grin and say “Bring it on!”",
+            "This playful spelling of “come here” sounds like a challenge. Save it for friends who know you’re joking.",
+        ),
+        (
+            "떡지순례",
+            "tteok-jisullye",
+            "Rice cake pilgrimage",
+            "A friend maps out six rice cake shops for one afternoon. That’s a rice cake pilgrimage.",
+            "It blends tteokjip (rice cake shop) with seongjisullye (pilgrimage). Try it as a caption for your next food tour.",
+        ),
+    ];
+    html! {
+        section class="home-block work-comparison" aria-labelledby="starter" {
+            h2 id="starter" { "Three K-memes you can use" }
+            p class="mt-3 max-w-3xl leading-relaxed" {
+                "K-memes are jokes, quotes and reactions people share online in Korea. A line from a film can turn into a friendly dare. A word for a pilgrimage can become a joke about dessert. Open a phrase to hear how it reads in a conversation."
+            }
+            div class="context-practice" {
+                @for (index, (term, reading, meaning, example, tone)) in examples.into_iter().enumerate() {
+                    details open[index == 0] {
+                        summary { (meaning) " · " span lang="ko" { (term) } }
+                        div class="context-reply leading-relaxed" {
+                            p class="text-sm text-muted" { span lang="ko-Latn" { (reading) } }
+                            p class="mt-2 font-semibold" { (example) }
+                            p class="mt-2" { (tone) }
+                            div class="context-links" {
+                                a href=(format!("/en/search?q={}", crate::routes::public::js::encode_uri_component(term))) { "Look up “" span lang="ko" { (term) } "” →" }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -300,6 +354,12 @@ pub fn view(
     html! {
         (hero(code, copy, weekly, !replies.0.is_empty(), !essays.0.is_empty()))
         (essays)
+        @if code == "en" {
+            (starter())
+            div class="context-links mt-3" {
+                a href=(crate::pages::documents::texting::PATH) { "How to read laughter in Korean texts →" }
+            }
+        }
         (replies)
         @if let Some(weekly) = weekly { (weekly_section(weekly)) }
         @if let Some(cards) = recent { (recent_section(code, copy, cards)) }
@@ -322,7 +382,7 @@ mod tests {
             let search = localized(code, "/search");
             assert!(page.contains(&format!(r#"href="{dest}" data-tv-link"#)));
             assert!(page.contains(&format!(r#"action="{search}" method="get""#)));
-            assert!(page.contains(r#"src="/brand/archive-tv.webp""#));
+            assert!(page.contains(r#"src="/brand/archive-tv.webp?v=lol""#));
             assert_eq!(page.matches("data-tv-step").count(), 2);
             assert!(!page.contains("<canvas"));
             assert!(!page.contains("data-deck-open"));
@@ -348,7 +408,8 @@ mod tests {
             let info = Locale::get(code).unwrap().info();
             let lang = &info.lang;
             assert!(korean.contains(&format!(
-                r#"<a href="/{code}" lang="{lang}" hreflang="{lang}">{}<"#,
+                r#"<a href="{}" lang="{lang}" hreflang="{lang}">{}<"#,
+                localized(code, "/"),
                 info.name
             )));
         }
@@ -362,8 +423,8 @@ mod tests {
                 r#"<em data-word-roll="무슨 뜻일까|언제 쓸까|왜 유행할까">왜 웃길까</em>?"#
             )
         );
-        let english = title("en", "Every meme, from its original scene.").into_string();
-        assert!(english.contains("<em>original scene</em>"));
+        let english = title("en", &super::super::copy::copy("en").front.title).into_string();
+        assert!(english.contains("<em>explained</em>"));
     }
 
     #[test]

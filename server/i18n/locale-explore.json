@@ -3,7 +3,7 @@
   "eyebrow": "Discover",
   "title": "Explore Korean memes",
   "description": "Browse Korean memes with their meaning, origin, and usage context. Each entry explains where the meme came from and whether it is still safe to use.",
-  "intro": "Only current, human-reviewed translations of substantial public entries appear here.",
+  "intro": "Pick a meme to see the Korean original, the story behind it and how it sounds to a Korean speaker.",
   "read": "Read the explanation",
   "home": "Back to home",
   "originalExplore": "Explore Korean originals",
@@ -15,10 +15,10 @@
    "gray": "Past its prime",
    "red": "Risky to use"
   },
-  "emptyTitle": "Reviewed translations are being prepared",
-  "emptyDescription": "This language desk has no eligible public entries yet. Please check back soon.",
-  "unavailableTitle": "The explore desk is temporarily unavailable",
-  "unavailableDescription": "Please try again in a moment. Published translations were not changed.",
+  "emptyTitle": "Looking for the Korean original?",
+  "emptyDescription": "Browse the Korean archive for more entries.",
+  "unavailableTitle": "We couldn’t load the archive",
+  "unavailableDescription": "Please try again in a moment.",
   "resultSummary": "{count} translated memes"
  },
  "ja": {

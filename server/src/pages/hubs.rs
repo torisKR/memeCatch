@@ -295,7 +295,7 @@ fn breadcrumb(hub: &Hub) -> Markup {
     html! {
         nav aria-label="브레드크럼" class="text-sm text-muted" {
             ol class="flex flex-wrap items-center gap-1" {
-                li { a class="hover:text-foreground" href="/" { "홈" } }
+                li { a class="hover:text-foreground" href="/ko" { "홈" } }
                 li aria-hidden="true" { "›" }
                 li { a class="hover:text-foreground" href="/collections" { "분류" } }
                 li aria-hidden="true" { "›" }

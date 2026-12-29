@@ -79,7 +79,7 @@ fn json_ld(site: &Site, code: &str, copy: &Copy) -> Markup {
         "description": copy.description,
         "url": site.absolute(&format!("/{code}/explore")),
         "inLanguage": code,
-        "isPartOf": { "@type": "WebSite", "name": "MemeCatch", "url": site.absolute(&format!("/{code}")) },
+        "isPartOf": { "@type": "WebSite", "name": "MemeCatch", "url": site.absolute(&localized(code, "/")) },
     });
     let text = data.to_string().replace('<', "\\u003c");
     html! { script type="application/ld+json" { (PreEscaped(text)) } }
@@ -164,6 +164,11 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                     h1 class="page-title max-w-3xl" { (copy.title) }
                     p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted" { (copy.description) }
                     p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted" { (copy.intro) }
+                    @if code == "en" {
+                        div class="context-links mt-2" {
+                            a href=(super::documents::texting::PATH) { "Korean texting guide" }
+                        }
+                    }
                     a href=(localized(code, "/search")) class="mt-7 inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-sm font-bold transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" { (copy.read) }
                 }
             }

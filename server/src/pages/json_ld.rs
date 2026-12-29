@@ -197,7 +197,7 @@ fn publisher(site: &Site) -> Json {
     ])
 }
 
-/// The Korean guide, weekly issue, or work article with its visible byline.
+/// Guide, weekly issue, or work article with its visible byline.
 pub fn article(
     site: &Site,
     path: &str,
@@ -206,14 +206,22 @@ pub fn article(
     modified: Option<&str>,
 ) -> Markup {
     let url = site.absolute(path);
+    let english = path.starts_with("/en/");
     let mut fields = vec![
         ("@context", text("https://schema.org")),
         ("@type", text("Article")),
         ("headline", text(headline)),
         ("url", text(&url)),
         ("mainEntityOfPage", text(url)),
-        ("inLanguage", text("ko")),
-        ("author", editor_person(site)),
+        ("inLanguage", text(if english { "en" } else { "ko" })),
+        (
+            "author",
+            if english {
+                publisher(site)
+            } else {
+                editor_person(site)
+            },
+        ),
         ("publisher", publisher(site)),
     ];
     append_dates(&mut fields, published, modified, OffsetDateTime::now_utc());
@@ -304,10 +312,8 @@ impl MemeTerm<'_> {
 
     /// `absoluteSiteUrl(localizedPath("/", locale))`.
     fn home(&self, site: &Site) -> String {
-        self.edition.as_ref().map_or_else(
-            || site.url.clone(),
-            |edition| site.absolute(&format!("/{}", edition.code)),
-        )
+        let code = self.edition.as_ref().map_or("ko", |edition| edition.code);
+        site.absolute(&super::home::localized(code, "/"))
     }
 
     fn site_name(&self) -> &str {
@@ -774,7 +780,7 @@ mod tests {
     fn breadcrumb_names_the_indexable_category_hub() {
         // The structured data of the seeded meme pgrich01 with
         // NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3001.
-        const EXPECTED: &str = r#"<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"밈캐치","item":"http://127.0.0.1:3001"},{"@type":"ListItem","position":2,"name":"유행어·줄임말","item":"http://127.0.0.1:3001/slang"},{"@type":"ListItem","position":3,"name":"패리티 리치","item":"http://127.0.0.1:3001/memes/pgrich01-parity-rich"}]}</script>"#;
+        const EXPECTED: &str = r#"<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"밈캐치","item":"http://127.0.0.1:3001/ko"},{"@type":"ListItem","position":2,"name":"유행어·줄임말","item":"http://127.0.0.1:3001/slang"},{"@type":"ListItem","position":3,"name":"패리티 리치","item":"http://127.0.0.1:3001/memes/pgrich01-parity-rich"}]}</script>"#;
         let meme = MemeTerm {
             name: "패리티 리치",
             aliases: &[],

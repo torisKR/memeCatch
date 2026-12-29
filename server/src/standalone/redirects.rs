@@ -64,7 +64,11 @@ pub fn proxy(
         && let Some(locale) = locale_cookie(request)
     {
         let location = with_query(&format!("/{locale}"), query);
-        return Some(proxy_redirect(headers, StatusCode::FOUND, &location));
+        let mut response = proxy_redirect(headers, StatusCode::FOUND, &location);
+        response
+            .headers_mut()
+            .insert(CACHE_CONTROL, HeaderValue::from_static(super::NO_STORE));
+        return Some(response);
     }
     None
 }
@@ -108,8 +112,9 @@ fn config_redirect(path: &str) -> Option<String> {
         bare.strip_prefix(prefix)
             .is_some_and(|rest| rest.starts_with('/'))
     };
-    if bare == "/en/products" || under("/en/products") {
-        return Some("/en".to_owned());
+    if matches!(bare, "/en" | "/en/products" | "/en/pricing" | "/en/daily") || under("/en/products")
+    {
+        return Some("/".to_owned());
     }
     if ["/pricing", "/premium", "/daily"].contains(&bare) || under("/premium") {
         return Some("/".to_owned());
@@ -182,7 +187,7 @@ fn is_www(request: &HeaderMap) -> bool {
         .is_some_and(|host| host.split(':').next() == Some(WWW_HOST))
 }
 
-/// `resolveLandingRedirectLocale`: the cookie, when it names an SEO locale.
+/// `resolveLandingRedirectLocale`: only a saved language with its own homepage.
 fn locale_cookie(request: &HeaderMap) -> Option<&'static str> {
     let value = request
         .get_all(COOKIE)
@@ -193,9 +198,9 @@ fn locale_cookie(request: &HeaderMap) -> Option<&'static str> {
         .find(|(name, _)| *name == LOCALE_COOKIE)
         .map(|(_, value)| value.trim())?;
     SEO_CONTENT_LOCALES
-        .iter()
-        .copied()
-        .find(|locale| *locale == value)
+        .into_iter()
+        .chain(["ko"])
+        .find(|locale| *locale != "en" && *locale == value)
 }
 
 #[cfg(test)]
@@ -207,6 +212,27 @@ mod tests {
             let location = response.headers()[LOCATION].to_str().unwrap().to_owned();
             (response.status().as_u16(), location)
         })
+    }
+
+    #[test]
+    fn landing_accepts_only_languages_with_a_home() {
+        for (value, expected) in [
+            ("ko", Some("ko")),
+            ("en", None),
+            ("zh-tw", Some("zh-tw")),
+            ("fr", None),
+            ("//example.org", None),
+        ] {
+            let mut headers = HeaderMap::new();
+            headers.insert(
+                COOKIE,
+                format!("theme=dark; {LOCALE_COOKIE}={value}")
+                    .parse()
+                    .unwrap(),
+            );
+            assert_eq!(locale_cookie(&headers), expected);
+        }
+        assert_eq!(locale_cookie(&HeaderMap::new()), None);
     }
 
     #[test]
@@ -225,10 +251,14 @@ mod tests {
         to("/pricing/?x=1", "/?x=1");
         to("/premium/a/b/", "/");
         to("/daily", "/");
-        to("/en/products", "/en");
-        to("/En/Products", "/en");
-        to("/en/products/x/", "/en");
-        to("/en/daily?z=2", "/en?z=2");
+        to("/en", "/");
+        to("/en/?ref=home", "/?ref=home");
+        assert_eq!(location("/en/explore"), None);
+        assert_eq!(location("/en/memes/title"), None);
+        to("/en/products", "/");
+        to("/En/Products", "/");
+        to("/en/products/x/", "/");
+        to("/en/daily?z=2", "/?z=2");
         to("/zh-tw/pricing", "/zh-tw");
         to("//about", "/about");
         to("/about//x?q=a//b", "/about/x?q=a//b");

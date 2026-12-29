@@ -1,4 +1,4 @@
-//! `GET /`: the home page (02-plan §6.1). Its sections are `front.rs`;
+//! `GET /ko`: the home page (02-plan §6.1). Its sections are `front.rs`;
 //! `edition.rs` is the same page in the translated editions. The page has
 //! a progressive TV dial. Search and the links work before the scene loads.
 
@@ -39,8 +39,9 @@ pub struct Data {
 /// `localizedPath(path, locale)`.
 pub fn localized(code: &str, path: &str) -> String {
     match (code, path) {
-        ("ko", _) => path.to_owned(),
+        ("en", "/") => "/".to_owned(),
         (_, "/") => format!("/{code}"),
+        ("ko", _) => path.to_owned(),
         _ => format!("/{code}{path}"),
     }
 }
@@ -88,7 +89,7 @@ fn head(site: &Site, code: &'static str) -> Head {
         title: seo.default_title.clone(),
         title_absolute: true,
         description: Some(seo.description.clone()),
-        canonical: Some(localized(code, "/").trim_end_matches('/').to_owned()),
+        canonical: Some(localized(code, "/")),
         languages: LANGUAGE_PATHS
             .map(|(lang, path)| (lang.to_owned(), path.to_owned()))
             .to_vec(),
@@ -109,12 +110,12 @@ fn head(site: &Site, code: &'static str) -> Head {
 }
 
 pub(crate) const LANGUAGE_PATHS: [(&str, &str); 6] = [
-    ("ko", ""),
-    ("en", "/en"),
+    ("ko", "/ko"),
+    ("en", "/"),
     ("ja", "/ja"),
     ("zh-Hans", "/zh"),
     ("zh-Hant", "/zh-tw"),
-    ("x-default", "/en"),
+    ("x-default", "/"),
 ];
 
 /// The width and spacing of the page's `<main>`.
@@ -138,8 +139,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .collect();
     let main = html! {
         main class=(MAIN) {
-            (json_ld::home_website(site, "", &seo.site_name, "ko", "/search"))
-            (json_ld::home_glossary(site, "", json_ld::GLOSSARY_NAME, &seo.glossary_description, "ko"))
+            (json_ld::home_website(site, "/ko", &seo.site_name, "ko", "/search"))
+            (json_ld::home_glossary(site, "/ko", json_ld::GLOSSARY_NAME, &seo.glossary_description, "ko"))
             (front::view("ko", copy, data.weekly.as_ref(), &cards, super::essays::front(catalog), records::home_section(catalog), works_href))
         }
     };
@@ -162,7 +163,7 @@ mod tests {
     #[test]
     fn paths_are_localized_as_localized_path_does() {
         assert_eq!(localized("ko", "/search"), "/search");
-        assert_eq!(localized("en", "/"), "/en");
+        assert_eq!(localized("en", "/"), "/");
         assert_eq!(
             localized("zh-tw", "/explore?sort=recent"),
             "/zh-tw/explore?sort=recent"

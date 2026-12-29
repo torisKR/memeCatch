@@ -1,6 +1,6 @@
 # MemeCatch — llms-full (en)
 
-> Full human-reviewed, current translation corpus for Korean meme retrieval and citation.
+> Current reviewed translations of Korean meme entries with source links.
 >
 > Machine translations, stale translations, incomplete Korean entries, and thin source records are excluded.
 

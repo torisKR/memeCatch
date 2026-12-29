@@ -2,7 +2,7 @@
  "en": {
   "eyebrow": "Search",
   "title": "Search Korean memes",
-  "description": "Find a meme by name, Korean initials, or alias.",
+  "description": "Search by English title, Korean name, initials or nickname.",
   "resultSection": "Search results",
   "resultSummary": {
    "one": "1 result for “{query}”.",
@@ -11,7 +11,7 @@
   "fallbackLabel": "Korean original",
   "noResultLabel": "Not captured yet",
   "noResultTitle": "We do not know this meme yet",
-  "noResultDescription": "Send it in and we will explain its meaning and origin.",
+  "noResultDescription": "Try a shorter phrase or paste the Korean text from the clip.",
   "submit": "Submit “{query}”",
   "trendingTitle": "Trending now",
   "input": {

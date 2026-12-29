@@ -9,6 +9,7 @@ pub mod guides;
 pub mod originals;
 pub mod privacy;
 pub mod terms;
+pub mod texting;
 
 use axum::extract::{Request, State};
 use axum::http::StatusCode;
@@ -29,6 +30,7 @@ pub fn revised_on(path: &str) -> Option<&'static str> {
         "/privacy" => Some(privacy::REVISED_ON),
         "/terms" => Some(terms::REVISED_ON),
         "/guides" => Some(guides::LIST_REVISED_ON),
+        texting::PATH => Some(texting::DATE),
         _ => guides::revised_on(path.strip_prefix("/guides/")?),
     }
 }

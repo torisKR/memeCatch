@@ -285,7 +285,7 @@ fn breadcrumb(meme: &MemeDocument) -> Markup {
     html! {
         nav aria-label="이동 경로" class="text-sm text-muted" {
             ol class="flex flex-wrap items-center gap-x-1.5" {
-                li { a href="/" class=(LINK) { "홈" } }
+                li { a href="/ko" class=(LINK) { "홈" } }
                 @if let Some((label, path)) = labels::category_hub(&meme.category) {
                     li aria-hidden="true" { (kit::icon(Icon::ChevronRight, "size-3.5")) }
                     li { a href=(path) class=(LINK) { (label) } }

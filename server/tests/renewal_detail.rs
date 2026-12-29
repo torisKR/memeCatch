@@ -317,7 +317,7 @@ async fn blocks_render_only_with_data() {
 async fn records_require_three_sources_and_an_interpreted_reuse() {
     let seed = Seed::plant().await;
     let before = app(&[]).await;
-    let (missing, plain_home) = (get(before, "/records").await, get(before, "/").await);
+    let (missing, plain_home) = (get(before, "/records").await, get(before, "/ko").await);
     let used = |day: &str| {
         format!(
             r#"{{"situation": "기사 제목", "text": "이른밈 한마디", "place": "테스트 신문", "reuse_note": "첫 인사를 행사명으로 바꿨다.",
@@ -347,7 +347,7 @@ async fn records_require_three_sources_and_an_interpreted_reuse() {
     let after = app(&[]).await;
     let held = get(after, SOLO).await;
     let list = get(after, "/records").await;
-    let home = get(after, "/").await;
+    let home = get(after, "/ko").await;
     let sitemap = get(after, "/sitemap.xml").await;
     let detail = get(after, EARLY).await;
     seed.remove().await;
@@ -784,14 +784,14 @@ async fn editorial_edition_requires_its_live_source_and_never_renders_a_player()
     "#.into()).await;
     let current = app(&[]).await;
     let detail = get(current, path).await;
-    let home = get(current, "/").await;
+    let home = get(current, "/ko").await;
     let results = get(current, "/search?q=%ED%99%8D%EC%8B%9C").await;
     let map = get(current, "/sitemap.xml").await;
     as_service_role(&seed.db, "update public.meme_sources set hidden_from_public=true
         where meme_id=(select id from public.memes where slug='renewal-l1-early') and source_url='https://www.khan.co.kr/article/200511231537301';".into()).await;
     let changed = app(&[]).await;
     let fallback = get(changed, path).await;
-    let changed_home = get(changed, "/").await;
+    let changed_home = get(changed, "/ko").await;
     seed.remove().await;
 
     assert_eq!(detail.status, StatusCode::OK);

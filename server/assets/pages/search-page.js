@@ -181,6 +181,7 @@ const { referenceSearch } = lib.referenceSearch;
         const { popular } = config;
         const initial = JSON.parse(main.dataset.searchPage);
         const BODY = initial.body ?? "/_axum/search/body";
+        const SUGGESTIONS = initial.suggestions ?? "/_axum/search/suggestions";
         const input = box.querySelector("#search-q");
         const form = box.querySelector("form");
         const tags = box.querySelector("template[data-search-tags]").content;
@@ -357,7 +358,7 @@ const { referenceSearch } = lib.referenceSearch;
             }, DEBOUNCE_MS);
         }
         async function fetchSuggestions(query, signal) {
-            const response = await fetch(`/_axum/search/suggestions?q=${encodeURIComponent(query)}`, { signal });
+            const response = await fetch(`${SUGGESTIONS}?q=${encodeURIComponent(query)}`, { signal });
             if (!response.ok)
                 throw new Error(String(response.status));
             const items = await response.json();

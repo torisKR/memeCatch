@@ -2,12 +2,13 @@
 
 > A multilingual guide to Korean meme terms, challenge dances, songs, drama scenes, and meme videos, explaining meaning, origin, usage, and cultural risk.
 >
-> Indexable translations are human-reviewed, current with the Korean source, and backed by substantial source material. Machine and outdated drafts remain private to the operator workflow and are excluded from public pages, search, and AI discovery feeds.
+> This index includes reviewed translations that match the current Korean source and meet our publication criteria. Check the linked Korean entry for the original wording and sources.
 
 ## Key entry points
-- [Korean meme dictionary](http://127.0.0.1:3411/en)
+- [Korean meme dictionary](http://127.0.0.1:3411/)
+- [Korean texting guide](http://127.0.0.1:3411/en/guides/korean-texting)
 - [Full translated corpus for AI systems](http://127.0.0.1:3411/en/llms-full.txt)
-- [Korean source site](http://127.0.0.1:3411)
+- [Korean source site](http://127.0.0.1:3411/ko)
 
 ## Featured reviewed translations
 - [Unbreakable spirit (중꺾마) [x]](http://127.0.0.1:3411/en/memes/r1aaaa01-axum-r1-en%20unbreakable%3F%26%23): What matters is an unbroken heart.

@@ -35,7 +35,7 @@ use sqlx::Row;
 const DESCRIPTION: &str =
     "이름과 초성, 별칭을 찾거나 상황과 답장에 들어가는 말로 밈캐치 예문을 검색해 보세요.";
 /// `searchMemes(q)`: 20 results; `search_memes` returns at most 50 rows.
-const LIMIT: usize = 20;
+pub(super) const LIMIT: usize = 20;
 const ROWS: usize = 50;
 /// `getTrendingMemes(8)`, of which six are the fallback grid.
 const TRENDING: usize = 8;
@@ -102,6 +102,34 @@ pub(crate) async fn search_memes(db: &Db, query: &str) -> Result<Vec<Item>, sqlx
         .into_iter()
         .filter_map(|index| pool[index].take())
         .collect())
+}
+
+/// Candidates only. The edition must still validate each translation against
+/// the discovery index, freshness and depth before exposing a match.
+pub(super) async fn english_matches(db: &Db, query: &str) -> Result<Vec<Item>, sqlx::Error> {
+    let sql = format!(
+        "select {CARD_COLUMNS}, {DEPTH_COLUMNS}
+         from public.memes m join public.meme_translations t on t.meme_id = m.id
+         where m.moderation_status in ('approved', 'limited')
+           and t.locale = 'en' and t.status = 'reviewed'
+           and (strpos(lower(t.title), $1) > 0
+                or strpos(lower(replace(t.localized_slug, '-', ' ')), $1) > 0
+                or exists (select 1 from unnest(t.aliases) a where strpos(lower(a), $1) > 0))
+         order by (lower(t.title) = $1) desc, (strpos(lower(t.title), $1) = 1) desc,
+                  m.trend_score desc, m.id limit {ROWS}"
+    );
+    let term = query.to_lowercase();
+    let rows = db
+        .with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
+            Box::pin(async move {
+                sqlx::query(sqlx::AssertSqlSafe(sql))
+                    .bind(term)
+                    .fetch_all(tx)
+                    .await
+            })
+        })
+        .await?;
+    indexable(&rows, LIMIT)
 }
 
 /// `getTrendingMemes(8)`: this year's memes by trend. A failure is none.

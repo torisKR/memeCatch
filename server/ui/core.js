@@ -50,15 +50,28 @@ const kept = {
 // Where an email sign-up was heading (auth-forms.js keeps it, login.js reads
 // it back after the verification mail's link).
 const SIGNUP_NEXT_KEY = "memecatch:signup-next";
-// A local, reversible opt-out for optional first-party events and GA.
+// A local, reversible opt-out for optional first-party events, GA and PostHog.
 const MEASUREMENT_OFF = "mc:measurement:off";
 let measureVisits = storage.get("localStorage", MEASUREMENT_OFF) !== "1";
 const preferences = document.querySelector("[data-measurement-prefs]");
 function stopMeasurement() {
   measureVisits = false;
   if (root.dataset.ga) window[`ga-disable-${root.dataset.ga}`] = true;
+  if (root.dataset.posthogKey) forgetPostHog(root.dataset.posthogKey);
   storage.remove("localStorage", "mc:attr:first");
   storage.remove("sessionStorage", "mc:attr:session");
+}
+// PostHog's own switch deletes what it holds and stops further writes. Its
+// other stored keys (window ids) carry the project token too.
+function forgetPostHog(token) {
+  window.posthog?.set_config?.({ disable_persistence: true });
+  for (const area of ["localStorage", "sessionStorage"]) {
+    try {
+      for (const key of Object.keys(window[area])) if (key.includes(token)) window[area].removeItem(key);
+    } catch {
+      /* blocked storage holds nothing */
+    }
+  }
 }
 if (!measureVisits) stopMeasurement();
 window.addEventListener("storage", (event) => {
@@ -69,9 +82,20 @@ window.addEventListener("storage", (event) => {
 if (preferences) {
   const button = preferences.querySelector("[data-measurement-toggle]");
   const status = preferences.querySelector('[role="status"]');
+  // Read once: the header's language switch relabels <html>, not this page.
+  const [turnOff, turnOn, isOn, isOff, offHereOnly, cannotResume] =
+    preferences.closest("[lang]")?.lang === "en"
+      ? ["Turn usage statistics off", "Turn usage statistics on",
+        "Usage statistics are on in this browser.", "Usage statistics are off in this browser.",
+        "Statistics are off on this page. Browser storage is blocked, so this does not apply to other pages.",
+        "This browser cannot save the setting, so statistics stay off."]
+      : ["이용 통계 끄기", "이용 통계 켜기",
+        "현재 이 브라우저에서 이용 통계가 켜져 있습니다.", "현재 이 브라우저에서 이용 통계가 꺼져 있습니다.",
+        "이 페이지에서 통계를 껐습니다. 브라우저 저장소가 차단되어 다른 페이지에는 적용되지 않습니다.",
+        "브라우저 설정을 저장할 수 없어 통계를 끈 상태로 유지합니다."];
   const renderChoice = () => {
-    button.textContent = measureVisits ? "이용 통계 끄기" : "이용 통계 켜기";
-    status.textContent = measureVisits ? "현재 이 브라우저에서 이용 통계가 켜져 있습니다." : "현재 이 브라우저에서 이용 통계가 꺼져 있습니다.";
+    button.textContent = measureVisits ? turnOff : turnOn;
+    status.textContent = measureVisits ? isOn : isOff;
   };
   preferences.hidden = false;
   renderChoice();
@@ -81,12 +105,12 @@ if (preferences) {
       stopMeasurement();
       renderChoice();
       if (storage.get("localStorage", MEASUREMENT_OFF) !== "1") {
-        status.textContent = "이 페이지에서 통계를 껐습니다. 브라우저 저장소가 차단되어 다른 페이지에는 적용되지 않습니다.";
+        status.textContent = offHereOnly;
       }
     } else {
       storage.remove("localStorage", MEASUREMENT_OFF);
       if (storage.get("localStorage", MEASUREMENT_OFF) === "1") {
-        status.textContent = "브라우저 설정을 저장할 수 없어 통계를 끈 상태로 유지합니다.";
+        status.textContent = cannotResume;
       } else location.reload();
     }
   });
@@ -97,6 +121,9 @@ function analyticsPath(path) {
 }
 
 const measuredPath = analyticsPath(location.pathname);
+// Search and quiz-result titles can carry what was looked for or scored.
+const measuredTitle =
+  measuredPath === "/quiz/r" ? "밈력고사 친구 도전" : /(?:^|\/)search$/.test(measuredPath) ? "밈 검색" : null;
 
 // Every Axum page loads a new document. Set safe defaults before config can
 // send page_view or enhanced-measurement events; never pass through the result URL.
@@ -128,8 +155,7 @@ if (root.dataset.ga && measureVisits) {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   };
-  if (measuredPath === "/quiz/r") params.page_title = "밈력고사 친구 도전";
-  if (/(?:^|\/)search$/.test(measuredPath)) params.page_title = "밈 검색";
+  if (measuredTitle) params.page_title = measuredTitle;
   window.gtag("config", root.dataset.ga, params);
   if (location.hostname === "catchmeme.com" && location.protocol === "https:") {
     const tag = document.createElement("script");
@@ -162,13 +188,82 @@ function sendDurable(event, params) {
   }
 }
 
-/** `track()`: `destination` is "both", "ga" or "durable". */
+// PostHog Cloud (US), on the production host only: a pageview, a pageleave and
+// the events track() gives GA. Nothing else is captured.
+// EEA (with the EU's outermost regions), UK and Swiss time zones: PostHog
+// stores nothing on those devices.
+const EUROPEAN_ZONE =
+  /^(Europe\/(Amsterdam|Athens|Belfast|Berlin|Bratislava|Brussels|Bucharest|Budapest|Busingen|Copenhagen|Dublin|Gibraltar|Guernsey|Helsinki|Isle_of_Man|Jersey|Lisbon|Ljubljana|London|Luxembourg|Madrid|Malta|Mariehamn|Nicosia|Oslo|Paris|Prague|Riga|Rome|Sofia|Stockholm|Tallinn|Vaduz|Vienna|Vilnius|Warsaw|Zagreb|Zurich)|Asia\/(Famagusta|Nicosia)|Atlantic\/(Azores|Canary|Madeira|Reykjavik)|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Marigot|Martinique)|Indian\/(Mayotte|Reunion)|Arctic\/Longyearbyen)$/;
+let posthogWaiting = null; // what was tracked while the SDK is on its way
+if (root.dataset.posthogKey && measureVisits && location.hostname === "catchmeme.com" && location.protocol === "https:") {
+  posthogWaiting = [];
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.crossOrigin = "anonymous";
+  tag.referrerPolicy = "origin";
+  tag.src = "https://us-assets.i.posthog.com/static/array.js";
+  tag.onload = startPostHog;
+  document.head.append(tag);
+}
+
+function startPostHog() {
+  const waiting = posthogWaiting;
+  posthogWaiting = null;
+  if (!measureVisits) return;
+  window.posthog.init(root.dataset.posthogKey, {
+    api_host: root.dataset.posthogHost,
+    persistence: EUROPEAN_ZONE.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "memory" : "localStorage",
+    person_profiles: "identified_only",
+    autocapture: false,
+    capture_pageview: false,
+    capture_pageleave: true,
+    capture_heatmaps: false,
+    capture_dead_clicks: false,
+    capture_exceptions: false,
+    capture_performance: false,
+    disable_session_recording: true,
+    disable_surveys: true,
+    disable_external_dependency_loading: true,
+    advanced_disable_flags: true,
+    save_campaign_params: false,
+    before_send: cleanPostHogEvent,
+  });
+  for (const [event, params] of [["$pageview"], ...waiting]) capturePostHog(event, params);
+}
+
+function capturePostHog(event, params) {
+  if (posthogWaiting) posthogWaiting.push([event, params]);
+  // Sent at once: a followed link leaves the page before a batch would go.
+  else window.posthog?.capture(event, params, { send_instantly: true });
+}
+
+// The last stop before an event leaves. The SDK holds URLs, and parts of their
+// query strings, under many names: page, referrer, session entry, keyword.
+function cleanPostHogEvent(event) {
+  if (!measureVisits) return null;
+  const { properties } = event;
+  for (const key of Object.keys(properties)) {
+    if (/keyword$|^\$session_entry_(?!url|host|pathname|referr)/.test(key)) delete properties[key];
+    else if (/(url|referrer|pathname)$|^to$/.test(key)) {
+      properties[key] = properties[key].split(/[?#]/, 1)[0].replace(/\/quiz\/r\/.*/, "/quiz/r");
+    }
+  }
+  if (measuredTitle && properties.title) properties.title = measuredTitle;
+  properties.app = "memecatch";
+  properties.page_lang = root.lang;
+  return event;
+}
+
+/** `track()`: `destination` is "both", "ga" (GA4 and PostHog) or "durable". */
 function track(event, params, destination = "both") {
   if (!measureVisits) return;
   const eventParams = { ...(params ?? {}) };
   delete eventParams.query;
   try {
-    if (destination !== "durable") window.gtag?.("event", event, eventParams);
+    if (destination !== "durable") {
+      window.gtag?.("event", event, eventParams);
+      capturePostHog(event, eventParams);
+    }
   } catch {
     /* analytics must not break the page */
   }

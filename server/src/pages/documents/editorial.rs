@@ -11,6 +11,7 @@ use serde::Deserialize;
 
 use super::{korean_share, respond};
 use crate::AppState;
+use crate::pages::document::Head;
 use crate::pages::kit::{self, Icon};
 use crate::pages::labels::SafetyLevel;
 use crate::pages::meme_card::safety_badge;
@@ -85,7 +86,10 @@ pub fn corrections_for(short_id: &str) -> usize {
 }
 
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
-    let head = korean_share(&state.pages.site, TITLE, DESCRIPTION, "/editorial", false);
+    let head = Head {
+        languages: super::en_trust::pair_languages("/editorial", "/en/editorial"),
+        ..korean_share(&state.pages.site, TITLE, DESCRIPTION, "/editorial", false)
+    };
     respond(&state, &request, head, main())
 }
 

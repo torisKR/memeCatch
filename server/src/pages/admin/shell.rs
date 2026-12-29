@@ -236,4 +236,28 @@ mod tests {
         assert!(dashboard.contains(r#"text-accent" href="/admin">"#));
         assert_eq!(dashboard.matches("aria-current").count(), 1);
     }
+
+    #[test]
+    fn operator_screens_give_posthog_nothing_to_start_from() {
+        let site = Site {
+            url: "https://catchmeme.com".to_owned(),
+            ga_id: Some("G-TEST".to_owned()),
+            posthog_key: Some("phc_TEST".to_owned()),
+            posthog_host: Some("https://us.i.posthog.com".to_owned()),
+            adsense_client: None,
+            ads_loader: false,
+            ads_slots: false,
+            adsense_slot_inarticle: None,
+            adsense_slot_display: None,
+            css_href: "/_axum/site.css".to_owned(),
+            js_href: "/_axum/site.js".to_owned(),
+            page_js: Vec::new(),
+            page_css: Vec::new(),
+            works_public: Default::default(),
+        };
+        for root in [Root::Site, Root::Private] {
+            let html = document(&site, root, "t", "/admin", html! {}).into_string();
+            assert!(!html.contains("data-posthog"));
+        }
+    }
 }

@@ -8,6 +8,7 @@ use maud::{Markup, html};
 
 use super::{korean_share, respond};
 use crate::AppState;
+use crate::pages::document::Head;
 
 pub const REVISED_ON: &str = "2026-12-01";
 const TITLE: &str = "문의";
@@ -15,13 +16,16 @@ const DESCRIPTION: &str = "밈캐치의 콘텐츠 정정, 저작권 삭제, 제�
 
 /// The contact page.
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
-    let head = korean_share(
-        &state.pages.site,
-        "문의 — 콘텐츠 정정·저작권·제휴",
-        DESCRIPTION,
-        "/contact",
-        false,
-    );
+    let head = Head {
+        languages: super::en_trust::pair_languages("/contact", "/en/contact"),
+        ..korean_share(
+            &state.pages.site,
+            "문의 — 콘텐츠 정정·저작권·제휴",
+            DESCRIPTION,
+            "/contact",
+            false,
+        )
+    };
     respond(&state, &request, head, main())
 }
 

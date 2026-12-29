@@ -90,8 +90,8 @@
           "Usage rated",
           "Corrections logged"
         ],
-        "editorial": "Editorial policy (in Korean)",
-        "editor": "About the editor (in Korean)"
+        "editorial": "Editorial policy",
+        "editor": "About the editor"
       },
       "signals": {
         "eyebrow": "Check the context first",

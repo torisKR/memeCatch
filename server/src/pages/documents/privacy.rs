@@ -10,7 +10,7 @@ use super::{korean_share, respond};
 use crate::AppState;
 use crate::pages::document::Head;
 
-pub const REVISED_ON: &str = "2026-12-27";
+pub const REVISED_ON: &str = "2026-12-30";
 const TITLE: &str = "개인정보처리방침 — 수집 항목·보관 기간·이용자 권리";
 const DESCRIPTION: &str = "밈캐치 가입·로그인과 서비스 이용 중 수집하는 개인정보의 항목, 이용 목적, 보관 기간을 확인하세요. 정보 열람·정정·삭제 등 이용자 권리와 행사 방법도 안내합니다.";
 
@@ -18,6 +18,7 @@ const DESCRIPTION: &str = "밈캐치 가입·로그인과 서비스 이용 중 �
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let head = Head {
         robots: Some("index, follow"),
+        languages: super::en_trust::pair_languages("/privacy", "/en/privacy"),
         ..korean_share(&state.pages.site, TITLE, DESCRIPTION, "/privacy", true)
     };
     respond(&state, &request, head, main())
@@ -87,7 +88,7 @@ fn main() -> Markup {
                 }
                 section {
                     h2 class="text-xl font-bold" { "4. 처리 위탁·외부 서비스 및 국외 이전" }
-                    p class="mt-3" { "서비스 운영을 위해 아래 업체에 개인정보 처리를 위탁하거나 외부 서비스를 이용합니다. 국외 업체로의 이전은 서비스 이용 시점에 암호화된 네트워크(HTTPS)로 이루어지며, 보유 기간은 회원 탈퇴 또는 위탁 계약 종료 시까지(각 업체의 법정 보관 기간 제외)입니다." }
+                    p class="mt-3" { "서비스 운영을 위해 아래 업체에 개인정보 처리를 위탁하거나 외부 서비스를 이용합니다. 국외 업체로의 이전은 서비스 이용 시점에 암호화된 네트워크(HTTPS)로 이루어지며, 보유 기간은 회원 탈퇴 또는 위탁 계약 종료 시까지(각 업체의 법정 보관 기간 제외)이며, PostHog 이용 통계는 최대 2년입니다." }
                     div class="mt-3 overflow-x-auto focus-visible:outline-2 focus-visible:outline-accent" tabindex="0" role="region" aria-label="개인정보 보관 기간 표" {
                         table class="w-full min-w-[40rem] border-collapse text-sm" {
                             thead {
@@ -118,6 +119,12 @@ fn main() -> Markup {
                                     td class="py-2" { "구글 로그인, Google 애널리틱스 통계, AdSense 광고" }
                                 }
                                 tr class="border-b border-border align-top" {
+                                    td class="py-2 pr-3" { "PostHog, Inc. (privacy@posthog.com)" }
+                                    td class="py-2 pr-3" { "미국(US Cloud)" }
+                                    td class="py-2 pr-3" { "쿼리 문자열 없는 페이지 경로, 이용 이벤트, 유입 주소, 브라우저·기기 정보, IP 주소, 가명 방문자 식별자" }
+                                    td class="py-2" { "이용 통계 분석. 최대 2년 보관" }
+                                }
+                                tr class="border-b border-border align-top" {
                                     td class="py-2 pr-3" { "TikTok (tiktok.com/legal/privacy-policy)" }
                                     td class="py-2 pr-3" { "미국·싱가포르 등" }
                                     td class="py-2 pr-3" { "TikTok 로그인·영상 가져오기 요청 정보(1항 참고)" }
@@ -134,7 +141,7 @@ fn main() -> Markup {
                     }
                     p class="mt-3" { "국내 업체: 주식회사 카카오 — 카카오 로그인 인증(계정 식별자·이메일·닉네임)." }
                     p class="mt-3" { "MemeCatch Plus 결제는 리에종이 운영하는 그로블(groble.im) 결제창에서 처리됩니다. 결제에 필요한 휴대폰 번호와 결제 수단 정보는 그로블이 직접 수집하며 그로블의 개인정보 처리방침이 적용됩니다. 밈캐치는 결제를 계정에 연결하기 위해 회원 계정을 가리키는 참조값만 결제창 주소에 실어 보냅니다." }
-                    p class="mt-3" { "국외 이전을 원하지 않으면 해당 로그인 방식이나 챗봇을 쓰지 않거나 회원 탈퇴를 요청할 수 있습니다. 다만 서버 호스팅(Oracle)과 CDN(Cloudflare) 이전을 거부하면 서비스를 이용할 수 없습니다." }
+                    p class="mt-3" { "국외 이전을 원하지 않으면 해당 로그인 방식이나 챗봇을 쓰지 않거나 회원 탈퇴를 요청할 수 있으며, PostHog로의 이전은 6항에서 이용 통계를 끄면 멈춥니다. 다만 서버 호스팅(Oracle)과 CDN(Cloudflare) 이전을 거부하면 서비스를 이용할 수 없습니다." }
                 }
                 section {
                     h2 class="text-xl font-bold" { "5. 이용자의 권리" }
@@ -148,10 +155,15 @@ fn main() -> Markup {
                         strong { "Google 애널리틱스" }
                         "를 사용합니다. 방문 페이지, 유입 경로, 기기 유형과 문서 내 링크 이용을 집계합니다. 예문 복사 시 문서 식별자, 버튼이 있는 화면과 선택한 말투를 집계합니다. 복사한 문장과 기기의 클립보드 내용은 수집하지 않습니다. 원본 장면 재생 이벤트(meme_video_play)에는 밈의 짧은 문서 ID(short_id)만 전송합니다. 이벤트의 사용자 지정 항목에 이메일이나 이름 같은 개인정보를 넣지 않습니다."
                     }
+                    p class="mt-3" {
+                        "이용 통계에는 "
+                        strong { "PostHog" }
+                        "(PostHog, Inc., 미국)도 함께 사용합니다. 페이지 조회·이탈과 이용 이벤트를 쿼리 문자열 없는 페이지 경로, 유입 주소, 브라우저·기기 정보, IP 주소, 가명 방문자 식별자와 함께 보냅니다. 화면을 녹화하는 세션 리코딩은 하지 않습니다. 브라우저 시간대가 유럽(유럽 경제 지역·영국·스위스)이면 PostHog는 기기에 아무것도 저장하지 않으며, 그 밖의 지역에서는 방문자 식별자와 처음 연 주소·유입 주소 같은 방문 정보를 브라우저 저장소에 저장합니다."
+                    }
                     div class="my-5 rounded-xl border border-border bg-surface p-4" id="usage-stats" {
                         h3 class="text-lg font-bold" { "이 브라우저의 이용 통계" }
                         p class="mt-2" { "어떤 글을 함께 읽고 어떤 예문을 복사하는지 집계합니다. 방문을 구분하는 밈캐치 쿠키(mc_growth_session)는 최대 30일간 유지됩니다. 첫 유입 경로는 브라우저에, 이번 방문의 유입 경로는 해당 탭에 저장합니다. 검색어와 복사한 문장은 통계로 보내지 않습니다." }
-                        p class="mt-2" { "통계를 끄면 이 브라우저에서 Google 애널리틱스와 밈캐치의 선택적 이용 통계 전송을 멈추고 저장한 유입 경로를 지웁니다. 이미 집계한 기록, 로그인·결제·보안에 필요한 처리, Google 광고 동의 설정은 별도로 관리합니다. 사이트 데이터를 지우면 이 선택도 초기화됩니다." }
+                        p class="mt-2" { "통계를 끄면 이 브라우저에서 Google 애널리틱스, PostHog, 밈캐치의 선택적 이용 통계 전송을 멈추고 저장한 유입 경로와 PostHog가 저장한 정보를 지웁니다. 이미 집계한 기록, 로그인·결제·보안에 필요한 처리, Google 광고 동의 설정은 별도로 관리합니다. 사이트 데이터를 지우면 이 선택도 초기화됩니다." }
                         div hidden data-measurement-prefs class="mt-3" {
                             button type="button" data-measurement-toggle class="inline-flex min-h-11 items-center rounded-xl border border-border bg-surface-2 px-4 font-bold text-foreground" {}
                             p role="status" class="mt-2 text-sm text-muted" {}

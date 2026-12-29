@@ -600,7 +600,15 @@ async fn closed_submissions_close_the_endpoint_and_hide_the_form() {
 #[tokio::test]
 async fn about_renders_without_the_catalog_and_links_assets_that_never_change() {
     // No database: the page renders its copy and leaves out the count.
-    let app = app(UNUSED_DATABASE_URL, &[("NEXT_PUBLIC_GA_ID", "G-TEST")]).await;
+    let app = app(
+        UNUSED_DATABASE_URL,
+        &[
+            ("NEXT_PUBLIC_GA_ID", "G-TEST"),
+            ("NEXT_PUBLIC_POSTHOG_KEY", "phc_TEST"),
+            ("NEXT_PUBLIC_POSTHOG_HOST", "https://us.i.posthog.com"),
+        ],
+    )
+    .await;
 
     let about = get(app, "/about", &[("sec-fetch-mode", "navigate")]).await;
     assert_eq!(about.status, StatusCode::OK);
@@ -613,6 +621,13 @@ async fn about_renders_without_the_catalog_and_links_assets_that_never_change() 
     // The browser checks local privacy preferences before it can load GA.
     assert!(about.body.contains(r#"data-ga="G-TEST""#));
     assert!(!about.body.contains("www.googletagmanager.com/gtag/js"));
+    assert!(
+        about.body.contains(
+            r#"data-posthog-key="phc_TEST" data-posthog-host="https://us.i.posthog.com""#
+        )
+    );
+    // Likewise PostHog: its SDK is never in the server's markup.
+    assert!(!about.body.contains("array.js"));
 
     let asset = |marker: &str| {
         let (_, rest) = about.body.split_once(marker).expect("an asset link");

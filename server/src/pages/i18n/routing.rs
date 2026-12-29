@@ -170,11 +170,31 @@ pub fn locale_destination(path_and_query: &str, code: &str) -> Option<String> {
     if !is_seo_content_locale(code) && code != DEFAULT_LOCALE {
         return (had_prefix || without_lang != path_and_query).then_some(pathname);
     }
+    let path_only = without_lang.split(['?', '#']).next().unwrap_or_default();
     if code == DEFAULT_LOCALE {
-        if without_lang.split(['?', '#']).next() == Some(crate::pages::documents::texting::PATH) {
+        if path_only == crate::pages::documents::en_guides::INDEX_PATH
+            || path_only.starts_with("/en/guides/")
+        {
             return Some("/guides".into());
         }
+        if let Some((ko, _)) = crate::pages::documents::en_trust::TRUST_PAIRS
+            .iter()
+            .find(|(_, en)| *en == path_only)
+        {
+            return Some((*ko).into());
+        }
         return Some(localized_static_path(&without_lang, code));
+    }
+    if code == "en" {
+        if path_only == "/guides" || path_only.starts_with("/guides/") {
+            return Some(crate::pages::documents::en_guides::INDEX_PATH.into());
+        }
+        if let Some((_, en)) = crate::pages::documents::en_trust::TRUST_PAIRS
+            .iter()
+            .find(|(ko, _)| *ko == path_only)
+        {
+            return Some((*en).into());
+        }
     }
     if is_localized_static_path(&pathname) {
         return Some(localized_static_path(&pathname, code));

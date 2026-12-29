@@ -30,6 +30,8 @@ fn site() -> Site {
     Site {
         url: "https://catchmeme.com".to_owned(),
         ga_id: None,
+        posthog_key: None,
+        posthog_host: None,
         adsense_client: Some(CLIENT_ID.to_owned()),
         ads_loader: true,
         ads_slots: true,
@@ -251,8 +253,27 @@ async fn privacy_discloses_ad_identifiers() {
         "meme_video_play",
         "short_id",
         "아동 대상 서비스",
+        "PostHog, Inc. (privacy@posthog.com)",
+        "미국(US Cloud)",
+        "최대 2년",
+        "세션 리코딩은 하지 않습니다",
     ] {
         assert!(response.body.contains(disclosure), "{disclosure}");
+    }
+    let english = get(
+        spawn_app(config(UNUSED_DATABASE_URL, &[])).await,
+        "/en/privacy",
+    )
+    .await;
+    assert_eq!(english.status, StatusCode::OK);
+    for disclosure in [
+        "PostHog, Inc. (US Cloud, United States; privacy@posthog.com)",
+        "up to 2 years",
+        "We do not record sessions",
+        // core.js reveals it and labels it from the page's language.
+        "data-measurement-toggle",
+    ] {
+        assert!(english.body.contains(disclosure), "{disclosure}");
     }
 }
 

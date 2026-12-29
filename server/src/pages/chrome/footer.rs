@@ -15,14 +15,27 @@ pub fn footer(frame: &Frame) -> Markup {
     let m = locale.messages();
     // 02-plan §5.1, with the index of every meme first. Contact and the
     // corrections log are Korean pages with Korean labels only.
-    let links = [
-        ("/about", m.about.as_str()),
-        ("/editorial", m.editorial.as_str()),
-        ("/guides", m.guides.as_str()),
-        ("/privacy", m.privacy.as_str()),
-        ("/terms", m.terms.as_str()),
-        ("/feed.xml", "RSS"),
-    ];
+    let links = if locale.code() == "en" {
+        [
+            ("/en/about", m.about.as_str()),
+            ("/en/editorial", m.editorial.as_str()),
+            ("/en/guides", m.guides.as_str()),
+            ("/en/privacy", m.privacy.as_str()),
+            ("/en/terms", m.terms.as_str()),
+            ("/en/contact", "Contact"),
+            ("/feed.xml", "RSS"),
+        ]
+    } else {
+        [
+            ("/about", m.about.as_str()),
+            ("/editorial", m.editorial.as_str()),
+            ("/guides", m.guides.as_str()),
+            ("/privacy", m.privacy.as_str()),
+            ("/terms", m.terms.as_str()),
+            ("/feed.xml", "RSS"),
+            ("", ""),
+        ]
+    };
     html! {
         footer data-frame="footer" class="mt-16 border-t border-border bg-surface-2" {
             div class="mx-auto max-w-site px-4 py-8" {
@@ -36,7 +49,9 @@ pub fn footer(frame: &Frame) -> Markup {
                             li { a class=(FOOTER_LINK) href="/memes" { "밈 전체 목록" } }
                         }
                         @for (href, label) in links {
-                            li { a class=(FOOTER_LINK) href=(href) { (label) } }
+                            @if !href.is_empty() {
+                                li { a class=(FOOTER_LINK) href=(href) { (label) } }
+                            }
                             @if locale.is_korean() && href == "/editorial" {
                                 li { a class=(FOOTER_LINK) href="/editorial#corrections" { "정정 기록" } }
                             }

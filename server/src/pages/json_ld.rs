@@ -470,10 +470,21 @@ pub fn collection_page(
     if let Some(description) = description {
         fields.push(("description", text(description)));
     }
+    let english = path.starts_with("/en/");
+    let parent = if english {
+        Json::Object(vec![
+            ("@type", text("WebSite")),
+            ("@id", text(format!("{}#website", site.absolute("/")))),
+            ("name", text("MemeCatch")),
+            ("url", text(site.absolute("/"))),
+        ])
+    } else {
+        website(site)
+    };
     fields.extend([
         ("url", text(site.absolute(path))),
-        ("inLanguage", text("ko")),
-        ("isPartOf", website(site)),
+        ("inLanguage", text(if english { "en" } else { "ko" })),
+        ("isPartOf", parent),
         (
             "mainEntity",
             Json::Object(vec![
@@ -755,6 +766,8 @@ mod tests {
         Site {
             url: "http://127.0.0.1:3001".to_owned(),
             ga_id: None,
+            posthog_key: None,
+            posthog_host: None,
             adsense_client: None,
             ads_loader: false,
             ads_slots: false,

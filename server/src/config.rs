@@ -255,6 +255,11 @@ pub struct Config {
     /// `NEXT_PUBLIC_GA_ID`: the Google Analytics tag the pages load. `None`
     /// loads no analytics.
     pub ga_id: Option<String>,
+    /// `NEXT_PUBLIC_POSTHOG_KEY`: the public PostHog project token the pages
+    /// use. `None` loads no PostHog.
+    pub posthog_key: Option<String>,
+    /// `NEXT_PUBLIC_POSTHOG_HOST`: where the pages send PostHog events.
+    pub posthog_host: Option<String>,
     /// `NEXT_PUBLIC_ADSENSE_CLIENT`: the `google-adsense-account` meta of
     /// pages, and the client of the ad loader.
     pub adsense_client: Option<String>,
@@ -587,6 +592,8 @@ impl Config {
             public_dir: optional("AXUM_PUBLIC_DIR"),
             db_pool_max,
             ga_id: optional("NEXT_PUBLIC_GA_ID"),
+            posthog_key: optional("NEXT_PUBLIC_POSTHOG_KEY"),
+            posthog_host: optional("NEXT_PUBLIC_POSTHOG_HOST"),
             adsense_client: optional("NEXT_PUBLIC_ADSENSE_CLIENT"),
             ads_loader: optional("ADS_LOADER").as_deref() == Some("on"),
             ads_slots: optional("ADS_SLOTS").as_deref() == Some("on"),

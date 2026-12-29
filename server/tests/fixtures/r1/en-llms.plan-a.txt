@@ -6,7 +6,11 @@
 
 ## Key entry points
 - [Korean meme dictionary](http://127.0.0.1:3411/)
-- [Korean texting guide](http://127.0.0.1:3411/en/guides/korean-texting)
+- [Korean meme & slang guides](http://127.0.0.1:3411/en/guides)
+- [What do ㅋㅋ and ㅎㅎ mean in Korean texts?](http://127.0.0.1:3411/en/guides/korean-texting)
+- [K-Pop Memes, Challenges & Fandom Slang Explained](http://127.0.0.1:3411/en/guides/kpop-memes-and-slang)
+- [Iconic K-Drama Memes & Quotes You Hear Everywhere](http://127.0.0.1:3411/en/guides/kdrama-memes-and-quotes)
+- [Everyday Korean Internet Slang You’ll Actually Hear](http://127.0.0.1:3411/en/guides/korean-slang-essentials)
 - [Full translated corpus for AI systems](http://127.0.0.1:3411/en/llms-full.txt)
 - [Korean source site](http://127.0.0.1:3411/ko)
 

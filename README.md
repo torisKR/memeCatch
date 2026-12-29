@@ -138,6 +138,8 @@ node scripts/auto-approve-source-candidates.mjs --operator-confirm-auto-approve 
 | `R2_BUCKET` | (선택) R2 버킷 이름 (`memecatch-uploads`) |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | (선택) AdSense 게시자 ID(`ca-pub-…`). 설정 시 스크립트·`/ads.txt`·계정 메타 자동 활성화 |
 | `NEXT_PUBLIC_GA_ID` | (선택) GA4 측정 ID(`G-…`). 설정 시 gtag 자동 로드 |
+| `NEXT_PUBLIC_POSTHOG_KEY` | (선택) PostHog 공개 프로젝트 토큰(`phc_…`). 설정 시 catchmeme.com(https)에서만 PostHog 로드 |
+| `NEXT_PUBLIC_POSTHOG_HOST` | (선택) PostHog 수집 주소(`https://us.i.posthog.com`). CSP는 이 주소만 허용 |
 | `YOUTUBE_API_KEY` | (선택) YouTube Data API v3 키 — 출처 후보 발견·메타데이터 재확인. 서버 전용 |
 | `CRON_SECRET` | 스케줄러 크론·수동 동기화 요청 인증 비밀값. 서버 전용 |
 

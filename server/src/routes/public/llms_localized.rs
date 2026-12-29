@@ -250,10 +250,14 @@ fn render_index(site: &str, locale: &Locale, featured: &[LocalizedMeme]) -> Stri
     let (code, copy) = (locale.code, &locale.index);
     let home = crate::pages::home::localized(code, "/");
     let guide = if code == "en" {
-        format!(
-            "- [Korean texting guide]({site}{})\n",
-            crate::pages::documents::texting::PATH
-        )
+        let mut lines = format!(
+            "- [Korean meme & slang guides]({site}{})\n",
+            crate::pages::documents::en_guides::INDEX_PATH
+        );
+        for g in crate::pages::documents::en_guides::guides() {
+            lines.push_str(&format!("- [{}]({site}/en/guides/{})\n", g.title, g.slug));
+        }
+        lines
     } else {
         String::new()
     };

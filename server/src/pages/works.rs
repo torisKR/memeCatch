@@ -476,6 +476,8 @@ mod tests {
         Site {
             url: "https://catchmeme.com".to_owned(),
             ga_id: None,
+            posthog_key: None,
+            posthog_host: None,
             adsense_client: ads.then(|| ads::CLIENT_ID.to_owned()),
             ads_loader: ads,
             ads_slots: ads,

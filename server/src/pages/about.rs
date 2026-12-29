@@ -39,7 +39,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         description: Some(DESCRIPTION.to_owned()),
         robots: None,
         canonical: Some("/about".to_owned()),
-        languages: Vec::new(),
+        languages: super::documents::en_trust::pair_languages("/about", "/en/about"),
         image: Some(ShareImage::site_default(site)),
         ..Head::default()
     };

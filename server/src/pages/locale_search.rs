@@ -259,9 +259,15 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
     });
     let copy = &COPY[code];
     let explore = &EXPLORE_COPY[code];
-    let needs_fallback = query.is_empty() || results.is_empty();
+    let guide = if code == "en" && !query.is_empty() {
+        super::documents::en_guides::answer(query)
+    } else {
+        None
+    };
+    let needs_fallback = query.is_empty() || (results.is_empty() && guide.is_none());
     let cell = |item: &Item| cell(code, copy, item, by_id.get(&item.meme.short_id));
     let markup = html! {
+        @if let Some(guide) = guide { (guide) }
         @if !query.is_empty() && !results.is_empty() {
             section aria-label=(copy.result_section) class="mt-8" {
                 div class="archive-head" {

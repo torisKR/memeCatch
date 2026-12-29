@@ -142,6 +142,13 @@ fn discovery_links(frame: &Frame, works: bool) -> Markup {
                 Icon::Newspaper,
             ),
         );
+    } else if locale.code() == "en" {
+        links.push((
+            "/en/guides".to_owned(),
+            "/en/guides",
+            "Guides",
+            Icon::BookCheck,
+        ));
     }
     let in_hub = hubs(works).any(|(path, _, _)| is_under(pathname, path))
         || is_under(pathname, "/collections");
@@ -233,6 +240,7 @@ fn menu(frame: &Frame, works: bool) -> Markup {
         items.insert(0, ("/weekly".to_owned(), "이번 주 밈", Icon::Newspaper));
         items.extend(hubs(works).map(|(href, label, mark)| (href.to_owned(), label, mark)));
     } else if locale.code() == "en" {
+        items.push(("/en/guides".to_owned(), "Guides", Icon::BookCheck));
         items.push((
             "/#starter".to_owned(),
             "Try three phrases",

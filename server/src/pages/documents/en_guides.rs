@@ -1,0 +1,481 @@
+//! English pillar guides hub (`/en/guides`) and article pages (`/en/guides/{slug}`).
+//! Conversations are original editorial examples, not quotations. Meme links
+//! resolve dynamically against live reviewed English translations so dead links
+//! are never emitted.
+
+use std::collections::HashMap;
+use std::sync::LazyLock;
+
+use axum::extract::{Path, Request, State};
+use axum::http::StatusCode;
+use axum::response::Response;
+use maud::{Markup, html};
+use serde::Deserialize;
+use sqlx::Row;
+use unicode_normalization::UnicodeNormalization;
+
+use crate::AppState;
+use crate::db::{Db, DbIdentity, IdentityOptions};
+use crate::pages::document::{self, Head, ShareImage};
+use crate::pages::home::localized;
+use crate::pages::{content_depth, html_in, i18n::Locale, json_ld, not_found, path_and_query};
+use crate::routes::public::{js, js_date, labels::meme_path};
+
+pub const INDEX_PATH: &str = "/en/guides";
+pub const TEXTING_PATH: &str = "/en/guides/korean-texting";
+pub const LIST_REVISED_ON: &str = "2026-12-30";
+pub const DATE: &str = "2026-12-30";
+const LIST_TITLE: &str = "Korean Meme & Slang Guides in English";
+const LIST_DESCRIPTION: &str = "Read English guides to K-pop memes, K-drama quotes, everyday Korean slang, and Korean texting shorthand, complete with bilingual examples and sources.";
+const LINK: &str = "text-accent-text underline underline-offset-4";
+
+#[derive(Deserialize)]
+pub struct EnGuide {
+    pub slug: String,
+    pub topic: String,
+    pub title: String,
+    pub description: String,
+    pub updated: String,
+    pub intro: String,
+    pub sections: Vec<Section>,
+    pub sources: Vec<Source>,
+}
+
+#[derive(Deserialize)]
+pub struct Section {
+    pub heading: String,
+    pub paragraphs: Vec<String>,
+    #[serde(default)]
+    pub exchanges: Vec<Exchange>,
+    #[serde(default)]
+    pub terms: Vec<String>,
+    #[serde(default)]
+    pub meme_links: Vec<MemeLink>,
+}
+
+#[derive(Deserialize)]
+pub struct Exchange {
+    pub title: String,
+    pub line: String,
+    pub meaning: String,
+    pub reply: String,
+    pub gloss: String,
+    pub note: String,
+}
+
+#[derive(Deserialize)]
+pub struct MemeLink {
+    pub short_id: String,
+    pub label: String,
+}
+
+#[derive(Deserialize)]
+pub struct Source {
+    pub title: String,
+    pub publisher: String,
+    pub url: String,
+}
+
+static EN_GUIDES: LazyLock<Vec<EnGuide>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../../../data/editorial/en-guides.json"))
+        .expect("data/editorial/en-guides.json parses")
+});
+
+pub fn guides() -> &'static [EnGuide] {
+    &EN_GUIDES
+}
+
+pub fn slugs() -> impl Iterator<Item = &'static str> {
+    EN_GUIDES.iter().map(|guide| guide.slug.as_str())
+}
+
+pub fn revised_on(slug: &str) -> Option<&'static str> {
+    EN_GUIDES
+        .iter()
+        .find(|guide| guide.slug == slug)
+        .map(|guide| guide.updated.as_str())
+}
+
+fn search_key(value: &str) -> String {
+    value
+        .nfkc()
+        .flat_map(char::to_lowercase)
+        .filter(|c| c.is_alphanumeric())
+        .collect()
+}
+
+/// Match only explicit editor-supplied guide terms (English, romanized, or Hangul).
+pub(crate) fn answer(query: &str) -> Option<Markup> {
+    let trimmed = query.trim();
+    if trimmed.is_empty() || trimmed.chars().count() > 64 {
+        return None;
+    }
+    let key = search_key(trimmed);
+    let term = key.strip_suffix("meaning").unwrap_or(&key);
+    if term.is_empty() {
+        return None;
+    }
+    EN_GUIDES.iter().find_map(|guide| {
+        let (index, section) = guide
+            .sections
+            .iter()
+            .enumerate()
+            .find(|(_, section)| section.terms.iter().any(|t| search_key(t) == term))?;
+        let intro = section.paragraphs.first()?;
+        Some(html! {
+            section class="mt-7 rounded-2xl border border-border bg-surface p-5" aria-labelledby="en-guide-answer" data-en-guide-answer {
+                p class="text-xs font-bold uppercase tracking-[0.12em] text-muted" { (guide.topic) " guide" }
+                h2 class="mt-1 text-lg font-bold" id="en-guide-answer" { (section.heading) }
+                p class="mt-2 leading-relaxed" { (intro) }
+                div class="context-links mt-3" {
+                    a href=(format!("/en/guides/{}#guide-part-{}", guide.slug, index + 1)) {
+                        "Read examples & sources in the guide →"
+                    }
+                }
+            }
+        })
+    })
+}
+
+fn display_date(iso: &str) -> String {
+    let Some(parts) = iso.split('-').collect::<Vec<_>>().try_into().ok() else {
+        return iso.to_owned();
+    };
+    let [year, month, day]: [&str; 3] = parts;
+    let month_name = match month {
+        "01" => "January",
+        "02" => "February",
+        "03" => "March",
+        "04" => "April",
+        "05" => "May",
+        "06" => "June",
+        "07" => "July",
+        "08" => "August",
+        "09" => "September",
+        "10" => "October",
+        "11" => "November",
+        "12" => "December",
+        _ => return iso.to_owned(),
+    };
+    let day = day.trim_start_matches('0');
+    format!("{month_name} {day}, {year}")
+}
+
+/// Resolve live reviewed English meme paths for the given `short_id`s in one query.
+async fn resolve_english_links(db: &Db, short_ids: &[String]) -> HashMap<String, String> {
+    if short_ids.is_empty() {
+        return HashMap::new();
+    }
+    let ids = short_ids.to_vec();
+    let sql = "\
+        select m.short_id, m.slug, to_json(m.updated_at) #>> '{}' as meme_updated_at, \
+               t.localized_slug, t.title, t.summary, t.description, t.origin, \
+               t.usage_note, t.caution, t.usage_examples::text as usage_examples, \
+               to_json(t.source_updated_at) #>> '{}' as source_updated_at \
+          from public.memes m \
+          join public.meme_translations t on t.meme_id = m.id and t.locale = 'en' \
+         where m.short_id = any($1::text[]) \
+           and m.moderation_status in ('approved', 'limited') \
+           and t.status = 'reviewed'";
+    let rows = db
+        .with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
+            Box::pin(async move { sqlx::query(sql).bind(ids).fetch_all(tx).await })
+        })
+        .await;
+    let Ok(rows) = rows else {
+        return HashMap::new();
+    };
+    let mut map = HashMap::new();
+    for row in rows {
+        let Ok(short_id) = row.try_get::<String, _>("short_id") else {
+            continue;
+        };
+        let Ok(ko_slug) = row.try_get::<String, _>("slug") else {
+            continue;
+        };
+        let meme_updated: Option<String> = row.try_get("meme_updated_at").ok().flatten();
+        let source_updated: Option<String> = row.try_get("source_updated_at").ok().flatten();
+        let synced = meme_updated
+            .as_deref()
+            .and_then(js_date::parse_ms)
+            .is_some_and(|ms| source_updated.as_deref().and_then(js_date::parse_ms) == Some(ms));
+        if !synced {
+            continue;
+        }
+        let title: String = row.try_get("title").unwrap_or_default();
+        let summary: String = row.try_get("summary").unwrap_or_default();
+        let description: String = row.try_get("description").unwrap_or_default();
+        let origin: String = row.try_get("origin").unwrap_or_default();
+        if [&title, &summary, &description, &origin]
+            .iter()
+            .any(|s| js::trim(s).is_empty())
+        {
+            continue;
+        }
+        let usage_note: Option<String> = row.try_get("usage_note").ok().flatten();
+        let caution: Option<String> = row.try_get("caution").ok().flatten();
+        let examples_raw: Option<String> = row.try_get("usage_examples").ok().flatten();
+        let usage_examples = examples_raw
+            .and_then(|s| serde_json::from_str(&s).ok())
+            .unwrap_or(serde_json::Value::Null);
+        let prose = content_depth::localized_prose_chars(&content_depth::LocalizedText {
+            description: &description,
+            origin: &origin,
+            usage_note: usage_note.as_deref(),
+            caution: caution.as_deref(),
+            usage_examples: &usage_examples,
+        });
+        if prose < content_depth::MIN_PROSE_CHARS_INDEX {
+            continue;
+        }
+        let localized_slug: Option<String> = row.try_get("localized_slug").ok().flatten();
+        let slug = localized_slug
+            .as_deref()
+            .map(js::trim)
+            .filter(|s| !s.is_empty())
+            .unwrap_or(&ko_slug);
+        map.insert(
+            short_id.clone(),
+            localized("en", &meme_path(&short_id, slug)),
+        );
+    }
+    map
+}
+
+pub async fn list(State(state): State<AppState>, request: Request) -> Response {
+    let site = &state.pages.site;
+    let locale = Locale::get("en").expect("en locale");
+    let head = Head {
+        title: LIST_TITLE.to_owned(),
+        description: Some(LIST_DESCRIPTION.to_owned()),
+        canonical: Some(INDEX_PATH.to_owned()),
+        languages: vec![
+            ("ko".to_owned(), "/guides".to_owned()),
+            ("en".to_owned(), INDEX_PATH.to_owned()),
+            ("x-default".to_owned(), INDEX_PATH.to_owned()),
+        ],
+        edition: Some("en"),
+        image: Some(ShareImage::edition_default(site, "en")),
+        ads: None,
+        ..Head::default()
+    };
+    let links: Vec<(String, String)> = EN_GUIDES
+        .iter()
+        .map(|guide| (guide.title.clone(), format!("/en/guides/{}", guide.slug)))
+        .collect();
+    let main = html! {
+        main lang="en" dir="ltr" class="mx-auto w-full max-w-site px-4 pb-16 pt-10 text-foreground" {
+            (json_ld::collection_page(site, LIST_TITLE, Some(LIST_DESCRIPTION), INDEX_PATH, links.len(), 0, &links))
+            div class="max-w-3xl" {
+                a href="/" class=(LINK) { "MemeCatch" }
+                h1 class="page-title mt-2" { (LIST_TITLE) }
+                p class="page-lede" { (LIST_DESCRIPTION) }
+                p class="mt-2 text-sm text-muted" {
+                    "Updated " time datetime=(LIST_REVISED_ON) { (display_date(LIST_REVISED_ON)) }
+                }
+                ul class="mt-10 grid gap-6 sm:grid-cols-2" {
+                    @for guide in EN_GUIDES.iter() {
+                        li class="rounded-2xl border border-border bg-surface p-5" {
+                            p class="text-xs font-bold uppercase tracking-[0.12em] text-accent-text" { (guide.topic) }
+                            h2 class="mt-2 text-xl font-bold leading-snug" {
+                                a class="underline decoration-transparent underline-offset-4 hover:decoration-current" href=(format!("/en/guides/{}", guide.slug)) {
+                                    (guide.title)
+                                }
+                            }
+                            p class="mt-2 text-sm leading-relaxed text-muted" { (guide.description) }
+                            div class="context-links mt-3" {
+                                a href=(format!("/en/guides/{}", guide.slug)) { "Read guide →" }
+                            }
+                        }
+                    }
+                }
+                div class="context-links mt-10" {
+                    a href="/en/explore" { "Explore translated memes" }
+                    a href="/en/editorial" { "Editorial policy" }
+                    a href="/en/about#editor" { "About the editor" }
+                    a href="/guides" hreflang="ko" lang="ko" { "한국어 가이드" }
+                }
+            }
+        }
+    };
+    html_in(
+        StatusCode::OK,
+        "public, max-age=0, s-maxage=300",
+        "en",
+        document::page_in(site, &head, path_and_query(&request), main, locale),
+    )
+}
+
+pub async fn article(
+    State(state): State<AppState>,
+    Path(slug): Path<String>,
+    request: Request,
+) -> Response {
+    let Some(guide) = EN_GUIDES.iter().find(|guide| guide.slug == slug) else {
+        return not_found::locale_response(&state.pages.site, path_and_query(&request));
+    };
+    let path = format!("/en/guides/{}", guide.slug);
+    let site = &state.pages.site;
+    let locale = Locale::get("en").expect("en locale");
+    let needed: Vec<String> = guide
+        .sections
+        .iter()
+        .flat_map(|section| section.meme_links.iter().map(|link| link.short_id.clone()))
+        .collect();
+    let live_links = resolve_english_links(&state.db, &needed).await;
+    let head = Head {
+        title: guide.title.clone(),
+        description: Some(guide.description.clone()),
+        canonical: Some(path.clone()),
+        edition: Some("en"),
+        article: true,
+        image: Some(ShareImage::edition_default(site, "en")),
+        ads: None,
+        ..Head::default()
+    };
+    let main = html! {
+        main lang="en" dir="ltr" class="mx-auto w-full max-w-3xl px-4 pb-16 pt-10 text-foreground" {
+            article {
+                nav aria-label="Breadcrumb" class="text-sm text-muted" {
+                    a href="/" class=(LINK) { "MemeCatch" }
+                    span aria-hidden="true" class="mx-2" { "/" }
+                    a href=(INDEX_PATH) class=(LINK) { "Guides" }
+                }
+                h1 class="page-title mt-2" { (guide.title) }
+                p class="mt-3 text-sm text-muted" {
+                    "By MemeCatch · "
+                    time datetime=(guide.updated) { (display_date(&guide.updated)) }
+                }
+                (json_ld::article(site, &path, &guide.title, Some(&guide.updated), Some(&guide.updated)))
+                p class="page-lede" { (guide.intro) }
+                @for (index, section) in guide.sections.iter().enumerate() {
+                    section class="mt-8" {
+                        h2 id=(format!("guide-part-{}", index + 1)) class="text-xl font-bold" { (section.heading) }
+                        @for paragraph in &section.paragraphs {
+                            p class="mt-3 leading-relaxed" { (paragraph) }
+                        }
+                        @for exchange in &section.exchanges {
+                            div class="mt-6 border-t border-border pt-5" {
+                                h3 class="text-lg font-bold" { (exchange.title) }
+                                dl class="context-practice" {
+                                    dt lang="ko" class="font-semibold" { (exchange.line) }
+                                    dd { (exchange.meaning) }
+                                    dt lang="ko" class="mt-3 font-semibold" { (exchange.reply) }
+                                    dd { (exchange.gloss) }
+                                }
+                                p class="mt-3 leading-relaxed" { (exchange.note) }
+                            }
+                        }
+                        @let resolved: Vec<(&str, &str)> = section
+                            .meme_links
+                            .iter()
+                            .filter_map(|link| {
+                                Some((live_links.get(&link.short_id)?.as_str(), link.label.as_str()))
+                            })
+                            .collect();
+                        @if !resolved.is_empty() {
+                            ul class="mt-4 list-disc space-y-1.5 pl-5" {
+                                @for (href, label) in resolved {
+                                    li {
+                                        a class=(LINK) href=(href) { (label) }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                h2 class="mt-10 text-xl font-bold" { "Sources and editing" }
+                @if !guide.sources.is_empty() {
+                    ul class="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed" {
+                        @for source in &guide.sources {
+                            li {
+                                a class=(LINK) href=(source.url) target="_blank" rel="noopener noreferrer" { (source.title) }
+                                " "
+                                span class="text-muted" { "— " (source.publisher) }
+                            }
+                        }
+                    }
+                }
+                p class="mt-4 leading-relaxed text-muted" {
+                    "The sample chats and suggested replies were written for this guide with AI assistance and reviewed against the linked public references."
+                }
+                div class="context-links mt-4" {
+                    a href=(INDEX_PATH) { "All English guides" }
+                    a href="/en/explore" { "Explore Korean memes" }
+                    a href="/en/editorial" { "Editorial policy" }
+                    a href="/en/about#editor" { "About the editor" }
+                    a href="/en/contact" { "Suggest a correction" }
+                }
+            }
+        }
+    };
+    html_in(
+        StatusCode::OK,
+        "public, max-age=0, s-maxage=300",
+        "en",
+        document::page_in(site, &head, path_and_query(&request), main, locale),
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn all_english_guides_have_valid_metadata_and_unique_terms() {
+        assert_eq!(EN_GUIDES.len(), 4);
+        assert_eq!(slugs().next(), Some("korean-texting"));
+        let mut seen_slugs = std::collections::HashSet::new();
+        let mut seen_terms = std::collections::HashSet::new();
+        for guide in EN_GUIDES.iter() {
+            assert!(
+                seen_slugs.insert(&guide.slug),
+                "duplicate slug {}",
+                guide.slug
+            );
+            assert!(
+                (80..=160).contains(&guide.description.chars().count()),
+                "{}: desc len {}",
+                guide.slug,
+                guide.description.chars().count()
+            );
+            assert!(!guide.sources.is_empty(), "{}", guide.slug);
+            for src in &guide.sources {
+                assert!(src.url.starts_with("https://"), "{}", src.url);
+            }
+            for section in &guide.sections {
+                for term in &section.terms {
+                    let key = search_key(term);
+                    assert!(!key.is_empty(), "empty term in {}", guide.slug);
+                    assert!(seen_terms.insert(key), "duplicate term {term}");
+                }
+            }
+        }
+        assert!(
+            answer("wonyoungism")
+                .unwrap()
+                .into_string()
+                .contains("kpop-memes-and-slang")
+        );
+        assert!(
+            answer("ㅋㅋ")
+                .unwrap()
+                .into_string()
+                .contains("korean-texting")
+        );
+        assert!(
+            answer("kimchi slap meaning")
+                .unwrap()
+                .into_string()
+                .contains("kdrama-memes-and-quotes")
+        );
+        assert!(
+            answer("ohiryeo joa")
+                .unwrap()
+                .into_string()
+                .contains("korean-slang-essentials")
+        );
+        assert!(answer("unrelated phrase").is_none());
+        assert!(answer("").is_none());
+    }
+}

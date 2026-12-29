@@ -827,6 +827,8 @@ async fn export_ga4_playwright_previews() {
     let site = crate::pages::document::Site {
         url: "http://127.0.0.1".to_owned(),
         ga_id: None,
+        posthog_key: None,
+        posthog_host: None,
         adsense_client: None,
         ads_loader: false,
         ads_slots: false,

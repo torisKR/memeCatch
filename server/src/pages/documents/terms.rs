@@ -8,6 +8,7 @@ use maud::{Markup, html};
 
 use super::{korean_share, respond};
 use crate::AppState;
+use crate::pages::document::Head;
 
 pub const REVISED_ON: &str = "2026-12-17";
 const TITLE: &str = "이용약관";
@@ -15,13 +16,16 @@ const DESCRIPTION: &str = "밈캐치의 무료 서비스와 광고, 선택형 �
 
 /// The terms of service.
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
-    let head = korean_share(
-        &state.pages.site,
-        "이용약관 — 서비스 이용·회원 의무·콘텐츠 권리",
-        DESCRIPTION,
-        "/terms",
-        true,
-    );
+    let head = Head {
+        languages: super::en_trust::pair_languages("/terms", "/en/terms"),
+        ..korean_share(
+            &state.pages.site,
+            "이용약관 — 서비스 이용·회원 의무·콘텐츠 권리",
+            DESCRIPTION,
+            "/terms",
+            true,
+        )
+    };
     respond(&state, &request, head, main())
 }
 

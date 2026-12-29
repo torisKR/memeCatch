@@ -184,9 +184,22 @@ fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
     let explore = entries.len();
     entries.push(Entry::new(site.absolute("/explore"), "daily", "0.6"));
     for path in STATIC_PAGES {
+        let languages = documents::en_trust::TRUST_PAIRS
+            .iter()
+            .find(|(ko, _)| *ko == path)
+            .map(|(ko, en)| documents::en_trust::pair_languages(ko, en))
+            .unwrap_or_default();
         entries.push(Entry {
             last_modified: static_document_lastmod(path, now),
+            languages,
             ..Entry::new(site.absolute(path), "daily", "0.6")
+        });
+    }
+    for (ko, en) in documents::en_trust::TRUST_PAIRS {
+        entries.push(Entry {
+            last_modified: static_document_lastmod(en, now),
+            languages: documents::en_trust::pair_languages(ko, en),
+            ..Entry::new(site.absolute(en), "monthly", "0.5")
         });
     }
     for issue in weekly::issues() {
@@ -200,12 +213,25 @@ fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
     }
     entries.push(Entry {
         last_modified: static_document_lastmod("/guides", now),
+        languages: documents::en_trust::pair_languages("/guides", documents::en_guides::INDEX_PATH),
         ..Entry::new(site.absolute("/guides"), "monthly", "0.6")
     });
     entries.push(Entry {
-        last_modified: static_document_lastmod(documents::texting::PATH, now),
-        ..Entry::new(site.absolute(documents::texting::PATH), "monthly", "0.7")
+        last_modified: static_document_lastmod(documents::en_guides::INDEX_PATH, now),
+        languages: documents::en_trust::pair_languages("/guides", documents::en_guides::INDEX_PATH),
+        ..Entry::new(
+            site.absolute(documents::en_guides::INDEX_PATH),
+            "weekly",
+            "0.7",
+        )
     });
+    for slug in documents::en_guides::slugs() {
+        let path = format!("/en/guides/{slug}");
+        entries.push(Entry {
+            last_modified: static_document_lastmod(&path, now),
+            ..Entry::new(site.absolute(&path), "monthly", "0.7")
+        });
+    }
     for slug in documents::guides::slugs() {
         let path = format!("/guides/{slug}");
         entries.push(Entry {

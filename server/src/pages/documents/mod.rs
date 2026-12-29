@@ -5,11 +5,12 @@
 
 pub mod contact;
 pub mod editorial;
+pub mod en_guides;
+pub mod en_trust;
 pub mod guides;
 pub mod originals;
 pub mod privacy;
 pub mod terms;
-pub mod texting;
 
 use axum::extract::{Request, State};
 use axum::http::StatusCode;
@@ -30,7 +31,13 @@ pub fn revised_on(path: &str) -> Option<&'static str> {
         "/privacy" => Some(privacy::REVISED_ON),
         "/terms" => Some(terms::REVISED_ON),
         "/guides" => Some(guides::LIST_REVISED_ON),
-        texting::PATH => Some(texting::DATE),
+        en_guides::INDEX_PATH => Some(en_guides::LIST_REVISED_ON),
+        "/en/about" | "/en/editorial" | "/en/contact" | "/en/privacy" | "/en/terms" => {
+            Some(en_trust::REVISED_ON)
+        }
+        _ if path.starts_with("/en/guides/") => {
+            en_guides::revised_on(path.strip_prefix("/en/guides/")?)
+        }
         _ => guides::revised_on(path.strip_prefix("/guides/")?),
     }
 }

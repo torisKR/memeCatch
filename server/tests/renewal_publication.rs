@@ -1225,18 +1225,71 @@ async fn english_landing_preserves_explicit_editions_and_saved_korean() {
         r#""inLanguage":"en""#,
         "What do ㅋㅋ and ㅎㅎ mean in Korean texts?",
         "Sources and editing",
-        r#"href="/about#editor""#,
+        r#"href="/en/about#editor""#,
+        r#"href="/en/editorial""#,
+        r#"href="/en/contact""#,
     ] {
         assert!(guide.body.contains(marker), "missing {marker}");
     }
     assert!(!guide.body.contains("adsbygoogle"));
+    let en_guides = get(app, "/en/guides").await;
+    assert_eq!(en_guides.status, StatusCode::OK);
+    assert_eq!(en_guides.header("content-language"), Some("en"));
+    for slug in [
+        "korean-texting",
+        "kpop-memes-and-slang",
+        "kdrama-memes-and-quotes",
+        "korean-slang-essentials",
+    ] {
+        let page = get(app, &format!("/en/guides/{slug}")).await;
+        assert_eq!(page.status, StatusCode::OK, "{slug}");
+        assert!(!page.body.contains("adsbygoogle"), "{slug}");
+    }
+    for trust_path in [
+        "/en/about",
+        "/en/editorial",
+        "/en/contact",
+        "/en/privacy",
+        "/en/terms",
+    ] {
+        let page = get(app, trust_path).await;
+        assert_eq!(page.status, StatusCode::OK, "{trust_path}");
+        assert_eq!(page.header("content-language"), Some("en"), "{trust_path}");
+        assert!(!page.body.contains("adsbygoogle"), "{trust_path}");
+    }
     let sitemap = get(app, "/sitemap.xml").await;
-    assert!(
-        sitemap
-            .body
-            .contains("<loc>https://memes.example/en/guides/korean-texting</loc>")
-    );
+    for expected_loc in [
+        "/en/guides",
+        "/en/guides/korean-texting",
+        "/en/guides/kpop-memes-and-slang",
+        "/en/guides/kdrama-memes-and-quotes",
+        "/en/guides/korean-slang-essentials",
+        "/en/about",
+        "/en/editorial",
+        "/en/contact",
+        "/en/privacy",
+        "/en/terms",
+    ] {
+        assert!(
+            sitemap
+                .body
+                .contains(&format!("<loc>https://memes.example{expected_loc}</loc>")),
+            "missing sitemap loc {expected_loc}"
+        );
+    }
     assert!(!sitemap.body.contains("<loc>https://memes.example/en</loc>"));
+    let guide_hit = get(app, "/en/search?q=wonyoungism").await;
+    assert_eq!(guide_hit.status, StatusCode::OK);
+    assert!(guide_hit.body.contains("data-en-guide-answer"));
+    assert!(
+        guide_hit
+            .body
+            .contains("/en/guides/kpop-memes-and-slang#guide-part-")
+    );
+    let filtered = get(app, "/en/explore?category=challenge").await;
+    assert_eq!(filtered.status, StatusCode::OK);
+    assert!(filtered.body.contains(r#"content="noindex, follow""#));
+    assert!(filtered.body.contains("K-Pop &amp; Challenges"));
     let legacy = get(app, "/en?ref=test").await;
     assert_eq!(legacy.status, StatusCode::PERMANENT_REDIRECT);
     assert_eq!(legacy.header("location"), Some("/?ref=test"));
@@ -1271,6 +1324,8 @@ async fn english_names_and_aliases_use_only_public_translations() {
           where meme_id = (select id from public.memes where short_id='l2gate10');").await;
     let app = app(&[]).await;
     let target = "/en/memes/l2gate10-renewal-l2-10-en";
+    exec("update public.meme_translations set usage_examples='[{\"situation\":\"Chatting with a friend\",\"text\":\"Even better! Let us stay home.\"}]'::jsonb
+          where meme_id = (select id from public.memes where short_id='l2gate10');").await;
     let first = get(app, "/en/search?q=EVEN+better").await;
     assert!(first.body.contains(target), "title search");
     let typed = get(app, "/_axum/en/search/body?q=ohiryeo").await;
@@ -1279,7 +1334,17 @@ async fn english_names_and_aliases_use_only_public_translations() {
     let suggestions = get(app, "/_axum/en/search/suggestions?q=ohiryeo").await;
     assert_eq!(body(&suggestions)[0]["href"], target);
     assert_eq!(body(&suggestions)[0]["title"], "Even Better");
-    assert_eq!(get(app, target).await.status, StatusCode::OK);
+    let detail = get(app, target).await;
+    assert_eq!(detail.status, StatusCode::OK);
+    assert!(detail.body.contains("In a conversation"));
+    assert!(detail.body.contains("Even better! Let us stay home."));
+    // Red-safety entries must not render usage examples on localized detail pages.
+    exec("update public.meme_translations set usage_examples='[{\"situation\":\"Unsafe\",\"text\":\"Should stay hidden\"}]'::jsonb
+          where meme_id = (select id from public.memes where short_id='l2gate09');").await;
+    let red_detail = get(app, "/en/memes/l2gate09-renewal-l2-9-en").await;
+    assert_eq!(red_detail.status, StatusCode::OK);
+    assert!(!red_detail.body.contains("Should stay hidden"));
+    assert!(!red_detail.body.contains("data-edition-examples"));
     exec("update public.meme_translations set status='stale' where meme_id = (select id from public.memes where short_id='l2gate10');").await;
     let hidden = get(app, "/_axum/en/search/suggestions?q=ohiryeo").await;
     assert_eq!(body(&hidden), json!([]));

@@ -111,6 +111,8 @@
   "NEXT_PUBLIC_ADSENSE_CLIENT": "AdSense 게시자 ID (ca-pub-…) — 계정 소유권 확인 메타태그에 사용 (ads.txt는 public/ads.txt 정적 파일로 별도 관리)",
   "NEXT_PUBLIC_COMMUNITY_ENABLED": "─── 피처 플래그 ─────────────────────────────────────────────────",
   "NEXT_PUBLIC_GA_ID": "─── 분석·수익화 (선택 — 비우면 해당 기능 비활성) ───────────────── GA4 측정 ID (G-…) — 설정 시 페이지가 gtag를 로드",
+  "NEXT_PUBLIC_POSTHOG_HOST": "PostHog 이벤트 수집 주소 (US Cloud: https://us.i.posthog.com). CSP가 허용하는 주소는 이것뿐",
+  "NEXT_PUBLIC_POSTHOG_KEY": "PostHog 공개 프로젝트 토큰 (phc_…) — 설정 시 catchmeme.com 페이지가 PostHog를 로드",
   "NEXT_PUBLIC_SITE_URL": "─── 사이트 ────────────────────────────────────────────────────── canonical·OG·sitemap·llms.txt의 절대 URL 기준 (프로덕션: https://catchmeme.com)",
   "NEXT_PUBLIC_SUBMISSIONS_OPEN": "─── 피처 플래그 ─────────────────────────────────────────────────",
   "NODE_ENV": "Node runtime mode. Production images set production.",

@@ -154,6 +154,7 @@ fn hero(
                 @if code == "en" {
                     div class="home-keywords" {
                         (kit::chip_link(Icon::Compass, "/en/explore", "Browse K-memes"))
+                        (kit::chip_link(Icon::BookCheck, "/en/guides", "Guides"))
                         (kit::chip_link(Icon::MessagesSquare, "#starter", "Try three phrases"))
                     }
                 } @else if has_essays {
@@ -181,6 +182,32 @@ fn hero(
                 }
             }
             (television(code, copy))
+        }
+    }
+}
+
+fn guide_hub_section() -> Markup {
+    html! {
+        section class="home-block" aria-labelledby="home-guides" {
+            div class="home-heading" {
+                h2 id="home-guides" { (kit::lead(Icon::BookCheck, "Start with a guide")) }
+                a href=(crate::pages::documents::en_guides::INDEX_PATH) class="home-more" {
+                    "All English guides" (kit::icon(Icon::ChevronRight, "size-4"))
+                }
+            }
+            ul class="mt-4 grid gap-4 sm:grid-cols-2" {
+                @for guide in crate::pages::documents::en_guides::guides() {
+                    li class="rounded-2xl border border-border bg-surface p-5" {
+                        p class="text-xs font-bold uppercase tracking-[0.12em] text-accent-text" { (guide.topic) }
+                        h3 class="mt-1.5 text-lg font-bold leading-snug" {
+                            a href=(format!("/en/guides/{}", guide.slug)) class="underline decoration-transparent underline-offset-4 hover:decoration-current" {
+                                (guide.title)
+                            }
+                        }
+                        p class="mt-2 text-sm leading-relaxed text-muted" { (guide.description) }
+                    }
+                }
+            }
         }
     }
 }
@@ -320,20 +347,25 @@ fn editions() -> Markup {
     }
 }
 
-fn how(copy: &Copy) -> Markup {
+fn how(code: &str, copy: &Copy) -> Markup {
     let f = &copy.front;
     let marks = [Icon::Film, Icon::Link, Icon::Scale, Icon::History];
     let steps: Vec<(Icon, &str)> = marks
         .into_iter()
         .zip(f.steps.iter().map(String::as_str))
         .collect();
+    let (editorial_href, editor_href) = if code == "en" {
+        ("/en/editorial", "/en/about#editor")
+    } else {
+        ("/editorial", editor::URL)
+    };
     html! {
         section aria-labelledby="home-how" class="home-method" {
             h2 id="home-how" class="text-xl font-bold" { (kit::lead(Icon::ShieldCheck, &f.how)) }
             div class="home-steps" { (kit::steps(&f.steps_label, &steps)) }
             div class="mt-5 flex flex-wrap gap-2" {
-                (kit::chip_link(Icon::BookCheck, "/editorial", &f.editorial))
-                (kit::chip_link(Icon::PenLine, editor::URL, &f.editor))
+                (kit::chip_link(Icon::BookCheck, editorial_href, &f.editorial))
+                (kit::chip_link(Icon::PenLine, editor_href, &f.editor))
             }
         }
     }
@@ -355,9 +387,10 @@ pub fn view(
         (hero(code, copy, weekly, !replies.0.is_empty(), !essays.0.is_empty()))
         (essays)
         @if code == "en" {
+            (guide_hub_section())
             (starter())
             div class="context-links mt-3" {
-                a href=(crate::pages::documents::texting::PATH) { "How to read laughter in Korean texts →" }
+                a href=(crate::pages::documents::en_guides::TEXTING_PATH) { "How to read laughter in Korean texts →" }
             }
         }
         (replies)
@@ -365,7 +398,7 @@ pub fn view(
         @if let Some(cards) = recent { (recent_section(code, copy, cards)) }
         (entry(code, copy, works_href))
         @if code == "ko" { (editions()) }
-        (how(copy))
+        (how(code, copy))
     }
 }
 

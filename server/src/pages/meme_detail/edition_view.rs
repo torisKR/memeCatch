@@ -82,6 +82,46 @@ fn source_label(copy: &Detail, source: &SourceRow, url: &str) -> String {
         .map_or(domain, str::to_owned)
 }
 
+/// Non-empty `{situation, text}` entries from a translation's `usage_examples`.
+fn example_items(value: &serde_json::Value) -> Vec<(&str, &str)> {
+    let Some(items) = value.as_array() else {
+        return Vec::new();
+    };
+    items
+        .iter()
+        .filter_map(|item| {
+            let obj = item.as_object()?;
+            let situation = obj.get("situation")?.as_str()?.trim();
+            let text = obj.get("text")?.as_str()?.trim();
+            (!situation.is_empty() && !text.is_empty()).then_some((situation, text))
+        })
+        .collect()
+}
+
+fn examples_section(copy: &Detail, examples: &[(&str, &str)]) -> Markup {
+    html! {
+        @if !examples.is_empty() {
+            section aria-labelledby="meme-examples" class=(PANEL) data-edition-examples {
+                div aria-hidden="true" class="instrument-grid pointer-events-none absolute inset-0" {}
+                div class="relative" {
+                    h2 id="meme-examples" class="text-2xl font-black tracking-tight" { (copy.examples) }
+                    ul class="mt-4 space-y-3" {
+                        @for (situation, text) in examples {
+                            li class="rounded-xl border border-border/80 bg-surface-2/60 p-4" {
+                                span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-foreground" {
+                                    span aria-hidden="true" class="size-1.5 rounded-full bg-accent" {}
+                                    (situation)
+                                }
+                                p class="mt-2.5 leading-relaxed" { (text) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 fn source_list(copy: &Detail, links: &[(&str, &SourceRow)]) -> Markup {
     html! {
         section aria-labelledby="meme-sources" class="rounded-2xl border border-border bg-surface-2 p-5" {
@@ -119,6 +159,11 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
     let modified = date(doc.modified);
     let usage_note = filled(&translation.usage_note);
     let caution = filled(&translation.caution);
+    let examples = if meme.safety_level == "red" {
+        Vec::new()
+    } else {
+        example_items(&translation.usage_examples)
+    };
     let origin = Some(translation.origin())
         .filter(|origin| !origin.trim().is_empty())
         .filter(|origin| !view::origin_repeats_meaning(origin, translation.description()));
@@ -160,8 +205,8 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
                         span { (copy.born.replace("{year}", &year.to_string())) }
                     }
                     @if code == "en" {
-                        a href=(crate::pages::editor::URL) class="underline underline-offset-4" { "Editor · Toris" }
-                        a href="/editorial" class="underline underline-offset-4" { "Editorial policy (Korean)" }
+                        a href="/en/about#editor" class="underline underline-offset-4" { "Editor · Toris" }
+                        a href="/en/editorial" class="underline underline-offset-4" { "Editorial policy" }
                     }
                     @if let Some((text, day)) = &published {
                         span { (copy.published) ": " time datetime=(text) { (day) } }
@@ -200,6 +245,7 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
                 @if let Some(note) = usage_note {
                     (prose("meme-usage", &copy.usage, note, contexts(copy, &meme.usage_context)))
                 }
+                (examples_section(copy, &examples))
                 @if let Some(caution) = caution {
                     section aria-labelledby="meme-caution" class="rounded-2xl border border-safety-yellow bg-safety-yellow-bg p-5 text-safety-yellow sm:p-7" {
                         h2 id="meme-caution" class="text-xl font-black" { (copy.caution) }
@@ -210,6 +256,12 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
                 @if !source_links.is_empty() {
                     (source_list(copy, &source_links))
                 }
+                @if code == "en" {
+                    div class="context-links" {
+                        a href="/en/guides" { "Read English K-meme guides →" }
+                        a href="/en/explore" { "Explore more translated memes →" }
+                    }
+                }
                 (doc.related)
             }
         }
@@ -219,6 +271,28 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn example_items_skip_blank_entries() {
+        let value = serde_json::json!([
+            {"situation": " Texting a friend ", "text": " Ohiryeo joa! "},
+            {"situation": " ", "text": "Ignored"},
+            {"situation": "Missing text"},
+        ]);
+        assert_eq!(
+            example_items(&value),
+            vec![("Texting a friend", "Ohiryeo joa!")]
+        );
+        let rendered =
+            examples_section(edition_copy::detail("en"), &example_items(&value)).into_string();
+        assert!(rendered.contains("In a conversation"));
+        assert!(rendered.contains("Ohiryeo joa!"));
+        assert!(
+            examples_section(edition_copy::detail("en"), &[])
+                .into_string()
+                .is_empty()
+        );
+    }
 
     #[test]
     fn a_source_is_named_in_the_page_language() {

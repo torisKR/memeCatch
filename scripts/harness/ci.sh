@@ -27,7 +27,7 @@ case "$1" in
     done <deploy/build.env
     docker build -f Dockerfile.server -t "$tag" --build-arg RELEASE_SHA="$2" "${args[@]}" .
     [[ "$(docker run --rm "$tag" printenv RELEASE_SHA)" == "$2" ]]
-    for key in NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_GA_ID NEXT_PUBLIC_ADSENSE_CLIENT NEXT_PUBLIC_COMMUNITY_ENABLED NEXT_PUBLIC_SUBMISSIONS_OPEN; do
+    for key in NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_GA_ID NEXT_PUBLIC_POSTHOG_KEY NEXT_PUBLIC_POSTHOG_HOST NEXT_PUBLIC_ADSENSE_CLIENT NEXT_PUBLIC_COMMUNITY_ENABLED NEXT_PUBLIC_SUBMISSIONS_OPEN; do
       [[ "${key}=$(docker run --rm "$tag" printenv "$key")" == "$(grep -m1 "^${key}=" deploy/build.env)" ]]
     done
     ;;

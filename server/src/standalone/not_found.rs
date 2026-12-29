@@ -129,6 +129,8 @@ mod tests {
         let site = Site {
             url: "https://catchmeme.com".to_owned(),
             ga_id: None,
+            posthog_key: None,
+            posthog_host: None,
             adsense_client: None,
             ads_loader: false,
             ads_slots: false,

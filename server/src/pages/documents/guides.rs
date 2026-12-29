@@ -213,13 +213,16 @@ fn apply_edits(guide: &mut Guide) {
 
 /// The list of guides.
 pub async fn list(State(state): State<AppState>, request: Request) -> Response {
-    let head = korean_share(
-        &state.pages.site,
-        LIST_TITLE,
-        LIST_DESCRIPTION,
-        "/guides",
-        false,
-    );
+    let head = Head {
+        languages: super::en_trust::pair_languages("/guides", super::en_guides::INDEX_PATH),
+        ..korean_share(
+            &state.pages.site,
+            LIST_TITLE,
+            LIST_DESCRIPTION,
+            "/guides",
+            false,
+        )
+    };
     let main = html! {
         main class="mx-auto max-w-site px-4 pb-16 pt-10" {
             div class="max-w-3xl" {

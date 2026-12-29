@@ -506,6 +506,8 @@ mod tests {
         let site = Site {
             url: "https://memes.example".to_owned(),
             ga_id: None,
+            posthog_key: None,
+            posthog_host: None,
             adsense_client: Some(ads::CLIENT_ID.to_owned()),
             ads_loader: true,
             ads_slots: true,

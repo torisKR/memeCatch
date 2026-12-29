@@ -199,6 +199,8 @@ impl Pages {
             site: Site {
                 url: config.site_url.clone(),
                 ga_id: config.ga_id.clone(),
+                posthog_key: config.posthog_key.clone(),
+                posthog_host: config.posthog_host.clone(),
                 adsense_client: config.adsense_client.clone(),
                 ads_loader: config.ads_loader,
                 ads_slots: config.ads_slots,
@@ -269,6 +271,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
             get(home::edition::page),
         )
         .add("page-about", "/about", get(about::page))
+        .add("page-about", "/en/about", get(documents::en_trust::about))
         .add("page-plus", "/plus", get(plus::page))
         .add("page-goods", goods::PATH, get(goods::page))
         .add("page-meme", "/memes/{key}", get(meme_detail::page))
@@ -327,14 +330,29 @@ pub fn router(state: &AppState) -> Router<AppState> {
         )
         .add("page-contact", "/contact", get(documents::contact::page))
         .add(
+            "page-contact",
+            "/en/contact",
+            get(documents::en_trust::contact),
+        )
+        .add(
             "page-editorial",
             "/editorial",
             get(documents::editorial::page),
         )
         .add(
+            "page-editorial",
+            "/en/editorial",
+            get(documents::en_trust::editorial),
+        )
+        .add(
+            "page-guides",
+            documents::en_guides::INDEX_PATH,
+            get(documents::en_guides::list),
+        )
+        .add(
             "page-guide",
-            documents::texting::PATH,
-            get(documents::texting::page),
+            "/en/guides/{slug}",
+            get(documents::en_guides::article),
         )
         .add("page-guides", "/guides", get(documents::guides::list))
         .add(
@@ -343,7 +361,13 @@ pub fn router(state: &AppState) -> Router<AppState> {
             get(documents::guides::article),
         )
         .add("page-privacy", "/privacy", get(documents::privacy::page))
+        .add(
+            "page-privacy",
+            "/en/privacy",
+            get(documents::en_trust::privacy),
+        )
         .add("page-terms", "/terms", get(documents::terms::page))
+        .add("page-terms", "/en/terms", get(documents::en_trust::terms))
         .add("page-offline", "/offline", get(documents::offline))
         .add(
             "page-originals",

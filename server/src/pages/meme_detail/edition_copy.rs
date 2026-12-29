@@ -17,6 +17,7 @@ pub struct Detail {
     pub description: String,
     pub origin: String,
     pub usage: String,
+    pub examples: String,
     pub caution: String,
     pub sources: String,
     pub updated: String,

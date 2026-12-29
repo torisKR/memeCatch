@@ -61,14 +61,32 @@ fn has_query(pairs: &[(String, String)]) -> bool {
     pairs.iter().any(|(_, value)| !value.is_empty())
 }
 
-fn page_path(path: &str, recent: bool, page: usize) -> String {
-    match (recent, page) {
-        (false, 1) => path.to_owned(),
-        (true, 1) => format!("{path}?sort=recent"),
-        (false, _) => format!("{path}?page={page}"),
-        (true, _) => format!("{path}?sort=recent&page={page}"),
+fn page_path(path: &str, recent: bool, page: usize, category: Option<&str>) -> String {
+    let mut query = Vec::new();
+    if let Some(cat) = category.filter(|c| !c.is_empty() && *c != "all") {
+        query.push(format!("category={cat}"));
+    }
+    if recent {
+        query.push("sort=recent".to_owned());
+    }
+    if page > 1 {
+        query.push(format!("page={page}"));
+    }
+    if query.is_empty() {
+        path.to_owned()
+    } else {
+        format!("{path}?{}", query.join("&"))
     }
 }
+
+const EN_CATEGORIES: [(&str, &str); 6] = [
+    ("all", "All"),
+    ("phrase", "Slang & Phrases"),
+    ("challenge", "K-Pop & Challenges"),
+    ("song", "Songs"),
+    ("comment", "Drama Scenes"),
+    ("image", "Meme Videos"),
+];
 
 /// `ExploreJsonLd`.
 fn json_ld(site: &Site, code: &str, copy: &Copy) -> Markup {
@@ -114,8 +132,21 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         .and_then(|(_, value)| value.parse::<usize>().ok())
         .unwrap_or(1)
         .max(1);
+    let category = if code == "en" {
+        pairs
+            .iter()
+            .find(|(key, _)| key == "category")
+            .map(|(_, value)| value.as_str())
+            .filter(|value| {
+                EN_CATEGORIES
+                    .iter()
+                    .any(|(slug, _)| slug == value && *slug != "all")
+            })
+    } else {
+        None
+    };
     let target = path_and_query(&request).to_owned();
-    let result = explored(&state.db, code, recent, page)
+    let result = explored(&state.db, code, recent, page, category)
         .await
         .inspect_err(|error| tracing::warn!(%error, code, "localized explore not read"));
     let available = result.is_ok();
@@ -165,14 +196,29 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                     p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted" { (copy.description) }
                     p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted" { (copy.intro) }
                     @if code == "en" {
-                        div class="context-links mt-2" {
-                            a href=(super::documents::texting::PATH) { "Korean texting guide" }
+                        nav aria-label="Topic guides" class="context-links mt-3" {
+                            a href=(super::documents::en_guides::INDEX_PATH) { "All English guides" }
+                            @for guide in super::documents::en_guides::guides() {
+                                a href=(format!("/en/guides/{}", guide.slug)) { (guide.topic) }
+                            }
                         }
                     }
                     a href=(localized(code, "/search")) class="mt-7 inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-sm font-bold transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" { (copy.read) }
                 }
             }
             section aria-labelledby="localized-explore-results" class="mx-auto max-w-site px-4 py-12" {
+                @if code == "en" {
+                    nav aria-label="Filter by category" class="mb-6 flex flex-wrap gap-2" {
+                        @for (slug, label) in EN_CATEGORIES {
+                            @let active = (slug == "all" && category.is_none()) || category == Some(slug);
+                            a href=(page_path(&path, recent, 1, (slug != "all").then_some(slug)))
+                              aria-current=[active.then_some("page")]
+                              class={"inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors " (if active { "border-accent bg-accent-soft text-accent" } else { "border-border bg-surface text-foreground hover:border-accent" })} {
+                                (label)
+                            }
+                        }
+                    }
+                }
                 div class="flex flex-wrap items-end justify-between gap-3" {
                     div {
                         h2 id="localized-explore-results" class="text-2xl font-black tracking-tight" {
@@ -206,10 +252,10 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                 @if available && (page > 1 || next) {
                     div class="mt-6 flex gap-3" {
                         @if page > 1 {
-                            a rel="prev" class="inline-flex min-h-11 items-center underline" href=(page_path(&path, recent, page - 1)) { (previous_page) }
+                            a rel="prev" class="inline-flex min-h-11 items-center underline" href=(page_path(&path, recent, page - 1, category)) { (previous_page) }
                         }
                         @if next {
-                            a rel="next" class="inline-flex min-h-11 items-center underline" href=(page_path(&path, recent, page.saturating_add(1))) { (next_page) }
+                            a rel="next" class="inline-flex min-h-11 items-center underline" href=(page_path(&path, recent, page.saturating_add(1), category)) { (next_page) }
                         }
                     }
                 }

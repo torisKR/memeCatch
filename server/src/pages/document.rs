@@ -32,6 +32,8 @@ pub struct Site {
     /// `SITE_URL` in lib/site.ts: no trailing slash.
     pub url: String,
     pub ga_id: Option<String>,
+    pub posthog_key: Option<String>,
+    pub posthog_host: Option<String>,
     pub adsense_client: Option<String>,
     pub ads_loader: bool,
     pub ads_slots: bool,
@@ -392,7 +394,9 @@ pub fn page_in(
     };
     html! {
         (DOCTYPE)
-        html lang=(info.lang) dir=(info.dir) data-ga=[site.ga_id.as_deref()] data-ads=[ads_client] {
+        html lang=(info.lang) dir=(info.dir) data-ga=[site.ga_id.as_deref()]
+            data-posthog-key=[site.posthog_key.as_deref()] data-posthog-host=[site.posthog_host.as_deref()]
+            data-ads=[ads_client] {
             head { (head(site, page_head)) }
             body class="flex min-h-dvh flex-col max-md:pb-[calc(4.5rem+1rem)] md:pb-0"
                 data-tv-module=[(page_head.script == Some("home")).then(|| module("home-scene")).flatten()]
@@ -429,6 +433,8 @@ mod tests {
         Site {
             url: "https://catchmeme.com".to_owned(),
             ga_id: None,
+            posthog_key: None,
+            posthog_host: None,
             adsense_client: Some("ca-pub-1".to_owned()),
             ads_loader: false,
             ads_slots: false,
@@ -471,6 +477,7 @@ mod tests {
         // No analytics id: no analytics script, and no attribute for site.js to read.
         assert!(!out.contains("googletagmanager"));
         assert!(!out.contains("data-ga"));
+        assert!(!out.contains("data-posthog"));
         assert!(body_html.contains(r#"href="/login?next=%2Fmemes%2Fabc-x""#));
     }
 

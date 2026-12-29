@@ -415,8 +415,10 @@ pub(crate) async fn explored(
     locale: &'static str,
     recent: bool,
     page: usize,
+    category: Option<&str>,
 ) -> Result<Vec<LocalizedMeme>, sqlx::Error> {
     const CANDIDATES: i32 = 400;
+    let category = category.map(str::to_owned);
     let order = if recent {
         r#"ORDER BY r1."updated_at" DESC NULLS LAST, r1."meme_id" DESC "#
     } else {
@@ -429,6 +431,11 @@ pub(crate) async fn explored(
     );
     db.with_identity(&DbIdentity::anon(), IdentityOptions::default(), |tx| {
         Box::pin(async move {
+            let matches_category = |cat: &str| match category.as_deref() {
+                None | Some("") | Some("all") => true,
+                Some("challenge") => matches!(cat, "dance" | "challenge"),
+                Some(target) => cat == target,
+            };
             let statuses = PUBLIC_STATUSES.map(str::to_owned).to_vec();
             let mut listed = Vec::new();
             let mut offset = 0;
@@ -447,7 +454,9 @@ pub(crate) async fn explored(
                 for row in &rows {
                     let parsed: TranslationRow = serde_json::from_str(row)
                         .map_err(|error| sqlx::Error::Decode(Box::new(error)))?;
-                    if let Some(mut meme) = parsed.into_overlaid(locale) {
+                    if let Some(mut meme) = parsed.into_overlaid(locale)
+                        && matches_category(&meme.card.category)
+                    {
                         if skip > 0 {
                             skip -= 1;
                             continue;

@@ -302,9 +302,11 @@ fn prose<'a>(value: Option<&'a str>, fallback: &'a str) -> &'a str {
 /// One entry of `/{locale}/llms-full.txt`.
 fn render_entry(site: &str, locale: &Locale, meme: &LocalizedMeme) -> String {
     let copy = &locale.full;
-    let sources: Vec<String> = meme
-        .sources
-        .iter()
+    // PostgreSQL may aggregate the same sources in a different order on each read.
+    let mut references: Vec<_> = meme.sources.iter().collect();
+    references.sort_unstable_by_key(|s| (&s.source_url, &s.title, &s.platform));
+    let sources: Vec<String> = references
+        .into_iter()
         .filter_map(|source| {
             let url = source.source_url.as_deref().filter(|url| !url.is_empty())?;
             // `source.title || source.platform`.
@@ -458,6 +460,8 @@ mod tests {
         ];
 
         let entry = render_entry("", &LOCALES[0], &meme);
+        meme.sources.reverse();
+        assert_eq!(entry, render_entry("", &LOCALES[0], &meme));
 
         assert!(entry.contains(
             "\n### Sources\n- [Titled](https://a.example/1)\n- [youtube](https://a.example/2)\n- [Sources](https://a.example/4)\n\nTranslation updated"

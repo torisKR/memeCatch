@@ -161,7 +161,7 @@ for (const path of PAGES) {
       await open(page, path);
       const nav = page.getByRole("navigation", { name: "사이트 정보" });
       await expect(nav.getByRole("link")).toHaveText([
-        "밈 전체 목록", "밈캐치 소개", "편집 원칙", "정정 기록", "가이드", "문의", "개인정보처리방침", "이용약관", "MemeCatch Plus", "밈 상품", "RSS",
+        "밈 전체 목록", "밈캐치 소개", "편집 원칙", "정정 기록", "가이드", "문의", "개인정보처리방침", "이용약관", "MemeCatch Plus", "RSS",
       ]);
       const notice = page.getByText("각 콘텐츠의 저작권은 원저작자에게 있습니다", { exact: false });
       await expect(notice).toBeVisible();

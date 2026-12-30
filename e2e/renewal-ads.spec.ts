@@ -3,7 +3,7 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
 const GUIDE = "/guides/checking-meme-sources";
 const AD_HOST = "https://catchmeme.com";
 const MOCK_PUBLISHER = "ca-pub-0000000000000000";
-const LIVE_PUBLISHER = "ca-pub-3004906966180197";
+const LIVE_PUBLISHER = "ca-pub-5744832247312120";
 
 async function openMockAdPage(page: Page, request: APIRequestContext, path: string) {
   await page.addInitScript(() => {

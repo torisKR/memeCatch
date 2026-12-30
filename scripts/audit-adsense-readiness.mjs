@@ -2,7 +2,7 @@
 /** Read-only HTTP checks. Does not run advertising JavaScript or change Google account state. */
 import { pathToFileURL } from "node:url";
 
-const PUBLISHER = "pub-3004906966180197";
+const PUBLISHER = "pub-5744832247312120";
 const RECORD = `google.com, ${PUBLISHER}, DIRECT, f08c47fec0942fa0`;
 
 export function inspectAdsTxtResponse({ status, contentType, body }) {

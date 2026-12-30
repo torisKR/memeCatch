@@ -52,7 +52,6 @@ fn the_scheduler_does_not_call_the_mcp_events_cron() {
             "/api/cron/growth-baseline",
             "/api/cron/saved-state-emails",
             "/api/cron/meme-embeddings",
-            "/api/cron/goods-refresh",
         ]
     );
     // The way back: the line to restore, and what must be configured first.

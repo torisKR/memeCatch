@@ -280,10 +280,6 @@ fn menu(frame: &Frame, works: bool) -> Markup {
                     @if locale.code() == "en" { " (in Korean)" }
                 }
                 @if locale.is_korean() {
-                    a class="flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-sm font-medium text-foreground/85 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent" href="/goods" {
-                        (kit::icon(Icon::ShoppingBag, "size-[18px] text-muted"))
-                        "밈 상품"
-                    }
                     a class="flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-sm font-medium text-foreground/85 transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent" href="/plus" {
                         (kit::icon(Icon::ShieldCheck, "size-[18px] text-muted"))
                         "MemeCatch Plus"

@@ -21,7 +21,6 @@ pub mod error;
 pub(crate) mod essays;
 pub mod explore;
 pub mod global;
-pub mod goods;
 pub mod home;
 pub mod hubs;
 pub mod i18n;
@@ -156,8 +155,6 @@ pub struct Shared {
     /// The reviewed translations of each edition's home (`home/edition.rs`).
     home_editions: Keyed<&'static str, home::edition::Featured>,
     pub(crate) sitemap: crate::routes::public::sitemap::SitemapCache,
-    /// The products of /goods and of the listed memes' pages (`goods.rs`).
-    goods: Timed<crate::goods::Catalog>,
     /// The ids of the discovery index (`explore.rs`).
     discovery: Timed<Arc<Vec<String>>>,
     /// The rate limits and read slots of `/api/explore/previews`, which the
@@ -234,7 +231,6 @@ impl Pages {
             retired_cards: Timed::new(retired::RETIRED_CARDS_TTL, &freshness),
             sitemap: crate::routes::public::sitemap::SitemapCache::new(&freshness),
             discovery: Timed::new(explore::DISCOVERY_TTL, &freshness),
-            goods: Timed::new(goods::GOODS_TTL, &freshness),
             home: home::cache(&freshness),
             home_editions: home::edition::cache(&freshness),
             rankings: Arc::new(RankingsVisibility::new(&freshness)),
@@ -273,7 +269,6 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .add("page-about", "/about", get(about::page))
         .add("page-about", "/en/about", get(documents::en_trust::about))
         .add("page-plus", "/plus", get(plus::page))
-        .add("page-goods", goods::PATH, get(goods::page))
         .add("page-meme", "/memes/{key}", get(meme_detail::page))
         .add("page-works", works::INDEX_PATH, get(works::index))
         .add("page-work", "/works/{slug}", get(works::page))

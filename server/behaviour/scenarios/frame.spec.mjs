@@ -16,7 +16,6 @@ const MENU = [
   ["짤·장면", "/collections/image"],
   ["연표", "/timeline"],
   ["아무 밈이나 보기", "/memes/random"],
-  ["밈 상품", "/goods"],
   ["MemeCatch Plus", "/plus"],
 ];
 

@@ -194,10 +194,6 @@ Build-time values live in `deploy/build.env`. Every one ships in the HTML, so th
 
 The scheduler does not call `/api/cron/mcp-events` (`deploy/scheduler/crontab`, D5-4): production has no `MCP_EVENT_STATE_KEY`, so every run failed.
 
-### Meme goods (`/goods`, Coupang Partners)
-
-Every 6 hours (at :20 UTC) the scheduler calls `/api/cron/goods-refresh`. The route asks Coupang's Open API once for goldbox and once per meme in `data/goods/memes.json`, 3.5 s apart (about 1 minute, 17 calls), and keeps the 4 cheapest relevant products of each meme in `public.meme_goods`. A product seen for the first time also gets its picture fetched once, scaled to 400 px as a JPEG and stored at `meme-thumbs/goods/<product id>.jpg` in object storage. The pages show that copy through `/api/media/` (30-day cache), because ad blockers block Coupang's `ads-partners.coupang.com` image links, which also redirect to originals of 1 MB or more. The first run after this change takes about 2 minutes. A 429 or a quota answer stops the run and keeps the last products. Without `COUPANG_ACCESS_KEY`, `COUPANG_SECRET_KEY` and `COUPANG_SUB_ID` in `/opt/memecatch/.env` the route answers 503 and `/goods` stays empty. `/goods` is `noindex`, is not in the sitemap and has no ad slots. Every product link carries `rel="sponsored"` and the Partners notice. To add or drop a meme, edit `data/goods/memes.json`: its `must` words keep unrelated search results out. The next run removes rows of memes no longer listed.
-
 ### Disk
 
 The images are built on the VM, and Postgres keeps its data on the same disk. Before it changes anything, the agent reads the free space of Docker's data directory and refuses to deploy below `AUTODEPLOY_SERVER_BUILD_MIN_FREE_MB` (default 4000). The message names the figure and the variable; nothing has been changed when it appears. Set the variable in the agent's environment or in `/opt/memecatch/.env`; the SSH forced command gets its settings from the env file.

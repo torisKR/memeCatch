@@ -271,7 +271,6 @@ pub fn main(view: &DetailView<'_>) -> Markup {
                 (view.blocks.editorial)
                 (view.slots.1)
                 (view.blocks.next_example)
-                (view.blocks.goods)
             }
             div class="mt-10" { (view.blocks.related) }
         }

@@ -24,8 +24,6 @@ pub struct Blocks {
     pub editorial: Markup,
     pub related: Markup,
     pub next_example: Markup,
-    /// The Coupang products of a meme `/goods` lists (`pages/goods.rs`).
-    pub goods: Markup,
 }
 
 /// `public_sources` is `delivery.publicSources`; `reviewed` the content
@@ -43,7 +41,7 @@ pub async fn blocks(
         short_id: &meme.short_id,
         tag_ids: &tag_ids,
     };
-    let (related, directory, contributors, passport, goods) = tokio::join!(
+    let (related, directory, contributors, passport) = tokio::join!(
         async {
             if essay.is_some() {
                 Vec::new()
@@ -55,7 +53,6 @@ pub async fn blocks(
         directory::load(&state.pages, &state.db),
         sources::contributors(&state.db, &meme.id),
         passport::load(&state.db, &meme.id),
-        crate::pages::goods::block(state, &meme.short_id),
     );
     // Only memes the directory lists are linked; without it, none.
     let listed = related::listed(
@@ -109,6 +106,5 @@ pub async fn blocks(
             submissions_open: state.config.submissions_open,
         }),
         related,
-        goods,
     }
 }

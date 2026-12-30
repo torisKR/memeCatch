@@ -183,7 +183,7 @@
    "news": "세대별 밈 소식",
    "legalSummary": "운영·저작권 안내",
    "support": "고객센터",
-   "legal2": "제3자 원본 영상은 저장하지 않고 출처 링크·임베드로만 제공하며(쿠팡 파트너스 상품 사진은 표시용 축소본만 보관), 각 콘텐츠의 저작권은 원저작자에게 있습니다. 문의·삭제 요청:",
+   "legal2": "제3자 원본 영상·이미지는 저장하지 않고 출처 링크·임베드로만 제공하며, 각 콘텐츠의 저작권은 원저작자에게 있습니다. 문의·삭제 요청:",
    "mainNav": "주 내비게이션",
    "discoveryNav": "주요 발견",
    "menu": "메뉴"
@@ -217,7 +217,7 @@
    "news": "Meme news by age",
    "legalSummary": "About & copyright",
    "support": "Help center",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Main navigation",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -251,7 +251,7 @@
    "news": "世代別ミーム情報",
    "legalSummary": "運営・著作権について",
    "support": "お問い合わせ",
-   "legal2": "元の動画は保存せず、出典リンクと埋め込みのみを提供します（クーパン・パートナーズの商品写真は表示用の縮小版のみ保管）。著作権は各制作者に帰属します。お問い合わせ・削除依頼：",
+   "legal2": "元の動画・画像は保存せず、出典リンクと埋め込みのみを提供します。著作権は各制作者に帰属します。お問い合わせ・削除依頼：",
    "mainNav": "メインナビゲーション",
    "discoveryNav": "見つける",
    "menu": "メニュー"
@@ -285,7 +285,7 @@
    "news": "分年龄迷因资讯",
    "legalSummary": "运营与版权说明",
    "support": "客服中心",
-   "legal2": "我们不保存原始视频，仅提供来源链接和嵌入内容（Coupang Partners 商品图片仅保存用于展示的缩小版）。版权归各创作者所有。咨询或删除请求：",
+   "legal2": "我们不保存原始视频或图片，仅提供来源链接和嵌入内容。版权归各创作者所有。咨询或删除请求：",
    "mainNav": "主导航",
    "discoveryNav": "发现",
    "menu": "菜单"
@@ -319,7 +319,7 @@
    "news": "分年齡迷因資訊",
    "legalSummary": "營運與版權說明",
    "support": "客服中心",
-   "legal2": "我們不保存原始影片，僅提供來源連結和嵌入內容（Coupang Partners 商品圖片僅保存用於顯示的縮小版）。版權歸各創作者所有。諮詢或刪除請求：",
+   "legal2": "我們不保存原始影片或圖片，僅提供來源連結和嵌入內容。版權歸各創作者所有。諮詢或刪除請求：",
    "mainNav": "主導覽",
    "discoveryNav": "探索",
    "menu": "選單"
@@ -353,7 +353,7 @@
    "news": "ข่าวมีมตามช่วงวัย",
    "legalSummary": "การดำเนินงานและลิขสิทธิ์",
    "support": "ศูนย์ช่วยเหลือ",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "เมนูหลัก",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -387,7 +387,7 @@
    "news": "Tin meme theo thế hệ",
    "legalSummary": "Vận hành & bản quyền",
    "support": "Trung tâm hỗ trợ",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Điều hướng chính",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -421,7 +421,7 @@
    "news": "Үеийн мем мэдээ",
    "legalSummary": "Үйл ажиллагаа ба зохиогчийн эрх",
    "support": "Тусламжийн төв",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Үндсэн цэс",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -455,7 +455,7 @@
    "news": "Berita meme per generasi",
    "legalSummary": "Operasional & hak cipta",
    "support": "Pusat bantuan",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Navigasi utama",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -489,7 +489,7 @@
    "news": "أخبار الميمات حسب الجيل",
    "legalSummary": "التشغيل وحقوق النشر",
    "support": "مركز المساعدة",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "التنقل الرئيسي",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -523,7 +523,7 @@
    "news": "Мем-новости по поколениям",
    "legalSummary": "Управление и авторские права",
    "support": "Центр поддержки",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Основная навигация",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -557,7 +557,7 @@
    "news": "Noticias de memes por edad",
    "legalSummary": "Operación y derechos de autor",
    "support": "Centro de ayuda",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Navegación principal",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -591,7 +591,7 @@
    "news": "Meme-News nach Generation",
    "legalSummary": "Betrieb & Urheberrecht",
    "support": "Hilfecenter",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Hauptnavigation",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -625,7 +625,7 @@
    "news": "Actus mèmes par génération",
    "legalSummary": "Gestion et droits d'auteur",
    "support": "Centre d'aide",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Navigation principale",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -659,7 +659,7 @@
    "news": "News sui meme per età",
    "legalSummary": "Gestione e copyright",
    "support": "Centro assistenza",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Navigazione principale",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -693,7 +693,7 @@
    "news": "Notícias de memes por geração",
    "legalSummary": "Operação e direitos autorais",
    "support": "Central de ajuda",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Navegação principal",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -727,7 +727,7 @@
    "news": "Kuşağa göre meme haberleri",
    "legalSummary": "İşletme ve telif hakkı",
    "support": "Yardım merkezi",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Ana gezinme",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -761,7 +761,7 @@
    "news": "Berita meme ikut generasi",
    "legalSummary": "Operasi & hak cipta",
    "support": "Pusat bantuan",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "Navigasi utama",
    "discoveryNav": "Discover",
    "menu": "Menu"
@@ -795,7 +795,7 @@
    "news": "पीढ़ी के अनुसार मीम समाचार",
    "legalSummary": "संचालन और कॉपीराइट",
    "support": "सहायता केंद्र",
-   "legal2": "We do not store original videos; we only provide source links and embeds (Coupang Partners product photos are kept only as reduced display copies). Copyright remains with each creator. Contact or removal requests:",
+   "legal2": "We do not store original videos or images; we only provide source links and embeds. Copyright remains with each creator. Contact or removal requests:",
    "mainNav": "मुख्य नेविगेशन",
    "discoveryNav": "Discover",
    "menu": "Menu"

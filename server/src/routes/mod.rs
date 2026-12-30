@@ -45,7 +45,7 @@ use crate::{AppState, headers};
 
 /// The id of every native route. `Routes::add` takes no other id, so this
 /// list cannot fall behind the routes.
-pub const ROUTE_IDS: [&str; 202] = [
+pub const ROUTE_IDS: [&str; 200] = [
     "page-admin-mpe-candidate",
     "page-admin-mpe",
     "admin-action-mpe-reprocess",
@@ -194,7 +194,6 @@ pub const ROUTE_IDS: [&str; 202] = [
     "og-meme-locale",
     "meme-export",
     "content-audit",
-    "goods-refresh",
     "growth-baseline",
     "saved-state-emails",
     "source-refresh",
@@ -244,14 +243,13 @@ pub const ROUTE_IDS: [&str; 202] = [
     "meme-embeddings-cron-post",
     "auth-tiktok",
     "page-plus",
-    "page-goods",
     "plus-checkout",
     "plus-status",
     "groble-webhook",
 ];
 
 /// The route ids of the pages.
-pub const PAGE_ROUTE_IDS: [&str; 108] = [
+pub const PAGE_ROUTE_IDS: [&str; 107] = [
     "page-admin-mpe-candidate",
     "page-admin-mpe",
     "admin-action-mpe-reprocess",
@@ -359,7 +357,6 @@ pub const PAGE_ROUTE_IDS: [&str; 108] = [
     "page-community-new",
     "page-submit",
     "page-plus",
-    "page-goods",
 ];
 
 /// Builds one module's router. Every route has an id (`ROUTE_IDS`).

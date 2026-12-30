@@ -114,7 +114,6 @@ pub(super) fn article(view: &DetailView<'_>, e: &Essay) -> Markup {
                 }
                 (view.blocks.sources)
                 (view.blocks.editorial)
-                (view.blocks.goods)
             }
         }
     }

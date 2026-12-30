@@ -136,7 +136,7 @@ node scripts/auto-approve-source-candidates.mjs --operator-confirm-auto-approve 
 | `R2_ACCESS_KEY_ID` | (선택) R2 API 토큰 Access Key. 서버 전용 |
 | `R2_SECRET_ACCESS_KEY` | (선택) R2 API 토큰 Secret. 서버 전용 |
 | `R2_BUCKET` | (선택) R2 버킷 이름 (`memecatch-uploads`) |
-| `NEXT_PUBLIC_ADSENSE_CLIENT` | (선택) AdSense 게시자 ID(`ca-pub-…`). 설정 시 스크립트·계정 메타 활성화 (`/ads.txt`는 `public/ads.txt`를 따로 둬야 함, 지금은 없음) |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | (선택) AdSense 게시자 ID(`ca-pub-…`). 계정 확인 메타태그에 사용. `public/ads.txt`와 일치해야 하며 광고 로더는 `ADS_LOADER=on`일 때만 활성화 |
 | `NEXT_PUBLIC_POSTHOG_KEY` | (선택) PostHog 공개 프로젝트 토큰(`phc_…`). 설정 시 catchmeme.com(https)에서만 PostHog 로드 |
 | `NEXT_PUBLIC_POSTHOG_HOST` | (선택) PostHog 수집 주소(`https://us.i.posthog.com`). CSP는 `https://*.posthog.com`을 허용 |
 | `YOUTUBE_API_KEY` | (선택) YouTube Data API v3 키 — 출처 후보 발견·메타데이터 재확인. 서버 전용 |

@@ -2,7 +2,7 @@ use maud::{Markup, html};
 
 use super::document::Site;
 
-pub const CLIENT_ID: &str = "ca-pub-5744832247312120";
+pub const CLIENT_ID: &str = "ca-pub-8566471728340236";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Page {

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { inspectAdsTxtResponse } from "./audit-adsense-readiness.mjs";
 
-const valid = { status: 200, contentType: "text/plain; charset=utf-8", body: "google.com, pub-5744832247312120, DIRECT, f08c47fec0942fa0\n" };
+const valid = { status: 200, contentType: "text/plain; charset=utf-8", body: "google.com, pub-8566471728340236, DIRECT, f08c47fec0942fa0\n" };
 test("recognizes the exact verified publisher record", () => {
   assert.deepEqual(inspectAdsTxtResponse(valid).errors, []);
 });

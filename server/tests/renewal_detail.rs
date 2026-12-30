@@ -706,7 +706,7 @@ async fn ad_slots_follow_eligibility() {
         ("ADS_SLOTS", "on"),
         ("ADSENSE_SLOT_INARTICLE", "1111111111"),
         ("ADSENSE_SLOT_DISPLAY", "2222222222"),
-        ("NEXT_PUBLIC_ADSENSE_CLIENT", "ca-pub-5744832247312120"),
+        ("NEXT_PUBLIC_ADSENSE_CLIENT", "ca-pub-8566471728340236"),
         ("ADSENSE_AUTO_ADS_ENABLED", "true"),
         ("NODE_ENV", "production"),
     ])

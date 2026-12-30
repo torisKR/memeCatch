@@ -39,7 +39,7 @@ const FIXTURE: &str = "
 ";
 const CLEANUP: &str = "delete from public.memes where slug like 'kmdb-test-%';";
 const ADS: &[(&str, &str)] = &[
-    ("NEXT_PUBLIC_ADSENSE_CLIENT", "ca-pub-5744832247312120"),
+    ("NEXT_PUBLIC_ADSENSE_CLIENT", "ca-pub-8566471728340236"),
     ("ADS_LOADER", "on"),
     ("ADS_SLOTS", "on"),
     ("ADSENSE_SLOT_INARTICLE", "111"),

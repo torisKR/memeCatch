@@ -280,6 +280,20 @@ async fn privacy_discloses_ad_identifiers() {
     assert!(!english.body.contains("Google Analytics"));
 }
 
+#[test]
+fn publisher_matches_deployment_and_ads_txt() {
+    let publisher = CLIENT_ID.strip_prefix("ca-").unwrap();
+    assert_eq!(
+        include_str!("../../public/ads.txt").trim(),
+        format!("google.com, {publisher}, DIRECT, f08c47fec0942fa0")
+    );
+    assert!(
+        include_str!("../../deploy/build.env")
+            .lines()
+            .any(|line| line == format!("NEXT_PUBLIC_ADSENSE_CLIENT={CLIENT_ID}"))
+    );
+}
+
 #[tokio::test]
 async fn loader_only_on_whitelisted_pages() {
     let site = site();

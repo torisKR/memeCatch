@@ -5,8 +5,8 @@
 //!   footer, bottom bar and chat all hide themselves under `/admin`. What is
 //!   left is the `<head>` of every page, the organisation JSON-LD, the
 //!   progress bar and the install prompt.
-//! - `/admin/activity` and `/admin/analytics` are in `app/(admin)`, a root
-//!   layout of their own: a bare `<html lang="ko">`, `referrer: no-referrer`,
+//! - `/admin/activity` is in `app/(admin)`, a root
+//!   layout of its own: a bare `<html lang="ko">`, `referrer: no-referrer`,
 //!   and no analytics or site script.
 
 use maud::{DOCTYPE, Markup, PreEscaped, html};
@@ -14,7 +14,6 @@ use maud::{DOCTYPE, Markup, PreEscaped, html};
 use super::super::chrome::overlays;
 use super::super::document::{self, Head, Site};
 use super::super::json_ld;
-use crate::routes::public::js;
 
 /// `metadata.title.template` of the admin layouts.
 const TITLE_SUFFIX: &str = " | 밈캐치 관리자";
@@ -24,6 +23,8 @@ pub const DASHBOARD_TITLE: &str = "대시보드";
 const SITE_DESCRIPTION: &str = "요즘 유행하는 밈·유행어·챌린지의 뜻과 유래, 그리고 지금 써도 되는지까지 한눈에 정리한 한국 밈 사전이에요. 1990년대 유행어부터 최신 숏폼 챌린지까지 사용 신호와 출처를 함께 보여 드려요. 궁금한 밈, 3초 안에 확인하세요.";
 /// The page script every operator screen loads (`ui/admin.js`).
 pub const SCRIPT: &str = "admin";
+/// The site's web analytics in PostHog, where the operator reads visits.
+pub const POSTHOG_URL: &str = "https://us.posthog.com/project/854853/web";
 
 /// Which root layout a screen is in.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -82,7 +83,7 @@ fn site_document(site: &Site, title: &str, layout: Markup) -> Markup {
     };
     html! {
         (DOCTYPE)
-        html lang="ko" dir="ltr" data-ga=[site.ga_id.as_deref()] {
+        html lang="ko" dir="ltr" {
             head { (document::head(site, &head)) }
             body class="flex min-h-dvh flex-col max-md:pb-[calc(4.5rem+4rem+1rem)] md:pb-0" {
                 (json_ld::organization(site))
@@ -91,9 +92,6 @@ fn site_document(site: &Site, title: &str, layout: Markup) -> Markup {
                     div class="min-w-0 flex-1" { (layout) }
                 }
                 (overlays::install_prompt())
-                @if let Some(id) = &site.ga_id {
-                    script async src=(format!("https://www.googletagmanager.com/gtag/js?id={}", js::encode_uri_component(id))) {}
-                }
                 script defer src=(site.js_href) {}
                 (page_script(site))
             }
@@ -181,7 +179,7 @@ const ARROW_LEFT: &str =
 const LINKS: [(&str, &str, &str); 12] = [
     ("/admin", "대시보드", GAUGE),
     ("/admin/activity", "사용자 활동", USERS),
-    ("/admin/analytics", "GA4 리포트", GAUGE),
+    (POSTHOG_URL, "방문 통계 (PostHog)", GAUGE),
     ("/admin/submissions", "제보 큐", INBOX),
     ("/admin/publisher-readiness", "퍼블리셔 준비도", BOOK),
     ("/admin/sources", "출처 검수", LINK),
@@ -210,6 +208,8 @@ fn nav(pathname: &str) -> Markup {
                     li class="shrink-0" {
                         @if active {
                             a aria-current="page" class="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-base bg-accent-soft font-semibold text-accent" href=(href) { (icon(paths)) (label) }
+                        } @else if href == POSTHOG_URL {
+                            a class="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-base text-muted hover:bg-surface-2 hover:text-foreground" href=(href) target="_blank" rel="noopener noreferrer" { (icon(paths)) (label) }
                         } @else {
                             a class="flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-base text-muted hover:bg-surface-2 hover:text-foreground" href=(href) { (icon(paths)) (label) }
                         }
@@ -241,7 +241,6 @@ mod tests {
     fn operator_screens_give_posthog_nothing_to_start_from() {
         let site = Site {
             url: "https://catchmeme.com".to_owned(),
-            ga_id: Some("G-TEST".to_owned()),
             posthog_key: Some("phc_TEST".to_owned()),
             posthog_host: Some("https://us.i.posthog.com".to_owned()),
             adsense_client: None,

@@ -8,7 +8,7 @@ import {
   hostOf,
   parseUtm,
   resolveAttribution,
-  toGtagParams,
+  toEventParams,
 } from "./attribution";
 
 /** 실제 앱이 보내는 UA 원문 — 토큰 순서 회귀를 잡기 위해 그대로 둔다. */
@@ -143,7 +143,7 @@ describe("resolveAttribution", () => {
   });
 
   it("리퍼러가 비어도 인앱 브라우저로 유입원을 복원한다", () => {
-    // 이게 핵심: GA4 기본 수집이라면 이 요청은 (direct)/(none)이 된다.
+    // 이게 핵심: 분석 도구의 기본 수집이라면 이 요청은 (direct)/(none)이 된다.
     const result = resolveAttribution({
       search: "",
       referrer: "",
@@ -300,9 +300,9 @@ describe("decideTouches", () => {
   });
 });
 
-describe("toGtagParams", () => {
+describe("toEventParams", () => {
   it("undefined 값을 빼고 prefix를 붙인다", () => {
-    const params = toGtagParams(
+    const params = toEventParams(
       {
         source: "threads",
         medium: "social",
@@ -321,8 +321,8 @@ describe("toGtagParams", () => {
     expect(params).not.toHaveProperty("first_campaign");
   });
 
-  it("GA4 파라미터 상한(100자)을 넘지 않는다", () => {
-    const params = toGtagParams({
+  it("속성 값 상한(100자)을 넘지 않는다", () => {
+    const params = toEventParams({
       source: "a".repeat(300),
       medium: "referral",
       resolvedBy: "referrer",

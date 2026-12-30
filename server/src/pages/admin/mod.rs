@@ -14,7 +14,6 @@ pub mod dashboard;
 pub mod embed;
 pub mod fields;
 pub mod format;
-pub mod ga4;
 pub mod growth;
 pub mod inquiries;
 pub mod meme;
@@ -52,11 +51,6 @@ use crate::routes::public::js;
 pub fn routes(routes: Routes<'_>) -> Routes<'_> {
     routes
         .add("page-admin", "/admin", get(dashboard::page))
-        .add(
-            "page-admin-analytics",
-            "/admin/analytics",
-            get(dashboard::analytics),
-        )
         .add(
             "page-admin-activity",
             "/admin/activity",

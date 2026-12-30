@@ -50,24 +50,30 @@ const kept = {
 // Where an email sign-up was heading (auth-forms.js keeps it, login.js reads
 // it back after the verification mail's link).
 const SIGNUP_NEXT_KEY = "memecatch:signup-next";
-// A local, reversible opt-out for optional first-party events, GA and PostHog.
+// A local, reversible opt-out for optional first-party events and PostHog.
 const MEASUREMENT_OFF = "mc:measurement:off";
 let measureVisits = storage.get("localStorage", MEASUREMENT_OFF) !== "1";
 const preferences = document.querySelector("[data-measurement-prefs]");
 function stopMeasurement() {
   measureVisits = false;
-  if (root.dataset.ga) window[`ga-disable-${root.dataset.ga}`] = true;
   if (root.dataset.posthogKey) forgetPostHog(root.dataset.posthogKey);
   storage.remove("localStorage", "mc:attr:first");
   storage.remove("sessionStorage", "mc:attr:session");
 }
-// PostHog's own switch deletes what it holds and stops further writes. Its
-// other stored keys (window ids) carry the project token too.
+// PostHog's own switches stop the recorder and further capture, and delete
+// what it holds. Its other stored keys (window ids) carry the project token too.
 function forgetPostHog(token) {
+  window.posthog?.stopSessionRecording?.();
+  window.posthog?.opt_out_capturing?.();
   window.posthog?.set_config?.({ disable_persistence: true });
   for (const area of ["localStorage", "sessionStorage"]) {
     try {
-      for (const key of Object.keys(window[area])) if (key.includes(token)) window[area].removeItem(key);
+      // Survey and product tour keys carry no token.
+      for (const key of Object.keys(window[area])) {
+        if (key.includes(token) || /^(seenSurvey_|inProgressSurvey_|lastSeenSurveyDate$|ph_product_tour)/.test(key)) {
+          window[area].removeItem(key);
+        }
+      }
     } catch {
       /* blocked storage holds nothing */
     }
@@ -125,48 +131,7 @@ const measuredPath = analyticsPath(location.pathname);
 const measuredTitle =
   measuredPath === "/quiz/r" ? "밈력고사 친구 도전" : /(?:^|\/)search$/.test(measuredPath) ? "밈 검색" : null;
 
-// Every Axum page loads a new document. Set safe defaults before config can
-// send page_view or enhanced-measurement events; never pass through the result URL.
-// The result response also limits the browser's Referer on outgoing requests.
-if (root.dataset.ga && measureVisits) {
-  // Only the production host reports: local and test servers carry the same
-  // measurement ID and would otherwise count as visitors. gtag's own opt-out
-  // flag stops the hits and keeps the dataLayer as it is.
-  if (location.hostname !== "catchmeme.com") window[`ga-disable-${root.dataset.ga}`] = true;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
-    window.dataLayer.push(arguments);
-  };
-  // The certified CMP can update these regional defaults. A delay, an
-  // unavailable CMP or a hidden advertising slot never grants consent.
-  window.gtag("consent", "default", {
-    region: ["AT","BE","BG","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU",
-      "IE","IS","IT","LI","LT","LU","LV","MT","NL","NO","PL","PT","RO","SE","SI","SK"],
-    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
-    analytics_storage: "denied", wait_for_update: 500,
-  });
-  window.gtag("js", new Date());
-  const referrer = document.referrer && new URL(document.referrer);
-  // Query parameters, fragments and individual quiz results do not belong
-  // in measurement. Keep the acquisition channel separately.
-  const params = {
-    page_location: `${location.origin}${measuredPath}`,
-    page_referrer: referrer ? `${referrer.origin}${analyticsPath(referrer.pathname)}` : "",
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  };
-  if (measuredTitle) params.page_title = measuredTitle;
-  window.gtag("config", root.dataset.ga, params);
-  if (location.hostname === "catchmeme.com" && location.protocol === "https:") {
-    const tag = document.createElement("script");
-    tag.async = true;
-    tag.referrerPolicy = "origin";
-    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(root.dataset.ga);
-    document.head.append(tag);
-  }
-}
-
-// lib/analytics.ts: GA4, and the events the server keeps for itself.
+// lib/analytics.ts: PostHog, and the events the server keeps for itself.
 const DURABLE_EVENTS = new Set([
   "meme_view", "follow_click", "copy", "paywall_view", "share_click", "quiz_start",
   "quiz_complete", "traffic_source", "plus_weekly_brief_opened", "plus_weekly_brief_clicked",
@@ -188,13 +153,45 @@ function sendDurable(event, params) {
   }
 }
 
-// PostHog Cloud (US), on the production host only: a pageview, a pageleave and
-// the events track() gives GA. Nothing else is captured.
+// PostHog Cloud (US), on the production host only: pageviews, the events
+// track() gives it, and what the SDK and the project settings turn on (session
+// replay, autocapture, heatmaps, surveys, feature flags and experiments, error
+// tracking, web vitals). What was typed, searched or shown about the signed-in
+// account stays out: `ph-no-capture` in the markup, and the filters below.
 // EEA (with the EU's outermost regions), UK and Swiss time zones: PostHog
-// stores nothing on those devices.
+// stores nothing on those devices, and replay, surveys, product tours and the
+// support widget stay off.
 const EUROPEAN_ZONE =
   /^(Europe\/(Amsterdam|Athens|Belfast|Berlin|Bratislava|Brussels|Bucharest|Budapest|Busingen|Copenhagen|Dublin|Gibraltar|Guernsey|Helsinki|Isle_of_Man|Jersey|Lisbon|Ljubljana|London|Luxembourg|Madrid|Malta|Mariehamn|Nicosia|Oslo|Paris|Prague|Riga|Rome|Sofia|Stockholm|Tallinn|Vaduz|Vienna|Vilnius|Warsaw|Zagreb|Zurich)|Asia\/(Famagusta|Nicosia)|Atlantic\/(Azores|Canary|Madeira|Reykjavik)|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Marigot|Martinique)|Indian\/(Mayotte|Reunion)|Arctic\/Longyearbyen)$/;
+// Attributes of the server's markup that hold a search, a quiz challenge, a
+// sentence to copy or the visitor's plan.
+const PRIVATE_ATTRIBUTES = ["data-search-page", "data-search-box", "data-explore-grid", "data-quiz", "data-copy", "data-plan"];
+
+/** `text` with no query string, fragment or quiz result in any address inside it. */
+const cleanUrls = (text) => text
+  .replace(/(https?:\/\/[^\s"'?#]*)[?#][^\s"']*/g, "$1")
+  .replace(/(^|[\s"'=(])(\/[^\s"'?#]*)[?#][^\s"']*/g, "$1$2")
+  .replace(/(^|=")\?[^\s"']*/g, "$1")
+  .replace(/\/(quiz\/r|og\/quiz)\/[^\s"'?#]*/g, "/$1");
+
+/** `value` with every address in it cleaned, keys too (heatmaps are keyed by page), and no search keyword. */
+function cleanValue(value) {
+  if (typeof value === "string") return cleanUrls(value);
+  if (Array.isArray(value)) return value.map(cleanValue);
+  if (value === null || typeof value !== "object" || value instanceof Date) return value;
+  const cleaned = {};
+  for (const [key, item] of Object.entries(value)) {
+    if (/keyword$|^\$session_entry_(?!url|host|pathname|referr)/.test(key)) continue;
+    const name = cleanUrls(key);
+    // Two heatmap pages become one once their queries are gone.
+    cleaned[name] = Array.isArray(cleaned[name]) ? cleaned[name].concat(cleanValue(item)) : cleanValue(item);
+  }
+  return cleaned;
+}
+
 let posthogWaiting = null; // what was tracked while the SDK is on its way
+let posthogClient = null; // the SDK, once it is configured
+const posthogSetup = []; // run then, before the first pageview
 if (root.dataset.posthogKey && measureVisits && location.hostname === "catchmeme.com" && location.protocol === "https:") {
   posthogWaiting = [];
   const tag = document.createElement("script");
@@ -206,28 +203,81 @@ if (root.dataset.posthogKey && measureVisits && location.hostname === "catchmeme
   document.head.append(tag);
 }
 
+/** Runs `setup(posthog)` once the SDK is configured, if this page loads it. */
+function withPostHog(setup) {
+  posthogSetup.push(setup);
+  if (posthogClient) setup(posthogClient);
+}
+
+// The signed-in account's id, nothing else, so that one person's visits join up.
+let accountId; // undefined until the session answers
+function identifyAccount() {
+  if (!measureVisits || !posthogClient || accountId === undefined) return;
+  if (accountId) posthogClient.identify(accountId);
+  else if (posthogClient.get_property("$user_id")) {
+    posthogClient.reset();
+    for (const setup of posthogSetup) setup(posthogClient);
+  }
+}
+
 function startPostHog() {
   const waiting = posthogWaiting;
   posthogWaiting = null;
   if (!measureVisits) return;
+  const european = EUROPEAN_ZONE.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  // The support widget sends the page's address past before_send, so it stays
+  // off where an address holds what was typed, or can come to hold it.
+  const typedInAddress = location.search !== "" || /^\/(auth|explore|my|onboarding|quiz|reset-password)(\/|$)|\/search$/.test(location.pathname);
   window.posthog.init(root.dataset.posthogKey, {
     api_host: root.dataset.posthogHost,
-    persistence: EUROPEAN_ZONE.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "memory" : "localStorage",
+    persistence: european ? "memory" : "localStorage",
     person_profiles: "identified_only",
-    autocapture: false,
     capture_pageview: false,
     capture_pageleave: true,
-    capture_heatmaps: false,
-    capture_dead_clicks: false,
-    capture_exceptions: false,
-    capture_performance: false,
-    disable_session_recording: true,
-    disable_surveys: true,
-    disable_external_dependency_loading: true,
-    advanced_disable_flags: true,
+    autocapture: { element_attribute_ignorelist: PRIVATE_ATTRIBUTES },
+    capture_heatmaps: true,
+    capture_dead_clicks: { element_attribute_ignorelist: PRIVATE_ATTRIBUTES },
+    capture_exceptions: true,
+    capture_performance: { web_vitals: true, network_timing: true },
+    disable_web_experiments: false,
+    disable_session_recording: european,
+    disable_surveys: european,
+    disable_product_tours: european,
+    disable_conversations: european || typedInAddress,
+    session_recording: {
+      maskAllInputs: true,
+      // Canvases draw the captions a visitor types.
+      captureCanvas: { recordCanvas: false },
+      recordHeaders: false,
+      recordBody: false,
+      maskAttributeFn: (name, value) => {
+        if (PRIVATE_ATTRIBUTES.includes(name)) return "";
+        // A media address keeps its query, which the recording needs to show it.
+        return /^(src|srcset|poster|style)$/.test(name) ? value : cleanUrls(value);
+      },
+      // Also the address of the page in the recording. No header or body leaves.
+      maskCapturedNetworkRequestFn: (request) => ({
+        ...request,
+        name: request.name && cleanUrls(request.name),
+        requestHeaders: undefined,
+        requestBody: undefined,
+        responseHeaders: undefined,
+        responseBody: undefined,
+      }),
+    },
     save_campaign_params: false,
+    // Also masked in the addresses of log records, which skip before_send.
+    mask_personal_data_properties: true,
+    custom_personal_data_properties: ["q", "name", "next", "token", "code", "state", "email"],
+    // A stored first address would go out with flag requests, past before_send.
+    save_referrer: false,
+    disable_capture_url_hashes: true,
     before_send: cleanPostHogEvent,
   });
+  window.posthog.unregister("$initial_person_info"); // stored by an earlier version
+  posthogClient = window.posthog;
+  identifyAccount();
+  for (const setup of posthogSetup) setup(posthogClient);
   for (const [event, params] of [["$pageview"], ...waiting]) capturePostHog(event, params);
 }
 
@@ -237,69 +287,66 @@ function capturePostHog(event, params) {
   else window.posthog?.capture(event, params, { send_instantly: true });
 }
 
-// The last stop before an event leaves. The SDK holds URLs, and parts of their
-// query strings, under many names: page, referrer, session entry, keyword.
+// The last stop before an event leaves. The SDK holds addresses, and parts of
+// their query strings, under many names and at many depths.
 function cleanPostHogEvent(event) {
   if (!measureVisits) return null;
-  const { properties } = event;
-  for (const key of Object.keys(properties)) {
-    if (/keyword$|^\$session_entry_(?!url|host|pathname|referr)/.test(key)) delete properties[key];
-    else if (/(url|referrer|pathname)$|^to$/.test(key)) {
-      properties[key] = properties[key].split(/[?#]/, 1)[0].replace(/\/quiz\/r\/.*/, "/quiz/r");
-    }
-  }
+  // Replay data is masked as it is recorded (session_recording above).
+  const { $snapshot_data: snapshot, ...rest } = event.properties;
+  const properties = cleanValue(rest);
+  if (snapshot === undefined) {
+    // save_referrer is off, so the referrer of this document is added here.
+    const referrer = document.referrer && new URL(document.referrer);
+    properties.$referrer ??= referrer ? cleanUrls(referrer.href) : "$direct";
+    properties.$referring_domain ??= referrer ? referrer.host : "$direct";
+  } else properties.$snapshot_data = snapshot;
   if (measuredTitle && properties.title) properties.title = measuredTitle;
   properties.app = "memecatch";
   properties.page_lang = root.lang;
+  event.properties = properties;
+  if (event.$set) event.$set = cleanValue(event.$set);
+  if (event.$set_once) event.$set_once = cleanValue(event.$set_once);
   return event;
 }
 
-/** `track()`: `destination` is "both", "ga" (GA4 and PostHog) or "durable". */
-function track(event, params, destination = "both") {
+/** `track()`: PostHog, and for DURABLE_EVENTS the server's own record. */
+function track(event, params) {
   if (!measureVisits) return;
   const eventParams = { ...(params ?? {}) };
   delete eventParams.query;
   try {
-    if (destination !== "durable") {
-      window.gtag?.("event", event, eventParams);
-      capturePostHog(event, eventParams);
-    }
+    capturePostHog(event, eventParams);
   } catch {
     /* analytics must not break the page */
   }
-  if (destination !== "ga") sendDurable(event, eventParams);
-}
-
-/** `whenGtagReady()`: runs `callback` once `gtag` exists, for about 6 s. */
-function whenGtagReady(callback) {
-  if (window.gtag) {
-    callback();
-    return;
-  }
-  let attempts = 0;
-  const timer = setInterval(() => {
-    attempts += 1;
-    if (window.gtag) {
-      clearInterval(timer);
-      callback();
-    } else if (attempts >= 40) {
-      clearInterval(timer);
-    }
-  }, 150);
+  sendDurable(event, eventParams);
 }
 
 // lib/db/client.ts: the session is better-auth's, served by whichever server
 // owns /api/auth today; one request serves every feature of the page.
 let sessionRequest = null;
 function currentUser() {
+  let answered = false;
   sessionRequest ??= fetch("/api/auth/get-session", { credentials: "same-origin", cache: "no-store" })
     .then((response) => {
       if (!response.ok) return null;
+      answered = true;
       const plan = response.headers.get("x-memecatch-plan");
       if (plan === "free" || plan === "plus") root.dataset.plan = plan;
       return response.json();
     })
-    .then((body) => body?.user ?? null)
+    .then((body) => {
+      const user = body?.user ?? null;
+      if (answered) {
+        accountId = user?.id ?? null;
+        try {
+          identifyAccount();
+        } catch {
+          /* analytics must not break the page */
+        }
+      }
+      return user;
+    })
     .catch(() => null);
   return sessionRequest;
 }

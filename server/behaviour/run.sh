@@ -85,8 +85,8 @@ up() {
   # Production mode on a loopback site origin: the session cookie is
   # `__Secure-`, which a browser keeps over plain HTTP only on loopback.
   # MEMECATCH_SIGNING_SECRET and CRON_SECRET as production has them (without
-  # the first the analytics and view routes answer 503); a GA id so that the
-  # pages push their events (lib.mjs aborts the tag's download). The
+  # the first the analytics and view routes answer 503). No PostHog key: the
+  # scenarios stand in for its SDK to see the events (lib.mjs). The
   # community is on (NEXT_PUBLIC_COMMUNITY_ENABLED unset), as the comment and
   # post scenarios need, though production's build.env has it off.
   (
@@ -94,7 +94,7 @@ up() {
     env -u NEXT_PUBLIC_COMMUNITY_ENABLED -u NEXT_PUBLIC_ADSENSE_CLIENT -u ADSENSE_SLOT_INARTICLE -u ADSENSE_SLOT_DISPLAY \
       ADS_LOADER=off ADS_SLOTS=off DATABASE_URL="$(cat "$state/database-url")" \
       PORT="$port" NODE_ENV=production NEXT_PUBLIC_SITE_URL="http://127.0.0.1:$port" \
-      BETTER_AUTH_SECRET="$BETTER_AUTH_SECRET" NEXT_PUBLIC_GA_ID=G-BEHAVIOUR \
+      BETTER_AUTH_SECRET="$BETTER_AUTH_SECRET" \
       MEMECATCH_SIGNING_SECRET=behaviour-signing-0123456789abcdef CRON_SECRET="$CRON_SECRET" \
       OPENAI_API_KEY=behaviour-openai-key OPENAI_REVIEW_BASE_URL="https://127.0.0.1:$stub_port/v1" \
       AXUM_EXTRA_CA_CERTS="$state/ca.pem" INDEXNOW_DISABLED=1 AXUM_PUBLIC_DIR=../public \

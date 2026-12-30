@@ -317,7 +317,8 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                     p class="mt-3 text-base leading-relaxed text-muted sm:text-sm" { "두 작업 공간을 오가며 문구를 구상하고, 권리를 확인한 이미지로 PNG 밈과 사전 카드를 만들 수 있습니다." }
                     div class="mt-4" { (kit::chip_link(Icon::History, classics::PATH, "고전짤 만들기 — 김홍도 풍속화에 자막 넣기")) }
                 }
-                div class="mt-8" {
+                // Drafts of the visitor's own ideas: not PostHog's to record.
+                div class="ph-no-capture mt-8" {
                     (workspaces())
                     (ideas())
                     (artifacts())

@@ -195,7 +195,8 @@ fn account(frame: &Frame) -> Markup {
         div data-account class="contents" {
             a data-account-login class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-xl border border-border bg-transparent px-3 text-sm font-semibold text-foreground transition-transform active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:h-11 md:px-4" href=(format!("/login?next={}", js::encode_uri_component(pathname))) { (messages.login) }
             template data-account-menu data-label=(messages.account_menu) {
-                div class="relative flex items-center gap-1.5" {
+                // The nickname: not PostHog's to record.
+                div class="ph-no-capture relative flex items-center gap-1.5" {
                     button type="button" aria-haspopup="menu" aria-expanded="false" class="hover-glow-flame flex h-11 w-11 items-center justify-center rounded-full bg-accent-strong text-sm font-bold text-white shadow-sm transition-transform active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" {
                         span aria-hidden="true" data-initial {}
                         span aria-hidden="true" data-plus-badge class="absolute -bottom-1 rounded-full border-2 border-surface bg-foreground px-1.5 text-[10px] font-bold leading-4 text-surface" { "Plus" }

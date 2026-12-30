@@ -100,30 +100,4 @@ describe("advertising and privacy", () => {
     expect(parseUtm("?utm_source=naver&utm_campaign=fall&utm_term=name%40example.org&utm_content=010-0000-0000"))
       .toMatchObject({ source: "naver", campaign: "fall", term: undefined, content: undefined });
   });
-
-  it("sets regional defaults before measurement and removes identifying URL parts", () => {
-    const core = readFileSync("server/ui/core.js", "utf8");
-    const measure = new Function("root", "location", "document", "window", "measureVisits",
-      core.slice(core.indexOf("function analyticsPath"), core.indexOf("// lib/analytics.ts")));
-    const queue: ArrayLike<unknown>[] = [];
-    const append = vi.fn();
-    const doc = { referrer: "https://catchmeme.com/quiz/r/private?token=hidden", createElement: () => ({}), head: { append } };
-    const site = new URL("https://catchmeme.com/search?q=hidden#detail");
-    measure({ dataset: { ga: "G-TEST" } }, site, doc, { dataLayer: queue }, false);
-    expect(queue).toHaveLength(0);
-    expect(append).not.toHaveBeenCalled();
-    measure({ dataset: { ga: "G-TEST" } }, site, doc, { dataLayer: queue }, true);
-    expect(append).toHaveBeenCalledWith(expect.objectContaining({
-      src: "https://www.googletagmanager.com/gtag/js?id=G-TEST", referrerPolicy: "origin",
-    }));
-    expect(Array.from(queue[0])).toMatchObject(["consent", "default", {
-      analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
-      region: expect.arrayContaining(["FR", "GB", "CH", "NO"]),
-    }]);
-    expect(Array.from(queue.at(-1)!)).toMatchObject(["config", "G-TEST", {
-      page_location: "https://catchmeme.com/search", page_referrer: "https://catchmeme.com/quiz/r",
-      allow_ad_personalization_signals: false,
-    }]);
-    expect(JSON.stringify(queue)).not.toMatch(/hidden|private/);
-  });
 });

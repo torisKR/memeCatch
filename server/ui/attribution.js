@@ -11,7 +11,7 @@ if (measureVisits) {
       return null;
     }
   };
-  const { resolveAttribution, decideTouches, toGtagParams, DIRECT_SOURCE } = lib.attribution;
+  const { resolveAttribution, decideTouches, toEventParams } = lib.attribution;
   const current = resolveAttribution({
     search: location.search,
     referrer: document.referrer,
@@ -27,28 +27,16 @@ if (measureVisits) {
   if (isNewUser) storage.set("localStorage", FIRST_TOUCH_KEY, JSON.stringify(firstTouch));
   storage.set("sessionStorage", SESSION_TOUCH_KEY, JSON.stringify(sessionTouch));
   const acquisition = {
-    ...toGtagParams(sessionTouch),
-    ...toGtagParams(firstTouch, "first_"),
+    ...toEventParams(sessionTouch),
+    ...toEventParams(firstTouch, "first_"),
     landing_page: measuredPath.slice(0, 100),
     is_returning: isNewUser ? "false" : "true",
   };
-  if (sessionExpired) track("traffic_source", acquisition, "durable");
-  whenGtagReady(() => {
-    if (!measureVisits) return;
-    try {
-      if (sessionTouch.source !== DIRECT_SOURCE) {
-        window.gtag("set", {
-          campaign_source: sessionTouch.source,
-          campaign_medium: sessionTouch.medium,
-          ...(sessionTouch.campaign ? { campaign_name: sessionTouch.campaign } : {}),
-          ...(sessionTouch.content ? { campaign_content: sessionTouch.content } : {}),
-          ...(sessionTouch.term ? { campaign_term: sessionTouch.term } : {}),
-        });
-      }
-      window.gtag("set", "user_properties", toGtagParams(firstTouch, "first_"));
-    } catch {
-      /* analytics must not break the page */
-    }
-    if (sessionExpired) track("traffic_source", acquisition, "ga");
-  });
+  if (sessionExpired) track("traffic_source", acquisition);
+  // The session's and the first visit's source on every PostHog event: an
+  // in-app browser and other sources PostHog cannot read from the address.
+  withPostHog((posthog) => posthog.register_for_session({
+    ...toEventParams(sessionTouch, "session_"),
+    ...toEventParams(firstTouch, "first_"),
+  }));
 }

@@ -1,7 +1,7 @@
 // Batch B3, the Korean meme document: what its sections do below the answer
 // card (the frame and saving are in frame.spec.mjs and account.spec.mjs). On
 // seeds/seed.sql and seeds/b3-seed.sql.
-import { MEME, databaseSql, expect, expirePageCaches, open, requestsDuring, sqlText, test } from "../lib.mjs";
+import { MEME, databaseSql, expect, expirePageCaches, open, recordEvents, requestsDuring, sentEvents, sqlText, test } from "../lib.mjs";
 
 // components/export-button.tsx. The PNG is answered here: what is compared
 // is the request and the download, not Next's image renderer.
@@ -228,46 +228,24 @@ test.describe("a house original", () => {
   });
 });
 
-// What the page reports to Google Analytics from its sections: tracked links
+// What the page reports from its sections: tracked links
 // (components/tracked-block.tsx), the collection steps and a contribution.
-// Needs both servers built and started with NEXT_PUBLIC_GA_ID.
-async function recordGaEvents(page) {
-  await page.route("https://www.googletagmanager.com/**", (route) => route.abort());
+async function recordSections(page) {
   await page.route(/^https:\/\/(news|sports|tv)\.example\.org\//, (route) => route.fulfill({ status: 200, body: "" }));
   await page.route(/^https:\/\/(namu\.wiki|ko\.wikipedia\.org)\//, (route) => route.fulfill({ status: 200, body: "" }));
-  await page.addInitScript(() => {
-    let layer;
-    Object.defineProperty(window, "dataLayer", {
-      configurable: true,
-      get: () => layer,
-      set(value) {
-        layer = value;
-        const push = value.push.bind(value);
-        value.push = (...items) => {
-          for (const item of items) {
-            const args = Array.from(item);
-            if (args[0] !== "event") continue;
-            const seen = JSON.parse(sessionStorage.getItem("ga-events") || "[]");
-            sessionStorage.setItem("ga-events", JSON.stringify([...seen, args.slice(1)]));
-          }
-          return push(...items);
-        };
-      },
-    });
-  });
+  await recordEvents(page);
 }
-const gaEvents = (page, name) =>
-  page.evaluate((wanted) => JSON.parse(sessionStorage.getItem("ga-events") || "[]").filter(([event]) => event === wanted), name);
+const sentNamed = async (page, name) => (await sentEvents(page)).filter(([event]) => event === name);
 
 test.describe("what the sections report", () => {
   test("a source link, the editorial block's report link, and a collection step", async ({ page }) => {
-    await recordGaEvents(page);
+    await recordSections(page);
     await open(page, MEME.path);
     const evidence = page.getByRole("region", { name: "출처", exact: true });
     const popup = page.waitForEvent("popup");
     await evidence.getByRole("link", { name: /패리티 리치가 퍼진 과정/ }).click();
     await (await popup).close();
-    expect(await gaEvents(page, "meme_source_opened")).toEqual([
+    expect(await sentNamed(page, "meme_source_opened")).toEqual([
       ["meme_source_opened", { short_id: "pgrich01", platform: "other", to: "https://news.example.org/articles/parity-rich" }],
     ]);
 
@@ -277,25 +255,25 @@ test.describe("what the sections report", () => {
     await page.route("**/contact", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>contact</title>" }));
     await page.getByRole("region", { name: "편집 정보" }).getByRole("link", { name: "틀린 곳 알리기" }).click();
     await expect(page).toHaveURL(/\/contact$/);
-    expect(await gaEvents(page, "correction_report_started")).toEqual([
+    expect(await sentNamed(page, "correction_report_started")).toEqual([
       ["correction_report_started", { short_id: "pgthin02", from: "editorial", to: "/contact" }],
     ]);
 
     await open(page, "/memes/pgrich01-parity-rich?ctx=beginner&prev=%2Fmemes%2Fpgthin02-parity-thin&i=2&total=10");
     await page.getByRole("navigation", { name: "밈 입문 — 왕초보 필수 밈 이어보기" }).getByRole("link", { name: "이전", exact: true }).click();
     await expect(page).toHaveURL(/\/memes\/pgthin02-parity-thin$/);
-    expect(await gaEvents(page, "context_nav")).toEqual([["context_nav", { dir: "prev", ctx: "beginner" }]]);
+    expect(await sentNamed(page, "context_nav")).toEqual([["context_nav", { dir: "prev", ctx: "beginner" }]]);
   });
 
   test("a contribution that was taken", async ({ page, signIn }) => {
-    await recordGaEvents(page);
+    await recordSections(page);
     await signIn("user");
     await open(page, `${THIN}#contribute-source`);
     const form = page.locator("details#contribute");
     await form.getByRole("textbox", { name: "링크" }).fill(`https://news.example.org/tracked-${Date.now()}`);
     await form.getByRole("button", { name: "검수 요청 보내기" }).click();
     await expect(form.getByRole("status")).toHaveText("고마워요! 검수를 거쳐 이 문서에 반영할게요.");
-    expect(await gaEvents(page, "meme_contribution_submitted")).toEqual([
+    expect(await sentNamed(page, "meme_contribution_submitted")).toEqual([
       ["meme_contribution_submitted", { short_id: "pgthin02", kind: "source" }],
     ]);
   });

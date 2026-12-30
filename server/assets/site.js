@@ -221,7 +221,7 @@ function decideTouches(input) {
         : { ...storedSession, ts: now };
     return { firstTouch, sessionTouch, sessionExpired, isNewUser };
 }
-function toGtagParams(attribution, prefix = "") {
+function toEventParams(attribution, prefix = "") {
     const raw = {
         [`${prefix}source`]: attribution.source,
         [`${prefix}medium`]: attribution.medium,
@@ -239,7 +239,7 @@ function toGtagParams(attribution, prefix = "") {
     }
     return out;
 }
-return { DIRECT_SOURCE, NONE_MEDIUM, detectInAppBrowser, hostOf, classifyReferrerHost, parseUtm, resolveAttribution, SESSION_TIMEOUT_MS, decideTouches, toGtagParams };
+return { DIRECT_SOURCE, NONE_MEDIUM, detectInAppBrowser, hostOf, classifyReferrerHost, parseUtm, resolveAttribution, SESSION_TIMEOUT_MS, decideTouches, toEventParams };
 })();
 lib.scrollChrome = (() => {
 const TOP_ALWAYS_SHOWN = 8;
@@ -624,20 +624,22 @@ let measureVisits = storage.get("localStorage", MEASUREMENT_OFF) !== "1";
 const preferences = document.querySelector("[data-measurement-prefs]");
 function stopMeasurement() {
     measureVisits = false;
-    if (root.dataset.ga)
-        window[`ga-disable-${root.dataset.ga}`] = true;
     if (root.dataset.posthogKey)
         forgetPostHog(root.dataset.posthogKey);
     storage.remove("localStorage", "mc:attr:first");
     storage.remove("sessionStorage", "mc:attr:session");
 }
 function forgetPostHog(token) {
+    window.posthog?.stopSessionRecording?.();
+    window.posthog?.opt_out_capturing?.();
     window.posthog?.set_config?.({ disable_persistence: true });
     for (const area of ["localStorage", "sessionStorage"]) {
         try {
-            for (const key of Object.keys(window[area]))
-                if (key.includes(token))
+            for (const key of Object.keys(window[area])) {
+                if (key.includes(token) || /^(seenSurvey_|inProgressSurvey_|lastSeenSurveyDate$|ph_product_tour)/.test(key)) {
                     window[area].removeItem(key);
+                }
+            }
         }
         catch {
         }
@@ -694,38 +696,6 @@ function analyticsPath(path) {
 }
 const measuredPath = analyticsPath(location.pathname);
 const measuredTitle = measuredPath === "/quiz/r" ? "밈력고사 친구 도전" : /(?:^|\/)search$/.test(measuredPath) ? "밈 검색" : null;
-if (root.dataset.ga && measureVisits) {
-    if (location.hostname !== "catchmeme.com")
-        window[`ga-disable-${root.dataset.ga}`] = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() {
-        window.dataLayer.push(arguments);
-    };
-    window.gtag("consent", "default", {
-        region: ["AT", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU",
-            "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MT", "NL", "NO", "PL", "PT", "RO", "SE", "SI", "SK"],
-        ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
-        analytics_storage: "denied", wait_for_update: 500,
-    });
-    window.gtag("js", new Date());
-    const referrer = document.referrer && new URL(document.referrer);
-    const params = {
-        page_location: `${location.origin}${measuredPath}`,
-        page_referrer: referrer ? `${referrer.origin}${analyticsPath(referrer.pathname)}` : "",
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-    };
-    if (measuredTitle)
-        params.page_title = measuredTitle;
-    window.gtag("config", root.dataset.ga, params);
-    if (location.hostname === "catchmeme.com" && location.protocol === "https:") {
-        const tag = document.createElement("script");
-        tag.async = true;
-        tag.referrerPolicy = "origin";
-        tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(root.dataset.ga);
-        document.head.append(tag);
-    }
-}
 const DURABLE_EVENTS = new Set([
     "meme_view", "follow_click", "copy", "paywall_view", "share_click", "quiz_start",
     "quiz_complete", "traffic_source", "plus_weekly_brief_opened", "plus_weekly_brief_clicked",
@@ -748,7 +718,31 @@ function sendDurable(event, params) {
     }
 }
 const EUROPEAN_ZONE = /^(Europe\/(Amsterdam|Athens|Belfast|Berlin|Bratislava|Brussels|Bucharest|Budapest|Busingen|Copenhagen|Dublin|Gibraltar|Guernsey|Helsinki|Isle_of_Man|Jersey|Lisbon|Ljubljana|London|Luxembourg|Madrid|Malta|Mariehamn|Nicosia|Oslo|Paris|Prague|Riga|Rome|Sofia|Stockholm|Tallinn|Vaduz|Vienna|Vilnius|Warsaw|Zagreb|Zurich)|Asia\/(Famagusta|Nicosia)|Atlantic\/(Azores|Canary|Madeira|Reykjavik)|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Marigot|Martinique)|Indian\/(Mayotte|Reunion)|Arctic\/Longyearbyen)$/;
+const PRIVATE_ATTRIBUTES = ["data-search-page", "data-search-box", "data-explore-grid", "data-quiz", "data-copy", "data-plan"];
+const cleanUrls = (text) => text
+    .replace(/(https?:\/\/[^\s"'?#]*)[?#][^\s"']*/g, "$1")
+    .replace(/(^|[\s"'=(])(\/[^\s"'?#]*)[?#][^\s"']*/g, "$1$2")
+    .replace(/(^|=")\?[^\s"']*/g, "$1")
+    .replace(/\/(quiz\/r|og\/quiz)\/[^\s"'?#]*/g, "/$1");
+function cleanValue(value) {
+    if (typeof value === "string")
+        return cleanUrls(value);
+    if (Array.isArray(value))
+        return value.map(cleanValue);
+    if (value === null || typeof value !== "object" || value instanceof Date)
+        return value;
+    const cleaned = {};
+    for (const [key, item] of Object.entries(value)) {
+        if (/keyword$|^\$session_entry_(?!url|host|pathname|referr)/.test(key))
+            continue;
+        const name = cleanUrls(key);
+        cleaned[name] = Array.isArray(cleaned[name]) ? cleaned[name].concat(cleanValue(item)) : cleanValue(item);
+    }
+    return cleaned;
+}
 let posthogWaiting = null;
+let posthogClient = null;
+const posthogSetup = [];
 if (root.dataset.posthogKey && measureVisits && location.hostname === "catchmeme.com" && location.protocol === "https:") {
     posthogWaiting = [];
     const tag = document.createElement("script");
@@ -759,29 +753,77 @@ if (root.dataset.posthogKey && measureVisits && location.hostname === "catchmeme
     tag.onload = startPostHog;
     document.head.append(tag);
 }
+function withPostHog(setup) {
+    posthogSetup.push(setup);
+    if (posthogClient)
+        setup(posthogClient);
+}
+let accountId;
+function identifyAccount() {
+    if (!measureVisits || !posthogClient || accountId === undefined)
+        return;
+    if (accountId)
+        posthogClient.identify(accountId);
+    else if (posthogClient.get_property("$user_id")) {
+        posthogClient.reset();
+        for (const setup of posthogSetup)
+            setup(posthogClient);
+    }
+}
 function startPostHog() {
     const waiting = posthogWaiting;
     posthogWaiting = null;
     if (!measureVisits)
         return;
+    const european = EUROPEAN_ZONE.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const typedInAddress = location.search !== "" || /^\/(auth|explore|my|onboarding|quiz|reset-password)(\/|$)|\/search$/.test(location.pathname);
     window.posthog.init(root.dataset.posthogKey, {
         api_host: root.dataset.posthogHost,
-        persistence: EUROPEAN_ZONE.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "memory" : "localStorage",
+        persistence: european ? "memory" : "localStorage",
         person_profiles: "identified_only",
-        autocapture: false,
         capture_pageview: false,
         capture_pageleave: true,
-        capture_heatmaps: false,
-        capture_dead_clicks: false,
-        capture_exceptions: false,
-        capture_performance: false,
-        disable_session_recording: true,
-        disable_surveys: true,
-        disable_external_dependency_loading: true,
-        advanced_disable_flags: true,
+        autocapture: { element_attribute_ignorelist: PRIVATE_ATTRIBUTES },
+        capture_heatmaps: true,
+        capture_dead_clicks: { element_attribute_ignorelist: PRIVATE_ATTRIBUTES },
+        capture_exceptions: true,
+        capture_performance: { web_vitals: true, network_timing: true },
+        disable_web_experiments: false,
+        disable_session_recording: european,
+        disable_surveys: european,
+        disable_product_tours: european,
+        disable_conversations: european || typedInAddress,
+        session_recording: {
+            maskAllInputs: true,
+            captureCanvas: { recordCanvas: false },
+            recordHeaders: false,
+            recordBody: false,
+            maskAttributeFn: (name, value) => {
+                if (PRIVATE_ATTRIBUTES.includes(name))
+                    return "";
+                return /^(src|srcset|poster|style)$/.test(name) ? value : cleanUrls(value);
+            },
+            maskCapturedNetworkRequestFn: (request) => ({
+                ...request,
+                name: request.name && cleanUrls(request.name),
+                requestHeaders: undefined,
+                requestBody: undefined,
+                responseHeaders: undefined,
+                responseBody: undefined,
+            }),
+        },
         save_campaign_params: false,
+        mask_personal_data_properties: true,
+        custom_personal_data_properties: ["q", "name", "next", "token", "code", "state", "email"],
+        save_referrer: false,
+        disable_capture_url_hashes: true,
         before_send: cleanPostHogEvent,
     });
+    window.posthog.unregister("$initial_person_info");
+    posthogClient = window.posthog;
+    identifyAccount();
+    for (const setup of posthogSetup)
+        setup(posthogClient);
     for (const [event, params] of [["$pageview"], ...waiting])
         capturePostHog(event, params);
 }
@@ -794,65 +836,63 @@ function capturePostHog(event, params) {
 function cleanPostHogEvent(event) {
     if (!measureVisits)
         return null;
-    const { properties } = event;
-    for (const key of Object.keys(properties)) {
-        if (/keyword$|^\$session_entry_(?!url|host|pathname|referr)/.test(key))
-            delete properties[key];
-        else if (/(url|referrer|pathname)$|^to$/.test(key)) {
-            properties[key] = properties[key].split(/[?#]/, 1)[0].replace(/\/quiz\/r\/.*/, "/quiz/r");
-        }
+    const { $snapshot_data: snapshot, ...rest } = event.properties;
+    const properties = cleanValue(rest);
+    if (snapshot === undefined) {
+        const referrer = document.referrer && new URL(document.referrer);
+        properties.$referrer ?? (properties.$referrer = referrer ? cleanUrls(referrer.href) : "$direct");
+        properties.$referring_domain ?? (properties.$referring_domain = referrer ? referrer.host : "$direct");
     }
+    else
+        properties.$snapshot_data = snapshot;
     if (measuredTitle && properties.title)
         properties.title = measuredTitle;
     properties.app = "memecatch";
     properties.page_lang = root.lang;
+    event.properties = properties;
+    if (event.$set)
+        event.$set = cleanValue(event.$set);
+    if (event.$set_once)
+        event.$set_once = cleanValue(event.$set_once);
     return event;
 }
-function track(event, params, destination = "both") {
+function track(event, params) {
     if (!measureVisits)
         return;
     const eventParams = { ...(params ?? {}) };
     delete eventParams.query;
     try {
-        if (destination !== "durable") {
-            window.gtag?.("event", event, eventParams);
-            capturePostHog(event, eventParams);
-        }
+        capturePostHog(event, eventParams);
     }
     catch {
     }
-    if (destination !== "ga")
-        sendDurable(event, eventParams);
-}
-function whenGtagReady(callback) {
-    if (window.gtag) {
-        callback();
-        return;
-    }
-    let attempts = 0;
-    const timer = setInterval(() => {
-        attempts += 1;
-        if (window.gtag) {
-            clearInterval(timer);
-            callback();
-        }
-        else if (attempts >= 40) {
-            clearInterval(timer);
-        }
-    }, 150);
+    sendDurable(event, eventParams);
 }
 let sessionRequest = null;
 function currentUser() {
+    let answered = false;
     sessionRequest ?? (sessionRequest = fetch("/api/auth/get-session", { credentials: "same-origin", cache: "no-store" })
         .then((response) => {
         if (!response.ok)
             return null;
+        answered = true;
         const plan = response.headers.get("x-memecatch-plan");
         if (plan === "free" || plan === "plus")
             root.dataset.plan = plan;
         return response.json();
     })
-        .then((body) => body?.user ?? null)
+        .then((body) => {
+        const user = body?.user ?? null;
+        if (answered) {
+            accountId = user?.id ?? null;
+            try {
+                identifyAccount();
+            }
+            catch {
+            }
+        }
+        return user;
+    })
         .catch(() => null));
     return sessionRequest;
 }
@@ -1332,7 +1372,7 @@ if (measureVisits) {
             return null;
         }
     };
-    const { resolveAttribution, decideTouches, toGtagParams, DIRECT_SOURCE } = lib.attribution;
+    const { resolveAttribution, decideTouches, toEventParams } = lib.attribution;
     const current = resolveAttribution({
         search: location.search,
         referrer: document.referrer,
@@ -1349,33 +1389,17 @@ if (measureVisits) {
         storage.set("localStorage", FIRST_TOUCH_KEY, JSON.stringify(firstTouch));
     storage.set("sessionStorage", SESSION_TOUCH_KEY, JSON.stringify(sessionTouch));
     const acquisition = {
-        ...toGtagParams(sessionTouch),
-        ...toGtagParams(firstTouch, "first_"),
+        ...toEventParams(sessionTouch),
+        ...toEventParams(firstTouch, "first_"),
         landing_page: measuredPath.slice(0, 100),
         is_returning: isNewUser ? "false" : "true",
     };
     if (sessionExpired)
-        track("traffic_source", acquisition, "durable");
-    whenGtagReady(() => {
-        if (!measureVisits)
-            return;
-        try {
-            if (sessionTouch.source !== DIRECT_SOURCE) {
-                window.gtag("set", {
-                    campaign_source: sessionTouch.source,
-                    campaign_medium: sessionTouch.medium,
-                    ...(sessionTouch.campaign ? { campaign_name: sessionTouch.campaign } : {}),
-                    ...(sessionTouch.content ? { campaign_content: sessionTouch.content } : {}),
-                    ...(sessionTouch.term ? { campaign_term: sessionTouch.term } : {}),
-                });
-            }
-            window.gtag("set", "user_properties", toGtagParams(firstTouch, "first_"));
-        }
-        catch {
-        }
-        if (sessionExpired)
-            track("traffic_source", acquisition, "ga");
-    });
+        track("traffic_source", acquisition);
+    withPostHog((posthog) => posthog.register_for_session({
+        ...toEventParams(sessionTouch, "session_"),
+        ...toEventParams(firstTouch, "first_"),
+    }));
 }
 document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
@@ -3820,7 +3844,7 @@ for (const visual of document.querySelectorAll("[data-house-visual]")) {
         players.add(frame);
         frame.focus();
         if (still.dataset.playShortId)
-            track("meme_video_play", { short_id: still.dataset.playShortId }, "ga");
+            track("meme_video_play", { short_id: still.dataset.playShortId });
     });
     window.addEventListener("message", (event) => {
         if (event.origin !== YOUTUBE || typeof event.data !== "string")
@@ -4082,7 +4106,7 @@ for (const library of document.querySelectorAll("#usage-library")) {
 {
     const essay = document.querySelector("article[data-essay]");
     const comparison = essay?.querySelector("[data-essay-compare]");
-    if (comparison && typeof IntersectionObserver === "function" && typeof window.gtag === "function") {
+    if (comparison && typeof IntersectionObserver === "function") {
         const params = { short_id: essay.dataset.essay };
         let visible = false;
         let started = false;
@@ -4092,7 +4116,7 @@ for (const library of document.querySelectorAll("#usage-library")) {
             if (document.visibilityState !== "visible")
                 return;
             if (!started) {
-                track("essay_open", params, "ga");
+                track("essay_open", params);
                 started = true;
             }
             if (!visible)
@@ -4102,7 +4126,7 @@ for (const library of document.querySelectorAll("#usage-library")) {
                     return;
                 observer.disconnect();
                 document.removeEventListener("visibilitychange", update);
-                track("essay_compare", params, "ga");
+                track("essay_compare", params);
             }, 2000);
         };
         const observer = new IntersectionObserver(entries => {

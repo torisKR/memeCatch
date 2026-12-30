@@ -1,11 +1,10 @@
 // Batch B2, /search (app/(default)/search/search-input.tsx, components/search-suggest.tsx,
 // components/meme-reference-search.tsx, components/search-outcome-tracker.tsx).
-import { expect, localStorageItem, open, recordGaEvents, test } from "../lib.mjs";
+import { expect, localStorageItem, open, recordEvents, sentEvents, test } from "../lib.mjs";
 
 const box = (page) => page.locator("#search-q");
 const listbox = (page) => page.getByRole("listbox", { name: "자동완성 결과" });
 const summary = (page) => page.getByRole("region", { name: "검색 결과" }).locator("p").first();
-const gaEvents = (page) => page.evaluate(() => JSON.parse(sessionStorage.getItem("ga-events") || "[]"));
 
 test.describe("the search page", () => {
   test("what is typed becomes the address and the results, in place", async ({ page }) => {
@@ -97,13 +96,13 @@ test.describe("the search page", () => {
   });
 
   test("a settled query is reported once, with its result count", async ({ page }) => {
-    await recordGaEvents(page);
+    await recordEvents(page);
     await open(page, "/search?q=zzzqqq");
     await page.waitForTimeout(1300);
     await box(page).fill("밈");
     await expect(summary(page)).toBeVisible();
     await page.waitForTimeout(1300);
-    const events = (await gaEvents(page)).filter(([name]) => name.startsWith("search_"));
+    const events = (await sentEvents(page)).filter(([name]) => name.startsWith("search_"));
     expect(events).toEqual([
       ["search_submit", { result_count: 0 }],
       ["search_no_result", {}],

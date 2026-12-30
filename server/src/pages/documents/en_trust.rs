@@ -319,8 +319,8 @@ pub async fn privacy(State(state): State<AppState>, request: Request) -> Respons
                     ul class="mt-3 list-disc space-y-1.5 pl-5" {
                         li { strong { "Oracle Corporation (Tokyo, Japan):" } " web server and database hosting." }
                         li { strong { "Cloudflare, Inc. (global / US):" } " CDN, security proxy, image storage/encrypted backups (R2), and transactional email delivery." }
-                        li { strong { "Google LLC (US):" } " Google sign-in, Google Analytics, and AdSense (where enabled on eligible Korean pages)." }
-                        li { strong { "PostHog, Inc. (US Cloud, United States; privacy@posthog.com):" } " usage analytics: page paths without query strings, usage events, referring address, browser and device information, IP address, and a pseudonymous visitor ID, retained for up to 2 years." }
+                        li { strong { "Google LLC (US):" } " Google sign-in and AdSense (where enabled on eligible Korean pages)." }
+                        li { strong { "PostHog, Inc. (US Cloud, United States; privacy@posthog.com):" } " usage analytics and product improvement: page paths without query strings, usage events, clicks and scrolls, session recordings, performance and error data, survey or support replies you submit, referring address, browser and device information, IP address, a pseudonymous visitor ID, your account ID when you are signed in, and the chatbot’s model, response time, and token counts. Retained for up to 2 years; session recordings for 30 days." }
                         li { strong { "TikTok (US / Singapore):" } " optional sign-in and user-selected public video imports." }
                         li { strong { "OpenRouter, Inc. (US):" } " generating responses to questions typed in the meme chatbot." }
                         li { strong { "Kakao Corp. (Korea) & Groble (Korea):" } " Kakao sign-in and MemeCatch Plus payment processing." }
@@ -329,16 +329,19 @@ pub async fn privacy(State(state): State<AppState>, request: Request) -> Respons
                 section {
                     h2 class=(HEADING) { "5. Cookies, analytics, and advertising" }
                     p class="mt-3" {
-                        "Essential cookies keep you signed in. Optional analytics use Google Analytics and a pseudonymous cookie (mc_growth_session, up to 30 days). Copied sentences, clipboard contents, and raw search queries are never included in analytics payloads."
+                        "Essential cookies keep you signed in. Optional analytics use PostHog and a pseudonymous cookie (mc_growth_session, up to 30 days). Copied sentences, clipboard contents, and raw search queries are never included in analytics payloads."
                     }
                     p class="mt-3" {
-                        "We also use PostHog for page views, page leaves, and usage events. We do not record sessions. If your browser’s time zone is in Europe (the EEA, UK, or Switzerland), PostHog stores nothing on your device. Elsewhere it keeps a visitor ID and visit details, such as the first address you opened and the referring address, in your browser’s storage."
+                        "PostHog receives page views, page leaves, usage events, clicks and scrolls, loading performance, and errors. When you are signed in it also receives your account ID, never your email address or nickname. Outside Europe it records sessions (the screen and pointer or touch movements) to find problems: typed input is masked, and the account menu, chatbot conversation, search terms, membership status, My page, support, submission, post-writing, meme studio, onboarding, and password-reset screens are not recorded."
+                    }
+                    p class="mt-3" {
+                        "If your browser’s time zone is in Europe (the EEA, UK, or Switzerland), PostHog stores nothing on your device and does not record sessions or show surveys, support chat, or product tours. Elsewhere it keeps a visitor ID and visit details in your browser’s storage. When the meme chatbot answers, we send the model, response time, token counts, and whether it failed, never your question or the answer."
                     }
                     div class="my-5 rounded-xl border border-border bg-surface p-4" id="usage-stats" {
                         h3 class="text-lg font-bold" { "Usage statistics in this browser" }
-                        p class="mt-2" { "Turning statistics off stops Google Analytics, PostHog, and MemeCatch’s own optional usage statistics in this browser, and removes the stored traffic source and what PostHog stored. Records already counted, processing needed for sign-in, payment, and security, and your Google ad consent settings are managed separately. Clearing site data resets this choice." }
+                        p class="mt-2" { "Turning statistics off stops PostHog and MemeCatch’s own optional usage statistics in this browser, and removes the stored traffic source and what PostHog stored. Records already counted, processing needed for sign-in, payment, and security, and your Google ad consent settings are managed separately. Clearing site data resets this choice." }
                         div hidden data-measurement-prefs class="mt-3" {
-                            button type="button" data-measurement-toggle class="inline-flex min-h-11 items-center rounded-xl border border-border bg-surface-2 px-4 font-bold text-foreground" {}
+                            button type="button" data-measurement-toggle class="ph-no-capture inline-flex min-h-11 items-center rounded-xl border border-border bg-surface-2 px-4 font-bold text-foreground" {}
                             p role="status" class="mt-2 text-sm text-muted" {}
                         }
                     }

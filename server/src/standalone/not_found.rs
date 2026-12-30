@@ -128,7 +128,6 @@ mod tests {
     fn the_global_document_has_the_metadata_of_global_not_found() {
         let site = Site {
             url: "https://catchmeme.com".to_owned(),
-            ga_id: None,
             posthog_key: None,
             posthog_host: None,
             adsense_client: None,

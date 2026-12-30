@@ -44,6 +44,7 @@ use super::public::rate_limit::{self, RateLimit, RateLimiter};
 use super::request::{self, BodyError, Json, SiteOrigin};
 use super::search;
 use crate::AppState;
+use crate::posthog::PostHog;
 
 const MAX_BODY_BYTES: usize = 2048;
 const DEADLINE: Duration = Duration::from_secs(25);
@@ -59,6 +60,7 @@ pub struct Chat {
     jobs: Arc<Jobs>,
     client: OpenRouter,
     generation: Option<Generation>,
+    analytics: Option<PostHog>,
 }
 
 pub fn router(state: &AppState) -> Router<AppState> {
@@ -84,6 +86,7 @@ pub fn router(state: &AppState) -> Router<AppState> {
         jobs: Arc::new(Jobs::default()),
         client,
         generation: generate::generation(&config.openrouter),
+        analytics: PostHog::new(config, &state.outbound),
     });
     routes
         .add(
@@ -345,8 +348,17 @@ async fn generated_answer(
     let key = serde_json::to_string(&parts).expect("strings serialize");
     let (client, generation) = (chat.client.clone(), generation.clone());
     let (asked, records) = (question.clone(), found.clone());
+    let analytics = chat.analytics.clone();
     let start = move || async move {
-        generate::generate(&client, &generation, &asked, locale, &records).await
+        generate::generate(
+            &client,
+            &generation,
+            &asked,
+            locale,
+            &records,
+            analytics.as_ref(),
+        )
+        .await
     };
     let job = match chat.jobs.join(&key, start) {
         Lookup::Cached(value) => return Ok(generated_json(&value, &found, locale)),

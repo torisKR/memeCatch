@@ -1,7 +1,6 @@
-//! `GET /admin` (`app/(default)/admin/page.tsx`) and `GET /admin/analytics`
-//! (`app/(admin)/admin/analytics/page.tsx`): the operator dashboard (GA4
-//! panel, `getAdminStats` of `lib/actions/admin-stats.ts`, the queue counts)
-//! and the GA4 analytics tabs.
+//! `GET /admin` (`app/(default)/admin/page.tsx`): the operator dashboard
+//! (`getAdminStats` of `lib/actions/admin-stats.ts`, the queue counts). Visits
+//! are read in PostHog.
 
 use std::collections::HashMap;
 
@@ -11,67 +10,11 @@ use maud::{Markup, html};
 use time::{Duration, OffsetDateTime};
 
 use super::format;
-use super::ga4::{self, Mode, Range, Selection, Tab};
-use super::shell::Root;
+use super::shell::{POSTHOG_URL, Root};
 use crate::AppState;
 use crate::auth::SessionUser;
 use crate::db::{DbIdentity, IdentityOptions};
 use crate::routes::public::labels;
-
-pub async fn analytics(State(state): State<AppState>, request: Request) -> Response {
-    if let Err(redirect) = super::require_operator(
-        &state,
-        request.headers(),
-        request.uri().path(),
-        request.uri().query(),
-    )
-    .await
-    {
-        return redirect;
-    }
-    let selection = Selection::parse(request.uri().query());
-    let report = ga4::report(&state, Mode::Analytics(selection)).await;
-    super::screen(
-        &state,
-        Root::Private,
-        "GA4 리포트",
-        "/admin/analytics",
-        analytics_main(&report, selection),
-    )
-}
-
-pub(super) fn analytics_main(report: &ga4::Report, selection: Selection) -> Markup {
-    const CONTROL: &str =
-        "ga4-control rounded-lg border border-border px-3 py-2 text-sm hover:bg-surface-2";
-    html! {
-        div class="space-y-5" {
-            div class="flex flex-wrap items-center justify-between gap-3" {
-                h1 class="text-2xl font-bold" { "GA4 리포트" }
-                a href=(selection.href()) class=(CONTROL) { "다시 조회" }
-            }
-            nav aria-label="GA4 리포트 메뉴" class="flex flex-wrap gap-2" {
-                @for tab in Tab::ALL {
-                    a href=(Selection { tab, ..selection }.href())
-                        aria-current=[(tab == selection.tab).then_some("page")] class=(CONTROL) { (tab.label()) }
-                }
-            }
-            @if selection.tab == Tab::Realtime {
-                p class="text-sm text-muted" { "최근 30분 · 조회 결과는 45초간 저장돼요." }
-            } @else {
-                div class="flex flex-wrap items-center gap-x-4 gap-y-2" {
-                    nav aria-label="조회 기간" class="flex gap-2" {
-                        @for range in Range::ALL {
-                            a href=(Selection { range, ..selection }.href())
-                                aria-current=[(range == selection.range).then_some("true")] class=(CONTROL) { (range.days()) "일" }
-                        }
-                    }
-                    p class="text-sm text-muted" { "어제까지 · 이전 " (selection.range.days()) "일과 비교 · GA4 속성 시간대" }
-                }
-            }
-            (ga4::report_panel(report, selection))
-        }
-    }
-}
 
 struct TopMeme {
     title: String,
@@ -286,14 +229,14 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         Ok(user) => user,
         Err(redirect) => return redirect,
     };
-    let (stats, report) = tokio::join!(stats(&state), ga4::report(&state, Mode::Dashboard));
+    let stats = stats(&state).await;
     let queues = queues(&state, &user).await;
     super::screen(
         &state,
         Root::Site,
         super::shell::DASHBOARD_TITLE,
         "/admin",
-        view(&stats, &report, &queues),
+        view(&stats, &queues),
     )
 }
 
@@ -317,7 +260,7 @@ fn tile(href: &'static str, label: &'static str, value: String, sub: &str) -> Ti
     }
 }
 
-fn view(stats: &Stats, report: &ga4::Report, queues: &Queues) -> Markup {
+fn view(stats: &Stats, queues: &Queues) -> Markup {
     let (label, tone, icon) = match queues.job.as_ref().map(|(ok, _)| *ok) {
         None => ("기록 없음", "text-muted", "◌"),
         Some(Some(true)) => ("정상", "text-safety-green", "●"),
@@ -331,6 +274,12 @@ fn view(stats: &Stats, report: &ga4::Report, queues: &Queues) -> Markup {
         .filter(|s| !s.is_empty())
         .and_then(|value| format::parse_timestamp(value).map(format::kst_month_day_time));
     let tiles = [
+        tile(
+            POSTHOG_URL,
+            "방문 통계",
+            "PostHog".to_owned(),
+            "유입·행동·리플레이를 PostHog에서 확인해요",
+        ),
         tile(
             "/admin/activity",
             "사용자 활동",
@@ -402,7 +351,6 @@ fn view(stats: &Stats, report: &ga4::Report, queues: &Queues) -> Markup {
     html! {
         div class="space-y-6" {
             h1 class="text-2xl font-bold" { "대시보드" }
-            (ga4::dashboard_panel(report))
             section aria-labelledby="today-stats" class="space-y-3" {
                 h2 id="today-stats" class="text-lg font-bold" { "서비스 운영 " span class="text-sm font-normal text-muted" { "(DB 기준)" } }
                 div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" {

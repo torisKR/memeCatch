@@ -133,7 +133,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         ..Head::default()
     };
     let main = html! {
-        main class="mx-auto w-full max-w-2xl px-4 py-8" {
+        main class="ph-no-capture mx-auto w-full max-w-2xl px-4 py-8" {
             h1 class="page-title" { "고객센터" }
             p class="page-lede" { "버그 신고, 콘텐츠 정정·삭제 요청, 건의사항을 보내 주세요. 답변이 등록되면 이 페이지에서 확인할 수 있어요." }
             section aria-labelledby="inquiry-form-heading" class="mt-6 rounded-2xl border border-border bg-surface p-5" {

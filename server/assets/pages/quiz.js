@@ -554,10 +554,10 @@ const { track } = lib.analytics;
         let earned = challenge ? 1 : 0;
         let sent = 0;
         const flushStages = () => {
-            if (document.visibilityState !== "visible" || !window.gtag)
+            if (document.visibilityState !== "visible")
                 return;
             while (sent < earned)
-                track(`quiz_challenge_${stages[sent++]}`, undefined, "ga");
+                track(`quiz_challenge_${stages[sent++]}`);
             if (sent === stages.length)
                 document.removeEventListener("visibilitychange", flushStages);
         };
@@ -565,7 +565,7 @@ const { track } = lib.analytics;
             earned = Math.max(earned, stage);
             flushStages();
         };
-        if (challenge && window.gtag) {
+        if (challenge) {
             document.addEventListener("visibilitychange", flushStages);
             flushStages();
         }

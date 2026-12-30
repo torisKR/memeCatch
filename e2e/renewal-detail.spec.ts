@@ -104,10 +104,9 @@ for (const width of [390, 1280]) {
       await page.evaluate(() => {
         const sent: unknown[][] = [];
         (window as unknown as { __sent: unknown[][] }).__sent = sent;
-        const original = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-        (window as unknown as { gtag: (...args: unknown[]) => void }).gtag = (...args: unknown[]) => {
-          sent.push(args);
-          original?.(...args);
+        // On this host core.js loads no PostHog SDK: stand in for it.
+        (window as unknown as { posthog: object }).posthog = {
+          capture: (event: string, params: object) => sent.push([event, params]),
         };
       });
       // The keyboard plays it too.
@@ -121,11 +120,9 @@ for (const width of [390, 1280]) {
       const fitted = await frame.boundingBox();
       expect(fitted!.width).toBeLessThanOrEqual(box!.width + 1);
       const plays = await page.evaluate(() =>
-        (window as unknown as { __sent: unknown[][] }).__sent.filter(
-          (call) => call[0] === "event" && call[1] === "meme_video_play",
-        ),
+        (window as unknown as { __sent: unknown[][] }).__sent.filter(([event]) => event === "meme_video_play"),
       );
-      expect(plays).toEqual([["event", "meme_video_play", { short_id: shortIdOf(DETAILS[0]) }]]);
+      expect(plays).toEqual([["meme_video_play", { short_id: shortIdOf(DETAILS[0]) }]]);
       // The player says which quality it chose: HD, as on the cards (DESIGN.md §20).
       await expect
         .poll(async () => scene.locator("[data-youtube-box]").getAttribute("data-quality"), { timeout: 30_000 })

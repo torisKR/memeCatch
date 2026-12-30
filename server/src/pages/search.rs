@@ -237,7 +237,7 @@ async fn body(state: &AppState, query: &str) -> Option<Body> {
         @if !query.is_empty() && !results.is_empty() {
             section aria-label="검색 결과" class="mt-8" {
                 div class="archive-head" {
-                    p class="text-base text-muted" { "‘" (query) "’ 검색 결과 " span class="stat-mono" { (results.len()) } "개예요." }
+                    p class="ph-no-capture text-base text-muted" { "‘" (query) "’ 검색 결과 " span class="stat-mono" { (results.len()) } "개예요." }
                     @if results.len() > 1 { (crate::pages::kit::deck_button("ko")) }
                 }
                 // `TrackedBlock`: ui/page.js reports the card followed (`track` drops the query).
@@ -363,7 +363,7 @@ pub(crate) fn submit_link(query: &str, text: &str) -> Markup {
         crate::routes::public::js::encode_uri_component(query)
     );
     html! {
-        a rel="nofollow" class="inline-flex min-h-12 items-center justify-center rounded-full bg-accent-strong px-6 text-base font-bold text-white transition-transform active:scale-[0.97]" href=(submit) { (text) }
+        a rel="nofollow" class="ph-no-capture inline-flex min-h-12 items-center justify-center rounded-full bg-accent-strong px-6 text-base font-bold text-white transition-transform active:scale-[0.97]" href=(submit) { (text) }
     }
 }
 

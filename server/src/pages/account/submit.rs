@@ -118,7 +118,7 @@ fn main(
         .filter_map(Value::as_str)
         .collect();
     html! {
-        main class="mx-auto w-full max-w-site px-4 py-8" {
+        main class="ph-no-capture mx-auto w-full max-w-site px-4 py-8" {
             div class="mx-auto w-full max-w-md" {
                 h1 class="page-title" { (t("page.title")) }
                 p class="page-lede" { (t("page.intro")) }

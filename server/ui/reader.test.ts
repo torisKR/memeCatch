@@ -177,7 +177,6 @@ describe("editorial reading", () => {
     let sample!: (ratio: number) => void;
     const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("visible");
     try {
-      vi.stubGlobal("gtag", vi.fn());
       vi.stubGlobal("track", track);
       vi.stubGlobal("IntersectionObserver", class {
         constructor(cb: (samples: object[]) => void) {
@@ -207,8 +206,8 @@ describe("editorial reading", () => {
       vi.advanceTimersByTime(3000);
       expect(disconnect).toHaveBeenCalledOnce();
       expect(track.mock.calls).toEqual([
-        ["essay_open", { short_id: "m9qmrhxz" }, "ga"],
-        ["essay_compare", { short_id: "m9qmrhxz" }, "ga"],
+        ["essay_open", { short_id: "m9qmrhxz" }],
+        ["essay_compare", { short_id: "m9qmrhxz" }],
       ]);
     } finally {
       state.mockRestore();

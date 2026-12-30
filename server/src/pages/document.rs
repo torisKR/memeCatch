@@ -31,7 +31,6 @@ const SHARE_IMAGE_HEIGHT: &str = "630";
 pub struct Site {
     /// `SITE_URL` in lib/site.ts: no trailing slash.
     pub url: String,
-    pub ga_id: Option<String>,
     pub posthog_key: Option<String>,
     pub posthog_host: Option<String>,
     pub adsense_client: Option<String>,
@@ -394,7 +393,7 @@ pub fn page_in(
     };
     html! {
         (DOCTYPE)
-        html lang=(info.lang) dir=(info.dir) data-ga=[site.ga_id.as_deref()]
+        html lang=(info.lang) dir=(info.dir)
             data-posthog-key=[site.posthog_key.as_deref()] data-posthog-host=[site.posthog_host.as_deref()]
             data-ads=[ads_client] {
             head { (head(site, page_head)) }
@@ -432,7 +431,6 @@ mod tests {
     fn site() -> Site {
         Site {
             url: "https://catchmeme.com".to_owned(),
-            ga_id: None,
             posthog_key: None,
             posthog_host: None,
             adsense_client: Some("ca-pub-1".to_owned()),
@@ -474,9 +472,8 @@ mod tests {
         ));
         assert!(head_html.contains(r#"<meta property="og:image:type" content="image/png">"#));
         assert!(head_html.contains(r#"<meta name="google-adsense-account" content="ca-pub-1">"#));
-        // No analytics id: no analytics script, and no attribute for site.js to read.
+        // No analytics key: no analytics script, and no attribute for site.js to read.
         assert!(!out.contains("googletagmanager"));
-        assert!(!out.contains("data-ga"));
         assert!(!out.contains("data-posthog"));
         assert!(body_html.contains(r#"href="/login?next=%2Fmemes%2Fabc-x""#));
     }

@@ -16,22 +16,24 @@ use crate::fallback::FromFallback;
 // From CSP_DIRECTIVES in next.config.ts, production branch (no
 // 'unsafe-eval'), plus Google's consent message (fundingchoicesmessages),
 // the regional ads ping (www.google.co.kr), which that list blocked, and
-// PostHog's SDK (us-assets) and event endpoint (us.i).
+// PostHog as its CSP guide lists it (posthog.com/docs/advanced/content-security-policy):
+// the SDK and its extensions, the project configuration, events, and the
+// toolbar. us.posthog.com may frame the site, for heatmaps drawn over it.
 const CSP_DIRECTIVES: [&str; 14] = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://www.googleadservices.com https://*.google-analytics.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://us-assets.i.posthog.com",
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://i.ytimg.com https://*.tiktokcdn.com https://*.googlesyndication.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.gstatic.com https://*.google.com https://*.google.co.kr https://*.adtrafficquality.google",
-    "font-src 'self' data:",
+    "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.posthog.com",
+    "style-src 'self' 'unsafe-inline' https://*.posthog.com",
+    "img-src 'self' data: blob: https://i.ytimg.com https://*.tiktokcdn.com https://*.googlesyndication.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.gstatic.com https://*.google.com https://*.google.co.kr https://*.adtrafficquality.google https://*.posthog.com",
+    "font-src 'self' data: https://*.posthog.com",
     "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.tiktok.com https://www.instagram.com https://www.facebook.com https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
-    "connect-src 'self' https://i.ytimg.com https://*.tiktokcdn.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://www.googletagmanager.com https://*.googlesyndication.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.co.kr https://us.i.posthog.com",
+    "connect-src 'self' https://i.ytimg.com https://*.tiktokcdn.com https://www.google.com https://*.googlesyndication.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.co.kr https://*.posthog.com",
     "media-src 'self' https:",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'self'",
+    "frame-ancestors 'self' https://us.posthog.com",
 ];
 
 // The app router adds this to every route handler response, whatever the
@@ -167,10 +169,8 @@ mod tests {
         headers
     }
 
-    // Copied from the `/(.*)` entry of `.next/routes-manifest.json` produced by
-    // `next build` with no CSP_* variables set, which is how the production
-    // image is built.
-    const PRODUCTION_CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://www.googleadservices.com https://*.google-analytics.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.tiktokcdn.com https://*.googlesyndication.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.gstatic.com https://*.google.com https://*.google.co.kr https://*.adtrafficquality.google; font-src 'self' data:; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.tiktok.com https://www.instagram.com https://www.facebook.com https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; connect-src 'self' https://i.ytimg.com https://*.tiktokcdn.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://www.googletagmanager.com https://*.googlesyndication.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.co.kr https://us.i.posthog.com; media-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri https://catchmeme.com/api/csp-report; report-to csp-endpoint";
+    // The whole header as a browser gets it from a production server.
+    const PRODUCTION_CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://*.posthog.com; style-src 'self' 'unsafe-inline' https://*.posthog.com; img-src 'self' data: blob: https://i.ytimg.com https://*.tiktokcdn.com https://*.googlesyndication.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.gstatic.com https://*.google.com https://*.google.co.kr https://*.adtrafficquality.google https://*.posthog.com; font-src 'self' data: https://*.posthog.com; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.tiktok.com https://www.instagram.com https://www.facebook.com https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; connect-src 'self' https://i.ytimg.com https://*.tiktokcdn.com https://www.google.com https://*.googlesyndication.com https://*.googleadservices.com https://*.g.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.co.kr https://*.posthog.com; media-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://us.posthog.com; report-uri https://catchmeme.com/api/csp-report; report-to csp-endpoint";
 
     #[test]
     fn default_headers_match_the_production_next_build() {
@@ -234,7 +234,10 @@ mod tests {
             .unwrap()
             .to_str()
             .unwrap();
-        assert!(csp.ends_with("frame-ancestors 'self'"), "{csp}");
+        assert!(
+            csp.ends_with("frame-ancestors 'self' https://us.posthog.com"),
+            "{csp}"
+        );
         assert!(!headers.contains_key("reporting-endpoints"));
     }
 

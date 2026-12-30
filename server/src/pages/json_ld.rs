@@ -765,7 +765,6 @@ mod tests {
     fn site() -> Site {
         Site {
             url: "http://127.0.0.1:3001".to_owned(),
-            ga_id: None,
             posthog_key: None,
             posthog_host: None,
             adsense_client: None,

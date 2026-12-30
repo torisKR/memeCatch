@@ -434,7 +434,7 @@ impl View<'_> {
             None => self.t("greeting.plain").to_owned(),
         };
         html! {
-            main class="mx-auto w-full max-w-site px-4 py-8" {
+            main class="ph-no-capture mx-auto w-full max-w-site px-4 py-8" {
                 div class="flex items-center justify-between gap-4" {
                     div class="flex min-w-0 items-center gap-3" {
                         span aria-hidden="true" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent-soft text-2xl font-bold text-accent" { (avatar) }

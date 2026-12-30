@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 const core = readFileSync("server/ui/core.js", "utf8");
 const page = readFileSync("server/ui/page.js", "utf8");
 const enable = new Function("window", "location", "navigator", "fetch",
-  core.slice(0, core.indexOf("/** `whenGtagReady()`")) + "\nreturn track;");
+  core.slice(0, core.indexOf("/** lib/db/plan.ts")) + "\nreturn track;");
 const id = "10000000-0000-4000-8000-000000000090";
 const pref = "mc:measurement:off";
 
@@ -14,12 +14,10 @@ afterEach(() => {
   document.body.replaceChildren();
   localStorage.clear();
   sessionStorage.clear();
-  delete document.documentElement.dataset.ga;
 });
 
 describe("optional visit statistics", () => {
   it("stops immediately, removes acquisition history and stays off on the next visit", () => {
-    document.documentElement.dataset.ga = "G-TEST";
     document.body.innerHTML = '<div data-measurement-prefs hidden><button data-measurement-toggle></button><p role="status"></p></div>';
     localStorage.setItem("mc:attr:first", "source");
     sessionStorage.setItem("mc:attr:session", "source");
@@ -41,7 +39,6 @@ describe("optional visit statistics", () => {
     const fresh = { localStorage, sessionStorage, addEventListener: vi.fn() };
     document.body.innerHTML = document.body.innerHTML;
     enable(fresh, location, nav, fetch)("meme_view");
-    expect(fresh).not.toHaveProperty("dataLayer");
     expect(nav.sendBeacon).toHaveBeenCalledTimes(1);
     expect(fetch).not.toHaveBeenCalled();
     button().click();

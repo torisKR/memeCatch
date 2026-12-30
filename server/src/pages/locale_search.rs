@@ -271,7 +271,7 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
         @if !query.is_empty() && !results.is_empty() {
             section aria-label=(copy.result_section) class="mt-8" {
                 div class="archive-head" {
-                    p class="text-base text-muted" { (copy.summary(query, results.len())) }
+                    p class="ph-no-capture text-base text-muted" { (copy.summary(query, results.len())) }
                     @if results.len() > 1 { (crate::pages::kit::deck_button(code)) }
                 }
                 // `TrackedBlock`: ui/page.js reports the card followed.

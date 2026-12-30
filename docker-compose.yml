@@ -54,7 +54,6 @@ services:
         RELEASE_SHA: ${RELEASE_SHA:-}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://catchmeme.com}
         NEXT_PUBLIC_ADSENSE_CLIENT: ${NEXT_PUBLIC_ADSENSE_CLIENT:-}
-        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
         NEXT_PUBLIC_POSTHOG_KEY: ${NEXT_PUBLIC_POSTHOG_KEY:-}
         NEXT_PUBLIC_POSTHOG_HOST: ${NEXT_PUBLIC_POSTHOG_HOST:-}
         NEXT_PUBLIC_COMMUNITY_ENABLED: ${NEXT_PUBLIC_COMMUNITY_ENABLED:-}
@@ -79,10 +78,6 @@ services:
       # Where sign-up and password reset post their mail
       # (server/src/routes/better_auth/mail.rs). Unset, both only log it.
       AUTH_EMAIL_WEBHOOK: ${AUTH_EMAIL_WEBHOOK:-}
-      # The operator's GA4 report (server/src/pages/admin/ga4.rs).
-      GA4_PROPERTY_ID: ${GA4_PROPERTY_ID:-}
-      GA4_SERVICE_ACCOUNT_EMAIL: ${GA4_SERVICE_ACCOUNT_EMAIL:-}
-      GA4_SERVICE_ACCOUNT_PRIVATE_KEY: ${GA4_SERVICE_ACCOUNT_PRIVATE_KEY:-}
       # The operator's GPT drafts (server/src/routes/admin/openai.rs).
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_REVIEW_BASE_URL: ${OPENAI_REVIEW_BASE_URL:-}
@@ -181,7 +176,7 @@ services:
       # META_GRAPH_API_VERSION
       # above also picks the oEmbed endpoint version (server/src/oembed).
       YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
-      # RELEASE_SHA, NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_GA_ID,
+      # RELEASE_SHA, NEXT_PUBLIC_SITE_URL,
       # NEXT_PUBLIC_POSTHOG_KEY, NEXT_PUBLIC_POSTHOG_HOST,
       # NEXT_PUBLIC_ADSENSE_CLIENT, NEXT_PUBLIC_COMMUNITY_ENABLED and
       # NEXT_PUBLIC_SUBMISSIONS_OPEN are left out on purpose: they are build

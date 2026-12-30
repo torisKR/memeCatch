@@ -603,7 +603,6 @@ async fn about_renders_without_the_catalog_and_links_assets_that_never_change() 
     let app = app(
         UNUSED_DATABASE_URL,
         &[
-            ("NEXT_PUBLIC_GA_ID", "G-TEST"),
             ("NEXT_PUBLIC_POSTHOG_KEY", "phc_TEST"),
             ("NEXT_PUBLIC_POSTHOG_HOST", "https://us.i.posthog.com"),
         ],
@@ -618,15 +617,13 @@ async fn about_renders_without_the_catalog_and_links_assets_that_never_change() 
             .contains("밈캐치는 한국 밈과 인터넷 문화를 해설합니다.")
     );
     assert!(!about.body.contains("건의 밈을 기록하고 있습니다."));
-    // The browser checks local privacy preferences before it can load GA.
-    assert!(about.body.contains(r#"data-ga="G-TEST""#));
-    assert!(!about.body.contains("www.googletagmanager.com/gtag/js"));
+    // The browser checks local privacy preferences before it can load PostHog.
     assert!(
         about.body.contains(
             r#"data-posthog-key="phc_TEST" data-posthog-host="https://us.i.posthog.com""#
         )
     );
-    // Likewise PostHog: its SDK is never in the server's markup.
+    // Its SDK is never in the server's markup.
     assert!(!about.body.contains("array.js"));
 
     let asset = |marker: &str| {

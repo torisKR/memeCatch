@@ -142,14 +142,6 @@ pub struct McpConfig {
     pub test_origin: Option<String>,
 }
 
-/// The GA4 Data API credentials, untrimmed: `getAdminGA4Report` checks them.
-#[derive(Clone, Debug, Default)]
-pub struct Ga4Config {
-    pub property_id: Option<String>,
-    pub email: Option<String>,
-    pub private_key: Option<Secret>,
-}
-
 /// MemeCatch Plus through Groble (`routes/plus.rs`), as set.
 #[derive(Clone, Debug, Default)]
 pub struct GrobleConfig {
@@ -252,9 +244,6 @@ pub struct Config {
     /// connections. Postgres allows 30 in total and the worker and the backup
     /// share them.
     pub db_pool_max: u32,
-    /// `NEXT_PUBLIC_GA_ID`: the Google Analytics tag the pages load. `None`
-    /// loads no analytics.
-    pub ga_id: Option<String>,
     /// `NEXT_PUBLIC_POSTHOG_KEY`: the public PostHog project token the pages
     /// use. `None` loads no PostHog.
     pub posthog_key: Option<String>,
@@ -278,10 +267,6 @@ pub struct Config {
     /// `AUTH_EMAIL_WEBHOOK?.trim()`, unset when empty: where the
     /// verification and reset mail is posted (lib/auth/server.ts).
     pub auth_email_webhook: Option<String>,
-    /// `GA4_PROPERTY_ID`, `GA4_SERVICE_ACCOUNT_EMAIL` and
-    /// `GA4_SERVICE_ACCOUNT_PRIVATE_KEY` as the environment holds them, for
-    /// the operator's GA4 report (`pages/admin/ga4.rs`).
-    pub ga4: Ga4Config,
     /// `OPENAI_API_KEY?.trim()` and `OPENAI_REVIEW_BASE_URL?.trim()`, each
     /// unset when empty, for the operator's GPT drafts
     /// (`routes/admin/openai.rs`).
@@ -571,7 +556,6 @@ impl Config {
             signing_secret: optional("MEMECATCH_SIGNING_SECRET").map(Secret::new),
             public_dir: optional("AXUM_PUBLIC_DIR"),
             db_pool_max,
-            ga_id: optional("NEXT_PUBLIC_GA_ID"),
             posthog_key: optional("NEXT_PUBLIC_POSTHOG_KEY"),
             posthog_host: optional("NEXT_PUBLIC_POSTHOG_HOST"),
             adsense_client: optional("NEXT_PUBLIC_ADSENSE_CLIENT"),
@@ -600,11 +584,6 @@ impl Config {
                 price_krw: optional("GROBLE_PLUS_PRICE_KRW")
                     .and_then(|price| price.parse().ok())
                     .filter(|price| *price > 0),
-            },
-            ga4: Ga4Config {
-                property_id: lookup("GA4_PROPERTY_ID"),
-                email: lookup("GA4_SERVICE_ACCOUNT_EMAIL"),
-                private_key: lookup("GA4_SERVICE_ACCOUNT_PRIVATE_KEY").map(Secret::new),
             },
             better_auth_trusted_origins: lookup("BETTER_AUTH_TRUSTED_ORIGINS")
                 .map(|raw| {

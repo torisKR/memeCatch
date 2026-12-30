@@ -29,15 +29,15 @@ import { track } from "@/server/ui/lib/analytics";
     let earned = challenge ? 1 : 0;
     let sent = 0;
     const flushStages = () => {
-      if (document.visibilityState !== "visible" || !window.gtag) return;
-      while (sent < earned) track(`quiz_challenge_${stages[sent++]}`, undefined, "ga");
+      if (document.visibilityState !== "visible") return;
+      while (sent < earned) track(`quiz_challenge_${stages[sent++]}`);
       if (sent === stages.length) document.removeEventListener("visibilitychange", flushStages);
     };
     const recordStage = (stage) => {
       earned = Math.max(earned, stage);
       flushStages();
     };
-    if (challenge && window.gtag) {
+    if (challenge) {
       document.addEventListener("visibilitychange", flushStages);
       flushStages();
     }

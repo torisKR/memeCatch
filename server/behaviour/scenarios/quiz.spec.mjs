@@ -1,7 +1,7 @@
 // Batch B2, /quiz and /quiz/r/{token} (components/quiz-app.tsx). /api/quiz
 // draws new questions on every request, so the scenario answers it with ten
 // questions on memes of seeds/b2-seed.sql whose answers it knows.
-import { expect, open, recordGaEvents, requestsDuring, test } from "../lib.mjs";
+import { expect, open, recordEvents, requestsDuring, sentEvents, test } from "../lib.mjs";
 
 const MEMES = [
   ["pgb2art1", "그림 카드 밈", 2023], ["pgb2c17h", "90년대 개그 유행어", 1994], ["pgb2c18j", "CF 카피 밈", 1998],
@@ -41,7 +41,7 @@ async function play(page) {
 
 test.describe("the meme quiz", () => {
   test("ten questions by click and by key, then the grade, the era and the review", async ({ page }) => {
-    await recordGaEvents(page);
+    await recordEvents(page);
     await answerQuiz(page);
     await open(page, "/quiz");
     const requests = await requestsDuring(page, async () => {
@@ -60,7 +60,7 @@ test.describe("the meme quiz", () => {
     await expect(review).toHaveCount(3);
     await expect(review.first()).toHaveAttribute("href", "/memes/pgb2g14e-b2-pgb2g14e");
     await expect(review.first()).toContainText("게임 중계 어록");
-    const events = await page.evaluate(() => JSON.parse(sessionStorage.getItem("ga-events") || "[]"));
+    const events = await sentEvents(page);
     expect(events.filter(([name]) => name.startsWith("quiz_")).map(([name, params]) => [name, params.mode, params.score])).toEqual([
       ["quiz_start", "all", undefined],
       ["quiz_complete", "all", 7],
@@ -129,15 +129,13 @@ test.describe("the meme quiz", () => {
   });
 
   test("a friend's challenge asks for the same questions and compares the scores", async ({ page }) => {
-    await recordGaEvents(page);
+    await recordEvents(page);
     await answerQuiz(page);
     // The friend got the first three right.
     const friendToken = `a007${MEMES.map(([id]) => id).join("")}`;
     const response = await page.goto(`/quiz/r/${friendToken}`, { waitUntil: "load" });
     expect(response.headers()["referrer-policy"]).toBe("origin");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("친구의 밈력은 3/10점!");
-    const config = await page.evaluate(() => window.dataLayer.find(([command]) => command === "config")[2]);
-    expect(config).toMatchObject({ page_location: `${new URL(process.env.AXUM_URL).origin}/quiz/r`, page_title: "밈력고사 친구 도전" });
     const card = page.getByRole("region", { name: "친구의 밈력고사 결과" });
     await expect(card.getByRole("list", { name: "친구의 문항별 정답" }).getByRole("listitem")).toHaveCount(10);
     await expect(card.getByRole("listitem", { name: "3번 정답" })).toHaveCount(1);
@@ -152,7 +150,7 @@ test.describe("the meme quiz", () => {
     const result = page.getByRole("region", { name: "밈력고사 결과" });
     await expect(result.getByRole("status")).toHaveText("친구 3/10 vs 나 7/10 — 친구를 이겼어요! 결과 링크로 자랑해 보세요.");
     await expect(result.getByRole("button", { name: "같은 문제 다시 풀기" })).toBeVisible();
-    const events = await page.evaluate(() => JSON.parse(sessionStorage.getItem("ga-events") || "[]"));
+    const events = await sentEvents(page);
     expect(events.filter(([name]) => name.startsWith("quiz_challenge_")).map(([name]) => name)).toEqual([
       "quiz_challenge_opened", "quiz_challenge_loaded", "quiz_challenge_completed",
     ]);
@@ -164,7 +162,7 @@ test.describe("the meme quiz", () => {
   });
 
   test("an ordered subset is practice, not a challenge win or new challenge link", async ({ page }) => {
-    await recordGaEvents(page);
+    await recordEvents(page);
     const keep = QUESTIONS.slice(0, 5);
     await answerQuiz(page, keep);
     await open(page, `/quiz/r/${TOKEN}`);
@@ -181,7 +179,7 @@ test.describe("the meme quiz", () => {
     await expect(result.getByRole("button", { name: "결과 링크 공유" })).toHaveCount(0);
     await result.getByRole("button", { name: "새 문제로 풀기" }).click();
     await expect(page.getByRole("region", { name: "밈력고사 시작" })).toBeVisible();
-    const events = await page.evaluate(() => JSON.parse(sessionStorage.getItem("ga-events") || "[]"));
+    const events = await sentEvents(page);
     expect(events.filter(([name]) => name.startsWith("quiz_challenge_")).map(([name]) => name)).toEqual(["quiz_challenge_opened"]);
     expect(events.find(([name]) => name === "quiz_complete")[1]).toMatchObject({ item_count: 5, state: "practice" });
   });

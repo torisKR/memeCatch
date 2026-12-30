@@ -1,7 +1,7 @@
 /**
  * 유입 경로(attribution) 판별 — 순수 로직.
  *
- * GA4 기본 수집만으로는 한국 소셜 유입의 상당수가 `Direct / (none)`으로 뭉갠다.
+ * PostHog 기본 수집만으로는 한국 소셜 유입의 상당수가 `Direct`로 뭉갠다.
  * 스레드·카카오톡·인스타그램 인앱 브라우저가 `document.referrer`를 비워서 보내고,
  * 스레드 링크는 `l.threads.com` 리다이렉터를 거치며 리퍼러가 유실되기 때문이다.
  *
@@ -15,11 +15,11 @@
  * 실제 수집·저장·전송은 components/attribution-tracker.tsx가 담당한다.
  */
 
-/** GA4 관례를 따르는 미확인 값 표기. */
+/** 미확인 값 표기 (`(direct)`, `(none)`). */
 export const DIRECT_SOURCE = "(direct)";
 export const NONE_MEDIUM = "(none)";
 
-/** GA4 이벤트 파라미터 값 상한(100자)에 맞춘 안전 절단 길이. */
+/** 이벤트 속성 값의 절단 길이. */
 const MAX_PARAM_LENGTH = 100;
 
 export type AttributionMedium =
@@ -49,7 +49,7 @@ export type Attribution = {
   inAppBrowser?: string;
   /**
    * 판별 근거. utm | inapp | referrer | click_id | direct
-   * GA4에서 "이 수치가 어디서 왔는지"를 되짚을 수 있어야 신뢰할 수 있다.
+   * 분석에서 "이 수치가 어디서 왔는지"를 되짚을 수 있어야 신뢰할 수 있다.
    */
   resolvedBy: "utm" | "inapp" | "referrer" | "click_id" | "direct";
 };
@@ -59,7 +59,7 @@ export type Attribution = {
    ──────────────────────────────────────────────────────────── */
 
 /**
- * User-Agent 토큰 → (인앱 식별자, GA4 source) 매핑.
+ * User-Agent 토큰 → (인앱 식별자, source) 매핑.
  * 순서가 중요하다: 인스타그램 UA에도 FBAN이 섞이는 등 토큰이 겹치므로
  * 더 구체적인 앱을 먼저 검사한다. (Threads > Instagram > Facebook)
  */
@@ -68,7 +68,7 @@ const IN_APP_SIGNATURES: ReadonlyArray<{
   token: string;
   /** 인앱 브라우저 식별자 */
   app: string;
-  /** GA4 utm_source에 대응시킬 값 */
+  /** utm_source에 대응시킬 값 */
   source: string;
 }> = [
   // Threads 앱의 내부 코드네임이 Barcelona다. Instagram 토큰보다 먼저 검사해야 한다.
@@ -224,7 +224,7 @@ const CLICK_IDS: ReadonlyArray<[param: string, source: string, medium: string]> 
   ["twclid", "x", "social"],
 ];
 
-/** 값 정리 — 공백 절단, 소문자화, GA4 파라미터 길이 상한 적용. */
+/** 값 정리 — 공백 절단, 소문자화, 길이 상한 적용. */
 function clean(value: string | null | undefined): string | undefined {
   if (!value) return undefined;
   const trimmed = value.trim().slice(0, MAX_PARAM_LENGTH);
@@ -373,7 +373,7 @@ export function resolveAttribution(input: ResolveInput): Attribution {
 /** 저장된 유입 기록 — 판별 결과 + 기록 시각. */
 export type StoredAttribution = Attribution & { ts: number };
 
-/** GA4 기본 세션 타임아웃과 맞춘다 — 두 도구의 세션 수가 어긋나지 않게. */
+/** PostHog의 세션 타임아웃(30분)과 맞춘다 — 세션 수가 어긋나지 않게. */
 export const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
 
 export type DecideTouchesInput = {
@@ -423,11 +423,11 @@ export function decideTouches(input: DecideTouchesInput): {
 }
 
 /**
- * GA4 이벤트 파라미터로 평탄화한다.
+ * 이벤트 속성으로 평탄화한다.
  * `prefix`로 first_/session_ 네임스페이스를 나눠 하나의 이벤트에 함께 실을 수 있다.
- * undefined 값은 GA4에서 잡음이 되므로 제거한다.
+ * undefined 값은 잡음이 되므로 제거한다.
  */
-export function toGtagParams(
+export function toEventParams(
   attribution: Attribution,
   prefix = "",
 ): Record<string, string> {

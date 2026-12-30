@@ -51,7 +51,7 @@ fn token(query: Option<&str>) -> String {
 fn main(token: &str, email: Option<&str>) -> Markup {
     let can_reset = email.is_some() || !token.is_empty();
     html! {
-        main class="mx-auto w-full max-w-sm px-4 py-12" {
+        main class="ph-no-capture mx-auto w-full max-w-sm px-4 py-12" {
             p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-(--signal-cyan)" { "Reset" }
             h1 class="mt-1 text-2xl font-bold tracking-tight" { "새 비밀번호 설정" }
             div class="glass-panel mt-5 rounded-2xl p-5" {

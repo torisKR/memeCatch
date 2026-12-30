@@ -849,7 +849,7 @@ exit 0
 STUB
   ROOT="$repo"
   mapfile -t build_env < <(build_args "$root/deploy/build.env")
-  [[ " ${build_env[*]} " == *" NEXT_PUBLIC_SITE_URL="*" NEXT_PUBLIC_GA_ID="* ]] || fail "build.env lacks the values the server needs: ${build_env[*]}"
+  [[ " ${build_env[*]} " == *" NEXT_PUBLIC_SITE_URL="*" NEXT_PUBLIC_POSTHOG_KEY="* ]] || fail "build.env lacks the values the server needs: ${build_env[*]}"
   [[ " ${build_env[*]} " == *" NEXT_PUBLIC_COMMUNITY_ENABLED="* ]] || fail "build.env lacks the community flag: ${build_env[*]}"
   [[ " ${build_env[*]} " == *" NEXT_PUBLIC_SUBMISSIONS_OPEN="* ]] || fail "build.env lacks the submissions flag: ${build_env[*]}"
   server_build="build -q -f Dockerfile.server --build-arg RELEASE_SHA=abc ${build_env[*]} -t memecatch-server:release-abc ."

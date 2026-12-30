@@ -232,7 +232,7 @@ const { referenceSearch } = lib.referenceSearch;
                 input.removeAttribute("aria-activedescendant");
             if (!open)
                 return;
-            menu = el("div", "glass-panel menu-pop absolute inset-x-0 top-[calc(100%+8px)] z-20 max-h-[70vh] overflow-y-auto rounded-2xl p-2 shadow-xl");
+            menu = el("div", "ph-no-capture glass-panel menu-pop absolute inset-x-0 top-[calc(100%+8px)] z-20 max-h-[70vh] overflow-y-auto rounded-2xl p-2 shadow-xl");
             if (trimmed())
                 menu.append(listbox());
             else

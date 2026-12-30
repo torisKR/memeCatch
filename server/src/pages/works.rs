@@ -475,7 +475,6 @@ mod tests {
     fn site(ads: bool) -> Site {
         Site {
             url: "https://catchmeme.com".to_owned(),
-            ga_id: None,
             posthog_key: None,
             posthog_host: None,
             adsense_client: ads.then(|| ads::CLIENT_ID.to_owned()),

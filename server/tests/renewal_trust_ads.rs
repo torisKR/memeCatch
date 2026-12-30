@@ -29,7 +29,6 @@ fn state(extra: &[(&str, &str)]) -> AppState {
 fn site() -> Site {
     Site {
         url: "https://catchmeme.com".to_owned(),
-        ga_id: None,
         posthog_key: None,
         posthog_host: None,
         adsense_client: Some(CLIENT_ID.to_owned()),
@@ -256,10 +255,13 @@ async fn privacy_discloses_ad_identifiers() {
         "PostHog, Inc. (privacy@posthog.com)",
         "미국(US Cloud)",
         "최대 2년",
-        "세션 리코딩은 하지 않습니다",
+        "화면 기록은 30일",
+        "세션 리플레이",
+        "질문과 답변 내용은 보내지 않습니다",
     ] {
         assert!(response.body.contains(disclosure), "{disclosure}");
     }
+    assert!(!response.body.contains("Google 애널리틱스"));
     let english = get(
         spawn_app(config(UNUSED_DATABASE_URL, &[])).await,
         "/en/privacy",
@@ -269,12 +271,13 @@ async fn privacy_discloses_ad_identifiers() {
     for disclosure in [
         "PostHog, Inc. (US Cloud, United States; privacy@posthog.com)",
         "up to 2 years",
-        "We do not record sessions",
+        "session recordings for 30 days",
         // core.js reveals it and labels it from the page's language.
         "data-measurement-toggle",
     ] {
         assert!(english.body.contains(disclosure), "{disclosure}");
     }
+    assert!(!english.body.contains("Google Analytics"));
 }
 
 #[tokio::test]

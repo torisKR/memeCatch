@@ -96,7 +96,7 @@ pub fn chat(frame: &Frame) -> Markup {
                         svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" { (PreEscaped(CLOSE_ICON)) }
                     }
                 }
-                div data-chat-scroll class="meme-chatbot-chat-log min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4 text-sm" {
+                div data-chat-scroll class="ph-no-capture meme-chatbot-chat-log min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4 text-sm" {
                     div role="log" aria-live="polite" aria-relevant="additions" data-chat-log class="space-y-4" {
                         div data-chat-welcome class="meme-chatbot-welcome" {
                             div class="flex items-start gap-2" {

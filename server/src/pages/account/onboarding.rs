@@ -169,7 +169,7 @@ fn main(ko: &Value, next: &str, profile: &Profile) -> Markup {
     let choices = choices(profile);
     let t = |path: &str| text(ko, path).to_owned();
     html! {
-        main class="instrument-grid mx-auto w-full max-w-site px-4 py-10" {
+        main class="ph-no-capture instrument-grid mx-auto w-full max-w-site px-4 py-10" {
             div class="mx-auto w-full max-w-md" {
                 div {
                     div class="flex items-center gap-2" {

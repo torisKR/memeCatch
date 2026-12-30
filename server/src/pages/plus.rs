@@ -148,7 +148,7 @@ fn panel(viewer: &Viewer, price: Option<u32>, returned: bool) -> Markup {
         (Viewer::Member(member), _) => {
             let (state, detail) = state_of(member);
             html! {
-                section class=(PANEL) aria-label="내 구독" {
+                section class={"ph-no-capture " (PANEL)} aria-label="내 구독" {
                     p class="inline-flex items-center gap-2 text-lg font-bold" {
                         (kit::icon(Icon::ShieldCheck, "size-5 text-accent-text"))
                         "Plus " (state)

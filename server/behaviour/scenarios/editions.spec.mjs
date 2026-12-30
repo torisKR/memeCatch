@@ -1,7 +1,7 @@
 // Batch B5, the translated editions' pages besides the home (home.spec.mjs):
 // /{locale}/meme-cards, /{locale}/rankings and /{locale}/search, on
 // seeds/b2b-seed.sql and b5-seed.sql.
-import { databaseSql, expect, expirePageCaches, open, recordGaEvents, test } from "../lib.mjs";
+import { databaseSql, expect, expirePageCaches, open, recordEvents, sentEvents, test } from "../lib.mjs";
 
 const reveal = (page) => page.locator("section").filter({ has: page.locator("#meme-card-reveal-title") });
 
@@ -33,10 +33,9 @@ test.describe("an edition's rankings", () => {
 test.describe("an edition's search", () => {
   const box = (page) => page.locator("#search-q");
   const summary = (page) => page.getByRole("region", { name: "Search results" }).locator("p").first();
-  const gaEvents = (page) => page.evaluate(() => JSON.parse(sessionStorage.getItem("ga-events") || "[]"));
 
   test("results in place, each card translated or the Korean original", async ({ page }) => {
-    await recordGaEvents(page);
+    await recordEvents(page);
     await open(page, "/en/search");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Search Korean memes");
@@ -72,7 +71,7 @@ test.describe("an edition's search", () => {
     await box(page).fill("");
     await expect(page).toHaveURL(/\/en\/search$/);
     expect(await page.evaluate(() => window.stillHere)).toBe(true);
-    const events = (await gaEvents(page)).filter(([name]) => name.startsWith("search_"));
+    const events = (await sentEvents(page)).filter(([name]) => name.startsWith("search_"));
     expect(events).toEqual([
       ["search_submit", { result_count: 6 }],
       ["search_submit", { result_count: 20 }],

@@ -3,14 +3,16 @@
 //! cited answer, and the checks the answer must pass. Every failure is the
 //! same `null` to the caller (the retrieved summary); the reason is logged.
 
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use axum::http::StatusCode;
+use serde_json::{Value, json};
 use url::Url;
 
 use super::facts::{Fact, is_uuid, retext};
 use crate::config::OpenRouterConfig;
-use crate::routes::openrouter::{self, OpenRouter};
+use crate::posthog::PostHog;
+use crate::routes::openrouter::{self, Answer, OpenRouter};
 use crate::routes::public::js;
 use crate::routes::request::{self, Json};
 
@@ -157,8 +159,9 @@ pub async fn generate(
     question: &str,
     locale: &str,
     facts: &[Fact],
+    analytics: Option<&PostHog>,
 ) -> Option<Generated> {
-    match attempt(client, generation, question, locale, facts).await {
+    match attempt(client, generation, question, locale, facts, analytics).await {
         Ok(generated) => Some(generated),
         Err(reason) => {
             tracing::warn!(
@@ -177,17 +180,55 @@ async fn attempt(
     question: &str,
     locale: &str,
     facts: &[Fact],
+    analytics: Option<&PostHog>,
 ) -> Result<Generated, Failure> {
     let body = prepared(question, locale, facts)?;
     let path = &ENDPOINT[openrouter::ORIGIN.len()..];
-    let answer = client
+    let started = Instant::now();
+    let sent = client
         .post(path, &generation.key, body, TIMEOUT, MAX_ANSWER_BYTES)
-        .await
-        .map_err(|failure| match failure {
-            openrouter::Failure::Timeout => Failure::Timeout,
-            openrouter::Failure::Network => Failure::NetworkError,
-        })?;
-    accept(answer.status, answer.body.as_deref(), facts)
+        .await;
+    let latency = started.elapsed();
+    let result = match &sent {
+        Ok(answer) => accept(answer.status, answer.body.as_deref(), facts),
+        Err(openrouter::Failure::Timeout) => Err(Failure::Timeout),
+        Err(openrouter::Failure::Network) => Err(Failure::NetworkError),
+    };
+    if let Some(analytics) = analytics {
+        let failure = result.as_ref().err().copied();
+        analytics.capture(
+            "$ai_generation",
+            trace(sent.as_ref().ok(), latency, failure),
+        );
+    }
+    result
+}
+
+/// The LLM analytics of one request: its model, time, tokens and outcome,
+/// never the question or the answer.
+fn trace(answer: Option<&Answer>, latency: Duration, failure: Option<Failure>) -> Value {
+    let payload: Option<Value> = answer
+        .and_then(|answer| answer.body.as_deref())
+        .and_then(|bytes| serde_json::from_slice(bytes).ok());
+    let field = |pointer| {
+        payload
+            .as_ref()
+            .and_then(|payload| payload.pointer(pointer))
+    };
+    json!({
+        "$ai_trace_id": format!("{:032x}", rand::random::<u128>()),
+        "$ai_session_id": null,
+        "$ai_span_name": "meme_chat",
+        "$ai_provider": "openrouter",
+        "$ai_model": field("/model").and_then(Value::as_str).unwrap_or(MODEL),
+        "$ai_base_url": "https://openrouter.ai/api/v1",
+        "$ai_http_status": answer.map(|answer| answer.status.as_u16()),
+        "$ai_input_tokens": field("/usage/prompt_tokens").and_then(Value::as_u64),
+        "$ai_output_tokens": field("/usage/completion_tokens").and_then(Value::as_u64),
+        "$ai_latency": latency.as_secs_f64(),
+        "$ai_is_error": failure.is_some(),
+        "$ai_error": failure.map(|failure| format!("{failure:?}")),
+    })
 }
 
 /// The request body, unless even the short context is too long.
@@ -369,6 +410,44 @@ fn has_host_name(chars: &[char]) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn llm_analytics_carry_the_outcome_and_no_text() {
+        let body = br#"{"model":"meta-llama/x:free","usage":{"prompt_tokens":12,"completion_tokens":34},"choices":[{"message":{"content":"secret answer"}}]}"#;
+        let answer = Answer {
+            status: StatusCode::OK,
+            headers: Default::default(),
+            body: Some(axum::body::Bytes::from_static(body)),
+        };
+        let mut sent = trace(
+            Some(&answer),
+            Duration::from_millis(1500),
+            Some(Failure::Nonstop),
+        );
+        let id = sent["$ai_trace_id"].take();
+        assert_eq!(id.as_str().map(str::len), Some(32));
+        assert!(!sent.to_string().contains("secret"));
+        assert_eq!(
+            sent,
+            json!({
+                "$ai_trace_id": null,
+                "$ai_session_id": null,
+                "$ai_span_name": "meme_chat",
+                "$ai_provider": "openrouter",
+                "$ai_model": "meta-llama/x:free",
+                "$ai_base_url": "https://openrouter.ai/api/v1",
+                "$ai_http_status": 200,
+                "$ai_input_tokens": 12,
+                "$ai_output_tokens": 34,
+                "$ai_latency": 1.5,
+                "$ai_is_error": true,
+                "$ai_error": "Nonstop",
+            })
+        );
+        let timed_out = trace(None, Duration::from_secs(12), Some(Failure::Timeout));
+        assert_eq!(timed_out["$ai_model"], MODEL);
+        assert_eq!(timed_out["$ai_http_status"], Value::Null);
+    }
 
     #[test]
     fn the_answer_check_refuses_links_markup_and_host_names() {

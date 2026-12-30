@@ -205,7 +205,7 @@ for (const library of document.querySelectorAll("#usage-library")) {
 {
   const essay = document.querySelector("article[data-essay]");
   const comparison = essay?.querySelector("[data-essay-compare]");
-  if (comparison && typeof IntersectionObserver === "function" && typeof window.gtag === "function") {
+  if (comparison && typeof IntersectionObserver === "function") {
     const params = { short_id: essay.dataset.essay };
     let visible = false;
     let started = false;
@@ -214,7 +214,7 @@ for (const library of document.querySelectorAll("#usage-library")) {
       clearTimeout(timer);
       if (document.visibilityState !== "visible") return;
       if (!started) {
-        track("essay_open", params, "ga");
+        track("essay_open", params);
         started = true;
       }
       if (!visible) return;
@@ -222,7 +222,7 @@ for (const library of document.querySelectorAll("#usage-library")) {
         if (document.visibilityState !== "visible") return;
         observer.disconnect();
         document.removeEventListener("visibilitychange", update);
-        track("essay_compare", params, "ga");
+        track("essay_compare", params);
       }, 2000);
     };
     const observer = new IntersectionObserver(entries => {

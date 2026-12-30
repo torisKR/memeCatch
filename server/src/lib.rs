@@ -14,6 +14,7 @@ pub mod oembed;
 pub mod og;
 pub mod outbound;
 pub mod pages;
+pub mod posthog;
 pub mod public_files;
 pub mod routes;
 pub mod standalone;

@@ -157,7 +157,7 @@
     still.replaceWith(frame);
     players.add(frame);
     frame.focus();
-    if (still.dataset.playShortId) track("meme_video_play", { short_id: still.dataset.playShortId }, "ga");
+    if (still.dataset.playShortId) track("meme_video_play", { short_id: still.dataset.playShortId });
   });
   window.addEventListener("message", (event) => {
     if (event.origin !== YOUTUBE || typeof event.data !== "string") return;

@@ -24,7 +24,6 @@ const LEFT_OUT: &[&str] = &[
     // Build args of the image (deploy/build.env), kept in its environment.
     "RELEASE_SHA",
     "NEXT_PUBLIC_SITE_URL",
-    "NEXT_PUBLIC_GA_ID",
     "NEXT_PUBLIC_POSTHOG_KEY",
     "NEXT_PUBLIC_POSTHOG_HOST",
     "NEXT_PUBLIC_ADSENSE_CLIENT",

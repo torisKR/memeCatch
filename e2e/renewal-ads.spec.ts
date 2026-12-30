@@ -3,7 +3,6 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
 const GUIDE = "/guides/checking-meme-sources";
 const AD_HOST = "https://catchmeme.com";
 const MOCK_PUBLISHER = "ca-pub-0000000000000000";
-const LIVE_PUBLISHER = "ca-pub-5744832247312120";
 
 async function openMockAdPage(page: Page, request: APIRequestContext, path: string) {
   await page.addInitScript(() => {
@@ -36,7 +35,7 @@ async function openMockAdPage(page: Page, request: APIRequestContext, path: stri
     const response = await request.get(url.pathname + url.search);
     if (route.request().resourceType() === "document") {
       // Keep the server's production publisher check and replace the client only in the browser fixture.
-      const body = (await response.text()).replaceAll(LIVE_PUBLISHER, MOCK_PUBLISHER);
+      const body = (await response.text()).replace(/ca-pub-[0-9]{16}/g, MOCK_PUBLISHER);
       await route.fulfill({ response, body });
     } else {
       await route.fulfill({ response });

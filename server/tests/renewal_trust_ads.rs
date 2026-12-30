@@ -346,11 +346,6 @@ async fn loader_only_on_whitelisted_pages() {
     assert!(response.body.contains(&format!(
         "<meta name=\"google-adsense-account\" content=\"{CLIENT_ID}\">"
     )));
-    let file = include_str!("../../public/ads.txt");
-    assert!(file.contains(&format!(
-        "google.com, {}, DIRECT",
-        CLIENT_ID.strip_prefix("ca-").unwrap()
-    )));
 }
 
 #[tokio::test]

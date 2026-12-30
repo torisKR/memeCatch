@@ -308,7 +308,11 @@ fn samples(css_name: &str) -> Vec<(&'static str, &'static str, String)> {
         ("media-signed", "GET", "/api/media/signed"),
         ("robots", "GET", "/robots.txt"),
         ("sitemap", "GET", "/sitemap.xml"),
-        ("public-files", "GET", "/ads.txt"),
+        (
+            "public-files",
+            "GET",
+            "/tiktok8loLflk3SvU6Z4LaG4vkTAqR2GsyorMx.txt",
+        ),
         ("app-icons", "GET", "/favicon.ico"),
         ("web-manifest", "GET", "/manifest.webmanifest"),
         ("memes-random", "GET", "/memes/random"),

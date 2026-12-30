@@ -102,7 +102,7 @@
   "MPE_FFPROBE_TIMEOUT_MS": "ffprobe timeout inside the media worker.",
   "MPE_WORKER_MAX_IDLE_POLL_MS": "MPE worker: 빈 큐는 2초→4초→8초→…→30초 간격, 작업 처리 후 2초로 복귀. 고정 간격이 필요하면 두 값을 동일하게 지정. 실행 중 worker는 재시작 후 적용.",
   "MPE_WORKER_POLL_MS": "MPE worker: 빈 큐는 2초→4초→8초→…→30초 간격, 작업 처리 후 2초로 복귀. 고정 간격이 필요하면 두 값을 동일하게 지정. 실행 중 worker는 재시작 후 적용.",
-  "NEXT_PUBLIC_ADSENSE_CLIENT": "AdSense 게시자 ID (ca-pub-…) — 계정 소유권 확인 메타태그에 사용 (ads.txt는 public/ads.txt 정적 파일로 별도 관리)",
+  "NEXT_PUBLIC_ADSENSE_CLIENT": "AdSense 게시자 ID (ca-pub-…) — 계정 소유권 확인 메타태그에 사용 (ads.txt는 지금 없음. 광고를 붙일 때 public/ads.txt로 추가)",
   "NEXT_PUBLIC_COMMUNITY_ENABLED": "─── 피처 플래그 ─────────────────────────────────────────────────",
   "NEXT_PUBLIC_POSTHOG_HOST": "PostHog 이벤트 수집 주소 (US Cloud: https://us.i.posthog.com). CSP는 https://*.posthog.com 을 허용",
   "NEXT_PUBLIC_POSTHOG_KEY": "─── 분석·수익화 (선택 — 비우면 해당 기능 비활성) ───────────────── PostHog 공개 프로젝트 토큰 (phc_…) — 설정 시 catchmeme.com 페이지가 PostHog를 로드하고 챗봇 응답 지표를 보냄",

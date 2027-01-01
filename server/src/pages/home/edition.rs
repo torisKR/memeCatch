@@ -98,6 +98,7 @@ fn practice(code: &'static str, available: &[LocalizedMeme]) -> Markup {
     });
     match (lesson, entry) {
         (Some(lesson), Some(entry)) => saved_exercise(
+            code,
             lesson,
             &localized(code, &meme_path(&entry.short_id, &entry.slug)),
         ),
@@ -105,7 +106,7 @@ fn practice(code: &'static str, available: &[LocalizedMeme]) -> Markup {
     }
 }
 
-fn saved_exercise(lesson: &copy::SavedExercise, href: &str) -> Markup {
+fn saved_exercise(code: &str, lesson: &copy::SavedExercise, href: &str) -> Markup {
     let replies = ["내 마음속에 저장!", "사진 저장했어."];
     html! {
         section class="home-block work-comparison" aria-labelledby="home-practice" {
@@ -115,8 +116,11 @@ fn saved_exercise(lesson: &copy::SavedExercise, href: &str) -> Markup {
                 @for (reply, choice) in replies.iter().zip(&lesson.choices) {
                     details {
                         summary {
-                            span lang="ko" { (reply) }
-                            " · " (choice.gloss)
+                            @if code != "en" {
+                                span lang="ko" { (reply) }
+                                " · "
+                            }
+                            (choice.gloss)
                         }
                         p class="context-reply leading-relaxed" { (choice.reason) }
                     }
@@ -231,10 +235,22 @@ mod tests {
             let saved = copy::copy(code).saved.as_ref().unwrap();
             assert!(headings.insert(&saved.heading));
             let href = format!("/{code}/memes/t4n9can6-local");
-            let body = saved_exercise(saved, &href).into_string();
+            let body = saved_exercise(code, saved, &href).into_string();
             assert!(body.contains(&format!("href=\"{href}\"")));
             assert_eq!(body.matches("<details>").count(), 2);
-            assert_eq!(body.matches("lang=\"ko\"").count(), 2);
+            if code == "en" {
+                assert_eq!(body.matches("lang=\"ko\"").count(), 0);
+                assert!(!body.chars().any(|c| ('\u{1100}'..='\u{11ff}').contains(&c)
+                    || ('\u{3130}'..='\u{318f}').contains(&c)
+                    || ('\u{ac00}'..='\u{d7af}').contains(&c)));
+                for choice in &saved.choices {
+                    assert!(body.contains(&format!("<summary>{}</summary>", choice.gloss)));
+                }
+            } else {
+                assert_eq!(body.matches("lang=\"ko\"").count(), 2);
+                assert!(body.contains("내 마음속에 저장!"));
+                assert!(body.contains("사진 저장했어."));
+            }
             assert_ne!(saved.choices[0].reason, saved.choices[1].reason);
             for choice in &saved.choices {
                 assert!(choice.reason.chars().count() >= 30);

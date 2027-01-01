@@ -620,9 +620,8 @@ mod tests {
                 assert!(matching[0].languages.iter().any(|(_, href)| href == &url));
             }
             for (language, url) in &expected {
-                let link = format!(
-                    r#"<xhtml:link rel="alternate" hreflang="{language}" href="{url}" />"#
-                );
+                let link =
+                    format!(r#"<xhtml:link rel="alternate" hreflang="{language}" href="{url}" />"#);
                 assert_eq!(xml.matches(link.as_str()).count(), 2, "{link}");
             }
         }

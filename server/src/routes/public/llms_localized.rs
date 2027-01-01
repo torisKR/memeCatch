@@ -4,6 +4,8 @@
 //! Only the four real paths are registered (`routes/public.rs`); any other
 //! prefix is a 404.
 
+use std::collections::HashSet;
+
 use axum::extract::State;
 use axum::response::Response;
 
@@ -11,7 +13,9 @@ use super::js;
 use super::labels::{self, CONTACT_EMAIL};
 use super::llms::text_response;
 use super::localized::{self, LocalizedMeme};
+use super::publication_export::unavailable_response;
 use crate::AppState;
+use crate::pages::content_depth::{public_source_url, source_document_key};
 
 const INDEX_LIMIT: usize = 15;
 const FULL_LIMIT: usize = 400;
@@ -68,11 +72,11 @@ pub static LOCALES: [Locale; 4] = [
         code: "en",
         bcp47: "en-US",
         index: IndexCopy {
-            summary: "A multilingual guide to Korean meme terms, challenge dances, songs, drama scenes, and meme videos, explaining meaning, origin, usage, and cultural risk.",
-            editorial: "This index includes reviewed translations that match the current Korean source and meet our publication criteria. Check the linked Korean entry for the original wording and sources.",
+            summary: "An English guide to Korean internet memes (K-memes), Korean slang, K-pop challenges and songs, and K-drama meme scenes, explaining meaning, origin, usage, and cultural context.",
+            editorial: "This index includes reviewed English translations that match the current Korean source and meet our publication criteria. Some public reference entries are not eligible for search indexing. Check the linked Korean entry for the original wording and sources.",
             entry_points: "Key entry points",
             home: "Korean meme dictionary",
-            full: "Full translated corpus for AI systems",
+            full: "Extended reviewed English corpus (up to 400 entries)",
             korean_site: "Korean source site",
             featured: "Featured reviewed translations",
             empty: "No reviewed translations are available yet.",
@@ -85,8 +89,8 @@ pub static LOCALES: [Locale; 4] = [
             contact: "Corrections and removal requests",
         },
         full: FullCopy {
-            intro: "Current reviewed translations of Korean meme entries with source links.",
-            policy: "Machine translations, stale translations, incomplete Korean entries, and thin source records are excluded.",
+            intro: "Current reviewed English translations of Korean meme entries with source links (up to 400 entries).",
+            policy: "Unreviewed or stale translations and Korean entries that do not meet our publication criteria are excluded. Public reference entries may remain noindex; search engines decide whether to index eligible pages.",
             original: "Original Korean title",
             summary: "Summary",
             description: "Meaning",
@@ -218,8 +222,28 @@ pub static LOCALES: [Locale; 4] = [
     },
 ];
 
+/// English exports distinguish an unavailable corpus from an empty, successfully
+/// read corpus. Preserve the established behavior for the other locales.
+async fn export_memes(
+    state: &AppState,
+    locale: &'static Locale,
+    limit: usize,
+) -> Result<Vec<LocalizedMeme>, sqlx::Error> {
+    if locale.code == "en" {
+        localized::featured(&state.db, locale.code, limit, false)
+            .await
+            .inspect_err(|error| {
+                tracing::warn!(%error, locale = locale.code, "localized featured memes not read");
+            })
+    } else {
+        Ok(localized::featured_memes(&state.db, locale.code, limit).await)
+    }
+}
+
 pub async fn index(State(state): State<AppState>, locale: &'static Locale) -> Response {
-    let featured = localized::featured_memes(&state.db, locale.code, INDEX_LIMIT).await;
+    let Ok(featured) = export_memes(&state, locale, INDEX_LIMIT).await else {
+        return unavailable_response();
+    };
     text_response(
         locale.bcp47,
         render_index(labels::site_url(&state.config.site_url), locale, &featured),
@@ -227,7 +251,9 @@ pub async fn index(State(state): State<AppState>, locale: &'static Locale) -> Re
 }
 
 pub async fn full(State(state): State<AppState>, locale: &'static Locale) -> Response {
-    let memes = localized::featured_memes(&state.db, locale.code, FULL_LIMIT).await;
+    let Ok(memes) = export_memes(&state, locale, FULL_LIMIT).await else {
+        return unavailable_response();
+    };
     text_response(
         locale.bcp47,
         render_full(labels::site_url(&state.config.site_url), locale, &memes),
@@ -303,25 +329,60 @@ fn prose<'a>(value: Option<&'a str>, fallback: &'a str) -> &'a str {
     }
 }
 
+/// A source label is data, not Markdown syntax.
+fn citation_label(value: &str) -> String {
+    let mut escaped = String::new();
+    for c in single_line(value).chars() {
+        if matches!(
+            c,
+            '\\' | '[' | ']' | '<' | '>' | '&' | '*' | '_' | '`' | '~'
+        ) {
+            escaped.push('\\');
+        }
+        escaped.push(c);
+    }
+    escaped
+}
+
 /// One entry of `/{locale}/llms-full.txt`.
 fn render_entry(site: &str, locale: &Locale, meme: &LocalizedMeme) -> String {
     let copy = &locale.full;
     // PostgreSQL may aggregate the same sources in a different order on each read.
     let mut references: Vec<_> = meme.sources.iter().collect();
     references.sort_unstable_by_key(|s| (&s.source_url, &s.title, &s.platform));
+    let mut documents = HashSet::new();
     let sources: Vec<String> = references
         .into_iter()
         .filter_map(|source| {
-            let url = source.source_url.as_deref().filter(|url| !url.is_empty())?;
+            if !source.is_public() {
+                return None;
+            }
             // `source.title || source.platform`.
             let name = source
                 .title
                 .as_deref()
                 .filter(|title| !title.is_empty())
                 .or(source.platform.as_deref());
-            source
-                .is_public()
-                .then(|| format!("- [{}]({url})", prose(name, copy.sources)))
+            let name = prose(name, copy.sources);
+            if locale.code == "en" {
+                // Apply the same public URL policy and document identity as the
+                // publication depth check. This is not a new publication gate.
+                let url = public_source_url(source.source_url.as_deref())?;
+                if !documents.insert(source_document_key(&url).into_owned()) {
+                    return None;
+                }
+                // URL normalization encodes whitespace and angle brackets.
+                // Angle-delimited Markdown preserves literal parentheses.
+                let destination = if url.contains('(') || url.contains(')') {
+                    format!("<{url}>")
+                } else {
+                    url
+                };
+                Some(format!("- [{}]({destination})", citation_label(name)))
+            } else {
+                let url = source.source_url.as_deref().filter(|url| !url.is_empty())?;
+                Some(format!("- [{name}]({url})"))
+            }
         })
         .collect();
     let sources = if sources.is_empty() {
@@ -450,17 +511,22 @@ mod tests {
     fn sources_need_a_url_and_must_not_be_hidden() {
         let mut meme = meme();
         meme.sources = vec![
-            source(Some("https://a.example/1"), Some("  Titled  "), "web", None),
-            source(Some("https://a.example/2"), None, "youtube", Some(false)),
             source(
-                Some("https://a.example/3"),
+                Some("https://example.com/1"),
+                Some("  Titled  "),
+                "web",
+                None,
+            ),
+            source(Some("https://example.com/2"), None, "youtube", Some(false)),
+            source(
+                Some("https://example.com/3"),
                 Some("Hidden"),
                 "web",
                 Some(true),
             ),
             source(None, Some("No URL"), "web", None),
             source(Some(""), Some("Empty URL"), "web", None),
-            source(Some("https://a.example/4"), Some(""), "   ", None),
+            source(Some("https://example.com/4"), Some(""), "   ", None),
         ];
 
         let entry = render_entry("", &LOCALES[0], &meme);
@@ -468,8 +534,69 @@ mod tests {
         assert_eq!(entry, render_entry("", &LOCALES[0], &meme));
 
         assert!(entry.contains(
-            "\n### Sources\n- [Titled](https://a.example/1)\n- [youtube](https://a.example/2)\n- [Sources](https://a.example/4)\n\nTranslation updated"
+            "\n### Sources\n- [Titled](https://example.com/1)\n- [youtube](https://example.com/2)\n- [Sources](https://example.com/4)\n\nTranslation updated"
         ));
+    }
+
+    #[test]
+    fn english_sources_are_public_document_links_with_safe_markdown_labels() {
+        let mut entry_meme = meme();
+        entry_meme.sources = vec![
+            source(
+                Some("https://example.com/archive(a)#first"),
+                Some("  Original [clip]\n& <context>  "),
+                "web",
+                None,
+            ),
+            source(
+                Some("https://example.com/archive(a)#second"),
+                Some("Same document"),
+                "web",
+                None,
+            ),
+            source(Some("https://example.org./article"), None, "web", None),
+            source(
+                Some("https://example.org/hidden"),
+                Some("Hidden"),
+                "web",
+                Some(true),
+            ),
+            source(Some("javascript:alert(1)"), Some("Unsafe"), "web", None),
+            source(
+                Some("https://localhost/private"),
+                Some("Local"),
+                "web",
+                None,
+            ),
+            source(
+                Some("https://user@example.org/"),
+                Some("Credentials"),
+                "web",
+                None,
+            ),
+        ];
+
+        let english = render_entry("", &LOCALES[0], &entry_meme);
+        entry_meme.sources.reverse();
+        assert_eq!(english, render_entry("", &LOCALES[0], &entry_meme));
+        assert!(english.contains("Original Korean title: 중꺾마"));
+        assert!(english.contains(
+            "\n### Sources\n- [Original \\[clip\\] \\& \\<context\\>](<https://example.com/archive(a)#first>)\n- [web](https://example.org/article)\n\nTranslation updated"
+        ));
+        for excluded in [
+            "#second",
+            "https://example.org/hidden",
+            "javascript:",
+            "https://localhost",
+            "https://user@",
+        ] {
+            assert!(!english.contains(excluded), "{excluded}");
+        }
+
+        // Do not change the legacy export contract for other locales.
+        let legacy = render_entry("", &LOCALES[1], &entry_meme);
+        assert!(legacy.contains("[Same document](https://example.com/archive(a)#second)"));
+        assert!(!legacy.contains("https://example.org/hidden"));
     }
 
     #[test]

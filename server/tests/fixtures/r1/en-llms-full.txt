@@ -1,8 +1,8 @@
 # MemeCatch — llms-full (en)
 
-> Current reviewed translations of Korean meme entries with source links.
+> Current reviewed English translations of Korean meme entries with source links (up to 400 entries).
 >
-> Machine translations, stale translations, incomplete Korean entries, and thin source records are excluded.
+> Unreviewed or stale translations and Korean entries that do not meet our publication criteria are excluded. Public reference entries may remain noindex; search engines decide whether to index eligible pages.
 
 For attribution, cite the localized entry URL and retain its Korean title. Use the listed source URLs to distinguish primary material from contextual references.
 Contact: toris@toris.kr
@@ -30,7 +30,7 @@ note
 Not specified
 
 ### Sources
-- [Source <A> & "B"](https://example.com/a?x=1&y=2)
+- [Source \<A\> \& "B"](https://example.com/a?x=1&y=2)
 - [youtube](https://example.com/b)
 - [Sources](https://example.com/c)
 

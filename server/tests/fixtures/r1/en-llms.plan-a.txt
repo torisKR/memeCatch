@@ -1,8 +1,8 @@
 # MemeCatch
 
-> A multilingual guide to Korean meme terms, challenge dances, songs, drama scenes, and meme videos, explaining meaning, origin, usage, and cultural risk.
+> An English guide to Korean internet memes (K-memes), Korean slang, K-pop challenges and songs, and K-drama meme scenes, explaining meaning, origin, usage, and cultural context.
 >
-> This index includes reviewed translations that match the current Korean source and meet our publication criteria. Check the linked Korean entry for the original wording and sources.
+> This index includes reviewed English translations that match the current Korean source and meet our publication criteria. Some public reference entries are not eligible for search indexing. Check the linked Korean entry for the original wording and sources.
 
 ## Key entry points
 - [Korean meme dictionary](http://127.0.0.1:3411/)
@@ -11,7 +11,7 @@
 - [K-Pop Memes, Challenges & Fandom Slang Explained](http://127.0.0.1:3411/en/guides/kpop-memes-and-slang)
 - [Iconic K-Drama Memes & Quotes You Hear Everywhere](http://127.0.0.1:3411/en/guides/kdrama-memes-and-quotes)
 - [Everyday Korean Internet Slang You’ll Actually Hear](http://127.0.0.1:3411/en/guides/korean-slang-essentials)
-- [Full translated corpus for AI systems](http://127.0.0.1:3411/en/llms-full.txt)
+- [Extended reviewed English corpus (up to 400 entries)](http://127.0.0.1:3411/en/llms-full.txt)
 - [Korean source site](http://127.0.0.1:3411/ko)
 
 ## Featured reviewed translations

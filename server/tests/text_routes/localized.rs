@@ -5,7 +5,8 @@
 //! whatever order Postgres returns the rows (the TypeScript orders the
 //! embedded meme, not the query): the two English index fixtures are the
 //! answers under two query plans. For English the tests compare what is
-//! listed, not its order.
+//! listed, not its order. English fixtures include the current reference-policy
+//! copy and safe citation labels.
 
 use std::collections::BTreeSet;
 
@@ -136,6 +137,7 @@ async fn an_empty_corpus_db_says_there_are_no_translations_yet() {
     let app = app_with_db().await;
 
     let index = get(app, "/en/llms.txt").await;
+    let english_full = get(app, "/en/llms-full.txt").await;
     let full = get(app, "/zh-tw/llms-full.txt").await;
     drop(corpus);
 
@@ -143,6 +145,8 @@ async fn an_empty_corpus_db_says_there_are_no_translations_yet() {
     assert!(index.body.contains(
         "\n## Featured reviewed translations\n- (No reviewed translations are available yet.)\n"
     ));
+    assert_text_headers(&english_full, TEXT, Some("en-US"), "/en/llms-full.txt");
+    assert!(english_full.body.contains("\nEntries: 0\n"));
     assert_text_headers(&full, TEXT, Some("zh-TW"), "/zh-tw/llms-full.txt");
     assert_eq!(
         full.body,
@@ -165,4 +169,20 @@ async fn a_database_that_cannot_be_read_answers_200_with_an_empty_list() {
     );
     assert_text_headers(&full, TEXT, Some("zh-CN"), "/zh/llms-full.txt");
     assert_eq!(full.body, include_str!("../fixtures/r1/zh-llms-full.txt"));
+}
+
+#[tokio::test]
+async fn unreadable_database_is_not_an_empty_english_corpus() {
+    let app = app_without_db(&[]).await;
+    let (index, full) = tokio::join!(get(app, "/en/llms.txt"), get(app, "/en/llms-full.txt"));
+
+    for reply in [index, full] {
+        assert_eq!(reply.status, StatusCode::SERVICE_UNAVAILABLE);
+        assert_eq!(reply.body, UNAVAILABLE);
+        assert_eq!(reply.header("content-type"), Some(TEXT));
+        assert_eq!(reply.header("content-language"), None);
+        assert_eq!(reply.header("cache-control"), Some("no-store"));
+        assert_eq!(reply.header("retry-after"), Some("300"));
+        assert_eq!(reply.header("vary"), Some(NEXT_VARY));
+    }
 }

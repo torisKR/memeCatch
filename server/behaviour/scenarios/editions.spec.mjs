@@ -248,7 +248,7 @@ test.describe("an edition's meme document", () => {
     await expect(korean).toHaveAttribute("href", "/memes/pgpas006-parity-passport");
     await expect(korean).toHaveAttribute("hreflang", "ko");
     await expect(languages.getByRole("link", { name: "English" })).toHaveAttribute("aria-current", "page");
-    await expect(languages.getByRole("link", { name: "日本語" })).toHaveAttribute("href", "/ja/memes/pgpas006-parity-passport-ja");
+    await expect(languages.getByRole("link", { name: "Japanese", exact: true })).toHaveAttribute("href", "/ja/memes/pgpas006-parity-passport-ja");
     // The Korean entry is opened only after an explicit choice.
     await korean.click();
     await expect(page).toHaveURL(/\/memes\/pgpas006-parity-passport$/);

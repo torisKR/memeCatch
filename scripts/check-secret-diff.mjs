@@ -17,6 +17,10 @@ const MAX_FILES = 2000;
 const MAX_BLOB = 4 * 1024 * 1024;
 const MAX_TOTAL = 64 * 1024 * 1024;
 const UTF8 = new TextDecoder("utf-8", { fatal: true });
+// The exact documented, public root .env.example Compose DATABASE_URL
+// assignment at d96f4ba (blob 10f7e0514f269c7ce3edd053a39fec855ead2492).
+// Bind the entire assignment line, not a host, username, or password pattern.
+const ROOT_COMPOSE_EXAMPLE_SHA256 = "9fcba0715934d8380fb7066fd71009aadfe4f7030bb73166d759b9b7ec403ec2";
 const BINARY_ASSETS = new Set([
   ".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".ico", ".bmp",
   ".woff", ".woff2", ".ttf", ".otf", ".mp4", ".webm", ".mov", ".mp3",
@@ -122,7 +126,11 @@ export function scanText(path, text) {
   if (envTemplate(path)) {
     for (const line of text.split(/\r?\n/)) {
       const match = /^(?:\s*export\s+|\s*)([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/.exec(line);
-      if (match && ENV_NAMES.has(match[1]) && !placeholder(match[2])) kinds.add("credential-assignment");
+      if (match && ENV_NAMES.has(match[1])) {
+        const documentedComposeExample = path === ".env.example" && match[1] === "DATABASE_URL"
+          && createHash("sha256").update(line, "utf8").digest("hex") === ROOT_COMPOSE_EXAMPLE_SHA256;
+        if (!documentedComposeExample && !placeholder(match[2])) kinds.add("credential-assignment");
+      }
       if (basename(path).toLowerCase() === ".npmrc") {
         // npm auth fields are commonly scoped to a registry URI fragment.
         // https://docs.npmjs.com/cli/configuring-npm/npmrc/#auth-related-configuration

@@ -153,3 +153,44 @@ test("npm registry-scoped auth placeholders pass while opaque literal auth is bl
     assert.ok(!out.stdout.includes(dummy) && !out.stderr.includes(dummy));
   }
 });
+
+
+// Exact public Compose example at d96f4ba's root .env.example; inert
+// documented placeholder only. Tests never read an actual environment.
+const documentedComposeExample = "DATABASE_URL=postgresql://memecatch:change-me@postgres:5432/memecatch";
+const documentedComposeUri = documentedComposeExample.slice("DATABASE_URL=".length);
+
+test("an unrelated root example edit keeps the documented Compose placeholder", (t) => {
+  const f = create(t);
+  f.write(".env.example", documentedComposeExample + "\n");
+  const templateBase = f.commit();
+  f.write(".env.example", documentedComposeExample + "\n# ordinary example comment\n");
+  const head = f.commit();
+  const out = spawnSync(process.execPath, [script, "--base", templateBase, "--head", head],
+    { cwd: f.root, encoding: "utf8" });
+  assert.equal(out.status, 0);
+  const body = JSON.parse(out.stdout);
+  assert.equal(body.changed, 1);
+  assert.equal(body.scanned, 1);
+  assert.deepEqual(body.findings, []);
+  assert.ok(!out.stdout.includes(documentedComposeUri) && !out.stderr.includes(documentedComposeUri));
+});
+
+test("the exact example exception does not trust other paths, values, assignments or findings", (t) => {
+  // All content is synthetic or the already-public exact dummy assignment.
+  for (const [path, content] of [
+    [".env.example", documentedComposeExample + "-fixture-variant\n"],
+    ["deploy/.env.example", documentedComposeExample + "\n"],
+    [".ENV.EXAMPLE", documentedComposeExample + "\n"],
+    [".env.example", "POSTGRES_PASSWORD=" + documentedComposeUri + "\n"],
+    [".env.example", documentedComposeExample + "\nBETTER_AUTH_SECRET=synthetic-opaque-fixture-value\n"],
+  ]) {
+    const f = create(t);
+    f.write(path, content);
+    const { out, body } = f.report(f.commit());
+    assert.equal(out.status, 1);
+    assert.deepEqual(body.findings.map((item) => item.kind), ["credential-assignment"]);
+    assert.ok(!out.stdout.includes(documentedComposeUri) && !out.stderr.includes(documentedComposeUri));
+    assert.ok(!out.stdout.includes("synthetic-opaque-fixture-value"));
+  }
+});

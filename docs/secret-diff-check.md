@@ -37,6 +37,13 @@ Uncommitted changes are also not scanned. Literal registry-scoped npm
 detection. A blocked result reports a file path SHA-256 and a category
 (not the raw key).
 
+The documented public Compose database assignment in the root
+`.env.example` has a single exact-line SHA-256 exception. This permits
+unrelated edits to that public template while every other assignment and
+provider-pattern check still runs. Modified values, other paths, and other
+assignments follow the regular checks; no Compose host, username, or
+password pattern is trusted by this exception.
+
 The CI check covers owned-repository PR changes and main pushes before the
 existing deployment gate, but a public push happens **before** CI can run.
 Use the local check for pre-publication prevention. GitHub's repository secret

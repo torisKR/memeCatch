@@ -129,6 +129,19 @@ test.describe("the recent memes", () => {
 });
 
 test.describe("the ways in", () => {
+  test("the Korean guide is a normal link outside the TV category inventory", async ({ page }) => {
+    await open(page, "/ko");
+    const guideNav = main(page).getByRole("navigation", { name: "밈 가이드", exact: true });
+    const guide = guideNav.getByRole("link", { name: "밈 뜻·사용 가이드", exact: true });
+    await expect(guide).toBeVisible();
+    await expect(guide).toHaveAttribute("href", "/guides");
+    const categories = main(page).getByRole("region", { name: "분류", exact: true });
+    await expect(categories.locator('a[href="/guides"]')).toHaveCount(0);
+    await guide.click();
+    await expect(page).toHaveURL(/\/guides$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("밈캐치 가이드");
+  });
+
   test("the category hubs and the timeline, and no closed page", async ({ page }) => {
     await open(page, "/ko");
     const entry = page.getByRole("region", { name: "분류", exact: true });

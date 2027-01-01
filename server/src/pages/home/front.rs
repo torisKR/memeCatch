@@ -245,13 +245,13 @@ fn starter() -> Markup {
             div class="context-practice" {
                 @for (index, (term, reading, meaning, example, tone)) in examples.into_iter().enumerate() {
                     details open[index == 0] {
-                        summary { (meaning) " · " span lang="ko" { (term) } }
+                        summary { (meaning) }
                         div class="context-reply leading-relaxed" {
                             p class="text-sm text-muted" { span lang="ko-Latn" { (reading) } }
                             p class="mt-2 font-semibold" { (example) }
                             p class="mt-2" { (tone) }
                             div class="context-links" {
-                                a href=(format!("/en/search?q={}", crate::routes::public::js::encode_uri_component(term))) { "Look up “" span lang="ko" { (term) } "” →" }
+                                a href=(format!("/en/search?q={}", crate::routes::public::js::encode_uri_component(term))) { "Look up “" (meaning) "” →" }
                             }
                         }
                     }
@@ -430,6 +430,30 @@ mod tests {
                 assert_eq!(page.matches(copy.front.browse.as_str()).count(), 1);
             }
         }
+    }
+
+    #[test]
+    fn english_starter_uses_reviewed_glosses_and_keeps_exact_lookup_targets() {
+        let body = starter().into_string();
+        for (term, reading, meaning) in [
+            ("오히려 좋아", "ohiryeo joa", "Even better!"),
+            ("드루와", "deuruwa", "Bring it on!"),
+            ("떡지순례", "tteok-jisullye", "Rice cake pilgrimage"),
+        ] {
+            assert!(
+                !body.contains(term),
+                "raw Korean text is not an English label"
+            );
+            assert!(body.contains(reading));
+            assert!(body.contains(meaning));
+            assert!(body.contains(&format!("Look up “{meaning}”")));
+            let href = format!(
+                "/en/search?q={}",
+                crate::routes::public::js::encode_uri_component(term)
+            );
+            assert!(body.contains(&format!(r#"href="{href}""#)));
+        }
+        assert_eq!(body.matches("<summary>").count(), 3);
     }
 
     #[test]

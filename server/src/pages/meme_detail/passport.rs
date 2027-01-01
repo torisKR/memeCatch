@@ -221,7 +221,18 @@ async fn route_ready(
             .filter_map(|(id, short_id, _, _)| {
                 let meme = translated.get(short_id)?;
                 let path = format!("/{}{}", edition.code, meme_path(&meme.short_id, &meme.slug));
-                Some((id.clone(), (path, meme.title.clone())))
+                Some((
+                    id.clone(),
+                    (
+                        path,
+                        crate::pages::i18n::edition_display_title(
+                            edition.code,
+                            &meme.title,
+                            &meme.original_title,
+                        )
+                        .to_owned(),
+                    ),
+                ))
             })
             .collect(),
     )
@@ -258,13 +269,18 @@ pub fn section(passport: Option<&Passport>, code: &str) -> Markup {
                             }
                             span class="rounded-full bg-accent-soft px-2 py-1 text-xs font-semibold text-accent-text" { (profile.market_code) }
                         }
-                        p class="mt-3 text-sm font-semibold" { (profile.local_title) }
-                        p class="mt-1 text-xs text-muted" { (copy.language) ": " (profile.language_tag) }
-                        @if let Some(note) = profile.usage_note.as_deref().filter(|note| !note.is_empty()) {
-                            p class="mt-3 text-sm leading-relaxed" { strong { (copy.usage) ":" } " " (note) }
+                        @let show_local_text = code != "en" || profile.language_tag == "en" || profile.language_tag.starts_with("en-");
+                        @if show_local_text {
+                            p class="mt-3 text-sm font-semibold" { (crate::pages::i18n::edition_display_text(code, &profile.local_title)) }
                         }
-                        @if let Some(caution) = profile.caution.as_deref().filter(|caution| !caution.is_empty()) {
-                            p class="mt-2 text-sm leading-relaxed text-safety-yellow" { strong { (copy.caution) ":" } " " (caution) }
+                        p class="mt-1 text-xs text-muted" { (copy.language) ": " (profile.language_tag) }
+                        @if show_local_text {
+                            @if let Some(note) = profile.usage_note.as_deref().filter(|note| !note.is_empty()) {
+                                p class="mt-3 text-sm leading-relaxed" { strong { (copy.usage) ":" } " " (crate::pages::i18n::edition_display_text(code, note)) }
+                            }
+                            @if let Some(caution) = profile.caution.as_deref().filter(|caution| !caution.is_empty()) {
+                                p class="mt-2 text-sm leading-relaxed text-safety-yellow" { strong { (copy.caution) ":" } " " (crate::pages::i18n::edition_display_text(code, caution)) }
+                            }
                         }
                     }
                 }
@@ -287,5 +303,31 @@ pub fn section(passport: Option<&Passport>, code: &str) -> Markup {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn english_passport_keeps_market_without_raw_korean_provenance() {
+        let data = Passport {
+            profiles: vec![Profile {
+                market_code: "KR".to_owned(),
+                language_tag: "ko".to_owned(),
+                role: "origin".to_owned(),
+                local_title: "무대를 뒤집어 놓으셨다".to_owned(),
+                usage_note: Some("농담으로 사용".to_owned()),
+                caution: Some("주의".to_owned()),
+            }],
+            variants: Vec::new(),
+        };
+        let english = section(Some(&data), "en").into_string();
+        assert!(english.contains("Korea") && english.contains("KR"));
+        assert!(!crate::pages::i18n::contains_hangul(&english));
+        let korean = section(Some(&data), "ko").into_string();
+        assert!(korean.contains("무대를 뒤집어 놓으셨다"));
+        assert!(korean.contains("농담으로 사용"));
     }
 }

@@ -269,15 +269,15 @@ fn project_image(value: Option<&str>) -> Option<String> {
     (!still).then(|| path.to_owned())
 }
 
-fn owned_art(path: &str, title: &str) -> Markup {
+fn owned_art(path: &str, title: &str, locale: &str) -> Markup {
     html! {
-        img src=(format!("{path}?w=1200")) srcset=(ART_WIDTHS.map(|w| format!("{path}?w={w} {w}w")).join(", ")) sizes="(min-width: 1024px) 640px, 100vw" width="1200" height="900" alt=(format!("{title} 상징 일러스트")) class=(HERO_IMAGE);
+        img src=(format!("{path}?w=1200")) srcset=(ART_WIDTHS.map(|w| format!("{path}?w={w} {w}w")).join(", ")) sizes="(min-width: 1024px) 640px, 100vw" width="1200" height="900" alt=(if locale == "en" { format!("{title} editorial illustration") } else { format!("{title} 상징 일러스트") }) class=(HERO_IMAGE);
     }
 }
 
-fn caption(content: Option<&MediaContent>) -> Markup {
+fn caption(content: Option<&MediaContent>, locale: &str) -> Markup {
     html! {
-        @if let Some(caption) = content.and_then(|content| MediaContent::truthy(&content.caption)) {
+        @if let Some(caption) = content.and_then(|content| MediaContent::truthy(&content.caption)).filter(|caption| locale != "en" || !crate::pages::i18n::contains_non_english_script(caption)) {
             figcaption class="mt-2 text-sm text-muted" { (caption) }
         }
     }
@@ -345,13 +345,13 @@ pub fn embed(view: &Embed<'_>) -> Markup {
     if let (true, Some(image), None, false) = (playable, project_image(thumbnail), &art, has_url) {
         return html! {
             figure {
-                img src=(image) alt=(format!("{} 대표 이미지", view.title)) class={(HERO_IMAGE) " border border-border bg-surface-2"};
-                (caption(content))
+                img src=(image) alt=(if view.locale == "en" { format!("{} representative image", view.title) } else { format!("{} 대표 이미지", view.title) }) class={(HERO_IMAGE) " border border-border bg-surface-2"};
+                (caption(content, view.locale))
             }
         };
     }
     if let (true, Some(path), false) = (playable, &art, has_url) {
-        return html! { figure { (owned_art(path, view.title)) (caption(content)) } };
+        return html! { figure { (owned_art(path, view.title, view.locale)) (caption(content, view.locale)) } };
     }
     if youtube {
         let short = content
@@ -374,7 +374,7 @@ pub fn embed(view: &Embed<'_>) -> Markup {
                     short_id: view.short_id,
                     eager: false,
                 }))
-                (caption(content))
+                (caption(content, view.locale))
             }
         };
     }
@@ -383,7 +383,7 @@ pub fn embed(view: &Embed<'_>) -> Markup {
         return html! {
             figure {
                 (lite_social(provider, source_url, view.title, poster.as_deref(), view.representative, view.locale))
-                (caption(content))
+                (caption(content, view.locale))
             }
         };
     }
@@ -391,12 +391,32 @@ pub fn embed(view: &Embed<'_>) -> Markup {
     if let Some(source_url) = source_url {
         if !view.embedding_allowed {
             return note(html! {
-                p class="text-base font-semibold" { "콘텐츠는 출처에서 확인할 수 있어요." }
-                p class="mt-1 text-sm leading-relaxed" { "외부 링크로 연결해요." }
-                a href=(source_url) target="_blank" rel="noopener noreferrer" class=(LINK_BUTTON) { "출처에서 콘텐츠 보기 " span aria-hidden="true" { "↗" } }
+                p class="text-base font-semibold" { (if view.locale == "en" { "View the content at its source." } else { "콘텐츠는 출처에서 확인할 수 있어요." }) }
+                p class="mt-1 text-sm leading-relaxed" { (if view.locale == "en" { "This link opens the original website." } else { "외부 링크로 연결해요." }) }
+                a href=(source_url) target="_blank" rel="noopener noreferrer" class=(LINK_BUTTON) { (if view.locale == "en" { "View at the source " } else { "출처에서 콘텐츠 보기 " }) span aria-hidden="true" { "↗" } }
             });
         }
-        let (headline, detail, link) = if is_context_source_url(source_url) {
+        let (headline, detail, link) = if view.locale == "en" {
+            if is_context_source_url(source_url) {
+                (
+                    "Find the original context at the source.",
+                    "This reference explains the origin and context without reproducing the original content.",
+                    "Read the source for context",
+                )
+            } else if reason == Some("confirmed_unavailable") {
+                (
+                    "The original content is currently unavailable.",
+                    "The platform removed it or it cannot be accessed, so it is not embedded. The meaning and context remain below.",
+                    "Check the source",
+                )
+            } else {
+                (
+                    "View the original content at its source.",
+                    "To respect copyright, we link to the original rather than reproducing it.",
+                    "View the original",
+                )
+            }
+        } else if is_context_source_url(source_url) {
             (
                 "원본 맥락은 출처에서 확인할 수 있어요.",
                 "이 링크는 원본을 복제하지 않고 유래와 맥락을 설명하는 참고 출처예요.",
@@ -424,10 +444,16 @@ pub fn embed(view: &Embed<'_>) -> Markup {
     let confirmed = reason == Some("confirmed_unavailable");
     note(html! {
         p class="text-base font-semibold" {
-            (if confirmed { "원본 콘텐츠는 현재 확인할 수 없지만, 뜻과 맥락은 여기 남아 있어요." } else { "원본을 아직 연결하지 못했지만, 뜻과 맥락은 여기 남아 있어요." })
+            (if view.locale == "en" {
+                if confirmed { "The original content is unavailable, but its meaning and context remain here." }
+                else { "An original link is not available yet, but its meaning and context remain here." }
+            } else if confirmed { "원본 콘텐츠는 현재 확인할 수 없지만, 뜻과 맥락은 여기 남아 있어요." } else { "원본을 아직 연결하지 못했지만, 뜻과 맥락은 여기 남아 있어요." })
         }
         p class="mt-1 text-sm leading-relaxed" {
-            (if confirmed { "플랫폼에서 내려갔거나 접근할 수 없는 콘텐츠예요. 아래 설명이 이 밈의 기록이에요." } else { "아직 재생 가능한 원본 링크가 없는 콘텐츠예요. 아래 설명이 이 밈의 기록이에요." })
+            (if view.locale == "en" {
+                if confirmed { "The platform removed the content or it cannot be accessed. The explanation below preserves the meme's context." }
+                else { "There is no playable original link yet. The explanation below preserves the meme's context." }
+            } else if confirmed { "플랫폼에서 내려갔거나 접근할 수 없는 콘텐츠예요. 아래 설명이 이 밈의 기록이에요." } else { "아직 재생 가능한 원본 링크가 없는 콘텐츠예요. 아래 설명이 이 밈의 기록이에요." })
         }
     })
 }
@@ -435,17 +461,27 @@ pub fn embed(view: &Embed<'_>) -> Markup {
 /// `PlaybackNote`: the owned art when there is one, the category and year
 /// chips, then the message.
 fn playback_note(art: Option<&str>, view: &Embed<'_>, body: Markup) -> Markup {
-    let category = view.category.and_then(labels::category_label);
+    let category = if view.locale == "en" {
+        view.category.and_then(|category| {
+            crate::pages::home::copy::copy("en")
+                .seo
+                .categories
+                .get(category)
+                .map(String::as_str)
+        })
+    } else {
+        view.category.and_then(labels::category_label)
+    };
     html! {
         div class="space-y-3" {
-            @if let Some(path) = art { (owned_art(path, view.title)) }
+            @if let Some(path) = art { (owned_art(path, view.title, view.locale)) }
             @if category.is_some() || view.origin_year.is_some() {
                 div class="flex flex-wrap items-center gap-1.5" {
                     @if let Some(category) = category {
                         span class="inline-flex items-center rounded-full border border-current/30 px-2.5 py-1 text-xs font-bold tracking-tight" { (category) }
                     }
                     @if let Some(year) = view.origin_year {
-                        span class="inline-flex items-center rounded-full border border-current/30 px-2.5 py-1 text-xs font-bold tracking-tight" { (year) "년" }
+                        span class="inline-flex items-center rounded-full border border-current/30 px-2.5 py-1 text-xs font-bold tracking-tight" { (year) @if view.locale != "en" { "년" } }
                     }
                 }
             }
@@ -608,11 +644,20 @@ fn scene_with(view: &Scene<'_>, audit: &Audit) -> Markup {
         .flatten()
         .map(js::trim)
         .filter(|caption| !caption.is_empty())
-        .or_else(|| metadata.map(|details| details.title.as_str()));
+        .or_else(|| metadata.map(|details| details.title.as_str()))
+        .filter(|caption| {
+            view.locale != "en" || !crate::pages::i18n::contains_non_english_script(caption)
+        });
     // A caption that already opens with the channel names it once.
+    // English uses the reviewed English/romanized channel when available,
+    // never a guessed translation of a Korean source title or channel.
+    let visible_channel = |channel: &&str| {
+        view.locale != "en" || !crate::pages::i18n::contains_non_english_script(channel)
+    };
     let channel = metadata
         .map(|details| details.channel.as_str())
-        .or(view.channel)
+        .filter(visible_channel)
+        .or(view.channel.filter(visible_channel))
         .filter(|channel| !caption.is_some_and(|caption| caption.starts_with(channel)));
     html! {
         section aria-labelledby="meme-scene" data-detail-order="scene" class="space-y-3" {

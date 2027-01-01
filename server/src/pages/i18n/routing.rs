@@ -159,8 +159,10 @@ fn rankings_destination(value: &str, code: &str) -> Option<String> {
 /// `None` when the frame changes language in place.
 pub fn locale_destination(path_and_query: &str, code: &str) -> Option<String> {
     let without_lang = without_lang_query(path_and_query);
-    // The login form can change language in place without losing the return path.
-    if without_lang.split(['?', '#']).next() == Some("/login") && matches!(code, "en" | "ko") {
+    let path_only = without_lang.split(['?', '#']).next().unwrap_or_default();
+    // The login and submission forms can switch English/Korean in place
+    // without losing the return path or the draft.
+    if matches!(path_only, "/login" | "/submit") && matches!(code, "en" | "ko") {
         return None;
     }
     if let Some(rankings) = rankings_destination(&without_lang, code) {
@@ -170,7 +172,6 @@ pub fn locale_destination(path_and_query: &str, code: &str) -> Option<String> {
     if !is_seo_content_locale(code) && code != DEFAULT_LOCALE {
         return (had_prefix || without_lang != path_and_query).then_some(pathname);
     }
-    let path_only = without_lang.split(['?', '#']).next().unwrap_or_default();
     if code == DEFAULT_LOCALE {
         if path_only == crate::pages::documents::en_guides::INDEX_PATH
             || path_only.starts_with("/en/guides/")
@@ -253,6 +254,9 @@ mod tests {
     fn homes_static_pages_and_ui_only_languages() {
         assert_eq!(dest("/login?next=%2Fen", "ko"), None);
         assert_eq!(dest("/login?next=%2Fko", "en"), None);
+        assert_eq!(dest("/submit?name=Fixture", "en"), None);
+        assert_eq!(dest("/submit?name=Fixture", "ko"), None);
+        assert_eq!(dest("/submit", "ja").as_deref(), Some("/ja"));
         assert_eq!(dest("/?from=a", "ko").as_deref(), Some("/ko?from=a"));
         assert_eq!(dest("/ko", "en").as_deref(), Some("/"));
         assert_eq!(dest("/", "en").as_deref(), Some("/"));

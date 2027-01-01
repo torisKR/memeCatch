@@ -59,6 +59,35 @@ describe("quality-check", () => {
     ).toBe(1);
   });
 
+  test("공개 숨김 출처뿐이면 C1이 잡고 충실도 근거로 세지 않는다", () => {
+    const hiddenOnly = row({
+      meme_sources: [{ source_url: "https://example.com/a", copyright_status: "unknown", hidden_from_public: true }],
+    });
+    expect(countOf([hiddenOnly], "DQ-C1-published-without-source")).toBe(1);
+    expect(buildReport([hiddenOnly]).depth).toEqual(buildReport([row({ meme_sources: [] })]).depth);
+    // 숨김은 공개 근거에서 제외하는 정책이며 별도 데이터 권리 경고를 없애지 않는다.
+    expect(countOf([hiddenOnly], "DQ-H4-rights-unknown")).toBe(1);
+  });
+
+  test.each([false, null, undefined])("숨김 출처와 표시 가능한 출처(%s)를 구분한다", (hidden_from_public) => {
+    const mixed = row({
+      meme_sources: [
+        { source_url: "https://example.com/hidden", copyright_status: "embeddable", hidden_from_public: true },
+        { source_url: "https://example.com/visible", copyright_status: "embeddable", hidden_from_public },
+      ],
+    });
+    expect(countOf([mixed], "DQ-C1-published-without-source")).toBe(0);
+  });
+
+  test("숨김 출처도 잘못된 URL 데이터 품질 경고는 유지한다", () => {
+    const hiddenInvalid = row({
+      meme_sources: [{ source_url: "https://localhost/source", copyright_status: "unknown", hidden_from_public: true }],
+    });
+    expect(countOf([hiddenInvalid], "DQ-C1-published-without-source")).toBe(1);
+    expect(countOf([hiddenInvalid], "DQ-M4-invalid-source-url")).toBe(1);
+    expect(countOf([hiddenInvalid], "DQ-H4-rights-unknown")).toBe(1);
+  });
+
   test.each([
     "javascript:alert(1)",
     "https://user:pass@archive.org/source",

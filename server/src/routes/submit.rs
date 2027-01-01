@@ -25,6 +25,7 @@ use serde_json::{Map, Value, json};
 
 use super::Routes;
 use super::better_auth::action_user;
+use super::contribution::is_public_ugc_source_url;
 use super::origin::request_is_trusted;
 use super::public::js;
 use super::request::{self, Json, property};
@@ -53,18 +54,6 @@ pub struct Input {
     pub guess_reason: String,
     pub tags: String,
     pub attachment_path: String,
-}
-
-/// `/^https:\/\/\S+\.\S+/`: `https://`, then non-space, a dot, non-space.
-fn looks_like_https_link(value: &str) -> bool {
-    let Some(rest) = value.strip_prefix("https://") else {
-        return false;
-    };
-    let run: Vec<char> = rest.chars().take_while(|c| !js::is_space(*c)).collect();
-    // A dot with at least one character before and after it in the run.
-    run.iter()
-        .enumerate()
-        .any(|(index, c)| *c == '.' && index > 0 && index + 1 < run.len())
 }
 
 /// `createSubmitSchema(copy)`: each field's first message, as the action
@@ -101,7 +90,7 @@ pub fn parse(entries: &[(String, Json)], errors: &Value) -> Result<Input, Map<St
     let tags = field("tags", 300, "tagsTooLong", None);
     let attachment_path = field("attachmentPath", 300, "attachmentTooLong", None);
     if !source_url.is_empty()
-        && !looks_like_https_link(&source_url)
+        && !is_public_ugc_source_url(&source_url)
         && !failed.contains_key("sourceUrl")
     {
         failed.insert("sourceUrl".to_owned(), message("sourceUrlInvalid"));
@@ -376,10 +365,10 @@ mod tests {
         )
         .unwrap_err();
         assert_eq!(failed["sourceUrl"], errors["sourceUrlTooLong"]);
-        assert!(looks_like_https_link("https://a.b"));
-        assert!(!looks_like_https_link("https://ab."));
-        assert!(!looks_like_https_link("https://.b"));
-        assert!(!looks_like_https_link("https://a b.c"));
+        assert!(is_public_ugc_source_url("https://a.b"));
+        assert!(!is_public_ugc_source_url("https://ab."));
+        assert!(!is_public_ugc_source_url("https://.b"));
+        assert!(!is_public_ugc_source_url("https://a b.c"));
         assert_eq!(
             parse_tags(" 직장인, 유행어 ,,직장인, "),
             vec!["직장인", "유행어"]
@@ -390,6 +379,37 @@ mod tests {
             10
         );
         assert!(parse_tags(&"가".repeat(31)).is_empty());
+    }
+
+    #[test]
+    fn optional_public_source_is_preserved_but_private_links_are_not_queued() {
+        let errors = &copy::submit("en")["errors"];
+        let without_url = parse(&entries(r#"{"name":"K-meme meaning"}"#), errors)
+            .expect("source still optional");
+        assert!(without_url.source_url.is_empty());
+        let valid = "https://news.example.org/CaseSensitive?article=AbC#section";
+        let input = parse(
+            &entries(&json!({"name":"K-meme meaning","sourceUrl":valid}).to_string()),
+            errors,
+        )
+        .expect("public citation");
+        assert_eq!(input.source_url, valid);
+        for url in [
+            "https://localhost/news",
+            "https://news.internal/a",
+            "https://news.example.org:8443/a",
+            "https://reader@example.org/a",
+            "https://news.example.org/a bad",
+            "https://news.example.org/a?client_secret=demo-invalid",
+            "https://news.example.org/a?X-Goog-Signature=demo-invalid",
+        ] {
+            let failed = parse(
+                &entries(&json!({"name":"K-meme meaning","sourceUrl":url}).to_string()),
+                errors,
+            )
+            .expect_err("not a public source");
+            assert_eq!(failed["sourceUrl"], errors["sourceUrlInvalid"]);
+        }
     }
 
     #[test]

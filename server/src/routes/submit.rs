@@ -384,8 +384,8 @@ mod tests {
     #[test]
     fn optional_public_source_is_preserved_but_private_links_are_not_queued() {
         let errors = &copy::submit("en")["errors"];
-        let without_url = parse(&entries(r#"{"name":"K-meme meaning"}"#), errors)
-            .expect("source still optional");
+        let without_url =
+            parse(&entries(r#"{"name":"K-meme meaning"}"#), errors).expect("source still optional");
         assert!(without_url.source_url.is_empty());
         let valid = "https://news.example.org/CaseSensitive?article=AbC#section";
         let input = parse(

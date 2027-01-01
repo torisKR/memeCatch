@@ -75,9 +75,28 @@ function isTrustedEmbedUrl(provider, rawUrl) {
 const threadsDocument = (html) =>
   `<!doctype html><html><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:transparent}body{display:flex;justify-content:center}</style></head><body>${html}</body></html>`;
 
+// Server-rendered import results are app copy, including when the form is closed.
+const importCount = document.querySelector("[data-submit-tiktok-count]");
+if (importCount) {
+  document.addEventListener("memecatch:page-copy", (event) => {
+    const template = event.detail?.page?.tiktokDone;
+    if (typeof template === "string") importCount.textContent = template.replace("{count}", importCount.dataset.submitTiktokCount);
+  });
+}
+
+// The API deliberately returns its existing Korean message contract.
+// Only map known app-owned errors for display; preserve the response itself.
+function submissionErrorText(message, koreanErrors, targetErrors, language) {
+  if (!message || (language !== "en" && language !== "ko")) return message;
+  const key = Object.keys(koreanErrors).find((name) => koreanErrors[name] === message);
+  return key && typeof targetErrors[key] === "string" ? targetErrors[key] : targetErrors.submitFailed;
+}
+
 const form = document.querySelector("[data-submit-form]");
 if (form) {
-  let copy = document.pageCopy?.form ? document.pageCopy : JSON.parse(document.querySelector("[data-submit-copy]")?.textContent ?? "{}");
+  const initialCopy = JSON.parse(document.querySelector("[data-submit-copy]")?.textContent ?? "{}");
+  let copy = document.pageCopy?.form ? document.pageCopy : initialCopy;
+  const errorText = (message) => submissionErrorText(message, initialCopy.errors, copy.errors, document.documentElement.lang);
   const input = (name) => form.querySelector(`[name="${name}"]`);
   const fieldBox = (key) => form.querySelector(`[data-submit-field="${key}"]`);
   const file = form.querySelector('input[type="file"]');
@@ -149,7 +168,7 @@ if (form) {
       body = element("div", { class: "p-4" },
         element("p", { class: "text-sm text-muted" }, p.verifyBody),
         verify,
-        current.status === "error" ? element("p", { role: "alert", class: "mt-3 text-sm text-safety-red" }, `${current.message} ${p.errorSuffix}`) : null);
+        current.status === "error" ? element("p", { role: "alert", class: "mt-3 text-sm text-safety-red" }, `${p[current.messageKey]} ${p.errorSuffix}`) : null);
     }
     return element("section", { "aria-label": p.label, class: "mt-3 overflow-hidden rounded-2xl border border-border bg-surface", "data-submit-preview": "" }, head, body);
   }
@@ -160,14 +179,14 @@ if (form) {
     try {
       const response = await fetch(`/api/oembed?url=${encodeURIComponent(url)}`);
       const result = await response.json();
-      if (!response.ok || !("provider" in result)) throw new Error(copy.preview.genericError);
+      if (!response.ok || !("provider" in result)) throw new Error("genericError");
       const trusted = result.provider === "threads"
         ? typeof result.embedHtml === "string" && result.embedHtml.length > 0
         : isTrustedEmbedUrl(result.provider, result.embedUrl);
-      if (result.provider !== provider || !trusted) throw new Error(copy.preview.unsafeError);
+      if (result.provider !== provider || !trusted) throw new Error("unsafeError");
       state.preview = { status: "ready", url, data: result };
     } catch (error) {
-      state.preview = { status: "error", url, message: error instanceof Error && error.message === copy.preview.unsafeError ? copy.preview.unsafeError : copy.preview.genericError };
+      state.preview = { status: "error", url, messageKey: error instanceof Error && error.message === "unsafeError" ? "unsafeError" : "genericError" };
     }
     render();
   }
@@ -176,15 +195,16 @@ if (form) {
   const errorLine = (id, message) => element("p", { id: `${id}-error`, role: "alert", class: "mt-1.5 text-sm text-safety-red", "data-submit-error": "" }, message);
 
   function render() {
+    if (!form.isConnected) return;
     if (state.result.status === "success") {
       const f = copy.form;
       form.replaceWith(element("section", { "aria-live": "polite", class: "rounded-2xl border border-border bg-surface p-6" },
-        element("span", { class: "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold bg-safety-gray-bg text-safety-gray shadow-[0_0_0_1px_color-mix(in_srgb,var(--safety-gray)_30%,transparent),0_0_10px_-4px_color-mix(in_srgb,var(--safety-gray)_50%,transparent)] " }, f.successBadge),
-        element("h2", { class: "mt-3 text-xl font-bold" }, f.successTitle),
-        element("p", { class: "mt-2 text-muted" }, f.successBody),
+        element("span", { class: "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold bg-safety-gray-bg text-safety-gray shadow-[0_0_0_1px_color-mix(in_srgb,var(--safety-gray)_30%,transparent),0_0_10px_-4px_color-mix(in_srgb,var(--safety-gray)_50%,transparent)] ", "data-i18n": "form.successBadge" }, f.successBadge),
+        element("h2", { class: "mt-3 text-xl font-bold", "data-i18n": "form.successTitle" }, f.successTitle),
+        element("p", { class: "mt-2 text-muted", "data-i18n": "form.successBody" }, f.successBody),
         element("div", { class: "mt-6 flex flex-col gap-3" },
-          element("a", { href: "/my", class: "flex h-12 items-center justify-center rounded-xl bg-accent-strong text-base font-bold text-white" }, f.viewMy),
-          element("a", { href: "/submit", class: "flex h-12 items-center justify-center rounded-xl border border-border bg-surface text-base font-semibold" }, f.submitAnother))));
+          element("a", { href: "/my", class: "flex h-12 items-center justify-center rounded-xl bg-accent-strong text-base font-bold text-white", "data-i18n": "form.viewMy" }, f.viewMy),
+          element("a", { href: "/submit", class: "flex h-12 items-center justify-center rounded-xl border border-border bg-surface text-base font-semibold", "data-i18n": "form.submitAnother" }, f.submitAnother))));
       return;
     }
     const f = copy.form;
@@ -202,7 +222,7 @@ if (form) {
     form.querySelector("[data-submit-restored]")?.remove();
     form.querySelector("[data-submit-form-error]")?.remove();
     const formError = state.result.status === "error" ? state.result.formError : undefined;
-    if (formError) form.prepend(element("p", { role: "alert", class: "rounded-xl bg-safety-red-bg px-4 py-3 text-safety-red", "data-submit-form-error": "" }, formError));
+    if (formError) form.prepend(element("p", { role: "alert", class: "rounded-xl bg-safety-red-bg px-4 py-3 text-safety-red", "data-submit-form-error": "" }, errorText(formError)));
     if (state.restored) form.prepend(element("p", { class: "rounded-xl bg-surface-2 px-4 py-3 text-muted", role: "status", "data-submit-restored": "" }, f.restored));
 
     const fieldErrors = state.result.status === "error" ? state.result.fieldErrors ?? {} : {};
@@ -213,7 +233,7 @@ if (form) {
       control.setAttribute("aria-invalid", String(Boolean(fieldErrors[key])));
       if (fieldErrors[key]) {
         control.setAttribute("aria-describedby", `${control.id}-error`);
-        control.after(errorLine(control.id, fieldErrors[key]));
+        control.after(errorLine(control.id, errorText(fieldErrors[key])));
       } else {
         control.removeAttribute("aria-describedby");
       }
@@ -237,7 +257,7 @@ if (form) {
     const attachBox = fieldBox("attachment");
     attachBox.querySelector("[data-submit-error]")?.remove();
     attachBox.querySelector("[data-submit-image]")?.remove();
-    const attachError = state.uploadError ?? fieldErrors.attachment;
+    const attachError = state.uploadError ? copy.errors[state.uploadError] : errorText(fieldErrors.attachment);
     file.setAttribute("aria-invalid", String(Boolean(attachError)));
     file.setAttribute("aria-describedby", attachError ? `${file.id}-error` : `${file.id}-hint`);
     if (attachError) {
@@ -311,7 +331,7 @@ if (form) {
       return;
     }
     if (validateUploadFile(picked)) {
-      state.uploadError = picked.size > MAX_UPLOAD_BYTES ? copy.errors.imageTooLarge : copy.errors.imageType;
+      state.uploadError = picked.size > MAX_UPLOAD_BYTES ? "imageTooLarge" : "imageType";
       file.value = "";
       render();
       return;
@@ -327,12 +347,12 @@ if (form) {
   const showError = () => {
     const page = document.querySelector("main");
     if (!page) return;
-    const retry = element("button", { type: "button", class: "mt-6 h-12 rounded-xl bg-accent-strong px-6 text-base font-bold text-white" }, copy.page.retry);
+    const retry = element("button", { type: "button", class: "mt-6 h-12 rounded-xl bg-accent-strong px-6 text-base font-bold text-white", "data-i18n": "page.retry" }, copy.page.retry);
     retry.addEventListener("click", () => location.reload());
     page.replaceWith(element("main", { class: "mx-auto w-full max-w-site px-4 py-16 text-center" },
       element("div", { class: "mx-auto w-full max-w-md" },
-        element("h1", { class: "text-xl font-bold" }, copy.page.loadErrorTitle),
-        element("p", { class: "mt-2 text-muted" }, copy.page.loadErrorBody), retry)));
+        element("h1", { class: "text-xl font-bold", "data-i18n": "page.loadErrorTitle" }, copy.page.loadErrorTitle),
+        element("p", { class: "mt-2 text-muted", "data-i18n": "page.loadErrorBody" }, copy.page.loadErrorBody), retry)));
   };
 
   form.addEventListener("submit", async (event) => {
@@ -349,9 +369,9 @@ if (form) {
         try {
           const result = await uploadMemeImage(state.attachFile);
           if (!result.ok) {
-            state.uploadError = result.code === "login_required" ? copy.errors.loginRequired
-              : result.code === "rate_limited" ? copy.errors.rateLimited
-                : copy.errors.imageUploadFailed;
+            state.uploadError = result.code === "login_required" ? "loginRequired"
+              : result.code === "rate_limited" ? "rateLimited"
+                : "imageUploadFailed";
             return;
           }
           uploaded = { file: state.attachFile, path: result.path };

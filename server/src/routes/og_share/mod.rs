@@ -9,20 +9,24 @@
 //! | `meme-export` | `GET /memes/{key}/export` (`export.rs`) |
 //!
 //! No card (a missing meme, an untranslated one, a blank title) is the
-//! locale's default card with `public, max-age=0, must-revalidate`; a drawn
-//! card is a PNG, or the app's JPEG when the PNG is over 1 MB, with that
-//! header when it shows a photo and `no-store` when not; a card that fails
-//! is the default card with `no-store`. `HEAD` gets the same headers.
+//! locale's default card with `public, max-age=0, must-revalidate`. Verified
+//! public, sufficiently complete documents get an original branded text card
+//! with `no-store`. No source photograph is composited: the existing ledger
+//! records embedding rights, not an affirmative OG image reuse grant. Curated,
+//! unreadable and mixed-language fallbacks stay generic; a render failure uses
+//! the default with `no-store`.
+//! `HEAD` gets the same headers.
 //!
 //! A key that does not decode (a `%` that is not an escape) is a 404; text
-//! a bundled font lacks gets the default card; a photo over the decode
-//! budget or not decodable here is left out of the card. Other methods get
+//! a bundled font lacks gets the default card. Other methods get
 //! 405. The document locale is in `Content-Language`.
 
 mod content;
 mod export;
-mod load;
-pub mod photo_ref;
+// Retain the legacy photo-reference regression tests, without mounting any
+// photo selection or fetching path in the public OG runtime.
+#[cfg(test)]
+mod photo_ref;
 
 use std::sync::Arc;
 
@@ -33,15 +37,12 @@ use axum::http::header::{CACHE_CONTROL, CONTENT_LANGUAGE, CONTENT_TYPE};
 use axum::http::{HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
-use time::OffsetDateTime;
+use unicode_normalization::UnicodeNormalization;
 
 use self::content::ShareContent;
-use self::load::PhotoClient;
-use self::photo_ref::SiteHosts;
 use super::Routes;
 use super::og::Prerendered;
 use crate::AppState;
-use crate::og::photo::Prepared;
 use crate::og::share_card::Locale;
 use crate::og::{Renderer, ShareImage};
 use crate::routes::request::decode_uri_component;
@@ -57,8 +58,6 @@ const SHORT: &str = "no-store";
 struct Share {
     renderer: Renderer,
     defaults: Arc<Prerendered>,
-    client: PhotoClient,
-    hosts: SiteHosts,
 }
 
 pub fn router(
@@ -66,19 +65,7 @@ pub fn router(
     renderer: Renderer,
     defaults: Arc<Prerendered>,
 ) -> Router<AppState> {
-    let client = match PhotoClient::new(state.config.og_test_origin.as_deref()) {
-        Ok(client) => client,
-        Err(error) => {
-            tracing::error!(%error, "share cards are not served");
-            return Router::new();
-        }
-    };
-    let share = Arc::new(Share {
-        renderer,
-        defaults,
-        client,
-        hosts: SiteHosts::new(&state.config.site_url),
-    });
+    let share = Arc::new(Share { renderer, defaults });
     let korean = share.clone();
     let exporter = share.renderer.clone();
     let paths: Vec<String> = SEO_LOCALES
@@ -129,10 +116,6 @@ fn key_param(path: &str, prefix: &str, suffix: &str) -> Option<String> {
     }
 }
 
-fn now_ms() -> i64 {
-    (OffsetDateTime::now_utc().unix_timestamp_nanos() / 1_000_000) as i64
-}
-
 fn image(body: Bytes, content_type: &'static str, cache: &'static str, locale: Locale) -> Response {
     let mut response =
         ([(CONTENT_TYPE, content_type), (CACHE_CONTROL, cache)], body).into_response();
@@ -161,44 +144,54 @@ async fn default_card(share: &Share, locale: Locale, cache: &'static str) -> Res
     }
 }
 
+/// Conservative display check for English previews. This does not translate
+/// or decide whether prose is genuinely English; a mixed-script value uses
+/// the English site default instead of painting original-language text.
+fn english_preview_text(text: &str) -> bool {
+    text.nfkd().any(|ch| ch.is_ascii_alphabetic())
+        && text.nfkd().all(|ch| {
+            (!ch.is_alphabetic() || ch.is_ascii_alphabetic())
+                && !matches!(
+                    ch,
+                    '\u{1100}'..='\u{11ff}'
+                        | '\u{2e80}'..='\u{2fdf}'
+                        | '\u{302e}'..='\u{302f}'
+                        | '\u{3040}'..='\u{30ff}'
+                        | '\u{3130}'..='\u{318f}'
+                        | '\u{31c0}'..='\u{31ff}'
+                        | '\u{a960}'..='\u{a97f}'
+                        | '\u{ac00}'..='\u{d7ff}'
+                        | '\u{ffa0}'..='\u{ffdc}'
+                )
+        })
+}
+
 /// `respondWithShareCard(locale, card)`.
 async fn respond(
-    state: State<AppState>,
     share: &Share,
     request: Request,
     locale: Locale,
     content: Option<ShareContent>,
 ) -> Response {
-    let Some(ShareContent { card, photo }) = content else {
+    let Some(ShareContent { card, personalized }) = content else {
         return default_card(share, locale, STANDARD).await;
     };
-    let prepared = match photo {
-        Some(url) => load::photo(&state, &share.client, &share.renderer, &url, &share.hosts).await,
-        None => Prepared::None,
-    };
-    let raster = match prepared {
-        Prepared::Photo(raster) => raster,
-        Prepared::None => return default_card(share, locale, SHORT).await,
-        Prepared::Unsupported(reason) => {
-            tracing::info!(
-                reason,
-                path = request.uri().path(),
-                "share card photo not decoded: serving the default share image"
-            );
-            return default_card(share, locale, SHORT).await;
-        }
-    };
-    match share.renderer.share(card, Some(raster)).await {
+    if !personalized
+        || (locale == Locale::En
+            && (!english_preview_text(&card.title)
+                || card
+                    .summary
+                    .as_deref()
+                    .is_some_and(|text| !english_preview_text(text))))
+    {
+        return default_card(share, locale, SHORT).await;
+    }
+    // The media loading path is deliberately not reachable from public OG cards.
+    // A permission to embed the source is not permission to redistribute its still.
+    match share.renderer.share(card, None).await {
         ShareImage::Image {
-            body,
-            content_type,
-            photo,
-        } => image(
-            Bytes::from(body),
-            content_type,
-            if photo { STANDARD } else { SHORT },
-            locale,
-        ),
+            body, content_type, ..
+        } => image(Bytes::from(body), content_type, SHORT, locale),
         ShareImage::Unsupported(reason) => {
             tracing::info!(
                 reason,
@@ -215,8 +208,8 @@ async fn korean_route(state: State<AppState>, share: Arc<Share>, request: Reques
     let Some(key) = key_param(request.uri().path(), "/memes/", KOREAN_SUFFIX) else {
         return StatusCode::NOT_FOUND.into_response();
     };
-    let content = content::korean(&state.db, &key, &share.hosts, now_ms()).await;
-    respond(state, &share, request, Locale::Ko, content).await
+    let content = content::korean(&state.db, &key).await;
+    respond(&share, request, Locale::Ko, content).await
 }
 
 async fn locale_route(state: State<AppState>, share: Arc<Share>, request: Request) -> Response {
@@ -227,11 +220,29 @@ async fn locale_route(state: State<AppState>, share: Arc<Share>, request: Reques
     }) else {
         return StatusCode::NOT_FOUND.into_response();
     };
-    match content::translated(&state.db, &key, locale, &share.hosts, now_ms()).await {
-        Ok(content) => respond(state, &share, request, locale, content).await,
+    match content::translated(&state.db, &key, locale).await {
+        Ok(content) => respond(&share, request, locale, content).await,
         Err(error) => {
             tracing::warn!(%error, "translated share card read failed");
             default_card(&share, locale, SHORT).await
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::english_preview_text;
+
+    #[test]
+    fn english_previews_accept_latin_and_refuse_mixed_original_text() {
+        assert!(english_preview_text("A simple café joke!"));
+        assert!(!english_preview_text("English title (원문)"));
+        assert!(!english_preview_text("English title ᄀ"));
+        assert!(!english_preview_text("English title ㄱ"));
+        assert!(!english_preview_text("English title\u{302e}"));
+        assert!(!english_preview_text("English title\u{302f}"));
+        assert!(!english_preview_text("English title 草"));
+        assert!(!english_preview_text("English title テスト"));
+        assert!(!english_preview_text("42"));
     }
 }

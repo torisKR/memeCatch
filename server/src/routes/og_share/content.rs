@@ -498,9 +498,18 @@ pub async fn translated(
         meme.origin_year,
         meme.category.as_deref(),
     );
-    let personalized = match snapshot(db, &meme.id).await {
-        Snapshot::Contents(contents) => media_inputs_readable(db, &meme.id, &contents).await,
-        Snapshot::NotPublic | Snapshot::Unavailable => false,
-    };
+    // A text-only preview must not advertise a personalized English card when
+    // the core page wording is awaiting review. Keep this deliberately stricter
+    // than the page display: even its safely removed redundant title suffix or
+    // reviewed prose literal may fall back to the generic card here.
+    let english_core_eligible = locale != Locale::En
+        || [&row.title, &row.summary, &row.description, &row.origin]
+            .iter()
+            .all(|text| super::english_preview_text(text));
+    let personalized = english_core_eligible
+        && match snapshot(db, &meme.id).await {
+            Snapshot::Contents(contents) => media_inputs_readable(db, &meme.id, &contents).await,
+            Snapshot::NotPublic | Snapshot::Unavailable => false,
+        };
     Ok(card.map(|card| ShareContent { card, personalized }))
 }

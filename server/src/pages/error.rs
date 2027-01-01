@@ -57,3 +57,80 @@ fn main(target: &str) -> Markup {
         }
     }
 }
+
+/// Normal English routes must not fall through to the Korean error document.
+/// Each state retains its real status: a missing reviewed translation is
+/// different from the database being unreadable.
+pub(super) enum EnglishState<'a> {
+    NotFound,
+    KoreanEdition(&'a str),
+    SearchUnavailable,
+    DetailUnavailable,
+}
+
+pub(super) fn english_response(site: &Site, target: &str, state: EnglishState<'_>) -> Response {
+    let (status, title, message, robots, korean_path) = match state {
+        EnglishState::NotFound => (
+            StatusCode::NOT_FOUND,
+            "English meme entry not found",
+            "The address may have changed, or a reviewed English translation may not be available.",
+            "noindex, follow",
+            None,
+        ),
+        EnglishState::KoreanEdition(path) => (
+            StatusCode::NOT_FOUND,
+            "English meme entry not found",
+            "A reviewed English translation is not available for this entry. You can choose the Korean-language edition.",
+            "noindex, follow",
+            Some(path),
+        ),
+        EnglishState::SearchUnavailable => (
+            StatusCode::SERVICE_UNAVAILABLE,
+            "Search temporarily unavailable",
+            "We could not load the reviewed English results. Please try again.",
+            "noindex",
+            None,
+        ),
+        EnglishState::DetailUnavailable => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "Meme temporarily unavailable",
+            "We could not load this entry. Please try again.",
+            "noindex",
+            None,
+        ),
+    };
+    let locale = super::i18n::Locale::get("en").expect("English is a locale");
+    let head = Head {
+        title: title.to_owned(),
+        robots: Some(robots),
+        edition: Some("en"),
+        title_absolute: true,
+        ..Head::default()
+    };
+    let content = html! {
+        main class="mx-auto flex min-h-[70dvh] w-full max-w-site flex-col items-center justify-center px-4 py-14 text-center" {
+            div role="alert" class="w-full max-w-2xl rounded-3xl border border-border bg-surface-2 p-8" {
+                h1 class="text-2xl font-extrabold tracking-tight" { (title) }
+                p class="mt-3 text-base text-muted" { (message) }
+                div class="mt-6 flex flex-wrap items-center justify-center gap-2.5" {
+                    @if status != StatusCode::NOT_FOUND {
+                        a href=(target) class=(BUTTON) { "Try again" }
+                    }
+                    a href="/en/search" class=(BUTTON) { "Search English memes" }
+                    a href="/en/explore" class=(BUTTON) { "Browse English memes" }
+                    @if let Some(path) = korean_path {
+                        a href=(path) hreflang="ko" class=(BUTTON) { "Open the Korean-language edition" }
+                    } @else if status == StatusCode::NOT_FOUND {
+                        a href="/explore" class=(BUTTON) { "Browse the Korean-language archive" }
+                    }
+                }
+            }
+        }
+    };
+    super::html_in(
+        status,
+        NO_STORE,
+        "en",
+        document::page_in(site, &head, target, content, locale),
+    )
+}

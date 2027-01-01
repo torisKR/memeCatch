@@ -45,6 +45,7 @@ use super::og::Prerendered;
 use crate::AppState;
 use crate::og::share_card::Locale;
 use crate::og::{Renderer, ShareImage};
+use crate::pages::i18n::contains_non_english_script;
 use crate::routes::request::decode_uri_component;
 
 const KOREAN_SUFFIX: &str = "/opengraph-image-k2cx9c";
@@ -148,7 +149,8 @@ async fn default_card(share: &Share, locale: Locale, cache: &'static str) -> Res
 /// or decide whether prose is genuinely English; a mixed-script value uses
 /// the English site default instead of painting original-language text.
 fn english_preview_text(text: &str) -> bool {
-    text.nfkd().any(|ch| ch.is_ascii_alphabetic())
+    !contains_non_english_script(text)
+        && text.nfkd().any(|ch| ch.is_ascii_alphabetic())
         && text.nfkd().all(|ch| {
             (!ch.is_alphabetic() || ch.is_ascii_alphabetic())
                 && !matches!(
@@ -241,6 +243,8 @@ mod tests {
         assert!(!english_preview_text("English title ㄱ"));
         assert!(!english_preview_text("English title\u{302e}"));
         assert!(!english_preview_text("English title\u{302f}"));
+        assert!(!english_preview_text("English title\u{0658}"));
+        assert!(!english_preview_text("English title\u{093c}"));
         assert!(!english_preview_text("English title 草"));
         assert!(!english_preview_text("English title テスト"));
         assert!(!english_preview_text("42"));

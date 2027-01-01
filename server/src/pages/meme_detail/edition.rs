@@ -5,8 +5,8 @@
 //! In this order:
 //!
 //! 1. no public row, or no current, complete, reviewed translation of an
-//!    indexable Korean document in that language: 404 with the Korean "no
-//!    such meme" document (Korean in every header too);
+//!    indexable Korean document in that language: 404; English uses an
+//!    English not-found document, other editions retain their legacy copy;
 //! 2. the key is not the canonical one (the translation's slug): 308;
 //! 3. otherwise the document. It is indexed only when it passes the edition
 //!    gate (02 §4.6: the Korean document is publishable, the translation has
@@ -17,12 +17,15 @@
 //!
 //! Before all this, a merged loser (`merge.rs`) is sent with a 301 to its
 //! winner: the winner's translation in this language when that passes the
-//! gate, else the Korean winner.
+//! gate, else the Korean winner for non-English editions; English shows an
+//! explicit Korean-language choice without a redirect.
 //!
 //! A failed read of the row or its translations is the error document, as
 //! on the Korean page. Only a reviewed, current translation is
 //! ever served, so the page's notices for machine and stale translations
 //! are never drawn.
+
+use std::borrow::Cow;
 
 use axum::extract::{Request, State};
 use axum::http::StatusCode;
@@ -41,7 +44,10 @@ use crate::pages::dates;
 use crate::pages::document::{self, Head, ShareImage};
 use crate::pages::home::copy as home_copy;
 use crate::pages::home::edition::EDITIONS;
-use crate::pages::i18n::Locale;
+use crate::pages::i18n::{
+    EN_TEXT_REVIEW, EN_TITLE_REVIEW, Locale, contains_non_english_script, edition_display_text,
+    edition_display_title,
+};
 use crate::pages::json_ld::{self, MemeTerm, TermEdition};
 use crate::pages::{DYNAMIC_PAGE_CACHE, explore, html_in, not_found, path_and_query};
 use crate::routes::public::labels::meme_path;
@@ -80,6 +86,9 @@ pub(super) struct EditionDocument<'a> {
     pub passport: Markup,
     pub related: Markup,
     pub json_ld: Markup,
+    /// Core English wording is awaiting review even though its stored row
+    /// passed the existing publication gate.
+    pub english_core_under_review: bool,
 }
 
 impl Stored {
@@ -100,19 +109,81 @@ impl Stored {
     }
 }
 
+/// A reviewed English rendering already contains this literal English song
+/// title. The exact Korean parenthetical on this document is duplicate
+/// provenance. Do not generalize to arbitrary parentheticals or mutate data.
+pub(super) fn presentation_prose<'a>(code: &str, short_id: &str, value: &'a str) -> Cow<'a, str> {
+    const REVIEWED_PAIR: &str = "'Speed Up Losers' (말달리자)";
+    if code == "en" && short_id == "2hcxp8gw" && value.contains(REVIEWED_PAIR) {
+        let english = value.replace(REVIEWED_PAIR, "'Speed Up Losers'");
+        if !contains_non_english_script(&english) {
+            return Cow::Owned(english);
+        }
+    }
+    Cow::Borrowed(edition_display_text(code, value))
+}
+
+/// English aliases are presentation labels, not a separate bilingual
+/// glossary. Keep English/romanized aliases and retain the original rows.
+pub(super) fn presentation_aliases<'a>(code: &str, aliases: &'a [String]) -> Cow<'a, [String]> {
+    if code == "en"
+        && aliases
+            .iter()
+            .any(|alias| contains_non_english_script(alias))
+    {
+        Cow::Owned(
+            aliases
+                .iter()
+                .filter(|alias| !contains_non_english_script(alias))
+                .cloned()
+                .collect(),
+        )
+    } else {
+        Cow::Borrowed(aliases)
+    }
+}
+
+/// The existing raw publication gates remain unchanged. If the actual
+/// presentation must substitute a review message for core English wording,
+/// this rendered page must not advertise a reviewed translation or a
+/// meaningful indexed term/description.
+fn english_core_under_review(
+    code: &str,
+    short_id: &str,
+    title: &str,
+    original: &str,
+    prose: &[&str],
+) -> bool {
+    code == "en"
+        && (edition_display_title(code, title, original) == EN_TITLE_REVIEW
+            || prose
+                .iter()
+                .any(|value| presentation_prose(code, short_id, value) == EN_TEXT_REVIEW))
+}
+
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     page_with(state, request, merge::merges()).await
 }
 
-/// The translation of `winner` a merged loser of edition `code` is sent to:
-/// the translation when it passes the edition gate, else the Korean winner.
-/// `None` when the winner is not public or a read fails.
-async fn merged_target(state: &AppState, code: &str, winner: &str) -> Option<String> {
-    let winner = load(&state.db, winner.to_owned()).await.ok()??;
+enum MergeTarget {
+    Edition(String),
+    KoreanOnly(String),
+}
+
+/// Distinguish a missing/nonpublic winner, a missing reviewed edition,
+/// and a transient read failure. The latter is not an English 404.
+async fn merged_target(
+    state: &AppState,
+    code: &str,
+    winner: &str,
+) -> Result<Option<MergeTarget>, sqlx::Error> {
+    let Some(winner) = load(&state.db, winner.to_owned()).await? else {
+        return Ok(None);
+    };
     if !winner.publishable() {
-        return None;
+        return Ok(None);
     }
-    let rows = translations::reviewed(&state.db, &winner.id).await.ok()?;
+    let rows = translations::reviewed(&state.db, &winner.id).await?;
     let original = Original {
         id: &winner.id,
         short_id: &winner.short_id,
@@ -122,13 +193,16 @@ async fn merged_target(state: &AppState, code: &str, winner: &str) -> Option<Str
         publishable: true,
         indexed: winner.indexed(),
     };
-    Some(
+    Ok(Some(
         rows.iter()
             .filter(|row| row.locale == code)
             .filter_map(|row| translations::version(&original, row))
             .find(|version| version.linked)
-            .map_or_else(|| winner.path(), |version| version.path),
-    )
+            .map_or_else(
+                || MergeTarget::KoreanOnly(winner.path()),
+                |version| MergeTarget::Edition(version.path),
+            ),
+    ))
 }
 
 /// The translated document, with `merges` as the merge list (the
@@ -138,19 +212,64 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
     let query = request.uri().query().map(str::to_owned);
     let target = path_and_query(&request).to_owned();
     let Some((code, key)) = split(&request_path) else {
+        if request_path.starts_with("/en/") {
+            return crate::pages::error::english_response(
+                &state.pages.site,
+                &target,
+                crate::pages::error::EnglishState::NotFound,
+            );
+        }
         return crate::pages::not_found::locale_response(&state.pages.site, &target);
     };
     let locale = Locale::get(code).expect("an edition is a locale");
     let language = locale.info().lang.as_str();
-    // The "no such meme" page is the Korean one: `Content-Language: ko`,
-    // whatever the edition.
-    let missing = || not_found::response(&state.pages.site, &target);
+    // English keeps the requested edition even when a translation is missing.
+    // Other editions retain their established not-found response.
+    let missing = || {
+        if code == "en" {
+            crate::pages::error::english_response(
+                &state.pages.site,
+                &target,
+                crate::pages::error::EnglishState::NotFound,
+            )
+        } else {
+            not_found::response(&state.pages.site, &target)
+        }
+    };
+    let failed = || {
+        if code == "en" {
+            crate::pages::error::english_response(
+                &state.pages.site,
+                &target,
+                crate::pages::error::EnglishState::DetailUnavailable,
+            )
+        } else {
+            crate::pages::error::response(&state.pages.site, &target)
+        }
+    };
 
     let requested_short_id = short_id_from_param(key);
     if let Some(winner) = merges.winner(&requested_short_id) {
         return match merged_target(&state, code, winner).await {
-            Some(path) => moved_permanently_in(&path, query.as_deref(), language),
-            None => missing(),
+            Ok(Some(MergeTarget::Edition(path))) => {
+                moved_permanently_in(&path, query.as_deref(), language)
+            }
+            Ok(Some(MergeTarget::KoreanOnly(path))) if code == "en" => {
+                crate::pages::error::english_response(
+                    &state.pages.site,
+                    &target,
+                    crate::pages::error::EnglishState::KoreanEdition(&path),
+                )
+            }
+            Ok(Some(MergeTarget::KoreanOnly(path))) => {
+                moved_permanently_in(&path, query.as_deref(), language)
+            }
+            Ok(None) => missing(),
+            Err(error) if code == "en" => {
+                tracing::warn!(%error, "translated merged winner read failed");
+                failed()
+            }
+            Err(_) => missing(),
         };
     }
     let target_short_id = CANONICAL_ALIASES
@@ -163,14 +282,14 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         Ok(None) => return missing(),
         Err(error) => {
             tracing::warn!(%error, "translated meme read failed");
-            return crate::pages::error::response(&state.pages.site, &target);
+            return failed();
         }
     };
     let rows = match translations::reviewed(&state.db, &meme.id).await {
         Ok(rows) => rows,
         Err(error) => {
             tracing::warn!(%error, "translations read failed");
-            return crate::pages::error::response(&state.pages.site, &target);
+            return failed();
         }
     };
     let original = Original {
@@ -188,6 +307,13 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
         .find(|row| row.locale == code)
         .filter(|row| translations::version(&original, row).is_some())
     else {
+        if code == "en" && meme.publishable() {
+            return crate::pages::error::english_response(
+                &state.pages.site,
+                &target,
+                crate::pages::error::EnglishState::KoreanEdition(&meme.path()),
+            );
+        }
         return missing();
     };
     let slug = translation.slug(&meme.slug);
@@ -243,7 +369,19 @@ async fn render(
     let discovery = explore::discovery(state).await;
     // The edition gate (02 §4.6), and `detailIndexableFromDiscovery`:
     // listed, or the index was not read.
+    let english_core_under_review = english_core_under_review(
+        code,
+        &meme.short_id,
+        translation.title(),
+        &meme.title,
+        &[
+            translation.summary(),
+            translation.description(),
+            translation.origin(),
+        ],
+    );
     let indexable = edition.indexed
+        && !english_core_under_review
         && discovery
             .as_deref()
             .is_none_or(|ids| ids.contains(&meme.id));
@@ -262,11 +400,15 @@ async fn render(
     let seo = &home_copy::copy(code).seo;
     let copy = super::edition_copy::detail(code);
     let modified = modified_at(meme, translation);
+    let display_title = edition_display_title(code, translation.title(), &meme.title);
+    let display_summary = presentation_prose(code, &meme.short_id, translation.summary());
+    let display_description = presentation_prose(code, &meme.short_id, translation.description());
+    let display_aliases = presentation_aliases(code, &translation.aliases);
     let term = MemeTerm {
-        name: translation.title(),
-        aliases: &translation.aliases,
-        summary: translation.summary(),
-        description: translation.description(),
+        name: display_title,
+        aliases: &display_aliases,
+        summary: &display_summary,
+        description: &display_description,
         path: &canonical,
         category: &meme.category,
         published_at: meme.published_at.as_deref(),
@@ -300,9 +442,10 @@ async fn render(
     let scene = match &scene_video {
         Some(video) if publishable => embed::scene(&embed::Scene {
             content: video,
-            title: translation.title(),
+            title: display_title,
             short_id: &meme.short_id,
-            channel: embed::channel(video, &source_links),
+            channel: embed::channel(video, &source_links)
+                .filter(|name| code != "en" || !contains_non_english_script(name)),
             locale: code,
         }),
         Some(video) => embed::embed(&embed::Embed {
@@ -310,7 +453,7 @@ async fn render(
             fallback_source_url: None,
             fallback_reason: None,
             embedding_allowed: true,
-            title: translation.title(),
+            title: display_title,
             representative: video.is_representative == Some(true),
             category: None,
             origin_year: None,
@@ -336,6 +479,7 @@ async fn render(
         passport: passport::section(passport.as_ref(), code),
         related,
         json_ld,
+        english_core_under_review,
     };
     let locale = Locale::get(code).expect("an edition is a locale");
     html_in(
@@ -428,14 +572,17 @@ fn head(
         .caution
         .as_deref()
         .is_some_and(|caution| !crate::routes::public::js::trim(caution).is_empty());
+    let display_title = edition_display_title(code, translation.title(), &meme.title);
+    let summary = presentation_prose(code, &meme.short_id, translation.summary());
+    let meaning = presentation_prose(code, &meme.short_id, translation.description());
     Head {
-        title: super::seo::edition_title(code, translation.title()),
+        title: super::seo::edition_title(code, display_title),
         description: Some(super::seo::edition_description(
             code,
             &super::seo::EditionDescription {
-                title: translation.title(),
-                summary: translation.summary(),
-                meaning: translation.description(),
+                title: display_title,
+                summary: &summary,
+                meaning: &meaning,
                 origin_year: super::sources::definite_year(meme.origin_year, &meme.year_precision),
                 safety_level: &meme.safety_level,
                 usage_example_count: translation.usage_examples.as_array().map_or(0, Vec::len),
@@ -453,7 +600,7 @@ fn head(
         image: Some(ShareImage {
             url: site.absolute(&format!("{canonical}/opengraph-image?v={version}")),
             mime: None,
-            alt: translation.title().to_owned(),
+            alt: display_title.to_owned(),
         }),
         edition: Some(code),
         ..Head::default()
@@ -463,6 +610,62 @@ fn head(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reported_english_meme_keeps_reviewed_meaning_without_duplicate_provenance() {
+        let value = "After the performance of 'Speed Up Losers' (말달리자).";
+        assert_eq!(
+            presentation_prose("en", "2hcxp8gw", value),
+            "After the performance of 'Speed Up Losers'."
+        );
+        assert_eq!(presentation_prose("ko", "2hcxp8gw", value), value);
+        assert_eq!(
+            presentation_prose("en", "another-id", value),
+            "English wording is under review. See the Korean-language entry."
+        );
+        assert_eq!(
+            presentation_prose("en", "2hcxp8gw", "Arbitrary (한국어)"),
+            "English wording is under review. See the Korean-language entry."
+        );
+        let aliases = [
+            "Mudae reaction".to_owned(),
+            "무대를 뒤집어 놓으셨다".to_owned(),
+        ];
+        assert_eq!(presentation_aliases("en", &aliases).as_ref(), &aliases[..1]);
+        assert_eq!(presentation_aliases("ko", &aliases).as_ref(), &aliases);
+    }
+
+    #[test]
+    fn core_review_state_respects_audited_english_and_preserves_other_editions() {
+        assert!(!english_core_under_review(
+            "en",
+            "2hcxp8gw",
+            "'Totally Turned the Stage Upside Down' (무대를 뒤집어 놓으셨다)",
+            "무대를 뒤집어 놓으셨다",
+            &["A reaction meme.", "After 'Speed Up Losers' (말달리자)."],
+        ));
+        assert!(english_core_under_review(
+            "en",
+            "other",
+            "English",
+            "원문",
+            &["한국어"]
+        ));
+        assert!(english_core_under_review(
+            "en",
+            "other",
+            "English 日本語",
+            "원문",
+            &["English meaning"]
+        ));
+        assert!(!english_core_under_review(
+            "ja",
+            "other",
+            "日本語",
+            "원문",
+            &["한국어"]
+        ));
+    }
 
     #[test]
     fn the_path_names_an_edition_and_one_key() {

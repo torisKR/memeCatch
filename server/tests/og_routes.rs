@@ -163,28 +163,34 @@ select short_id, 'test-og-text-only-' || short_id, '테스트밈', '짧은 설�
        '2026-01-01T00:00:00Z'
 from (values ('ogtxt001', 'approved'), ('ogtxt002', 'pending'),
              ('ogtxt003', 'approved'), ('ogtxt004', 'approved'), ('ogtxt005', 'approved'),
-             ('ogtxt006', 'approved'), ('ogtxt007', 'approved')) v(short_id, status);
+             ('ogtxt006', 'approved'), ('ogtxt007', 'approved'),
+             ('ogtxt008', 'approved'), ('ogtxt009', 'approved'),
+             ('ogtxt010', 'approved'), ('ogtxt011', 'approved')) v(short_id, status);
 insert into public.media_sources
   (platform, external_id, canonical_url, public_status, embeddable, license_code)
 values ('youtube', 'ogtxtvid001', 'https://www.youtube.com/watch?v=ogtxtvid001', 'public', true, 'youtube');
 insert into public.meme_media (meme_id, source_id, source_role, rights_basis, review_state, reviewed_at)
 select m.id, s.id, 'original', 'official_embed', 'approved', now()
 from public.memes m cross join public.media_sources s
-where m.short_id in ('ogtxt001', 'ogtxt003', 'ogtxt004', 'ogtxt005', 'ogtxt007')
+where m.short_id in ('ogtxt001', 'ogtxt003', 'ogtxt004', 'ogtxt005', 'ogtxt007', 'ogtxt008', 'ogtxt009', 'ogtxt010', 'ogtxt011')
   and s.external_id = 'ogtxtvid001';
 insert into public.meme_sources (meme_id, platform, source_url, title)
 select m.id, 'Web', p.url || m.short_id, 'Synthetic evidence'
 from public.memes m cross join (values ('https://news.example.org/og/'), ('https://notes.example.net/og/')) p(url)
-where m.short_id in ('ogtxt001', 'ogtxt003', 'ogtxt004', 'ogtxt005', 'ogtxt007');
+where m.short_id in ('ogtxt001', 'ogtxt003', 'ogtxt004', 'ogtxt005', 'ogtxt007', 'ogtxt008', 'ogtxt009', 'ogtxt010', 'ogtxt011');
 insert into public.meme_contents (meme_id, type, platform, content_id, url, is_representative, availability, moderation_status)
 select id, 'video', 'youtube', 'ogtxtvid001', 'https://www.youtube.com/watch?v=ogtxtvid001', true, 'live', 'approved'
-from public.memes where short_id in ('ogtxt001', 'ogtxt003', 'ogtxt004', 'ogtxt005', 'ogtxt007');
+from public.memes where short_id in ('ogtxt001', 'ogtxt003', 'ogtxt004', 'ogtxt005', 'ogtxt007', 'ogtxt008', 'ogtxt009', 'ogtxt010', 'ogtxt011');
 insert into public.meme_translations
   (meme_id, locale, localized_slug, title, summary, description, origin, status,
    source_updated_at, provider, model, reviewed_at, reviewed_by)
 select m.id, 'en', 'test-og-text-only-' || m.short_id, v.title, v.summary,
-       case when m.short_id = 'ogtxt007' then 'Short' else repeat('Synthetic description. ', 20) end,
-       case when m.short_id = 'ogtxt007' then 'Brief' else repeat('Synthetic origin. ', 5) end, 'reviewed',
+       case when m.short_id = 'ogtxt007' then 'Short'
+            when m.short_id = 'ogtxt009' then repeat('Synthetic description. ', 20) || '원문'
+            else repeat('Synthetic description. ', 20) end,
+       case when m.short_id = 'ogtxt007' then 'Brief'
+            when m.short_id = 'ogtxt010' then repeat('Synthetic origin. ', 5) || '원문'
+            else repeat('Synthetic origin. ', 5) end, 'reviewed',
        case when m.short_id = 'ogtxt003' then m.updated_at - interval '1 day' else m.updated_at end,
        'test', 'test', now(), 'a1000000-0000-4000-8000-00000000ffff'
 from public.memes m
@@ -193,7 +199,11 @@ join (values ('ogtxt001', 'Test meme', 'A short explanation.'),
              ('ogtxt004', 'Mixed test meme (원문)', 'A short explanation.'),
              ('ogtxt005', 'Test meme', 'A short explanation. 원문'),
              ('ogtxt006', 'Nonpublishable test meme', 'A short explanation.'),
-             ('ogtxt007', 'Thin test meme', 'A short explanation.')) v(short_id, title, summary)
+             ('ogtxt007', 'Thin test meme', 'A short explanation.'),
+             ('ogtxt008', 'Test meme\u{0658}', 'A short explanation.'),
+             ('ogtxt009', 'Test meme', 'A short explanation.'),
+             ('ogtxt010', 'Test meme', 'A short explanation.'),
+             ('ogtxt011', 'Test meme (테스트밈)', 'A short explanation.')) v(short_id, title, summary)
 on m.short_id = v.short_id;
 ";
 const OG_TEXT_CLEAN: &str = "
@@ -260,6 +270,22 @@ async fn eligible_embed_only_rows_draw_text_without_fetching_photos_and_other_ro
     let nonpublishable = request(app, "GET", "/memes/ogtxt006/opengraph-image-k2cx9c", None).await;
     let nonpublishable_en = request(app, "GET", "/en/memes/ogtxt006/opengraph-image", None).await;
     let thin_en = request(app, "GET", "/en/memes/ogtxt007/opengraph-image", None).await;
+    let foreign_mark = request(app, "GET", "/en/memes/ogtxt008/opengraph-image", None).await;
+    let mixed_description = request(app, "GET", "/en/memes/ogtxt009/opengraph-image", None).await;
+    let mixed_origin = request(app, "GET", "/en/memes/ogtxt010/opengraph-image", None).await;
+    let duplicate_suffix = request(app, "GET", "/en/memes/ogtxt011/opengraph-image", None).await;
+    let mut review_pages = Vec::new();
+    for id in ["ogtxt008", "ogtxt009", "ogtxt010", "ogtxt011"] {
+        review_pages.push(
+            request(
+                app,
+                "GET",
+                &format!("/en/memes/{id}-test-og-text-only-{id}"),
+                None,
+            )
+            .await,
+        );
+    }
     og_text_sql(&db, OG_TEXT_CLEAN).await;
 
     assert_eq!(
@@ -333,9 +359,30 @@ async fn eligible_embed_only_rows_draw_text_without_fetching_photos_and_other_ro
         unapproved.header("cache-control"),
         Some("public, max-age=0, must-revalidate")
     );
-    for answer in [&mixed_title, &mixed_summary] {
+    for answer in [
+        &mixed_title,
+        &mixed_summary,
+        &foreign_mark,
+        &mixed_description,
+        &mixed_origin,
+        &duplicate_suffix,
+    ] {
         assert_eq!(answer.header("cache-control"), Some("no-store"));
     }
+    // All four are public, sufficiently deep reviewed rows, not missing
+    // records. The first three have core wording awaiting English review;
+    // the final one is clean on the page after suffix removal but intentionally
+    // keeps the conservative generic image.
+    for page in &review_pages[..3] {
+        assert_eq!(page.status, StatusCode::OK);
+        let html = String::from_utf8_lossy(&page.body);
+        assert!(html.contains(">English wording under review</span>"));
+        assert!(html.contains(r#"<meta name="robots" content="noindex, follow">"#));
+    }
+    assert_eq!(review_pages[3].status, StatusCode::OK);
+    let suffix_page = String::from_utf8_lossy(&review_pages[3].body);
+    assert!(suffix_page.contains(">Test meme</h1>"));
+    assert!(!suffix_page.contains(">English wording under review</span>"));
     for answer in [
         unapproved_en,
         stale,
@@ -343,6 +390,10 @@ async fn eligible_embed_only_rows_draw_text_without_fetching_photos_and_other_ro
         mixed_summary,
         nonpublishable_en,
         thin_en,
+        foreign_mark,
+        mixed_description,
+        mixed_origin,
+        duplicate_suffix,
     ] {
         assert_eq!(answer.status, StatusCode::OK);
         assert_eq!(answer.header("content-language"), Some("en"));

@@ -25,6 +25,7 @@ use super::publication_export::{PUBLIC_STATUSES, depth_embeds, parse_rows};
 use super::{js, js_date};
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::pages::content_depth::{self, ContentRow, DepthInput, LocalizedText, SourceRow};
+use crate::pages::i18n::{edition_display_text, edition_display_title};
 use crate::pages::labels::SafetyLevel;
 use crate::pages::meme_card::CardMeme;
 
@@ -206,6 +207,18 @@ pub struct LocalizedMeme {
     pub card: CardMeme,
 }
 
+impl LocalizedMeme {
+    /// Reviewed storage remains unchanged; the English presentation does not
+    /// repeat the Korean title or expose unresolved Korean wording.
+    pub(crate) fn display_title(&self, code: &str) -> &str {
+        edition_display_title(code, &self.title, &self.original_title)
+    }
+
+    pub(crate) fn display_summary(&self, code: &str) -> &str {
+        edition_display_text(code, &self.summary)
+    }
+}
+
 fn translation_is_indexable(
     status: &str,
     source_revision: &str,
@@ -267,6 +280,8 @@ impl TranslationRow {
             .as_deref()
             .map(js::trim)
             .unwrap_or_default();
+        let display_title = edition_display_title(locale, &self.title, &meme.title).to_owned();
+        let display_summary = edition_display_text(locale, &self.summary).to_owned();
         Some(LocalizedMeme {
             slug: if localized_slug.is_empty() {
                 self.memes.slug
@@ -274,8 +289,8 @@ impl TranslationRow {
                 localized_slug.to_owned()
             },
             short_id: self.memes.short_id.clone(),
-            title: self.title.clone(),
-            summary: self.summary.clone(),
+            title: self.title,
+            summary: self.summary,
             description: self.description,
             origin: self.origin,
             usage_note: self.usage_note,
@@ -285,8 +300,8 @@ impl TranslationRow {
                 category: self.memes.category,
                 short_id: self.memes.short_id.clone(),
                 slug: String::new(),
-                title: self.title.clone(),
-                summary: self.summary.clone(),
+                title: display_title,
+                summary: display_summary,
                 safety_level: self
                     .memes
                     .safety_level
@@ -651,6 +666,46 @@ mod tests {
             listed.translation_updated_at,
             "2026-05-03T04:05:06.789012+00:00"
         );
+    }
+
+    #[test]
+    fn english_card_presentation_keeps_raw_translation_and_original_provenance() {
+        let listed = row(|value| {
+            value["title"] = json!("Clear English name (제목)");
+            value["summary"] = json!("English meaning with 제목");
+        })
+        .into_listed("en")
+        .unwrap();
+
+        assert_eq!(listed.title, "Clear English name (제목)");
+        assert_eq!(listed.summary, "English meaning with 제목");
+        assert_eq!(listed.original_title, "제목");
+        assert_eq!(listed.display_title("en"), "Clear English name");
+        assert_eq!(listed.card.title, listed.display_title("en"));
+        assert_eq!(
+            listed.display_summary("en"),
+            "English wording is under review. See the Korean-language entry."
+        );
+        assert_eq!(listed.card.summary, listed.display_summary("en"));
+        assert_eq!(listed.slug, "en-slug");
+        assert_eq!(listed.sources.len(), 2);
+
+        let unresolved = row(|value| value["title"] = json!("다른 문구"))
+            .into_listed("en")
+            .unwrap();
+        assert_eq!(unresolved.card.title, "English title under review");
+        assert_eq!(unresolved.title, "다른 문구");
+        assert_eq!(unresolved.original_title, "제목");
+
+        let other = row(|value| {
+            value["locale"] = json!("ja");
+            value["title"] = json!("Japanese title (제목)");
+            value["summary"] = json!("Japanese summary with 제목");
+        })
+        .into_listed("ja")
+        .unwrap();
+        assert_eq!(other.card.title, other.title);
+        assert_eq!(other.card.summary, other.summary);
     }
 
     #[test]

@@ -20,6 +20,13 @@
 # misc
 .DS_Store
 *.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+.netrc
 
 # debug
 npm-debug.log*

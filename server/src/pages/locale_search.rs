@@ -1,8 +1,8 @@
 //! `GET /{locale}/search` (`app/[locale]/search/page.tsx`): the Korean
 //! search plus title and alias matches in the English edition.
-//! A result with a reviewed translation (`getLocalizedSearchMemesResult`)
-//! is that translation's card; any other is the Korean card, marked as the
-//! Korean original. Never indexed.
+//! A reviewed translation is shown as its localized card. English shows
+//! only reviewed English overlays; other editions retain their labeled
+//! Korean-language fallback. Never indexed.
 //!
 //! The box, the suggestions and the in-place body are B2's (`search.rs`,
 //! `ui/search-page.js`), with the edition's copy and its own body route
@@ -123,6 +123,12 @@ fn offers_original(query: &str, results: usize, localized: Option<usize>) -> boo
     !query.is_empty() && results > 0 && localized == Some(0)
 }
 
+/// English does not show an untranslated Korean-language card, including
+/// autocomplete and trending suggestions.
+fn shows_card(code: &str, has_translation: bool) -> bool {
+    code != "en" || has_translation
+}
+
 struct Body {
     results: usize,
     trending_titles: Vec<String>,
@@ -144,6 +150,9 @@ fn destination<'a>(
 }
 
 fn cell(code: &str, copy: &Copy, item: &Item, translation: Option<&LocalizedMeme>) -> Markup {
+    if !shows_card(code, translation.is_some()) {
+        return html! {};
+    }
     let (meme, href) = destination(code, item, translation);
     let card = meme_card::card_priority(meme, Some(&href), false, code);
     html! {
@@ -179,12 +188,19 @@ async fn translations(
         .ok()
 }
 
+struct Lookup {
+    results: Vec<Item>,
+    translated: Option<HashMap<String, LocalizedMeme>>,
+    /// Korean-language matches before removing untranslated English cards.
+    original_matches: usize,
+}
+
 async fn lookup(
     state: &AppState,
     code: &'static str,
     query: &str,
     trending: &[Item],
-) -> Option<(Vec<Item>, Option<HashMap<String, LocalizedMeme>>)> {
+) -> Option<Lookup> {
     let mut originals = if query.is_empty() {
         Vec::new()
     } else {
@@ -200,12 +216,18 @@ async fn lookup(
         search::english_matches(&state.db, query)
             .await
             .inspect_err(|error| tracing::warn!(%error, "English title lookup failed"))
-            .unwrap_or_default()
+            .ok()?
     } else {
         Vec::new()
     };
     let all: Vec<&Item> = results.iter().chain(&originals).chain(trending).collect();
     let translated = translations(state, code, &all).await;
+    if code == "en" && translated.is_none() {
+        // An unreadable translation catalogue is not proof of no English
+        // matches, and must never cause Korean-language fallback.
+        return None;
+    }
+    let original_matches = originals.len();
     // A rejected translation must never cause its original to appear for an English-only match.
     let reviewed = |item: &Item| {
         translated
@@ -213,14 +235,16 @@ async fn lookup(
             .is_some_and(|map| map.contains_key(&item.meme.short_id))
     };
     results.retain(reviewed);
-    if code == "en" {
-        originals.sort_by_key(|item| !reviewed(item));
-    }
+    originals.retain(|item| shows_card(code, reviewed(item)));
     results.extend(originals);
     let mut seen = std::collections::HashSet::new();
     results.retain(|item| seen.insert(item.key()));
     results.truncate(search::LIMIT);
-    Some((results, translated))
+    Some(Lookup {
+        results,
+        translated,
+        original_matches,
+    })
 }
 
 pub async fn english_suggestions(State(state): State<AppState>, request: Request) -> Response {
@@ -228,29 +252,49 @@ pub async fn english_suggestions(State(state): State<AppState>, request: Request
     if query.is_empty() || query.encode_utf16().count() > 64 {
         return axum::Json(json!([])).into_response();
     }
-    let Some((results, translations)) = lookup(&state, "en", &query, &[]).await else {
-        return StatusCode::SERVICE_UNAVAILABLE.into_response();
+    let Some(Lookup {
+        results,
+        translated: Some(translations),
+        ..
+    }) = lookup(&state, "en", &query, &[]).await
+    else {
+        return (
+            StatusCode::SERVICE_UNAVAILABLE,
+            [(axum::http::header::CACHE_CONTROL, "no-store")],
+        )
+            .into_response();
     };
     let items = results
         .iter()
-        .take(6)
-        .map(|item| {
-            let translation = translations
-                .as_ref()
-                .and_then(|map| map.get(&item.meme.short_id));
-            let (meme, href) = destination("en", item, translation);
-            json!({ "short_id": meme.short_id, "title": meme.title, "summary": meme.summary,
-                "category": meme.category, "href": href })
+        .filter_map(|item| {
+            // Do not disclose a Korean-language title/summary as an English
+            // suggestion even if a caller passes an untranslated candidate.
+            let translation = translations.get(&item.meme.short_id)?;
+            let (meme, href) = destination("en", item, Some(translation));
+            Some(json!({
+                "short_id": meme.short_id, "title": translation.display_title("en"),
+                "summary": translation.display_summary("en"), "category": meme.category,
+                "href": href
+            }))
         })
+        .take(6)
         .collect::<Vec<_>>();
     axum::Json(items).into_response()
 }
 
 async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body> {
     let trending = search::trending(&state.db).await;
-    let (results, translated) = lookup(state, code, query, &trending).await?;
+    let Lookup {
+        results,
+        translated,
+        original_matches,
+    } = lookup(state, code, query, &trending).await?;
     let empty = HashMap::new();
     let by_id = translated.as_ref().unwrap_or(&empty);
+    let visible_trending: Vec<_> = trending
+        .iter()
+        .filter(|item| shows_card(code, by_id.contains_key(&item.meme.short_id)))
+        .collect();
     let localized_results = translated.as_ref().map(|items| {
         results
             .iter()
@@ -264,7 +308,32 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
     } else {
         None
     };
-    let needs_fallback = query.is_empty() || (results.is_empty() && guide.is_none());
+    let offer_original = offers_original(
+        query,
+        if code == "en" {
+            original_matches
+        } else {
+            results.len()
+        },
+        localized_results,
+    );
+    let (recovery_eyebrow, recovery_title, recovery_description, recovery_link) = if code == "en" {
+        (
+            "English translation unavailable",
+            "No reviewed English translation available",
+            "Matching Korean-language entries were found, but no current reviewed English translation was found for these matches.",
+            "Browse Korean-language archive",
+        )
+    } else {
+        (
+            explore.eyebrow.as_str(),
+            explore.empty_title.as_str(),
+            explore.empty_description.as_str(),
+            explore.original_explore.as_str(),
+        )
+    };
+    let needs_fallback =
+        query.is_empty() || (results.is_empty() && guide.is_none() && !offer_original);
     let cell = |item: &Item| cell(code, copy, item, by_id.get(&item.meme.short_id));
     let markup = html! {
         @if let Some(guide) = guide { (guide) }
@@ -282,21 +351,21 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
                 }
             }
         }
-        @if offers_original(query, results.len(), localized_results) {
+        @if offer_original {
             (search::status_panel(
                 Tone::Waiting,
                 false,
-                &explore.eyebrow,
-                &explore.empty_title,
-                &explore.empty_description,
+                recovery_eyebrow,
+                recovery_title,
+                recovery_description,
                 html! {
                     div class="flex flex-wrap gap-3" {
-                        a href="/explore" data-localized-search-original-action="true" class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-sm font-bold transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" { (explore.original_explore) }
+                        a href="/explore" data-localized-search-original-action="true" class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-sm font-bold transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" { (recovery_link) }
                     }
                 },
             ))
         }
-        @if !query.is_empty() && results.is_empty() {
+        @if !query.is_empty() && results.is_empty() && !offer_original {
             (search::status_panel(
                 Tone::Missing,
                 true,
@@ -306,27 +375,27 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
                 search::submit_link(query, &copy.submit.replace("{query}", query)),
             ))
         }
-        @if needs_fallback && trending.len() >= MIN_LISTING {
+        @if needs_fallback && visible_trending.len() >= MIN_LISTING {
             section aria-labelledby="search-trending" class="mt-8" {
                 div class="archive-head" {
                     h2 id="search-trending" class="text-xl font-bold" { (copy.trending_title) }
                     (crate::pages::kit::deck_button(code))
                 }
                 ul class=(GRID) {
-                    @for item in trending.iter().take(FALLBACK_CARDS) { (cell(item)) }
+                    @for item in visible_trending.iter().take(FALLBACK_CARDS) { (cell(item)) }
                 }
             }
         }
     };
     Some(Body {
         results: results.len(),
-        trending_titles: trending
+        trending_titles: visible_trending
             .iter()
             .map(|item| {
                 by_id
                     .get(&item.meme.short_id)
-                    .map_or(&item.meme.title, |m| &m.title)
-                    .clone()
+                    .map_or(item.meme.title.as_str(), |m| m.display_title(code))
+                    .to_owned()
             })
             .collect(),
         markup,
@@ -342,6 +411,13 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     };
     let query = search::query_of(request.uri().query());
     let Some(body) = body(&state, code, &query).await else {
+        if code == "en" {
+            return super::error::english_response(
+                &state.pages.site,
+                super::path_and_query(&request),
+                super::error::EnglishState::SearchUnavailable,
+            );
+        }
         return super::error::response(&state.pages.site, super::path_and_query(&request));
     };
     let copy = &COPY[code];
@@ -387,6 +463,11 @@ pub async fn body_fragment(State(state): State<AppState>, request: Request) -> R
     let query = search::query_of(request.uri().query());
     match body(&state, code, &query).await {
         Some(body) => search::fragment(body.results, body.markup),
+        None if code == "en" => (
+            StatusCode::SERVICE_UNAVAILABLE,
+            [(axum::http::header::CACHE_CONTROL, "no-store")],
+        )
+            .into_response(),
         None => StatusCode::SERVICE_UNAVAILABLE.into_response(),
     }
 }
@@ -409,6 +490,15 @@ mod tests {
         assert_eq!(copy.summary("a{count}", 1), "1 result for “a{count}”.");
         assert_eq!(copy.summary("a{count}", 2), "2 results for “a{count}”.");
         assert_eq!(COPY["ja"].summary("x", 1), "「x」の検索結果 1件");
+    }
+
+    #[test]
+    fn english_results_and_trending_require_a_reviewed_overlay() {
+        assert!(!shows_card("en", false));
+        assert!(shows_card("en", true));
+        assert!(shows_card("ja", false));
+        assert!(shows_card("zh", false));
+        assert!(shows_card("zh-tw", false));
     }
 
     #[test]

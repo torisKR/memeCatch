@@ -22,7 +22,7 @@ use super::document::{self, Head, ShareImage};
 use super::explore::{self, Item};
 use super::home::edition::EDITIONS;
 use super::home::localized;
-use super::i18n::Locale;
+use super::i18n::{Locale, contains_non_english_script};
 use super::meme_card::{self, MIN_LISTING};
 use super::search::{self, GRID, Tone};
 use super::{DYNAMIC_PAGE_CACHE, html_in, path_and_query};
@@ -114,6 +114,41 @@ impl Copy {
                 .replace("{count}", &count.to_string())
                 .replace("{query}", query)
         }
+    }
+
+    /// Keep the user's actual input and lookup intact, but do not repeat
+    /// foreign-script input as ordinary English result/submit copy.
+    fn display_summary(&self, code: &str, query: &str, count: usize) -> String {
+        if code == "en" && contains_non_english_script(query) {
+            if count == 1 {
+                "1 result.".to_owned()
+            } else {
+                format!("{count} results.")
+            }
+        } else {
+            self.summary(query, count)
+        }
+    }
+
+    fn display_submit(&self, code: &str, query: &str) -> String {
+        if code == "en" && contains_non_english_script(query) {
+            "Submit this meme".to_owned()
+        } else {
+            self.submit.replace("{query}", query)
+        }
+    }
+}
+
+/// Preserve the exact query when the visitor explicitly chooses Korean
+/// search. Non-English editions retain the established archive link.
+fn original_search_destination(code: &str, query: &str) -> String {
+    if code == "en" {
+        format!(
+            "/search?q={}",
+            crate::routes::public::js::encode_uri_component(query)
+        )
+    } else {
+        "/explore".to_owned()
     }
 }
 
@@ -322,7 +357,7 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
             "English translation unavailable",
             "No reviewed English translation available",
             "Matching Korean-language entries were found, but no current reviewed English translation was found for these matches.",
-            "Browse Korean-language archive",
+            "Search Korean-language entries",
         )
     } else {
         (
@@ -340,7 +375,7 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
         @if !query.is_empty() && !results.is_empty() {
             section aria-label=(copy.result_section) class="mt-8" {
                 div class="archive-head" {
-                    p class="ph-no-capture text-base text-muted" { (copy.summary(query, results.len())) }
+                    p class="ph-no-capture text-base text-muted" { (copy.display_summary(code, query, results.len())) }
                     @if results.len() > 1 { (crate::pages::kit::deck_button(code)) }
                 }
                 // `TrackedBlock`: ui/page.js reports the card followed.
@@ -360,7 +395,7 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
                 recovery_description,
                 html! {
                     div class="flex flex-wrap gap-3" {
-                        a href="/explore" data-localized-search-original-action="true" class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-sm font-bold transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" { (recovery_link) }
+                        a href=(original_search_destination(code, query)) data-localized-search-original-action="true" class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-sm font-bold transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" { (recovery_link) }
                     }
                 },
             ))
@@ -372,7 +407,7 @@ async fn body(state: &AppState, code: &'static str, query: &str) -> Option<Body>
                 &copy.no_result_label,
                 &copy.no_result_title,
                 &copy.no_result_description,
-                search::submit_link(query, &copy.submit.replace("{query}", query)),
+                search::submit_link(query, &copy.display_submit(code, query)),
             ))
         }
         @if needs_fallback && visible_trending.len() >= MIN_LISTING {
@@ -490,6 +525,40 @@ mod tests {
         assert_eq!(copy.summary("a{count}", 1), "1 result for “a{count}”.");
         assert_eq!(copy.summary("a{count}", 2), "2 results for “a{count}”.");
         assert_eq!(COPY["ja"].summary("x", 1), "「x」の検索結果 1件");
+    }
+
+    #[test]
+    fn english_foreign_script_query_is_not_repeated_in_ordinary_copy() {
+        let copy = &COPY["en"];
+        for query in ["카드", "English (한국어)", "㉠", "English 日本語"] {
+            assert_eq!(copy.display_summary("en", query, 1), "1 result.");
+            assert_eq!(copy.display_summary("en", query, 2), "2 results.");
+            assert_eq!(copy.display_submit("en", query), "Submit this meme");
+        }
+        assert_eq!(
+            copy.display_summary("en", "Edition art1", 1),
+            "1 result for “Edition art1”."
+        );
+        assert_eq!(copy.display_submit("en", "zzzqqq"), "Submit “zzzqqq”");
+        assert_eq!(
+            COPY["ja"].display_summary("ja", "밈", 1),
+            COPY["ja"].summary("밈", 1)
+        );
+        assert_eq!(
+            COPY["ja"].display_submit("ja", "밈"),
+            COPY["ja"].submit.replace("{query}", "밈")
+        );
+
+        let query = "밈 & /?";
+        assert_eq!(
+            original_search_destination("en", query),
+            "/search?q=%EB%B0%88%20%26%20%2F%3F"
+        );
+        assert_eq!(original_search_destination("ja", query), "/explore");
+        let link = search::submit_link(query, &copy.display_submit("en", query)).into_string();
+        assert!(link.contains(r#"href="/submit?name=%EB%B0%88%20%26%20%2F%3F""#));
+        assert!(link.contains(">Submit this meme<"));
+        assert!(!link.contains("밈"));
     }
 
     #[test]

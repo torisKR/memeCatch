@@ -58,13 +58,13 @@ assert.deepEqual(
 );
 
 const validTranslation = {
-  title: "King-bat-ne (킹받네)",
+  title: "King-bat-ne",
   summary: "A playful way to say something is infuriating.",
   description: "A sufficiently complete localized explanation.",
   origin: "The origin remains uncertain in the Korean source.",
   usage_note: "Use it casually among friends.",
   caution: "Avoid it in formal settings.",
-  aliases: ["king-bat-ne"],
+  aliases: ["king-bat-ne reaction"],
   usage_examples: [{ situation: "Chat", text: "That is so king-bat-ne." }],
 };
 assert.deepEqual(parseStrictTranslation(JSON.stringify(validTranslation)), validTranslation);
@@ -724,7 +724,7 @@ assert.equal(decodedInsertPayload.source_snapshot_hash, snapshotHash);
 assert.deepEqual(decodedInsertPayload.source_aliases, sourceMeme.aliases);
 assert.deepEqual(decodedInsertPayload.source_usage_examples, sourceMeme.usage_examples);
 assert.equal(decodedInsertPayload.provider, "mlx");
-assert.equal(decodedInsertPayload.prompt_version, 11);
+assert.equal(decodedInsertPayload.prompt_version, 12);
 const customProvenanceSql = buildAtomicInsertSql({
   meme: { ...sourceMeme, source_snapshot: snapshot, source_snapshot_hash: snapshotHash },
   locale: "en",

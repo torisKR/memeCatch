@@ -19,8 +19,8 @@ use crate::AppState;
 use crate::auth::resolve_session;
 use crate::routes::plus::{self, CHECKOUT_PATH, Membership, SIGN_IN_TO_CHECKOUT};
 
-const TITLE: &str = "MemeCatch Plus — 광고 없이, 워터마크 없이";
-const DESCRIPTION: &str = "밈캐치의 사전·검색은 계속 무료입니다. MemeCatch Plus는 광고 없는 화면과 워터마크 없는 밈 카드를 원하는 분을 위한 월 구독입니다.";
+const TITLE: &str = "MemeCatch Plus — 광고 없이, 워터마크 없는 HD 밈 카드";
+const DESCRIPTION: &str = "밈캐치의 사전·검색은 계속 무료입니다. MemeCatch Plus는 광고 없는 화면, 워터마크 없는 HD 밈 카드와 시간당 60회 내보내기를 제공하는 월 구독입니다.";
 /// Groble's "주문조회": a buyer's payments, where a subscription is ended.
 const ORDERS_URL: &str = "https://www.groble.im/account/purchases";
 const REFUND_URL: &str = "https://www.groble.im/legal/refund";
@@ -237,7 +237,7 @@ fn main(viewer: &Viewer, price: Option<u32>, returned: bool, ads_live: bool) -> 
         main class="mx-auto max-w-site px-4 pb-16 pt-10" {
             div class="max-w-3xl" {
                 p class="text-sm font-semibold text-accent-text" { "MemeCatch Plus" }
-                h1 class="page-title" { "광고 없이, 워터마크 없이" }
+                h1 class="page-title" { "광고 없이, 워터마크 없는 HD 밈 카드" }
                 p class="page-lede" { "사전과 검색은 계속 무료예요." }
                 (panel(viewer, price, returned))
                 (compare::section(ads_live, member))

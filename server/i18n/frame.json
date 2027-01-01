@@ -1153,7 +1153,14 @@
    "download": "다운로드",
    "downloading": "만드는 중…",
    "watermarkNote": "저장한 카드에는 catchmeme.com 표시가 들어가요.",
-   "failed": "저장에 실패했어요. 다시 시도해 주세요."
+   "failed": "저장에 실패했어요. 다시 시도해 주세요.",
+   "quality": "화질",
+   "standard": "기본",
+   "hd": "HD · Plus",
+   "qualityNote": "무료: 시간당 30회. Plus: 시간당 60회 + HD (카드 1600×840, 스토리 1440×2560).",
+   "plusDetails": "Plus 혜택 보기",
+   "plusRequired": "HD는 Plus 혜택이에요. 기본 화질을 선택하거나 Plus 혜택을 확인해 주세요.",
+   "quotaReached": "시간당 내보내기 한도에 도달했어요. 잠시 후 다시 시도해 주세요."
   },
   "en": {
    "open": "Export card",
@@ -1169,7 +1176,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "ja": {
    "open": "カード書き出し",
@@ -1185,7 +1199,14 @@
    "download": "ダウンロード",
    "downloading": "作成中…",
    "watermarkNote": "保存したカードにはcatchmeme.comの表示が入ります。",
-   "failed": "書き出しに失敗しました。もう一度お試しください。"
+   "failed": "書き出しに失敗しました。もう一度お試しください。",
+   "quality": "画質",
+   "standard": "標準",
+   "hd": "HD · Plus",
+   "qualityNote": "無料：1時間に30回。Plus：1時間に60回＋HD（カード1600×840、ストーリー1440×2560）。",
+   "plusDetails": "Plusの特典",
+   "plusRequired": "HDはPlusの特典です。標準画質を選ぶか、Plusの特典をご確認ください。",
+   "quotaReached": "1時間の書き出し上限に達しました。時間をおいて再試行してください。"
   },
   "zh": {
    "open": "导出卡片",
@@ -1201,7 +1222,14 @@
    "download": "下载",
    "downloading": "生成中…",
    "watermarkNote": "导出的卡片会带有 catchmeme.com 标记。",
-   "failed": "导出失败，请重试。"
+   "failed": "导出失败，请重试。",
+   "quality": "画质",
+   "standard": "标准",
+   "hd": "HD · Plus",
+   "qualityNote": "免费：每小时30次。Plus：每小时60次＋高清（卡片1600×840，故事1440×2560）。",
+   "plusDetails": "Plus 权益",
+   "plusRequired": "高清是 Plus 权益，请选择标准画质或查看 Plus 权益。",
+   "quotaReached": "已达到每小时导出上限，请稍后重试。"
   },
   "zh-tw": {
    "open": "导出卡片",
@@ -1217,7 +1245,14 @@
    "download": "下载",
    "downloading": "生成中…",
    "watermarkNote": "导出的卡片会带有 catchmeme.com 标记。",
-   "failed": "导出失败，请重试。"
+   "failed": "导出失败，请重试。",
+   "quality": "畫質",
+   "standard": "標準",
+   "hd": "HD · Plus",
+   "qualityNote": "免費：每小時30次。Plus：每小時60次＋高畫質（卡片1600×840、限時動態1440×2560）。",
+   "plusDetails": "Plus 權益",
+   "plusRequired": "高畫質是 Plus 權益，請選擇標準畫質或查看 Plus 權益。",
+   "quotaReached": "已達每小時匯出上限，請稍後再試。"
   },
   "th": {
    "open": "Export card",
@@ -1233,7 +1268,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "vi": {
    "open": "Export card",
@@ -1249,7 +1291,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "mn": {
    "open": "Export card",
@@ -1265,7 +1314,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "id": {
    "open": "Export card",
@@ -1281,7 +1337,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "ar": {
    "open": "Export card",
@@ -1297,7 +1360,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "ru": {
    "open": "Export card",
@@ -1313,7 +1383,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "es": {
    "open": "Export card",
@@ -1329,7 +1406,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "de": {
    "open": "Export card",
@@ -1345,7 +1429,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "fr": {
    "open": "Export card",
@@ -1361,7 +1452,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "it": {
    "open": "Export card",
@@ -1377,7 +1475,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "pt": {
    "open": "Export card",
@@ -1393,7 +1498,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "tr": {
    "open": "Export card",
@@ -1409,7 +1521,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "ms": {
    "open": "Export card",
@@ -1425,7 +1544,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   },
   "hi": {
    "open": "Export card",
@@ -1441,7 +1567,14 @@
    "download": "Download",
    "downloading": "Rendering…",
    "watermarkNote": "Exports include a catchmeme.com mark.",
-   "failed": "Export failed. Please try again."
+   "failed": "Export failed. Please try again.",
+   "quality": "Quality",
+   "standard": "Standard",
+   "hd": "HD · Plus",
+   "qualityNote": "Free: 30 attempts/hour. Plus: 60 attempts/hour + HD (card 1600×840, story 1440×2560).",
+   "plusDetails": "Plus benefits",
+   "plusRequired": "HD is a Plus benefit. Try Standard or see Plus benefits.",
+   "quotaReached": "You have reached your hourly export limit. Try again later."
   }
  }
 }

@@ -2472,7 +2472,7 @@ document.addEventListener("keydown", (event) => {
         const IDLE = ["border-border", "bg-surface", "text-text-muted"];
         const SEO_LOCALES = new Set(["en", "ja", "zh", "zh-tw"]);
         const shortId = opener.dataset.export;
-        const state = { template: "classic", format: "card", busy: false, error: false };
+        const state = { template: "classic", format: "card", quality: "standard", busy: false, error: null };
         let panel = null;
         let failure = null;
         let objectUrl = null;
@@ -2497,8 +2497,9 @@ document.addEventListener("keydown", (event) => {
             }
             mark("[data-export-template]", "exportTemplate", state.template);
             mark("[data-export-format]", "exportFormat", state.format);
+            mark("[data-export-quality]", "exportQuality", state.quality);
             const download = panel.querySelector("[data-export-download]");
-            failure.textContent = text.failed;
+            failure.textContent = text[state.error] ?? text.failed;
             if (state.error)
                 download.before(failure);
             else
@@ -2508,29 +2509,37 @@ document.addEventListener("keydown", (event) => {
         };
         const download = async () => {
             state.busy = true;
-            state.error = false;
+            state.error = null;
+            const { template, format, quality } = state;
             render();
             try {
-                const query = new URLSearchParams({ template: state.template, format: state.format });
+                const query = new URLSearchParams({ template, format });
+                if (quality === "hd")
+                    query.set("quality", "hd");
                 const locale = opener.dataset.exportLocale;
                 if (SEO_LOCALES.has(locale))
                     query.set("locale", locale);
                 const response = await fetch(`/memes/${shortId}/export?${query}`, { cache: "no-store" });
-                if (!response.ok)
-                    throw new Error(`export ${response.status}`);
+                if (!response.ok) {
+                    const denied = await response.json().catch(() => null);
+                    state.error = response.status === 403 && denied?.error === "plus_required"
+                        ? "plusRequired"
+                        : response.status === 429 && denied?.error === "rate_limited" ? "quotaReached" : "failed";
+                    return;
+                }
                 const blob = await response.blob();
                 if (objectUrl)
                     URL.revokeObjectURL(objectUrl);
                 objectUrl = URL.createObjectURL(blob);
                 const link = document.createElement("a");
                 link.href = objectUrl;
-                link.download = `memecatch-${shortId}-${state.template}-${state.format}.png`;
+                link.download = `memecatch-${shortId}-${template}-${format}${quality === "hd" ? "-hd" : ""}.png`;
                 document.body.append(link);
                 link.click();
                 link.remove();
             }
             catch {
-                state.error = true;
+                state.error = "failed";
             }
             finally {
                 state.busy = false;
@@ -2542,13 +2551,15 @@ document.addEventListener("keydown", (event) => {
             failure = panel.querySelector("[data-export-error]");
             panel.addEventListener("click", (event) => {
                 const target = event.target instanceof Element ? event.target : null;
-                const choice = target?.closest("[data-export-template], [data-export-format]");
+                const choice = target?.closest("[data-export-template], [data-export-format], [data-export-quality]");
                 if (choice) {
-                    state.error = false;
+                    state.error = null;
                     if (choice.dataset.exportTemplate)
                         state.template = choice.dataset.exportTemplate;
-                    else
+                    else if (choice.dataset.exportFormat)
                         state.format = choice.dataset.exportFormat;
+                    else
+                        state.quality = choice.dataset.exportQuality;
                     render();
                 }
                 else if (target?.closest("[data-export-close]")) {

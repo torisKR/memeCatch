@@ -172,4 +172,49 @@ if [[ "$denied" != *"permission denied for schema extensions"* ]]; then
 fi
 echo "ok - extensions: without 20261124090400 anon gets permission denied for schema extensions"
 
+# This script owns a disposable, freshly migrated container. Simulate a
+# membership schema outage only within a rollback-only transaction in that
+# container. Standard still counts one Free attempt; HD must spend none.
+expect 'quality reservation grant is only authenticated (not anon)' 't' \
+  "select has_function_privilege('authenticated', 'public.reserve_meme_export_for_quality(boolean)', 'execute')
+      and not has_function_privilege('anon', 'public.reserve_meme_export_for_quality(boolean)', 'execute')"
+expect 'outage fixture begins with no export attempts' 0 \
+  "select count(*) from public.meme_export_requests where user_id = '$user_d'"
+"${psql_cmd[@]}" >/dev/null <<SQL
+begin;
+alter table public.groble_subscriptions rename to groble_subscriptions_fixture_hidden;
+set session authorization memecatch;
+select set_config('app.user_id', '$user_d', true);
+select set_config('app.db_role', 'authenticated', true);
+select set_config('request.jwt.claims', '{"role":"authenticated"}', true);
+set local role authenticated;
+do \$fixture\$
+begin
+  begin
+    perform public.reserve_meme_export_for_quality(true);
+    raise exception 'HD unexpectedly reserved during membership outage';
+  exception when sqlstate 'P0503' then
+    null;
+  end;
+  if public.reserve_meme_export_for_quality(false) is distinct from 'unavailable' then
+    raise exception 'standard export did not conservatively reserve during outage';
+  end if;
+end
+\$fixture\$;
+reset role;
+reset session authorization;
+do \$fixture\$
+begin
+  if (select count(*) from public.meme_export_requests where user_id = '$user_d') <> 1 then
+    raise exception 'membership outage charged a denied HD attempt';
+  end if;
+end
+\$fixture\$;
+rollback;
+SQL
+expect 'outage fixture was rolled back' 0 \
+  "select count(*) from public.meme_export_requests where user_id = '$user_d'"
+expect 'original subscription table was restored' 't' \
+  "select to_regclass('public.groble_subscriptions') is not null"
+
 echo 'db missing functions: grants, limits and concurrency passed'

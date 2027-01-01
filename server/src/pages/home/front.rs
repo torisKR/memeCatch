@@ -154,7 +154,7 @@ fn hero(
                 @if code == "en" {
                     div class="home-keywords" {
                         (kit::chip_link(Icon::Compass, "/en/explore", "Browse K-memes"))
-                        (kit::chip_link(Icon::BookCheck, "/en/guides", "Guides"))
+                        (kit::chip_link(Icon::BookCheck, "/en/guides", "Korean meme & slang guides"))
                         (kit::chip_link(Icon::MessagesSquare, "#starter", "Try three phrases"))
                     }
                 } @else if has_essays {
@@ -192,7 +192,7 @@ fn guide_hub_section() -> Markup {
             div class="home-heading" {
                 h2 id="home-guides" { (kit::lead(Icon::BookCheck, "Start with a guide")) }
                 a href=(crate::pages::documents::en_guides::INDEX_PATH) class="home-more" {
-                    "All English guides" (kit::icon(Icon::ChevronRight, "size-4"))
+                    "All Korean meme & slang guides" (kit::icon(Icon::ChevronRight, "size-4"))
                 }
             }
             ul class="mt-4 grid gap-4 sm:grid-cols-2" {
@@ -316,6 +316,7 @@ fn entry(code: &str, copy: &Copy, works_href: Option<&str>) -> Markup {
             h2 id="home-entry" class="text-xl font-bold" { (kit::lead(Icon::Compass, &f.entry)) }
             div class="mt-4 flex flex-wrap gap-2" {
                 @if code == "ko" {
+                    (kit::chip_link(Icon::BookCheck, "/guides", "밈 뜻·사용 가이드"))
                     (weekly::hub_links())
                     @if let Some(href) = works_href {
                         (kit::chip_link(Icon::Film, href, "작품별"))
@@ -422,6 +423,49 @@ mod tests {
             if code != "ko" {
                 assert_eq!(page.matches(copy.front.browse.as_str()).count(), 1);
             }
+        }
+    }
+
+    #[test]
+    fn home_exposes_descriptive_guide_links_independent_of_catalog_data() {
+        let korean = view(
+            "ko",
+            super::super::copy::copy("ko"),
+            None,
+            &[],
+            html! { p { "검토된 글" } },
+            html! {},
+            None,
+        )
+        .into_string();
+        assert!(korean.contains(r#"href="/guides""#));
+        assert!(korean.contains("밈 뜻·사용 가이드"));
+        let english = view(
+            "en",
+            super::super::copy::copy("en"),
+            None,
+            &[],
+            html! {},
+            html! {},
+            None,
+        )
+        .into_string();
+        assert!(english.contains(r#"href="/en/guides""#));
+        assert!(english.contains("Korean meme &amp; slang guides"));
+        assert!(english.contains("All Korean meme &amp; slang guides"));
+        for code in ["ja", "zh", "zh-tw"] {
+            let page = view(
+                code,
+                super::super::copy::copy(code),
+                None,
+                &[],
+                html! {},
+                html! {},
+                None,
+            )
+            .into_string();
+            assert!(!page.contains(r#"href="/guides""#));
+            assert!(!page.contains(r#"href="/en/guides""#));
         }
     }
 

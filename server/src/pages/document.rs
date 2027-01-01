@@ -401,7 +401,11 @@ pub fn page_in(
                 data-tv-module=[(page_head.script == Some("home")).then(|| module("home-scene")).flatten()]
                 data-deck-module=[module("card-deck")] {
                 a href="#content" class="skip-content" { (skip) }
-                (json_ld::organization(site))
+                @if locale.code() == "en" {
+                    (json_ld::organization_in(site, true))
+                } @else {
+                    (json_ld::organization(site))
+                }
                 (overlays::nav_progress())
                 div class="flex min-w-0 flex-1 flex-col" {
                     (header::header(&frame, site.works_public.load(Ordering::Relaxed)))

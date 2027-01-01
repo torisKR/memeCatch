@@ -245,13 +245,13 @@ fn starter() -> Markup {
             div class="context-practice" {
                 @for (index, (term, reading, meaning, example, tone)) in examples.into_iter().enumerate() {
                     details open[index == 0] {
-                        summary { (meaning) " · " span lang="ko" { (term) } }
+                        summary { (meaning) }
                         div class="context-reply leading-relaxed" {
-                            p class="text-sm text-muted" { span lang="ko-Latn" { (reading) } }
+                            p class="text-sm text-muted" { "Pronunciation: " span lang="ko-Latn" { (reading) } }
                             p class="mt-2 font-semibold" { (example) }
                             p class="mt-2" { (tone) }
                             div class="context-links" {
-                                a href=(format!("/en/search?q={}", crate::routes::public::js::encode_uri_component(term))) { "Look up “" span lang="ko" { (term) } "” →" }
+                                a href=(format!("/en/search?q={}", crate::routes::public::js::encode_uri_component(term))) { "Look up “" (meaning) "” →" }
                             }
                         }
                     }
@@ -412,6 +412,32 @@ pub fn view(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_english_starters_keep_their_exact_lookup_keys_without_hangul_copy() {
+        let markup = starter().into_string();
+        for (term, reading, meaning) in [
+            ("오히려 좋아", "ohiryeo joa", "Even better!"),
+            ("드루와", "deuruwa", "Bring it on!"),
+            ("떡지순례", "tteok-jisullye", "Rice cake pilgrimage"),
+        ] {
+            let key = crate::routes::public::js::encode_uri_component(term);
+            assert!(markup.contains(&format!("href=\"/en/search?q={key}\"")));
+            assert!(markup.contains(&format!("<summary>{meaning}</summary>")));
+            assert!(markup.contains(&format!("Look up “{meaning}”")));
+            assert!(markup.contains(&format!("<span lang=\"ko-Latn\">{reading}</span>")));
+        }
+        assert_eq!(markup.matches("Pronunciation:").count(), 3);
+        assert_eq!(markup.matches("<details").count(), 3);
+        assert!(!markup.contains("lang=\"ko\""));
+        assert!(
+            !markup
+                .chars()
+                .any(|c| ('\u{1100}'..='\u{11ff}').contains(&c)
+                    || ('\u{3130}'..='\u{318f}').contains(&c)
+                    || ('\u{ac00}'..='\u{d7af}').contains(&c))
+        );
+    }
 
     #[test]
     fn the_receiver_has_a_real_link_and_search_in_every_home_edition() {

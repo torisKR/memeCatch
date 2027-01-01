@@ -143,6 +143,15 @@ impl Site<'_> {
             .map(|(language, path)| (language.to_string(), self.absolute(path)))
             .collect()
     }
+
+    // The document helper returns paths for the HTML head renderer. XML
+    // hreflang entries, like every other sitemap URL, must be absolute.
+    fn pair_languages(&self, ko_path: &str, en_path: &str) -> Vec<(String, String)> {
+        documents::en_trust::pair_languages(ko_path, en_path)
+            .into_iter()
+            .map(|(language, path)| (language, self.absolute(&path)))
+            .collect()
+    }
 }
 
 /// `validDate` for the text of a JSON timestamp.
@@ -187,7 +196,7 @@ fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
         let languages = documents::en_trust::TRUST_PAIRS
             .iter()
             .find(|(ko, _)| *ko == path)
-            .map(|(ko, en)| documents::en_trust::pair_languages(ko, en))
+            .map(|(ko, en)| site.pair_languages(ko, en))
             .unwrap_or_default();
         entries.push(Entry {
             last_modified: static_document_lastmod(path, now),
@@ -198,7 +207,7 @@ fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
     for (ko, en) in documents::en_trust::TRUST_PAIRS {
         entries.push(Entry {
             last_modified: static_document_lastmod(en, now),
-            languages: documents::en_trust::pair_languages(ko, en),
+            languages: site.pair_languages(ko, en),
             ..Entry::new(site.absolute(en), "monthly", "0.5")
         });
     }
@@ -213,12 +222,12 @@ fn static_entries(site: &Site<'_>, now: i64) -> (Vec<Entry>, usize) {
     }
     entries.push(Entry {
         last_modified: static_document_lastmod("/guides", now),
-        languages: documents::en_trust::pair_languages("/guides", documents::en_guides::INDEX_PATH),
+        languages: site.pair_languages("/guides", documents::en_guides::INDEX_PATH),
         ..Entry::new(site.absolute("/guides"), "monthly", "0.6")
     });
     entries.push(Entry {
         last_modified: static_document_lastmod(documents::en_guides::INDEX_PATH, now),
-        languages: documents::en_trust::pair_languages("/guides", documents::en_guides::INDEX_PATH),
+        languages: site.pair_languages("/guides", documents::en_guides::INDEX_PATH),
         ..Entry::new(
             site.absolute(documents::en_guides::INDEX_PATH),
             "weekly",
@@ -587,6 +596,47 @@ mod tests {
             languages.last().unwrap(),
             &("x-default".to_owned(), "https://catchmeme.com/".to_owned())
         );
+    }
+
+    #[test]
+    fn static_paired_languages_are_absolute_and_reciprocal() {
+        let site = Site("https://memes.example");
+        let (entries, explore) = static_entries(&site, 1_798_000_000_000);
+        let xml = serialize(&entries);
+        let mut pairs = documents::en_trust::TRUST_PAIRS.to_vec();
+        pairs.push(("/guides", documents::en_guides::INDEX_PATH));
+
+        for (ko, en) in pairs {
+            let expected = vec![
+                ("ko".to_owned(), site.absolute(ko)),
+                ("en".to_owned(), site.absolute(en)),
+                ("x-default".to_owned(), site.absolute(en)),
+            ];
+            for path in [ko, en] {
+                let url = site.absolute(path);
+                let matching: Vec<_> = entries.iter().filter(|entry| entry.url == url).collect();
+                assert_eq!(matching.len(), 1, "{path}");
+                assert_eq!(matching[0].languages, expected, "{path}");
+                assert!(matching[0].languages.iter().any(|(_, href)| href == &url));
+            }
+            for (language, url) in &expected {
+                let link =
+                    format!(r#"<xhtml:link rel="alternate" hreflang="{language}" href="{url}" />"#);
+                assert_eq!(xml.matches(link.as_str()).count(), 2, "{link}");
+            }
+        }
+
+        assert!(!xml.contains("href=\"/"));
+        for (language, path) in home::LANGUAGE_PATHS {
+            if language == "x-default" {
+                continue;
+            }
+            let url = site.absolute(path);
+            let entry = entries.iter().find(|entry| entry.url == url).unwrap();
+            assert_eq!(entry.languages, site.home_languages(), "{path}");
+        }
+        assert_eq!(entries[explore].url, site.absolute("/explore"));
+        assert!(entries[explore].languages.is_empty());
     }
 
     #[test]

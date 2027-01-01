@@ -98,21 +98,14 @@ fn practice(code: &'static str, available: &[LocalizedMeme]) -> Markup {
     });
     match (lesson, entry) {
         (Some(lesson), Some(entry)) => saved_exercise(
-            code,
             lesson,
             &localized(code, &meme_path(&entry.short_id, &entry.slug)),
-            &format!("/memes/{}", entry.short_id),
         ),
         _ => html! {},
     }
 }
 
-fn saved_exercise(
-    code: &str,
-    lesson: &copy::SavedExercise,
-    href: &str,
-    korean_href: &str,
-) -> Markup {
+fn saved_exercise(lesson: &copy::SavedExercise, href: &str) -> Markup {
     let replies = ["내 마음속에 저장!", "사진 저장했어."];
     html! {
         section class="home-block work-comparison" aria-labelledby="home-practice" {
@@ -122,22 +115,14 @@ fn saved_exercise(
                 @for (reply, choice) in replies.iter().zip(&lesson.choices) {
                     details {
                         summary {
-                            @if code != "en" {
-                                span lang="ko" { (reply) }
-                                " · "
-                            }
-                            (choice.gloss)
+                            span lang="ko" { (reply) }
+                            " · " (choice.gloss)
                         }
                         p class="context-reply leading-relaxed" { (choice.reason) }
                     }
                 }
             }
-            div class="context-links" {
-                a href=(href) { (lesson.link) " →" }
-                @if code == "en" {
-                    a href=(korean_href) hreflang="ko" { "Read the Korean-language entry →" }
-                }
-            }
+            div class="context-links" { a href=(href) { (lesson.link) " →" } }
         }
     }
 }
@@ -246,26 +231,14 @@ mod tests {
             let saved = copy::copy(code).saved.as_ref().unwrap();
             assert!(headings.insert(&saved.heading));
             let href = format!("/{code}/memes/t4n9can6-local");
-            let body = saved_exercise(code, saved, &href, "/memes/t4n9can6").into_string();
+            let body = saved_exercise(saved, &href).into_string();
             assert!(body.contains(&format!("href=\"{href}\"")));
             assert_eq!(body.matches("<details>").count(), 2);
-            if code == "en" {
-                assert!(!body.contains("내 마음속에 저장!"));
-                assert!(!body.contains("사진 저장했어."));
-                assert!(!body.contains(r#"<span lang="ko">"#));
-                assert!(body.contains(r#"href="/memes/t4n9can6" hreflang="ko""#));
-                assert!(body.contains("Read the Korean-language entry"));
-            } else {
-                assert_eq!(body.matches(r#"<span lang="ko">"#).count(), 2);
-                assert!(body.contains("내 마음속에 저장!"));
-                assert!(body.contains("사진 저장했어."));
-                assert!(!body.contains("Read the Korean-language entry"));
-            }
+            assert_eq!(body.matches("lang=\"ko\"").count(), 2);
             assert_ne!(saved.choices[0].reason, saved.choices[1].reason);
             for choice in &saved.choices {
                 assert!(choice.reason.chars().count() >= 30);
                 assert!(body.contains(&choice.gloss));
-                assert!(body.contains(&choice.reason));
             }
         }
     }

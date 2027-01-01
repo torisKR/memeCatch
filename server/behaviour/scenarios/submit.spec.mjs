@@ -53,6 +53,77 @@ for (const role of ["user", "operator"]) {
   });
 }
 
+test("the English selector translates the review context and form without losing a draft", async ({ page, signIn }) => {
+  await signIn("user");
+  await open(page, "/submit?name=Fixture");
+  await expect(page.getByRole("heading", { name: "밈 제보하기" })).toBeVisible();
+  await field(page, "설명").fill("A synthetic usage example");
+  await page.getByRole("combobox", { name: "언어 선택" }).selectOption("en");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveURL(/\/submit\?name=Fixture$/);
+  await expect(page.getByRole("heading", { name: "Submit a meme" })).toBeVisible();
+  await expect(page.getByText("Know a Korean meme?", { exact: false })).toBeVisible();
+  const review = page.getByRole("list", { name: "Review process" });
+  await expect(review.getByText("Fact check", { exact: true })).toBeVisible();
+  await expect(review.getByText("Copyright check", { exact: true })).toBeVisible();
+  await expect(review.getByText("Publish", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Import TikTok videos" })).toBeVisible();
+  await expect(page.getByLabel(/Meme name/)).toHaveValue("Fixture");
+  await expect(field(page, "Public original or source link")).toHaveValue("");
+  await expect(field(page, "Meaning and usage example")).toHaveValue("A synthetic usage example");
+  await expect(field(page, "Origin or trend context (if known)")).toBeVisible();
+  await expect(page.getByText("Only attach images you have permission to submit.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Submit meme" })).toBeVisible();
+  await page.locator("[data-locale-select]").selectOption("ko");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+  await expect(page).toHaveURL(/\/submit\?name=Fixture$/);
+  await expect(page.getByRole("heading", { name: "밈 제보하기" })).toBeVisible();
+  await expect(field(page, "설명")).toHaveValue("A synthetic usage example");
+});
+
+test("the locale selector also translates app-owned import results", async ({ page, signIn }) => {
+  await signIn("user");
+  const cases = [
+    ["/submit?tiktokImport=done&imported=3", "3개 영상을 검수 대기로 추가했어요.", "Added 3 videos to the review queue."],
+    ["/submit?tiktokImport=done&imported=0", "새로 추가할 영상은 없어요.", "There are no new videos to add."],
+    ["/submit?tiktokImport=failed", "영상을 가져오지 못했어요.", "We could not import the videos."],
+  ];
+  for (const [path, korean, english] of cases) {
+    await open(page, path);
+    await expect(page.getByText(korean, { exact: false })).toBeVisible();
+    await page.getByRole("combobox", { name: "언어 선택" }).selectOption("en");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByText(english, { exact: false })).toBeVisible();
+    await page.locator("[data-locale-select]").selectOption("ko");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+    await expect(page.getByText(korean, { exact: false })).toBeVisible();
+  }
+});
+
+test("stubbed errors and a receipt follow locale without changing the draft", async ({ page, signIn }) => {
+  await signIn("user");
+  let answer = { status: "error", fieldErrors: { sourceUrl: "https:// 로 시작하는 링크만 넣을 수 있어요" }, formError: "제보 접수에 실패했어요. 잠시 후 다시 시도해 주세요" };
+  await page.route("**/api/submit", (route) => route.fulfill({ json: answer }));
+  await open(page, "/submit?name=Fixture");
+  await field(page, "설명").fill("Fixture original text");
+  await page.getByRole("combobox", { name: "언어 선택" }).selectOption("en");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.getByRole("button", { name: "Submit meme" }).click();
+  await expect(page.getByText("Enter a valid public HTTPS link.", { exact: true })).toBeVisible();
+  await expect(page.getByText("We could not submit your meme. Please try again shortly.", { exact: true })).toBeVisible();
+  await page.locator("[data-locale-select]").selectOption("ko");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+  await expect(page.getByText("https:// 로 시작하는 링크만 넣을 수 있어요", { exact: true })).toBeVisible();
+  await expect(field(page, "설명")).toHaveValue("Fixture original text");
+  answer = { status: "success", submissionId: "offline-fixture-only" };
+  await page.getByRole("button", { name: "제보 보내기" }).click();
+  await expect(page.getByRole("heading", { name: "접수됨" })).toBeVisible();
+  await page.getByRole("combobox", { name: "언어 선택" }).selectOption("en");
+  await expect(page.getByRole("heading", { name: "Received" })).toBeVisible();
+  await page.locator("[data-locale-select]").selectOption("ko");
+  await expect(page.getByRole("heading", { name: "접수됨" })).toBeVisible();
+});
+
 test("the name is checked against the catalogue as it is typed", async ({ page, signIn }) => {
   await signIn("user");
   await open(page, "/submit");

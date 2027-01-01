@@ -3,7 +3,8 @@
 //! allowlisted `name` (`withAllowlistedSearch`). The page renders its request
 //! locale, Korean on this path; the form (`components/submit-form.tsx`)
 //! follows the language switch: the frame fragment brings its copy
-//! (`copy::page_copy`) and `assets/pages/submit.js` writes it in.
+//! (`copy::page_copy`), the shared page-copy handler updates the review
+//! context, and `assets/pages/submit.js` updates form controls.
 //!
 //! The script runs the form: the draft, the duplicate search (`search_memes`
 //! through the planner), the link preview (`ContentUrlPreview`, R11's
@@ -96,7 +97,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     };
     let form_copy = copy::page_copy("/submit", "ko").unwrap_or(Value::Null);
     let markup = html! {
-        (main(&state, ko, &default_name, tiktok.as_deref(), imported))
+        (main(state.config.submissions_open, ko, &default_name, tiktok.as_deref(), imported))
         // The Korean form copy, until the frame brings the reader's language.
         script type="application/json" data-submit-copy { (PreEscaped(form_copy.to_string().replace('<', "\\u003c"))) }
     };
@@ -104,7 +105,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
 }
 
 fn main(
-    state: &AppState,
+    submissions_open: bool,
     ko: &Value,
     default_name: &str,
     tiktok: Option<&str>,
@@ -120,36 +121,38 @@ fn main(
     html! {
         main class="ph-no-capture mx-auto w-full max-w-site px-4 py-8" {
             div class="mx-auto w-full max-w-md" {
-                h1 class="page-title" { (t("page.title")) }
-                p class="page-lede" { (t("page.intro")) }
-                ol class="instrument-grid mt-4 flex items-center gap-1.5 rounded-2xl border border-border px-2.5 py-2 text-[13px] font-medium text-muted" aria-label=(t("page.reviewProcess")) {
+                h1 class="page-title" data-i18n="page.title" { (t("page.title")) }
+                p class="page-lede" data-i18n="page.intro" { (t("page.intro")) }
+                ol class="instrument-grid mt-4 flex items-center gap-1.5 rounded-2xl border border-border px-2.5 py-2 text-[13px] font-medium text-muted" aria-label=(t("page.reviewProcess")) data-i18n-label="page.reviewProcess" {
                     @for (index, step) in steps.iter().enumerate() {
                         li class="flex items-center gap-1.5" {
                             @if index > 0 {
                                 span aria-hidden="true" class="text-border" { "→" }
                             }
-                            span class=(if index == 0 { "rounded-full border border-flame-500/70 bg-flame-500/10 px-2.5 py-1 font-semibold text-accent" } else { "rounded-full bg-surface-2 px-2.5 py-1" }) { (step) }
+                            span class=(if index == 0 { "rounded-full border border-flame-500/70 bg-flame-500/10 px-2.5 py-1 font-semibold text-accent" } else { "rounded-full bg-surface-2 px-2.5 py-1" }) data-i18n=(format!("page.reviewSteps.{index}")) { (step) }
                         }
                     }
                 }
                 section class="mt-5 rounded-2xl border border-border bg-surface p-4" {
-                    p class="font-semibold" { (t("page.tiktokTitle")) }
-                    p class="mt-1 text-sm text-muted" { (t("page.tiktokBody")) }
-                    a class="mt-3 inline-flex min-h-11 items-center rounded-xl bg-foreground px-4 text-sm font-semibold text-background" href="/auth/tiktok?import=1&next=/submit" { (t("page.tiktokAction")) }
+                    p class="font-semibold" data-i18n="page.tiktokTitle" { (t("page.tiktokTitle")) }
+                    p class="mt-1 text-sm text-muted" data-i18n="page.tiktokBody" { (t("page.tiktokBody")) }
+                    a class="mt-3 inline-flex min-h-11 items-center rounded-xl bg-foreground px-4 text-sm font-semibold text-background" href="/auth/tiktok?import=1&next=/submit" data-i18n="page.tiktokAction" { (t("page.tiktokAction")) }
                     @if tiktok == Some("done") {
-                        p class="mt-3 text-sm text-safety-green" role="status" {
-                            // `imported ? tiktokDone(imported) : tiktokEmpty`: NaN and 0 are falsy.
-                            @match imported.filter(|count| *count != 0.0 && !count.is_nan()) {
+                        // `imported ? tiktokDone(imported) : tiktokEmpty`: NaN and 0 are falsy.
+                        @let count = imported.filter(|count| *count != 0.0 && !count.is_nan());
+                        p class="mt-3 text-sm text-safety-green" role="status"
+                            data-submit-tiktok-count=[count.map(js::number_to_string)] data-i18n=[count.is_none().then_some("page.tiktokEmpty")] {
+                            @match count {
                                 Some(count) => (t("page.tiktokDone").replace("{count}", &js::number_to_string(count))),
                                 None => (t("page.tiktokEmpty")),
                             }
                         }
                     }
                     @if tiktok == Some("failed") {
-                        p class="mt-3 text-sm text-safety-red" role="alert" { (t("page.tiktokFailed")) }
+                        p class="mt-3 text-sm text-safety-red" role="alert" data-i18n="page.tiktokFailed" { (t("page.tiktokFailed")) }
                     }
                 }
-                div class="mt-6" { (form_or_closed(state.config.submissions_open, ko, default_name)) }
+                div class="mt-6" { (form_or_closed(submissions_open, ko, default_name)) }
             }
         }
     }
@@ -164,9 +167,9 @@ fn form_or_closed(open: bool, ko: &Value, default_name: &str) -> Markup {
     }
     html! {
         section class="rounded-2xl border border-border bg-surface p-6 text-center" {
-            h2 class="text-xl font-bold" { (t("page.closedTitle")) }
-            p class="mt-2 text-muted" { (t("page.closedBody")) }
-            a href="/" class="mt-6 flex h-12 items-center justify-center rounded-xl border border-border bg-surface text-base font-semibold" { (t("page.home")) }
+            h2 class="text-xl font-bold" data-i18n="page.closedTitle" { (t("page.closedTitle")) }
+            p class="mt-2 text-muted" data-i18n="page.closedBody" { (t("page.closedBody")) }
+            a href="/" class="mt-6 flex h-12 items-center justify-center rounded-xl border border-border bg-surface text-base font-semibold" data-i18n="page.home" { (t("page.home")) }
         }
     }
 }
@@ -231,6 +234,51 @@ mod tests {
         assert!(!closed.contains("<form"));
         let open = form_or_closed(true, ko, "우당탕").into_string();
         assert!(open.contains(r#"name="name" value="우당탕""#));
+    }
+
+    #[test]
+    fn review_context_and_closed_notice_follow_page_copy() {
+        let ko = copy::submit("ko");
+        let en = copy::submit("en");
+        for locale in [ko, en] {
+            let closed = main(false, locale, "", None, None).into_string();
+            for key in [
+                "page.title",
+                "page.intro",
+                "page.tiktokTitle",
+                "page.tiktokBody",
+                "page.tiktokAction",
+                "page.closedTitle",
+                "page.closedBody",
+                "page.home",
+            ] {
+                assert!(closed.contains(&format!(r#"data-i18n="{key}""#)));
+                assert!(closed.contains(text(locale, key)));
+            }
+            assert!(closed.contains(r#"data-i18n-label="page.reviewProcess""#));
+            for index in 0..4 {
+                assert!(closed.contains(&format!(r#"data-i18n="page.reviewSteps.{index}""#)));
+                assert!(closed.contains(locale["page"]["reviewSteps"][index].as_str().unwrap()));
+            }
+            assert!(!closed.contains("data-submit-form"));
+            let open = main(true, locale, "Fixture", None, None).into_string();
+            assert!(open.contains("data-submit-form"));
+            assert!(open.contains(text(locale, "form.descriptionLabel")));
+            assert!(!open.contains(r#"data-i18n="page.closedTitle""#));
+        }
+    }
+
+    #[test]
+    fn imported_tiktok_status_uses_the_correct_page_copy_marker() {
+        let ko = copy::submit("ko");
+        let done = main(false, ko, "", Some("done"), Some(3.0)).into_string();
+        assert!(done.contains(r#"data-submit-tiktok-count="3""#));
+        assert!(done.contains("3개 영상을 검수 대기로 추가했어요."));
+        let empty = main(false, ko, "", Some("done"), Some(0.0)).into_string();
+        assert!(empty.contains(r#"data-i18n="page.tiktokEmpty""#));
+        assert!(!empty.contains("data-submit-tiktok-count"));
+        let failed = main(false, ko, "", Some("failed"), None).into_string();
+        assert!(failed.contains(r#"data-i18n="page.tiktokFailed""#));
     }
 
     // Expected values: proxy.ts's redirect URL under Node.

@@ -8,18 +8,19 @@
 //! - Translated (`getLocalizedMemeByShortId`): the row of the short id (no
 //!   alias), its reviewed translation in that locale, kept only when it is
 //!   current, complete and of an indexable Korean source.
-//! - The photo (`getReviewedMemeMediaSources`, as `service_role`, then
-//!   `representativeImageUrl`).
+//! - The existing media ledger is checked, but an embed review is not a
+//!   grant to reuse its picture in an OG card. Only the original text card is drawn.
 //!
 //! The meme row and the translations are read on every request.
 
 use serde::Deserialize;
 use serde_json::Value;
 
-use super::photo_ref::{SiteHosts, representative_image_url};
 use crate::db::{Db, DbIdentity, IdentityOptions};
 use crate::og::share_card::{Locale, ShareCard};
-use crate::routes::public::content_depth::{self, ContentRef, DepthInput, SourceRef};
+use crate::pages::content_depth::{
+    ContentRow, DepthInput, LocalizedText, SourceRow, is_publishable, localized_prose_chars,
+};
 use crate::routes::public::meme_delivery::{PreviewContent, ReviewedMediaSource};
 use crate::routes::public::{js, js_date};
 
@@ -30,13 +31,14 @@ const ALIASES: [(&str, &str); 2] = [("cssqxwmb", "gnact78h"), ("9ajbp6w6", "gnac
 const MEME_SQL: &str = r#"WITH __q AS (SELECT r1."id", r1."title", r1."summary", r1."origin_year", r1."category", r1."updated_at", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2.* FROM public."meme_contents" r2 WHERE r2."meme_id" = r1."id") e) AS "meme_contents", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3.* FROM public."meme_sources" r3 WHERE r3."meme_id" = r1."id") e) AS "meme_sources", (SELECT count(*) FROM public."meme_tags_map" r4 WHERE r4."meme_id" = r1."id") AS "tag_count" FROM public."memes" r1 WHERE r1."short_id" = $1 AND r1."moderation_status"::text = ANY($2::text[]) LIMIT 1) SELECT row_to_json(__q)::text FROM __q"#;
 const SNAPSHOT_SQL: &str = r#"WITH __q AS (SELECT r1."id", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r2.* FROM public."meme_contents" r2 WHERE r2."meme_id" = r1."id") e) AS "meme_contents", (SELECT COALESCE(json_agg(row_to_json(e)), '[]'::json) FROM (SELECT r3.* FROM public."meme_sources" r3 WHERE r3."meme_id" = r1."id") e) AS "meme_sources" FROM public."memes" r1 WHERE r1."id" = $1::uuid AND r1."moderation_status"::text = ANY($2::text[]) LIMIT 1) SELECT row_to_json(__q)::text FROM __q"#;
 const LEDGER_SQL: &str = r#"WITH __q AS (SELECT r1."review_state", r1."rights_basis", (SELECT row_to_json(e) FROM (SELECT r2."platform", r2."external_id", r2."canonical_url", r2."embeddable", r2."public_status", r2."removed_at", r2."last_checked_at" FROM public."media_sources" r2 WHERE r2."id" = r1."source_id") e) AS "media_sources" FROM public."meme_media" r1 WHERE r1."meme_id" = $1::uuid AND EXISTS (SELECT 1 FROM public."media_sources" r3 WHERE r3."id" = r1."source_id")) SELECT row_to_json(__q)::text FROM __q"#;
-const TRANSLATIONS_SQL: &str = r#"WITH __q AS (SELECT r1."meme_id", r1."locale", r1."status", r1."title", r1."summary", r1."description", r1."origin", r1."source_updated_at" FROM public."meme_translations" r1 WHERE r1."meme_id" = $1::uuid AND r1."status" = $2) SELECT row_to_json(__q)::text FROM __q"#;
+const TRANSLATIONS_SQL: &str = r#"WITH __q AS (SELECT r1."meme_id", r1."locale", r1."status", r1."title", r1."summary", r1."description", r1."origin", r1."usage_note", r1."caution", r1."usage_examples", r1."source_updated_at" FROM public."meme_translations" r1 WHERE r1."meme_id" = $1::uuid AND r1."status" = $2) SELECT row_to_json(__q)::text FROM __q"#;
 
-/// A card and the still it would show.
+/// An original text card; no media asset crosses this rendering boundary.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ShareContent {
     pub card: ShareCard,
-    pub photo: Option<String>,
+    /// A confirmed public record and a readable media ledger, not a curated or error fallback.
+    pub personalized: bool,
 }
 
 #[derive(Deserialize)]
@@ -53,7 +55,7 @@ struct MemeRow {
     caution: Option<String>,
     usage_examples: Option<Value>,
     meme_contents: Vec<Value>,
-    meme_sources: Vec<SourceRef>,
+    meme_sources: Vec<SourceRow>,
     tag_count: i64,
 }
 
@@ -251,21 +253,14 @@ async fn reviewed_sources(db: &Db, meme_id: &str) -> Option<Vec<ReviewedMediaSou
         .collect()
 }
 
-/// `withRepresentativePhoto` / the photo of the translated card.
-async fn photo_of(
-    db: &Db,
-    meme_id: &str,
-    contents: &[Value],
-    hosts: &SiteHosts,
-    now_ms: i64,
-) -> Option<String> {
-    let sources = reviewed_sources(db, meme_id).await?;
-    let contents: Vec<PreviewContent> = contents
-        .iter()
-        .map(|c| serde_json::from_value(c.clone()))
-        .collect::<Result<_, _>>()
-        .ok()?;
-    representative_image_url(&contents, &sources, now_ms, hosts)
+/// Keep the previous read/shape guard and fail closed on a ledger error.
+/// This deliberately does not select a photo or interpret embedding rights
+/// as permission to redistribute an image.
+async fn media_inputs_readable(db: &Db, meme_id: &str, contents: &[Value]) -> bool {
+    reviewed_sources(db, meme_id).await.is_some()
+        && contents
+            .iter()
+            .all(|c| serde_json::from_value::<PreviewContent>(c.clone()).is_ok())
 }
 
 /// `CURATED_CORE_MEMES`: `(short id, slug, title, summary, year)`; all are
@@ -339,7 +334,10 @@ fn curated_card(short_id: &str) -> Option<ShareContent> {
         Some(*year),
         Some("phrase"),
     )?;
-    Some(ShareContent { card, photo: None })
+    Some(ShareContent {
+        card,
+        personalized: false,
+    })
 }
 
 /// `findCuratedByShareKey(key)` for a key already decoded once: its id, else
@@ -369,7 +367,7 @@ pub fn short_id_from_param(key: &str) -> String {
 }
 
 /// `loadKoreanShareCard(key)`.
-pub async fn korean(db: &Db, key: &str, hosts: &SiteHosts, now_ms: i64) -> Option<ShareContent> {
+pub async fn korean(db: &Db, key: &str) -> Option<ShareContent> {
     let requested = short_id_from_param(key);
     let target = ALIASES
         .iter()
@@ -379,8 +377,8 @@ pub async fn korean(db: &Db, key: &str, hosts: &SiteHosts, now_ms: i64) -> Optio
         Ok(Some(row)) => {
             let contents = match snapshot(db, &row.id).await {
                 Snapshot::NotPublic => return None,
-                Snapshot::Unavailable => Vec::new(),
-                Snapshot::Contents(contents) => contents,
+                Snapshot::Unavailable => None,
+                Snapshot::Contents(contents) => Some(contents),
             };
             let card = card_from_fields(
                 Locale::Ko,
@@ -391,8 +389,13 @@ pub async fn korean(db: &Db, key: &str, hosts: &SiteHosts, now_ms: i64) -> Optio
                 row.origin_year,
                 row.category.as_deref(),
             )?;
-            let photo = photo_of(db, &row.id, &contents, hosts, now_ms).await;
-            Some(ShareContent { card, photo })
+            let personalized = match contents {
+                Some(contents) => {
+                    row.publishable() && media_inputs_readable(db, &row.id, &contents).await
+                }
+                None => false,
+            };
+            Some(ShareContent { card, personalized })
         }
         Ok(None) => curated_card(target),
         Err(_) => curated_card(target).or_else(|| curated_by_share_key(key)),
@@ -408,23 +411,29 @@ struct TranslationRow {
     summary: String,
     description: String,
     origin: String,
+    usage_note: Option<String>,
+    caution: Option<String>,
+    usage_examples: Option<Value>,
     source_updated_at: String,
 }
 
 impl MemeRow {
-    /// `isIndexableMeme` of the Korean original.
-    fn indexable(&self) -> bool {
-        let contents: Vec<ContentRef> = self
+    /// The same publication predicate used by the public detail document.
+    fn publishable(&self) -> bool {
+        let Ok(contents) = self
             .meme_contents
             .iter()
-            .filter_map(|c| serde_json::from_value(c.clone()).ok())
-            .collect();
-        content_depth::is_indexable(&DepthInput {
+            .map(|c| serde_json::from_value::<ContentRow>(c.clone()))
+            .collect::<Result<Vec<_>, _>>()
+        else {
+            return false;
+        };
+        is_publishable(&DepthInput {
             description: &self.description,
             origin: &self.origin,
             usage_note: self.usage_note.as_deref(),
             caution: self.caution.as_deref(),
-            usage_examples: self.usage_examples.as_ref(),
+            usage_examples: self.usage_examples.as_ref().unwrap_or(&Value::Null),
             sources: &self.meme_sources,
             contents: &contents,
             tag_count: usize::try_from(self.tag_count).unwrap_or_default(),
@@ -443,7 +452,15 @@ fn localized(meme: &MemeRow, row: &TranslationRow, locale: &str) -> bool {
         && [&row.title, &row.summary, &row.description, &row.origin]
             .iter()
             .all(|t| !js::trim(t).is_empty())
-        && meme.indexable()
+        && meme.publishable()
+        // Same localized prose threshold as the detail edition's linked gate (02 §4.6).
+        && localized_prose_chars(&LocalizedText {
+            description: &row.description,
+            origin: &row.origin,
+            usage_note: row.usage_note.as_deref(),
+            caution: row.caution.as_deref(),
+            usage_examples: row.usage_examples.as_ref().unwrap_or(&Value::Null),
+        }) >= 250
 }
 
 /// `getLocalizedMemeByShortId` and the card of the locale route. `Err`
@@ -452,8 +469,6 @@ pub async fn translated(
     db: &Db,
     key: &str,
     locale: Locale,
-    hosts: &SiteHosts,
-    now_ms: i64,
 ) -> Result<Option<ShareContent>, sqlx::Error> {
     let Some(meme) = meme(db, &short_id_from_param(key)).await? else {
         return Ok(None);
@@ -483,6 +498,18 @@ pub async fn translated(
         meme.origin_year,
         meme.category.as_deref(),
     );
-    let photo = photo_of(db, &meme.id, &meme.meme_contents, hosts, now_ms).await;
-    Ok(card.map(|card| ShareContent { card, photo }))
+    // A text-only preview must not advertise a personalized English card when
+    // the core page wording is awaiting review. Keep this deliberately stricter
+    // than the page display: even its safely removed redundant title suffix or
+    // reviewed prose literal may fall back to the generic card here.
+    let english_core_eligible = locale != Locale::En
+        || [&row.title, &row.summary, &row.description, &row.origin]
+            .iter()
+            .all(|text| super::english_preview_text(text));
+    let personalized = english_core_eligible
+        && match snapshot(db, &meme.id).await {
+            Snapshot::Contents(contents) => media_inputs_readable(db, &meme.id, &contents).await,
+            Snapshot::NotPublic | Snapshot::Unavailable => false,
+        };
+    Ok(card.map(|card| ShareContent { card, personalized }))
 }

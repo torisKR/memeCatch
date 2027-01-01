@@ -7,18 +7,28 @@
 
 use maud::{Markup, html};
 
-use super::edition::EditionDocument;
+use super::edition::{EditionDocument, presentation_aliases, presentation_prose};
 use super::edition_copy::{self, Detail};
 use super::{appendix, export, sources, view};
 use crate::pages::content_depth::SourceRow;
 use crate::pages::dates;
 use crate::pages::home::copy as home_copy;
-use crate::pages::i18n::Locale;
+use crate::pages::i18n::{
+    EN_TEXT_REVIEW, Locale, contains_non_english_script, edition_display_title,
+};
 
 const PANEL: &str = "glass-panel relative overflow-hidden rounded-2xl p-5 sm:p-7";
 
 /// The language a version link names.
-fn language_name(code: &str) -> &'static str {
+fn language_name(page: &str, code: &str) -> &'static str {
+    if page == "en" {
+        return match code {
+            "zh-tw" => "Traditional Chinese",
+            "zh" => "Simplified Chinese",
+            "ja" => "Japanese",
+            _ => "English",
+        };
+    }
     match code {
         "zh-tw" => "繁體中文",
         "zh" => "简体中文",
@@ -67,7 +77,7 @@ fn filled(value: &Option<String>) -> Option<&str> {
 
 /// What a source is called in this language: namu.wiki by its name here
 /// (never "나무위키"), else its title, its publisher or its domain.
-fn source_label(copy: &Detail, source: &SourceRow, url: &str) -> String {
+fn source_label(code: &str, copy: &Detail, source: &SourceRow, url: &str) -> String {
     let domain = sources::domain(url).unwrap_or_default();
     if domain == "namu.wiki" || domain.ends_with(".namu.wiki") {
         return copy.namu_wiki.clone();
@@ -75,10 +85,28 @@ fn source_label(copy: &Detail, source: &SourceRow, url: &str) -> String {
     let audit = &crate::pages::video_audit::AUDIT;
     let video = crate::pages::video_audit::url_id(url);
     let metadata = video.as_deref().and_then(|id| audit.details(id));
-    filled(&source.title)
-        .filter(|title| metadata.is_none() || !sources::bare_youtube_title(title, &domain))
-        .or_else(|| metadata.map(|details| details.title.as_str()))
-        .or(filled(&source.creator_name))
+    let title = filled(&source.title)
+        .filter(|title| metadata.is_none() || !sources::bare_youtube_title(title, &domain));
+    let audited_title = metadata.map(|details| details.title.as_str());
+    let creator = filled(&source.creator_name);
+    if code == "en" {
+        // A raw source title may have no English translation. Use its real
+        // reviewed publisher or domain, retaining the same source URL.
+        let english =
+            |value: &&str| !contains_non_english_script(value) && !value.trim().is_empty();
+        return title
+            .filter(english)
+            .or_else(|| audited_title.filter(english))
+            .or_else(|| creator.filter(english))
+            .map(str::to_owned)
+            .or_else(|| {
+                (!domain.is_empty() && !contains_non_english_script(&domain)).then_some(domain)
+            })
+            .unwrap_or_else(|| "Source".to_owned());
+    }
+    title
+        .or(audited_title)
+        .or(creator)
         .map_or(domain, str::to_owned)
 }
 
@@ -122,7 +150,7 @@ fn examples_section(copy: &Detail, examples: &[(&str, &str)]) -> Markup {
     }
 }
 
-fn source_list(copy: &Detail, links: &[(&str, &SourceRow)]) -> Markup {
+fn source_list(code: &str, copy: &Detail, links: &[(&str, &SourceRow)]) -> Markup {
     html! {
         section aria-labelledby="meme-sources" class="rounded-2xl border border-border bg-surface-2 p-5" {
             h2 id="meme-sources" class="text-lg font-bold" { (copy.sources) }
@@ -131,7 +159,7 @@ fn source_list(copy: &Detail, links: &[(&str, &SourceRow)]) -> Markup {
                     li class="flex gap-3 text-sm" {
                         span aria-hidden="true" class="stat-mono shrink-0 pt-3 text-xs text-muted" { (format!("{:02}", index + 1)) }
                         a href=(url) target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1 font-semibold underline decoration-border underline-offset-4 [overflow-wrap:anywhere] hover:text-accent" {
-                            (source_label(copy, source, url))
+                            (source_label(code, copy, source, url))
                             span aria-hidden="true" { "↗" }
                         }
                     }
@@ -157,16 +185,42 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
     };
     let published = date(meme.published_at.as_deref());
     let modified = date(doc.modified);
-    let usage_note = filled(&translation.usage_note);
-    let caution = filled(&translation.caution);
+    let display_title = edition_display_title(code, translation.title(), &meme.title);
+    let summary = presentation_prose(code, &meme.short_id, translation.summary());
+    let meaning = presentation_prose(code, &meme.short_id, translation.description());
+    let aliases = presentation_aliases(code, &translation.aliases);
+    let usage_note =
+        filled(&translation.usage_note).map(|note| presentation_prose(code, &meme.short_id, note));
+    let caution =
+        filled(&translation.caution).map(|note| presentation_prose(code, &meme.short_id, note));
     let examples = if meme.safety_level == "red" {
         Vec::new()
     } else {
         example_items(&translation.usage_examples)
+            .into_iter()
+            .map(|(situation, text)| {
+                (
+                    presentation_prose(code, &meme.short_id, situation),
+                    presentation_prose(code, &meme.short_id, text),
+                )
+            })
+            .collect::<Vec<_>>()
     };
+    let example_refs: Vec<(&str, &str)> = examples
+        .iter()
+        .map(|(situation, text)| (situation.as_ref(), text.as_ref()))
+        .collect();
     let origin = Some(translation.origin())
         .filter(|origin| !origin.trim().is_empty())
-        .filter(|origin| !view::origin_repeats_meaning(origin, translation.description()));
+        .filter(|origin| !view::origin_repeats_meaning(origin, translation.description()))
+        .map(|origin| presentation_prose(code, &meme.short_id, origin));
+    let wording_under_review = doc.english_core_under_review
+        || (code == "en"
+            && (usage_note.as_deref() == Some(EN_TEXT_REVIEW)
+                || caution.as_deref() == Some(EN_TEXT_REVIEW)
+                || example_refs.iter().any(|(situation, text)| {
+                    *situation == EN_TEXT_REVIEW || *text == EN_TEXT_REVIEW
+                })));
     let source_links: Vec<(&str, &SourceRow)> = doc
         .source_links
         .iter()
@@ -178,28 +232,34 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
             nav aria-label="Breadcrumb" class="mb-6 text-sm text-muted" {
                 a href=(crate::pages::home::localized(code, "/")) class="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:text-foreground hover:underline" { (copy.home) }
                 span aria-hidden="true" class="mx-2" { "/" }
-                span aria-current="page" { (translation.title()) }
+                span aria-current="page" { (display_title) }
             }
             header class="border-b border-border pb-8" {
                 div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.1em]" {
                     span class="rounded-full bg-accent-soft px-3 py-1.5 text-accent" { (category) }
                     span class="rounded-full bg-surface-2 px-3 py-1.5 text-muted" { (copy.safety.get(&meme.safety_level).map_or("", String::as_str)) }
-                    span class="rounded-full bg-safety-green-bg px-3 py-1.5 text-safety-green" { (copy.reviewed) }
+                    @if wording_under_review {
+                        span class="rounded-full bg-surface-2 px-3 py-1.5 text-muted" { "English wording under review" }
+                    } @else {
+                        span class="rounded-full bg-safety-green-bg px-3 py-1.5 text-safety-green" { (copy.reviewed) }
+                    }
                 }
                 div class="meme-detail-title-frame" {
-                    h1 class="meme-detail-title-title mt-5 whitespace-normal font-black leading-tight tracking-[-0.03em]" { (translation.title()) }
+                    h1 class="meme-detail-title-title mt-5 whitespace-normal font-black leading-tight tracking-[-0.03em]" { (display_title) }
                 }
-                div class="mt-4" {
-                    p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted" { (copy.original_title) }
-                    p lang="ko" dir="ltr" class="mt-1 text-lg font-bold" { (meme.title) }
+                @if code != "en" {
+                    div class="mt-4" {
+                        p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted" { (copy.original_title) }
+                        p lang="ko" dir="ltr" class="mt-1 text-lg font-bold" { (meme.title) }
+                    }
                 }
-                p id="meme-summary" class="mt-6 text-xl font-medium leading-relaxed" { (translation.summary()) }
+                p id="meme-summary" class="mt-6 text-xl font-medium leading-relaxed" { (summary.as_ref()) }
                 (view::alias_line(match code {
                     "ja" => "別名",
                     "zh" => "别名",
                     "zh-tw" => "別名",
                     _ => "Also known as",
-                }, &translation.aliases))
+                }, &aliases))
                 p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted" {
                     @if let Some(year) = super::sources::definite_year(meme.origin_year, &meme.year_precision) {
                         span { (copy.born.replace("{year}", &year.to_string())) }
@@ -220,41 +280,41 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
                 p class="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-muted" { (copy.language) }
                 ul class="flex flex-wrap gap-2" {
                     li {
-                        a href=(meme.path()) hreflang="ko" lang="ko" class="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm font-semibold hover:border-accent" { (copy.korean) }
+                        a href=(meme.path()) hreflang="ko" lang=(if code == "en" { "en" } else { "ko" }) class="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm font-semibold hover:border-accent" { (copy.korean) }
                     }
                     @for version in &doc.versions {
                         li {
-                            a href=(version.path) hreflang=(version.hreflang) aria-current=[(version.code == code).then_some("page")] class="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm font-semibold hover:border-accent aria-[current=page]:border-accent aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent" { (language_name(version.code)) }
+                            a href=(version.path) hreflang=(version.hreflang) aria-current=[(version.code == code).then_some("page")] class="inline-flex min-h-11 items-center rounded-full border border-border px-3 text-sm font-semibold hover:border-accent aria-[current=page]:border-accent aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent" { (language_name(code, version.code)) }
                         }
                     }
                 }
             }
             div class="mt-6 flex flex-wrap items-start gap-2" {
                 div class="min-w-[10rem] flex-1" { (view::save_button(&meme.id, locale)) }
-                (view::share_button(&doc.canonical, translation.title(), &copy.share, Some((&seo.site_name, &copy.share_copied_status))))
+                (view::share_button(&doc.canonical, display_title, &copy.share, Some((&seo.site_name, &copy.share_copied_status))))
                 (export::button(&meme.short_id, locale))
             }
             div class="mt-8 space-y-6" {
                 (doc.scene)
                 @if !translation.description().is_empty() {
-                    (prose("meme-description", &copy.description, translation.description(), html! {}))
+                    (prose("meme-description", &copy.description, meaning.as_ref(), html! {}))
                 }
                 @if let Some(origin) = origin {
-                    (prose("meme-origin", &copy.origin, origin, html! {}))
+                    (prose("meme-origin", &copy.origin, origin.as_ref(), html! {}))
                 }
                 @if let Some(note) = usage_note {
-                    (prose("meme-usage", &copy.usage, note, contexts(copy, &meme.usage_context)))
+                    (prose("meme-usage", &copy.usage, note.as_ref(), contexts(copy, &meme.usage_context)))
                 }
-                (examples_section(copy, &examples))
+                (examples_section(copy, &example_refs))
                 @if let Some(caution) = caution {
                     section aria-labelledby="meme-caution" class="rounded-2xl border border-safety-yellow bg-safety-yellow-bg p-5 text-safety-yellow sm:p-7" {
                         h2 id="meme-caution" class="text-xl font-black" { (copy.caution) }
-                        p class="mt-2 whitespace-pre-line leading-relaxed" { (caution) }
+                        p class="mt-2 whitespace-pre-line leading-relaxed" { (caution.as_ref()) }
                     }
                 }
                 (doc.passport)
                 @if !source_links.is_empty() {
-                    (source_list(copy, &source_links))
+                    (source_list(code, copy, &source_links))
                 }
                 @if code == "en" {
                     div class="context-links" {
@@ -295,6 +355,32 @@ mod tests {
     }
 
     #[test]
+    fn english_source_label_prefers_known_creator_or_domain_over_raw_korean_title() {
+        let korean = SourceRow {
+            title: Some("무대를 뒤집어 놓으셨다".to_owned()),
+            creator_name: Some("MBCentertainment".to_owned()),
+            ..SourceRow::default()
+        };
+        let copy = edition_copy::detail("en");
+        assert_eq!(
+            source_label("en", copy, &korean, "https://example.org/original"),
+            "MBCentertainment"
+        );
+        let without_creator = SourceRow {
+            creator_name: Some("한국 방송".to_owned()),
+            ..korean
+        };
+        assert_eq!(
+            source_label("en", copy, &without_creator, "https://example.org/original"),
+            "example.org"
+        );
+        let links = [("https://example.org/original", &without_creator)];
+        let body = source_list("en", copy, &links).into_string();
+        assert!(body.contains("https://example.org/original"));
+        assert!(!contains_non_english_script(&body));
+    }
+
+    #[test]
     fn a_source_is_named_in_the_page_language() {
         let wiki = SourceRow {
             title: Some("나무위키 - 문서".to_owned()),
@@ -302,7 +388,12 @@ mod tests {
             ..SourceRow::default()
         };
         for code in ["en", "ja", "zh", "zh-tw"] {
-            let label = source_label(edition_copy::detail(code), &wiki, "https://namu.wiki/w/x");
+            let label = source_label(
+                code,
+                edition_copy::detail(code),
+                &wiki,
+                "https://namu.wiki/w/x",
+            );
             assert!(!label.contains("나무위키"), "{code}: {label}");
         }
         let web = SourceRow {
@@ -311,6 +402,7 @@ mod tests {
         };
         assert_eq!(
             source_label(
+                "en",
                 edition_copy::detail("en"),
                 &web,
                 "https://www.news.example.org/a"

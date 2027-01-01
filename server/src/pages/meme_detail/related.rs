@@ -293,8 +293,14 @@ pub fn similar_in(
         .filter_map(|meme| {
             let translation = translated.get(&meme.short_id)?;
             let card = CardMeme {
-                title: translation.title.clone(),
-                summary: translation.summary.clone(),
+                title: crate::pages::i18n::edition_display_title(
+                    code,
+                    &translation.title,
+                    &translation.original_title,
+                )
+                .to_owned(),
+                summary: crate::pages::i18n::edition_display_text(code, &translation.summary)
+                    .to_owned(),
                 slug: translation.slug.clone(),
                 ..meme.clone()
             };

@@ -1320,22 +1320,96 @@ async fn english_landing_preserves_explicit_editions_and_saved_korean() {
 async fn english_names_and_aliases_use_only_public_translations() {
     let _db = DB.lock().await;
     seed().await;
-    exec("update public.meme_translations set title='Even Better', aliases=array['Ohiryeo Joa'], description=repeat('a',249)
+    exec(
+        "update public.meme_sources set title='한국어 출처 제목'
+          where source_url='https://example.org/l2gate10/1';",
+    )
+    .await;
+    exec("update public.meme_translations set title='Even Better (정상 문서)', summary='A reviewed English summary',
+          aliases=array['Ohiryeo Joa'], description=repeat('a',249),
+          source_updated_at=(select updated_at from public.memes where short_id='l2gate10')
           where meme_id = (select id from public.memes where short_id='l2gate10');").await;
     let app = app(&[]).await;
     let target = "/en/memes/l2gate10-renewal-l2-10-en";
     exec("update public.meme_translations set usage_examples='[{\"situation\":\"Chatting with a friend\",\"text\":\"Even better! Let us stay home.\"}]'::jsonb
           where meme_id = (select id from public.memes where short_id='l2gate10');").await;
+    // A test-only loser/winner relationship avoids touching the repository
+    // merge ledger or production data. The same handler is used by the app.
+    let merge_state =
+        memecatch_server::AppState::new(config(&database_url(), &[("NEXT_PUBLIC_SITE_URL", SITE)]))
+            .expect("disposable merge test state");
+    let merges = Arc::new(
+        memecatch_server::pages::meme_detail::merge::Merges::parse(
+            r#"{"merges":[{"loser":"l2alias0","winner":"l2gate10"}]}"#,
+        )
+        .expect("synthetic merge"),
+    );
+    let merge_app = spawn_router(Router::new().fallback(move |request: Request| {
+        let state = merge_state.clone();
+        let merges = Arc::clone(&merges);
+        async move {
+            memecatch_server::pages::meme_detail::edition::page_with(state, request, &merges).await
+        }
+    }))
+    .await;
+    let merged = get(merge_app, "/en/memes/l2alias0-old").await;
+    assert_eq!(merged.status, StatusCode::MOVED_PERMANENTLY);
+    assert_eq!(merged.header("location"), Some(target));
+    let clean = get(app, target).await;
+    assert_eq!(clean.status, StatusCode::OK);
+    assert!(clean.body.contains(">Even Better</h1>"));
+    assert!(clean.body.contains(">Reviewed translation<"));
+    assert!(
+        document_schemas(&clean.body)
+            .iter()
+            .any(|schema| schema["@type"] == "DefinedTerm")
+    );
+    // The same raw gate remains satisfied; a missing meaningful English
+    // presentation must not advertise review/indexability.
+    exec(
+        "update public.meme_translations set summary='English summary 정상 문서'
+          where meme_id=(select id from public.memes where short_id='l2gate10');",
+    )
+    .await;
     let first = get(app, "/en/search?q=EVEN+better").await;
     assert!(first.body.contains(target), "title search");
+    assert!(!first.body.contains("Even Better (정상 문서)"));
     let typed = get(app, "/_axum/en/search/body?q=ohiryeo").await;
     assert_eq!(body(&typed)["results"], 1);
     assert!(body(&typed)["html"].as_str().unwrap().contains(target));
     let suggestions = get(app, "/_axum/en/search/suggestions?q=ohiryeo").await;
     assert_eq!(body(&suggestions)[0]["href"], target);
     assert_eq!(body(&suggestions)[0]["title"], "Even Better");
+    assert_eq!(
+        body(&suggestions)[0]["summary"],
+        "English wording is under review. See the Korean-language entry."
+    );
+    assert_eq!(
+        scalar("select title from public.meme_translations where locale='en' and meme_id=(select id from public.memes where short_id='l2gate10')").await,
+        "Even Better (정상 문서)"
+    );
     let detail = get(app, target).await;
     assert_eq!(detail.status, StatusCode::OK);
+    assert!(detail.body.contains(">Even Better</h1>"));
+    assert!(!detail.body.contains("Even Better (정상 문서)"));
+    assert!(!detail.body.contains(">Original Korean title<"));
+    assert!(!detail.body.contains("English summary 정상 문서"));
+    assert!(detail.body.contains("English wording under review"));
+    assert!(!detail.body.contains(">Reviewed translation<"));
+    assert!(detail.body.contains("Korean-language edition"));
+    assert!(detail.body.contains("noindex, follow"));
+    assert!(
+        !document_schemas(&detail.body)
+            .iter()
+            .any(|schema| schema["@type"] == "DefinedTerm")
+    );
+    assert!(
+        detail
+            .body
+            .contains("English wording is under review. See the Korean-language entry.")
+    );
+    assert!(!detail.body.contains("한국어 출처 제목"));
+    assert!(detail.body.contains("https://example.org/l2gate10/1"));
     assert!(detail.body.contains("In a conversation"));
     assert!(detail.body.contains("Even better! Let us stay home."));
     // Red-safety entries must not render usage examples on localized detail pages.
@@ -1350,5 +1424,63 @@ async fn english_names_and_aliases_use_only_public_translations() {
     assert_eq!(body(&hidden), json!([]));
     let hidden = get(app, "/_axum/en/search/body?q=ohiryeo").await;
     assert_eq!(body(&hidden)["results"], 0);
+    let missing = get(app, target).await;
+    assert_eq!(missing.status, StatusCode::NOT_FOUND);
+    assert_eq!(missing.header("content-language"), Some("en"));
+    assert!(missing.body.contains("English meme entry not found"));
+    assert!(!missing.body.contains("이 밈은... 아직 없네요"));
+    assert!(missing.body.contains("noindex, follow"));
+    assert!(missing.header("location").is_none());
+    assert!(missing.body.contains("Open the Korean-language edition"));
+    assert!(
+        missing
+            .body
+            .contains("href=\"/memes/l2gate10-renewal-l2-10\"")
+    );
+
+    let merged = get(merge_app, "/en/memes/l2alias0-old").await;
+    assert_eq!(merged.status, StatusCode::NOT_FOUND);
+    assert_eq!(merged.header("content-language"), Some("en"));
+    assert!(merged.header("location").is_none());
+    assert!(merged.body.contains("Open the Korean-language edition"));
+    assert!(
+        merged
+            .body
+            .contains(r#"href="/memes/l2gate10-renewal-l2-10""#)
+    );
+    // Non-English editions retain the established Korean winner redirect.
+    let japanese = get(merge_app, "/ja/memes/l2alias0-old").await;
+    assert_eq!(japanese.status, StatusCode::MOVED_PERMANENTLY);
+    assert_eq!(
+        japanese.header("location"),
+        Some("/memes/l2gate10-renewal-l2-10")
+    );
+
+    // Searching the Korean name still finds the public Korean source on the
+    // Korean page, but an English page/suggestion must not fall back to it.
+    let mut serializer = url::form_urlencoded::Serializer::new(String::new());
+    serializer.append_pair("q", "정상 문서");
+    let query = serializer.finish();
+    let korean = get(app, &format!("/search?{query}")).await;
+    let original = "/memes/l2gate10-renewal-l2-10";
+    assert_eq!(korean.status, StatusCode::OK);
+    assert!(korean.body.contains(original));
+    let korean_detail = get(app, original).await;
+    assert_eq!(korean_detail.status, StatusCode::OK);
+    assert!(korean_detail.body.contains("정상 문서"));
+    assert!(
+        korean_detail
+            .body
+            .contains("https://example.org/l2gate10/1")
+    );
+    let suggestions = get(app, &format!("/_axum/en/search/suggestions?{query}")).await;
+    assert_eq!(body(&suggestions), json!([]));
+    let english = get(app, &format!("/_axum/en/search/body?{query}")).await;
+    let english = body(&english);
+    assert_eq!(english["results"], 0);
+    let html = english["html"].as_str().unwrap();
+    assert!(html.contains("No reviewed English translation available"));
+    assert!(html.contains("data-localized-search-original-action"));
+    assert!(!html.contains(original));
     cleanup().await;
 }

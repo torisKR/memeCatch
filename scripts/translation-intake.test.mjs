@@ -36,7 +36,7 @@ const translations = {
     origin: "It started from a test source.",
     usage_note: null,
     caution: null,
-    aliases: ["테스트 밈", "Test Meme"],
+    aliases: ["Test meme nickname", "Test meme example"],
     usage_examples: [{ situation: "KakaoTalk", text: "This is a test meme." }],
   },
   ja: {

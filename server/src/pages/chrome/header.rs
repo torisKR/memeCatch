@@ -169,6 +169,16 @@ fn is_under(pathname: &str, path: &str) -> bool {
     pathname == path || pathname.starts_with(&format!("{path}/"))
 }
 
+// English discovery links have their own canonical URLs. Compare those to
+// the actual request path, not the locale-stripped path used by legacy menus.
+fn discovery_is_current(frame: &Frame, stripped: &str, href: &str, legacy_path: &str) -> bool {
+    if frame.locale.code() == "en" {
+        is_under(frame.pathname(), href)
+    } else {
+        is_under(stripped, legacy_path)
+    }
+}
+
 /// The desktop links (02-plan §5.1): 이번 주 밈 · 밈 찾기 · 분류▾ in Korean,
 /// the edition's explore elsewhere.
 /// The category hubs, with the works list when a work hub is public.
@@ -214,7 +224,7 @@ fn discovery_links(frame: &Frame, works: bool) -> Markup {
     html! {
         nav aria-label=(messages.discovery_nav) class="hidden shrink-0 items-center gap-0.5 md:flex lg:gap-1" {
             @for (href, path, label, mark) in links {
-                @let active = is_under(pathname, path);
+                @let active = discovery_is_current(frame, pathname, &href, path);
                 a aria-current=[current(active)] class={(NAV_LINK) (if active { NAV_ON } else { NAV_OFF })} href=(href) { (kit::icon(mark, "size-4")) (label) }
             }
             @if locale.is_korean() {
@@ -324,7 +334,8 @@ fn menu(frame: &Frame, works: bool) -> Markup {
             nav id="header-menu-panel" aria-label=(messages.menu) class="menu-pop instrument-grid absolute end-0 top-[calc(100%+10px)] z-50 w-60 rounded-2xl border border-border bg-surface/95 p-2 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md" {
                 ul {
                     @for (href, label, mark) in &items {
-                        @let active = is_under(pathname, href.split('?').next().unwrap_or_default());
+                        @let path = href.split('?').next().unwrap_or_default();
+                        @let active = discovery_is_current(frame, pathname, path, path);
                         li {
                             a aria-current=[current(active)] class={(MENU_ITEM) " " (if active { "bg-surface-2 font-semibold text-foreground" } else { "font-medium text-foreground/85 hover:bg-surface-2 hover:text-foreground" })} href=(href) {
                                 (kit::icon(*mark, if active { "size-[18px] text-accent" } else { "size-[18px] text-muted" }))
@@ -427,6 +438,40 @@ mod tests {
         let english = render("en", "/");
         assert!(!english.contains(r#"href="/community""#));
         assert!(english.contains(r#"href="/en/explore""#));
+    }
+
+    fn current_links(html: &str, href: &str) -> usize {
+        let target = format!(r#"href="{href}""#);
+        html.split("<a ")
+            .skip(1)
+            .filter_map(|part| part.split_once('>').map(|(tag, _)| tag))
+            .filter(|tag| tag.contains(&target) && tag.contains(r#"aria-current="page""#))
+            .count()
+    }
+
+    #[test]
+    fn english_discovery_marks_the_actual_edition_in_desktop_and_menu() {
+        for (path, guides, explore) in [
+            ("/en/guides", 2, 0),
+            ("/en/guides/korean-texting?from=home", 2, 0),
+            ("/en/explore?sort=recent", 0, 2),
+            ("/", 0, 0),
+            ("/guides", 0, 0),
+            ("/explore", 0, 0),
+            ("/en/guides-extra", 0, 0),
+        ] {
+            let html = render("en", path);
+            assert_eq!(current_links(&html, "/en/guides"), guides, "{path}");
+            assert_eq!(current_links(&html, "/en/explore"), explore, "{path}");
+            assert_eq!(current_links(&html, "/#starter"), 0, "{path}");
+        }
+        // Non-English frames keep their existing discovery matching.
+        assert_eq!(current_links(&render("ko", "/weekly"), "/weekly"), 2);
+        assert_eq!(current_links(&render("ko", "/explore"), "/explore"), 2);
+        assert_eq!(
+            current_links(&render("ja", "/ja/explore"), "/ja/explore"),
+            1
+        );
     }
 
     #[test]

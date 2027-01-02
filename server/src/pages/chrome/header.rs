@@ -1,6 +1,8 @@
 //! `components/global-header.tsx` with the language selector, the desktop
 //! discovery links, the account control and the header menu.
 
+mod entry_switch;
+
 use maud::{Markup, PreEscaped, html};
 
 use super::{Frame, brand_tile, current, lucide};
@@ -30,6 +32,16 @@ fn search_icon(class: &str) -> Markup {
 
 /// `works`: a work hub is public, so the category menu links `/works`.
 pub fn header(frame: &Frame, works: bool) -> Markup {
+    header_with_entry_languages(frame, works, &[])
+}
+
+/// A full detail document knows its navigable alternatives, independently
+/// of search-index eligibility. A frame fragment has no catalogue evidence.
+pub fn header_with_entry_languages(
+    frame: &Frame,
+    works: bool,
+    languages: &[(String, String)],
+) -> Markup {
     let locale = frame.locale;
     let messages = locale.messages();
     let search_href = localized_static_path("/search", locale.code());
@@ -55,7 +67,7 @@ pub fn header(frame: &Frame, works: bool) -> Markup {
                     a aria-label=(messages.search) class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-transparent text-foreground transition-colors hover:border-border hover:bg-surface-2 lg:hidden" href=(search_href) {
                         (search_icon("h-5 w-5"))
                     }
-                    (language_selector(frame))
+                    (language_selector(frame, languages))
                     (account(frame))
                     (menu(frame, works))
                 }
@@ -66,12 +78,27 @@ pub fn header(frame: &Frame, works: bool) -> Markup {
 
 /// `components/language-selector.tsx`. An option whose choice navigates
 /// carries the destination; the others change the frame in place.
-fn language_selector(frame: &Frame) -> Markup {
+fn language_selector(frame: &Frame, languages: &[(String, String)]) -> Markup {
     let locale = frame.locale;
     let home = is_home_path(frame.pathname());
     let options = Locale::all().filter(|option| {
         !home || option.is_korean() || SEO_CONTENT_LOCALES.contains(&option.code())
     });
+    let presentation = |option: Locale| {
+        let code = option.code();
+        let name = option_name(locale, option);
+        match entry_switch::choice(locale.code(), code, frame.pathname(), languages) {
+            Some(entry_switch::Choice::Entry(path)) => (Some(path.to_owned()), name),
+            Some(entry_switch::Choice::Guide) if code == "en" => (
+                Some(crate::pages::documents::en_guides::INDEX_PATH.to_owned()),
+                "영어 가이드 (이 글의 번역이 아닙니다)",
+            ),
+            Some(entry_switch::Choice::Guide) => {
+                (Some("/guides".to_owned()), "Korean guides (not this entry)")
+            }
+            None => (locale_destination(frame.path_and_query, code), name),
+        }
+    };
     html! {
         label class="archive-language relative grid h-11 shrink-0 cursor-pointer items-center text-sm font-bold" {
             span class="sr-only" { (locale.messages().language) }
@@ -83,13 +110,45 @@ fn language_selector(frame: &Frame) -> Markup {
             (lucide("chevron-down", "h-3.5 w-3.5 text-muted", "2", CHEVRON_DOWN))
             select data-locale-select aria-label=(locale.messages().language_menu) class="absolute inset-0 h-full w-full cursor-pointer appearance-none text-base opacity-0" {
                 @for option in options {
-                    option value=(option.code()) selected[option.code() == locale.code()] data-dest=[locale_destination(frame.path_and_query, option.code())] {
-                        (option.info().flag) " " (option.info().name)
+                    @let (dest, name) = presentation(option);
+                    option value=(option.code()) selected[option.code() == locale.code()] data-dest=[dest] {
+                        (option.info().flag) " " (name)
                     }
                 }
             }
         }
     }
+}
+
+/// These two editions use the reader's language for the menu itself.
+/// Other frames keep the familiar native-language options.
+fn option_name(frame: Locale, option: Locale) -> &'static str {
+    if !matches!(frame.code(), "ko" | "en") {
+        return option.info().name.as_str();
+    }
+    let (en, ko) = match option.code() {
+        "ko" => ("Korean", "한국어"),
+        "en" => ("English", "영어"),
+        "ja" => ("Japanese", "일본어"),
+        "zh" => ("Chinese (Simplified)", "중국어(간체)"),
+        "zh-tw" => ("Chinese (Traditional)", "중국어(번체)"),
+        "th" => ("Thai", "태국어"),
+        "vi" => ("Vietnamese", "베트남어"),
+        "mn" => ("Mongolian", "몽골어"),
+        "id" => ("Indonesian", "인도네시아어"),
+        "ar" => ("Arabic", "아랍어"),
+        "ru" => ("Russian", "러시아어"),
+        "es" => ("Spanish", "스페인어"),
+        "de" => ("German", "독일어"),
+        "fr" => ("French", "프랑스어"),
+        "it" => ("Italian", "이탈리아어"),
+        "pt" => ("Portuguese", "포르투갈어"),
+        "tr" => ("Turkish", "튀르키예어"),
+        "ms" => ("Malay", "말레이어"),
+        "hi" => ("Hindi", "힌디어"),
+        _ => return option.code(),
+    };
+    if frame.is_korean() { ko } else { en }
 }
 
 /// The category hubs and the timeline (02-plan §5.1): the 분류 dropdown and
@@ -313,6 +372,20 @@ mod tests {
         assert_eq!(html.matches("<option ").count(), 19);
         // The home offers only the languages with a home page.
         assert_eq!(render("ko", "/").matches("<option ").count(), 5);
+    }
+
+    #[test]
+    fn the_english_and_korean_picker_names_are_complete() {
+        let en = Locale::get("en").unwrap();
+        let ko = Locale::korean();
+        for option in Locale::all() {
+            let english = option_name(en, option);
+            let korean = option_name(ko, option);
+            assert!(english.is_ascii() && english != option.code());
+            assert!(korean.chars().any(|c| ('가'..='힣').contains(&c)));
+        }
+        let ja = Locale::get("ja").unwrap();
+        assert_eq!(option_name(ja, ko), "한국어");
     }
 
     #[test]

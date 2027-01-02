@@ -16,7 +16,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRestClient, restAll } from "./source-pipeline-rest.mjs";
 import { contentDepth } from "../lib/content-depth.ts";
-import { publicSourceUrl } from "../lib/source-links.ts";
+import { publicDisplaySources, publicSourceUrl } from "../lib/source-links.ts";
 import { memeTitleKey } from "./meme-title-key.mjs";
 import {
   UNAVAILABLE_STATUSES,
@@ -50,7 +50,7 @@ type Row = {
   moderation_status: string;
   updated_at: string;
   trend_score: number | null;
-  meme_sources: { source_url: string | null; copyright_status: string }[];
+  meme_sources: { source_url: string | null; copyright_status: string; hidden_from_public?: boolean | null }[];
   meme_contents: {
     availability: string;
     moderation_status: string;
@@ -72,7 +72,7 @@ type Check = {
 const SELECT = [
   "id,short_id,title,aliases,summary,description,origin,usage_note,caution",
   "usage_context,usage_examples,origin_year,moderation_status,updated_at,trend_score",
-  "meme_sources(source_url,copyright_status)",
+  "meme_sources(source_url,copyright_status,hidden_from_public)",
   "meme_contents(availability,moderation_status,is_representative,thumbnail_url)",
   "meme_tags_map(tag_id)",
 ].join(",");
@@ -120,7 +120,7 @@ function hasRenderableRepresentative(row: Row): boolean {
 }
 
 function sourceUrls(row: Row): string[] {
-  return row.meme_sources
+  return publicDisplaySources(row.meme_sources)
     .map((s) => publicSourceUrl(s.source_url))
     .filter((url): url is string => url !== null);
 }

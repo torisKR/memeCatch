@@ -681,11 +681,6 @@ pub async fn page_with(state: AppState, request: Request, merges: &merge::Merges
             }
         },
     );
-    // Only translations that pass the edition gate (02 §4.6) are linked.
-    let versions: Vec<translations::Version> = versions
-        .into_iter()
-        .filter(|version| version.indexed)
-        .collect();
     render(&state, &meme, &target, media, &versions, blocks, indexed)
 }
 
@@ -928,7 +923,7 @@ fn query_pairs_of(target: &str) -> Vec<(String, String)> {
 }
 
 /// `target` is the request's path and query, as received; `versions` the
-/// translations that pass the edition gate; `indexed` the indexing rule
+/// currently reviewed versions; `indexed` the indexing rule
 /// (`MemeDocument::indexed`).
 fn render(
     state: &AppState,
@@ -1004,11 +999,23 @@ fn render(
             .chain(
                 versions
                     .iter()
+                    .filter(|version| version.indexed)
                     .map(|version| (version.hreflang.to_owned(), version.path.clone())),
             )
             .chain([("x-default".to_owned(), path.clone())])
             .collect(),
-        og_alternates: versions.iter().map(|version| version.open_graph).collect(),
+        og_alternates: versions
+            .iter()
+            .filter(|version| version.indexed)
+            .map(|version| version.open_graph)
+            .collect(),
+        // Same-entry navigation reuses the actual edition gate. A linked
+        // translation can be navigable even when it is not indexed.
+        entry_languages: versions
+            .iter()
+            .filter(|version| version.linked && version.code == "en")
+            .map(|version| (version.code.to_owned(), version.path.clone()))
+            .collect(),
         image: Some(if essay.is_some() {
             ShareImage::site_default(site)
         } else {

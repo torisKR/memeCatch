@@ -36,6 +36,8 @@ pub struct EnGuide {
     pub title: String,
     pub description: String,
     pub updated: String,
+    #[serde(default)]
+    pub english_only_examples: bool,
     pub intro: String,
     pub sections: Vec<Section>,
     pub sources: Vec<Source>,
@@ -50,7 +52,17 @@ pub struct Section {
     #[serde(default)]
     pub terms: Vec<String>,
     #[serde(default)]
+    search_answers: Vec<SearchAnswer>,
+    #[serde(default)]
     pub meme_links: Vec<MemeLink>,
+}
+
+/// Concise English lookup copy for an explicit subset of a section's existing terms.
+/// Original spellings remain search-only, never interpolated into the rendered answer.
+#[derive(Deserialize)]
+struct SearchAnswer {
+    terms: Vec<String>,
+    text: String,
 }
 
 #[derive(Deserialize)]
@@ -122,6 +134,11 @@ pub(crate) fn answer(query: &str) -> Option<Markup> {
             .enumerate()
             .find(|(_, section)| section.terms.iter().any(|t| search_key(t) == term))?;
         let intro = section.paragraphs.first()?;
+        let intro = section
+            .search_answers
+            .iter()
+            .find(|answer| answer.terms.iter().any(|t| search_key(t) == term))
+            .map_or(intro.as_str(), |answer| answer.text.as_str());
         Some(html! {
             section class="mt-7 rounded-2xl border border-border bg-surface p-5" aria-labelledby="en-guide-answer" data-en-guide-answer {
                 p class="text-xs font-bold uppercase tracking-[0.12em] text-muted" { (guide.topic) " guide" }
@@ -341,6 +358,62 @@ fn missing_guide(site: &Site, target: &str) -> Response {
     )
 }
 
+fn exchange_markup(exchange: &Exchange, english_only: bool) -> Markup {
+    html! {
+        div class="mt-6 border-t border-border pt-5" {
+            h3 class="text-lg font-bold" { (exchange.title) }
+            dl class="context-practice" {
+                @if english_only {
+                    dt class="font-semibold" { "Message" }
+                    dd { (exchange.meaning) }
+                    dt class="mt-3 font-semibold" { "Reply" }
+                    dd { (exchange.gloss) }
+                } @else {
+                    dt lang="ko" class="font-semibold" { (exchange.line) }
+                    dd { (exchange.meaning) }
+                    dt lang="ko" class="mt-3 font-semibold" { (exchange.reply) }
+                    dd { (exchange.gloss) }
+                }
+            }
+            p class="mt-3 leading-relaxed" { (exchange.note) }
+        }
+    }
+}
+
+fn guide_section_id(index: usize) -> String {
+    format!("guide-part-{}", index + 1)
+}
+
+/// Direct, descriptive fragment links let readers jump to a relevant answer
+/// without reloading or searching for a word again.
+fn guide_contents(guide: &EnGuide) -> Markup {
+    html! {
+        @if guide.sections.len() > 1 {
+            nav aria-label="On this page" class="mt-6 rounded-2xl border border-border bg-surface p-5" {
+                p class="font-bold" { "On this page" }
+                ol class="mt-3 list-decimal space-y-2 pl-5" {
+                    @for (index, section) in guide.sections.iter().enumerate() {
+                        li { a class=(LINK) href=(format!("#{}", guide_section_id(index))) { (section.heading) } }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn related_guides(current: &EnGuide) -> Markup {
+    html! {
+        nav aria-labelledby="related-english-guides" class="mt-10" {
+            h2 id="related-english-guides" class="text-xl font-bold" { "More Korean meme & slang guides" }
+            ul class="mt-3 list-disc space-y-2 pl-5" {
+                @for guide in EN_GUIDES.iter().filter(|guide| guide.slug != current.slug) {
+                    li { a class=(LINK) href=(format!("{INDEX_PATH}/{}", guide.slug)) { (guide.title) } }
+                }
+            }
+        }
+    }
+}
+
 pub async fn article(
     State(state): State<AppState>,
     Path(slug): Path<String>,
@@ -383,23 +456,15 @@ pub async fn article(
                 }
                 (json_ld::article(site, &path, &guide.title, Some(&guide.updated), Some(&guide.updated)))
                 p class="page-lede" { (guide.intro) }
+                (guide_contents(guide))
                 @for (index, section) in guide.sections.iter().enumerate() {
                     section class="mt-8" {
-                        h2 id=(format!("guide-part-{}", index + 1)) class="text-xl font-bold" { (section.heading) }
+                        h2 id=(guide_section_id(index)) class="text-xl font-bold" { (section.heading) }
                         @for paragraph in &section.paragraphs {
                             p class="mt-3 leading-relaxed" { (paragraph) }
                         }
                         @for exchange in &section.exchanges {
-                            div class="mt-6 border-t border-border pt-5" {
-                                h3 class="text-lg font-bold" { (exchange.title) }
-                                dl class="context-practice" {
-                                    dt lang="ko" class="font-semibold" { (exchange.line) }
-                                    dd { (exchange.meaning) }
-                                    dt lang="ko" class="mt-3 font-semibold" { (exchange.reply) }
-                                    dd { (exchange.gloss) }
-                                }
-                                p class="mt-3 leading-relaxed" { (exchange.note) }
-                            }
+                            (exchange_markup(exchange, guide.english_only_examples))
                         }
                         @let resolved: Vec<(&str, &str)> = section
                             .meme_links
@@ -434,8 +499,12 @@ pub async fn article(
                 p class="mt-4 leading-relaxed text-muted" {
                     "The sample chats and suggested replies were written for this guide with AI assistance and reviewed against the linked public references."
                 }
+                (related_guides(guide))
                 div class="context-links mt-4" {
                     a href=(INDEX_PATH) { "All English guides" }
+                    @if guide.english_only_examples {
+                        (korean_guides_link())
+                    }
                     a href="/en/explore" { "Explore Korean memes" }
                     a href="/en/editorial" { "Editorial policy" }
                     a href="/en/about#editor" { "About the editor" }
@@ -463,6 +532,165 @@ mod tests {
             body,
             r#"<a href="/guides" hreflang="ko">Korean-language guides</a>"#
         );
+    }
+
+    fn contains_hangul(value: &str) -> bool {
+        value.chars().any(|c| {
+            matches!(c,
+                '\u{1100}'..='\u{11ff}' |
+                '\u{3130}'..='\u{318f}' |
+                '\u{a960}'..='\u{a97f}' |
+                '\u{ac00}'..='\u{d7ff}' |
+                '\u{ffa0}'..='\u{ffdc}'
+            )
+        })
+    }
+
+    #[test]
+    fn texting_english_guide_displays_english_and_keeps_original_aliases() {
+        let guide = guides()
+            .iter()
+            .find(|guide| guide.slug == "korean-texting")
+            .unwrap();
+        assert!(guide.english_only_examples);
+        for copy in [&guide.title, &guide.description, &guide.intro, &guide.topic] {
+            assert!(!contains_hangul(copy));
+        }
+        for source in &guide.sources {
+            assert!(!contains_hangul(&source.title));
+            assert!(!contains_hangul(&source.publisher));
+        }
+        let mut example_count = 0;
+        for section in &guide.sections {
+            assert!(!contains_hangul(&section.heading));
+            for paragraph in &section.paragraphs {
+                assert!(!contains_hangul(paragraph));
+            }
+            for link in &section.meme_links {
+                assert!(!contains_hangul(&link.label));
+            }
+            for example in &section.exchanges {
+                assert!(contains_hangul(&example.line));
+                assert!(contains_hangul(&example.reply));
+                let english = exchange_markup(example, true).into_string();
+                assert!(!contains_hangul(&english));
+                assert!(english.contains(">Message<"));
+                assert!(english.contains(">Reply<"));
+                assert!(!english.contains("lang=\"ko\""));
+                let original = exchange_markup(example, false).into_string();
+                assert!(contains_hangul(&original));
+                assert!(original.contains("lang=\"ko\""));
+                example_count += 1;
+            }
+        }
+        assert_eq!(example_count, 5);
+        for alias in [
+            "ㅋㅋ",
+            "ㅎㅎ",
+            "ㅋㅋㅋ",
+            "ㅎㅎㅎ",
+            "kkk",
+            "kekeke",
+            "korean laughter",
+            "korean texting",
+            "ㅠㅠ",
+            "ㅜㅜ",
+            "ㅇㅇ",
+            "ㄱㅅ",
+            "ㅈㅅ",
+            "ㄴㅇㄱ",
+            "korean chat slang",
+            "yu yu",
+        ] {
+            let answer = answer(alias).unwrap().into_string();
+            assert!(answer.contains("korean-texting"));
+            assert!(!contains_hangul(&answer));
+        }
+    }
+
+    #[test]
+    fn texting_search_distinguishes_the_two_laughs_without_echoing_the_query() {
+        let guide = EN_GUIDES
+            .iter()
+            .find(|g| g.slug == "korean-texting")
+            .unwrap();
+        let section = &guide.sections[0];
+        let target = r#"href="/en/guides/korean-texting#guide-part-1""#;
+        let first = answer("ㅋㅋ").unwrap().into_string();
+        let second = answer("ㅎㅎ").unwrap().into_string();
+        assert_ne!(first, second);
+        assert!(first.contains("keu-keu"));
+        assert!(first.contains("casual lol"));
+        assert!(!first.contains("ha-ha"));
+        assert!(second.contains("ha-ha"));
+        assert!(second.contains("gentler chuckle or smile"));
+        assert!(!second.contains("keu-keu"));
+
+        for (aliases, expected) in [(["ㅋㅋ", "ㅋㅋㅋ"], &first), (["ㅎㅎ", "ㅎㅎㅎ"], &second)]
+        {
+            for alias in aliases {
+                for query in [alias.to_owned(), format!(" {alias} meaning ")] {
+                    let rendered = answer(&query).unwrap().into_string();
+                    assert_eq!(&rendered, expected);
+                    assert!(rendered.contains(target));
+                    assert!(!contains_hangul(&rendered));
+                }
+            }
+        }
+        for term in ["kkk", "kekeke", "korean laughter", "korean texting"] {
+            let general = answer(term).unwrap().into_string();
+            assert!(general.contains(&html! { (section.paragraphs[0]) }.into_string()));
+            assert!(general.contains(target));
+            assert_ne!(general, first);
+            assert_ne!(general, second);
+        }
+        assert!(answer("ㅋㅋㅋㅋ").is_none());
+        assert!(answer("ㅎㅎㅎㅎ").is_none());
+        assert!(answer("unrelated phrase").is_none());
+    }
+
+    #[test]
+    fn guide_search_answers_are_unique_existing_section_terms() {
+        for guide in EN_GUIDES.iter() {
+            for section in &guide.sections {
+                let mut seen = std::collections::HashSet::new();
+                for answer in &section.search_answers {
+                    assert!(!answer.terms.is_empty());
+                    assert!(!answer.text.trim().is_empty());
+                    assert!(!contains_hangul(&answer.text));
+                    for alias in &answer.terms {
+                        let key = search_key(alias);
+                        assert!(!key.is_empty());
+                        assert!(section.terms.iter().any(|t| search_key(t) == key));
+                        assert!(seen.insert(key), "duplicate lookup answer for {alias}");
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn each_english_guide_links_to_its_actual_sections_and_other_guides() {
+        for guide in EN_GUIDES.iter() {
+            let contents = guide_contents(guide).into_string();
+            assert!(contents.contains(r#"aria-label="On this page""#));
+            for (index, section) in guide.sections.iter().enumerate() {
+                let target = format!(r##"href="#{}""##, guide_section_id(index));
+                assert_eq!(contents.matches(&target).count(), 1, "{target}");
+                assert!(contents.contains(&html! { (section.heading) }.into_string()));
+            }
+            assert_eq!(contents.matches("<li>").count(), guide.sections.len());
+            let related = related_guides(guide).into_string();
+            assert_eq!(related.matches("<li>").count(), EN_GUIDES.len() - 1);
+            for sibling in EN_GUIDES.iter() {
+                let target = format!(r#"href="{INDEX_PATH}/{}""#, sibling.slug);
+                let expected = usize::from(sibling.slug != guide.slug);
+                assert_eq!(related.matches(&target).count(), expected, "{target}");
+                if expected == 1 {
+                    assert!(related.contains(&html! { (sibling.title) }.into_string()));
+                }
+            }
+        }
     }
 
     #[test]

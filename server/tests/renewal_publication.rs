@@ -1223,7 +1223,7 @@ async fn english_landing_preserves_explicit_editions_and_saved_korean() {
         r#"href="https://memes.example/en/guides/korean-texting""#,
         r#""@type":"Article""#,
         r#""inLanguage":"en""#,
-        "What do ㅋㅋ and ㅎㅎ mean in Korean texts?",
+        "Korean texting: What do the keu-keu and ha-ha laughs mean?",
         "Sources and editing",
         r#"href="/en/about#editor""#,
         r#"href="/en/editorial""#,

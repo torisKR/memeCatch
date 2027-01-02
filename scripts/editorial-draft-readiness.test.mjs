@@ -112,6 +112,111 @@ test("unknown fields and conflicting draft IDs cannot become review candidates",
   assert.equal(reportEditorialReadiness({ batch_id: "insert", memes: [] }).validEnvelope, false);
 });
 
+test("normalized same-locale title collisions hold every matching draft, in either order", () => {
+  const first = draft({ draftId: "draft-first" });
+  const second = draft({
+    draftId: "draft-second",
+    en: { ...en, title: "ＦＩＣＴＩＯＮＡＬ · term" },
+    ko: { ...ko, title: "가상·표현" },
+  });
+  const third = draft({
+    draftId: "draft-third",
+    en: { ...en, title: "fictional-term" },
+    ko: { ...ko, title: "가상표현" },
+  });
+  for (const rows of [[first, second], [second, first], [first, second, third]]) {
+    const result = report(...rows);
+    assert.deepEqual(result.counts, { total: rows.length, held: rows.length, awaitingHumanVerification: 0 });
+    for (const item of result.drafts) {
+      assert.equal(item.disposition, "editorial_hold");
+      assert.deepEqual(item.reasons, ["possible_batch_duplicate_en_title", "possible_batch_duplicate_ko_title"]);
+    }
+    for (const key of ["importable", "published", "productionChecked", "database_connected", "evidenceVerified", "historicalClaimsVerified"]) {
+      assert.equal(result[key], false, key);
+    }
+  }
+});
+
+test("a title collision in either language is a possible duplicate, not proof of identity", () => {
+  const first = draft({ draftId: "draft-first" });
+  const distinct = draft({
+    draftId: "draft-distinct", en: { ...en, title: "Unrelated expression" }, ko: { ...ko, title: "별개 표현" },
+  });
+  for (const locale of ["en", "ko"]) {
+    const second = draft({
+      draftId: "draft-second",
+      en: { ...en, title: locale === "en" ? "fictional-term" : "Different expression" },
+      ko: { ...ko, title: locale === "ko" ? "가상표현" : "다른 표현" },
+    });
+    for (const pair of [[first, second], [second, first]]) {
+      const result = report(...pair, distinct);
+      assert.deepEqual(result.counts, { total: 3, held: 2, awaitingHumanVerification: 1 });
+      for (const item of result.drafts.slice(0, 2)) {
+        assert.deepEqual(item.reasons, [`possible_batch_duplicate_${locale}_title`]);
+      }
+      assert.deepEqual(result.drafts[2].reasons, []);
+    }
+  }
+});
+
+test("distinct titles sharing keywords, summaries or sources are not title collisions", () => {
+  const other = draft({
+    draftId: "draft-other", en: { ...en, title: "Different expression" }, ko: { ...ko, title: "다른 표현" },
+  });
+  const result = report(draft(), other);
+  assert.deepEqual(result.counts, { total: 2, held: 0, awaitingHumanVerification: 2 });
+  assert.ok(result.drafts.every((item) => item.reasons.length === 0));
+});
+
+test("invalid, blank and non-key titles cannot create false title collisions", () => {
+  const first = draft();
+  const invalidCommon = [undefined, null, 42, {}, [], "", "   ", "—!?_"];
+  for (const locale of ["en", "ko"]) {
+    const badTitles = locale === "en"
+      ? [...invalidCommon, "한글 title", "Fictional term" + " ".repeat(200)]
+      : [...invalidCommon, "가상 expression", "가상 표현" + " ".repeat(200)];
+    for (const title of badTitles) {
+      const bad = draft({
+        draftId: "draft-bad",
+        en: { ...en, title: locale === "en" ? title : "Different expression" },
+        ko: { ...ko, title: locale === "ko" ? title : "다른 표현" },
+      });
+      const result = report(first, bad);
+      assert.equal(result.drafts[0].disposition, "needs_human_verification");
+      assert.ok(result.drafts[1].reasons.includes(`${locale}_title_missing_or_mixed`));
+      assert.ok(result.drafts.every((item) => !item.reasons.some((reason) => reason.startsWith("possible_batch_duplicate_"))));
+    }
+  }
+  const nonKeys = report(
+    draft({ draftId: "draft-punct", en: { ...en, title: "!!!" }, ko: { ...ko, title: "첫 표현" } }),
+    draft({ draftId: "draft-symbols", en: { ...en, title: "—_💬" }, ko: { ...ko, title: "둘째 표현" } }),
+  );
+  assert.ok(nonKeys.drafts.every((item) => item.reasons.includes("en_title_missing_or_mixed")));
+  assert.ok(nonKeys.drafts.every((item) => !item.reasons.some((reason) => reason.startsWith("possible_batch_duplicate_"))));
+  const malformed = report(
+    first,
+    null,
+    draft({ draftId: "draft-bad-shape", unexpected: true }),
+    draft({ draftId: "draft-bad-copy", en: { ...en, unexpected: true }, ko: { ...ko, title: "다른 표현" } }),
+  );
+  assert.equal(malformed.drafts[0].disposition, "needs_human_verification");
+  assert.ok(malformed.drafts.slice(1).every((item) => item.disposition === "editorial_hold"));
+  assert.ok(malformed.drafts.every((item) => !item.reasons.some((reason) => reason.startsWith("possible_batch_duplicate_"))));
+});
+
+test("title collision warnings do not expose submitted titles or draft identifiers", () => {
+  const first = draft({ draftId: "draft-private-one", en: { ...en, title: "PrivateFixtureMarker" } });
+  const second = draft({
+    draftId: "draft-private-two", en: { ...en, title: "Private Fixture Marker" }, ko: { ...ko, title: "다른 표현" },
+  });
+  const result = report(first, second);
+  assert.ok(result.drafts.every((item) => item.reasons.includes("possible_batch_duplicate_en_title")));
+  const serialized = JSON.stringify(result);
+  for (const marker of ["PrivateFixtureMarker", "Private Fixture Marker", "draft-private-one", "draft-private-two"]) {
+    assert.equal(serialized.includes(marker), false);
+  }
+});
+
 test("reports never echo input content, IDs, source URLs, or unknown field names", () => {
   const marker = "PRIVATE-FIXTURE-MARKER";
   const result = report(draft({ [marker]: marker, en: { ...en, title: marker } }));

@@ -10,6 +10,7 @@ import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { canonicalSourceUrl } from "./reviewed-meme-batch.mjs";
+import { memeTitleKey } from "./meme-title-key.mjs";
 
 const FORMAT = "memecatch-editorial-readiness.v1";
 const MAX_BYTES = 1024 * 1024;
@@ -66,6 +67,15 @@ function checkCopy(value, locale, reasons) {
   }
 }
 
+// An exact normalized title in the same locale is only a possible collision,
+// not a semantic duplicate or proof of catalog membership. Invalid titles
+// cannot create a collision with an otherwise valid draft.
+function draftTitleKey(row, locale) {
+  if (!keysAllowed(row, DRAFT_KEYS) || !keysAllowed(row[locale], COPY_KEYS)) return null;
+  const title = row[locale].title;
+  return copyText(title, locale, 200) ? memeTitleKey(title) || null : null;
+}
+
 function checkSources(value, reasons) {
   const urls = new Set();
   const groups = new Set();
@@ -119,10 +129,15 @@ export function reportEditorialReadiness(input) {
   }
   result.validEnvelope = true;
   const ids = new Map();
+  const titles = { en: new Map(), ko: new Map() };
   for (const draft of input.drafts) {
     const id = draft?.draftId;
     if (typeof id === "string" && /^draft-[a-z0-9-]{1,100}$/u.test(id)) {
       ids.set(id, (ids.get(id) ?? 0) + 1);
+    }
+    for (const locale of ["en", "ko"]) {
+      const key = draftTitleKey(draft, locale);
+      if (key) titles[locale].set(key, (titles[locale].get(key) ?? 0) + 1);
     }
   }
   for (const [index, draft] of input.drafts.entries()) {
@@ -130,6 +145,10 @@ export function reportEditorialReadiness(input) {
     if (!keysAllowed(draft, DRAFT_KEYS)) reasons.add("draft_shape_missing_or_invalid");
     const row = object(draft) ? draft : {};
     if ((ids.get(row.draftId) ?? 0) !== 1) reasons.add("draft_identity_invalid_or_duplicate");
+    for (const locale of ["en", "ko"]) {
+      const key = draftTitleKey(row, locale);
+      if (key && titles[locale].get(key) > 1) reasons.add(`possible_batch_duplicate_${locale}_title`);
+    }
     if (!CATALOG.has(row.catalogState)) reasons.add("catalog_history_missing_or_invalid");
     if (row.catalogState === "historical_exact_rejected") reasons.add("prior_rejection_requires_explicit_resolution");
     if (row.catalogState === "historical_possible_duplicate") reasons.add("possible_duplicate_requires_resolution");

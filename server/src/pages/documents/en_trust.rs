@@ -114,7 +114,7 @@ pub async fn about(State(state): State<AppState>, request: Request) -> Response 
                             a href="/en/guides" { "Read English guides" }
                             a href="/en/editorial" { "Editorial policy" }
                             a href="/en/contact" { "Contact & corrections" }
-                            a href="/about" hreflang="ko" lang="ko" { "한국어 소개" }
+                            a href="/about" hreflang="ko" { "Korean-language About page" }
                         }
                     }
                 }
@@ -182,7 +182,7 @@ pub async fn editorial(State(state): State<AppState>, request: Request) -> Respo
                             "Found an inaccurate translation, broken source, or outdated rating? Email us through the "
                             a class=(LINK) href="/en/contact#correction" { "correction instructions" }
                             ". We aim to respond within three business days. Full historical change records are published in the "
-                            a class=(LINK) href="/editorial#corrections" hreflang="ko" lang="ko" { "Korean corrections log" }
+                            a class=(LINK) href="/editorial#corrections" hreflang="ko" { "Korean corrections log" }
                             "."
                         }
                     }
@@ -259,7 +259,7 @@ pub async fn contact(State(state): State<AppState>, request: Request) -> Respons
                 div class="context-links mt-10" {
                     a href="/en/about" { "About MemeCatch" }
                     a href="/en/editorial" { "Editorial policy" }
-                    a href="/contact" hreflang="ko" lang="ko" { "한국어 문의" }
+                    a href="/contact" hreflang="ko" { "Korean-language contact page" }
                 }
             }
         }
@@ -360,7 +360,7 @@ pub async fn privacy(State(state): State<AppState>, request: Request) -> Respons
                         "You may request access, correction, deletion, or suspension of processing for your personal data at any time. For privacy inquiries, email our data protection officer (Juhwan Yu) at "
                         a href="mailto:korea@toris.kr" class=(LINK) { "korea@toris.kr" }
                         ". You may also consult the "
-                        a href="/privacy" hreflang="ko" lang="ko" class=(LINK) { "Korean Privacy Policy" }
+                        a href="/privacy" hreflang="ko" class=(LINK) { "Korean Privacy Policy" }
                         " for statutory dispute resolution bodies in Korea."
                     }
                 }
@@ -440,7 +440,7 @@ pub async fn terms(State(state): State<AppState>, request: Request) -> Response 
                         "These terms are governed by the laws of the Republic of Korea. Material updates are posted at least seven days before taking effect. Questions: "
                         a href="mailto:toris@toris.kr" class=(LINK) { "toris@toris.kr" }
                         ". You can also read the "
-                        a href="/terms" hreflang="ko" lang="ko" class=(LINK) { "Korean Terms of Service" }
+                        a href="/terms" hreflang="ko" class=(LINK) { "Korean Terms of Service" }
                         "."
                     }
                 }

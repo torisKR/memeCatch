@@ -97,6 +97,8 @@ pub struct Head {
     pub canonical: Option<String>,
     /// `alternates.languages`: hreflang and path, in order.
     pub languages: Vec<(String, String)>,
+    /// Reviewed same-entry navigation only. Never emitted as SEO metadata.
+    pub entry_languages: Vec<(String, String)>,
     pub image: Option<ShareImage>,
     /// `koreanPageShare({ alternateLocales: true })`: the four
     /// `og:locale:alternate` tags the layout card would have had.
@@ -401,10 +403,14 @@ pub fn page_in(
                 data-tv-module=[(page_head.script == Some("home")).then(|| module("home-scene")).flatten()]
                 data-deck-module=[module("card-deck")] {
                 a href="#content" class="skip-content" { (skip) }
-                (json_ld::organization(site))
+                @if locale.code() == "en" {
+                    (json_ld::organization_in(site, true))
+                } @else {
+                    (json_ld::organization(site))
+                }
                 (overlays::nav_progress())
                 div class="flex min-w-0 flex-1 flex-col" {
-                    (header::header(&frame, site.works_public.load(Ordering::Relaxed)))
+                    (header::header_with_entry_languages(&frame, site.works_public.load(Ordering::Relaxed), &page_head.entry_languages))
                     div id="content" tabindex="-1" class="min-w-0 flex-1"
                         data-section=(path.trim_start_matches('/').split('/').next().unwrap_or_default()) {
                         (main)
@@ -454,6 +460,7 @@ mod tests {
             robots: Some("noindex, follow"),
             canonical: Some("/memes/abc-x".to_owned()),
             languages: vec![("ko".to_owned(), "/memes/abc-x".to_owned())],
+            entry_languages: vec![("en".to_owned(), "/en/memes/abc-english".to_owned())],
             image: Some(ShareImage::site_default(&site())),
             ..Head::default()
         };
@@ -475,6 +482,10 @@ mod tests {
         // No analytics key: no analytics script, and no attribute for site.js to read.
         assert!(!out.contains("googletagmanager"));
         assert!(!out.contains("data-posthog"));
+        // A linked but noindex edition can be opened via the picker, never
+        // emitted as a search alternate or promoted to an indexable page.
+        assert!(!head_html.contains("/en/memes/abc-english"));
+        assert!(body_html.contains(r#"data-dest="/en/memes/abc-english""#));
         assert!(body_html.contains(r#"href="/login?next=%2Fmemes%2Fabc-x""#));
     }
 

@@ -13,7 +13,8 @@
 
 use axum::Router;
 use axum::extract::{FromRequestParts, Request, State};
-use axum::http::StatusCode;
+use axum::http::header::CACHE_CONTROL;
+use axum::http::{HeaderValue, StatusCode};
 use axum::response::Response;
 use axum::routing::post;
 use serde_json::json;
@@ -25,11 +26,13 @@ use super::request::{self, Json, property};
 use crate::AppState;
 use crate::auth::RequestIdentity;
 use crate::db::IdentityOptions;
+use crate::pages::content_depth::public_source_url;
 
 /// The form's fields are at most 1,420 UTF-16 units; a body far past that is
 /// not the form.
 const MAX_BODY_BYTES: usize = 16 * 1024;
-const SUBMIT: &str = "select public.submit_meme_contribution($1::uuid, $2, $3, $4, $5, $6, $7)";
+const SUBMIT: &str =
+    "select public.submit_meme_contribution($1::uuid, $2, $3, $4, $5, $6, $7)::text";
 
 const CLOSED: &str = "지금은 제보를 잠시 받지 않고 있어요.";
 const LOGIN: &str = "로그인하면 제보할 수 있어요.";
@@ -97,11 +100,11 @@ pub async fn submit(State(state): State<AppState>, request: Request) -> Response
         }
     };
     let (meme_id, credit) = (input.meme_id, input.credit_public);
-    let outcome = state
+    let outcome: Result<String, sqlx::Error> = state
         .db
         .with_identity(&user.db_identity(), IdentityOptions::default(), |tx| {
             Box::pin(async move {
-                sqlx::query(SUBMIT)
+                sqlx::query_scalar(SUBMIT)
                     .bind(meme_id)
                     .bind(kind)
                     .bind(url)
@@ -109,13 +112,25 @@ pub async fn submit(State(state): State<AppState>, request: Request) -> Response
                     .bind(situation)
                     .bind(example)
                     .bind(credit)
-                    .execute(tx)
+                    .fetch_one(tx)
                     .await
             })
         })
         .await;
     let error = match outcome {
-        Ok(_) => return request::json(StatusCode::OK, r#"{"ok":true}"#),
+        // The database function inserts a pending contribution and returns
+        // its UUID. Only this authenticated submitter receives the receipt;
+        // it does not expose a new lookup route or imply public approval.
+        Ok(id) => {
+            let mut response = request::json(
+                StatusCode::OK,
+                json!({"ok": true, "status": "pending", "contributionId": id}).to_string(),
+            );
+            response
+                .headers_mut()
+                .insert(CACHE_CONTROL, HeaderValue::from_static("no-store"));
+            return response;
+        }
         Err(error) => error,
     };
     let (code, message) = match &error {
@@ -127,7 +142,7 @@ pub async fn submit(State(state): State<AppState>, request: Request) -> Response
     };
     let (error_code, text) = refusal(code.as_deref(), &message);
     if error_code == "failed" {
-        tracing::warn!(%error, "submit_meme_contribution failed");
+        tracing::warn!(?code, "submit_meme_contribution failed");
     }
     result(StatusCode::OK, error_code, text)
 }
@@ -196,16 +211,54 @@ pub(crate) fn is_zod_uuid(value: &str) -> bool {
         })
 }
 
-/// `/^https:\/\/\S+\.\S+$/`: no JavaScript whitespace, and a dot with at
-/// least one character on each side.
-fn is_https_link(value: &str) -> bool {
-    let Some(rest) = value.strip_prefix("https://") else {
+/// The public citation policy also applies before a user URL enters the
+/// review queue. This is a pure check, not a network request or evidence
+/// that a source actually exists or may be republished. Preserve the exact
+/// accepted input (and existing duplicate semantics) in the submitted row.
+pub(super) fn is_public_ugc_source_url(value: &str) -> bool {
+    if !value.starts_with("https://") || value.chars().any(js::is_space) {
+        return false;
+    }
+    let Some(normalized) = public_source_url(Some(value)) else {
         return false;
     };
-    let chars: Vec<char> = rest.chars().collect();
-    !chars.iter().any(|c| js::is_space(*c))
-        && chars.len() >= 3
-        && chars[1..chars.len() - 1].contains(&'.')
+    let Ok(url) = url::Url::parse(&normalized) else {
+        return false;
+    };
+    // A citation must not be a private credential-bearing or signed URL.
+    // Inspect decoded parameter names only; never print names or values from
+    // the submitted URL. Ordinary public query and anchor links stay valid.
+    url.scheme() == "https"
+        && !url.query_pairs().any(|(name, _)| {
+            let key = name.to_ascii_lowercase().replace('-', "_");
+            matches!(
+                key.as_str(),
+                "token"
+                    | "access_token"
+                    | "accesstoken"
+                    | "refresh_token"
+                    | "refreshtoken"
+                    | "id_token"
+                    | "idtoken"
+                    | "auth_token"
+                    | "authtoken"
+                    | "authorization"
+                    | "api_key"
+                    | "apikey"
+                    | "client_secret"
+                    | "clientsecret"
+                    | "secret"
+                    | "password"
+                    | "passwd"
+                    | "signature"
+                    | "sig"
+                    | "x_amz_credential"
+                    | "x_amz_signature"
+                    | "x_amz_security_token"
+                    | "x_goog_credential"
+                    | "x_goog_signature"
+            )
+        })
 }
 
 /// A string field: trimmed, not empty when `required` says so, at most
@@ -253,7 +306,7 @@ pub fn parse(json: &Json) -> Result<Input, String> {
             None,
             (500, "링크는 500자까지 넣을 수 있어요."),
         )?;
-        if !is_https_link(&url) {
+        if !is_public_ugc_source_url(&url) {
             return Err(NOT_HTTPS.to_owned());
         }
         let note = match property(object, "note") {
@@ -338,6 +391,59 @@ mod tests {
             "Invalid input: expected string, received number"
         );
         assert!(parsed(&source(r#""https://a.b""#)).is_ok());
+    }
+
+    #[test]
+    fn source_intake_matches_the_public_citation_gate_and_rejects_private_query_links() {
+        for url in [
+            "https://news.example.org/CaseSensitive?article=AbC#section",
+            "https://www.youtube.com/watch?v=abc",
+            "https://example.org/밈",
+            "https://Example.ORG./story",
+        ] {
+            let input = parsed(
+                &json!({
+                    "memeId": ID,
+                    "kind": "source",
+                    "sourceUrl": url,
+                    "note": "English context",
+                })
+                .to_string(),
+            )
+            .expect("public citation");
+            assert_eq!(
+                input.contribution,
+                Contribution::Source {
+                    url: url.to_owned(),
+                    note: "English context".to_owned(),
+                }
+            );
+        }
+        for url in [
+            "http://news.example.org/a",
+            "https://localhost/a",
+            "https://10.0.0.1/a",
+            "https://news.internal/a",
+            "https://news.example.org:8443/a",
+            "https://reader@example.org/a",
+            "https://news.example.org/a bad",
+            "https://news.example.org/a?access_token=demo-invalid",
+            "https://news.example.org/a?API-KEY=demo-invalid",
+            "https://news.example.org/a?access%5ftoken=demo-invalid",
+            "https://news.example.org/a?X-Amz-Signature=demo-invalid",
+        ] {
+            assert_eq!(
+                message(
+                    &json!({
+                        "memeId": ID,
+                        "kind": "source",
+                        "sourceUrl": url,
+                    })
+                    .to_string(),
+                ),
+                NOT_HTTPS
+            );
+        }
     }
 
     #[test]

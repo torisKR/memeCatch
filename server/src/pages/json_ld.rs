@@ -136,12 +136,17 @@ pub(super) fn movie(site: &Site, path: &str, work: &super::works::Work) -> Marku
 
 /// `OrganizationJsonLd`: once on every page.
 pub fn organization(site: &Site) -> Markup {
+    organization_in(site, false)
+}
+
+/// Locale-specific labels for the same canonical organization and editor.
+pub(crate) fn organization_in(site: &Site, english: bool) -> Markup {
     let url = &site.url;
     script(&Json::Object(vec![
         ("@context", text("https://schema.org")),
         ("@type", text("Organization")),
         ("@id", text(format!("{url}#org"))),
-        ("name", text(SITE_NAME)),
+        ("name", text(if english { "MemeCatch" } else { SITE_NAME })),
         (
             "alternateName",
             Json::List(vec![text("MemeCatch"), text("catchmeme")]),
@@ -150,12 +155,14 @@ pub fn organization(site: &Site) -> Markup {
         ("logo", text(format!("{url}/icons/icon-512.png"))),
         (
             "description",
-            text(
-                "한국 밈과 인터넷 문화를 해설하는 밈캐치. 원래 장면과 실제 쓰임을 대조해 뜻과 유래를 설명합니다.",
-            ),
+            text(if english {
+                "MemeCatch explains Korean memes, K-pop challenges, drama quotes, and everyday slang in English and Korean by pairing origin stories with real-world usage context."
+            } else {
+                "한국 밈과 인터넷 문화를 해설하는 밈캐치. 원래 장면과 실제 쓰임을 대조해 뜻과 유래를 설명합니다."
+            }),
         ),
         ("email", text(CONTACT_EMAIL)),
-        ("founder", editor_person(site)),
+        ("founder", editor_person_in(site, english)),
         ("publishingPrinciples", text(format!("{url}/editorial"))),
         (
             "correctionsPolicy",
@@ -178,22 +185,38 @@ pub fn organization(site: &Site) -> Markup {
 }
 
 fn editor_person(site: &Site) -> Json {
+    editor_person_in(site, false)
+}
+
+fn editor_person_in(site: &Site, english: bool) -> Json {
+    // Keep the canonical person URL, identifier, and sameAs in every edition.
     let url = site.absolute(editor::URL);
     Json::Object(vec![
         ("@type", text("Person")),
         ("@id", text(&url)),
-        ("name", text(editor::NAME)),
+        ("name", text(if english { "Toris" } else { editor::NAME })),
         ("url", text(url)),
         ("sameAs", text(editor::GITHUB)),
-        ("jobTitle", text(editor::ROLE)),
+        (
+            "jobTitle",
+            text(if english {
+                "Editor & independent developer"
+            } else {
+                editor::ROLE
+            }),
+        ),
     ])
 }
 
 fn publisher(site: &Site) -> Json {
+    publisher_in(site, false)
+}
+
+fn publisher_in(site: &Site, english: bool) -> Json {
     Json::Object(vec![
         ("@type", text("Organization")),
         ("@id", text(format!("{}#org", site.url))),
-        ("name", text(SITE_NAME)),
+        ("name", text(if english { "MemeCatch" } else { SITE_NAME })),
     ])
 }
 
@@ -217,12 +240,12 @@ pub fn article(
         (
             "author",
             if english {
-                publisher(site)
+                publisher_in(site, true)
             } else {
                 editor_person(site)
             },
         ),
-        ("publisher", publisher(site)),
+        ("publisher", publisher_in(site, english)),
     ];
     append_dates(&mut fields, published, modified, OffsetDateTime::now_utc());
     script(&Json::Object(fields))
@@ -368,6 +391,10 @@ impl MemeTerm<'_> {
 
 /// `MemeWebPageJsonLd`: only for a document that is indexed.
 pub fn meme_web_page(site: &Site, meme: &MemeTerm<'_>, now: OffsetDateTime) -> Markup {
+    let english = meme
+        .edition
+        .as_ref()
+        .is_some_and(|edition| edition.code == "en");
     let url = site.absolute(meme.path);
     let mut fields = vec![
         ("@context", text("https://schema.org")),
@@ -394,8 +421,8 @@ pub fn meme_web_page(site: &Site, meme: &MemeTerm<'_>, now: OffsetDateTime) -> M
                 ("url", text(meme.home(site))),
             ]),
         ),
-        ("author", editor_person(site)),
-        ("publisher", publisher(site)),
+        ("author", editor_person_in(site, english)),
+        ("publisher", publisher_in(site, english)),
         (
             "speakable",
             Json::Object(vec![
@@ -786,6 +813,96 @@ mod tests {
             title: title.map(str::to_owned),
             ..SourceRow::default()
         }
+    }
+
+    fn ld_value(markup: Markup) -> serde_json::Value {
+        let html = markup.into_string();
+        serde_json::from_str(
+            html.strip_prefix(r#"<script type="application/ld+json">"#)
+                .unwrap()
+                .strip_suffix("</script>")
+                .unwrap(),
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn english_organization_labels_keep_canonical_identity_and_policies() {
+        let site = site();
+        let ko = ld_value(organization(&site));
+        let en = ld_value(organization_in(&site, true));
+        assert_eq!(ko, ld_value(organization_in(&site, false)));
+        assert_eq!(en["name"], "MemeCatch");
+        assert_eq!(en["founder"]["name"], "Toris");
+        assert_eq!(en["founder"]["jobTitle"], "Editor & independent developer");
+        assert_eq!(
+            en["description"],
+            "MemeCatch explains Korean memes, K-pop challenges, drama quotes, and everyday slang in English and Korean by pairing origin stories with real-world usage context."
+        );
+        assert_eq!(ko["name"], SITE_NAME);
+        assert_eq!(ko["founder"]["name"], editor::NAME);
+        assert_eq!(ko["founder"]["jobTitle"], editor::ROLE);
+
+        let mut expected = ko;
+        expected["name"] = en["name"].clone();
+        expected["description"] = en["description"].clone();
+        expected["founder"]["name"] = en["founder"]["name"].clone();
+        expected["founder"]["jobTitle"] = en["founder"]["jobTitle"].clone();
+        assert_eq!(en, expected, "no identity, URL, source or policy changes");
+    }
+
+    #[test]
+    fn english_articles_reference_the_same_english_publisher() {
+        let site = site();
+        let en = ld_value(article(&site, "/en/about", "About", None, None));
+        let ko = ld_value(article(&site, "/about", "소개", None, None));
+        assert_eq!(en["author"], en["publisher"]);
+        assert_eq!(en["author"]["name"], "MemeCatch");
+        assert_eq!(en["publisher"]["@id"], ko["publisher"]["@id"]);
+        assert_eq!(ko["publisher"]["name"], SITE_NAME);
+        assert_eq!(ko["author"]["name"], editor::NAME);
+    }
+
+    #[test]
+    fn english_meme_schema_labels_the_same_author_and_publisher() {
+        let site = site();
+        let mut meme = MemeTerm {
+            name: "Example meme",
+            aliases: &[],
+            summary: "English definition.",
+            description: "",
+            path: "/en/memes/example",
+            category: "phrase",
+            published_at: None,
+            updated_at: None,
+            sources: &[],
+            edition: Some(TermEdition {
+                code: "en",
+                in_language: "en",
+                site_name: "MemeCatch",
+                glossary_name: "Korean meme dictionary",
+                home_name: "Home",
+            }),
+        };
+        let en = ld_value(meme_web_page(&site, &meme, june_2026()));
+        meme.edition = None;
+        let ko = ld_value(meme_web_page(&site, &meme, june_2026()));
+        meme.edition = Some(TermEdition {
+            code: "ja",
+            in_language: "ja",
+            site_name: "MemeCatch",
+            glossary_name: "Dictionary",
+            home_name: "Home",
+        });
+        let ja = ld_value(meme_web_page(&site, &meme, june_2026()));
+        assert_eq!(en["author"]["name"], "Toris");
+        assert_eq!(en["author"]["jobTitle"], "Editor & independent developer");
+        assert_eq!(en["publisher"]["name"], "MemeCatch");
+        assert_eq!(en["author"]["@id"], ko["author"]["@id"]);
+        assert_eq!(en["publisher"]["@id"], ko["publisher"]["@id"]);
+        assert_eq!(en["author"]["sameAs"], ko["author"]["sameAs"]);
+        assert_eq!(ja["author"], ko["author"]);
+        assert_eq!(ja["publisher"], ko["publisher"]);
     }
 
     #[test]

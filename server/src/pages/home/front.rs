@@ -154,7 +154,7 @@ fn hero(
                 @if code == "en" {
                     div class="home-keywords" {
                         (kit::chip_link(Icon::Compass, "/en/explore", "Browse K-memes"))
-                        (kit::chip_link(Icon::BookCheck, "/en/guides", "Guides"))
+                        (kit::chip_link(Icon::BookCheck, "/en/guides", "Korean meme & slang guides"))
                         (kit::chip_link(Icon::MessagesSquare, "#starter", "Try three phrases"))
                     }
                 } @else if has_essays {
@@ -192,7 +192,7 @@ fn guide_hub_section() -> Markup {
             div class="home-heading" {
                 h2 id="home-guides" { (kit::lead(Icon::BookCheck, "Start with a guide")) }
                 a href=(crate::pages::documents::en_guides::INDEX_PATH) class="home-more" {
-                    "All English guides" (kit::icon(Icon::ChevronRight, "size-4"))
+                    "All Korean meme & slang guides" (kit::icon(Icon::ChevronRight, "size-4"))
                 }
             }
             ul class="mt-4 grid gap-4 sm:grid-cols-2" {
@@ -245,13 +245,13 @@ fn starter() -> Markup {
             div class="context-practice" {
                 @for (index, (term, reading, meaning, example, tone)) in examples.into_iter().enumerate() {
                     details open[index == 0] {
-                        summary { (meaning) " · " span lang="ko" { (term) } }
+                        summary { (meaning) }
                         div class="context-reply leading-relaxed" {
-                            p class="text-sm text-muted" { span lang="ko-Latn" { (reading) } }
+                            p class="text-sm text-muted" { "Pronunciation: " span lang="ko-Latn" { (reading) } }
                             p class="mt-2 font-semibold" { (example) }
                             p class="mt-2" { (tone) }
                             div class="context-links" {
-                                a href=(format!("/en/search?q={}", crate::routes::public::js::encode_uri_component(term))) { "Look up “" span lang="ko" { (term) } "” →" }
+                                a href=(format!("/en/search?q={}", crate::routes::public::js::encode_uri_component(term))) { "Look up “" (meaning) "” →" }
                             }
                         }
                     }
@@ -397,7 +397,14 @@ pub fn view(
         @if let Some(weekly) = weekly { (weekly_section(weekly)) }
         @if let Some(cards) = recent { (recent_section(code, copy, cards)) }
         (entry(code, copy, works_href))
-        @if code == "ko" { (editions()) }
+        @if code == "ko" {
+            // A guide is not a TV category. Keep this ordinary link outside
+            // home-entry, whose anchors are the dial's channel inventory.
+            nav aria-label="밈 가이드" class="mt-4 flex flex-wrap gap-2" {
+                (kit::chip_link(Icon::BookCheck, "/guides", "밈 뜻·사용 가이드"))
+            }
+            (editions())
+        }
         (how(code, copy))
     }
 }
@@ -405,6 +412,32 @@ pub fn view(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_english_starters_keep_their_exact_lookup_keys_without_hangul_copy() {
+        let markup = starter().into_string();
+        for (term, reading, meaning) in [
+            ("오히려 좋아", "ohiryeo joa", "Even better!"),
+            ("드루와", "deuruwa", "Bring it on!"),
+            ("떡지순례", "tteok-jisullye", "Rice cake pilgrimage"),
+        ] {
+            let key = crate::routes::public::js::encode_uri_component(term);
+            assert!(markup.contains(&format!("href=\"/en/search?q={key}\"")));
+            assert!(markup.contains(&format!("<summary>{meaning}</summary>")));
+            assert!(markup.contains(&format!("Look up “{meaning}”")));
+            assert!(markup.contains(&format!("<span lang=\"ko-Latn\">{reading}</span>")));
+        }
+        assert_eq!(markup.matches("Pronunciation:").count(), 3);
+        assert_eq!(markup.matches("<details").count(), 3);
+        assert!(!markup.contains("lang=\"ko\""));
+        assert!(
+            !markup
+                .chars()
+                .any(|c| ('\u{1100}'..='\u{11ff}').contains(&c)
+                    || ('\u{3130}'..='\u{318f}').contains(&c)
+                    || ('\u{ac00}'..='\u{d7af}').contains(&c))
+        );
+    }
 
     #[test]
     fn the_receiver_has_a_real_link_and_search_in_every_home_edition() {
@@ -422,6 +455,52 @@ mod tests {
             if code != "ko" {
                 assert_eq!(page.matches(copy.front.browse.as_str()).count(), 1);
             }
+        }
+    }
+
+    #[test]
+    fn home_exposes_descriptive_guide_links_independent_of_catalog_data() {
+        let korean = view(
+            "ko",
+            super::super::copy::copy("ko"),
+            None,
+            &[],
+            html! { p { "검토된 글" } },
+            html! {},
+            None,
+        )
+        .into_string();
+        assert!(korean.contains(r#"href="/guides""#));
+        assert!(korean.contains("밈 뜻·사용 가이드"));
+        assert!(korean.contains(r#"<nav aria-label="밈 가이드""#));
+        let categories = entry("ko", super::super::copy::copy("ko"), None).into_string();
+        assert!(!categories.contains(r#"href="/guides""#));
+        let english = view(
+            "en",
+            super::super::copy::copy("en"),
+            None,
+            &[],
+            html! {},
+            html! {},
+            None,
+        )
+        .into_string();
+        assert!(english.contains(r#"href="/en/guides""#));
+        assert!(english.contains("Korean meme &amp; slang guides"));
+        assert!(english.contains("All Korean meme &amp; slang guides"));
+        for code in ["ja", "zh", "zh-tw"] {
+            let page = view(
+                code,
+                super::super::copy::copy(code),
+                None,
+                &[],
+                html! {},
+                html! {},
+                None,
+            )
+            .into_string();
+            assert!(!page.contains(r#"href="/guides""#));
+            assert!(!page.contains(r#"href="/en/guides""#));
         }
     }
 

@@ -16,9 +16,9 @@ use unicode_normalization::UnicodeNormalization;
 
 use crate::AppState;
 use crate::db::{Db, DbIdentity, IdentityOptions};
-use crate::pages::document::{self, Head, ShareImage};
+use crate::pages::document::{self, Head, ShareImage, Site};
 use crate::pages::home::localized;
-use crate::pages::{content_depth, html_in, i18n::Locale, json_ld, not_found, path_and_query};
+use crate::pages::{content_depth, html_in, i18n::Locale, json_ld, path_and_query};
 use crate::routes::public::{js, js_date, labels::meme_path};
 
 pub const INDEX_PATH: &str = "/en/guides";
@@ -293,7 +293,7 @@ pub async fn list(State(state): State<AppState>, request: Request) -> Response {
                     a href="/en/explore" { "Explore translated memes" }
                     a href="/en/editorial" { "Editorial policy" }
                     a href="/en/about#editor" { "About the editor" }
-                    a href="/guides" hreflang="ko" lang="ko" { "한국어 가이드" }
+                    (korean_guides_link())
                 }
             }
         }
@@ -306,13 +306,48 @@ pub async fn list(State(state): State<AppState>, request: Request) -> Response {
     )
 }
 
+/// The label matches the current UI, while hreflang identifies its
+/// deliberate language destination.
+fn korean_guides_link() -> Markup {
+    html! { a href="/guides" hreflang="ko" { "Korean-language guides" } }
+}
+
+fn missing_guide(site: &Site, target: &str) -> Response {
+    let locale = Locale::get("en").expect("en locale");
+    let head = Head {
+        title: "English guide not found".to_owned(),
+        title_absolute: true,
+        robots: Some("noindex, follow"),
+        edition: Some("en"),
+        ads: None,
+        ..Head::default()
+    };
+    let main = html! {
+        main lang="en" dir="ltr" class="mx-auto w-full max-w-3xl px-4 pb-16 pt-10 text-foreground" {
+            h1 class="page-title" { "English guide not found" }
+            p class="page-lede" { "This guide may have moved or may not be available." }
+            div class="context-links mt-6" {
+                a href=(INDEX_PATH) { "All English guides" }
+                a href="/en/explore" { "Explore translated memes" }
+                (korean_guides_link())
+            }
+        }
+    };
+    html_in(
+        StatusCode::NOT_FOUND,
+        "private, no-store",
+        "en",
+        document::page_in(site, &head, target, main, locale),
+    )
+}
+
 pub async fn article(
     State(state): State<AppState>,
     Path(slug): Path<String>,
     request: Request,
 ) -> Response {
     let Some(guide) = EN_GUIDES.iter().find(|guide| guide.slug == slug) else {
-        return not_found::locale_response(&state.pages.site, path_and_query(&request));
+        return missing_guide(&state.pages.site, path_and_query(&request));
     };
     let path = format!("/en/guides/{}", guide.slug);
     let site = &state.pages.site;
@@ -420,6 +455,15 @@ pub async fn article(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn korean_guides_link_is_an_explicit_english_label() {
+        let body = korean_guides_link().into_string();
+        assert_eq!(
+            body,
+            r#"<a href="/guides" hreflang="ko">Korean-language guides</a>"#
+        );
+    }
 
     #[test]
     fn all_english_guides_have_valid_metadata_and_unique_terms() {

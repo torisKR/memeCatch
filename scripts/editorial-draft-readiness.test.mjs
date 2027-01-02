@@ -68,6 +68,63 @@ test("no source count or host count alone proves declared independence", () => {
   assert.ok(reasons({ sources: [source("a", "a"), source("b", "b", { claim: "" })] }).includes("source_claim_or_group_missing"));
 });
 
+test("internal whitespace variants of a declared evidence group do not add a second group", () => {
+  const group = "Fixture studio interview";
+  for (const variant of [
+    "Fixture  studio interview",
+    "Fixture\tstudio interview",
+    "  FIXTURE\n\tSTUDIO INTERVIEW  ",
+    "Ｆｉｘｔｕｒｅ\u3000\u3000studio interview",
+    "Fixture\u00a0\u00a0studio interview",
+    "Fixture\u0085studio interview",
+  ]) {
+    const result = report(draft({ sources: [source(group, "a"), source(variant, "b")] }));
+    assert.deepEqual(result.drafts[0].evidence, { distinctPublicUrls: 2, declaredEvidenceGroups: 1 });
+    assert.deepEqual(result.drafts[0].reasons, ["independent_evidence_missing"]);
+    assert.equal(result.drafts[0].disposition, "editorial_hold");
+  }
+});
+
+test("space, control and invisible-only evidence groups are missing, not independent sources", () => {
+  for (const group of [
+    "", "   ", "\u200b", "\u2060", "\ufeff", "\u200e", "\u0000", "\u001b",
+    "\u00ad", "\u200b \u2060", "\u0085", "\u034f",
+  ]) {
+    const result = report(draft({ sources: [source("fixture-a", "a"), source(group, "b")] }));
+    assert.deepEqual(result.drafts[0].evidence, { distinctPublicUrls: 2, declaredEvidenceGroups: 1 });
+    assert.deepEqual(result.drafts[0].reasons, ["source_claim_or_group_missing", "independent_evidence_missing"]);
+    assert.equal(result.drafts[0].disposition, "editorial_hold");
+  }
+});
+
+test("punctuation and source host do not imply shared or independent evidence identity", () => {
+  for (const [groupA, groupB] of [
+    ["Fixture private / interview", "Fixture private - interview"],
+    ["Fixture-private-a", "Fixture_private_a"],
+    ["△", "◇"],
+  ]) {
+    const result = report(draft({
+      sources: [source(groupA, "a"), source(groupB, "a", { url: "https://unit-a.example.edu/other" })],
+    }));
+    assert.deepEqual(result.drafts[0].evidence, { distinctPublicUrls: 2, declaredEvidenceGroups: 2 });
+    assert.deepEqual(result.drafts[0].reasons, []);
+    assert.equal(result.drafts[0].disposition, "needs_human_verification");
+    assert.equal(result.humanReviewRequired, true);
+    for (const key of ["importable", "published", "productionChecked", "database_connected", "evidenceVerified", "historicalClaimsVerified"]) {
+      assert.equal(result[key], false, key);
+    }
+    const serialized = JSON.stringify(result);
+    for (const marker of [groupA, groupB, "draft-fictional", "unit-a.example.edu"]) {
+      assert.equal(serialized.includes(marker), false);
+    }
+  }
+  const repeat = report(draft({
+    sources: [source("fixture-a", "a"), source("fixture-b", "a", { url: "https://unit-a.example.edu/fictional?utm_source=fixture#part" })],
+  }));
+  assert.deepEqual(repeat.drafts[0].evidence, { distinctPublicUrls: 1, declaredEvidenceGroups: 1 });
+  assert.deepEqual(repeat.drafts[0].reasons, ["source_duplicate_url", "independent_evidence_missing"]);
+});
+
 test("locale missing or mixed is held; original aliases are not rendered", () => {
   assert.ok(reasons({ en: undefined }).includes("en_copy_shape_missing_or_invalid"));
   for (const sample of ["한글 title", "ᄒ title", "ㅎ title", "ﾾ title", "漢 title", "русский title", "العربية title"]) {

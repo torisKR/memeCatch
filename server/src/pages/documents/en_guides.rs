@@ -776,6 +776,132 @@ mod tests {
     }
 
     #[test]
+    fn kdrama_english_guide_displays_english_and_keeps_original_source() {
+        let guide = guides()
+            .iter()
+            .find(|guide| guide.slug == "kdrama-memes-and-quotes")
+            .unwrap();
+        assert!(guide.english_only_examples);
+        for copy in [&guide.title, &guide.description, &guide.intro, &guide.topic] {
+            assert!(!contains_hangul(copy));
+        }
+        for source in &guide.sources {
+            assert!(!contains_hangul(&source.title));
+            assert!(!contains_hangul(&source.publisher));
+        }
+        let raw: serde_json::Value =
+            serde_json::from_str(include_str!("../../../../data/editorial/en-guides.json"))
+                .unwrap();
+        let original = raw
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|entry| entry["slug"].as_str() == Some("kdrama-memes-and-quotes"))
+            .unwrap();
+        let old_sources = original["original_copy"]["sources"].as_array().unwrap();
+        assert_eq!(old_sources.len(), 4);
+        // This count/order is for the proposed retain-all-original-links branch;
+        // if an editor instead retires two unavailable links to the audit,
+        // revise this assertion to the approved exact list and count.
+        assert_eq!(guide.sources.len(), 15);
+        for (source, prior) in guide.sources.iter().zip(old_sources) {
+            assert_eq!(source.url, prior["url"].as_str().unwrap());
+            assert_eq!(source.publisher, prior["publisher"].as_str().unwrap());
+        }
+        let mut examples = 0;
+        let mut aliases = 0;
+        let mut links = 0;
+        for (index, section) in guide.sections.iter().enumerate() {
+            assert!(!contains_hangul(&section.heading));
+            for paragraph in &section.paragraphs {
+                assert!(!contains_hangul(paragraph));
+            }
+            for link in &section.meme_links {
+                assert!(!contains_hangul(&link.label));
+                links += 1;
+            }
+            for example in &section.exchanges {
+                assert!(contains_hangul(&example.line));
+                assert!(contains_hangul(&example.reply));
+                let english = exchange_markup(example, true).into_string();
+                assert!(!contains_hangul(&english));
+                assert!(english.contains(">Message<"));
+                assert!(english.contains(">Reply<"));
+                assert!(english.contains(&html! { (example.meaning) }.into_string()));
+                assert!(english.contains(&html! { (example.gloss) }.into_string()));
+                assert!(!english.contains("lang=\"ko\""));
+                let original = exchange_markup(example, false).into_string();
+                assert!(contains_hangul(&original));
+                assert!(original.contains("lang=\"ko\""));
+                examples += 1;
+            }
+            for alias in &section.terms {
+                for query in [alias.clone(), format!(" {alias} meaning ")] {
+                    let rendered = answer(&query).unwrap().into_string();
+                    let target = format!(
+                        r#"href="/en/guides/kdrama-memes-and-quotes#guide-part-{}""#,
+                        index + 1
+                    );
+                    assert!(rendered.contains(&target), "{query}");
+                    assert!(!contains_hangul(&rendered));
+                }
+                aliases += 1;
+            }
+        }
+        assert_eq!(examples, 2);
+        assert_eq!(links, 9);
+        assert_eq!(aliases, 18);
+    }
+
+    #[test]
+    fn kdrama_search_answers_explain_the_matching_reference() {
+        let cases: &[(&[&str], &str)] = &[
+            (&["goblin quote", "날이 좋아서"], "Goblin is associated"),
+            (&["yeonjin", "연진아"], "The Glory"),
+            (&["추앙해요"], "My Liberation Notes"),
+            (&["합시다 러브"], "Mr. Sunshine"),
+            (&["kdrama memes", "k-drama quotes"], "dramatic references"),
+            (&["sseoaengnim", "쓰앵님", "sky castle"], "teacher address"),
+            (
+                &["폭싹 속았수다", "when life gives you tangerines"],
+                "Jeju expression",
+            ),
+            (&["kimchi slap", "김치 싸대기"], "Everybody Say Kimchi"),
+            (&["secret garden sit up"], "Secret Garden"),
+            (&["홍시 맛이 나서", "dae jang geum"], "Jewel in the Palace"),
+        ];
+        for &(group, expected) in cases {
+            for &alias in group {
+                for query in [alias.to_string(), format!(" {alias} meaning ")] {
+                    let rendered = answer(&query).unwrap().into_string();
+                    assert!(rendered.contains(expected), "{query}: {expected}");
+                    assert!(!contains_hangul(&rendered));
+                }
+            }
+        }
+        for alias in ["yeonjin", "연진아", "추앙해요", "합시다 러브"] {
+            assert!(
+                !answer(alias)
+                    .unwrap()
+                    .into_string()
+                    .contains("Goblin is associated")
+            );
+        }
+        assert!(
+            !answer("폭싹 속았수다")
+                .unwrap()
+                .into_string()
+                .contains("Sseoaeng-nim")
+        );
+        assert!(
+            !answer("홍시 맛이 나서")
+                .unwrap()
+                .into_string()
+                .contains("Secret Garden")
+        );
+    }
+
+    #[test]
     fn guide_search_answers_are_unique_existing_section_terms() {
         for guide in EN_GUIDES.iter() {
             for section in &guide.sections {

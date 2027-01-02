@@ -317,6 +317,14 @@ pub(super) fn article(doc: &EditionDocument<'_>) -> Markup {
                     (source_list(code, copy, &source_links))
                 }
                 @if code == "en" {
+                    aside aria-label="Editorial corrections" class="rounded-2xl border border-border bg-surface p-4" {
+                        p class="text-sm leading-relaxed text-muted" {
+                            "Spotted an inaccurate translation or broken source? Share the page link and a public source."
+                        }
+                        div class="context-links" {
+                            a href="/en/contact#correction" { "Suggest a correction" }
+                        }
+                    }
                     div class="context-links" {
                         a href="/en/guides" { "Read English K-meme guides →" }
                         a href="/en/explore" { "Explore more translated memes →" }

@@ -232,3 +232,26 @@ for (const path of PAGES) {
     });
   });
 }
+
+test("English discovery marks the current guide or explore link in both header menus", async ({ page }) => {
+  for (const [path, current, other] of [
+    ["/en/guides", "/en/guides", "/en/explore"],
+    ["/en/guides/korean-texting", "/en/guides", "/en/explore"],
+    ["/en/explore?sort=recent", "/en/explore", "/en/guides"],
+  ]) {
+    await open(page, path);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    const header = page.getByRole("banner");
+    const desktop = header.locator("nav").first();
+    await expect(desktop.locator(`a[href="${current}"]`)).toHaveAttribute("aria-current", "page");
+    await expect(desktop.locator(`a[href="${other}"]`)).not.toHaveAttribute("aria-current", "page");
+    await header.locator('button[aria-controls="header-menu-panel"]').click();
+    const panel = header.locator("#header-menu-panel");
+    await expect(panel).toBeVisible();
+    await expect(panel.locator(`a[href="${current}"]`)).toHaveAttribute("aria-current", "page");
+    await expect(panel.locator(`a[href="${other}"]`)).not.toHaveAttribute("aria-current", "page");
+    await expect(panel.locator('a[href="/#starter"]')).not.toHaveAttribute("aria-current", "page");
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+  }
+});

@@ -22,8 +22,9 @@ use std::sync::Arc;
 use resvg::{tiny_skia, usvg};
 use tokio::sync::Semaphore;
 
-/// Renders at once. Each holds a 1200×630 RGBA pixmap (3 MB) and the parsed
-/// tree; the container has 256 MB and a third of a CPU.
+/// Shared render budget. Two ordinary story pixmaps use 4,147,200 pixels;
+/// a single HD story uses 3,686,400 and occupies both permits. This bounds
+/// pixmaps, not total memory or encoding time, in the 256 MB container.
 const MAX_RENDERS: usize = 2;
 
 #[derive(Clone)]
@@ -42,14 +43,18 @@ impl Default for Renderer {
 impl Renderer {
     /// The PNG of `svg`, built on the blocking pool once a permit is free.
     pub async fn png(&self, svg: String) -> Result<Vec<u8>, String> {
-        let _permit = self
+        let permit = self
             .permits
-            .acquire()
+            .clone()
+            .acquire_owned()
             .await
             .map_err(|error| error.to_string())?;
-        tokio::task::spawn_blocking(move || rasterize(&svg))
-            .await
-            .map_err(|error| error.to_string())?
+        tokio::task::spawn_blocking(move || {
+            let _permit = permit;
+            rasterize(&svg)
+        })
+        .await
+        .map_err(|error| error.to_string())?
     }
 }
 
@@ -73,13 +78,47 @@ impl Renderer {
         self.blocking(move || rasterize(&card.svg())).await
     }
 
+    /// A larger raster, painted directly from the vector paths. Do not queue
+    /// HD work behind ordinary renders: a busy renderer returns no result.
+    /// The caller must authorize Plus before requesting this.
+    pub async fn export_hd(
+        &self,
+        card: export_card::ExportCard,
+    ) -> Option<Result<Vec<u8>, String>> {
+        self.blocking_hd(move || rasterize_hd(&card)).await
+    }
+
     /// `f` on the blocking pool once a permit is free.
     async fn blocking<T: Send + 'static>(
         &self,
         f: impl FnOnce() -> T + Send + 'static,
     ) -> Option<T> {
-        let _permit = self.permits.acquire().await.ok()?;
-        tokio::task::spawn_blocking(f).await.ok()
+        let permit = self.permits.clone().acquire_owned().await.ok()?;
+        // A disconnected/cancelled request cannot release the permit while
+        // its already-started blocking render is still running.
+        tokio::task::spawn_blocking(move || {
+            let _permit = permit;
+            f()
+        })
+        .await
+        .ok()
+    }
+
+    async fn blocking_hd<T: Send + 'static>(
+        &self,
+        f: impl FnOnce() -> T + Send + 'static,
+    ) -> Option<T> {
+        let permit = self
+            .permits
+            .clone()
+            .try_acquire_many_owned(MAX_RENDERS as u32)
+            .ok()?;
+        tokio::task::spawn_blocking(move || {
+            let _permit = permit;
+            f()
+        })
+        .await
+        .ok()
     }
 
     /// `prepareSharePhoto(bytes)`.
@@ -181,6 +220,32 @@ pub fn rasterize(svg: &str) -> Result<Vec<u8>, String> {
     pixmap.encode_png().map_err(|error| error.to_string())
 }
 
+/// Only the two fixed export formats have a high-resolution variant.
+fn rasterize_hd(card: &export_card::ExportCard) -> Result<Vec<u8>, String> {
+    let (base_width, base_height) = card.format.size();
+    let (width, height) = match card.format {
+        export_card::Format::Card => (1600, 840),
+        export_card::Format::Story => (1440, 2560),
+    };
+    let tree =
+        usvg::Tree::from_str(&card.svg(), &usvg::Options::default()).map_err(|e| e.to_string())?;
+    let size = tree.size().to_int_size();
+    if (size.width(), size.height()) != (base_width, base_height)
+        || width * base_height != height * base_width
+        || width * height > 2 * 1080 * 1920
+    {
+        return Err("unexpected HD export size".into());
+    }
+    let mut pixmap = tiny_skia::Pixmap::new(width, height).ok_or("an empty image")?;
+    let scale = width as f32 / base_width as f32;
+    resvg::render(
+        &tree,
+        tiny_skia::Transform::from_scale(scale, scale),
+        &mut pixmap.as_mut(),
+    );
+    pixmap.encode_png().map_err(|error| error.to_string())
+}
+
 /// Yoga's `roundValueToPixelGrid` at scale 1: half rounds up.
 pub fn pixel(value: f64) -> f64 {
     let fraction = value.rem_euclid(1.0);
@@ -254,6 +319,104 @@ pub fn svg_open(width: u32, height: u32) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn synthetic_export(format: export_card::Format) -> export_card::ExportCard {
+        export_card::ExportCard {
+            title: "Synthetic demo card".into(),
+            summary: "Render dimensions and permit budget.".into(),
+            safety: "yellow".into(),
+            locale: "ko".into(),
+            template: export_card::Template::Classic,
+            format,
+            watermark: false,
+        }
+    }
+
+    #[tokio::test]
+    async fn hd_render_is_bounded_and_uses_both_existing_permits() {
+        use export_card::Format;
+        use std::time::Instant;
+
+        let renderer = Renderer::default();
+        let one = renderer.permits.clone().acquire_owned().await.unwrap();
+        assert!(
+            renderer
+                .export_hd(synthetic_export(Format::Card))
+                .await
+                .is_none()
+        );
+        drop(one);
+        for (format, expected) in [(Format::Card, (1600, 840)), (Format::Story, (1440, 2560))] {
+            let standard_started = Instant::now();
+            let standard = renderer
+                .export(synthetic_export(format))
+                .await
+                .unwrap()
+                .unwrap();
+            let standard_elapsed = standard_started.elapsed();
+            let hd_started = Instant::now();
+            let hd = renderer
+                .export_hd(synthetic_export(format))
+                .await
+                .unwrap()
+                .unwrap();
+            let hd_elapsed = hd_started.elapsed();
+            let reader = png::Decoder::new(std::io::Cursor::new(&standard))
+                .read_info()
+                .unwrap();
+            assert_eq!((reader.info().width, reader.info().height), format.size());
+            let reader = png::Decoder::new(std::io::Cursor::new(&hd))
+                .read_info()
+                .unwrap();
+            assert_eq!((reader.info().width, reader.info().height), expected);
+            assert!(expected.0 * expected.1 <= 2 * 1080 * 1920);
+            eprintln!(
+                "synthetic render {format:?}: standard {standard_elapsed:?} ({}B), HD {hd_elapsed:?} ({}B)",
+                standard.len(),
+                hd.len()
+            );
+        }
+        assert_eq!(renderer.permits.available_permits(), MAX_RENDERS);
+    }
+
+    #[tokio::test]
+    async fn canceled_http_work_does_not_release_permits_before_blocking_work_finishes() {
+        use std::time::Duration;
+
+        let renderer = Renderer::default();
+        for hd in [false, true] {
+            let (started_tx, started_rx) = tokio::sync::oneshot::channel();
+            let (finish_tx, finish_rx) = std::sync::mpsc::channel();
+            let clone = renderer.clone();
+            let task = tokio::spawn(async move {
+                let hold = move || {
+                    started_tx.send(()).unwrap();
+                    finish_rx.recv_timeout(Duration::from_secs(15)).unwrap();
+                };
+                if hd {
+                    clone.blocking_hd(hold).await
+                } else {
+                    clone.blocking(hold).await
+                }
+            });
+            tokio::time::timeout(Duration::from_secs(15), started_rx)
+                .await
+                .unwrap()
+                .unwrap();
+            task.abort();
+            assert!(task.await.unwrap_err().is_cancelled());
+            assert_eq!(renderer.permits.available_permits(), if hd { 0 } else { 1 });
+            assert!(renderer.permits.clone().try_acquire_many_owned(2).is_err());
+            finish_tx.send(()).unwrap();
+            tokio::time::timeout(Duration::from_secs(15), async {
+                while renderer.permits.available_permits() != MAX_RENDERS {
+                    tokio::task::yield_now().await;
+                }
+            })
+            .await
+            .unwrap();
+        }
+    }
 
     #[test]
     fn halves_round_up_as_yoga_rounds_them() {

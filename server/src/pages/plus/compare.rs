@@ -24,6 +24,8 @@ const SCREENS: &[(&str, &str, &str)] = &[
     ("작품별 밈 모음", "목록 아래 1곳", "광고 없음"),
     ("찾기·분류·연표 등", "광고 없음", "광고 없음"),
     ("저장한 밈 카드", "catchmeme.com 표시", "표시 없음"),
+    ("내보내기 한도", "시간당 30회", "시간당 60회"),
+    ("카드 화질", "기본", "기본 또는 HD"),
 ];
 
 const BAR: &str = "h-1.5 rounded-full bg-border";
@@ -162,8 +164,8 @@ pub(super) fn section(ads_live: bool, member: bool) -> Markup {
                 (option("plus-view-plus", "Plus", member))
             }
             div class="plus-say mt-4 max-w-xl break-keep text-base" {
-                p class="plus-say__free" { "광고 최대 2곳 · 카드에 catchmeme.com 표시" }
-                p class="plus-say__plus" { "광고·광고 스크립트 없음 · 카드 표시 없음" }
+                p class="plus-say__free" { "광고 최대 2곳 · 카드에 catchmeme.com 표시 · 기본 화질, 시간당 30회" }
+                p class="plus-say__plus" { "광고·광고 스크립트 없음 · 카드 표시 없음 · HD 선택, 시간당 60회" }
             }
             div class="mt-6 grid items-start gap-8 sm:grid-cols-[minmax(0,17rem)_minmax(0,20rem)]" {
                 figure class="max-w-[17rem]" {
@@ -232,5 +234,7 @@ mod tests {
         let member = section(true, true).into_string();
         assert!(!member.contains("무료 화면에도 광고가 없어요"));
         assert!(member.contains(r#"id="plus-view-plus" class="sr-only" checked"#));
+        assert!(member.contains("시간당 30회") && member.contains("시간당 60회"));
+        assert!(member.contains("기본 또는 HD"));
     }
 }

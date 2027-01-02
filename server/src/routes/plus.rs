@@ -515,6 +515,33 @@ pub async fn membership(
     }))
 }
 
+/// The server's entitlement decision for an already authenticated user.
+/// A failed lookup is not proof that the account is free or paid.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Entitlement {
+    Free,
+    Plus,
+    Unavailable,
+}
+
+impl Entitlement {
+    /// The reservation returns only the server-checked plan that admitted it.
+    /// Unknown values indicate a mismatched database contract.
+    pub(crate) fn from_reservation(value: &str) -> Option<Self> {
+        match value {
+            "free" => Some(Self::Free),
+            "plus" => Some(Self::Plus),
+            "unavailable" => Some(Self::Unavailable),
+            _ => None,
+        }
+    }
+
+    /// An unavailable lookup never removes the watermark.
+    pub(crate) fn watermark_required(self) -> bool {
+        self != Self::Plus
+    }
+}
+
 /// `Set-Cookie` for the hint `ui/page.js` reads, or its removal.
 pub fn hint_cookie(state: &AppState, member: bool) -> HeaderValue {
     let secure = if state.config.use_secure_cookies {
@@ -646,6 +673,19 @@ mod tests {
     use super::*;
 
     const USER: &str = "0f8fad5b-d9cb-469f-a165-70867728950e";
+
+    #[test]
+    fn entitlement_keeps_unavailable_distinct_and_the_watermark_fail_closed() {
+        for (value, entitlement, marked) in [
+            ("free", Entitlement::Free, true),
+            ("plus", Entitlement::Plus, false),
+            ("unavailable", Entitlement::Unavailable, true),
+        ] {
+            assert_eq!(Entitlement::from_reservation(value), Some(entitlement));
+            assert_eq!(entitlement.watermark_required(), marked);
+        }
+        assert_eq!(Entitlement::from_reservation("unknown"), None);
+    }
 
     #[test]
     fn a_reference_names_its_user_only_with_this_servers_tag() {

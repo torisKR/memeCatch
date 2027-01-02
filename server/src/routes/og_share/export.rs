@@ -3,8 +3,8 @@
 //!
 //! 1. `?locale=` that is not a content locale: 400 `invalid_locale`;
 //! 2. no session: 401 `signed_out`;
-//! 3. the quota `reserve_meme_export()` as the user (30 an hour): `P0429`
-//!    is 429 `rate_limited`, any other error 503 `quota_unavailable`;
+//! 3. the plan and quota reservation as the user (Free 30 / Plus 60 an hour): `P0429`
+//!    is 429 `rate_limited`; HD requires verified Plus (403 otherwise);
 //! 4. the meme by its short id (approved or limited, as the user reads it):
 //!    404 `not_found`; with `?locale=` its reviewed, current translation
 //!    with every required field, else 404 `localized_translation_unavailable`;
@@ -31,6 +31,7 @@ use crate::db::{DbIdentity, IdentityOptions};
 use crate::og::Renderer;
 use crate::og::export_card::{ExportCard, Format, Template};
 use crate::pages::retired::content_language;
+use crate::routes::plus::Entitlement;
 use crate::routes::public::js;
 
 const SEO_LOCALES: [&str; 4] = ["en", "ja", "zh", "zh-tw"];
@@ -96,38 +97,68 @@ pub async fn export(state: State<AppState>, renderer: Renderer, request: Request
     let Some(user) = user else {
         return error(&request, StatusCode::UNAUTHORIZED, "signed_out");
     };
-    // A Plus member's card has no watermark. Without an answer it keeps it.
-    let watermark = crate::routes::plus::membership(&state, &user.id)
-        .await
-        .ok()
-        .flatten()
-        .is_none();
+    let hd = match param(query.as_deref(), "quality").as_deref() {
+        None | Some("standard") => false,
+        Some("hd") => true,
+        _ => return error(&request, StatusCode::BAD_REQUEST, "invalid_quality"),
+    };
     let identity = DbIdentity::authenticated(user.id);
-    let reserved: Result<(), sqlx::Error> = state
+    // The database atomically checks the authenticated plan and reserves the
+    // attempt under the existing per-user lock. Never trust a browser hint.
+    let reserved: Result<String, sqlx::Error> = state
         .db
         .with_identity(&identity, IdentityOptions::default(), |tx| {
             Box::pin(async move {
-                sqlx::query("select public.reserve_meme_export()")
-                    .execute(tx)
+                sqlx::query_scalar("select public.reserve_meme_export_for_quality($1)")
+                    .bind(hd)
+                    .fetch_one(tx)
                     .await
-                    .map(|_| ())
             })
         })
         .await;
-    if let Err(failure) = reserved {
-        let code = failure
-            .as_database_error()
-            .and_then(|e| e.code().map(|c| c.into_owned()));
-        return if code.as_deref() == Some("P0429") {
-            error(&request, StatusCode::TOO_MANY_REQUESTS, "rate_limited")
-        } else {
-            tracing::warn!(%failure, "meme export quota failed");
-            error(
-                &request,
-                StatusCode::SERVICE_UNAVAILABLE,
-                "quota_unavailable",
-            )
-        };
+    let entitlement = match reserved {
+        Ok(value) => match Entitlement::from_reservation(&value) {
+            Some(entitlement) => entitlement,
+            None => {
+                return error(
+                    &request,
+                    StatusCode::SERVICE_UNAVAILABLE,
+                    "quota_unavailable",
+                );
+            }
+        },
+        Err(failure) => {
+            let code = failure
+                .as_database_error()
+                .and_then(|e| e.code().map(|c| c.into_owned()));
+            return match code.as_deref() {
+                Some("P0429") => error(&request, StatusCode::TOO_MANY_REQUESTS, "rate_limited"),
+                Some("P0403") => error(&request, StatusCode::FORBIDDEN, "plus_required"),
+                Some("P0503") => error(
+                    &request,
+                    StatusCode::SERVICE_UNAVAILABLE,
+                    "entitlement_unavailable",
+                ),
+                _ => {
+                    tracing::warn!(%failure, "meme export quota failed");
+                    error(
+                        &request,
+                        StatusCode::SERVICE_UNAVAILABLE,
+                        "quota_unavailable",
+                    )
+                }
+            };
+        }
+    };
+    // Defend the paid output even if a mismatched database returns Free
+    // or Unavailable after a successful reservation.
+    let watermark = entitlement.watermark_required();
+    if hd && watermark {
+        return error(
+            &request,
+            StatusCode::SERVICE_UNAVAILABLE,
+            "entitlement_unavailable",
+        );
     }
     let template = Template::parse(param(query.as_deref(), "template").as_deref());
     let format = Format::parse(param(query.as_deref(), "format").as_deref());
@@ -207,13 +238,19 @@ pub async fn export(state: State<AppState>, renderer: Renderer, request: Request
         format,
         watermark,
     };
-    let Some(Ok(png)) = renderer.export(card).await else {
+    let rendered = if hd {
+        renderer.export_hd(card).await
+    } else {
+        renderer.export(card).await
+    };
+    let Some(Ok(png)) = rendered else {
         return error(&request, StatusCode::SERVICE_UNAVAILABLE, "render_failed");
     };
     let filename = format!(
-        "memecatch-{short_id}-{}-{}.png",
+        "memecatch-{short_id}-{}-{}{}.png",
         template.name(),
-        format.name()
+        format.name(),
+        if hd { "-hd" } else { "" }
     );
     let mut response = Response::new(Body::from(png));
     let headers = response.headers_mut();

@@ -11,6 +11,7 @@ use crate::pages::i18n::Locale;
 const GLOW: &str = "hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--flame-500)_22%,transparent),0_8px_32px_-8px_color-mix(in_srgb,var(--flame-500)_42%,transparent)]";
 const TEMPLATES: [&str; 3] = ["classic", "minimal", "bold"];
 const FORMATS: [&str; 2] = ["card", "story"];
+const QUALITIES: [&str; 2] = ["standard", "hd"];
 // The choice buttons, before `ui/export.js` adds the selected or idle classes.
 const CHOICE: &str =
     "relative flex-1 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors";
@@ -44,17 +45,24 @@ pub fn button(short_id: &str, locale: Locale) -> Markup {
                         button type="button" class=(CHOICE) data-export-format=(format) data-copy-key=(format) {}
                     }
                 }
+                p class="mb-1.5 text-xs font-semibold text-text-muted" data-copy-key="quality" {}
+                div class="mb-3 flex gap-2" {
+                    @for quality in QUALITIES {
+                        button type="button" class=(CHOICE) data-export-quality=(quality) data-copy-key=(quality) {}
+                    }
+                }
+                p class="mb-2 text-xs text-text-muted" {
+                    span data-copy-key="qualityNote" {}
+                    " "
+                    a class="font-semibold text-accent-text underline underline-offset-2" href="/plus" data-plus-from data-copy-key="plusDetails" {}
+                }
                 @if locale.is_korean() {
-                    p class="mb-2 text-xs font-semibold text-accent-text" data-export-plus { "Plus · 워터마크 없이 저장돼요" }
+                    p class="mb-2 text-xs font-semibold text-accent-text" data-export-plus { "Plus · 워터마크 없이 HD도 선택할 수 있어요" }
                 }
                 p class="mb-2 text-xs text-text-muted" data-export-watermark {
                     span data-copy-key="watermarkNote" {}
-                    @if locale.is_korean() {
-                        " "
-                        a class="font-semibold text-accent-text underline underline-offset-2" href="/plus" data-plus-from { "Plus는 표시 없이 저장" }
-                    }
                 }
-                p class="mb-2 text-xs text-safety-red" data-export-error data-copy-key="failed" {}
+                p class="mb-2 text-xs text-safety-red" role="alert" data-export-error data-copy-key="failed" {}
                 button type="button" class={(GLOW) " inline-flex h-11 w-full items-center justify-center rounded-full bg-accent-strong px-4 text-sm font-bold text-white transition-transform active:scale-[0.98] disabled:opacity-60"} data-export-download {}
             }
         }

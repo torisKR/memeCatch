@@ -157,26 +157,115 @@ test.describe("saving a meme", () => {
   });
 });
 
-test("Plus is visible on first visit and disappears when access expires", async ({ page, signIn }) => {
+test("Plus is visible on first visit and expires before the next HD request", async ({ page, signIn }) => {
   const { userId, nickname } = await signIn("user");
   const id = sqlText(userId);
+  const attempts = () => Number(databaseSql(`select count(*) from public.meme_export_requests where user_id = ${id}`));
+  const initialAttempts = attempts();
+  expect(initialAttempts).toBe(0);
+  const root = page.locator("html");
+  const panel = page.getByRole("region", { name: "밈 카드로 저장" });
+  const standard = panel.getByRole("button", { name: "기본", exact: true });
+  const hd = panel.getByRole("button", { name: "HD · Plus", exact: true });
+  const plusNote = panel.locator("[data-export-plus]");
+  const freeNote = panel.locator("[data-export-watermark]");
+  let downloads = 0;
+  page.on("download", () => { downloads += 1; });
+
+  const waitForExport = (quality) => page.waitForResponse((response) => {
+    const url = new URL(response.url());
+    return url.pathname === "/memes/pgrich01/export" && url.searchParams.get("quality") === quality;
+  });
+  const downloadCard = async (quality, width, height, filename) => {
+    const [response, download] = await Promise.all([
+      waitForExport(quality),
+      page.waitForEvent("download"),
+      panel.getByRole("button", { name: "다운로드", exact: true }).click(),
+    ]);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe("image/png");
+    const png = await response.body();
+    expect(png.length).toBeGreaterThan(24);
+    expect(png.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+    expect(png.toString("ascii", 12, 16)).toBe("IHDR");
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([width, height]);
+    expect(download.suggestedFilename()).toBe(filename);
+  };
+  const expectExportChoices = async () => {
+    await expect(panel).toBeVisible();
+    await expect(standard).toHaveAttribute("aria-pressed", "true");
+    await expect(hd).toHaveAttribute("aria-pressed", "false");
+    await expect(hd).toBeVisible();
+    await expect(panel.getByText("무료: 시간당 30회. Plus: 시간당 60회 + HD (카드 1600×840, 스토리 1440×2560).", { exact: true })).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Plus 혜택 보기" })).toHaveAttribute("href", "/plus");
+  };
+
+  // No fake browser plan or payment: an actual access window on this fresh,
+  // disposable behaviour-test user, with cancellation still in grace.
   databaseSql(`insert into public.groble_subscriptions
     (seller_reference, user_id, status, access_until, last_event_at)
     values (${id}, ${id}, 'cancel_requested', now() + interval '1 day', now())`);
-  await open(page, MEME.path);
-  const account = page.getByRole("button", { name: `${nickname} · Plus · 내 계정` });
-  await expect(account.getByText("Plus")).toBeVisible();
-  await account.click();
-  await expect(page.getByRole("menuitem", { name: "Plus 구독 관리" })).toBeVisible();
-  await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "카드 내보내기" }).click();
-  await expect(page.getByText("Plus · 워터마크 없이 저장돼요")).toBeVisible();
-  await expect(page.getByText("Plus는 표시 없이 저장")).toBeHidden();
+  try {
+    await open(page, MEME.path);
+    await expect(root).toHaveAttribute("data-plan", "plus");
+    const account = page.getByRole("button", { name: `${nickname} · Plus · 내 계정` });
+    await expect(account.getByText("Plus")).toBeVisible();
+    await account.click();
+    await expect(page.getByRole("menuitem", { name: "Plus 구독 관리" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "카드 내보내기" }).click();
+    await expectExportChoices();
+    await expect(plusNote).toHaveText("Plus · 워터마크 없이 HD도 선택할 수 있어요");
+    await expect(plusNote).toBeVisible();
+    await expect(freeNote).toBeHidden();
 
-  databaseSql(`update public.groble_subscriptions set access_until = now() where user_id = ${id}`);
-  await page.reload();
-  await page.getByRole("button", { name: "카드 내보내기" }).click();
-  await expect(page.getByText("Plus는 표시 없이 저장")).toBeVisible();
-  await expect(page.getByText("Plus · 워터마크 없이 저장돼요")).toBeHidden();
-  await expect(account).toHaveCount(0);
+    await hd.click();
+    await expect(hd).toHaveAttribute("aria-pressed", "true");
+    await downloadCard("hd", 1600, 840, "memecatch-pgrich01-classic-card-hd.png");
+    expect(downloads).toBe(1);
+    expect(attempts()).toBe(initialAttempts + 1);
+
+    databaseSql(`update public.groble_subscriptions set access_until = now() where user_id = ${id} and seller_reference = ${id}`);
+    await page.reload();
+    await expect(root).toHaveAttribute("data-plan", "free");
+    await expect(account).toHaveCount(0);
+    const freeAccount = page.getByRole("button", { name: `${nickname} · 내 계정` });
+    await expect(freeAccount).toBeVisible();
+    await freeAccount.click();
+    await expect(page.getByRole("menuitem", { name: "Plus 혜택 보기" })).toBeVisible();
+    await expect(page.getByRole("menuitem", { name: "Plus 구독 관리" })).toHaveCount(0);
+    await page.keyboard.press("Escape");
+
+    await page.getByRole("button", { name: "카드 내보내기" }).click();
+    await expectExportChoices();
+    await expect(plusNote).toBeHidden();
+    await expect(freeNote).toHaveText("저장한 카드에는 catchmeme.com 표시가 들어가요.");
+    await expect(freeNote).toBeVisible();
+
+    // HD stays discoverable as a paid choice, not granted to the expired
+    // user. The real server denies the request and charges no attempt.
+    await hd.click();
+    await expect(hd).toHaveAttribute("aria-pressed", "true");
+    const denied = waitForExport("hd");
+    await panel.getByRole("button", { name: "다운로드", exact: true }).click();
+    const rejection = await denied;
+    expect(rejection.status()).toBe(403);
+    expect(await rejection.json()).toEqual({ error: "plus_required" });
+    await expect(panel.getByRole("alert")).toHaveText("HD는 Plus 혜택이에요. 기본 화질을 선택하거나 Plus 혜택을 확인해 주세요.");
+    expect(downloads).toBe(1);
+    expect(attempts()).toBe(initialAttempts + 1);
+
+    // The same user can still use the Free standard card.
+    await standard.click();
+    await expect(standard).toHaveAttribute("aria-pressed", "true");
+    await expect(panel.getByRole("alert")).toHaveCount(0);
+    await downloadCard(null, 1200, 630, "memecatch-pgrich01-classic-card.png");
+    expect(downloads).toBe(2);
+    expect(attempts()).toBe(initialAttempts + 2);
+  } finally {
+    // This is the unique behaviour-test user; remove only its fixture
+    // subscription and reservations, never another user's records.
+    databaseSql(`delete from public.meme_export_requests where user_id = ${id};
+      delete from public.groble_subscriptions where user_id = ${id} and seller_reference = ${id};`);
+  }
 });

@@ -103,6 +103,33 @@ fn json_ld(site: &Site, code: &str, copy: &Copy) -> Markup {
     html! { script type="application/ld+json" { (PreEscaped(text)) } }
 }
 
+/// An unreadable English archive is not a successful search with zero results.
+fn archive_result(copy: &Copy, code: &str, available: bool, count: usize) -> (StatusCode, String) {
+    if code == "en" && !available {
+        (
+            StatusCode::SERVICE_UNAVAILABLE,
+            "Translated memes".to_owned(),
+        )
+    } else {
+        (
+            StatusCode::OK,
+            copy.result_summary.replace("{count}", &count.to_string()),
+        )
+    }
+}
+
+fn unavailable_panel(copy: &Copy, status: StatusCode, target: &str) -> Markup {
+    html! {
+        div role="alert" class="mt-6 rounded-2xl border border-border bg-surface p-6" {
+            p class="font-bold" { (copy.unavailable_title) }
+            p class="mt-2 text-sm leading-relaxed text-muted" { (copy.unavailable_description) }
+            @if status == StatusCode::SERVICE_UNAVAILABLE {
+                a href=(target) class="mt-4 inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-5 text-sm font-bold transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" { "Try again" }
+            }
+        }
+    }
+}
+
 pub async fn page(State(state): State<AppState>, request: Request) -> Response {
     let code = request
         .uri()
@@ -164,6 +191,7 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         languages.clear();
     }
     let copy = &COPY[code];
+    let (status, result_heading) = archive_result(copy, code, available, items.len());
     let (previous_page, next_page) = match code {
         "ja" => ("前のページ", "次のページ"),
         "zh" => ("上一页", "下一页"),
@@ -222,17 +250,14 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
                 div class="flex flex-wrap items-end justify-between gap-3" {
                     div {
                         h2 id="localized-explore-results" class="text-2xl font-black tracking-tight" {
-                            (copy.result_summary.replace("{count}", &items.len().to_string()))
+                            (result_heading)
                         }
                     }
                     @if items.len() > 1 { (super::kit::deck_button(code)) }
                     a href=(localized(code, "/")) class="text-sm font-semibold text-muted underline decoration-border underline-offset-4 hover:text-accent" { (copy.home) }
                 }
                 @if !available {
-                    div role="alert" class="mt-6 rounded-2xl border border-border bg-surface p-6" {
-                        p class="font-bold" { (copy.unavailable_title) }
-                        p class="mt-2 text-sm leading-relaxed text-muted" { (copy.unavailable_description) }
-                    }
+                    (unavailable_panel(copy, status, &target))
                 } @else if items.is_empty() {
                     div role="status" class="mt-6 rounded-2xl border border-border bg-surface p-6" {
                         p class="font-bold" { (copy.empty_title) }
@@ -263,9 +288,61 @@ pub async fn page(State(state): State<AppState>, request: Request) -> Response {
         }
     };
     html_in(
-        StatusCode::OK,
+        status,
         DYNAMIC_PAGE_CACHE,
         language,
         document::page_in(site, &head, &target, main, locale),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn unavailable_english_archive_is_not_a_successful_empty_archive() {
+        let copy = &COPY["en"];
+        assert_eq!(
+            archive_result(copy, "en", false, 0),
+            (
+                StatusCode::SERVICE_UNAVAILABLE,
+                "Translated memes".to_owned()
+            )
+        );
+        assert_eq!(
+            archive_result(copy, "en", true, 0),
+            (StatusCode::OK, "0 translated memes".to_owned())
+        );
+        assert_eq!(
+            archive_result(copy, "en", true, 6),
+            (StatusCode::OK, "6 translated memes".to_owned())
+        );
+
+        for code in ["ja", "zh", "zh-tw"] {
+            let copy = &COPY[code];
+            for available in [false, true] {
+                assert_eq!(
+                    archive_result(copy, code, available, 0),
+                    (StatusCode::OK, copy.result_summary.replace("{count}", "0"))
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn only_the_english_failure_panel_offers_an_exact_retry_link() {
+        let target = "/en/explore?category=challenge&sort=recent&page=2";
+        let panel =
+            unavailable_panel(&COPY["en"], StatusCode::SERVICE_UNAVAILABLE, target).into_string();
+        assert!(panel.contains("We couldn’t load the archive"));
+        assert!(panel.contains("Try again"));
+        assert!(
+            panel.contains(r#"href="/en/explore?category=challenge&amp;sort=recent&amp;page=2""#)
+        );
+        for code in ["ja", "zh", "zh-tw"] {
+            let panel = unavailable_panel(&COPY[code], StatusCode::OK, target).into_string();
+            assert!(!panel.contains("href="));
+            assert!(panel.contains(&COPY[code].unavailable_title));
+        }
+    }
 }

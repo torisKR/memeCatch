@@ -8,7 +8,8 @@
 //!
 //! `HEAD` gets the same headers; other methods get 405. Any other
 //! `/og/{segment}`, and a quiz token that does not decode, is a 404. A card
-//! that cannot be drawn is a 500. Every answer has `Content-Language: ko`.
+//! that cannot be drawn is a 500. Generic images declare their rendered
+//! language; the Korean root and quiz cards keep `Content-Language: ko`.
 
 use std::sync::Arc;
 
@@ -92,12 +93,17 @@ pub fn router(state: &AppState) -> Router<AppState> {
         .merge(share)
 }
 
-fn png(body: Bytes, cache_control: &'static str, prerendered: bool) -> Response {
+fn png(
+    body: Bytes,
+    cache_control: &'static str,
+    prerendered: bool,
+    language: &'static str,
+) -> Response {
     let mut response = (
         [
             (CONTENT_TYPE, "image/png"),
             (CACHE_CONTROL, cache_control),
-            (CONTENT_LANGUAGE, "ko"),
+            (CONTENT_LANGUAGE, language),
         ],
         body,
     )
@@ -145,6 +151,7 @@ async fn default_route(cards: Arc<Prerendered>, request: Request) -> Response {
             Bytes::from_static(default_card::AR_PNG),
             DEFAULT_CACHE,
             true,
+            "ar",
         );
     }
     let Some(index) = default_card::LOCALES
@@ -153,8 +160,13 @@ async fn default_route(cards: Arc<Prerendered>, request: Request) -> Response {
     else {
         return card_not_found();
     };
+    let language = match default_card::LOCALES[index].0 {
+        "zh" => "zh-Hans",
+        "zh-tw" => "zh-Hant",
+        code => code,
+    };
     match cards.card(index).await {
-        Ok(body) => png(body, DEFAULT_CACHE, true),
+        Ok(body) => png(body, DEFAULT_CACHE, true, language),
         Err(error) => render_failed(&request, &error),
     }
 }
@@ -162,7 +174,7 @@ async fn default_route(cards: Arc<Prerendered>, request: Request) -> Response {
 async fn root_route(cards: Arc<Prerendered>, request: Request) -> Response {
     // `app/opengraph-image.tsx` is `renderOgDefaultImage("ko")`.
     match cards.card(0).await {
-        Ok(body) => png(body, ROOT_CACHE, true),
+        Ok(body) => png(body, ROOT_CACHE, true, "ko"),
         Err(error) => render_failed(&request, &error),
     }
 }
@@ -177,7 +189,7 @@ async fn quiz_route(renderer: Renderer, request: Request) -> Response {
         return card_not_found();
     };
     match renderer.png(quiz_card::svg(&result)).await {
-        Ok(body) => png(Bytes::from(body), QUIZ_CACHE, false),
+        Ok(body) => png(Bytes::from(body), QUIZ_CACHE, false, "ko"),
         Err(error) => render_failed(&request, &error),
     }
 }

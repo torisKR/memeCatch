@@ -59,7 +59,14 @@ async fn app(extra: &[(&str, &str)]) -> SocketAddr {
 #[tokio::test]
 async fn the_default_cards_are_answered_with_their_headers() {
     let app = app(&[]).await;
-    for locale in ["ko", "en", "ja", "zh", "zh-tw", "ar"] {
+    for (locale, language) in [
+        ("ko", "ko"),
+        ("en", "en"),
+        ("ja", "ja"),
+        ("zh", "zh-Hans"),
+        ("zh-tw", "zh-Hant"),
+        ("ar", "ar"),
+    ] {
         let answer = request(app, "GET", &format!("/og/{locale}"), None).await;
         assert_eq!(answer.status, StatusCode::OK, "{locale}");
         assert_eq!(answer.header("content-type"), Some("image/png"));
@@ -68,8 +75,27 @@ async fn the_default_cards_are_answered_with_their_headers() {
             Some("public, max-age=86400")
         );
         assert_eq!(answer.header("x-nextjs-cache"), Some("HIT"));
-        assert_eq!(answer.header("content-language"), Some("ko"));
+        assert_eq!(
+            answer.header("content-language"),
+            Some(language),
+            "{locale}"
+        );
         assert_eq!(&answer.body[..8], b"\x89PNG\r\n\x1a\n", "{locale}");
+        let head = request(app, "HEAD", &format!("/og/{locale}"), None).await;
+        assert_eq!(head.status, StatusCode::OK, "{locale}");
+        for header in [
+            "content-type",
+            "content-language",
+            "cache-control",
+            "x-nextjs-cache",
+        ] {
+            assert_eq!(
+                head.header(header),
+                answer.header(header),
+                "{locale}: {header}"
+            );
+        }
+        assert!(head.body.is_empty(), "{locale}");
     }
     let ar = request(app, "GET", "/og/ar?v=2", None).await;
     assert_eq!(ar.body, AR_PNG);
@@ -77,10 +103,15 @@ async fn the_default_cards_are_answered_with_their_headers() {
     let ko = request(app, "GET", "/og/ko", None).await;
     let again = request(app, "GET", "/og/ko?v=1", None).await;
     assert_eq!(ko.body, again.body, "drawn once, a query changes nothing");
-    let head = request(app, "HEAD", "/og/ko", None).await;
-    assert_eq!(head.status, StatusCode::OK);
-    assert_eq!(head.header("cache-control"), Some("public, max-age=86400"));
-    assert!(head.body.is_empty());
+    let missing = request(app, "GET", "/og/invalid", None).await;
+    assert_eq!(missing.status, StatusCode::NOT_FOUND);
+    assert_eq!(
+        missing.header("content-type"),
+        Some("text/plain; charset=utf-8")
+    );
+    assert_eq!(missing.header("content-language"), Some("ko"));
+    assert_eq!(missing.header("cache-control"), None);
+    assert_eq!(missing.body, b"Not found");
 
     let root = request(app, "GET", "/opengraph-image?abc", None).await;
     assert_eq!(root.status, StatusCode::OK);
@@ -89,6 +120,7 @@ async fn the_default_cards_are_answered_with_their_headers() {
         Some("public, max-age=0, must-revalidate")
     );
     assert_eq!(root.header("x-nextjs-cache"), Some("HIT"));
+    assert_eq!(root.header("content-language"), Some("ko"));
     assert_eq!(root.body, ko.body, "the root card is the Korean card");
 }
 

@@ -902,6 +902,149 @@ mod tests {
     }
 
     #[test]
+    fn everyday_slang_english_guide_displays_english_and_preserves_counterexample() {
+        let guide = guides()
+            .iter()
+            .find(|guide| guide.slug == "korean-slang-essentials")
+            .unwrap();
+        assert!(guide.english_only_examples);
+        for copy in [&guide.title, &guide.description, &guide.intro, &guide.topic] {
+            assert!(!contains_hangul(copy));
+        }
+        let raw: serde_json::Value =
+            serde_json::from_str(include_str!("../../../../data/editorial/en-guides.json"))
+                .unwrap();
+        let original = raw
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|entry| entry["slug"].as_str() == Some("korean-slang-essentials"))
+            .unwrap();
+        let old_sources = original["original_copy"]["sources"].as_array().unwrap();
+        assert_eq!(old_sources.len(), 4);
+        assert_eq!(guide.sources.len(), 13);
+        for (source, prior) in guide.sources.iter().zip(old_sources) {
+            assert_eq!(source.url, prior["url"].as_str().unwrap());
+            assert_eq!(source.publisher, prior["publisher"].as_str().unwrap());
+        }
+        for index in [0, 2] {
+            assert!(
+                guide.sources[index]
+                    .title
+                    .contains("link availability unverified")
+            );
+        }
+        for source in &guide.sources {
+            assert!(!contains_hangul(&source.title));
+            assert!(!contains_hangul(&source.publisher));
+        }
+
+        let sample = &guide.sections[0].exchanges[0];
+        assert!(sample.title.starts_with("Counterexample:"));
+        assert!(sample.note.contains("not a recommended use"));
+        assert!(
+            sample
+                .note
+                .contains("not giving an overly analytical reply")
+        );
+        assert_eq!(
+            sample.meaning,
+            "I was feeling down so I ordered fried chicken."
+        );
+        assert_eq!(sample.gloss, "Are you a T? Just enjoy it first!");
+        let old_sample = &original["original_copy"]["sections"][0]["exchanges"][0];
+        assert_eq!(
+            old_sample["title"].as_str(),
+            Some("Teasing an overly logical reply")
+        );
+
+        let mut examples = 0;
+        let mut aliases = 0;
+        let mut links = 0;
+        for (index, section) in guide.sections.iter().enumerate() {
+            assert!(!contains_hangul(&section.heading));
+            for paragraph in &section.paragraphs {
+                assert!(!contains_hangul(paragraph));
+            }
+            for link in &section.meme_links {
+                assert!(!contains_hangul(&link.label));
+                links += 1;
+            }
+            for example in &section.exchanges {
+                assert!(contains_hangul(&example.line));
+                assert!(contains_hangul(&example.reply));
+                let english = exchange_markup(example, true).into_string();
+                assert!(!contains_hangul(&english));
+                assert!(english.contains(">Message<"));
+                assert!(english.contains(">Reply<"));
+                assert!(english.contains(&html! { (example.meaning) }.into_string()));
+                assert!(english.contains(&html! { (example.gloss) }.into_string()));
+                assert!(!english.contains("lang=\"ko\""));
+                let original = exchange_markup(example, false).into_string();
+                assert!(contains_hangul(&original));
+                assert!(original.contains("lang=\"ko\""));
+                examples += 1;
+            }
+            for alias in &section.terms {
+                for query in [alias.clone(), format!(" {alias} meaning ")] {
+                    let rendered = answer(&query).unwrap().into_string();
+                    let target = format!(
+                        r#"href="/en/guides/korean-slang-essentials#guide-part-{}""#,
+                        index + 1
+                    );
+                    assert!(rendered.contains(&target), "{query}");
+                    assert!(!contains_hangul(&rendered));
+                }
+                aliases += 1;
+            }
+        }
+        assert_eq!(examples, 3);
+        assert_eq!(links, 10);
+        assert_eq!(aliases, 22);
+    }
+
+    #[test]
+    fn everyday_slang_search_answers_explain_the_matching_expression() {
+        let cases: &[(&[&str], &str)] = &[
+            (&["neo t ya", "너 t야"], "decision-making preferences"),
+            (&["맑눈광"], "surprising intensity"),
+            (&["jungkkeokma", "중꺾마"], "refusing to give up"),
+            (&["latte is horse", "라떼는 말이야"], "wordplay"),
+            (&["ohiryeo joa", "오히려 좋아"], "even better"),
+            (&["korean slang"], "food debates"),
+            (&["perilla leaf debate", "깻잎 논쟁"], "marinated leaves"),
+            (&["bumeok", "부먹"], "pouring sauce"),
+            (&["jjikmeok", "찍먹"], "dipping each piece"),
+            (&["some", "썸"], "before two people officially"),
+            (&["cider", "사이다"], "relieves built-up frustration"),
+            (&["muyaho", "무야호"], "playful cheer"),
+        ];
+        for &(group, expected) in cases {
+            for &alias in group {
+                for query in [alias.to_string(), format!(" {alias} meaning ")] {
+                    let rendered = answer(&query).unwrap().into_string();
+                    assert!(rendered.contains(expected), "{query}: {expected}");
+                    assert!(!contains_hangul(&rendered));
+                }
+            }
+        }
+        assert_ne!(
+            answer("bumeok").unwrap().into_string(),
+            answer("jjikmeok").unwrap().into_string()
+        );
+        assert_ne!(
+            answer("some").unwrap().into_string(),
+            answer("cider").unwrap().into_string()
+        );
+        assert!(
+            !answer("muyaho")
+                .unwrap()
+                .into_string()
+                .contains("Perilla Leaf Debate")
+        );
+    }
+
+    #[test]
     fn guide_search_answers_are_unique_existing_section_terms() {
         for guide in EN_GUIDES.iter() {
             for section in &guide.sections {

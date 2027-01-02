@@ -970,26 +970,37 @@
   {
     "slug": "korean-slang-essentials",
     "topic": "Korean Slang",
-    "title": "Everyday Korean Internet Slang You’ll Actually Hear",
-    "description": "Learn high-frequency Korean internet slang including Are You a T, Latte Is Horse, Jung-kkeok-ma, Some, Cider, and the Perilla Leaf Debate.",
+    "title": "Everyday Korean Internet Slang Explained",
+    "description": "Understand Korean chat slang about personality, determination, office jokes, dating, satisfying comebacks, and food debates.",
     "updated": "2026-12-30",
-    "intro": "Beyond K-pop and dramas, Korean social feeds run on shorthand for personality types, workplace humor, dating grey zones, and friendly debates. Here are the everyday expressions that show up repeatedly—and the social cues that decide when each one lands.",
+    "intro": "Korean conversations have playful expressions for personality types, awkward work moments, early dating, and everyday disagreements. Here is what they mean and how to recognize the tone of a reply.",
     "sections": [
       {
         "heading": "Personality, mindset, and workplace humor",
         "paragraphs": [
-          "MBTI labels are embedded in casual Korean teasing. Asking “Are you a T?” (너 T야? / neo T-ya?) gently calls out a reply that sounds overly analytical when a friend wanted empathy first. At the office, 맑눈광 (mal-nun-gwang, “clear-eyed madman”) describes someone whose bright, innocent stare masks unstoppable intensity—often used admiringly for fearless rookies or SNL Korea characters.",
-          "Two other staples capture attitude under pressure: 중꺾마 (jung-kkeok-ma, “what matters is an unbroken will”), popularized during the 2022 esports and World Cup runs, and 오히려 좋아 (ohiryeo joa, “even better!”), a cheeky way to flip your own bad luck into a joke. When someone starts lecturing about the old days, people interrupt playfully with 라떼는 말이야 (“back in my latte days”), a pun on 나 때는 말이야 (“back in my day”)."
+          "In casual MBTI jokes, asking “Are you a T?” (neo T-ya?) suggests that someone responded with analysis when a friend wanted sympathy. The joke relies on a personality stereotype, not a reliable measure of empathy: Thinking and Feeling describe decision-making preferences. Mal-nun-gwang, or “clear-eyed madman,” describes someone with an innocent-looking gaze but surprising intensity. It can be a playful nickname, but avoid using it to judge or diagnose a real person.",
+          "Jung-kkeok-ma abbreviates a saying about refusing to give up, associated with South Korea’s 2022 esports and football stories. Ohiryeo joa means “even better”; it can humorously turn an unexpected setback into a reason to look on the bright side. Back in My Latte Days is a Korean sound joke on the opening of “back in my day.” The intentionally odd English label Latte is Horse adds another layer of wordplay on the Korean word for horse. The point is to tease a long lecture about someone’s past, not to discuss coffee or animals."
         ],
-        "terms": ["neo t ya", "너 t야", "맑눈광", "jungkkeokma", "중꺾마", "latte is horse", "라떼는 말이야", "ohiryeo joa", "오히려 좋아", "korean slang"],
+        "terms": [
+          "neo t ya",
+          "너 t야",
+          "맑눈광",
+          "jungkkeokma",
+          "중꺾마",
+          "latte is horse",
+          "라떼는 말이야",
+          "ohiryeo joa",
+          "오히려 좋아",
+          "korean slang"
+        ],
         "exchanges": [
           {
-            "title": "Teasing an overly logical reply",
+            "title": "Counterexample: when the personality label misses the moment",
             "line": "우울해서 치킨 시켰어",
             "meaning": "I was feeling down so I ordered fried chicken.",
             "reply": "너 T야? 일단 맛있게 먹어!",
             "gloss": "Are you a T? Just enjoy it first!",
-            "note": "Keep it playful. Among people who don’t care about MBTI, asking it straight-faced can sound like stereotyping."
+            "note": "This original fictional exchange is a counterexample, not a recommended use: the first speaker describes feeling down, not giving an overly analytical reply. The personality label misses their feelings. A kind check-in or question would fit better. Use the expression only as a playful reference to a response, not as proof of someone’s empathy."
           },
           {
             "title": "Poking fun at your own nostalgia",
@@ -997,39 +1008,94 @@
             "meaning": "New hires seem so fast at everything these days.",
             "reply": "아, 방금 라떼는 말이야 할 뻔했네.",
             "gloss": "Oh, I almost dropped a “back in my day” just now.",
-            "note": "Self-aware use gets a laugh; calling an older colleague a “latte” person directly usually feels rude."
+            "note": "The joke works well when you catch yourself reminiscing. Using the coffee label to dismiss an older colleague can sound rude."
           }
         ],
         "meme_links": [
           {
             "short_id": "chmhpbjd",
-            "label": "Are You a T? (너 T야?)"
+            "label": "Are you a T?"
           },
           {
             "short_id": "7tuqth34",
-            "label": "Clear-Eyed Madman (맑눈광)"
+            "label": "Mal-nun-gwang — Clear-Eyed Madman"
           },
           {
             "short_id": "rk3w632x",
-            "label": "Unbroken Will (중꺾마)"
+            "label": "Jung-kkeok-ma — Refuse to Give Up"
           },
           {
             "short_id": "z3fscmg8",
-            "label": "Back in My Latte Days (라떼는 말이야)"
+            "label": "Back in My Latte Days"
           },
           {
             "short_id": "6hgbgvxs",
-            "label": "Ohiryeo Joa: Even Better (오히려 좋아)"
+            "label": "Ohiryeo Joa — Even Better"
+          }
+        ],
+        "search_answers": [
+          {
+            "terms": [
+              "neo t ya",
+              "너 t야"
+            ],
+            "text": "In Korean MBTI teasing, Are you a T? can suggest that someone's reply sounded analytical when a friend wanted sympathy. Thinking and Feeling describe decision-making preferences, not an empathy score. The label can be rude if it dismisses someone’s feelings."
+          },
+          {
+            "terms": [
+              "맑눈광"
+            ],
+            "text": "Mal-nun-gwang, or clear-eyed madman, is a joking label for someone whose innocent-looking gaze contrasts with surprising intensity. It is not a mental-health diagnosis, and can sound insulting when directed at a real person."
+          },
+          {
+            "terms": [
+              "jungkkeokma",
+              "중꺾마"
+            ],
+            "text": "Jung-kkeok-ma is an abbreviation for refusing to give up. It is associated with South Korea’s 2022 esports and football stories; it can express determination without identifying a particular first post."
+          },
+          {
+            "terms": [
+              "latte is horse",
+              "라떼는 말이야"
+            ],
+            "text": "Latte is Horse is a deliberately odd English wordplay on a Korean sound joke about back in my day lectures. The coffee and horse meanings are part of the pun, not a literal translation of the original message."
+          },
+          {
+            "terms": [
+              "ohiryeo joa",
+              "오히려 좋아"
+            ],
+            "text": "Ohiryeo joa means even better. It can playfully reframe an unexpected setback as a reason to look on the bright side, rather than deny that something went wrong."
+          },
+          {
+            "terms": [
+              "korean slang"
+            ],
+            "text": "This guide explains Korean slang about personality jokes, determination, nostalgia, food debates, early dating and satisfying moments. Read the examples for when the tone fits."
           }
         ]
       },
       {
         "heading": "Food, dating, and classic Korean debates",
         "paragraphs": [
-          "Korean friend groups love low-stakes hypothetical arguments that reveal personality without turning serious. The Perilla Leaf Debate (깻잎 논쟁) asks whether it is okay for your partner to help someone of the opposite sex peel apart stuck perilla leaves at dinner. Pour vs. Dip (부먹 vs 찍먹) splits diners over whether sauce belongs poured over fried pork (tangsuyuk) or served on the side.",
-          "In dating and pop culture, 썸 (some, from “something”) describes the fluttering pre-relationship stage—neither strangers nor officially together. 사이다 (cider, referring to Korea’s clear carbonated soda) describes a sharp, refreshing comeback or satisfying plot twist that clears away frustration."
+          "The Perilla Leaf Debate asks whether it feels too intimate for your partner to help someone else separate two marinated leaves stuck together at dinner. Pour vs. Dip (bumeok vs. jjikmeok) is a different food debate: should you pour the sauce over tangsuyuk, a Korean-Chinese sweet-and-sour fried dish often made with pork, or dip each piece as you eat? Both questions can start a friendly conversation about preferences.",
+          "In dating, Some, from “something,” refers to an ambiguous stage of mutual romantic interest before two people officially call themselves a couple. In Korean storytelling and online talk, Cider describes a satisfying reply or turn of events that relieves frustration, named after the refreshing sensation of a fizzy soft drink. Muyaho is a playful cheer associated with a 2010 Korean variety-show moment that was revisited online in 2021."
         ],
-        "terms": ["perilla leaf debate", "깻잎 논쟁", "bumeok", "jjikmeok", "부먹", "찍먹", "some", "썸", "cider", "사이다", "muyaho", "무야호"],
+        "terms": [
+          "perilla leaf debate",
+          "깻잎 논쟁",
+          "bumeok",
+          "jjikmeok",
+          "부먹",
+          "찍먹",
+          "some",
+          "썸",
+          "cider",
+          "사이다",
+          "muyaho",
+          "무야호"
+        ],
         "exchanges": [
           {
             "title": "Starting a harmless dinner debate",
@@ -1037,54 +1103,247 @@
             "meaning": "Should we pour the tangsuyuk sauce on or keep it on the side?",
             "reply": "부먹 vs 찍먹은 진짜 큰 문제지. 반반 하자!",
             "gloss": "Pour vs. dip is a serious debate. Let’s split it half and half!",
-            "note": "Food debates work as instant icebreakers because nobody actually gets hurt losing the vote."
+            "note": "This is a low-stakes icebreaker when everyone is comfortable sharing the dish. Splitting the sauce lets people choose for themselves."
           }
         ],
         "meme_links": [
           {
             "short_id": "yn485vw3",
-            "label": "Perilla Leaf Debate (깻잎 논쟁)"
+            "label": "Perilla Leaf Debate"
           },
           {
             "short_id": "es8j9hve",
-            "label": "Pour vs. Dip (부먹 vs 찍먹)"
+            "label": "Pour vs. Dip"
           },
           {
             "short_id": "be3dwyaj",
-            "label": "Some — Situationship (썸)"
+            "label": "Some — Before Officially Dating"
           },
           {
             "short_id": "4szgv4km",
-            "label": "Cider — Satisfying Comeback (사이다)"
+            "label": "Cider — Satisfying Relief"
           },
           {
             "short_id": "s26gzmev",
-            "label": "Muyaho (무야호)"
+            "label": "Muyaho — Playful Cheer"
+          }
+        ],
+        "search_answers": [
+          {
+            "terms": [
+              "perilla leaf debate",
+              "깻잎 논쟁"
+            ],
+            "text": "The Perilla Leaf Debate asks whether it feels too intimate for your partner to help another person separate two stuck marinated leaves at a meal. It is a hypothetical relationship-boundary discussion, not a universal etiquette rule."
+          },
+          {
+            "terms": [
+              "bumeok",
+              "부먹"
+            ],
+            "text": "Bumeok means pouring sauce over tangsuyuk before eating it. It is one side of a playful food preference debate; the other side dips pieces into sauce."
+          },
+          {
+            "terms": [
+              "jjikmeok",
+              "찍먹"
+            ],
+            "text": "Jjikmeok means dipping each piece of tangsuyuk into sauce as you eat. It is the opposite preference to pouring the sauce over the dish."
+          },
+          {
+            "terms": [
+              "some",
+              "썸"
+            ],
+            "text": "In Korean dating slang, Some refers to a close, romantically interested stage before two people officially say they are dating. The name comes from the English word something."
+          },
+          {
+            "terms": [
+              "cider",
+              "사이다"
+            ],
+            "text": "In Korean storytelling slang, Cider describes a satisfying response or event that relieves built-up frustration. It is a metaphor for the refreshing sensation of a fizzy soft drink, not a literal drink order."
+          },
+          {
+            "terms": [
+              "muyaho",
+              "무야호"
+            ],
+            "text": "Muyaho is a playful cheer associated with a 2010 Korean variety-show moment that was revisited online in 2021. It can express joking excitement; the reference does not require reproducing the original audio."
           }
         ]
       }
     ],
     "sources": [
       {
-        "title": "Why “T” became a teasing label in Korean MBTI talk",
+        "title": "Earlier MBTI reference (link availability unverified)",
         "publisher": "Daum News",
         "url": "https://v.daum.net/v/20230815234812392"
       },
       {
-        "title": "The “Clear-Eyed Madman” trend explained",
+        "title": "Asia Economy: meaning of the clear-eyed madman expression",
         "publisher": "Asia Economy",
         "url": "https://www.asiae.co.kr/article/2023030616073903546"
       },
       {
-        "title": "K-drama feels and foods (cider slang context)",
+        "title": "Earlier cider context reference (link availability unverified)",
         "publisher": "The Korea Herald",
         "url": "https://www.koreaherald.com/view.php?ud=20241016050537"
       },
       {
-        "title": "Why Korean fans still shout “Muyaho”",
+        "title": "Kyunghyang Shinmun: an older variety-show reference revisited in 2021",
         "publisher": "Kyunghyang Shinmun",
         "url": "https://www.khan.co.kr/article/202103141850001"
+      },
+      {
+        "title": "The Korea Herald: interviews on teasing T responses",
+        "publisher": "The Korea Herald",
+        "url": "https://www.koreaherald.com/article/3852647"
+      },
+      {
+        "title": "Official guide to Thinking and Feeling preferences",
+        "publisher": "Myers & Briggs Foundation",
+        "url": "https://www.myersbriggs.org/my-mbti-personality-type/the-mbti-preferences/"
+      },
+      {
+        "title": "2022 reporting on the determination expression in sport",
+        "publisher": "Yonhap News Agency",
+        "url": "https://www.yna.co.kr/view/AKR20221206081700004"
+      },
+      {
+        "title": "Korean language lesson on turning setbacks into a positive",
+        "publisher": "Interbooks",
+        "url": "https://www.interbooks.co.jp/news-room/multiling-08/"
+      },
+      {
+        "title": "SBS text explainer on the Latte is Horse wordplay",
+        "publisher": "SBS Korean",
+        "url": "https://www.sbs.com.au/language/korean/ko/podcast-episode/korean-slang-kkondae-why-bbc-picked-it-as-the-word-of-the-day/kslgyablj"
+      },
+      {
+        "title": "A Korean-language lesson on the perilla leaf debate",
+        "publisher": "Talk To Me In Korean",
+        "url": "https://blog.talktomeinkorean.com/interns-log-k-drama-irl-koreas-infamous-couple-debates/"
+      },
+      {
+        "title": "A Korean-language lesson on pour and dip preferences",
+        "publisher": "Haps Korea",
+        "url": "https://www.hapskorea.com/10-second-korean-bumeok-jjingmeok-dammeok/"
+      },
+      {
+        "title": "Dictionary entry for the pre-dating relationship expression",
+        "publisher": "National Institute of Korean Language",
+        "url": "https://krdict.korean.go.kr/eng/dicMarinerSearch/search?ParaWordNo=&mainSearchWord=%EC%8D%B8&nation=eng&nationCode=6"
+      },
+      {
+        "title": "The Korea Herald: cider as a metaphor for satisfying relief",
+        "publisher": "The Korea Herald",
+        "url": "https://m.koreaherald.com/article/3495279"
       }
-    ]
+    ],
+    "english_only_examples": true,
+    "original_copy": {
+      "title": "Everyday Korean Internet Slang You’ll Actually Hear",
+      "description": "Learn high-frequency Korean internet slang including Are You a T, Latte Is Horse, Jung-kkeok-ma, Some, Cider, and the Perilla Leaf Debate.",
+      "intro": "Beyond K-pop and dramas, Korean social feeds run on shorthand for personality types, workplace humor, dating grey zones, and friendly debates. Here are the everyday expressions that show up repeatedly—and the social cues that decide when each one lands.",
+      "sections": [
+        {
+          "heading": "Personality, mindset, and workplace humor",
+          "paragraphs": [
+            "MBTI labels are embedded in casual Korean teasing. Asking “Are you a T?” (너 T야? / neo T-ya?) gently calls out a reply that sounds overly analytical when a friend wanted empathy first. At the office, 맑눈광 (mal-nun-gwang, “clear-eyed madman”) describes someone whose bright, innocent stare masks unstoppable intensity—often used admiringly for fearless rookies or SNL Korea characters.",
+            "Two other staples capture attitude under pressure: 중꺾마 (jung-kkeok-ma, “what matters is an unbroken will”), popularized during the 2022 esports and World Cup runs, and 오히려 좋아 (ohiryeo joa, “even better!”), a cheeky way to flip your own bad luck into a joke. When someone starts lecturing about the old days, people interrupt playfully with 라떼는 말이야 (“back in my latte days”), a pun on 나 때는 말이야 (“back in my day”)."
+          ],
+          "exchanges": [
+            {
+              "title": "Teasing an overly logical reply",
+              "note": "Keep it playful. Among people who don’t care about MBTI, asking it straight-faced can sound like stereotyping."
+            },
+            {
+              "title": "Poking fun at your own nostalgia",
+              "note": "Self-aware use gets a laugh; calling an older colleague a “latte” person directly usually feels rude."
+            }
+          ],
+          "meme_links": [
+            {
+              "short_id": "chmhpbjd",
+              "label": "Are You a T? (너 T야?)"
+            },
+            {
+              "short_id": "7tuqth34",
+              "label": "Clear-Eyed Madman (맑눈광)"
+            },
+            {
+              "short_id": "rk3w632x",
+              "label": "Unbroken Will (중꺾마)"
+            },
+            {
+              "short_id": "z3fscmg8",
+              "label": "Back in My Latte Days (라떼는 말이야)"
+            },
+            {
+              "short_id": "6hgbgvxs",
+              "label": "Ohiryeo Joa: Even Better (오히려 좋아)"
+            }
+          ]
+        },
+        {
+          "heading": "Food, dating, and classic Korean debates",
+          "paragraphs": [
+            "Korean friend groups love low-stakes hypothetical arguments that reveal personality without turning serious. The Perilla Leaf Debate (깻잎 논쟁) asks whether it is okay for your partner to help someone of the opposite sex peel apart stuck perilla leaves at dinner. Pour vs. Dip (부먹 vs 찍먹) splits diners over whether sauce belongs poured over fried pork (tangsuyuk) or served on the side.",
+            "In dating and pop culture, 썸 (some, from “something”) describes the fluttering pre-relationship stage—neither strangers nor officially together. 사이다 (cider, referring to Korea’s clear carbonated soda) describes a sharp, refreshing comeback or satisfying plot twist that clears away frustration."
+          ],
+          "exchanges": [
+            {
+              "title": "Starting a harmless dinner debate",
+              "note": "Food debates work as instant icebreakers because nobody actually gets hurt losing the vote."
+            }
+          ],
+          "meme_links": [
+            {
+              "short_id": "yn485vw3",
+              "label": "Perilla Leaf Debate (깻잎 논쟁)"
+            },
+            {
+              "short_id": "es8j9hve",
+              "label": "Pour vs. Dip (부먹 vs 찍먹)"
+            },
+            {
+              "short_id": "be3dwyaj",
+              "label": "Some — Situationship (썸)"
+            },
+            {
+              "short_id": "4szgv4km",
+              "label": "Cider — Satisfying Comeback (사이다)"
+            },
+            {
+              "short_id": "s26gzmev",
+              "label": "Muyaho (무야호)"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Why “T” became a teasing label in Korean MBTI talk",
+          "publisher": "Daum News",
+          "url": "https://v.daum.net/v/20230815234812392"
+        },
+        {
+          "title": "The “Clear-Eyed Madman” trend explained",
+          "publisher": "Asia Economy",
+          "url": "https://www.asiae.co.kr/article/2023030616073903546"
+        },
+        {
+          "title": "K-drama feels and foods (cider slang context)",
+          "publisher": "The Korea Herald",
+          "url": "https://www.koreaherald.com/view.php?ud=20241016050537"
+        },
+        {
+          "title": "Why Korean fans still shout “Muyaho”",
+          "publisher": "Kyunghyang Shinmun",
+          "url": "https://www.khan.co.kr/article/202103141850001"
+        }
+      ]
+    }
   }
 ]

@@ -558,7 +558,7 @@ fn head(
                 .iter()
                 .map(|version| (version.hreflang.to_owned(), version.path.clone())),
         )
-        .chain([("x-default".to_owned(), korean)])
+        .chain([("x-default".to_owned(), korean.clone())])
         .collect();
     let ms = |value: Option<&str>| value.and_then(js_date::parse_ms);
     let version = share_version_of(
@@ -592,6 +592,11 @@ fn head(
         robots: (!indexable).then_some(NOINDEX_FOLLOW),
         canonical: Some(canonical.to_owned()),
         languages,
+        entry_languages: if code == "en" {
+            vec![("ko".to_owned(), korean)]
+        } else {
+            Vec::new()
+        },
         og_alternates: paired
             .iter()
             .filter(|version| version.code != code)

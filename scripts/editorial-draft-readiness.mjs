@@ -76,6 +76,15 @@ function draftTitleKey(row, locale) {
   return copyText(title, locale, 200) ? memeTitleKey(title) || null : null;
 }
 
+// Normalize the editor's declared label, not the publisher's identity.
+// Whitespace variants are not separate groups, and a label made entirely of
+// space, format, control or default-ignorable code points is not meaningful.
+function evidenceGroupKey(value) {
+  if (!text(value, 120)) return null;
+  const key = value.normalize("NFKC").replace(/[\s\p{White_Space}]+/gu, " ").trim().toLowerCase();
+  return /[^\s\p{White_Space}\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}]/u.test(key) ? key : null;
+}
+
 function checkSources(value, reasons) {
   const urls = new Set();
   const groups = new Set();
@@ -91,7 +100,9 @@ function checkSources(value, reasons) {
     }
     const canonical = canonicalSourceUrl(source.url);
     if (!canonical) reasons.add("source_not_public_https");
-    if (!text(source.evidenceGroup, 120) || !text(source.claim, 1000)) {
+    const group = evidenceGroupKey(source.evidenceGroup);
+    const claimPresent = text(source.claim, 1000);
+    if (!group || !claimPresent) {
       reasons.add("source_claim_or_group_missing");
     }
     if (!keysAllowed(source.label, ["en", "ko"]) || !copyText(source.label.en, "en", 300) ||
@@ -104,9 +115,7 @@ function checkSources(value, reasons) {
     if (urls.has(canonical)) reasons.add("source_duplicate_url");
     else {
       urls.add(canonical);
-      if (text(source.evidenceGroup, 120) && text(source.claim, 1000)) {
-        groups.add(source.evidenceGroup.normalize("NFKC").trim().toLowerCase());
-      }
+      if (group && claimPresent) groups.add(group);
     }
   }
   if (urls.size < 2 || groups.size < 2) reasons.add("independent_evidence_missing");

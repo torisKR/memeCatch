@@ -26,7 +26,7 @@ pub const TEXTING_PATH: &str = "/en/guides/korean-texting";
 pub const LIST_REVISED_ON: &str = "2026-12-30";
 pub const DATE: &str = "2026-12-30";
 const LIST_TITLE: &str = "Korean Meme & Slang Guides in English";
-const LIST_DESCRIPTION: &str = "Read English guides to K-pop memes, K-drama quotes, everyday Korean slang, and Korean texting shorthand, complete with bilingual examples and sources.";
+const LIST_DESCRIPTION: &str = "Read English guides to K-pop memes, K-drama references, everyday Korean slang, and Korean texting shorthand, with English examples and sources.";
 const LINK: &str = "text-accent-text underline underline-offset-4";
 
 #[derive(Deserialize)]

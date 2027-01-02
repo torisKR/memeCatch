@@ -2,22 +2,47 @@
   {
     "slug": "korean-texting",
     "topic": "Texting",
-    "title": "What do ㅋㅋ and ㅎㅎ mean in Korean texts?",
-    "description": "Read Korean laughter in context. Compare ㅋㅋ and ㅎㅎ in three bilingual chats and learn when a laugh might sound like teasing.",
+    "title": "Korean texting: What do the keu-keu and ha-ha laughs mean?",
+    "description": "Learn the two common Korean text laughs, when they sound friendly or teasing, and how to reply with five everyday chat examples.",
     "updated": "2026-12-30",
-    "intro": "ㅋㅋ usually marks laughter, much like “lol” in English. ㅎㅎ often reads as a softer chuckle or a smile. Both can signal amusement or soften an awkward reply. Read the message before the laugh to tell which meaning fits.",
+    "intro": "A laugh based on keu-keu usually reads like a casual lol. One based on ha-ha can feel more like a soft chuckle or smile. Context tells you whether a laugh shows amusement, eases awkwardness or sounds like teasing.",
     "sections": [
       {
         "heading": "Why are there no vowels?",
         "paragraphs": [
-          "The characters are Korean consonants. The ㅋ in 크크 (keu-keu) and the ㅎ in 하하 (ha-ha) stand in for the sounds of laughter. A 2005 study of Korean online writing documented this shorthand in student messages. The spelling has a history. The tone still depends on who is texting whom."
+          "The two laugh spellings use repeated Korean consonants instead of full syllables. The consonant from keu-keu often signals a bigger laugh, while the one from ha-ha can sound gentler. Neither has a fixed meaning: tone depends on the conversation."
         ],
-        "terms": ["ㅋㅋ", "ㅎㅎ", "ㅋㅋㅋ", "ㅎㅎㅎ", "kkk", "kekeke", "korean laughter", "korean texting"]
+        "terms": [
+          "ㅋㅋ",
+          "ㅎㅎ",
+          "ㅋㅋㅋ",
+          "ㅎㅎㅎ",
+          "kkk",
+          "kekeke",
+          "korean laughter",
+          "korean texting"
+        ],
+        "search_answers": [
+          {
+            "terms": [
+              "ㅋㅋ",
+              "ㅋㅋㅋ"
+            ],
+            "text": "In Korean texting, this is the laugh described as keu-keu in the guide. It often reads like a casual lol and may feel playful or teasing, depending on the conversation."
+          },
+          {
+            "terms": [
+              "ㅎㅎ",
+              "ㅎㅎㅎ"
+            ],
+            "text": "In Korean texting, this is the laugh described as ha-ha in the guide. It can feel like a gentler chuckle or smile; the conversation still determines the tone."
+          }
+        ]
       },
       {
         "heading": "Which reply fits the conversation?",
         "paragraphs": [
-          "These original examples use casual speech between friends. The English lines translate the intent of each reply."
+          "These five everyday examples were written for this guide. Their English lines show the intent, not a prescription for an exact Korean spelling."
         ],
         "exchanges": [
           {
@@ -55,11 +80,20 @@
       {
         "heading": "Other consonant shorthand you’ll see in chats",
         "paragraphs": [
-          "Once you recognize how consonants stand in for syllables, a handful of other two-letter replies show up everywhere in KakaoTalk, YouTube comments, and game chats. ㅠㅠ and ㅜㅜ look like crying eyes with streaming tears—they express sadness, disappointment, or playful whining when something goes wrong.",
-          "ㅇㅇ comes from 응응 (eung-eung, “yeah, yeah”). It is strictly casual and can feel blunt or dismissive if you send it alone after a long message. ㄱㅅ stands for 감사 (gamsa, thanks) and ㅈㅅ stands for 죄송 (joesong, sorry); both are fine in fast gaming chats with peers, but too clipped for strangers or anyone older.",
-          "ㄴㅇㄱ is visual rather than phonetic: the three consonants trace a stick figure throwing both arms up in shock, popularized by comedian Shin Bong-sun’s viral “unexpected identity” reaction clip. Readers picture the pose before they sound out any syllable."
+          "Korean chats also use paired crying-eye symbols for disappointment, the shortened forms of eung-eung for yes, gamsa for thanks and joesong for sorry, and a stick-figure shorthand to express shock.",
+          "The tears can communicate playful frustration or genuine sadness. A bare eung-eung abbreviation is informal and can seem curt in response to a long message. The shortened thanks and sorry forms are best kept to quick exchanges with peers.",
+          "The shock shorthand resembles a surprised stick figure. It is associated with a TV reaction by comedian Shin Bong-sun, who discussed the circumstances of her pose in a 2021 interview."
         ],
-        "terms": ["ㅠㅠ", "ㅜㅜ", "ㅇㅇ", "ㄱㅅ", "ㅈㅅ", "ㄴㅇㄱ", "korean chat slang", "yu yu"],
+        "terms": [
+          "ㅠㅠ",
+          "ㅜㅜ",
+          "ㅇㅇ",
+          "ㄱㅅ",
+          "ㅈㅅ",
+          "ㄴㅇㄱ",
+          "korean chat slang",
+          "yu yu"
+        ],
         "exchanges": [
           {
             "title": "Expressing playful sadness",
@@ -67,38 +101,38 @@
             "meaning": "I went to the convenience store and that bread is sold out.",
             "reply": "아 ㅠㅠ 다음엔 꼭 먹자",
             "gloss": "Aw nooo, let’s definitely get it next time.",
-            "note": "ㅠㅠ softens the disappointment without sounding dramatic. Reserve long strings of tears for joking with friends rather than serious bad news."
+            "note": "A crying-eye symbol can soften disappointment. Longer strings of tears can be playful with friends; be more thoughtful when someone shares serious bad news."
           },
           {
-            "title": "Knowing when ㅇㅇ sounds blunt",
+            "title": "When a one-word yes sounds curt",
             "line": "금요일 저녁에 7시에 만날까?",
             "meaning": "Want to meet at 7 p.m. on Friday?",
             "reply": "응응 좋아! 7시에 보자",
             "gloss": "Yeah, sounds good! See you at 7.",
-            "note": "Sending only ㅇㅇ works for quick confirmations among close friends, while writing the full word and time feels noticeably warmer."
+            "note": "A shorthand yes can be enough for quick confirmations with friends. A fuller response with the agreed time may sound warmer."
           }
         ],
         "meme_links": [
           {
             "short_id": "nmywge3x",
-            "label": "Unexpected Identity (상상도 못한 정체 / ㄴㅇㄱ)"
+            "label": "Unexpected Identity"
           },
           {
             "short_id": "qtmu9e2y",
-            "label": "I Sometimes Shed Tears (난 ㄱㅏ끔 눈물을 흘린ㄷㅏ)"
+            "label": "I Sometimes Shed Tears"
           },
           {
             "short_id": "rnpn3nqs",
-            "label": "Meoseon 129 (머선129)"
+            "label": "Meoseon 129"
           }
         ]
       }
     ],
     "sources": [
       {
-        "title": "Study of youth language, p. 26 (Korean PDF)",
+        "title": "Youth language use study (2005; Korean research)",
         "publisher": "National Institute of Korean Language",
-        "url": "https://www.korean.go.kr/common/download.do?c_file_name=e7dff08c-f00f-4fce-92e2-46943d91d3ef_0.pdf&file_path=reportData&o_file_name=%EC%B2%AD%EC%86%8C%EB%85%84+%EC%96%B8%EC%96%B4+%EC%82%AC%EC%9A%A9+%EC%8B%A4%ED%83%9C+%EC%97%B0%EA%B5%AC.pdf#page=36"
+        "url": "https://www.korean.go.kr/front/reportData/reportDataView.do?mn_id=45&pageIndex=1&report_seq=19&searchOrder="
       },
       {
         "title": "OpenHangul’s texting lesson",
@@ -106,11 +140,100 @@
         "url": "https://hangul.openblog.com/en/lesson/n-texting"
       },
       {
-        "title": "Behind the ㄴㅇㄱ reaction meme",
+        "title": "Shin Bong-sun explains her surprised TV reaction",
         "publisher": "Sports World",
         "url": "https://www.sportsworldi.com/newsView/20211014510405"
       }
-    ]
+    ],
+    "english_only_examples": true,
+    "original_copy": {
+      "title": "What do ㅋㅋ and ㅎㅎ mean in Korean texts?",
+      "description": "Read Korean laughter in context. Compare ㅋㅋ and ㅎㅎ in three bilingual chats and learn when a laugh might sound like teasing.",
+      "intro": "ㅋㅋ usually marks laughter, much like “lol” in English. ㅎㅎ often reads as a softer chuckle or a smile. Both can signal amusement or soften an awkward reply. Read the message before the laugh to tell which meaning fits.",
+      "sections": [
+        {
+          "heading": "Why are there no vowels?",
+          "paragraphs": [
+            "The characters are Korean consonants. The ㅋ in 크크 (keu-keu) and the ㅎ in 하하 (ha-ha) stand in for the sounds of laughter. A 2005 study of Korean online writing documented this shorthand in student messages. The spelling has a history. The tone still depends on who is texting whom."
+          ]
+        },
+        {
+          "heading": "Which reply fits the conversation?",
+          "paragraphs": [
+            "These original examples use casual speech between friends. The English lines translate the intent of each reply."
+          ],
+          "exchanges": [
+            {
+              "title": "You’re both in on the joke",
+              "note": "Sharing your own mistake puts you on the same side. The laugh lands on the situation. Without the second sentence, your friend might wonder if you’re laughing at them."
+            },
+            {
+              "title": "You’re accepting a compliment",
+              "note": "Here the smile takes the edge off a shy admission. A string of loud laughs could make the compliment sound like a joke. A plain thank-you works just as well."
+            },
+            {
+              "title": "Someone might need help",
+              "note": "Start with the question. If your friend makes a joke about the trip later, you can laugh with them then. An English “lol” and a Korean laugh can both feel cold when the problem is still happening."
+            }
+          ]
+        },
+        {
+          "heading": "Does adding more letters make it funnier?",
+          "paragraphs": [
+            "Extra letters can make a laugh feel bigger. There’s no fixed scale. Compare an unusually short reply with how that friend normally writes. In a first message to a teacher or a new colleague, a complete sentence leaves less room for a misunderstanding."
+          ]
+        },
+        {
+          "heading": "Other consonant shorthand you’ll see in chats",
+          "paragraphs": [
+            "Once you recognize how consonants stand in for syllables, a handful of other two-letter replies show up everywhere in KakaoTalk, YouTube comments, and game chats. ㅠㅠ and ㅜㅜ look like crying eyes with streaming tears—they express sadness, disappointment, or playful whining when something goes wrong.",
+            "ㅇㅇ comes from 응응 (eung-eung, “yeah, yeah”). It is strictly casual and can feel blunt or dismissive if you send it alone after a long message. ㄱㅅ stands for 감사 (gamsa, thanks) and ㅈㅅ stands for 죄송 (joesong, sorry); both are fine in fast gaming chats with peers, but too clipped for strangers or anyone older.",
+            "ㄴㅇㄱ is visual rather than phonetic: the three consonants trace a stick figure throwing both arms up in shock, popularized by comedian Shin Bong-sun’s viral “unexpected identity” reaction clip. Readers picture the pose before they sound out any syllable."
+          ],
+          "exchanges": [
+            {
+              "title": "Expressing playful sadness",
+              "note": "ㅠㅠ softens the disappointment without sounding dramatic. Reserve long strings of tears for joking with friends rather than serious bad news."
+            },
+            {
+              "title": "Knowing when ㅇㅇ sounds blunt",
+              "note": "Sending only ㅇㅇ works for quick confirmations among close friends, while writing the full word and time feels noticeably warmer."
+            }
+          ],
+          "meme_links": [
+            {
+              "short_id": "nmywge3x",
+              "label": "Unexpected Identity (상상도 못한 정체 / ㄴㅇㄱ)"
+            },
+            {
+              "short_id": "qtmu9e2y",
+              "label": "I Sometimes Shed Tears (난 ㄱㅏ끔 눈물을 흘린ㄷㅏ)"
+            },
+            {
+              "short_id": "rnpn3nqs",
+              "label": "Meoseon 129 (머선129)"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Study of youth language, p. 26 (Korean PDF)",
+          "publisher": "National Institute of Korean Language",
+          "url": "https://www.korean.go.kr/common/download.do?c_file_name=e7dff08c-f00f-4fce-92e2-46943d91d3ef_0.pdf&file_path=reportData&o_file_name=%EC%B2%AD%EC%86%8C%EB%85%84+%EC%96%B8%EC%96%B4+%EC%82%AC%EC%9A%A9+%EC%8B%A4%ED%83%9C+%EC%97%B0%EA%B5%AC.pdf#page=36"
+        },
+        {
+          "title": "OpenHangul’s texting lesson",
+          "publisher": "OpenHangul",
+          "url": "https://hangul.openblog.com/en/lesson/n-texting"
+        },
+        {
+          "title": "Behind the ㄴㅇㄱ reaction meme",
+          "publisher": "Sports World",
+          "url": "https://www.sportsworldi.com/newsView/20211014510405"
+        }
+      ]
+    }
   },
   {
     "slug": "kpop-memes-and-slang",

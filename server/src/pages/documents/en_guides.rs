@@ -650,6 +650,132 @@ mod tests {
     }
 
     #[test]
+    fn kpop_english_guide_displays_english_and_keeps_original_source() {
+        let guide = guides()
+            .iter()
+            .find(|guide| guide.slug == "kpop-memes-and-slang")
+            .unwrap();
+        assert!(guide.english_only_examples);
+        for copy in [&guide.title, &guide.description, &guide.intro, &guide.topic] {
+            assert!(!contains_hangul(copy));
+        }
+        for source in &guide.sources {
+            assert!(!contains_hangul(&source.title));
+            assert!(!contains_hangul(&source.publisher));
+        }
+
+        let raw: serde_json::Value =
+            serde_json::from_str(include_str!("../../../../data/editorial/en-guides.json"))
+                .unwrap();
+        let original = raw
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|entry| entry["slug"].as_str() == Some("kpop-memes-and-slang"))
+            .unwrap();
+        let old_sources = original["original_copy"]["sources"].as_array().unwrap();
+        assert_eq!(old_sources.len(), 4);
+        assert_eq!(guide.sources.len(), 11);
+        for (source, prior) in guide.sources.iter().zip(old_sources) {
+            assert_eq!(source.url, prior["url"].as_str().unwrap());
+            assert_eq!(source.publisher, prior["publisher"].as_str().unwrap());
+        }
+
+        let mut example_count = 0;
+        let mut alias_count = 0;
+        let mut link_count = 0;
+        for (index, section) in guide.sections.iter().enumerate() {
+            assert!(!contains_hangul(&section.heading));
+            for paragraph in &section.paragraphs {
+                assert!(!contains_hangul(paragraph));
+            }
+            for link in &section.meme_links {
+                assert!(!contains_hangul(&link.label));
+                link_count += 1;
+            }
+            for example in &section.exchanges {
+                assert!(contains_hangul(&example.line));
+                assert!(contains_hangul(&example.reply));
+                let english = exchange_markup(example, true).into_string();
+                assert!(!contains_hangul(&english));
+                assert!(english.contains(">Message<"));
+                assert!(english.contains(">Reply<"));
+                assert!(english.contains(&html! { (example.meaning) }.into_string()));
+                assert!(english.contains(&html! { (example.gloss) }.into_string()));
+                assert!(!english.contains("lang=\"ko\""));
+                let original = exchange_markup(example, false).into_string();
+                assert!(contains_hangul(&original));
+                assert!(original.contains("lang=\"ko\""));
+                example_count += 1;
+            }
+            for alias in &section.terms {
+                for query in [alias.clone(), format!(" {alias} meaning ")] {
+                    let rendered = answer(&query).unwrap().into_string();
+                    let target = format!(
+                        r#"href="/en/guides/kpop-memes-and-slang#guide-part-{}""#,
+                        index + 1
+                    );
+                    assert!(rendered.contains(&target), "{query}");
+                    assert!(!contains_hangul(&rendered));
+                }
+                alias_count += 1;
+            }
+        }
+        assert_eq!(example_count, 2);
+        assert_eq!(link_count, 8);
+        assert_eq!(alias_count, 25);
+    }
+
+    #[test]
+    fn kpop_search_answers_explain_the_matching_reference() {
+        let cases: &[(&[&str], &str)] = &[
+            (
+                &["wonyoungism", "lucky vicky", "럭키비키", "원영적 사고"],
+                "Lucky Vicky",
+            ),
+            (&["외모 췍"], "Visual Check"),
+            (&["꽃길만 걷자"], "warm wish"),
+            (&["kpop memes", "k-pop slang"], "fandom vocabulary"),
+            (&["hype boy"], "NewJeans"),
+            (&["shy shy shy", "샤샤샤"], "Sana"),
+            (&["gangnam style"], "PSY"),
+            (
+                &["you’re under arrest", "arrest you challenge", "체포하겠어"],
+                "former criminal profiler",
+            ),
+            (&["kpop dance challenge"], "short videos"),
+            (&["ipdeok", "입덕"], "Ipdeok means"),
+            (&["taldeok", "탈덕"], "Taldeok means"),
+            (&["choeae", "최애"], "Choeae means"),
+            (&["bonjin", "본진"], "Bonjin means"),
+            (&["kpop fandom slang"], "K-pop fandom words"),
+        ];
+        for &(aliases, expected) in cases {
+            for &alias in aliases {
+                for query in [alias.to_string(), format!(" {alias} meaning ")] {
+                    let rendered = answer(&query).unwrap().into_string();
+                    assert!(rendered.contains(expected), "{query}: {expected}");
+                    assert!(!contains_hangul(&rendered));
+                }
+            }
+        }
+        assert!(
+            !answer("외모 췍")
+                .unwrap()
+                .into_string()
+                .contains("Lucky Vicky")
+        );
+        assert!(
+            !answer("꽃길만 걷자")
+                .unwrap()
+                .into_string()
+                .contains("Lucky Vicky")
+        );
+        assert!(!answer("최애").unwrap().into_string().contains("Ipdeok"));
+        assert!(!answer("본진").unwrap().into_string().contains("Ipdeok"));
+    }
+
+    #[test]
     fn guide_search_answers_are_unique_existing_section_terms() {
         for guide in EN_GUIDES.iter() {
             for section in &guide.sections {

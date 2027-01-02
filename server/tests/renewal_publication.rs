@@ -1235,15 +1235,96 @@ async fn english_landing_preserves_explicit_editions_and_saved_korean() {
     let en_guides = get(app, "/en/guides").await;
     assert_eq!(en_guides.status, StatusCode::OK);
     assert_eq!(en_guides.header("content-language"), Some("en"));
-    for slug in [
+    let description = "Read English guides to K-pop memes, K-drama references, everyday Korean slang, and Korean texting shorthand, with English examples and sources.";
+    assert_eq!(
+        after_until(&en_guides.body, r#"<p class="page-lede">"#, "</p>"),
+        Some(description)
+    );
+    assert_eq!(
+        after_until(
+            &en_guides.body,
+            r#"<meta name="description" content=""#,
+            "\""
+        ),
+        Some(description)
+    );
+    let schemas = document_schemas(&en_guides.body);
+    let collection = schemas
+        .iter()
+        .find(|schema| schema["@type"] == "CollectionPage")
+        .unwrap();
+    assert_eq!(collection["description"], description);
+    assert_eq!(collection["inLanguage"], "en");
+    assert_eq!(collection["mainEntity"]["numberOfItems"], 4);
+    let items = collection["mainEntity"]["itemListElement"]
+        .as_array()
+        .unwrap();
+    assert_eq!(items.len(), 4);
+    for (index, slug) in [
         "korean-texting",
         "kpop-memes-and-slang",
         "kdrama-memes-and-quotes",
         "korean-slang-essentials",
-    ] {
-        let page = get(app, &format!("/en/guides/{slug}")).await;
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let path = format!("/en/guides/{slug}");
+        let page = get(app, &path).await;
         assert_eq!(page.status, StatusCode::OK, "{slug}");
         assert!(!page.body.contains("adsbygoogle"), "{slug}");
+
+        let headline = unescape_markup(
+            after_until(&page.body, r#"<h1 class="page-title mt-2">"#, "</h1>").unwrap(),
+        );
+        let card = en_guides
+            .body
+            .split_once(&format!(r#"href="{path}">"#))
+            .unwrap()
+            .1;
+        let (card_title, card_tail) = card.split_once("</a>").unwrap();
+        assert_eq!(unescape_markup(card_title), headline, "{slug}");
+        let card_description = unescape_markup(
+            after_until(
+                card_tail,
+                r#"<p class="mt-2 text-sm leading-relaxed text-muted">"#,
+                "</p>",
+            )
+            .unwrap(),
+        );
+        assert_eq!(
+            card_description,
+            unescape_markup(
+                after_until(&page.body, r#"<meta name="description" content=""#, "\"").unwrap()
+            ),
+            "{slug}"
+        );
+        assert_eq!(items[index]["name"], headline, "{slug}");
+        assert_eq!(items[index]["url"], format!("{SITE}{path}"), "{slug}");
+        assert_eq!(items[index]["position"], index + 1, "{slug}");
+        let related = after_until(
+            &page.body,
+            r#"aria-labelledby="related-english-guides""#,
+            "</nav>",
+        )
+        .unwrap();
+        for (other_index, item) in items.iter().enumerate() {
+            let other_path = item["url"].as_str().unwrap().strip_prefix(SITE).unwrap();
+            if index == other_index {
+                assert!(
+                    !related.contains(&format!(r#"href="{other_path}""#)),
+                    "{slug}"
+                );
+            } else {
+                let label =
+                    after_until(related, &format!(r#"href="{other_path}">"#), "</a>").unwrap();
+                assert_eq!(
+                    unescape_markup(label),
+                    item["name"],
+                    "{slug} to {other_path}"
+                );
+            }
+        }
     }
     for trust_path in [
         "/en/about",
